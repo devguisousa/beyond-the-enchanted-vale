@@ -11,6 +11,7 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
+import acoes  # noqa: E402
 import horta  # noqa: E402
 import mapa  # noqa: E402
 import pecas  # noqa: E402
@@ -74,8 +75,35 @@ def tecla(letra):
     return im
 
 
+def fundo_menu(mapa_vale):
+    """Terreno da casa à noite, em 640x360, para o menu inicial."""
+    arq = f"{m.SAIDA}/mapa_previa.png"
+    mapa.previa(mapa_vale, arq)
+    x0, y0 = 128, 330
+    im = Image.open(arq).convert("RGB").crop((x0, y0, x0 + 640, y0 + 360))
+    os.remove(arq)
+    acesa = Image.open(f"{ART}/Environments/Valley/casa_janela_acesa.png").convert("RGBA")
+    casa = (round(mapa.CASA[0] * 32 - acesa.width / 2) - x0, round(mapa.CASA[1] * 32 - acesa.height) - y0)
+    luzes = [(casa[0] + 54, casa[1] + 152, 70, 1.0), (round(13.9 * 32) - x0, round(19.85 * 32) - y0 - 36, 104, 1.25)]
+    px = im.load()
+    for y in range(360):
+        for x in range(640):
+            r, g, b = .17, .23, .43
+            for lx, ly, raio, f in luzes:
+                d = ((x - lx) ** 2 + ((y - ly) * 1.15) ** 2) ** .5 / raio
+                if d < 1:
+                    k = f * round((1 - d) ** 1.5 * 9) / 9
+                    r, g, b = r + k * .95, g + k * .58, b + k * .24
+            p = px[x, y]
+            px[x, y] = tuple(min(255, int(c * f)) for c, f in zip(p, (r, g, b)))
+    im.paste(acesa, casa, acesa)
+    return im
+
+
 def main():
     shutil.copy(f"{m.SAIDA}/heroi.png", pasta("Characters", "Hero"))
+    acoes.folha().save(f"{m.SAIDA}/heroi_acoes.png")
+    shutil.copy(f"{m.SAIDA}/heroi_acoes.png", pasta("Characters", "Hero"))
     sombra(20, "heroi").save(f"{pasta('Characters', 'Hero')}/heroi_sombra.png")
     mor = pasta("Characters", "Morgana")
     shutil.copy(f"{m.SAIDA}/morgana.png", mor)
@@ -111,6 +139,7 @@ def main():
     ed = os.path.join(PROJ, "Editor", "ValleyRoad")
     os.makedirs(ed, exist_ok=True)
     json.dump(cena, open(f"{ed}/valley_road_layout.json", "w"))
+    fundo_menu(mapa_vale).save(f"{pasta('UI')}/fundo_menu.png")
     print("exportado:", sum(len(f) for _, _, f in os.walk(ART)), "imagens")
 
 
