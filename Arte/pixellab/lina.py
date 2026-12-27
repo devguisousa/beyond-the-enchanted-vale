@@ -39,11 +39,11 @@ def cores(q, topo):
     return q
 
 
-def encurtar(q, meio):
+def encurtar(q, meio, fileiras=FILEIRAS):
     """Retira as fileiras do corpo e duas colunas de cada lado do tronco. A cabeça fica inteira."""
     o = Image.new("RGBA", q.size, (0, 0, 0, 0)); y1 = Q - 1
     for y in range(Q - 1, -1, -1):
-        if y in FILEIRAS:
+        if y in fileiras:
             continue
         lin = q.crop((0, y, Q, y + 1))
         if y > 35:

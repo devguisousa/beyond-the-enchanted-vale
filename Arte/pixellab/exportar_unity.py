@@ -130,7 +130,7 @@ def main():
     Image.open(f"{m.SAIDA}/morgana.png").convert("RGBA").crop((26, 15, 54, 43)).save(f"{mor}/morgana_rosto.png")
     tecla("E").save(f"{pasta('UI')}/tecla_e.png")
     for n in moradores.QUEM:
-        x, y = 26, {"cecilia": 11, "bento": 12}.get(n, 15)
+        x, y = 26, {"cecilia": 11, "bento": 12, "sebastiao": 13, "rowan": 19, "livia": 19, "nyra": 19, "caio": 19}.get(n, 15)
         f, d = moradores.folha(n), pasta("Characters", n.capitalize())
         f.save(f"{m.SAIDA}/{n}.png"); f.save(f"{d}/{n}.png"); f.crop((x, y, x + 28, y + 28)).save(f"{d}/{n}_rosto.png")
         sombra(20, n).save(f"{d}/{n}_sombra.png")
