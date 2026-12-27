@@ -172,7 +172,7 @@ namespace EnchantedVale.EditorTools
                     "É brincadeira. Mais ou menos."
                 },
                 new[] { "Fiquei olhando a estrada pela janela. Passa gente grande, mas criança nenhuma. Estranho, né?" }),
-            _ => throw new ArgumentException("Sem texto para " + objectName)
+            _ => VillageText(objectName) ?? throw new ArgumentException("Sem texto para " + objectName)
         };
 
         /// <summary>Cria o arquivo de texto uma única vez; depois, ele é editado no próprio arquivo.</summary>

@@ -55,6 +55,8 @@ namespace EnchantedVale.EditorTools
             public Rect? HidesHero;                       // área em que os pés do herói ficam atrás do desenho
             public (Vector2 position, float intensity, float radius)? Lamp;
             public float? PromptHeight;                   // tem texto para ler
+            public bool WindowGlow;                       // janelas que acendem à noite
+            public string Art = EnvironmentArt;
         }
 
         static readonly ObjectSpec Tree = new() { Shadow = new Vector2(14, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-60, 16, 120, 134) };
@@ -64,7 +66,7 @@ namespace EnchantedVale.EditorTools
 
         static readonly Dictionary<string, ObjectSpec> Specs = new()
         {
-            ["casa"] = new ObjectSpec { SortLine = 12, Shadow = new Vector2(8, 8), Solids = new[] { new Rect(-104, 3, 206, 57), new Rect(-25, -3, 50, 13) }, HidesHero = new Rect(-100, 64, 200, 126), Lamp = (new Vector2(-56, 54), 0.55f, 2.0f) },
+            ["casa"] = new ObjectSpec { SortLine = 12, Shadow = new Vector2(8, 8), Solids = new[] { new Rect(-104, 3, 206, 57), new Rect(-25, -3, 50, 13) }, HidesHero = new Rect(-100, 64, 200, 126), Lamp = (new Vector2(-56, 54), 0.55f, 2.0f), WindowGlow = true },
             ["arvore1"] = Tree, ["arvore2"] = Tree,
             ["arbusto1"] = Bush, ["arbusto2"] = Bush, ["arbusto3"] = Bush,
             ["pedra1"] = Stone, ["pedra2"] = Stone, ["pedra3"] = Stone,
@@ -82,22 +84,24 @@ namespace EnchantedVale.EditorTools
         };
 
         /// <summary>O mesmo desenho com outro texto, por exemplo.</summary>
-        static string PrefabFor(string name) => name == "placa_fechado" ? "placa" : name;
+        static string PrefabFor(string name) => name is "placa_fechado" or "placa_vila" ? "placa" : name;
 
         static Layout layout;
+        static Vector2 origin;                            // canto da área que está sendo montada
         static Material lit, unlit;
 
         [MenuItem("Enchanted Vale/Construir caminho do vale")]
         public static void Build()
         {
-            layout = JsonUtility.FromJson<Layout>(File.ReadAllText(LayoutPath));
+            layout = LoadLayout(LayoutPath);
             lit = AssetDatabase.LoadAssetAtPath<Material>(Materials + "Sprite-Lit-Default.mat");
             unlit = AssetDatabase.LoadAssetAtPath<Material>(Materials + "Sprite-Unlit-Default.mat");
 
             ConfigureProject();
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            origin = Vector2.zero;
             BuildGround();
-            BuildObjects();
+            BuildObjects("Environment");
             var hero = BuildHero();
             BuildMorgana(hero);
             BuildCamera(hero.transform);
@@ -106,8 +110,9 @@ namespace EnchantedVale.EditorTools
             var garden = BuildGarden(time);
             BuildPauseMenu(hero);
             BuildInterior(hero, time, fader, BuildSaves(hero, time, garden));
-            ConnectDialogues(BuildDialogueBox());
             BuildBounds();
+            BuildVillage(hero, fader);
+            ConnectDialogues(BuildDialogueBox());
             BuildAmbientLight(time);
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));
@@ -169,9 +174,11 @@ namespace EnchantedVale.EditorTools
             var data = new SerializedObject(follow);
             data.FindProperty("target").objectReferenceValue = hero;
             var areas = data.FindProperty("areas");
-            areas.arraySize = 2;
+            areas.arraySize = 3;
             areas.GetArrayElementAtIndex(0).rectValue = new Rect(0f, 0f, layout.width / Ppu, layout.height / Ppu);
             areas.GetArrayElementAtIndex(1).rectValue = new Rect(RoomOrigin, RoomSize / Ppu);
+            var village = LoadLayout(VillageLayoutPath);
+            areas.GetArrayElementAtIndex(2).rectValue = new Rect(VillageOrigin, new Vector2(village.width, village.height) / Ppu);
             data.FindProperty("halfView").vector2Value = new Vector2(ViewWidth, ViewHeight) / Ppu / 2f;
             data.ApplyModifiedPropertiesWithoutUndo();
         }
@@ -183,7 +190,7 @@ namespace EnchantedVale.EditorTools
             tiles.Add(TileFor(ArtImporter.ImportSingle(TileArt + "/grama_lisa.png")));
 
             var grid = new GameObject("Ground").AddComponent<Grid>();
-            grid.transform.position = new Vector3(0f, layout.height / Ppu - layout.rows, 0f);
+            grid.transform.position = new Vector3(origin.x, origin.y + layout.height / Ppu - layout.rows, 0f);
             var map = new GameObject("Grass and Dirt").AddComponent<Tilemap>();
             map.transform.SetParent(grid.transform, false);
             var renderer = map.gameObject.AddComponent<TilemapRenderer>();
@@ -201,14 +208,14 @@ namespace EnchantedVale.EditorTools
             // manchas largas de tom, para o gramado não parecer uma grade
             var patches = NewSprite("Grass Patches", ArtImporter.ImportSingle(TileArt + "/manchas_grama.png"), -95);
             patches.transform.SetParent(grid.transform, false);
-            patches.transform.position = new Vector3(layout.width, layout.height) / Ppu / 2f;
+            patches.transform.position = (Vector3)origin + new Vector3(layout.width, layout.height) / Ppu / 2f;
             patches.drawMode = SpriteDrawMode.Tiled;
             patches.size = new Vector2(layout.width, layout.height) / Ppu;
         }
 
-        static void BuildObjects()
+        static void BuildObjects(string parentName)
         {
-            var parent = new GameObject("Environment").transform;
+            var parent = new GameObject(parentName).transform;
             var scenery = layout.objects.Where(o => o.name != PlotName).ToArray();
             var prefabs = scenery.Select(o => PrefabFor(o.name)).Distinct().ToDictionary(n => n, ObjectPrefab);
             foreach (var o in scenery)
@@ -223,10 +230,10 @@ namespace EnchantedVale.EditorTools
         static GameObject ObjectPrefab(string name)
         {
             var spec = Specs[name];
-            var root = NewSprite(name, ArtImporter.ImportSingle($"{EnvironmentArt}/{name}.png", 0.5f, spec.SortLine), spec.Order).gameObject;
+            var root = NewSprite(name, ArtImporter.ImportSingle($"{spec.Art}/{name}.png", 0.5f, spec.SortLine), spec.Order).gameObject;
             if (spec.HasShadow)
             {
-                var shadow = NewSprite("Shadow", ArtImporter.ImportSingle($"{EnvironmentArt}/{name}_sombra.png"), -50);
+                var shadow = NewSprite("Shadow", ArtImporter.ImportSingle($"{spec.Art}/{name}_sombra.png"), -50);
                 shadow.transform.SetParent(root.transform, false);
                 shadow.transform.localPosition = new Vector3(spec.Shadow.x, spec.Shadow.y - spec.SortLine) / Ppu;
             }
@@ -246,9 +253,9 @@ namespace EnchantedVale.EditorTools
                 light.falloffIntensity = 0.5f;
                 SetReferences(light.gameObject.AddComponent<NightGlow>(), ("lamp", light));
             }
-            if (name == "casa")
+            if (spec.WindowGlow)
             {
-                var glow = NewSprite("Window Glow", ArtImporter.ImportSingle(EnvironmentArt + "/casa_janela_acesa.png", 0.5f, spec.SortLine), 1);
+                var glow = NewSprite("Window Glow", ArtImporter.ImportSingle($"{spec.Art}/{name}_janela_acesa.png", 0.5f, spec.SortLine), 1);
                 glow.sharedMaterial = unlit;
                 glow.transform.SetParent(root.transform, false);
                 SetReferences(glow.gameObject.AddComponent<NightGlow>(), ("sprite", glow));
@@ -299,7 +306,9 @@ namespace EnchantedVale.EditorTools
         }
 
         // ------------------------------------------------------------ apoio
-        static Vector3 ToWorld(float px, float pyFromTop, float z = 0f) => new(px / Ppu, (layout.height - pyFromTop) / Ppu, z);
+        static Vector3 ToWorld(float px, float pyFromTop, float z = 0f) => new(origin.x + px / Ppu, origin.y + (layout.height - pyFromTop) / Ppu, z);
+
+        static Layout LoadLayout(string path) => JsonUtility.FromJson<Layout>(File.ReadAllText(path));
 
         static SpriteRenderer NewSprite(string name, Sprite sprite, int order)
         {
