@@ -128,8 +128,10 @@ def leviata(n=20):
 COURO = {"fogo": ("#8a3a34", "#5a2028", "#34121e", "#c9803e"), "agua": ("#3f7f96", "#265a7a", "#163654", "#d8c890")}
 
 
-def livro(t, x, y, aberto, i, cor):
-    """Brasas: capa queimada, cantos de ferro e fogo nas folhas. Marés: capa de escamas, fecho de concha e água nas folhas."""
+def livro(t, x, y, aberto, i, cor, livre=1.0):
+    """Brasas: capa queimada, cantos de ferro e fogo nas folhas. Marés: capa de escamas, fecho de concha e água nas folhas.
+
+    livre: quanto o fogo e a água podem subir sem tapar o rosto."""
     CAPA, FOLHA = [c(z) for z in COURO[cor]], [c(z) for z in (("#f0d9b0", "#c9a274", "#8a5f48") if cor == "fogo" else ("#eef4e4", "#bcd4cc", "#7fa2a8"))]; w = int(3 + 8 * aberto); r = random.Random(3); borda = [r.randrange(3) for _ in range(24)]
     for s in (-1, 1):
         for q in range(w + 1):                                          # capa, um pouco maior que as folhas
@@ -149,19 +151,19 @@ def livro(t, x, y, aberto, i, cor):
         return
     if cor == "fogo":                                                   # línguas de fogo que saem das páginas
         for q, h in ((-6, 6), (-3, 10), (0, 7), (3, 12), (6, 7)):
-            h = int(h + 2.5 * math.sin(i * 1.7 + q)); d = math.sin(i * 1.3 + q * .7) * 1.6
+            h = max(2, int((h + 2.5 * math.sin(i * 1.7 + q)) * livre)); d = math.sin(i * 1.3 + q * .7) * 1.6
             for j in range(h):
                 f = j / h; a = x + q + d * f * f; z = y - 7 - abs(q) * .4 - j
                 b.ponto(t, a, z, FOGO[6 if f < .2 else 5 if f < .42 else 4 if f < .66 else 3 if f < .85 else 2]); b.ponto(t, a + 1, z, FOGO[4 if f < .4 else 3]) if f < .6 else None
         for q in range(3):
-            f = ((i + q * 2.7) % 8) / 8; b.ponto(t, x + math.sin(q * 2.4 + f * 5) * 8, y - 14 - f * 16, FOGO[5 if f < .5 else 3])
+            f = ((i + q * 2.7) % 8) / 8; b.ponto(t, x + (math.sin(q * 2.4 + f * 5) * 8 if livre == 1 else (-1) ** q * (11 + 3 * f)), y - 14 * livre - f * 16, FOGO[5 if f < .5 else 3])
     else:                                                               # a água ergue-se em onda, com bolhas
         for q in range(-8, 9):
-            h = 3.5 + 2.6 * math.sin(q * .55 + i * TAU / 8) + (2 if abs(q) < 4 else 0)
+            h = (3.5 + 2.6 * math.sin(q * .55 + i * TAU / 8) + (2 if abs(q) < 4 else 0)) * max(.45, livre)
             for j in range(int(h)):
                 b.ponto(t, x + q, y - 6 - abs(q) * .4 - j, AGUA[5 if j >= int(h) - 1 else 3 if j > h * .4 else 2])
         for q in range(3):
-            f = ((i + q * 2.7) % 8) / 8; a, z = x + math.sin(q * 2.2 + f * 4) * 7, y - 13 - f * 15
+            f = ((i + q * 2.7) % 8) / 8; a, z = x + (math.sin(q * 2.2 + f * 4) * 7 if livre == 1 else (-1) ** q * (12 + 2 * f) - 1), y - 13 * livre - f * 15
             for u, v in ((1, 0), (0, 1), (2, 1), (1, 2)):
                 b.ponto(t, a + u, z + v, AGUA[4])
             b.ponto(t, a, z, AGUA[6]) if f < .6 else None
@@ -220,8 +222,10 @@ def grimorio(frente, sent, i, tipo, cor):
         q = (-50 + 62 * s, 14 + 2 * k2, 1.5 * s, -2 * k2, 0, 3 + 2 * k2, 0, 0, 13 - 2 * k2, -3 + 3 * s)
     else:
         q = (BRASAS if cor == "fogo" else MARES)[tipo][i]
-    ang, alc, av, incl, ag, pulo, tor, passo, lf, lv = q; r = math.radians(frente); cx, sy = math.cos(r), math.sin(r); p = g.Pose(frente + tor * 45 * sent, cx * av, sy * av * .5, cx * incl, ag, pulo, passo); lx = p.meio[0] + cx * lf; ly = p.meio[1] - (4 if lv < -14 else 1) + lv + (sy * 5 if abs(cx) > .3 else 6 if sy > 0 else -12)
-    im = g.camada(lambda t: livro(t, lx, ly, min(1, .45 + i * .28) if tipo == 0 and i < 6 else 1, i, cor)); at = p.atras; mao = p.mao(frente + ang * sent, alc); alto = lv < -14; outra = p.mao(-90, 14, True) if alto else (lx - cx * 7 + (7 if abs(cx) < .3 else 0), ly + 6); br = [(p.outro, outra), (p.ombro, mao)]; fr, tr = [im], []
+    ang, alc, av, incl, ag, pulo, tor, passo, lf, lv = q; r = math.radians(frente); cx, sy = math.cos(r), math.sin(r); p = g.Pose(frente + tor * 45 * sent, cx * av, sy * av * .5, cx * incl, ag, pulo, passo); lx = p.meio[0] + cx * lf; ly = p.meio[1] - (4 if lv < -14 else 1) + lv + (sy * 5 if abs(cx) > .3 else 9 if sy > 0 else -12)
+    ly -= 9 if lv < -14 and sy > .9 else 0                             # de frente, o livro erguido passa por cima do cabelo
+    ly = max(ly, 34)                                                   # o fogo das páginas cabe no quadro
+    im = g.camada(lambda t: livro(t, lx, ly, min(1, .45 + i * .28) if tipo == 0 and i < 6 else 1, i, cor, 1 if lv < -14 else {"south": .3, "south-east": .6}.get(p.nome, 1))); at = p.atras; mao = p.mao(frente + ang * sent, alc); alto = lv < -14; outra = p.mao(-90, 14, True) if alto else (lx - cx * 7 + (7 if abs(cx) < .3 else 0), ly + 6); br = [(p.outro, outra), (p.ombro, mao)]; fr, tr = [im], []
     if at:
         fr, tr = tr, fr
     t = g.montar(p, fr, tr, () if at else br, br if at else ()); energia(t, mao, i, tipo, cor, frente, sent); t.putalpha(t.getchannel("A").point(lambda a: 255 if a > 127 else 0)); return t

@@ -129,7 +129,7 @@ def main():
         olhos = rosto.folha_olhos(base, guia, iris); d = pasta("Characters", "Hero")
         olhos.save(f"{d}/{n}.png"); rosto.piscar(olhos, guia).save(f"{d}/{n}_piscar.png")
         corpo, manga = heroina.corpo_do(n, iris); acoes.folha(corpo, manga).save(f"{d}/{n}_acoes.png")
-        for arma, folha in golpes.folhas(corpo, manga, Image.open(f"{d}/{n}.png").convert("RGBA")).items():
+        for arma, folha in golpes.folhas(corpo, manga).items():
             folha.save(f"{d}/{n}_{arma}.png")
     for arma in ("flecha", "virote", "faca"):
         for k in range(16):
