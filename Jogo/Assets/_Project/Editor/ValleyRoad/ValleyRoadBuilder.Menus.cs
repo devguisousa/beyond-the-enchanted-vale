@@ -18,10 +18,24 @@ namespace EnchantedVale.EditorTools
         const string MenuUi = Root + "/UI/Menu";
         const string MenuScenePath = Root + "/Scenes/MainMenu.unity";
 
+        static HeroAppearance Appearance(string id, string displayName, bool feminine, string picture, string sheet, string setName)
+        {
+            var asset = LoadOrCreate<HeroAppearance>($"{Root}/ScriptableObjects/Characters/Appearances/{id}.asset");
+            var data = new SerializedObject(asset);
+            data.FindProperty("id").stringValue = id;
+            data.FindProperty("displayName").stringValue = displayName;
+            data.FindProperty("feminine").boolValue = feminine;
+            data.FindProperty("picture").objectReferenceValue = ArtImporter.ImportSingle($"{Root}/Art/UI/escolha_{picture}.png");
+            data.FindProperty("spriteSet").objectReferenceValue = SpriteSet(HeroArt, sheet, setName, 1.25f, 2.05f, out _);
+            SetArray(data.FindProperty("actionFrames"), CharacterSheet($"{HeroArt}/{sheet}_acoes.png").ToArray<Object>());
+            data.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(asset);
+            return asset;
+        }
+
         static void SetHeroActions(HeroActions actions, CharacterView view)
         {
-            const int cell = 80, feetFromTop = 65;
-            var frames = ArtImporter.ImportSheet(HeroArt + "/heroi_acoes.png", cell, new Vector2(0.5f, (cell - feetFromTop) / (float)cell));
+            var frames = CharacterSheet(HeroArt + "/heroi_acoes.png");
             var data = new SerializedObject(actions);
             data.FindProperty("view").objectReferenceValue = view;
             SetArray(data.FindProperty("frames"), frames.ToArray<Object>());
@@ -34,6 +48,7 @@ namespace EnchantedVale.EditorTools
             var data = new SerializedObject(catalog);
             SetArray(data.FindProperty("items"), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem());
             SetArray(data.FindProperty("crops"), Carrots(), Kales());
+            SetArray(data.FindProperty("appearances"), Appearance("man", "Homem", false, "homem", "heroi", "HeroSprites"), Appearance("woman", "Mulher", true, "mulher", "heroina", "HeroineSprites"));
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(catalog);
 
@@ -58,7 +73,8 @@ namespace EnchantedVale.EditorTools
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = Color.black;
             go.AddComponent<AudioListener>();
-            NewDocument("Main Menu", MenuUi + "/MainMenu.uxml", 0).gameObject.AddComponent<MainMenu>();
+            SetReferences(NewDocument("Main Menu", MenuUi + "/MainMenu.uxml", 0).gameObject.AddComponent<MainMenu>(),
+                ("catalog", AssetDatabase.LoadAssetAtPath<GameCatalog>(Root + "/ScriptableObjects/GameCatalog.asset")));
             EditorSceneManager.SaveScene(scene, MenuScenePath);
         }
 

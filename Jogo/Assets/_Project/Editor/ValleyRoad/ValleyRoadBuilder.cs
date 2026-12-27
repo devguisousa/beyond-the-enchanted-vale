@@ -105,7 +105,7 @@ namespace EnchantedVale.EditorTools
             var fader = BuildHud(hero, time);
             var garden = BuildGarden(time);
             BuildPauseMenu(hero);
-            BuildSleepDoor(time, fader, BuildSaves(hero, time, garden));
+            BuildInterior(hero, time, fader, BuildSaves(hero, time, garden));
             ConnectDialogues(BuildDialogueBox());
             BuildBounds();
             BuildAmbientLight(time);
@@ -168,7 +168,10 @@ namespace EnchantedVale.EditorTools
             var follow = go.AddComponent<CameraFollow>();
             var data = new SerializedObject(follow);
             data.FindProperty("target").objectReferenceValue = hero;
-            data.FindProperty("mapArea").rectValue = new Rect(0f, 0f, layout.width / Ppu, layout.height / Ppu);
+            var areas = data.FindProperty("areas");
+            areas.arraySize = 2;
+            areas.GetArrayElementAtIndex(0).rectValue = new Rect(0f, 0f, layout.width / Ppu, layout.height / Ppu);
+            areas.GetArrayElementAtIndex(1).rectValue = new Rect(RoomOrigin, RoomSize / Ppu);
             data.FindProperty("halfView").vector2Value = new Vector2(ViewWidth, ViewHeight) / Ppu / 2f;
             data.ApplyModifiedPropertiesWithoutUndo();
         }
@@ -296,7 +299,7 @@ namespace EnchantedVale.EditorTools
         }
 
         // ------------------------------------------------------------ apoio
-        static Vector3 ToWorld(float px, float pyFromTop) => new(px / Ppu, (layout.height - pyFromTop) / Ppu, 0f);
+        static Vector3 ToWorld(float px, float pyFromTop, float z = 0f) => new(px / Ppu, (layout.height - pyFromTop) / Ppu, z);
 
         static SpriteRenderer NewSprite(string name, Sprite sprite, int order)
         {

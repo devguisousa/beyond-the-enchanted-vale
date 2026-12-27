@@ -19,8 +19,11 @@ AGUA = [c("#a5cdc9"), c("#5b8b9b"), c("#dff2ee")]
 PERNAS = 38                                    # linha em que o casaco termina e as pernas começam
 
 
-def rot(nome):
+def rot_heroi(nome):
     return Image.open(f"{m.ORI}/heroi/rotations/{nome}.png").convert("RGBA")
+
+
+rot = rot_heroi                                # folha() troca pela versão pedida
 
 
 def agachar(im, k, inclina=0):
@@ -135,8 +138,11 @@ def plantar(nome, i):
     return q
 
 
-def folha():
-    """10 linhas: regar e plantar, cada um em 5 direções."""
+def folha(fonte=rot_heroi, manga=None):
+    """10 linhas: regar e plantar, cada um em 5 direções. fonte devolve o sprite parado de cada direção."""
+    global rot
+    rot, original = fonte, list(MANGA)
+    MANGA[:] = manga or original
     f = Image.new("RGBA", (m.Q * 8, m.Q * 10), (0, 0, 0, 0))
     for a, acao in enumerate((regar, plantar)):
         for d, nome in enumerate(m.DIRECOES):
@@ -144,6 +150,7 @@ def folha():
                 q = acao(nome, i)
                 q.putalpha(q.getchannel("A").point(lambda v: 255 if v > 127 else 0))
                 f.paste(q, (i * m.Q, (a * 5 + d) * m.Q))
+    rot, MANGA[:] = rot_heroi, original
     return f
 
 

@@ -54,6 +54,11 @@ namespace EnchantedVale.Tests
             Assert.AreEqual("Antigo", SaveFile.Read().heroName);
         }
 
+        [TestCase(false, "Você está parado, Ana.")]
+        [TestCase(true, "Você está parada, Ana.")]
+        public void TextoSeAdaptaAoProtagonista(bool feminine, string expected) =>
+            Assert.AreEqual(expected, Dialogue.TextTokens.Fill("Você está parad{o|a}, {nome}.", "Ana", feminine));
+
         [TestCase("  Ana  ", "Ana")]
         [TestCase("", GameSession.DefaultName)]
         [TestCase(null, GameSession.DefaultName)]

@@ -50,7 +50,7 @@ PlayerInventory -> Inventory (regra) -> Hud
 ## Menus e salvamento
 ```
 MainMenu -> GameSession (nome ou jogo salvo) -> cena ValleyRoad -> SaveManager.Apply
-SleepDoor -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
+Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 ```
 - `SaveData` guarda só ids e números. `GameCatalog` encontra o item ou a planta pelo id.
 - `SaveFile` grava em arquivo temporário antes de trocar e mantém a versão anterior. Se o arquivo estiver danificado, usa a cópia.
@@ -60,9 +60,19 @@ SleepDoor -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - `GameSettings` guarda preferências do jogador fora do jogo salvo.
 - `HeroActions` toca plantar e regar. O efeito acontece no meio do gesto, ou na hora se a animação estiver desligada.
 
+## Protagonista e textos
+- `HeroAppearance` reúne quadros, ações e retrato de cada versão. Todas seguem a mesma ordem de quadros, então o resto do jogo não muda.
+- Nova aparência: criar o arquivo e incluir no `GameCatalog`. O menu mostra sozinho.
+- `TextTokens`: `{nome}` vira o nome, e `{o|a}` escolhe a forma masculina ou feminina.
+
+## Interior da casa
+- Fica na mesma cena do vale, em x = 100. Horta, relógio e NPCs continuam ativos lá fora.
+- `Doorway` leva o herói de um ponto a outro. `CameraFollow` usa a área que contém o herói.
+
 ## Testes
 - Usam `SaveFile.FolderOverride` e devolvem as preferências ao fim, para não tocar no jogo de quem testa.
 - O teste de clique do mouse só roda com o editor aberto.
+- Em máquina sem placa de vídeo (llvmpipe), as luzes pontuais mostram falhas pretas. É do desenho por software, não do jogo.
 
 ## Mapa
 ```

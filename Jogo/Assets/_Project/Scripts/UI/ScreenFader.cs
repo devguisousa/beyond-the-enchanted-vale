@@ -9,8 +9,6 @@ namespace EnchantedVale.UI
     [RequireComponent(typeof(UIDocument))]
     public sealed class ScreenFader : MonoBehaviour
     {
-        [SerializeField] float seconds = 0.6f;
-        [SerializeField] float darkSeconds = 1.3f;
 
         VisualElement cover;
         Label message;
@@ -23,19 +21,21 @@ namespace EnchantedVale.UI
         }
 
         /// <param name="whileDark">Roda com a tela escura e devolve o texto a mostrar.</param>
-        public void FadeThrough(Func<string> whileDark, Action done) => StartCoroutine(Run(whileDark, done));
+        /// <param name="quick">Troca de lugar; sem ser rápida, dá tempo de ler o texto.</param>
+        public void FadeThrough(Func<string> whileDark, Action done, bool quick = false) =>
+            StartCoroutine(Run(whileDark, done, quick ? 0.2f : 0.6f, quick ? 0.1f : 1.3f));
 
-        IEnumerator Run(Func<string> whileDark, Action done)
+        IEnumerator Run(Func<string> whileDark, Action done, float seconds, float darkSeconds)
         {
             message.text = string.Empty;
-            yield return FadeTo(1f);
+            yield return FadeTo(1f, seconds);
             message.text = whileDark();
             yield return new WaitForSeconds(darkSeconds);
-            yield return FadeTo(0f);
+            yield return FadeTo(0f, seconds);
             done?.Invoke();
         }
 
-        IEnumerator FadeTo(float target)
+        IEnumerator FadeTo(float target, float seconds)
         {
             float value = 1f - target;
             while (!Mathf.Approximately(value, target))

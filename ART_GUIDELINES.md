@@ -1,6 +1,6 @@
 # Guia de arte
 
-Itens marcados com **(proposta)** ainda aguardam aprovação. O restante segue as decisões 002, 003 e 012 a 015 de `DECISIONS.md`.
+Itens marcados com **(proposta)** ainda aguardam aprovação. O restante segue as decisões 002, 003, 012 a 015 e 026 de `DECISIONS.md`.
 
 ## Referências
 | Referência | O que usamos |
@@ -11,6 +11,13 @@ Itens marcados com **(proposta)** ainda aguardam aprovação. O restante segue a
 
 São referências de linguagem visual. Não copiar personagens, cenários nem elementos. Não enviar essas imagens a serviços externos sem autorização.
 
+## Unidade visual
+A referência de estilo do jogo inteiro é o lado de fora da casa (`Arte/pixellab/png/casa.png` e `cena_dia.png`).
+- **Interiores e construções novas:** partir dos recortes da casa (tábuas, vigas, pedras, janelas, porta, hera), sem redimensionar. Modelo em `Arte/pixellab/interior.py`.
+- **Personagens novos:** gerar no PixelLab ou partir de quadros já aprovados. Não desenhar do zero por código.
+- **Evitar:** superfícies lisas, linhas retas perfeitas, degradê suave e objetos sem desgaste.
+- **Conferir** ao lado da casa e do herói antes de mostrar.
+
 ## Escala
 | Item | Valor |
 |---|---|
@@ -18,7 +25,7 @@ São referências de linguagem visual. Não copiar personagens, cenários nem el
 | Tile e Pixels Per Unit | 32 px, PPU 32 **(proposta)** |
 | Adulto | 48 px de altura. Os sprites do PixelLab medem 49 a 50 px com o contorno |
 | Proporção do adulto | cerca de 3 cabeças |
-| Criança | 36 px **(proposta)** |
+| Criança | 40 px com o contorno |
 | Quadro de personagem na folha | 80×80 px, pés na linha 65, centro na coluna 40 **(proposta)** |
 | Casa pequena | cerca de 220×210 px, porta com altura maior que a de um adulto |
 
@@ -72,4 +79,6 @@ Ainda não definidos.
 - Aprovados: herói, Morgana, casa, árvores, objetos e chão em `Arte/pixellab/png/`.
 - Aprovados, feitos por código em `Arte/pixellab/pecas.py`: portão, placa, pedras antigas, arbustos e pedras.
 - Aprovados: canteiros, plantas e ícones, em `Arte/pixellab/horta.py`.
-- Aguardando aprovação: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.
+- Aprovados: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.
+- Aprovados: Lina (`lina.py`) e interior da casa (`interior.py`).
+- Em uso, sem ressalvas até agora: protagonista mulher (`heroina.py`). A Lina mede 40 px com o contorno.

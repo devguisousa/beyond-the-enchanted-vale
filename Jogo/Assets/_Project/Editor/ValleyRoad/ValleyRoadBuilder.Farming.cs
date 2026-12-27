@@ -35,17 +35,6 @@ namespace EnchantedVale.EditorTools
             return go.AddComponent<ScreenFader>();
         }
 
-        static void BuildSleepDoor(GameTime time, ScreenFader fader, SaveManager saves)
-        {
-            var house = layout.objects.First(o => o.name == "casa");
-            var go = new GameObject("House Door");
-            go.transform.position = ToWorld(house.x, house.baseY - 4);
-            var area = go.AddComponent<BoxCollider2D>();
-            area.isTrigger = true;
-            area.size = new Vector2(34f, 22f) / Ppu;
-            SetReferences(go.AddComponent<SleepDoor>(), ("time", time), ("fader", fader), ("saves", saves), ("prompt", AddPrompt(go, 74f)));
-        }
-
         static Garden BuildGarden(GameTime time)
         {
             var parent = new GameObject("Garden");

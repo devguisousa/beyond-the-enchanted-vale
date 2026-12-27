@@ -23,6 +23,8 @@ namespace EnchantedVale.Player
 
         PlayerController player;
 
+        public void SetFrames(Sprite[] value) => frames = value;
+
         void Awake() => player = GetComponent<PlayerController>();
 
         /// <summary>Com as animações desligadas nas configurações, o efeito é imediato.</summary>

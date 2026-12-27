@@ -10,7 +10,9 @@
             <ui:Button name="quit" text="Sair" class="menu-button" />
         </ui:VisualElement>
         <ui:VisualElement name="naming" class="panel">
-            <ui:Label text="Como você se chama?" class="panel-title" />
+            <ui:Label text="Quem é você?" class="panel-title" />
+            <ui:VisualElement name="appearance-row" />
+            <ui:Label name="name-label" text="Nome" />
             <ui:TextField name="hero-name" />
             <ui:Label name="overwrite-warning" text="Seu jogo salvo só será substituído quando você dormir no jogo novo." />
             <ui:Button name="start" text="Começar" class="menu-button" />

@@ -1,3 +1,4 @@
+using EnchantedVale.Player;
 using EnchantedVale.Saving;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -11,12 +12,15 @@ namespace EnchantedVale.Menu
     {
         const string GameScene = "ValleyRoad";
 
-        VisualElement home, naming;
+        [SerializeField] GameCatalog catalog;
+
+        VisualElement home, naming, title;
         Button resume, start;
         TextField heroName;
         Label warning;
         OptionsPanel options;
         SaveData saved;
+        HeroAppearance chosen;
 
         void Start()
         {
@@ -24,6 +28,7 @@ namespace EnchantedVale.Menu
             var root = GetComponent<UIDocument>().rootVisualElement;
             home = root.Q("home");
             naming = root.Q("naming");
+            title = root.Q("title");
             resume = root.Q<Button>("continue");
             start = root.Q<Button>("start");
             heroName = root.Q<TextField>("hero-name");
@@ -34,6 +39,24 @@ namespace EnchantedVale.Menu
             resume.SetEnabled(saved != null);
             resume.text = saved == null ? "Continuar" : $"Continuar: {GameSession.CleanName(saved.heroName)}, dia {saved.day}";
             resume.clicked += () => { GameSession.Continue(saved); SceneManager.LoadScene(GameScene); };
+
+            var choices = root.Q("appearance-row");
+            foreach (var appearance in catalog.Appearances)
+            {
+                var button = new Button { name = "appearance-" + appearance.Id, text = appearance.DisplayName };
+                button.AddToClassList("appearance");
+                var picture = new VisualElement { pickingMode = PickingMode.Ignore };
+                picture.AddToClassList("appearance-picture");
+                picture.style.backgroundImage = new StyleBackground(appearance.Picture);
+                button.Add(picture);
+                button.clicked += () =>
+                {
+                    Choose(choices, button, appearance);
+                    heroName.Focus(); // para digitar o nome sem precisar clicar no campo
+                };
+                choices.Add(button);
+                if (chosen == null) Choose(choices, button, appearance);
+            }
 
             heroName.maxLength = GameSession.MaxNameLength;
             warning.style.display = saved == null ? DisplayStyle.None : DisplayStyle.Flex;
@@ -51,14 +74,22 @@ namespace EnchantedVale.Menu
 
         void StartNew()
         {
-            GameSession.StartNew(heroName.value);
+            GameSession.StartNew(heroName.value, chosen.Id);
             SceneManager.LoadScene(GameScene);
+        }
+
+        void Choose(VisualElement row, Button button, HeroAppearance appearance)
+        {
+            chosen = appearance;
+            foreach (var other in row.Children()) other.EnableInClassList("chosen", other == button);
         }
 
         void Show(VisualElement panel)
         {
             home.style.display = panel == home ? DisplayStyle.Flex : DisplayStyle.None;
             naming.style.display = panel == naming ? DisplayStyle.Flex : DisplayStyle.None;
+            // a escolha do protagonista precisa da altura toda
+            title.style.display = panel == naming ? DisplayStyle.None : DisplayStyle.Flex;
             if (panel == home) (saved != null ? resume : home.Q<Button>("new-game")).Focus();
         }
     }

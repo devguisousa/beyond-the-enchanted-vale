@@ -4,6 +4,11 @@
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.
+- Roteiro geral guardado em `ROTEIRO.md`, com as diferenças em relação às decisões aprovadas listadas no `GDD.md`.
+- Interior da casa e Lina refeitos no mesmo estilo do lado de fora.
+- Interior da casa, com camas, fogão a lenha e lembranças da família. Dormir passa a ser na cama.
+- Lina, a irmã do protagonista, com primeira conversa.
+- Escolha entre protagonista homem e mulher. Os textos se adaptam.
 - Menu inicial com Novo jogo, Continuar, Configurações e nome do protagonista.
 - Jogo salvo ao dormir, com cópia de segurança do salvamento anterior.
 - Animações de plantar e regar, que podem ser desligadas nas configurações.

@@ -27,3 +27,7 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 021 | 2026-12-27 | Tempo e horta | Dia de 16 minutos que vira às 6h, noite acordado sem castigo, planta sem água não cresce nem morre, colheita de 2 unidades e 1 semente | Rever a semente devolvida quando houver loja. |
 | 022 | 2026-12-27 | Salvamento e menu | O jogo salva ao dormir. Menu com Novo jogo, Continuar e nome do protagonista | Sair sem dormir perde o dia. |
 | 023 | 2026-12-27 | Animações de trabalho | Plantar e regar têm animação, que pode ser desligada nas configurações | Feitas por código. Podem ser trocadas por versões do PixelLab. |
+| 024 | 2026-12-27 | Irmã | Curiosa, falante, valente e teimosa | Mistura das opções A e C apresentadas. O nome Lina ainda é proposta. |
+| 025 | 2026-12-27 | Protagonista | O jogador escolhe entre homem e mulher | Textos usam `{o\|a}`. Todo novo gesto do herói precisa das duas versões. |
+| 026 | 2026-12-27 | Unidade visual | O jogo inteiro segue o estilo do lado de fora da casa, inclusive interiores e personagens | Interior e Lina refeitos com as texturas e os quadros aprovados. Regras em `ART_GUIDELINES.md`. |
+| 027 | 2026-12-27 | Casa e irmã | Visual novo do interior da casa e da irmã aprovado | Nome Lina e falas continuam como proposta. |

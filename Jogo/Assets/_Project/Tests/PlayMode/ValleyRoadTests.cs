@@ -150,6 +150,61 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(1f, image.color.a, 0.01f);
         }
 
+        /// <summary>Ponto do interior da casa, em pixels da sala.</summary>
+        IEnumerator PlaceInRoom(float x, float yFromTop) => Place(100f + x / 32f, MapHeight - (288f - yFromTop) / 32f);
+
+        IEnumerator Face(Key key)
+        {
+            Hold(key);
+            yield return null;
+            yield return null;
+            Hold();
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        IEnumerator WaitUntilFree()
+        {
+            float limit = Time.time + 5f;
+            while (!player.CanAct && Time.time < limit) yield return null;
+            Assert.IsTrue(player.CanAct);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator EntraESaiDeCasa()
+        {
+            yield return Place(12f, 20.2f);
+            yield return Face(Key.W);
+            Assert.AreEqual("Entrar", player.GetComponent<PlayerInteractor>().Hint);
+            yield return Tap(Key.E);
+            yield return WaitUntilFree();
+            Assert.Greater(player.transform.position.x, 100f);
+            Assert.AreEqual(106.5f, Camera.main.transform.position.x, 0.05f, "a câmera deveria centrar a sala");
+
+            yield return Face(Key.S);
+            Assert.AreEqual("Sair", player.GetComponent<PlayerInteractor>().Hint);
+            yield return Tap(Key.E);
+            yield return WaitUntilFree();
+            Assert.Less(player.transform.position.x, 20f);
+            Assert.AreEqual(FacingView.South, view.Facing.View);
+        }
+
+        [UnityTest]
+        public IEnumerator LinaChamaPeloNome()
+        {
+            GameSession.StartNew("Ana", "woman");
+            yield return LoadValley();
+            Assert.AreEqual("woman", player.Appearance.Id);
+            StringAssert.StartsWith("heroina_", player.GetComponent<SpriteRenderer>().sprite.name);
+            var lina = GameObject.Find("Lina").transform;
+            yield return Place(lina.position.x + 0.8f, MapHeight - lina.position.y);
+            yield return Face(Key.A);
+            yield return Tap(Key.E);
+            var box = UnityEngine.Object.FindFirstObjectByType<DialogueBox>();
+            Assert.IsTrue(box.IsOpen);
+            StringAssert.StartsWith("Ana!", box.Session.Line);
+        }
+
         /// <summary>Leva o herói a um ponto do mapa, em tiles a partir do alto à esquerda.</summary>
         IEnumerator Place(float x, float yFromTop)
         {
@@ -193,7 +248,7 @@ namespace EnchantedVale.Tests
         [UnityTest]
         public IEnumerator MorganaPasseia()
         {
-            var morgana = UnityEngine.Object.FindFirstObjectByType<NpcController>();
+            var morgana = GameObject.Find("Morgana").GetComponent<NpcController>();
             Vector2 start = morgana.transform.position;
             yield return new WaitForSeconds(1f);
             Assert.Greater(Vector2.Distance(start, morgana.transform.position), 0.6f);
@@ -202,10 +257,18 @@ namespace EnchantedVale.Tests
 
         IEnumerator WalkToMorgana()
         {
-            var morgana = UnityEngine.Object.FindFirstObjectByType<NpcController>().transform;
-            Hold(Key.D, Key.LeftShift);
-            float limit = Time.time + 6f;
-            while (Vector2.Distance(player.transform.position, morgana.position) > 1.15f && Time.time < limit) yield return null;
+            var morgana = GameObject.Find("Morgana").GetComponent<NpcController>().transform;
+            // começa na estrada, na altura dela, para não depender de onde ela está na rota
+            yield return Place(morgana.position.x - 4f, MapHeight - morgana.position.y);
+            // corrige o rumo a cada quadro: em um engasgo, o herói pode passar dela
+            float limit = Time.time + 9f;
+            while (Vector2.Distance(player.transform.position, morgana.position) > 1.15f && Time.time < limit)
+            {
+                float side = morgana.position.x - player.transform.position.x;
+                if (Mathf.Abs(side) > 3f) Hold(side > 0f ? Key.D : Key.A, Key.LeftShift);
+                else Hold(side > 0f ? Key.D : Key.A);
+                yield return null;
+            }
             Hold();
             yield return new WaitForSeconds(0.3f);
             Assert.AreEqual(Gait.Idle, morgana.GetComponent<CharacterView>().Gait, "ela deveria parar perto do herói");
@@ -234,7 +297,7 @@ namespace EnchantedVale.Tests
             for (int day = 2; day <= 4; day++)
             {
                 if (day > 2) yield return Tap(Key.E);
-                yield return SleepAtTheDoor();
+                yield return SleepInBed();
                 Assert.AreEqual(day, time.Clock.Day);
                 yield return StandAtFirstPlot();
             }
@@ -253,7 +316,7 @@ namespace EnchantedVale.Tests
         {
             yield return PlantAndWater(1);
             player.Story.Add("MorganaFirstMeeting");
-            yield return SleepAtTheDoor();
+            yield return SleepInBed();
             var saved = SaveFile.Read();
             Assert.IsNotNull(saved, "dormir deveria salvar");
 
@@ -266,7 +329,7 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(1, plot.GrownDays);
             Assert.AreEqual(8, player.Inventory.Items[1].Count);
             Assert.IsTrue(player.Story.Has("MorganaFirstMeeting"));
-            Assert.AreEqual(12f, player.transform.position.x, 0.1f);
+            Assert.AreEqual(100f + 76f / 32f, player.transform.position.x, 0.2f, "deveria acordar em casa");
         }
 
         [UnityTest]
@@ -308,10 +371,16 @@ namespace EnchantedVale.Tests
             var root = menu.GetComponent<UIDocument>().rootVisualElement;
             Assert.IsFalse(root.Q<Button>("continue").enabledSelf, "sem jogo salvo, não há o que continuar");
             Press(menu, "new-game");
-            root.Q<TextField>("hero-name").value = "Ana";
+            Press(menu, "appearance-woman");
+            yield return null;
+            var nameField = root.Q<TextField>("hero-name");
+            var focused = root.focusController.focusedElement as VisualElement;
+            Assert.IsTrue(focused != null && (focused == nameField || nameField.Contains(focused)), "deveria dar para digitar o nome logo depois da escolha");
+            nameField.value = "Ana";
             Press(menu, "start");
             yield return null;
             yield return null;
+            Assert.AreEqual("woman", UnityEngine.Object.FindFirstObjectByType<PlayerController>().Appearance.Id);
             Assert.AreEqual("Ana", UnityEngine.Object.FindFirstObjectByType<PlayerController>().HeroName);
         }
 
@@ -426,9 +495,10 @@ namespace EnchantedVale.Tests
             }
         }
 
-        IEnumerator SleepAtTheDoor()
+        IEnumerator SleepInBed()
         {
-            yield return Place(12f, 20.2f);
+            yield return PlaceInRoom(76, 130);
+            yield return Face(Key.A);
             Assert.AreEqual("Dormir até amanhecer", player.GetComponent<PlayerInteractor>().Hint);
             yield return Tap(Key.E);
             float limit = Time.time + 5f;
@@ -475,6 +545,19 @@ namespace EnchantedVale.Tests
             clock.SetHour(20f);
             yield return null;
             yield return Shot(folder, "porta");
+            yield return PlaceInRoom(208, 236);
+            yield return Face(Key.W);
+            yield return Shot(folder, "interior_noite");
+            clock.SetHour(9f);
+            yield return null;
+            yield return Shot(folder, "interior_dia");
+            var lina = GameObject.Find("Lina").transform;
+            yield return Place(lina.position.x + 0.8f, MapHeight - lina.position.y);
+            yield return Face(Key.A);
+            yield return Tap(Key.E);
+            yield return Tap(Key.E);
+            yield return Shot(folder, "lina");
+            for (int i = 0; i < 20 && !player.CanAct; i++) yield return Tap(Key.E);
             clock.SetHour(9f);
             yield return Tap(Key.Tab);
             yield return Shot(folder, "inventario");
@@ -518,11 +601,19 @@ namespace EnchantedVale.Tests
             var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
             yield return Shot(folder, "menu");
             Press(menu, "new-game");
+            Press(menu, "appearance-woman");
             menu.GetComponent<UIDocument>().rootVisualElement.Q<TextField>("hero-name").value = "Ana";
             yield return Shot(folder, "nome");
             Press(menu, "naming-back");
             Press(menu, "settings");
             yield return Shot(folder, "configuracoes");
+
+            GameSession.StartNew("Ana", "woman");
+            yield return LoadValley();
+            yield return WalkToMorgana();
+            yield return Tap(Key.E);
+            yield return Tap(Key.E);
+            yield return Shot(folder, "heroina_morgana");
         }
 
         void Hold(params Key[] keys) => InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));

@@ -25,7 +25,7 @@ namespace EnchantedVale.Dialogue
         {
             IsOpen = true;
             player.Lock(Position);
-            box.Open(dialogue, player.Story.Has(dialogue.Id), player.HeroName, Position, () =>
+            box.Open(dialogue, player.Story.Has(dialogue.Id), player, Position, () =>
             {
                 IsOpen = false;
                 player.Story.Add(dialogue.Id);

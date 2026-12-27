@@ -6,8 +6,8 @@ using UnityEngine;
 
 namespace EnchantedVale.World
 {
-    /// <summary>Porta da casa. Por enquanto só serve para dormir; o interior vem depois.</summary>
-    public sealed class SleepDoor : MonoBehaviour, IInteractable
+    /// <summary>Dormir leva à manhã seguinte e salva o jogo.</summary>
+    public sealed class Bed : MonoBehaviour, IInteractable
     {
         [SerializeField] GameTime time;
         [SerializeField] ScreenFader fader;

@@ -28,6 +28,7 @@ namespace EnchantedVale.Characters
         }
 
         public void ClearOverride() => overridden = false;
+        public void SetSpriteSet(CharacterSpriteSet set) => spriteSet = set;
 
         /// <param name="look">Direção do olhar; zero mantém a atual.</param>
         public void Tick(Vector2 velocity, Vector2 look, float deltaTime)

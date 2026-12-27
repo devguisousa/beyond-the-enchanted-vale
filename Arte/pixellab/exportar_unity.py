@@ -12,7 +12,10 @@ from PIL import Image
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
 import acoes  # noqa: E402
+import heroina  # noqa: E402
 import horta  # noqa: E402
+import interior  # noqa: E402
+import lina  # noqa: E402
 import mapa  # noqa: E402
 import pecas  # noqa: E402
 
@@ -104,6 +107,18 @@ def main():
     shutil.copy(f"{m.SAIDA}/heroi.png", pasta("Characters", "Hero"))
     acoes.folha().save(f"{m.SAIDA}/heroi_acoes.png")
     shutil.copy(f"{m.SAIDA}/heroi_acoes.png", pasta("Characters", "Hero"))
+    heroina.folha().save(f"{m.SAIDA}/heroina.png")
+    heroina.folha_acoes().save(f"{m.SAIDA}/heroina_acoes.png")
+    for n in ("heroina", "heroina_acoes"):
+        shutil.copy(f"{m.SAIDA}/{n}.png", pasta("Characters", "Hero"))
+    for n, folha in (("homem", "heroi"), ("mulher", "heroina")):
+        Image.open(f"{m.SAIDA}/{folha}.png").crop((18, 13, 62, 67)).save(f"{pasta('UI')}/escolha_{n}.png")
+    lina.folha().save(f"{m.SAIDA}/lina.png")
+    shutil.copy(f"{m.SAIDA}/lina.png", pasta("Characters", "Lina"))
+    sombra(14, "lina").save(f"{pasta('Characters', 'Lina')}/lina_sombra.png")
+    Image.open(f"{m.SAIDA}/lina.png").crop((25, 25, 53, 53)).save(f"{pasta('Characters', 'Lina')}/lina_rosto.png")
+    interior.exportar(f"{m.SAIDA}/interior")
+    interior.exportar(pasta("Environments", "FamilyHouseInterior"))
     sombra(20, "heroi").save(f"{pasta('Characters', 'Hero')}/heroi_sombra.png")
     mor = pasta("Characters", "Morgana")
     shutil.copy(f"{m.SAIDA}/morgana.png", mor)
