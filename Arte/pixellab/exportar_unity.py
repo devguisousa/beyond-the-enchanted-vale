@@ -16,6 +16,7 @@ import caverna  # noqa: E402
 import combate  # noqa: E402
 import criaturas  # noqa: E402
 import efeitos  # noqa: E402
+import evolucao  # noqa: E402
 import acoes  # noqa: E402
 import gestos  # noqa: E402
 import golpes  # noqa: E402
@@ -165,7 +166,7 @@ def main():
     combate.exportar(pasta("Characters", "Monsters"), pasta("Farming"))
     for n in criaturas.FOLHAS:
         criaturas.grade(criaturas.com_dor(n)).save(f"{pasta('Characters', 'Monsters')}/{n}.png")
-    efeitos.exportar(pasta("Effects"))
+    efeitos.exportar(pasta("Effects")); evolucao.exportar(pasta("Farming"), pasta("Characters", "Monsters"), pasta("UI", "Frames"))
     for n, w in (("slime", 24), ("fungo", 22), ("troll", 62), ("enraizado", 54), ("fantasma", 26), ("lobisomem", 48)):
         sombra(w, n).save(f"{pasta('Characters', 'Monsters')}/{n}_sombra.png")
     aldeia = pasta("Environments", "Village")

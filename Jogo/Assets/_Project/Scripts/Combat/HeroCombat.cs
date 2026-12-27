@@ -4,6 +4,7 @@ using EnchantedVale.Characters;
 using EnchantedVale.Core;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEngine;
@@ -39,16 +40,20 @@ namespace EnchantedVale.Combat
         bool swinging, queued;
         Coroutine eating;
 
-        public Vitals Vitals { get; } = new();
+        public Vitals Vitals { get; private set; }
         public SpecialGauge Special { get; } = new();
         public bool IsGuarding => guardSince >= 0f;
         public bool IsSwinging => swinging;
         public bool IsSafe => Time.time < safeUntil;
         /// <summary>O próximo golpe vale em dobro, depois de um bloqueio no momento certo.</summary>
         public bool CanCounter => Time.time < counterUntil;
+        /// <summary>Quando trocou golpes pela última vez.</summary>
+        public float LastFight { get; private set; } = -99f;
         public bool IsChilled => Time.time < chilledUntil;
         public ItemData Weapon => Held(ItemKind.Weapon);
         public ItemData Held(ItemKind kind) => !player.Inventory.Selected.IsEmpty && player.Inventory.Selected.Item.Kind == kind ? player.Inventory.Selected.Item : null;
+        /// <summary>O dano da arma na mão, com a qualidade dela e a força do herói.</summary>
+        public float Edge => player.Inventory.Selected.IsEmpty ? 0f : player.Inventory.Selected.Damage * player.Growth.DamageWith(player.Inventory.Selected.Item.Kind);
         public static int FrameIndex(int group, FacingView view, int frame) => (group * Views + (int)view) * Frames + frame;
         public event Action<GuardResult> Guarded;
 
@@ -58,6 +63,20 @@ namespace EnchantedVale.Combat
         {
             player = GetComponent<PlayerController>();
             magic = GetComponent<HeroMagic>();
+            Vitals = new Vitals(player.Growth.MaxHealth, player.Growth.MaxEnergy);
+            player.Growth.Changed += FollowGrowth;
+            player.Growth.LeveledUp += Celebrate;
+        }
+
+        void FollowGrowth() => Vitals.Resize(player.Growth.MaxHealth, player.Growth.MaxEnergy);
+
+        /// <summary>Subir de nível recupera tudo.</summary>
+        void Celebrate()
+        {
+            Vitals.Restore();
+            SoundPlayer.Play(Sfx.LevelUp);
+            Effect.Play(effects, effects.levelUp, transform.position, 19);
+            player.Inventory.Warn($"Nível {player.Growth.Level}!\nVocê ganhou um ponto de talento.");
         }
 
         void Update()
@@ -83,7 +102,7 @@ namespace EnchantedVale.Combat
         // ---------------------------------------------------------------- defesa
         void ReadGuard(bool wanted)
         {
-            wanted &= player.CanAct && !swinging && !player.IsDriven && Vitals.Energy > 0f && player.Inventory.Has(ItemKind.Shield);
+            wanted &= player.CanAct && !swinging && !player.IsDriven && Vitals.Energy > 0f && player.Inventory.FindUsable(ItemKind.Shield) >= 0;
             if (wanted) Raise();
             else if (IsGuarding) Lower();
         }
@@ -104,11 +123,12 @@ namespace EnchantedVale.Combat
 
         public bool Dodge()
         {
-            if (!IsFree || !Vitals.Spend(DodgeEnergy)) return false;
+            if (!IsFree || !Vitals.Spend(DodgeEnergy * player.Growth.DodgeCost)) return false;
             if (IsGuarding) Lower();
             var direction = player.MoveInput != Vector2.zero ? player.MoveInput.normalized : view.Facing.Direction;
             safeUntil = Mathf.Max(safeUntil, Time.time + DodgeSafeSeconds);
             player.Drive(direction * DodgeSpeed, DodgeSeconds);
+            SoundPlayer.Play(Sfx.Dodge);
             StartCoroutine(Trail());
             return true;
         }
@@ -154,6 +174,10 @@ namespace EnchantedVale.Combat
                     Lower();
                     break;
             }
+            // o escudo só gasta quando segura a pancada; no momento certo, desvia
+            if (result is GuardResult.Held or GuardResult.Broken) WearOut(player.Inventory.FindUsable(ItemKind.Shield), result == GuardResult.Broken ? 3 : 1);
+            LastFight = Time.time;
+            SoundPlayer.Play(result switch { GuardResult.Precise or GuardResult.Impact => Sfx.PerfectBlock, GuardResult.Held or GuardResult.Broken => Sfx.Block, _ => Sfx.HeroHurt });
             float taken = Guard.DamageAfter(result, damage);
             Vitals.Hurt(taken);
             if (result != GuardResult.None) Guarded?.Invoke(result);

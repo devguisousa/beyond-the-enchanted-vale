@@ -135,7 +135,6 @@ Só personagens adultos elegíveis podem ter romance.
 - Roxo saturado reservado para Morgana e para a magia.
 - Personalização por camadas, com muitas cores e poucas formas.
 - Primeira versão jogável: casa, trecho do vilarejo, uma caverna, 3 NPCs, 2 monstros e 1 arma.
-- Usar raridade ou qualidade nos equipamentos, não as duas.
 - Repositório privado `beyond-the-enchanted-vale`.
 
 - Nome da irmã: Lina.
@@ -155,7 +154,14 @@ Só personagens adultos elegíveis podem ter romance.
 - Interior da estalagem e da biblioteca, com o Jonas, o almoço de Garrick, Thorne e Davi, e a Eleanor trabalhando com a Wren por perto.
 - Falas e respostas a presentes dos moradores novos, e respostas a presentes de todos, em `Falas.txt`.
 - Falas de amigo e de próximo para os 18 moradores, em `Falas.txt`.
-- Combate: vida 100 e energia 100. A energia volta depois de 0,6 s sem gastar.
+- Combate: a energia volta depois de 0,6 s sem gastar.
+- Nível, de 1 a 30. O protagonista começa com 40 de vida e 60 de energia. Cada nível traz 6 de vida, 3 de energia, 3% de força, cura completa e 1 ponto de talento.
+- Experiência: vencer criaturas, quebrar minério e colher. Criatura mais de 4 níveis abaixo ensina um quarto. Faltam as missões.
+- Talentos em três caminhos, com 3 graus cada. Os dois últimos de cada caminho pedem 3 pontos gastos nele. São 36 graus para 29 pontos:
+  - Golpes: Mão firme (dano), Braço leve (energia), Olho clínico (acertar em cheio, 1,6 vez), Última palavra (fim da sequência).
+  - Feitiços: Chama de dentro (dano), Palavra curta (energia), Mãos rápidas (carga da orbe), Roda larga (círculo).
+  - Resistência: Casca grossa (vida), Fôlego (energia), Pé leve (esquiva), Bom de garfo (comida).
+- Criaturas têm nível, ao lado da barra de vida, em vermelho quando estão 3 ou mais acima. Cada nível soma 12% de vida e dano. Gruta: 1 a 3. Ruína de teste: 7 a 10.
 - Dez armas, uma de cada tipo, todas na mochila desde o começo por enquanto, para teste. Cada uma tem movimentos, ritmo e especial próprios:
 
 | Arma | Dano | Energia | Jeito | Especial |
@@ -171,6 +177,12 @@ Só personagens adultos elegíveis podem ter romance.
 | Grimório das brasas | 11 | por magia | Magia de fogo | Três círculos de runas |
 | Grimório das marés | 11 | por magia | Magia de água | Três círculos de runas |
 
+- Ferraria do Garrick, depois de conversar com ele perto da bigorna, de dia:
+  - Derreter: 3 minérios viram 1 barra, por 2 moedas (cobre) ou 4 (ferro).
+  - Fabricar: seis armas físicas, com barras, pedra e gosma, mais a espada de ferro (dano 17) e o escudo de ferro (resistência 180).
+  - Melhorar: três níveis de qualidade, Reforçada, Temperada e Obra-prima. O dano vai a 1,2, 1,45 e 1,75 vez, e a resistência, a 1,25, 1,6 e 2 vezes.
+  - Consertar: até 24 moedas, conforme o desgaste e a qualidade, e 1 barra de cobre se passou da metade.
+- Armas físicas e escudos gastam ao acertar, atirar ou segurar uma pancada. No fim, deixam de servir, mas não somem. Cajado e grimórios não gastam.
 - Flechas, virotes e facas não acabam: gastam só energia. Munição ainda não foi decidida.
 - Quatro tipos de dano: físico, magia, fogo e água. Cada criatura tem uma fraqueza e uma resistência, e um sinal sobe dela quando o golpe pega em uma das duas:
 

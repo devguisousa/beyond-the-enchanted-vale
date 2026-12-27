@@ -64,6 +64,7 @@ namespace EnchantedVale.Combat
                     Body.position = behind;
                     Face(ToHero.x);
                     Enter(State.Appear);
+                    Cry();
                     break;
                 case State.Appear: // aviso: dá tempo de virar ou esquivar
                     Show(Elapsed < 0.15f ? 13 : 14);

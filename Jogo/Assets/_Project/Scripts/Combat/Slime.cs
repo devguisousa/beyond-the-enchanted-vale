@@ -69,6 +69,7 @@ namespace EnchantedVale.Combat
                     if (Elapsed < CoilSeconds) return;
                     landed = false;
                     Enter(State.Leap);
+                    Cry();
                     break;
                 case State.Leap:
                     Show(Elapsed < LeapSeconds * 0.5f ? 8 : 9);

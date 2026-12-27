@@ -1,8 +1,10 @@
 using System.Linq;
 using EnchantedVale.Farming;
+using EnchantedVale.Forge;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Progress;
 using EnchantedVale.Saving;
 using EnchantedVale.Shop;
 using EnchantedVale.UI;
@@ -35,8 +37,13 @@ namespace EnchantedVale.EditorTools
             var document = go.AddComponent<UIDocument>();
             document.panelSettings = GamePanel();
             document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(Root + "/UI/Hud/Hud.uxml");
-            SetReferences(go.AddComponent<Hud>(), ("player", hero), ("interactor", hero.GetComponent<PlayerInteractor>()), ("time", time));
+            var hud = go.AddComponent<Hud>();
+            SetReferences(hud, ("player", hero), ("interactor", hero.GetComponent<PlayerInteractor>()), ("time", time));
+            var data = new SerializedObject(hud);
+            SetArray(data.FindProperty("talentIcons"), TalentInfo.All.Select(t => ArtImporter.ImportSingle($"{FarmingArt}/icone_{t.Icon}.png")).ToArray<Object>());
+            data.ApplyModifiedPropertiesWithoutUndo();
             go.AddComponent<ShopWindow>();
+            go.AddComponent<ForgeWindow>();
             return go.AddComponent<ScreenFader>();
         }
 
@@ -114,7 +121,7 @@ namespace EnchantedVale.EditorTools
         static ItemData TomatoItem() => Food(Item("tomato", "Tomate", "tomate", ItemKind.Material, "Bem vermelho. Cuidado para não amassar.", sellPrice: 12), 18);
         static ItemData PumpkinItem() => Food(Item("pumpkin", "Abóbora", "abobora", ItemKind.Material, "Pesada. A Maelis faria um doce com isso.", sellPrice: 22), 32);
 
-        static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).ToArray();
+        static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
 
         static Object[] AllCrops() => new Object[]
         {

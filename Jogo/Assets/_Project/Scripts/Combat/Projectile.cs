@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using EnchantedVale.Items;
+using EnchantedVale.Sound;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -93,6 +94,7 @@ namespace EnchantedVale.Combat
             if (shot.Impact != null) Effect.Play(library, shot.Impact, body.transform.position, 22);
             if (shot.Splash > 0f)
             {
+                SoundPlayer.PlayAt(HeroMagic.ImpactSound(shot.Kind), ground);
                 caster.HitAround(ground, shot.Splash, shot.Damage, shot.Kind);
                 CameraShake.Kick(shot.Splash > 1.5f ? 4f : 2f);
             }

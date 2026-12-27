@@ -22,6 +22,8 @@ namespace EnchantedVale.Farming
         public string Id => id;
         public ItemData Seed => seed;
         public ItemData Harvest => harvest;
+        /// <summary>Quem espera mais aprende mais.</summary>
+        public int Experience => 2 + DaysToGrow * 2;
         public int HarvestCount => harvestCount;
         public int SeedsReturned => seedsReturned;
         public int DaysToGrow => daysToGrow;

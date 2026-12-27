@@ -85,7 +85,7 @@ def efeitos():
     par = lambda x1, x2, y: (recorte("armas", x1, y, 176)[:-1], recorte("armas", x2, y, 176)[:-1])
     for nome, (e, d), sentido in (("adaga", par(88, 264, 88), 0), ("lanca", par(440, 616, 88), 0), ("varrida", par(88, 264, 264), 1), ("marreta", par(440, 616, 264), 1), ("disparo", par(88, 264, 440), 0)):
         o[nome] = [q for k in por_direcao(e, d, sentido) for q in k]
-    o["preparo"] = quadros("especial_carga"); o["queda"] = quadros("especial_queda")[:20]; o["especial_espada"] = quadros("especial_espada")[1:14]; o["dardo"] = recorte("orbes", 36, 56, 40); o["orbe"] = recorte("orbes", 140, 56, 112); o["impacto"] = esvair(quadros("impacto")[:9], 2, 2); o["circulo"] = quadros("circulo")[1:]
+    o["preparo"] = quadros("especial_carga"); o["queda"] = quadros("especial_queda")[:20]; o["nivel"] = quadros("nivel")[:20]; o["especial_espada"] = quadros("especial_espada")[1:14]; o["dardo"] = recorte("orbes", 36, 56, 40); o["orbe"] = recorte("orbes", 140, 56, 112); o["impacto"] = esvair(quadros("impacto")[:9], 2, 2); o["circulo"] = quadros("circulo")[1:]
     o["eclipse"] = quadros("eclipse")[1:]; o["acerto"] = recorte("acertos", 48, 72, 96)[:6]; o["garra"] = recorte("acertos", 148, 72, 144)[:7]; o["tremor"] = recorte("acertos", 312, 72, 160, 144)
     for nome, arquivo in (("junta", "cajado_juntando"), ("carga", "cajado_carregado")):
         o[nome + "_chao"], o[nome + "_cristal"] = recorte(arquivo, 88, 88, 160, 144), recorte(arquivo, 256, 88, 144)

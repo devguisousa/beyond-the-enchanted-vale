@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Rooted
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Combat.EnemyData
   displayName: Enraizado
+  level: 7
+  experience: 80
   health: 150
   damage: 24
   heavy: 1
@@ -21,6 +23,9 @@ MonoBehaviour:
   territory: 7
   radius: 0.6
   recoil: 0
+  voice: 49
+  attack: 41
+  death: 50
   affinities:
   - kind: 2
     factor: 2

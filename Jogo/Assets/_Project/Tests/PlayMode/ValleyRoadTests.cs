@@ -6,6 +6,7 @@ using EnchantedVale.Characters;
 using EnchantedVale.Core;
 using EnchantedVale.Combat;
 using EnchantedVale.Dialogue;
+using EnchantedVale.Forge;
 using EnchantedVale.Farming;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
@@ -15,6 +16,7 @@ using EnchantedVale.Player;
 using EnchantedVale.Relations;
 using EnchantedVale.Saving;
 using EnchantedVale.Shop;
+using EnchantedVale.Sound;
 using EnchantedVale.Settings;
 using EnchantedVale.UI;
 using EnchantedVale.World;
@@ -214,7 +216,7 @@ namespace EnchantedVale.Tests
             yield return Approach(slime, 0.9f);
             yield return Tap(Key.J);
             Assert.IsTrue(combat.IsSwinging);
-            Assert.Less(combat.Vitals.Energy, Vitals.MaxEnergy);
+            Assert.Less(combat.Vitals.Energy, combat.Vitals.MaxEnergy);
             float limit = Time.time + 1f;
             while (slime.Health >= full && Time.time < limit) yield return null;
             Assert.Less(slime.Health, full, "o golpe deveria acertar");
@@ -241,8 +243,8 @@ namespace EnchantedVale.Tests
             Assert.IsFalse(fungus.IsAsleep, "com alguém perto, acorda");
             var combat = player.GetComponent<HeroCombat>();
             float limit = Time.time + 6f;
-            while (combat.Vitals.Health >= Vitals.MaxHealth && Time.time < limit) yield return null;
-            Assert.Less(combat.Vitals.Health, Vitals.MaxHealth, "os esporos deveriam acertar quem fica parado");
+            while (combat.Vitals.Health >= combat.Vitals.MaxHealth && Time.time < limit) yield return null;
+            Assert.Less(combat.Vitals.Health, combat.Vitals.MaxHealth, "os esporos deveriam acertar quem fica parado");
         }
 
         [UnityTest]
@@ -256,11 +258,11 @@ namespace EnchantedVale.Tests
             yield return null;
             Assert.IsTrue(combat.IsGuarding);
             Assert.Greater(combat.TakeHit(20f, front, heavy: false), 0f, "no momento certo, o inimigo fica aberto");
-            Assert.AreEqual(Vitals.MaxHealth, combat.Vitals.Health);
+            Assert.AreEqual(combat.Vitals.MaxHealth, combat.Vitals.Health);
             Assert.IsTrue(combat.CanCounter);
             yield return new WaitForSeconds(0.5f);
             Assert.AreEqual(0f, combat.TakeHit(20f, front, heavy: false));
-            Assert.AreEqual(Vitals.MaxHealth - 5f, combat.Vitals.Health, 0.01f, "segurar o escudo só reduz");
+            Assert.AreEqual(combat.Vitals.MaxHealth - 5f, combat.Vitals.Health, 0.01f, "segurar o escudo só reduz");
             Hold();
             yield return new WaitForSeconds(0.4f);
 
@@ -273,7 +275,7 @@ namespace EnchantedVale.Tests
             yield return null;
             Assert.IsTrue(combat.IsSafe);
             combat.TakeHit(50f, front, heavy: true);
-            Assert.AreEqual(Vitals.MaxHealth - 5f, combat.Vitals.Health, 0.01f, "durante a esquiva, nada acerta");
+            Assert.AreEqual(combat.Vitals.MaxHealth - 5f, combat.Vitals.Health, 0.01f, "durante a esquiva, nada acerta");
             yield return new WaitForSeconds(0.3f);
             Hold();
             Assert.Greater(player.transform.position.x - x, 1.2f);
@@ -355,6 +357,7 @@ namespace EnchantedVale.Tests
         [UnityTest]
         public IEnumerator CriaturasGrandesAtacam()
         {
+            player.Growth.Load(15, 0, null);
             yield return EnterRuin();
             var combat = player.GetComponent<HeroCombat>();
             Assert.IsTrue(Enemy.Alive.OfType<Brute>().Any(b => b.IsDisguised), "o enraizado finge ser árvore");
@@ -365,8 +368,8 @@ namespace EnchantedVale.Tests
                 yield return new WaitForSeconds(1f);
                 yield return Approach(enemy, 1.6f);
                 float limit = Time.time + 9f;
-                while (combat.Vitals.Health >= Vitals.MaxHealth && Time.time < limit) yield return null;
-                Assert.Less(combat.Vitals.Health, Vitals.MaxHealth, kind.Name + " deveria acertar quem fica parado");
+                while (combat.Vitals.Health >= combat.Vitals.MaxHealth && Time.time < limit) yield return null;
+                Assert.Less(combat.Vitals.Health, combat.Vitals.MaxHealth, kind.Name + " deveria acertar quem fica parado");
             }
         }
 
@@ -404,12 +407,13 @@ namespace EnchantedVale.Tests
             yield return WaitUntilFree();
             Assert.AreEqual(day + 1, clock.Day);
             Assert.Less(player.transform.position.x, 130f, "deveria acordar em casa");
-            Assert.AreEqual(Vitals.MaxHealth, combat.Vitals.Health);
+            Assert.AreEqual(combat.Vitals.MaxHealth, combat.Vitals.Health);
         }
 
         [UnityTest]
         public IEnumerator CadaArmaTemGolpeEEspecial()
         {
+            player.Growth.Load(15, 0, null);
             yield return EnterRuin();
             var combat = player.GetComponent<HeroCombat>();
             foreach (var id in new[] { "old_sword", "twin_daggers", "hunting_spear", "war_hammer", "yew_bow", "iron_crossbow", "throwing_knives" })
@@ -420,6 +424,8 @@ namespace EnchantedVale.Tests
                 {
                     combat.Vitals.Restore();
                     yield return Approach(troll, 1.5f);
+                    // o troll pode empurrar o herói bem na hora
+                    for (float wait = Time.time + 2f; !combat.IsFree && Time.time < wait;) yield return null;
                     float health = troll.Health;
                     if (special) combat.Special.Add(SpecialGauge.Max);
                     yield return Tap(special ? Key.R : Key.J);
@@ -435,6 +441,66 @@ namespace EnchantedVale.Tests
                     Assert.IsFalse(troll.IsDead, "sair da gruta traz as criaturas de volta");
                 }
             }
+        }
+
+        [UnityTest]
+        public IEnumerator MusicaSegueLugarHoraECombate()
+        {
+            var director = UnityEngine.Object.FindFirstObjectByType<MusicDirector>();
+            yield return SetHour(10f);
+            yield return PlaceInVillage(42f, 38.6f);
+            yield return null;
+            Assert.AreEqual("vila", director.NowPlaying);
+            yield return SetHour(22f);
+            yield return null;
+            Assert.AreEqual("noite", director.NowPlaying);
+            yield return SetHour(10f);
+            yield return EnterCave();
+            yield return null;
+            Assert.AreEqual("caverna", director.NowPlaying);
+            HoldItem("old_sword");
+            var slime = Enemy.Alive.First(e => e is Slime);
+            yield return Approach(slime, 0.9f);
+            yield return Tap(Key.J);
+            yield return new WaitForSeconds(0.6f);
+            Assert.AreEqual("combate", director.NowPlaying);
+        }
+
+        [Test]
+        public void TodoEfeitoTemArquivo()
+        {
+            var library = Resources.FindObjectsOfTypeAll<SoundLibrary>().First();
+            foreach (Sfx id in Enum.GetValues(typeof(Sfx)))
+                if (id != Sfx.None) Assert.IsNotEmpty(library.Of(id), id.ToString());
+        }
+
+        [UnityTest]
+        public IEnumerator VencerDaExperienciaENivel()
+        {
+            yield return EnterCave();
+            var combat = player.GetComponent<HeroCombat>();
+            float weak = combat.Vitals.MaxHealth;
+            Assert.AreEqual(1, player.Growth.Level);
+            var slime = Enemy.Alive.First(e => e is Slime);
+            slime.TakeHit(999f, Vector2.zero);
+            Assert.Greater(player.Growth.Experience, 0, "vencer ensina");
+            combat.Vitals.Hurt(20f);
+            player.Growth.Gain(player.Growth.Needed);
+            Assert.AreEqual(2, player.Growth.Level);
+            Assert.Greater(combat.Vitals.MaxHealth, weak);
+            Assert.AreEqual(combat.Vitals.MaxHealth, combat.Vitals.Health, "subir de nível recupera tudo");
+
+            HoldItem("old_sword");
+            float edge = combat.Edge;
+            yield return Tap(Key.Tab);
+            var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
+            Press(hud, "tab-hero");
+            Press(hud, "talent-FirmHand");
+            Press(hud, "talent-learn");
+            Assert.AreEqual(0, player.Growth.Points);
+            Assert.Greater(combat.Edge, edge, "o talento deixa o golpe mais forte");
+            yield return Tap(Key.Tab);
+            Assert.IsTrue(player.CanAct);
         }
 
         [UnityTest]
@@ -479,7 +545,7 @@ namespace EnchantedVale.Tests
             var carrot = Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "carrot");
             player.Inventory.Items.Add(carrot, 2);
             HoldItem("carrot");
-            combat.Vitals.Hurt(50f);
+            combat.Vitals.Hurt(28f);
             yield return Tap(Key.F);
             Assert.IsTrue(combat.IsEating);
             Assert.IsNotNull(GameObject.Find("Food"));
@@ -595,12 +661,85 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(player.CanAct);
         }
 
-        /// <summary>Vai até o fim da conversa e fecha a banca, se ela abrir.</summary>
+        /// <summary>Vai até o fim da conversa e fecha a banca ou a ferraria, se abrir.</summary>
         IEnumerator FinishTalking()
         {
             var shop = UnityEngine.Object.FindFirstObjectByType<ShopWindow>();
-            for (int i = 0; i < 20 && !player.CanAct && !shop.IsOpen; i++) yield return Tap(Key.E);
-            if (shop.IsOpen) yield return Tap(Key.Tab);
+            var forge = UnityEngine.Object.FindFirstObjectByType<ForgeWindow>();
+            for (int i = 0; i < 20 && !player.CanAct && !shop.IsOpen && !forge.IsOpen; i++) yield return Tap(Key.E);
+            if (shop.IsOpen || forge.IsOpen) yield return Tap(Key.Tab);
+        }
+
+        [UnityTest]
+        public IEnumerator GarrickDerreteFabricaMelhoraEConserta()
+        {
+            yield return SetHour(10f);
+            var garrick = GameObject.Find("Garrick").transform;
+            yield return Place(garrick.position.x - 0.9f, MapHeight - garrick.position.y);
+            yield return Face(Key.D);
+            yield return Tap(Key.E);
+            var forge = UnityEngine.Object.FindFirstObjectByType<ForgeWindow>();
+            for (int i = 0; i < 20 && !forge.IsOpen; i++) yield return Tap(Key.E);
+            Assert.IsTrue(forge.IsOpen, "a ferraria deveria abrir depois da conversa");
+            var bag = player.Inventory;
+            Press(forge, "forge-action");
+            Assert.AreEqual(0, Count("copper_bar"), "sem minério, não derrete");
+
+            Give("copper_ore", 6);
+            Give("iron_ore", 12);
+            Give("slime_goo", 2);
+            bag.Wallet.Add(200);
+            Press(forge, "forge-tab-0");
+            Press(forge, "forge-action");
+            Press(forge, "forge-action");
+            Assert.AreEqual(2, Count("copper_bar"));
+            Press(forge, "piece-1");
+            for (int i = 0; i < 4; i++) Press(forge, "forge-action");
+            Assert.AreEqual(4, Count("iron_bar"));
+            Assert.AreEqual(0, Count("iron_ore"));
+
+            // melhora a primeira peça da mochila: a espada velha
+            Press(forge, "forge-tab-2");
+            Press(forge, "forge-action");
+            int sword = Enumerable.Range(0, bag.Items.Capacity).First(i => !bag.Items[i].IsEmpty && bag.Items[i].Item.Id == "old_sword");
+            Assert.AreEqual(1, bag.Items[sword].Level);
+            Assert.Greater(bag.Items[sword].Damage, bag.Items[sword].Item.Damage);
+
+            Give("copper_bar", 1);
+            Press(forge, "forge-tab-1");
+            Press(forge, "forge-action");
+            Assert.AreEqual(1, Count("iron_sword"));
+
+            bag.Items.WearOut(sword, 999);
+            Assert.IsTrue(bag.Items[sword].IsBroken);
+            Give("copper_bar", 1);
+            Press(forge, "forge-tab-3");
+            Press(forge, "forge-action");
+            Assert.AreEqual(0, bag.Items[sword].Wear);
+            Assert.AreEqual(1, bag.Items[sword].Level, "o conserto não perde a qualidade");
+            yield return Tap(Key.Escape);
+            Assert.IsFalse(forge.IsOpen);
+
+            int Count(string id) => Enumerable.Range(0, bag.Items.Capacity).Where(i => !bag.Items[i].IsEmpty && bag.Items[i].Item.Id == id).Sum(i => bag.Items[i].Count);
+            void Give(string id, int count) => bag.Items.Add(Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == id), count);
+        }
+
+        [UnityTest]
+        public IEnumerator ArmaGastaNaoGolpeia()
+        {
+            yield return EnterCave();
+            HoldItem("old_sword");
+            var combat = player.GetComponent<HeroCombat>();
+            var bag = player.Inventory;
+            var slime = Enemy.Alive.First(e => e is Slime);
+            yield return Approach(slime, 0.9f);
+            yield return Tap(Key.J);
+            yield return new WaitForSeconds(0.8f);
+            Assert.Greater(bag.Selected.Wear, 0, "acertar gasta a arma");
+            bag.Items.WearOut(bag.SelectedIndex, 999);
+            yield return Tap(Key.J);
+            Assert.IsFalse(combat.IsSwinging);
+            Assert.IsFalse(bag.Selected.IsEmpty, "gasta, ela continua na mochila");
         }
 
         [UnityTest]
@@ -1391,6 +1530,8 @@ namespace EnchantedVale.Tests
             yield return SetHour(10f);
             yield return PlaceInVillage(36f, 7.2f);
             yield return Shot(folder, "gruta_entrada");
+            player.Growth.Load(12, 260, new[] { 2, 1, 1, 0, 1, 0, 0, 0, 2 });
+            player.GetComponent<HeroCombat>().Vitals.Restore();
             HoldItem("old_sword");
             foreach (var (place, x, y) in new[] { ("gruta_centro", 548f, 500f), ("gruta_fungos", 214f, 470f), ("gruta_slimes", 850f, 500f), ("gruta_bau", 548f, 200f) })
             {
@@ -1483,6 +1624,11 @@ namespace EnchantedVale.Tests
             }
             yield return EnterCave();
             fighter.Vitals.Restore();
+            HoldItem("old_sword");
+            player.Growth.Gain(player.Growth.Needed);
+            yield return new WaitForSeconds(0.42f);
+            yield return Shot(folder, "subiu_de_nivel");
+            yield return new WaitForSeconds(1f);
             fighter.Vitals.Hurt(50f);
             player.Inventory.Items.Add(Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "pumpkin"), 1);
             HoldItem("pumpkin");
@@ -1519,6 +1665,26 @@ namespace EnchantedVale.Tests
                 yield return Tap(Key.E);
                 yield return Tap(Key.E);
                 yield return Shot(folder, "vila_" + who.ToLowerInvariant());
+                if (who == "Garrick")
+                {
+                    var forge = UnityEngine.Object.FindFirstObjectByType<ForgeWindow>();
+                    for (int i = 0; i < 20 && !forge.IsOpen; i++) yield return Tap(Key.E);
+                    foreach (var (id, count) in new[] { ("copper_ore", 9), ("iron_ore", 4), ("iron_bar", 3), ("copper_bar", 4), ("slime_goo", 5) })
+                        player.Inventory.Items.Add(Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == id), count);
+                    player.Inventory.Wallet.Add(120);
+                    Press(forge, "forge-tab-0");
+                    yield return Shot(folder, "ferraria_derreter");
+                    Press(forge, "forge-tab-1");
+                    Press(forge, "piece-6");
+                    yield return Shot(folder, "ferraria_fabricar");
+                    Press(forge, "forge-tab-2");
+                    Press(forge, "forge-action");
+                    yield return Shot(folder, "ferraria_melhorar");
+                    var pack = player.Inventory.Items;
+                    for (int i = 0; i < pack.Capacity; i++) if (pack[i].Endurance > 0) pack.WearOut(i, 25 + i * 9);
+                    Press(forge, "forge-tab-3");
+                    yield return Shot(folder, "ferraria_consertar");
+                }
                 if (who == "Cecilia")
                 {
                     var shop = UnityEngine.Object.FindFirstObjectByType<ShopWindow>();
@@ -1538,6 +1704,9 @@ namespace EnchantedVale.Tests
                 yield return FinishTalking();
             }
             yield return Tap(Key.Tab);
+            Press(UnityEngine.Object.FindFirstObjectByType<Hud>(), "tab-hero");
+            Press(UnityEngine.Object.FindFirstObjectByType<Hud>(), "talent-KeenEye");
+            yield return Shot(folder, "talentos");
             Press(UnityEngine.Object.FindFirstObjectByType<Hud>(), "tab-people");
             yield return Shot(folder, "pessoas");
             yield return Tap(Key.Tab);

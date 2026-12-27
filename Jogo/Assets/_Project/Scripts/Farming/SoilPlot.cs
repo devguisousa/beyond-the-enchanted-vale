@@ -2,6 +2,7 @@ using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.Settings;
+using EnchantedVale.Sound;
 using EnchantedVale.UI;
 using UnityEngine;
 
@@ -51,6 +52,7 @@ namespace EnchantedVale.Farming
                     player.Actions.Play(HeroAction.Plant, Position, () =>
                     {
                         State.Plant(seed);
+                        SoundPlayer.Play(Sfx.Plant);
                         inventory.Items.RemoveAt(slot);
                         Refresh();
                     });
@@ -59,6 +61,7 @@ namespace EnchantedVale.Farming
                     player.Actions.Play(HeroAction.Water, Position, () =>
                     {
                         State.Water();
+                        SoundPlayer.Play(Sfx.Water);
                         // com a animação ligada, a água já aparece no desenho
                         if (!GameSettings.ActionAnimations) FloatingIcon.Show(waterIcon, Position, falls: true);
                         Refresh();
@@ -69,6 +72,8 @@ namespace EnchantedVale.Farming
                     inventory.Items.Add(crop.Harvest, crop.HarvestCount);
                     if (crop.SeedsReturned > 0) inventory.Items.Add(crop.Seed, crop.SeedsReturned);
                     FloatingIcon.Show(crop.Harvest.Icon, Position);
+                    player.Growth.Gain(crop.Experience);
+                    SoundPlayer.Play(Sfx.Harvest);
                     break;
             }
             Refresh();

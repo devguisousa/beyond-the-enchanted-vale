@@ -1,3 +1,4 @@
+using EnchantedVale.Sound;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -45,7 +46,9 @@ namespace EnchantedVale.Combat
                     Body.linearVelocity = away ? back.normalized * (data.Speed * 0.4f) : Vector2.zero;
                     if (away) Face(back.x);
                     Show(away ? Run(8f) : (int)(Time.time * 6f) % 6);
-                    if (hunting) Enter(State.Chase);
+                    if (!hunting) return;
+                    Enter(State.Chase);
+                    SoundPlayer.PlayAt(Sfx.WolfHowl, transform.position);
                     break;
                 case State.Chase:
                     if (!hunting)
@@ -77,6 +80,7 @@ namespace EnchantedVale.Combat
                     if (Elapsed < CoilSeconds) return;
                     hit = false;
                     Enter(State.Leap);
+                    Cry();
                     Effect.Play(effects, effects.claw, (Vector2)transform.position + Vector2.up * 0.8f + aim * 1.2f, 20, aim.x < 0f);
                     break;
                 case State.Leap:

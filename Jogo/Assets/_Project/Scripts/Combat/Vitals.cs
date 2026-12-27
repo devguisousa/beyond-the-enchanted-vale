@@ -5,15 +5,31 @@ namespace EnchantedVale.Combat
     /// <summary>Vida e energia do herói. A energia volta sozinha depois de um instante sem gastar.</summary>
     public sealed class Vitals
     {
-        public const float MaxHealth = 100f, MaxEnergy = 100f;
         const float EnergyPerSecond = 24f, RestSeconds = 0.6f;
 
         float rest;
 
-        public float Health { get; private set; } = MaxHealth;
-        public float Energy { get; private set; } = MaxEnergy;
+        public float MaxHealth { get; private set; }
+        public float MaxEnergy { get; private set; }
+        public float Health { get; private set; }
+        public float Energy { get; private set; }
         public bool IsDown => Health <= 0f;
         public bool IsFull => Health >= MaxHealth && Energy >= MaxEnergy;
+
+        public Vitals(float maxHealth = 100f, float maxEnergy = 100f)
+        {
+            Health = MaxHealth = maxHealth;
+            Energy = MaxEnergy = maxEnergy;
+        }
+
+        /// <summary>Muda os limites. O que aumentou já vem cheio.</summary>
+        public void Resize(float maxHealth, float maxEnergy)
+        {
+            if (!IsDown) Health = Math.Clamp(Health + maxHealth - MaxHealth, 1f, maxHealth);
+            Energy = Math.Clamp(Energy + maxEnergy - MaxEnergy, 0f, maxEnergy);
+            MaxHealth = maxHealth;
+            MaxEnergy = maxEnergy;
+        }
 
         public void Tick(float seconds)
         {

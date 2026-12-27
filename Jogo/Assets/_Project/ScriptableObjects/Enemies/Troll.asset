@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Troll
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Combat.EnemyData
   displayName: Troll
+  level: 10
+  experience: 130
   health: 220
   damage: 34
   heavy: 1
@@ -21,6 +23,9 @@ MonoBehaviour:
   territory: 9
   radius: 0.75
   recoil: 0
+  voice: 47
+  attack: 40
+  death: 48
   affinities:
   - kind: 1
     factor: 1.4

@@ -33,11 +33,14 @@ namespace EnchantedVale.UI
             Add(Footer);
         }
 
-        public void Show(ItemData item, string extra)
+        public void Show(ItemData item, string extra) =>
+            Show(item, item == null ? string.Empty : item.DisplayName, item == null ? "Escolha um item para ver melhor." : item.Description, extra);
+
+        public void Show(ItemData item, string name, string text, string extra)
         {
             picture.style.backgroundImage = item == null ? new StyleBackground(StyleKeyword.None) : new StyleBackground(item.Icon);
-            title.text = item == null ? string.Empty : item.DisplayName;
-            description.text = item == null ? "Escolha um item para ver melhor." : item.Description;
+            title.text = name;
+            description.text = text;
             note.text = extra;
         }
     }

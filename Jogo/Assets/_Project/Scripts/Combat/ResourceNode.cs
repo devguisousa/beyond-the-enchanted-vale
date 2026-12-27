@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using EnchantedVale.World;
 using UnityEngine;
 
@@ -17,6 +18,7 @@ namespace EnchantedVale.Combat
         [SerializeField] ItemData item;
         [SerializeField] int count = 2;
         [SerializeField] int blows = 3;
+        [SerializeField] int experience = 3;
         [SerializeField] PlayerController hero;
         [SerializeField] GameTime time;
 
@@ -63,6 +65,8 @@ namespace EnchantedVale.Combat
             shakeUntil = Time.time + 0.16f;
             if (left > 0) return;
             brokenDay = time.Clock.Day;
+            SoundPlayer.PlayAt(Sfx.RockBreak, place);
+            hero.Growth.Gain(experience);
             image.enabled = solid.enabled = false;
             standing.Remove(this);
             for (int i = 0; i < count; i++) Loot.Drop(item, place, hero, image.sharedMaterial);

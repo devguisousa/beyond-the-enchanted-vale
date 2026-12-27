@@ -99,6 +99,7 @@ namespace EnchantedVale.EditorTools
             go.AddComponent<AudioListener>();
             SetReferences(NewDocument("Main Menu", MenuUi + "/MainMenu.uxml", 0).gameObject.AddComponent<MainMenu>(),
                 ("catalog", AssetDatabase.LoadAssetAtPath<GameCatalog>(Root + "/ScriptableObjects/GameCatalog.asset")));
+            BuildSound(null, null);
             EditorSceneManager.SaveScene(scene, MenuScenePath);
         }
 

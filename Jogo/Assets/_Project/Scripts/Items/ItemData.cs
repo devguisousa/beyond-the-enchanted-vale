@@ -26,6 +26,8 @@ namespace EnchantedVale.Items
         [SerializeField] float reach;
         [SerializeField] float energyCost;
         [SerializeField] float swingSeconds = 0.36f;
+        [Tooltip("Quantos golpes ou bloqueios aguenta. Zero: não gasta.")]
+        [SerializeField, Min(0)] int endurance;
 
         public string Id => id;
         public string DisplayName => displayName;
@@ -41,5 +43,6 @@ namespace EnchantedVale.Items
         public float Reach => reach;
         public float EnergyCost => energyCost;
         public float SwingSeconds => swingSeconds;
+        public int Endurance => endurance;
     }
 }

@@ -135,6 +135,7 @@ namespace EnchantedVale.EditorTools
             ConnectDialogues(BuildDialogueBox(time));
             ListPeople();
             BuildAmbientLight(time);
+            BuildSound(hero, time);
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using EnchantedVale.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -143,6 +144,7 @@ namespace EnchantedVale.Shop
         void CloseDeal()
         {
             var result = isSelling ? Trade.Sell(Bag, Wallet, selling) : Trade.Buy(Bag, Wallet, buying);
+            if (result == TradeResult.Done) SoundPlayer.Play(Sfx.Coins);
             message.text = result switch
             {
                 TradeResult.Done => isSelling ? "Fechado! Tá aqui o dinheiro." : "Obrigada! Volta sempre, tá?",

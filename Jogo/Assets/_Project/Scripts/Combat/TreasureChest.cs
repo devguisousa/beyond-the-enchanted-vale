@@ -1,6 +1,7 @@
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -35,6 +36,8 @@ namespace EnchantedVale.Combat
             if (!player.Inventory.Items.CanAdd(item, count)) return;
             player.Story.Add(id);
             image.sprite = opened;
+            SoundPlayer.Play(Sfx.Chest);
+            SoundPlayer.Play(Sfx.Coins);
             player.Inventory.Wallet.Add(coins);
             player.Inventory.Items.Add(item, count);
             player.Inventory.Announce(item, count, coins);

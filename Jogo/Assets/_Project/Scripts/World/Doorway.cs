@@ -1,6 +1,7 @@
 using EnchantedVale.Dialogue;
 using EnchantedVale.Interaction;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using EnchantedVale.UI;
 using UnityEngine;
 
@@ -39,6 +40,7 @@ namespace EnchantedVale.World
                 return;
             }
             player.Lock();
+            SoundPlayer.Play(Sfx.Door);
             fader.FadeThrough(() =>
             {
                 player.Teleport(destination.position, arrivalLook);
