@@ -21,13 +21,16 @@ def passo(f, amplitude, alto, apoio=.6):
 def poeira(im, x, y, f, larg=22, sem=4, lascas=6, tons=POEIRA, frente=1.0):
     """Pó que se levanta rente ao chão e se rasga; f de 0 a 1."""
     r = random.Random(sem); n = base.ruido(sem + 70, 3.4); px = im.load(); o = 1 - (1 - f) ** 2
-    for i in range(11):
-        u = r.uniform(-1, 1); a = x + (u * larg * (.35 + .85 * o)) + frente * larg * .25 * o; z = y - r.uniform(0, 5) * (.4 + o) - 5 * o * (1 - abs(u)); q = r.uniform(3.2, 6) * (.65 + .6 * math.sin(min(1, f + .25) * math.pi))
-        for j in range(int(z - q), int(min(im.height - 1, z + q)) + 1):
+    n2 = base.ruido(sem + 71, 1.8); m = {}
+    for i in range(13):                                                 # rolos de pó: um só volume, claro no alto e à esquerda
+        u = r.uniform(-1, 1); a = x + (u * larg * (.35 + .85 * o)) + frente * larg * .25 * o; q = r.uniform(2.6, 6.2) * (.65 + .6 * math.sin(min(1, f + .25) * math.pi)) * (1.15 - .5 * abs(u)); z = y - r.uniform(0, 5) * (.4 + o) - 5 * o * (1 - abs(u))
+        for j in range(int(z - q), int(min(im.height - 1, y + 1, z + q)) + 1):
             for l in range(int(a - q * 1.3), int(a + q * 1.3) + 1):
-                e = ((l - a) / (q * 1.3)) ** 2 + ((j - z) / q) ** 2
-                if e < 1 and 0 <= l < im.width and 0 <= j <= y + 2 and n(l + i * 9, j) > f * 1.15 - .28 + e * .25:
-                    px[l, j] = tons[0 if (l - a) + (j - z) * 1.4 < -q * .55 else 1 if (l - a) + (j - z) < q * .5 else 2]
+                e = ((l - a) / (q * 1.3)) ** 2 + ((j - z) / q) ** 2 + (n2(l, j) - .5) * .7
+                if e < 1 and 0 <= l < im.width and j >= 0 and n(l + 5, j * 1.3) > f * 1.1 - .32 + max(0, e) * .22:
+                    m[l, j] = max(m.get((l, j), -9), -((l - a) * .5 + (j - z)) / q + (n(l * 1.2, j) - .5) * 1.3)
+    for p, v in m.items():
+        px[p] = tons[0 if v > .62 else 1 if v > -.1 else 2]
     for i in range(lascas):
         a = r.uniform(-2.6, -.5); v = r.uniform(16, 34); l, j = int(x + math.cos(a) * v * f * 1.3), int(y - 2 + math.sin(a) * v * f * 1.5 + 34 * f * f)
         if f < .9 and j < y + 1:
