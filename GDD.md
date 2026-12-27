@@ -1,0 +1,107 @@
+# Beyond the Enchanted Vale (nome provisório)
+
+RPG 2D top-down em pixel art. Começa acolhedor e cotidiano e se torna, aos poucos, sombrio e perturbador.
+
+Histórico e motivos das decisões: `DECISIONS.md`.
+
+## 1. Decisões aprovadas
+
+### Família
+- **Protagonista:** adulto, com nome e aparência escolhidos pelo jogador.
+- **Irmã:** criança, com personalidade e eventos próprios. Em certo momento é raptada pelo demônio, e salvá-la é missão do protagonista.
+- **Pai:** nasceu no vilarejo, cresceu sob a ameaça e foi embora sem contar a verdade à família. Morreu pela maldição, no que pareceu uma causa comum.
+- **Mãe:** apenas mencionada. Seu destino não pode ser definido sem aprovação.
+
+### O demônio
+- Foi selado por uma civilização antiga, hoje extinta.
+- Foi libertado há décadas, quando os adolescentes Ambrose, Maelis e Edith exploraram uma gruta, encontraram um baú e realizaram uma ação que desfez o selo.
+- Exige crianças do vilarejo e recupera poder ao absorver suas almas. Quer abrir os portões do inferno.
+- Não é onisciente. Pode imitar pessoas ou criaturas desconhecidas, mas não pessoas conhecidas.
+
+### A maldição
+- Atinge quem nasceu no vilarejo e revela o demônio diretamente ou age diretamente contra ele.
+- Fugir não a desfaz. O prazo varia, e a morte pode parecer natural.
+- A investigação indireta, por documentos, símbolos e mensagens codificadas, é permitida.
+- Nenhuma regra nova sem aprovação.
+
+### O baú e o encantamento
+- O baú pode absorver o demônio por completo.
+- O encantamento que o faz funcionar foi dividido em fragmentos espalhados pelo mundo.
+
+### Finais
+| Condição | Resultado |
+|---|---|
+| Cinco habilidades em 100% | Selamento definitivo |
+| Habilidades desenvolvidas, mas alguma abaixo de 100% | Vitória aparente. O pós-créditos revela que o demônio vive |
+| Habilidades muito baixas | O demônio vence |
+
+- Habilidades: Sobrevivência, Exploração, Construção, Conhecimento e Magia.
+- Os últimos pontos de cada uma vêm de marcos únicos.
+- O combate não influencia os finais.
+
+### Clima
+- Vale: sol, nublado, chuva e neblina. Neve só nas montanhas. Sem estações por enquanto.
+
+### NPCs
+| Faixa | Nome | Nome anterior | Papel e relações |
+|---|---|---|---|
+| Criança | Clara | | Curiosa e observadora. Filha da Marina, irmã do Miguel |
+| Criança | Miguel | | Brincalhão e inquieto. Filho da Marina |
+| Criança | Wren | Helena | Inteligente e reservada. Filha da Eleanor |
+| Criança | Tomás | | Gentil e tímido. Filho do Bento |
+| Adolescente | Rowan | Rafael | Rebelde e sarcástico. Filho do Garrick, amigo do Caio |
+| Adolescente | Lívia | | Madura e protetora. Neta da Dalva, sobrinha da Marina e do Davi |
+| Adolescente | Nyra | Beatriz | Corajosa e teimosa. Neta da Maelis |
+| Adolescente | Caio | | Sociável e aventureiro. Neto do Sebastião |
+| Adulto | Garrick | Augusto | Ferreiro. Pai do Rowan |
+| Adulto | Marina | | Médica. Filha da Dalva, mãe de Clara e Miguel |
+| Adulto | Bento | | Agricultor. Filho do Sebastião, pai do Tomás |
+| Adulto | Eleanor | Isadora | Bibliotecária. Mãe da Wren |
+| Adulto | Orvell | Elias | Coletor de ervas e preparador de remédios. Confidente antigo da Morgana |
+| Adulto | Cecília | | Comerciante. Prima da Marina |
+| Adulto | Davi | | Explorador. Tio da Lívia |
+| Adulto | Morgana | | Bruxa e mentora de Magia. Cabelos roxos e olhos azuis. Opção romântica |
+| Adulto | Thorne | Samuel | Carpinteiro e mentor de Construção |
+| Adulto | Vessa | Valéria | Viajante recém-chegada |
+| Idoso | Ambrose | Anselmo | Desconfiado. Esteve na gruta. Irmão da Edith |
+| Idoso | Maelis | Amélia | Doce e protetora. Esteve na gruta. Avó da Nyra |
+| Idoso | Edith | Olívia | Terceira sobrevivente da gruta. Irmã do Ambrose |
+| Idoso | Sebastião | | Pai do Bento, avô do Tomás e do Caio |
+| Idoso | Dalva | | Mãe da Marina, avó de Lívia, Clara e Miguel |
+| Idoso | Naevra | Nair | Antiga responsável pelos registros do vilarejo |
+
+Só personagens adultos elegíveis podem ter romance.
+
+### Direção visual
+- Pixel art com base nas três referências do briefing: personagens da 1, mundo de dia da 2, noite e cavernas da 3.
+- Adulto de 48 px de altura.
+- Herói e cenário aprovados na versão feita no PixelLab (`Arte/pixellab/`), combinada com ajustes por código.
+- Padrão completo em `ART_GUIDELINES.md`.
+
+## 2. Propostas aguardando aprovação
+- Unity 6.3 LTS com URP 2D.
+- Aparência da Morgana em `Arte/pixellab/png/morgana.png`: vestido escuro, xale verde-musgo, broche de lua, frascos e ervas.
+- Restante do padrão visual: base de 640×360, tile de 32 px, contorno colorido de 1 px, três direções desenhadas. Altura das crianças a definir.
+- Roxo saturado reservado para Morgana e para a magia.
+- Personalização por camadas, com muitas cores e poucas formas.
+- Primeira versão jogável: casa, trecho do vilarejo, uma caverna, 3 NPCs, 2 monstros e 1 arma.
+- Usar raridade ou qualidade nos equipamentos, não as duas.
+- Repositório privado `beyond-the-enchanted-vale`.
+
+## 3. Questões em aberto
+- Com que frequência o demônio exige uma criança?
+- Por que e quando o demônio rapta a irmã?
+- Como morreram os pais da Lívia, e o que houve com a criança escolhida?
+- Por qual lado da família o Davi é tio da Lívia?
+- Quem são os pais do Caio e da Nyra?
+- Quem são a mãe do Rowan e do Tomás e o pai da Wren, da Clara e do Miguel?
+- Detalhes do ritual e dos fragmentos.
+- Conceito dos cinco chefes.
+- Quantidade de regiões principais.
+- Ciclo de dia e noite.
+
+## 4. Sistemas implementados
+Nenhum.
+
+## 5. Sistemas não implementados
+Todos. O desenvolvimento ainda não começou.

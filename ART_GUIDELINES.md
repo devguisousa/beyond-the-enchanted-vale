@@ -1,0 +1,69 @@
+# Guia de arte
+
+Itens marcados com **(proposta)** ainda aguardam aprovação. O restante segue as decisões 002, 003 e 012 a 015 de `DECISIONS.md`.
+
+## Referências
+| Referência | O que usamos |
+|---|---|
+| 1. Personagens | Silhueta, proporção, contraste, mãos e punhos legíveis, sombra colorida |
+| 2. Mundo de dia | Verdes, chão calmo, sombra em massa única, construções detalhadas |
+| 3. Mundo sombrio | Azul frio, pouco brilho, luz quente como destaque |
+
+São referências de linguagem visual. Não copiar personagens, cenários nem elementos. Não enviar essas imagens a serviços externos sem autorização.
+
+## Escala
+| Item | Valor |
+|---|---|
+| Resolução base | 640×360 **(proposta)** |
+| Tile e Pixels Per Unit | 32 px, PPU 32 **(proposta)** |
+| Adulto | 48 px de altura. Os sprites do PixelLab medem 49 a 50 px com o contorno |
+| Proporção do adulto | cerca de 3 cabeças |
+| Criança | 36 px **(proposta)** |
+| Quadro de personagem na folha | 80×80 px, pés na linha 65, centro na coluna 40 **(proposta)** |
+| Casa pequena | cerca de 220×210 px, porta com altura maior que a de um adulto |
+
+Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
+
+## Personagens
+- Vista de cima em 3/4, com 8 direções.
+- Animar sul, sudeste, leste, nordeste e norte. As direções do lado oeste são espelhadas.
+- Andar e correr com 8 quadros. A velocidade do quadro acompanha a distância percorrida, para o pé não deslizar.
+- Contorno de 1 px, escuro.
+- Olhos pequenos, de 1 a 2 px de largura.
+- Uma paleta única por personagem, com até 56 cores.
+- **Morgana:** cabelos roxos e olhos azuis, sempre.
+- **Roxo vivo** reservado para Morgana e para a magia **(proposta)**.
+
+## Cores principais
+| Uso | Cores, da mais clara à mais escura |
+|---|---|
+| Grama | `#a2c880` `#8cbb73` `#7fb06c` `#69a062` `#4f8a5a` |
+| Terra | `#e2cb9c` `#d3b684` `#c2a273` `#a5855c` `#7d6146` |
+| Noite e cavernas | `#36535c` `#274150` `#1c2c46` `#2d2140` `#140c2e` |
+| Luz quente | `#ffb85c` `#ff9a48` `#d98a35` |
+
+## Luz e sombra
+- Luz desenhada vinda do alto, à esquerda.
+- Sombra no chão em massa única, deslocada para a direita, no tom mais escuro da própria superfície.
+- Dia, entardecer e noite são feitos por iluminação, sem redesenhar os sprites.
+- À noite, luz quente só em janelas, lampiões e fogo.
+
+## Cenário
+- **Chão:** tileset de 32 px com transição por cantos. Alternar o tile liso e o com tufos, para não formar grade.
+- **Árvores:** copa em massas grandes de folhas, tronco com casca e raízes aparentes.
+- **Construções:** fachada visível, telhado grande, materiais irregulares. A deterioração aparece em musgo, buracos e remendos, que somem com as reformas.
+
+## Monstros e interface
+Ainda não definidos.
+
+## Produção com o PixelLab
+1. Personagem novo: `create_character_pro_flash`, 52×52, `low top-down`, com o herói (sul) como imagem de estilo e **sem** copiar a paleta dele. Custa 6 gerações.
+2. Caminhada: `animate_character` com `template_action="walking"`, uma direção por vez. Custa 5 gerações.
+3. Construções e árvores: desenhar a base por código e refinar com `edit_image_pixen`. Custa 1 geração e mantém o desenho.
+4. Objetos pequenos: `create_map_object`, um por vez. Em grupo, a qualidade cai.
+5. Guardar o original em `Arte/pixellab/original/` e ajustar cores e montagem em `Arte/pixellab/montar.py`.
+6. Conferir na cena, de dia e à noite, antes de aprovar.
+
+## Exemplos
+- Aprovados: herói, casa, árvores, objetos e chão em `Arte/pixellab/png/`.
+- Aguardando aprovação: Morgana, em `Arte/pixellab/png/morgana.png`.
