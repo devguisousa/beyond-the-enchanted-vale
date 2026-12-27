@@ -6,11 +6,32 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
+import agua  # noqa: E402
 import mapa  # noqa: E402
+import vegetacao  # noqa: E402
 import vila_casas as casas  # noqa: E402
 
 COLUNAS, LINHAS, T = 84, 56, 32
 PRACA = (42.0, 36.4, 6.0, 4.1)              # centro e raios
+PONTE_X = 36.0
+CLAREIRA = (36.0, 5.3, 4.2, 2.3)            # do outro lado do rio
+RESERVADOS = [(36.4, 44.5), (34.4, 43.2), (35.6, 43.3), (33.2, 43.2), (18.3, 39.2), (19.6, 38.9), (41.4, 43.4)]   # onde os moradores ficam fora da rua
+
+
+def rio_centro(x):
+    """Meio do rio, em pixels."""
+    return 11.0 * T + 24 * math.sin(x / 190) + 9 * math.sin(x / 71 + 1)
+
+
+def rio_meia(x):
+    return 47 + 5 * math.sin(x / 130 + 2)
+
+
+def dist_rio(x, y):
+    """Distância até a margem, em tiles."""
+    return (abs(y * T - rio_centro(x * T)) - rio_meia(x * T)) / T
+
+
 CAMINHOS = [
     [(42, 56), (42, 48), (41.6, 44), (42, 38)],                              # entrada, pelo sul
     [(42, 36), (42.2, 31), (42, 28)],                                        # até a biblioteca
@@ -22,15 +43,16 @@ CAMINHOS = [
     [(42, 28.6), (47, 28), (48.8, 26), (54, 25.6), (62, 25.7), (67, 25.5)],  # rua de cima, leste
     [(12, 47.4), (9.6, 46.4), (8.6, 44)],                                    # até o moinho
     [(21.6, 35.4), (22.2, 38.4)],                                              # até o lago
+    [(35.4, 26), (35.9, 22), (35.6, 18), (PONTE_X, 15), (PONTE_X, 6.4)],      # trilha da ponte
     [(72, 35.4), (72.4, 38), (72.4, 45.4)],                                  # entre as plantações
 ]
-LARGURAS = [1.1, 1.0, .95, .95, .8, .8, .8, .8, .7, .6, .6]
+LARGURAS = [1.1, 1.0, .95, .95, .8, .8, .8, .8, .7, .6, .62, .6]
 PREDIOS = [("biblioteca", 42, 27.2), ("loja", 30.2, 33.9), ("moradia1", 21.2, 33.7), ("ferraria", 54.6, 33.9), ("clinica", 28.2, 46.1), ("moradia2", 55.8, 46.1),
            ("estalagem", 55.2, 24.2), ("sobrado", 30.6, 24.2), ("cabana", 21.2, 24.2), ("casa_pedra", 11.4, 24.2), ("moinho", 8.6, 42.6), ("casa_l", 66.4, 24.2), ("chale", 65.0, 33.8),
            ("carpintaria", 10.6, 33.8), ("celeiro", 74.6, 33.6), ("chale_alto", 17.6, 46.0), ("chale2", 66.6, 46.0)]
 
 
-CHAO = ("calcada", "lago", "plantio1", "plantio2")
+CHAO = ("calcada", "ponte", "lago", "plantio1", "plantio2")
 
 
 def porta(n, x):
@@ -78,7 +100,9 @@ def objetos():
         ("bigorna", 59.0, 34.9), ("barril", 60.2, 34.0), ("caixote", 50.6, 34.2), ("lampiao", 61.2, 34.3), ("lampiao", 70.0, 34.0), ("feno", 78.6, 33.9), ("feno", 79.6, 34.9), ("carroca", 77.6, 37.0),
         ("plantio1", 67.8, 39.4), ("plantio2", 77.0, 40.4), ("plantio1", 77.0, 43.2), ("espantalho", 79.9, 42.0), ("cerca", 77.2, 45.4), ("cerca", 73.4 + 7.6, 45.4),
         # rua de cima
-        ("lampiao", 26.1, 24.6), ("lampiao", 35.0, 24.4), ("lampiao", 49.6, 24.5), ("lampiao", 61.4, 24.5), ("barril", 60.6, 24.1), ("barril", 59.9, 24.4), ("carroca", 15.6, 24.4), ("feno", 6.6, 24.6), ("feno", 5.6, 42.2), ("carroca", 12.2, 41.2), ("floreira", 24.4, 24.4), ("floreira", 69.9, 24.4), ("cerca", 5.4, 27.6),
+        ("lampiao", 26.1, 24.6), ("lampiao", 34.0, 24.5), ("lampiao", 49.6, 24.5), ("lampiao", 61.4, 24.5), ("barril", 60.6, 24.1), ("barril", 59.9, 24.4), ("carroca", 15.6, 24.4), ("feno", 6.6, 24.6), ("feno", 5.6, 42.2), ("carroca", 12.2, 41.2), ("floreira", 24.4, 24.4), ("floreira", 69.9, 24.4), ("cerca", 5.4, 27.6),
+        # outro lado do rio
+        ("marco2", 34.0, 4.6), ("marco3", 38.2, 4.9), ("banco", 32.8, 6.4), ("lampiao", 33.9, 14.6),
         # rua de baixo
         ("lampiao", 40.2, 49.2), ("lampiao", 43.9, 49.2), ("lampiao", 32.6, 46.6), ("lampiao", 51.6, 46.6), ("lampiao", 61.0, 46.5), ("floreira", 24.4, 46.5), ("floreira", 58.9, 46.4), ("varal", 13.0, 44.8), ("floreira", 20.2, 46.4), ("placa_vila", 44.6, 50.9),
         ("muro", 38.0, 52.6), ("muro", 46.2, 52.6), ("muro", 34.2, 52.8), ("muro", 50.0, 52.8), ("cerca", 61.4, 49.4), ("cerca", 22.0, 50.6)]
@@ -89,8 +113,10 @@ def objetos():
     def no_predio(a, b, f=0.0):
         return any(abs(a - px) < meia(n) + .8 + f and py - 6.8 - f < b < py + 1.4 + f for n, px, py in PREDIOS)
 
+    ocupado += [(a, b, 1.0) for a, b in RESERVADOS]
+
     def livre(a, b, q):
-        return all(math.hypot(a - i, (b - j) * 1.3) > q + k * .72 for i, j, k in ocupado) and not no_predio(a, b)
+        return dist_rio(a, b) > .35 and all(math.hypot(a - i, (b - j) * 1.3) > q + k * .72 for i, j, k in ocupado) and not no_predio(a, b)
 
     def esconde(a, b):                                       # a copa não cobre construções, passagens nem objetos
         if any(abs(a - px) < meia(n) + 2.2 and 0 < b - py < 5.4 for n, px, py in PREDIOS) or any(abs(a - i) < 2.4 and 0 < b - j < 5.2 for i, j, k in ocupado if k):
@@ -102,6 +128,9 @@ def objetos():
         a, b = r.uniform(-1, COLUNAS + 1), r.uniform(1.5, LINHAS + 4.5)
         borda = min(a, COLUNAS - a, b - 2, LINHAS + 2 - b)
         if r.random() > (1 if borda < 3.5 else .10):
+            continue
+        x0, y0, rx, ry = CLAREIRA
+        if ((a - x0) / rx) ** 2 + ((b - 1 - y0) / (ry + 1)) ** 2 < 1 or dist_rio(a, b) < .5 or 0 < b - 11 < 5 and abs(a - PONTE_X) < 3.5:
             continue
         if esconde(a, b) or no_predio(a, b, .4) or not livre(a, b, 1.2) or any(math.hypot(a - i, (b - j) * 1.55) < (2.5 if borda < 3 else 5.2) for _, i, j in arvores):
             continue
@@ -123,13 +152,52 @@ MORADORES = {"dalva": (39.4, 40), "cecilia": (37.1, 36.4), "garrick": (57.6, 35.
 
 
 def cena():
-    return {"linhas": tiles(), "objetos": sorted(objetos(), key=lambda p: p[2])}
+    o = vegetacao.variar(objetos(), 23); r = random.Random(5)
+    fixos = [(x, y, {"poco": 1.2, "banca1": 1.5, "banca2": 1.5, "lago": 3.0, "plantio1": 2.2, "plantio2": 2.2, "cerca": 2.0, "muro": 1.9, "varal": 1.6, "carroca": 1.3}.get(n, .7), 3.6 if n == "lago" else 2.3 if n in CHAO else 1.1) for n, x, y in o if not n.startswith(("arvore", "arbusto", "flores", "pedra")) and n not in casas.DADOS]
+
+    def pode(x, y):
+        return (dist_caminho((x, y)) > .22 and dist_rio(x, y) > .25 and all(abs(x - a) > c + .2 or not -.5 < b - y + .4 < d for a, b, c, d in fixos)
+                and not any(abs(x - a) < meia(n) + .3 and b - 2.2 < y < b + .7 for n, a, b in PREDIOS) and all(math.hypot(x - a, y - b) > .5 for a, b in RESERVADOS))
+    o += vegetacao.semear(330, COLUNAS, LINHAS, pode, 24)
+    for _ in range(46):                                              # taboas nas margens do rio
+        x = r.uniform(1, COLUNAS - 1); sul = r.random() < .6
+        if abs(x - PONTE_X) > 2.2:
+            o.append(("taboa", x, (rio_centro(x * T) + (rio_meia(x * T) + 5 if sul else 9 - rio_meia(x * T))) / T))
+    o += [("taboa", 19.6, 41.5), ("taboa", 20.2, 41.8), ("taboa", 24.3, 41.4), ("taboa", 24.8, 40.9)]
+    o.append(("ponte", PONTE_X, (rio_centro(PONTE_X * T) + ponte_comp() / 2) / T))
+    return {"linhas": tiles(), "objetos": sorted(o, key=lambda p: p[2])}
+
+
+def ponte_comp():
+    return int(2 * rio_meia(PONTE_X * T)) + 30
+
+
+def aguas():
+    """Lista de (nome, quadros, x, y do canto) e caixas sólidas, em pixels."""
+    pedras = [(300, -6, 1), (640, 14, 2), (905, -12, 3), (1420, 8, 1), (1760, -10, 2), (2080, 12, 1), (2430, -4, 3)]
+    qs, y0 = agua.rio(COLUNAS * T, rio_centro, rio_meia, pedras=pedras); metade = COLUNAS * T // 2; h = qs[0].height
+    lista = [(f"rio{i}", [q.crop((i * metade, 0, i * metade + metade, h)) for q in qs], i * metade, y0) for i in (0, 1)]
+    lx, ly = next((x, y) for n, x, y in objetos() if n == "lago"); lg = agua.lago(); lista.append(("lago", lg, round(lx * T) - 88, round(ly * T) - 112))
+    caixas = []
+    for x in range(0, COLUNAS * T, 32):
+        if abs(x + 16 - PONTE_X * T) > 46:
+            caixas.append((x, round(rio_centro(x + 16) - rio_meia(x + 16)) + 4, 32, round(2 * rio_meia(x + 16)) - 8))
+    px, c0, meia_r = round(PONTE_X * T), rio_centro(PONTE_X * T), rio_meia(PONTE_X * T)
+    for x0, x1 in ((PONTE_X * T - 62, PONTE_X * T - 34), (PONTE_X * T + 34, PONTE_X * T + 62)):          # fecha os vãos ao lado da ponte
+        caixas.append((round(x0), round(c0 - meia_r) - 10, round(x1 - x0), round(2 * meia_r) + 20))
+    for i in range(0, 176, 16):
+        ys = [y for y in range(112) if lg[0].getpixel((i + 8, y))[3]]
+        if len(ys) > 14:
+            caixas.append((lista[2][2] + i, lista[2][3] + ys[0] + 5, 16, len(ys) - 12))
+    return lista, caixas
 
 
 def imagem(nome):
     n = "placa" if nome == "placa_vila" else nome
+    if n == "ponte":
+        return agua.ponte(ponte_comp())
     pasta = "vila/" if n in casas.PREDIOS or n in casas.OBJETOS or n in casas.ANIMADOS else ""
-    im = Image.open(f"{m.SAIDA}/{pasta}{n}.png").convert("RGBA")
+    im = Image.open(f"{m.SAIDA}/{pasta}{n}.png" if pasta else vegetacao.arte(n)).convert("RGBA")
     return im.crop((0, 0, casas.ANIMADOS[n][1], im.height)) if n in casas.ANIMADOS else im
 
 
@@ -138,7 +206,10 @@ def previa(c, arq):
     for j, l in enumerate(c["linhas"]):
         for i, (k, v) in enumerate(l):
             im.paste(liso if v == "liso" else ts[k].transpose(Image.FLIP_LEFT_RIGHT) if v == "espelhado" else ts[k], (i * T, j * T))
-    for n, x, y in sorted(c["objetos"], key=lambda o: (0 if o[0].startswith("flores") or o[0] in CHAO else 1, o[2])):
+    for _, qs, x, y in aguas()[0]:
+        im.paste(qs[0], (x, y), qs[0])
+    c = {**c, "objetos": [q for q in c["objetos"] if q[0] != "lago"]}
+    for n, x, y in sorted(c["objetos"], key=lambda o: (0 if o[0] in CHAO else 1, o[2])):
         p = imagem(n); im.paste(p, (round(x * T - p.width / 2), round(y * T - p.height)), p)
         if n == "moinho":
             q = Image.open(f"{m.SAIDA}/vila/pas.png").crop((144, 0, 288, 144)); im.paste(q, (round(x * T) - 72, round(y * T) - p.height + 66 - 72), q)

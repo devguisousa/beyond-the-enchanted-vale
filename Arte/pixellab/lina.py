@@ -12,6 +12,7 @@ from PIL import Image
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
 import heroina as h  # noqa: E402
+import rosto  # noqa: E402
 
 Q, LINHA = m.Q, h.LINHA
 FILEIRAS = (36, 39, 42, 45, 47, 50, 52, 55, 57, 60)        # fileiras retiradas do corpo
@@ -102,7 +103,8 @@ def folha():
         for d in range(5):
             for i in range(8):
                 y = (a * 5 + d) * Q
-                o.paste(quadro(im.crop((i * Q, y, i * Q + Q, y + Q)), d, i if a else 0, forca), (i * Q, y))
+                q = im.crop((i * Q, y, i * Q + Q, y + Q))
+                o.paste(rosto.pintar_olhos(quadro(q, d, i if a else 0, forca), rosto.achar_olhos(q, d), q, (86, 148, 96), len(FILEIRAS)), (i * Q, y))
     return o
 
 
