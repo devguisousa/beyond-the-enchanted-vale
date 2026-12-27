@@ -1,22 +1,21 @@
-using EnchantedVale.Dialogue;
 using EnchantedVale.Interaction;
 using EnchantedVale.Player;
 using UnityEngine;
 
-namespace EnchantedVale.NPCs
+namespace EnchantedVale.Dialogue
 {
-    /// <summary>Permite conversar com um NPC.</summary>
-    public sealed class NpcTalker : MonoBehaviour, IInteractable
+    /// <summary>Abre um texto ao interagir: conversa com um NPC, placa ou objeto para examinar.</summary>
+    public sealed class DialogueTrigger : MonoBehaviour, IInteractable
     {
         [SerializeField] DialogueData dialogue;
         [SerializeField] SpriteRenderer prompt;
         [SerializeField] DialogueBox box;
 
-        // provisório: passa para o sistema de relacionamentos e salvamento quando existir
+        // provisório: passa para o salvamento quando ele existir
         bool alreadyMet;
 
         public Vector2 Position => transform.position;
-        public bool IsTalking { get; private set; }
+        public bool IsOpen { get; private set; }
 
         void Awake() => prompt.enabled = false;
 
@@ -24,11 +23,11 @@ namespace EnchantedVale.NPCs
 
         public void Interact(PlayerController player)
         {
-            IsTalking = true;
+            IsOpen = true;
             player.Lock(Position);
             box.Open(dialogue, alreadyMet, Position, () =>
             {
-                IsTalking = false;
+                IsOpen = false;
                 alreadyMet = true;
                 player.Unlock();
             });

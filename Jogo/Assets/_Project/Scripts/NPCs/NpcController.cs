@@ -1,4 +1,5 @@
 using EnchantedVale.Characters;
+using EnchantedVale.Dialogue;
 using EnchantedVale.Player;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ namespace EnchantedVale.NPCs
     public sealed class NpcController : MonoBehaviour
     {
         [SerializeField] CharacterView view;
-        [SerializeField] NpcTalker talker;
+        [SerializeField] DialogueTrigger talker;
         [SerializeField] PlayerController player;
         [SerializeField] PatrolStop[] stops;
         [SerializeField] float speed = 1.06f;
@@ -24,7 +25,7 @@ namespace EnchantedVale.NPCs
             route = new PatrolRoute(stops, speed);
         }
 
-        bool NoticesPlayer => talker.IsTalking || ToPlayer.sqrMagnitude < noticeDistance * noticeDistance;
+        bool NoticesPlayer => talker.IsOpen || ToPlayer.sqrMagnitude < noticeDistance * noticeDistance;
         Vector2 ToPlayer => player.transform.position - transform.position;
 
         void Update() =>
