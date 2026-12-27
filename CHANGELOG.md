@@ -5,11 +5,13 @@
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.
 - Quatro crianças no vilarejo, do tamanho da Lina, e seis moradores novos que completam as famílias.
-- Relações com dez corações, conversa diária, presentes com gosto próprio e página de pessoas.
+- Relações com dez corações: conversa, companhia, presentes com gosto próprio, retribuição e página de pessoas.
+- Correção dos tracinhos que corriam pelas árvores, pela casa e pelo rio quando a câmera andava.
+- Correção do clique na aba Pessoas, e clique na barra rápida para escolher o item.
+- Rosto do Ambrose refeito de lado. Espantalho redesenhado, com um corvo.
 - Loja e mochila redesenhadas como banca de madeira e bolsa de couro, sem textos sobrepostos.
 - Interior da estalagem e da biblioteca, com horário, e Jonas, o dono da estalagem.
 - Herói mais rápido ao andar e correr.
-- Árvores e casas não ficam mais transparentes: abrem um recorte em volta do herói.
 - Correção do cabelo e do rosto dos personagens de lado.
 - Relações com os moradores em quatro níveis, com reações e falas próprias.
 - Loja e mochila refeitas, com cartão do item, quantidade e cesta.

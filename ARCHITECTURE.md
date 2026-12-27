@@ -79,9 +79,9 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Produto novo: criar o item com preço de venda e incluir na lista de `CeciliaShop()`.
 
 ## Jeito dos moradores
-- `Relationships` guarda os pontos e calcula corações e faixa de reação. `DialogueTrigger` soma uma conversa por dia, `GiftReceiver` recebe presentes, e `DailyRelations` aplica a queda na virada do dia. `NpcExpression` escolhe a reação da faixa.
+- `Relationships` guarda os pontos e calcula corações e faixa de reação. `DialogueTrigger` soma uma conversa por dia, `Companionship` conta o tempo por perto, e `GiftReceiver` recebe presentes e retribui. `NpcExpression` escolhe a reação da faixa.
 - `RelationLimit` do `DialogueData` segura a relação até certo ponto da história.
-- Jogos salvos na versão 1 têm os pontos convertidos em `SaveFile.Upgrade`.
+- Jogos salvos em versões antigas têm a confiança convertida em `SaveFile.Upgrade`.
 - `NpcExpression` observa o `NpcController` e mostra gesto, reação e balão. Não decide para onde o morador vai.
 - Desenho: `figurino.py` separa o quadro em partes, `moradores.py` veste e penteia, `gestos.py` anima.
 
@@ -100,8 +100,8 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Ruas, casas, horários e falas ficam em `ValleyRoadBuilder.Residents.cs`. O teste `TrajetosDosMoradoresEstaoLivres` acusa qualquer trajeto que passe por algo sólido.
 - `DialogueData.timed` guarda falas por horário.
 
-## Recorte em volta do herói
-- `OpenAroundHero` fica em árvores e casas e avisa o `HeroCutout`, que abre uma máscara de folhas em volta do herói. O objeto nunca fica transparente, porque dois deles sobrepostos mostravam emendas.
+## Imagens alinhadas aos pixels
+- `ArtImporter` põe o pivô de toda imagem em um pixel inteiro, e os objetos ficam em posições inteiras. Em meio pixel, a placa de vídeo troca de coluna conforme a câmera anda, e tracinhos correm pelo desenho. O teste `CenarioFicaAlinhadoAosPixels` acusa.
 
 ## Interiores do vilarejo
 - Estalagem em x = 140 e biblioteca em x = 180, em `ValleyRoadBuilder.Rooms.cs`. O desenho vem de `salas.py`.
@@ -113,7 +113,7 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 
 ## Testes
 - Usam `SaveFile.FolderOverride` e devolvem as preferências ao fim, para não tocar no jogo de quem testa.
-- O teste de clique do mouse só roda com o editor aberto.
+- O teste de clique do mouse só roda com o editor aberto. `NadaCobreOsBotoes` confere, sem janela, o que recebe cada clique.
 - Em máquina sem placa de vídeo (llvmpipe), as luzes pontuais mostram falhas pretas. É do desenho por software, não do jogo.
 
 ## Mapa

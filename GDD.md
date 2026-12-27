@@ -145,9 +145,11 @@ Só personagens adultos elegíveis podem ter romance.
 - Loja: 30 moedas no início. Sementes: cenoura 4, couve 6, tomate 9, abóbora 15. Venda: cenoura 5, couve 8, tomate 12, abóbora 22.
 - Tomate em 5 dias regados e abóbora em 7. As duas não devolvem semente. Cenoura e couve continuam devolvendo 1.
 - Falas reescritas de todos os personagens, em `Falas.txt`, inclusive as que já estavam aprovadas.
-- Relações: 250 pontos por coração, até 10. Uma conversa por dia vale 20.
-- Presentes: um por dia e dois por semana para cada pessoa. Adora 80, gosta 45, indiferente 20, não gosta tira 20. Cada um tem o seu gosto, em `ValleyRoadBuilder.Expressions.cs`.
-- Um dia inteiro sem conversar tira 2 pontos. Ninguém volta a ser desconhecido.
+- Relações por confiança. O primeiro coração pede 10, e cada um pede 2 a mais que o anterior: 190 para os dez.
+- Conversar vale 2 e fazer companhia vale 3, uma vez por dia cada. Companhia é ficar perto da pessoa por 20 minutos do jogo, mesmo sem falar.
+- Presentes: 3 dias de descanso entre um e outro. Adora 6, gosta 4, indiferente 2, não gosta 0. Repetir o último vale metade. Cada um tem o seu gosto, em `ValleyRoadBuilder.Expressions.cs`.
+- Quem gosta do presente retribui em outro dia, com 2 sementes.
+- Ninguém perde confiança por ausência nem por presente errado.
 - A Lina começa com 8 corações. A Morgana para em 3 até o capítulo 4.
 - Ainda não feitos: aniversários, cenas ao chegar a certos corações e romance.
 - Interior da estalagem e da biblioteca, com o Jonas, o almoço de Garrick, Thorne e Davi, e a Eleanor trabalhando com a Wren por perto.
@@ -185,11 +187,12 @@ Só personagens adultos elegíveis podem ter romance.
 - Vilarejo depois do portão, com praça, 17 construções por fora, 29 moradores com rotina, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
 - Placas e objetos que podem ser lidos.
 - Loja da Cecília, das 7h30 às 17h, com moedas salvas no jogo.
-- Dez corações por pessoa, salvos no jogo, com conversa diária, presentes e página de pessoas na mochila.
+- Dez corações por pessoa, salvos no jogo, com conversa, companhia, presentes, retribuição e página de pessoas na mochila.
 - Reação, distância e falas próprias conforme os corações.
+- Clique na barra rápida para escolher o item, além dos números e da roda do mouse.
 - Loja com prateleira, cartão do produto, quantidade e cesta. Mochila com cartão do item.
 - Gestos de trabalho, reações e balões de emoção dos moradores.
-- Árvores e casas abrem um recorte em volta do herói quando ele passa atrás.
+- Árvores e casas ficam transparentes quando o herói passa atrás.
 - Interior da estalagem e da biblioteca, com horário de funcionamento.
 
 ## 5. Sistemas não implementados
