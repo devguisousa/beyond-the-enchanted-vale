@@ -1,5 +1,7 @@
 # DOCUMENTO-MESTRE — ROTEIRO GERAL DO RPG
 
+> **Nota do projeto:** texto original do diretor. Onde ele difere das decisões 028 a 032 de `DECISIONS.md` (despertar e objetivo de Borius, captura, finais e entrada da Morgana), valem as decisões.
+
 **Versão:** 1.0  
 **Data:** 27/12/2026  
 **Gênero:** Fantasia, aventura, mistério, suspense, terror psicológico, fantasia sombria e drama emocional.

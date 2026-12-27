@@ -31,3 +31,8 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 025 | 2026-12-27 | Protagonista | O jogador escolhe entre homem e mulher | Textos usam `{o\|a}`. Todo novo gesto do herói precisa das duas versões. |
 | 026 | 2026-12-27 | Unidade visual | O jogo inteiro segue o estilo do lado de fora da casa, inclusive interiores e personagens | Interior e Lina refeitos com as texturas e os quadros aprovados. Regras em `ART_GUIDELINES.md`. |
 | 027 | 2026-12-27 | Casa e irmã | Visual novo do interior da casa e da irmã aprovado | Nome Lina e falas continuam como proposta. |
+| 028 | 2026-12-27 | Despertar de Borius | Mantida a 004: ele está solto há décadas, por Ambrose, Maelis e Edith | O capítulo 2 do roteiro vira a descoberta de que ele está solto. A tristeza antiga do vilarejo vem dessa época. |
+| 029 | 2026-12-27 | Objetivo de Borius | Vingança, domínio e extermínio são o motivo. As almas das crianças são o meio de recuperar o poder e abrir os portões do inferno | Explica por que ele ainda não atacou o mundo. |
+| 030 | 2026-12-27 | Captura | A vítima do capítulo 7 é sempre a irmã | As escolhas mudam como acontece, quem ajuda no resgate e em que estado ela volta. Completa a 008. |
+| 031 | 2026-12-27 | Finais | As cinco habilidades decidem o destino de Borius. As escolhas e relações decidem o destino das pessoas e do vilarejo | Completa a 007. |
+| 032 | 2026-12-27 | Morgana | O encontro na estrada continua no começo. A amizade, os segredos e a magia dela se abrem no capítulo 4 | Mantém a 019. |
