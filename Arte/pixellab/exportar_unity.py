@@ -16,13 +16,14 @@ import caverna  # noqa: E402
 import combate  # noqa: E402
 import criaturas  # noqa: E402
 import efeitos  # noqa: E402
+import acoes  # noqa: E402
 import gestos  # noqa: E402
+import golpes  # noqa: E402
 import heroina  # noqa: E402
 import horta  # noqa: E402
 import interface  # noqa: E402
 import interior  # noqa: E402
 import lina  # noqa: E402
-import magia  # noqa: E402
 import mapa  # noqa: E402
 import moradores  # noqa: E402
 import pecas  # noqa: E402
@@ -126,7 +127,12 @@ def main():
             base = heroina.pentear_folha(base)
         olhos = rosto.folha_olhos(base, guia, iris); d = pasta("Characters", "Hero")
         olhos.save(f"{d}/{n}.png"); rosto.piscar(olhos, guia).save(f"{d}/{n}_piscar.png")
-        (heroina.folha_acoes_heroi(iris) if n == "heroi" else heroina.folha_acoes(iris)).save(f"{d}/{n}_acoes.png")
+        corpo, manga = heroina.corpo_do(n, iris); acoes.folha(corpo, manga).save(f"{d}/{n}_acoes.png")
+        for arma, folha in golpes.folhas(corpo, manga, Image.open(f"{d}/{n}.png").convert("RGBA")).items():
+            folha.save(f"{d}/{n}_{arma}.png")
+    for arma in ("flecha", "virote", "faca"):
+        for k in range(16):
+            golpes.projetil(arma, k).save(f"{pasta('Characters', 'Hero')}/{arma}_{k:02}.png")
     for n, folha in (("homem", "heroi"), ("mulher", "heroina")):
         Image.open(f"{pasta('Characters', 'Hero')}/{folha}.png").crop((18, 13, 62, 67)).save(f"{pasta('UI')}/escolha_{n}.png")
     lina.folha().save(f"{m.SAIDA}/lina.png")
@@ -157,9 +163,9 @@ def main():
     for n in gestos.BALOES:
         gestos.balao(n).save(f"{pasta('UI', 'Emotes')}/{n}.png")
     combate.exportar(pasta("Characters", "Monsters"), pasta("Farming"))
-    for n, f in criaturas.FOLHAS.items():
-        criaturas.grade(f()).save(f"{pasta('Characters', 'Monsters')}/{n}.png")
-    efeitos.exportar(pasta("Effects")); magia.exportar(pasta("Effects"))
+    for n in criaturas.FOLHAS:
+        criaturas.grade(criaturas.com_dor(n)).save(f"{pasta('Characters', 'Monsters')}/{n}.png")
+    efeitos.exportar(pasta("Effects"))
     for n, w in (("slime", 24), ("fungo", 22), ("troll", 62), ("enraizado", 54), ("fantasma", 26), ("lobisomem", 48)):
         sombra(w, n).save(f"{pasta('Characters', 'Monsters')}/{n}_sombra.png")
     aldeia = pasta("Environments", "Village")

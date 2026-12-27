@@ -1,4 +1,4 @@
-"""Combate: golpe de espada e guarda do herói, monstros da primeira gruta e ícones."""
+"""Combate: armas de mão, guarda do herói, slime, fungo e ícones. Os golpes ficam em golpes.py."""
 import math
 import os
 import random
@@ -15,17 +15,9 @@ b, c = m.base, m.base.c
 Q, LINHA = m.Q, c("#0d0f1c")
 ACO = [c(x) for x in ("#f1f4ee", "#c3cfd2", "#8c9ca8", "#5c6a7e")]
 OURO = [c(x) for x in ("#e2b45c", "#a97a38", "#6c4a2c")]
-RASTRO = (c("#fffdf0"), c("#e6ecdc"), c("#bccfca"))
 
-# por direção: ângulo para onde olha, ombro da mão da arma e sentido do golpe
-GOLPE = {"south": (90, (18, 25), -1), "south-east": (45, (24, 25), 1), "east": (0, (26, 25), 1), "north-east": (-45, (32, 24), 1), "north": (-90, (35, 24), -1)}
-# três golpes em sequência: corte, volta e estocada. Cada quadro: ângulo, alcance do braço, avanço e inclinação
-CORTE = ((-70, 9, 0, 0), (-104, 9, -2, -2), (-120, 8, -3, -3), (-52, 12, 2, 2), (18, 13, 4, 3), (64, 12, 4, 3), (80, 11, 3, 2), (62, 10, 1, 1))
-VOLTA = ((66, 10, 1, 0), (92, 9, -1, -1), (108, 8, -2, -2), (48, 12, 2, 2), (-22, 13, 4, 3), (-70, 12, 4, 2), (-88, 11, 3, 1), (-60, 9, 1, 0))
-ESTOCADA = ((20, 7, 0, 0), (8, 3, -3, -3), (4, 0, -4, -4), (0, 14, 5, 4), (0, 17, 7, 5), (0, 16, 7, 5), (6, 12, 4, 3), (20, 9, 1, 1))
 ESCUDO = {"south": (30, 35, 9, 10), "south-east": (36, 34, 8, 10), "east": (37, 32, 5, 10), "north-east": (39, 26, 6, 9), "north": (13, 27, 8, 9)}
 FRENTE = ("south", "south-east", "east")
-corrida = None                                                         # folha do personagem correndo: empresta as pernas abertas
 
 
 def corpo_sem_mao(nome):
@@ -86,46 +78,6 @@ def cajado(t, x, y, ang, aceso=0):
                 b.ponto(t, px + dx * 2 + i, py + dy * 2 + j, magia.R[(0 if i + j < 0 else 1) if aceso else (2 if i + j < 0 else 3)])
 
 
-def pernas_abertas(nome, base):
-    """Metade de baixo tirada da corrida: o corpo avança de verdade no golpe."""
-    if corrida is None:
-        return base
-    d = m.DIRECOES.index(nome); return corrida.crop((2 * Q, (10 + d) * Q, 3 * Q, (11 + d) * Q))
-
-
-def corpo(nome, avanco, incl, passo):
-    """Tronco que avança e se inclina na direção do golpe, sobre as pernas paradas ou abertas."""
-    r = math.radians(GOLPE[nome][0]); px, py = round(math.cos(r) * avanco), round(math.sin(r) * avanco * .55); base = corpo_sem_mao(nome); pes = 14 + acoes.PERNAS; o = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); baixo = pernas_abertas(nome, base) if passo else base
-    ini = pes - 5 if py < 0 else pes; o.alpha_composite((base if ini < pes else baixo).crop((0, ini, Q, Q)), (0, ini)); lado = round(math.cos(r) * incl)
-    for y in range(0, pes + 2):
-        f = 1 - y / pes; d = px + round(lado * f); yy = y + py + (1 if passo else 0)
-        if 0 <= yy < Q:
-            tira = base.crop((0, y, Q, y + 1)); o.alpha_composite(tira.crop((max(0, -d), 0, Q, 1)), (max(0, d), yy))
-    return o, px + round(lado * .55), py + (1 if passo else 0)
-
-
-def golpear(nome, tipo, i):
-    frente, ombro, sentido = GOLPE[nome]; giro, alcance, av, incl = tipo[i]; ang = frente + giro * sentido; a = math.radians(ang); tr, px, py = corpo(nome, av, incl, 3 <= i <= 6 and nome not in ("south", "north"))
-    ox, oy = ombro[0] + 14 + px, ombro[1] + 14 + py; mao = (ox + math.cos(a) * alcance, oy + 2 + math.sin(a) * alcance * .85); atras = nome not in FRENTE or math.sin(a) < -.5 and nome != "east"
-    q, arma, bra = (Image.new("RGBA", (Q, Q), (0, 0, 0, 0)) for _ in range(3)); espada(arma, *mao, ang); arma = b.contornar(arma, LINHA); acoes.braco(bra, (ox, oy), mao)
-    for im in ((arma, bra, tr) if atras else (tr, arma, bra)):
-        q.alpha_composite(im)
-    return q
-
-
-CONJURO = ((-58, 9, 0, 0, 0), (-82, 12, -2, -2, 1), (-6, 13, 4, 3, 1), (0, 14, 5, 3, 1), (4, 11, 3, 1, 0), (-88, 12, 0, 0, 1))
-
-
-def conjurar(nome, i):
-    """Ergue o cajado, aponta e solta. O último quadro é o de canalizar."""
-    frente, ombro, sentido = GOLPE[nome]; giro, alcance, av, incl, luz = CONJURO[i]; ang = -90 + (6 if nome in FRENTE else -6) if i == 5 else frente + giro * sentido; a = math.radians(ang); tr, px, py = corpo(nome, av, incl, i in (2, 3) and nome not in ("south", "north"))
-    ox, oy = ombro[0] + 14 + px, ombro[1] + 14 + py; mao = (ox + math.cos(a) * alcance * .9 + (3 if i == 5 else 0), oy + (0 if i == 5 else 2) + math.sin(a) * alcance * (.35 if i == 5 else .85)); atras = nome not in FRENTE
-    q, arma, bra = (Image.new("RGBA", (Q, Q), (0, 0, 0, 0)) for _ in range(3)); recuo = 6 if i in (2, 3, 4) else 0; cajado(arma, mao[0] - math.cos(a) * recuo, mao[1] - math.sin(a) * recuo, ang, luz); arma = b.contornar(arma, LINHA); acoes.braco(bra, (ox, oy), mao)
-    for im in ((arma, bra, tr) if atras else (tr, arma, bra)):
-        q.alpha_composite(im)
-    return q
-
-
 def escudo(t, cx, cy, rx, ry):
     """Escudo redondo de tábuas, com aro de ferro e um amassado."""
     n = b.ruido(63, 3)
@@ -152,16 +104,14 @@ def guardar(nome, i):
     return q
 
 
-# grupos de oito quadros, na ordem da folha de ações: corte, volta, estocada, e guarda (2) com conjuro (6)
-def cortar(nome, i): return golpear(nome, CORTE, i)
-def voltar(nome, i): return golpear(nome, VOLTA, i)
-def estocar(nome, i): return golpear(nome, ESTOCADA, i)
-def guarda_ou_conjuro(nome, i): return guardar(nome, 6 + i) if i < 2 else conjurar(nome, i - 2)
-
-
 # ------------------------------------------------------------------ slime
 GOSMA = [c(x) for x in ("#b8cbb4", "#5f7f74", "#355052", "#1f3038", "#131c26")]
 CRANIO = ("..wwwww..", ".wwwwwwW.", "wwwwwwwWW", "wkkwwkkwW", "wkykwkykW", "wwwwkwwWW", ".WwWwWwW.", "..kWkWk..")
+
+
+def clarao(im):
+    import criaturas                                                   # criaturas usa este módulo: importa só na hora
+    return criaturas.clarao(im)
 
 
 def slime(w, h, dx=0.0, chao=42, olho=1, ferido=False, abre=0.0):
@@ -205,6 +155,7 @@ def folha_slime():
     L = [slime(13 + d, 17 - d * 1.2, .4 * d) for d in (0, .5, 1, 1.2, .8, .3)]
     L += [slime(16, 12, 0), slime(11, 21, 1.5, 40), slime(11.5, 19, 1, 34), slime(12.5, 17, 0, 34), slime(16.5, 11, 0), slime(14, 15.5, 0)]
     L += [slime(14.5, 14, -3, olho=2, ferido=True), slime(16, 11, 0, olho=3), slime(18, 7, 0, olho=0, abre=.12), slime(20, 5, 0, olho=0, abre=.34), slime(21, 3.4, 0, olho=0, abre=.52), slime(21, 2.6, 0, olho=0, abre=.72)]
+    L += [clarao(slime(14.5, 14, -1, olho=2)), slime(11, 19, -5, olho=2, ferido=True), slime(17, 10.5, -3, olho=2, ferido=True), slime(12.5, 17, 1, olho=1)]
     return grade(L)
 
 
@@ -277,6 +228,7 @@ def folha_fungo():
     L += [fungo(12.5, 12 + (.6 if i % 3 == 1 else 0), 14 - (i % 3 == 0), 3, i / 6 * 2 * math.pi, 1.4 * math.sin(i / 6 * 2 * math.pi)) for i in range(6)]
     L += [fungo(13, 12, 13, 3), fungo(14.5, 14, 12, 3), fungo(16.5, 16, 10, 3), fungo(18, 10, 11, 3), fungo(14, 9, 12, 1), fungo(13, 10.5, 13, 1)]
     L += [fungo(12, 11, 13, 1, dx=-3, ferido=True), fungo(13.5, 9, 10, 1, dx=3), fungo(15, 7, 7, 0, abre=.12), fungo(15.5, 5, 5, 0, abre=.34), fungo(16, 4, 3, 0, abre=.55), fungo(16, 3, 2, 0, abre=.76)]
+    L += [clarao(fungo(13, 11, 13, 1, dx=-1)), fungo(11, 13, 14, 1, dx=-5, ferido=True), fungo(14.5, 9.5, 11, 1, dx=-3, ferido=True), fungo(12, 12.5, 14, 1, dx=1)]
     return grade(L)
 
 
@@ -298,6 +250,13 @@ CORES = {"k": "#1a1626", "a": "#f1f4ee", "A": "#c3cfd2", "s": "#8c9ca8", "S": "#
 ICONES = {
     "espada": ("............kkk.", "...........kaAk.", "..........kaAsk.", ".........kaAsk..", "........kaAsk...", ".......kaAsk....", "......kaAsk.....", ".....kaAsk......", ".kk.kaAsk.......", ".kokkAsk........", "..kookk.........", "..kOook.........", ".kmkkOok........", "kmMk.kkk........", "kMk.............", ".k.............."),
     "escudo": ("....kkkkkkk.....", "..kkAAAAAsskk...", ".kAAlmmlmmssk...", ".kAlmmmlmmmSk...", "kAllmmmlmmmMSk..", "kAlmmmkkkmmMSk..", "kAlmmkaAskmMSk..", "kAlmmkAssklMSk..", "kslmmkssSkmMSk..", "kslmmmkkkmmMSk..", "ksmmmmmlmmMMSk..", ".ksmmmmlmmMSk...", ".ksSmmmlmMMSk...", "..kkSSSSSSkk....", "....kkkkkkk.....", "................"),
+    "adagas": ("............kk..", "..kk.......kaAk.", ".kaAk.....kaAk..", "..kaAk...kaAk...", "...kaAk.kaAk....", "....kaAkaAk.....", ".....kaaAk......", "......kak.......", ".....kakak......", "..kkkaAkaAkkk...", "..koOAk.kaOok...", "...kook.kook....", "..kmkOk.kOkmk...", ".kmk.k...k.kmk..", ".kk.........kk..", "................"),
+    "lanca": (".............kkk", "...........kkaAk", "..........kaaAk.", "..........kaAAk.", ".........krAkk..", "........kmkrk...", ".......kmk.k....", "......kmk.......", ".....kmk........", "....kmk.........", "...kmk..........", "..kmk...........", ".kmk............", "kmk.............", "kk..............", "................"),
+    "martelo": ("........kkkk....", ".......kaAAskk..", "......kaAAsssSk.", ".....kaAAsssSSk.", "......kAssOSSSk.", ".......ksOSSSk..", "........kOSSk...", ".......kmkkk....", "......kmMk......", ".....kmMk.......", "....kmMk........", "...kmMk.........", "..kmMk..........", ".kmMk...........", ".kkk............", "................"),
+    "arco": ("...kkkkk........", "..kmlllkkk......", "...kkkmlllk.....", "...p..kkmmlk....", "....p...kkmlk...", ".....p....kmk...", "......p...kmlk..", ".......p...kmk..", "........p..kmk..", ".........p.kmlk.", "..........p.kmk.", "...........pkmk.", "............pkk.", "............kk..", "................", "................"),
+    "besta": ("....kkkk........", "...kAAsskkk.....", "...kkkkkssSk....", "..p...kaAkSSk...", "...p.kaAk.kSk...", "....kaAk...kSk..", "....kApk...kSk..", "...kmkppp..kSk..", "..kmMk...ppkSk..", ".kmMk......kkk..", "kmMk............", "kMk.............", ".k..............", "................", "................", "................"),
+    "facas": ("..............k.", "....k.......kak.", "...kak.....kaAk.", "..kaAk....kaAk..", "..kaAk...kaAk...", "...kaAk.kkAk....", "....kaAkoOk.....", ".....kkoOkmk....", "......kOkkkmk...", ".....kmk...kk...", "....kmk.........", "....kk..........", "................", "................", "................", "................"),
+    "grimorio": ("................", "..kkkkkkkkkkk...", ".kRRRRRRRRRRdk..", ".kRrrrrrrrrRdPk.", ".kRr..kk..rRdPk.", ".kRr.kook.rRdPk.", ".kRrkoaaokrRdPk.", ".kRrkoaaokrRdPk.", ".kRr.kook.rRdPk.", ".kRr..kk..rRdPk.", ".kRrrrrrrrrRdPk.", ".kRRRRRRRRRRdPk.", ".kddddddddddpPk.", "..kpPpPpPpPpPk..", "...kkkkkkkkkk...", "................"),
     "cajado": ("..........kkk...", ".........kPpPk..", "........kmpQpPk.", "........kMpppMk.", ".........kPPMk..", "........kmkkk...", ".......kmMk.....", "......kmMk......", "......kMk.......", ".....kmk........", "....kmMk........", "....kMk.........", "...kmk..........", "..kmMk..........", "..kMk...........", "...k............"),
     "pedra": ("................", "................", "......kkkk......", "....kkAAsskk....", "...kaAAsssSSk...", "...kAAssssSSk...", "..kaAsssSsSSSk..", "..kAAsssSSSSSk..", "..kAsssssSSSSk..", "..kssSsssSSSSk..", "...kSSSssSSSk...", "....kkSSSSkk....", "......kkkk......", "................"),
     "cobre": ("................", "................", "......kkkk......", "....kkAAsskk....", "...kaOoAssSSk...", "...kAoOsssSSk...", "..kaAsssOosSSk..", "..kAoOssoOSSSk..", "..kAOosssSSOok..", "..kssSsOosSoOk..", "...kSSSoOSSSk...", "....kkSSSSkk....", "......kkkk......", "................"),
@@ -307,31 +266,55 @@ ICONES = {
 }
 
 
+ICONES["grimorio_agua"] = ICONES["grimorio"]
+ICONES["barra_cobre"] = ("................", "................", "................", "................", "......kkkkkkkk..", "....kkaaaaaookk.", "..kaaaooooookMk.", "..kaaooooookkmMk", "..kaooooookkmmMk", ".kkkkkkkkkkmmMMk", ".kaOOOOOOOkmMMk.", ".kOOOOOOOOkmMk..", ".kOOmmmmOOkMk...", ".kOOOOOOMMkk....", ".kkkkkkkkkk.....", "................")
+ICONES["barra_ferro"] = ICONES["barra_cobre"]; ICONES["espada_ferro"] = ICONES["espada"]
+ICONES["escudo_ferro"] = ("....kkkkkkk.....", "..kkAAAAAAAkk...", ".kAaassSssssAk..", ".kAasssSsssSSk..", "kAassssSssssSSk.", "kAasskkkkkssSSk.", "kAasskaoOkssSSk.", "kASSSkoOmkSSSSk.", "kAssskkkkkssSSk.", "kAsssssSssssSSk.", "kAsssssSssssSSk.", ".kAssssSsssSSk..", ".kSAsssSssSSSk..", "..kkSSSSSSSkk...", "....kkkkkkk.....", "................")
+# letras que mudam de cor em um ícone
+TROCAS = {"barra_cobre": {"a": "#ffd8a8", "o": "#e8935a", "O": "#c46a3c", "m": "#a04e32", "M": "#74342a"}, "barra_ferro": {"a": "#f1f4ee", "o": "#b9c4ca", "O": "#8c9ca8", "m": "#6a7888", "M": "#4a5468"}, "espada_ferro": {"a": "#ffffff", "A": "#dfe9ee", "s": "#9fb4c8", "o": "#6fa0c8", "O": "#3f6a9a", "m": "#4a4a6a", "M": "#2f2f4a"},
+          "cajado": {"p": "#cf97ff", "P": "#9353ea", "Q": "#ffffff"}, "grimorio_agua": {"R": "#2f6fb0", "r": "#5aa6d8", "d": "#1f4478", "o": "#43c3f0", "a": "#dcfaff"}}
+
+# aviso de fraqueza ou resistência: o elemento e uma seta dupla, para cima ou para baixo
+SINAIS = {"fogo": ("...k...", "..kyk..", "..kyok.", ".kyook.", "kyowok.", "kowwok.", ".kooo k".replace(" ", ""), "..kkk.."), "agua": ("...k...", "..kak..", "..kak..", ".kabbk.", "kabbbk.", "kabbbk.", ".kbbk..", "..kk..."),
+          "magia": ("...k...", "..kpk..", ".kkpkk.", "kpppppk", ".kkpkk.", "..kpk..", "...k...", "......."), "fisico": (".....kk", "....ksk", "k..ksk.", "kkksk..", ".kok...", "kokkk..", "kk..k..", ".......")}
+CORES_SINAL = {"k": "#1a1626", "y": "#ffcf74", "o": "#ea4630", "w": "#fff7e0", "a": "#dcfaff", "b": "#43c3f0", "p": "#cf97ff", "s": "#dfe6e2"}
+SETA = ("...k...", "..kxk..", ".kxkxk.", "kxkkkxk", ".kkxkk.", ".kxkxk.", "kxk.kxk", ".k...k.")
+
+
+def sinal(elemento, fraco):
+    im = Image.new("RGBA", (18, 10), (0, 0, 0, 0)); seta = SETA if fraco else SETA[::-1]
+    for y in range(8):
+        for x, z in enumerate(SINAIS[elemento][y]):
+            if z in CORES_SINAL:
+                im.putpixel((x + 1, y + 1), c(CORES_SINAL[z]))
+        for x, z in enumerate(seta[y]):
+            if z != ".":
+                im.putpixel((x + 10, y + 1), c("#1a1626" if z == "k" else "#ffb03a" if fraco else "#8fa3b8"))
+    return im
+
+
 def icone(nome):
     im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
     for y, l in enumerate(ICONES[nome]):
         for x, k in enumerate(l):
             if k != ".":
-                im.putpixel((x, y), c({"p": "#cf97ff", "P": "#9353ea", "Q": "#ffffff"}.get(k, CORES[k]) if nome == "cajado" else CORES[k]))
+                im.putpixel((x, y), c(TROCAS.get(nome, {}).get(k, CORES[k])))
     return im
 
 
 def exportar(monstros, icones):
     os.makedirs(monstros, exist_ok=True); folha_slime().save(f"{monstros}/slime.png"); folha_fungo().save(f"{monstros}/fungo.png"); e_ = esporos(); [e_.crop((i * 96, 0, i * 96 + 96, 72)).save(f"{monstros}/esporos_{i}.png") for i in range(6)]
     Image.new("RGBA", (22, 4), c("#1a1626")).save(f"{monstros}/barra.png"); f_ = Image.new("RGBA", (20, 2), c("#d8483f")); f_.paste(c("#f08a6a"), (0, 0, 20, 1)); f_.save(f"{monstros}/barra_cheia.png")
+    for e in SINAIS:
+        sinal(e, True).save(f"{monstros}/sinal_{e}_fraco.png"); sinal(e, False).save(f"{monstros}/sinal_{e}_resiste.png")
     for n in ICONES:
         icone(n).save(f"{icones}/icone_{n}.png")
 
 
 if __name__ == "__main__":
-    corrida = Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA"); G = (cortar, voltar, estocar, guarda_ou_conjuro); s = Image.new("RGBA", (8 * 80, 12 * 68), (140, 187, 115, 255)); y = 0
-    for g in G:
-        for nome in ("south", "east", "north-east"):
-            for i in range(8):
-                s.alpha_composite(g(nome, i).crop((0, 6, 80, 74)), (i * 80, y))
-            y += 68
-    s.resize((s.width * 2, s.height * 2), 0).convert("RGB").save(sys.argv[1] + "/luta.png")
-    s = Image.new("RGBA", (580, 320), (92, 104, 110, 255)); s.alpha_composite(folha_slime(), (0, 0)); s.alpha_composite(folha_fungo(), (290, 0))
+    s = Image.new("RGBA", (580, 240), (92, 104, 110, 255)); s.alpha_composite(folha_slime(), (0, 0)); s.alpha_composite(folha_fungo(), (290, 0))
     for i, n in enumerate(ICONES):
         s.alpha_composite(icone(n), (10 + i * 20, 200))
+    for i, n in enumerate(SINAIS):
+        s.alpha_composite(sinal(n, True), (400 + i * 24, 196)); s.alpha_composite(sinal(n, False), (400 + i * 24, 212))
     s.resize((s.width * 2, s.height * 2), 0).convert("RGB").save(sys.argv[1] + "/monstros.png")

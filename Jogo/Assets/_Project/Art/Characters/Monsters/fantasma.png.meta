@@ -221,7 +221,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 288
+        y: 384
         width: 104
         height: 96
       alignment: 9
@@ -243,7 +243,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 104
-        y: 288
+        y: 384
         width: 104
         height: 96
       alignment: 9
@@ -265,7 +265,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 208
-        y: 288
+        y: 384
         width: 104
         height: 96
       alignment: 9
@@ -287,7 +287,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 312
-        y: 288
+        y: 384
         width: 104
         height: 96
       alignment: 9
@@ -309,7 +309,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 416
-        y: 288
+        y: 384
         width: 104
         height: 96
       alignment: 9
@@ -331,7 +331,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 520
-        y: 288
+        y: 384
         width: 104
         height: 96
       alignment: 9
@@ -353,7 +353,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 192
+        y: 288
         width: 104
         height: 96
       alignment: 9
@@ -375,7 +375,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 104
-        y: 192
+        y: 288
         width: 104
         height: 96
       alignment: 9
@@ -397,7 +397,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 208
-        y: 192
+        y: 288
         width: 104
         height: 96
       alignment: 9
@@ -419,7 +419,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 312
-        y: 192
+        y: 288
         width: 104
         height: 96
       alignment: 9
@@ -441,7 +441,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 416
-        y: 192
+        y: 288
         width: 104
         height: 96
       alignment: 9
@@ -463,7 +463,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 520
-        y: 192
+        y: 288
         width: 104
         height: 96
       alignment: 9
@@ -485,7 +485,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 96
+        y: 192
         width: 104
         height: 96
       alignment: 9
@@ -507,7 +507,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 104
-        y: 96
+        y: 192
         width: 104
         height: 96
       alignment: 9
@@ -529,7 +529,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 208
-        y: 96
+        y: 192
         width: 104
         height: 96
       alignment: 9
@@ -551,7 +551,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 312
-        y: 96
+        y: 192
         width: 104
         height: 96
       alignment: 9
@@ -573,7 +573,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 416
-        y: 96
+        y: 192
         width: 104
         height: 96
       alignment: 9
@@ -595,7 +595,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 520
-        y: 96
+        y: 192
         width: 104
         height: 96
       alignment: 9
@@ -617,7 +617,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
+        y: 96
         width: 104
         height: 96
       alignment: 9
@@ -639,7 +639,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 104
-        y: 0
+        y: 96
         width: 104
         height: 96
       alignment: 9
@@ -661,7 +661,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 208
-        y: 0
+        y: 96
         width: 104
         height: 96
       alignment: 9
@@ -683,7 +683,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 312
-        y: 0
+        y: 96
         width: 104
         height: 96
       alignment: 9
@@ -705,7 +705,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 416
-        y: 0
+        y: 96
         width: 104
         height: 96
       alignment: 9
@@ -727,7 +727,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 520
-        y: 0
+        y: 96
         width: 104
         height: 96
       alignment: 9
@@ -740,6 +740,138 @@ TextureImporter:
       bones: []
       spriteID: 18d8c1affb0cc3b949448a9b8fff0ec6
       internalID: 261995006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e9a27ace24bc1878a6f6627b0f9ace7
+      internalID: -1885479933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_025
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: da438a12279488cbdbd3819f2d7d003d
+      internalID: -100560376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_026
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34c9d63b580905d478db99571ea42f0a
+      internalID: 514777656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_027
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83552af71f63fb6b4a2d07e090437ec3
+      internalID: -469535244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_028
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83da181574116ce19830da699aa2fe39
+      internalID: 1387078139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_029
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18dbb5fc401c931e1a3227f1448f225f
+      internalID: 920010752
       vertices: []
       indices: 
       edges: []
@@ -782,6 +914,12 @@ TextureImporter:
       fantasma_021: 1489310780
       fantasma_022: -1549559146
       fantasma_023: 261995006
+      fantasma_024: -1885479933
+      fantasma_025: -100560376
+      fantasma_026: 514777656
+      fantasma_027: -469535244
+      fantasma_028: 1387078139
+      fantasma_029: 920010752
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

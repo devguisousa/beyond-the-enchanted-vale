@@ -1,0 +1,2392 @@
+fileFormatVersion: 2
+guid: f69486d689d5b4c499b72867e70d2f85
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3050713107378177833
+    second: heroina_grimorio_0
+  - first:
+      213: 8244530597205699156
+    second: heroina_grimorio_1
+  - first:
+      213: 3377928046983176306
+    second: heroina_grimorio_2
+  - first:
+      213: 6023371784188286187
+    second: heroina_grimorio_3
+  - first:
+      213: 704177037306639719
+    second: heroina_grimorio_4
+  - first:
+      213: 6965235662893494693
+    second: heroina_grimorio_5
+  - first:
+      213: -5049816240395665561
+    second: heroina_grimorio_6
+  - first:
+      213: 3432848356401339825
+    second: heroina_grimorio_7
+  - first:
+      213: 8086468802188285083
+    second: heroina_grimorio_8
+  - first:
+      213: -8952504729903636752
+    second: heroina_grimorio_9
+  - first:
+      213: -4320279012375221818
+    second: heroina_grimorio_10
+  - first:
+      213: 2436364855796438822
+    second: heroina_grimorio_11
+  - first:
+      213: 8229649950882198394
+    second: heroina_grimorio_12
+  - first:
+      213: 7794677127062882547
+    second: heroina_grimorio_13
+  - first:
+      213: -3827037112122887267
+    second: heroina_grimorio_14
+  - first:
+      213: -8019318253421857248
+    second: heroina_grimorio_15
+  - first:
+      213: -7335435712573119495
+    second: heroina_grimorio_16
+  - first:
+      213: -2629321646721107955
+    second: heroina_grimorio_17
+  - first:
+      213: 7510194689127385291
+    second: heroina_grimorio_18
+  - first:
+      213: 2801946201348280687
+    second: heroina_grimorio_19
+  - first:
+      213: 252884794518995013
+    second: heroina_grimorio_20
+  - first:
+      213: -2210159831232957386
+    second: heroina_grimorio_21
+  - first:
+      213: 6531761650762902577
+    second: heroina_grimorio_22
+  - first:
+      213: 981237689790941655
+    second: heroina_grimorio_23
+  - first:
+      213: 5599756680094758308
+    second: heroina_grimorio_24
+  - first:
+      213: -1876605929042299879
+    second: heroina_grimorio_25
+  - first:
+      213: 2232358295206468480
+    second: heroina_grimorio_26
+  - first:
+      213: 886041568882058948
+    second: heroina_grimorio_27
+  - first:
+      213: 4916762872347689517
+    second: heroina_grimorio_28
+  - first:
+      213: -187049896609745045
+    second: heroina_grimorio_29
+  - first:
+      213: -1205061011159117266
+    second: heroina_grimorio_30
+  - first:
+      213: 7152710765551893573
+    second: heroina_grimorio_31
+  - first:
+      213: -4746097665064979512
+    second: heroina_grimorio_32
+  - first:
+      213: -8731894470880902800
+    second: heroina_grimorio_33
+  - first:
+      213: 2082019042982305728
+    second: heroina_grimorio_34
+  - first:
+      213: -5339452136035179838
+    second: heroina_grimorio_35
+  - first:
+      213: -8699466619460246315
+    second: heroina_grimorio_36
+  - first:
+      213: 4892348394934386924
+    second: heroina_grimorio_37
+  - first:
+      213: -890891643342167127
+    second: heroina_grimorio_38
+  - first:
+      213: -3017405779673996473
+    second: heroina_grimorio_39
+  - first:
+      213: 3129488550072258604
+    second: heroina_grimorio_40
+  - first:
+      213: 4345175062764819147
+    second: heroina_grimorio_41
+  - first:
+      213: 8987306562812902951
+    second: heroina_grimorio_42
+  - first:
+      213: -1730723341195570897
+    second: heroina_grimorio_43
+  - first:
+      213: -2343924500781677397
+    second: heroina_grimorio_44
+  - first:
+      213: -6700190160753860083
+    second: heroina_grimorio_45
+  - first:
+      213: -330498753574999613
+    second: heroina_grimorio_46
+  - first:
+      213: 5923376917861255820
+    second: heroina_grimorio_47
+  - first:
+      213: 6337206947890900174
+    second: heroina_grimorio_48
+  - first:
+      213: 4837106462012772079
+    second: heroina_grimorio_49
+  - first:
+      213: 4753021205528700517
+    second: heroina_grimorio_50
+  - first:
+      213: 8705063334460580493
+    second: heroina_grimorio_51
+  - first:
+      213: -5144560559571453030
+    second: heroina_grimorio_52
+  - first:
+      213: 727821796371064729
+    second: heroina_grimorio_53
+  - first:
+      213: -3607889287434588921
+    second: heroina_grimorio_54
+  - first:
+      213: 8290344083758938711
+    second: heroina_grimorio_55
+  - first:
+      213: -8972224396404210453
+    second: heroina_grimorio_56
+  - first:
+      213: -4546413377131729712
+    second: heroina_grimorio_57
+  - first:
+      213: -209264753227937149
+    second: heroina_grimorio_58
+  - first:
+      213: -3213005693284483608
+    second: heroina_grimorio_59
+  - first:
+      213: -5139057508067316125
+    second: heroina_grimorio_60
+  - first:
+      213: 6914214774447758273
+    second: heroina_grimorio_61
+  - first:
+      213: 3171901170236724134
+    second: heroina_grimorio_62
+  - first:
+      213: -6017627900689412352
+    second: heroina_grimorio_63
+  - first:
+      213: 7094242481371072876
+    second: heroina_grimorio_64
+  - first:
+      213: -2744434286418467586
+    second: heroina_grimorio_65
+  - first:
+      213: 8173590023206554910
+    second: heroina_grimorio_66
+  - first:
+      213: -4080214336771397347
+    second: heroina_grimorio_67
+  - first:
+      213: 7613808644469855764
+    second: heroina_grimorio_68
+  - first:
+      213: -263026148471439841
+    second: heroina_grimorio_69
+  - first:
+      213: -5701691718274334476
+    second: heroina_grimorio_70
+  - first:
+      213: 5699428238110920160
+    second: heroina_grimorio_71
+  - first:
+      213: 4687875555236343332
+    second: heroina_grimorio_72
+  - first:
+      213: 5013387482913777155
+    second: heroina_grimorio_73
+  - first:
+      213: 4242134090337656444
+    second: heroina_grimorio_74
+  - first:
+      213: -4859920008163012518
+    second: heroina_grimorio_75
+  - first:
+      213: 97520584477905971
+    second: heroina_grimorio_76
+  - first:
+      213: -7155006250409910258
+    second: heroina_grimorio_77
+  - first:
+      213: -4818856869860610957
+    second: heroina_grimorio_78
+  - first:
+      213: -8453871549271208448
+    second: heroina_grimorio_79
+  - first:
+      213: 4691462756762932821
+    second: heroina_grimorio_80
+  - first:
+      213: -8912936099859433520
+    second: heroina_grimorio_81
+  - first:
+      213: -8782716410781447200
+    second: heroina_grimorio_82
+  - first:
+      213: -6732599478795557168
+    second: heroina_grimorio_83
+  - first:
+      213: 5975776490556404185
+    second: heroina_grimorio_84
+  - first:
+      213: -8529832857211467822
+    second: heroina_grimorio_85
+  - first:
+      213: 5149231082523954398
+    second: heroina_grimorio_86
+  - first:
+      213: 7214652822351745655
+    second: heroina_grimorio_87
+  - first:
+      213: -8738547800956777480
+    second: heroina_grimorio_88
+  - first:
+      213: -289311925752427119
+    second: heroina_grimorio_89
+  - first:
+      213: -8732876713044399493
+    second: heroina_grimorio_90
+  - first:
+      213: 5753383458765350027
+    second: heroina_grimorio_91
+  - first:
+      213: 5582446657467256681
+    second: heroina_grimorio_92
+  - first:
+      213: -5992937225811813456
+    second: heroina_grimorio_93
+  - first:
+      213: 2346996191988453759
+    second: heroina_grimorio_94
+  - first:
+      213: -5719945460840681084
+    second: heroina_grimorio_95
+  - first:
+      213: 7801224351111232421
+    second: heroina_grimorio_96
+  - first:
+      213: -5204666568799331295
+    second: heroina_grimorio_97
+  - first:
+      213: 7052341123222367749
+    second: heroina_grimorio_98
+  - first:
+      213: 2888865976865339190
+    second: heroina_grimorio_99
+  - first:
+      213: 2735744972632437813
+    second: heroina_grimorio_100
+  - first:
+      213: 1404428134171844502
+    second: heroina_grimorio_101
+  - first:
+      213: 8033998384002116777
+    second: heroina_grimorio_102
+  - first:
+      213: -5696281822617935333
+    second: heroina_grimorio_103
+  - first:
+      213: -6821113324005460288
+    second: heroina_grimorio_104
+  - first:
+      213: 5223443954378592337
+    second: heroina_grimorio_105
+  - first:
+      213: 7561918373133682291
+    second: heroina_grimorio_106
+  - first:
+      213: -4865174156620108507
+    second: heroina_grimorio_107
+  - first:
+      213: -7181015666189735470
+    second: heroina_grimorio_108
+  - first:
+      213: 6482223930890558969
+    second: heroina_grimorio_109
+  - first:
+      213: -1783672878711164853
+    second: heroina_grimorio_110
+  - first:
+      213: -8821719398420145013
+    second: heroina_grimorio_111
+  - first:
+      213: -4033386054740859969
+    second: heroina_grimorio_112
+  - first:
+      213: 6692089187467783234
+    second: heroina_grimorio_113
+  - first:
+      213: 1236809204725299933
+    second: heroina_grimorio_114
+  - first:
+      213: 6553439135498954815
+    second: heroina_grimorio_115
+  - first:
+      213: 5528661166917917821
+    second: heroina_grimorio_116
+  - first:
+      213: 3930460241699726132
+    second: heroina_grimorio_117
+  - first:
+      213: 1161475353515191018
+    second: heroina_grimorio_118
+  - first:
+      213: -3624451018150865652
+    second: heroina_grimorio_119
+  - first:
+      213: -8357596943208697781
+    second: heroina_grimorio_120
+  - first:
+      213: -6721372798267688983
+    second: heroina_grimorio_121
+  - first:
+      213: 940769882380770138
+    second: heroina_grimorio_122
+  - first:
+      213: -6012584735501405422
+    second: heroina_grimorio_123
+  - first:
+      213: 7472786156553009734
+    second: heroina_grimorio_124
+  - first:
+      213: 4455725591501547399
+    second: heroina_grimorio_125
+  - first:
+      213: -2357726818277095766
+    second: heroina_grimorio_126
+  - first:
+      213: -333045893802783908
+    second: heroina_grimorio_127
+  - first:
+      213: 234107641509027253
+    second: heroina_grimorio_128
+  - first:
+      213: 7027391909686142993
+    second: heroina_grimorio_129
+  - first:
+      213: 3592494908996459566
+    second: heroina_grimorio_130
+  - first:
+      213: 3869446859531699694
+    second: heroina_grimorio_131
+  - first:
+      213: 270177055888583450
+    second: heroina_grimorio_132
+  - first:
+      213: -5176089295848791455
+    second: heroina_grimorio_133
+  - first:
+      213: 4793077407832337424
+    second: heroina_grimorio_134
+  - first:
+      213: -4405868511504589724
+    second: heroina_grimorio_135
+  - first:
+      213: -5815684311584735516
+    second: heroina_grimorio_136
+  - first:
+      213: 1920851874744427619
+    second: heroina_grimorio_137
+  - first:
+      213: 3840413063221761116
+    second: heroina_grimorio_138
+  - first:
+      213: 5552416522003557854
+    second: heroina_grimorio_139
+  - first:
+      213: 7866113164808666254
+    second: heroina_grimorio_140
+  - first:
+      213: -2743864035464282916
+    second: heroina_grimorio_141
+  - first:
+      213: 6829420269102774713
+    second: heroina_grimorio_142
+  - first:
+      213: 7854391535636227948
+    second: heroina_grimorio_143
+  - first:
+      213: -4803252466618082146
+    second: heroina_grimorio_144
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: heroina_grimorio_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79fcb44d6a65f04658b895834c9a3a79
+      internalID: 1104726008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_001
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dbfe1d13b42ab302a48d47f68efa2d7
+      internalID: -2011781977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_002
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88a4007976b7d4548bb8abed7e08e44f
+      internalID: 1058426200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_003
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce0cf8169f9173f4caabcd548c34515c
+      internalID: -1643821631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_004
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 623728ade514d8d2993902d867a8442e
+      internalID: -948227165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_005
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5ec69b26cdf65c6e831765eee226b32
+      internalID: -74755871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_006
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d4dfceb706bca56f962e88b272cdba2
+      internalID: 730310719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_007
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c82d41ae74d580ae7862973284ed317e
+      internalID: 1062732528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 490ffdbadc2659306a53639e6575ea09
+      internalID: 1090375585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_009
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78e41a4c4dfda8c66ac49443ed9bfb6d
+      internalID: -1895425921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_010
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f004a817480ae2208e5abc508d60e77
+      internalID: 363462199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_011
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4400b7f4cd191ad36b68163b7317997c
+      internalID: 1724891921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_012
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a03770530469616eaa028ed088ce92d
+      internalID: -294278699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_013
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 340158b3c4226e114ad8fffd314810bf
+      internalID: -1269889380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8349518e43f31c8c5a9107be44936ac1
+      internalID: 1570475073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_015
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbad6585d167fa99cbded72fe268c3fd
+      internalID: 470040131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f44215136e3aca3d2a0a5aecea24395f
+      internalID: -2010314999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_017
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f03785d41da5d5bf8a55e181732e7f77
+      internalID: -1462402579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_018
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc729b9f9f16328e08ada720266645ac
+      internalID: 1161687410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_019
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa7b3eaf6ad2c390b9e504dd7a45e44b
+      internalID: -1429348668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_020
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36bf7f356adbe4bb29c91246d171c02a
+      internalID: 1557907246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_021
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdcccce4e2be1a084a43a08e7826c7a2
+      internalID: -608980703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_022
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 831eef202d2898d839e29943d5a183df
+      internalID: -2077426176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_023
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e3da38042f5469cda910743c8707a90
+      internalID: 1881965166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0986cd7d0309aac39bb53a88686b909b
+      internalID: -84670333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_025
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd1d5ad8b4bf6e5ed9c0c077cf935438
+      internalID: 2119420061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_026
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26b2dc02390b322fea62855e0a9687f4
+      internalID: 624387359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_027
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61dc7a609724fe9ecb062adc1452b114
+      internalID: 2142964634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_028
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90f9ce977c6e38aeba8def438d2c75ca
+      internalID: 1253578997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_029
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c841e51beb96e14469ed3e6809d80b49
+      internalID: 450943532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_030
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef11b05d871cfe26d94b06afc0a7caae
+      internalID: -1025860013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_031
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64205a76bcbed5b71ae74648bb8019d0
+      internalID: 1063482011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_032
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7c896248443ef6d08dccc17297cd94f
+      internalID: -1608323157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_033
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 817b99af77082edd684f75ac94b1ce0d
+      internalID: -695773560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_034
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b375af7eb8292de2392a65b532cc0dbe
+      internalID: 994486056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_035
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ded16aed87a8a546a98f0fa833c8c27e
+      internalID: 1471179592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_036
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4cab890d4ee239b995eb04bf7aa5c73
+      internalID: 1259984465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_037
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 519987361b3561d47a258d6a112845cb
+      internalID: -1755602486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_038
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb4134b1db74734e6be7c108ea020489
+      internalID: -488941778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_039
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f935ab939f81f5c590bb76a461b7af3
+      internalID: 280469319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fd4f7d8fd6cbb4c58f393fb715971db
+      internalID: 636175141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_041
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: caf707ac305d7e0dd891056adff9ee7a
+      internalID: -242539429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_042
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b91a2ee8b68b80059f6536299d07f5f
+      internalID: 1121785959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_043
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5157eab4e948c4715aa0a8a98674c57d
+      internalID: 530962886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_044
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b46826fed47897c958f6a66572508336
+      internalID: 1956602036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_045
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d7839895683088c7b0739dcf15412e6
+      internalID: -1942010008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_046
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12ac88a65049203aa9e5245f014ff219
+      internalID: -280254598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_047
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ddfaddb4d4ffca0999ca9deecf2bf30
+      internalID: -970643439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_048
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2655a96e9669bc1196b0572a686f0df
+      internalID: -1462273389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_049
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e5685eb42962096baab04bc117da8d4
+      internalID: -765608375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_050
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a14f0803760f1ba48ba8ee48b27f7cf9
+      internalID: 13315934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_051
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de0e0d8a85f072d6e81fe6d976330bd3
+      internalID: -1229920368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_052
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bb68421a6bf0474d869e4da883a9d11
+      internalID: 1266055735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_053
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccf7d904e17464005a54369d2e87a750
+      internalID: 448037521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_054
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9402bea1e8defc96b8e37f52d638198
+      internalID: -469196933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_055
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9540b7bc5ab3edde8fc51d18d4c3f55
+      internalID: 1233448781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_056
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06fca506d68aba0a98e65731b7dbb68d
+      internalID: 29918683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_057
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d84cfe6bad69e399ba525b2d4ab75ea
+      internalID: -399427858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_058
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed591622c002d3af0ae27034f1171905
+      internalID: 1323990501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_059
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b1d07e7433ae5d6190f4571d22669cc
+      internalID: 2001716826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_060
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 867e3943dc5ac4cadae1a2c1fc092d36
+      internalID: 1276372531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_061
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7391d8c0652a71049a8fed4ecf3c4ab
+      internalID: -1013171352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_062
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb1224ef33a43ce2598df4f1df62624c
+      internalID: 883005001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_063
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 610a68b2785e02f168d1ace7c6dce2b8
+      internalID: -1273834997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_064
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0a46b593e982ad8cb39aa3a84f621e5
+      internalID: -1916256348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_065
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b0b3d97ff3c7a0e4a995671fecd0cad
+      internalID: -2043596305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_066
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 809927e320d1410ed96118bd6ee8a770
+      internalID: 470591381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_067
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ddea6daa7906dde3add23e3d796cede
+      internalID: -1802147048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_068
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53d5217147b12da488a07a2e0a03e8c6
+      internalID: 1784504789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_069
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f330f9e00c932336a72e09e7910814f
+      internalID: 2034553764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_070
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5bcf1c914783f3be81bc5b2b491c7f1
+      internalID: -567379430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_071
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c46b5d74ad2db25cb237ac92a6dee36
+      internalID: 1511850231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_072
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27bc535cd7e0e5e7895edcbd543638ec
+      internalID: -508298510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_073
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbf4685a790952b2e87567f9e669a3a4
+      internalID: -2016609293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_074
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3bc65ddf2950fad89fa717f2bed0096
+      internalID: -1865948769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_075
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b7c46201ffd50a5682d6201efb6cbf7
+      internalID: 2017988726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_076
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e261cb5b34cf4f26b59fd9086ce0a59
+      internalID: -1868950020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_077
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3726625c0f8091490a94a91679a2bc3f
+      internalID: -514618744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_078
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76bf8050ebd2a0956beb86aeefead504
+      internalID: 745092725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroina_grimorio_079
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 156bcc20b6c03aa078e9195a59ef6180
+      internalID: -1311334736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b6fd8a65dbdb876a98a9286ef3abf196
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      heroina_grimorio_000: 1104726008
+      heroina_grimorio_001: -2011781977
+      heroina_grimorio_002: 1058426200
+      heroina_grimorio_003: -1643821631
+      heroina_grimorio_004: -948227165
+      heroina_grimorio_005: -74755871
+      heroina_grimorio_006: 730310719
+      heroina_grimorio_007: 1062732528
+      heroina_grimorio_008: 1090375585
+      heroina_grimorio_009: -1895425921
+      heroina_grimorio_010: 363462199
+      heroina_grimorio_011: 1724891921
+      heroina_grimorio_012: -294278699
+      heroina_grimorio_013: -1269889380
+      heroina_grimorio_014: 1570475073
+      heroina_grimorio_015: 470040131
+      heroina_grimorio_016: -2010314999
+      heroina_grimorio_017: -1462402579
+      heroina_grimorio_018: 1161687410
+      heroina_grimorio_019: -1429348668
+      heroina_grimorio_020: 1557907246
+      heroina_grimorio_021: -608980703
+      heroina_grimorio_022: -2077426176
+      heroina_grimorio_023: 1881965166
+      heroina_grimorio_024: -84670333
+      heroina_grimorio_025: 2119420061
+      heroina_grimorio_026: 624387359
+      heroina_grimorio_027: 2142964634
+      heroina_grimorio_028: 1253578997
+      heroina_grimorio_029: 450943532
+      heroina_grimorio_030: -1025860013
+      heroina_grimorio_031: 1063482011
+      heroina_grimorio_032: -1608323157
+      heroina_grimorio_033: -695773560
+      heroina_grimorio_034: 994486056
+      heroina_grimorio_035: 1471179592
+      heroina_grimorio_036: 1259984465
+      heroina_grimorio_037: -1755602486
+      heroina_grimorio_038: -488941778
+      heroina_grimorio_039: 280469319
+      heroina_grimorio_040: 636175141
+      heroina_grimorio_041: -242539429
+      heroina_grimorio_042: 1121785959
+      heroina_grimorio_043: 530962886
+      heroina_grimorio_044: 1956602036
+      heroina_grimorio_045: -1942010008
+      heroina_grimorio_046: -280254598
+      heroina_grimorio_047: -970643439
+      heroina_grimorio_048: -1462273389
+      heroina_grimorio_049: -765608375
+      heroina_grimorio_050: 13315934
+      heroina_grimorio_051: -1229920368
+      heroina_grimorio_052: 1266055735
+      heroina_grimorio_053: 448037521
+      heroina_grimorio_054: -469196933
+      heroina_grimorio_055: 1233448781
+      heroina_grimorio_056: 29918683
+      heroina_grimorio_057: -399427858
+      heroina_grimorio_058: 1323990501
+      heroina_grimorio_059: 2001716826
+      heroina_grimorio_060: 1276372531
+      heroina_grimorio_061: -1013171352
+      heroina_grimorio_062: 883005001
+      heroina_grimorio_063: -1273834997
+      heroina_grimorio_064: -1916256348
+      heroina_grimorio_065: -2043596305
+      heroina_grimorio_066: 470591381
+      heroina_grimorio_067: -1802147048
+      heroina_grimorio_068: 1784504789
+      heroina_grimorio_069: 2034553764
+      heroina_grimorio_070: -567379430
+      heroina_grimorio_071: 1511850231
+      heroina_grimorio_072: -508298510
+      heroina_grimorio_073: -2016609293
+      heroina_grimorio_074: -1865948769
+      heroina_grimorio_075: 2017988726
+      heroina_grimorio_076: -1868950020
+      heroina_grimorio_077: -514618744
+      heroina_grimorio_078: 745092725
+      heroina_grimorio_079: -1311334736
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

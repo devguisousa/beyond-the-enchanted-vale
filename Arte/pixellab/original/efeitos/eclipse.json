@@ -727,6 +727,214 @@
     "y": 0.5
    },
    "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 28.png",
+   "frame": {
+    "x": 1152,
+    "y": 1088,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 29.png",
+   "frame": {
+    "x": 1440,
+    "y": 1088,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 30.png",
+   "frame": {
+    "x": 0,
+    "y": 1360,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 31.png",
+   "frame": {
+    "x": 288,
+    "y": 1360,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 32.png",
+   "frame": {
+    "x": 576,
+    "y": 1360,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 33.png",
+   "frame": {
+    "x": 864,
+    "y": 1360,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 34.png",
+   "frame": {
+    "x": 1152,
+    "y": 1360,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 35.png",
+   "frame": {
+    "x": 1440,
+    "y": 1360,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
   }
  ],
  "meta": {
@@ -735,7 +943,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 1728,
-   "h": 1360
+   "h": 1632
   },
   "scale": "1",
   "anchor": {
@@ -747,7 +955,7 @@
    {
     "name": "vale-eclipse",
     "from": 0,
-    "to": 27,
+    "to": 35,
     "direction": "forward"
    }
   ]

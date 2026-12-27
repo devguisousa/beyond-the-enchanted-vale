@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 5ec73a4668a3a326190d468cecdbe329
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -306162147497924936
+    second: junta_cristal_06_0
+  - first:
+      213: 563672226007922138
+    second: junta_cristal_06_1
+  - first:
+      213: 5126106700710582712
+    second: junta_cristal_06_2
+  - first:
+      213: -3885555488052077771
+    second: junta_cristal_06_3
+  - first:
+      213: -2503594084108181855
+    second: junta_cristal_06_4
+  - first:
+      213: 8694368707001459198
+    second: junta_cristal_06_5
+  - first:
+      213: -4776659056446928281
+    second: junta_cristal_06_6
+  - first:
+      213: -3790329654333877768
+    second: junta_cristal_06_7
+  - first:
+      213: 2400543936117516546
+    second: junta_cristal_06_8
+  - first:
+      213: 3879962937177599055
+    second: junta_cristal_06_9
+  - first:
+      213: -9196500840901338701
+    second: junta_cristal_06_10
+  - first:
+      213: -277111740922432646
+    second: junta_cristal_06_11
+  - first:
+      213: -5531204822769893280
+    second: junta_cristal_06_12
+  - first:
+      213: 3974070266959246131
+    second: junta_cristal_06_13
+  - first:
+      213: 7077113355585103658
+    second: junta_cristal_06_14
+  - first:
+      213: -2058070854334517505
+    second: junta_cristal_06_15
+  - first:
+      213: -824530109019010483
+    second: junta_cristal_06_16
+  - first:
+      213: -364520890061487725
+    second: junta_cristal_06_17
+  - first:
+      213: 5828012522507939417
+    second: junta_cristal_06_18
+  - first:
+      213: -5220145790765002721
+    second: junta_cristal_06_19
+  - first:
+      213: -8715858877438965445
+    second: junta_cristal_06_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: junta_cristal_06_0
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 92
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b627b2262b40cbf0800000000000000
+      internalID: -306162147497924936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_1
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 125
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad5b4f037e092d700800000000000000
+      internalID: 563672226007922138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 102
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b99a9092e6932740800000000000000
+      internalID: 5126106700710582712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_3
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 104
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b1693cedbb31ac0800000000000000
+      internalID: -3885555488052077771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_4
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 105
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae56f2f172714dd0800000000000000
+      internalID: -2503594084108181855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_5
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 98
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef12817364a98a870800000000000000
+      internalID: 8694368707001459198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_6
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 58
+        width: 42
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a045f55e5e5bdb0800000000000000
+      internalID: -4776659056446928281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_7
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 65
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f1dccbe24b066bc0800000000000000
+      internalID: -3790329654333877768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_8
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 81
+        width: 14
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209a004cdf1705120800000000000000
+      internalID: 2400543936117516546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_9
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 60
+        width: 45
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4ce6240cb568d530800000000000000
+      internalID: 3879962937177599055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_10
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 53
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b99e79d5377f5080800000000000000
+      internalID: -9196500840901338701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_11
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 47
+        width: 20
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a737a3ff650872cf0800000000000000
+      internalID: -277111740922432646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_12
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 48
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0608fdee4863d33b0800000000000000
+      internalID: -5531204822769893280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_13
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 34
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3333c8e2adbb62730800000000000000
+      internalID: 3974070266959246131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_14
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 15
+        width: 15
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a27a2dac915f63260800000000000000
+      internalID: 7077113355585103658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_15
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 10
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe6ecc46734073e0800000000000000
+      internalID: -2058070854334517505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_16
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 21
+        width: 7
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4ace410c3eae84f0800000000000000
+      internalID: -824530109019010483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_17
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 18
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3910daa8e26f0faf0800000000000000
+      internalID: -364520890061487725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_18
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 29
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95e2d96d28241e050800000000000000
+      internalID: 5828012522507939417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_19
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 34
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1093b19f015e87b0800000000000000
+      internalID: -5220145790765002721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_06_20
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 17
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b39c0d1978c0b0780800000000000000
+      internalID: -8715858877438965445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      junta_cristal_06_0: -306162147497924936
+      junta_cristal_06_1: 563672226007922138
+      junta_cristal_06_10: -9196500840901338701
+      junta_cristal_06_11: -277111740922432646
+      junta_cristal_06_12: -5531204822769893280
+      junta_cristal_06_13: 3974070266959246131
+      junta_cristal_06_14: 7077113355585103658
+      junta_cristal_06_15: -2058070854334517505
+      junta_cristal_06_16: -824530109019010483
+      junta_cristal_06_17: -364520890061487725
+      junta_cristal_06_18: 5828012522507939417
+      junta_cristal_06_19: -5220145790765002721
+      junta_cristal_06_2: 5126106700710582712
+      junta_cristal_06_20: -8715858877438965445
+      junta_cristal_06_3: -3885555488052077771
+      junta_cristal_06_4: -2503594084108181855
+      junta_cristal_06_5: 8694368707001459198
+      junta_cristal_06_6: -4776659056446928281
+      junta_cristal_06_7: -3790329654333877768
+      junta_cristal_06_8: 2400543936117516546
+      junta_cristal_06_9: 3879962937177599055
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

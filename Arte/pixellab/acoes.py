@@ -138,15 +138,14 @@ def plantar(nome, i):
     return q
 
 
-def folha(fonte=rot_heroi, manga=None, corrida="heroi"):
-    """30 linhas: regar, plantar, três golpes e guarda com conjuro, cada um em 5 direções. fonte devolve o sprite parado de cada direção."""
+def folha(fonte=rot_heroi, manga=None):
+    """15 linhas: regar, plantar e guarda, cada um em 5 direções. fonte devolve o sprite parado de cada direção."""
     import combate
-    combate.corrida = Image.open(f"{m.SAIDA}/{corrida}.png").convert("RGBA")
     global rot
     rot, original = fonte, list(MANGA)
     MANGA[:] = manga or original
-    f = Image.new("RGBA", (m.Q * 8, m.Q * 30), (0, 0, 0, 0))
-    for a, acao in enumerate((regar, plantar, combate.cortar, combate.voltar, combate.estocar, combate.guarda_ou_conjuro)):
+    f = Image.new("RGBA", (m.Q * 8, m.Q * 15), (0, 0, 0, 0))
+    for a, acao in enumerate((regar, plantar, lambda nome, i: combate.guardar(nome, 6 + min(i, 1)))):
         for d, nome in enumerate(m.DIRECOES):
             for i in range(8):
                 q = acao(nome, i)

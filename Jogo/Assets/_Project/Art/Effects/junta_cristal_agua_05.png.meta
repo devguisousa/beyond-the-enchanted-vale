@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 1d1da2ea70089a4dda485cf4ae56cb01
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 427829356003431560
+    second: junta_cristal_agua_05_0
+  - first:
+      213: 8184023101954886856
+    second: junta_cristal_agua_05_1
+  - first:
+      213: 1639489602236908902
+    second: junta_cristal_agua_05_2
+  - first:
+      213: -6695009184387146841
+    second: junta_cristal_agua_05_3
+  - first:
+      213: 4956453898715514631
+    second: junta_cristal_agua_05_4
+  - first:
+      213: 2784550895065181767
+    second: junta_cristal_agua_05_5
+  - first:
+      213: -6939168494090209969
+    second: junta_cristal_agua_05_6
+  - first:
+      213: -7582791851106109878
+    second: junta_cristal_agua_05_7
+  - first:
+      213: 7886817571150578537
+    second: junta_cristal_agua_05_8
+  - first:
+      213: 2110213013899966540
+    second: junta_cristal_agua_05_9
+  - first:
+      213: -724037706599214485
+    second: junta_cristal_agua_05_10
+  - first:
+      213: 533186725460843654
+    second: junta_cristal_agua_05_11
+  - first:
+      213: 3212127062916743039
+    second: junta_cristal_agua_05_12
+  - first:
+      213: -723538502797084688
+    second: junta_cristal_agua_05_13
+  - first:
+      213: 8899681531478158837
+    second: junta_cristal_agua_05_14
+  - first:
+      213: 7131509227756698951
+    second: junta_cristal_agua_05_15
+  - first:
+      213: 1494918702708671037
+    second: junta_cristal_agua_05_16
+  - first:
+      213: -3062637083847475728
+    second: junta_cristal_agua_05_17
+  - first:
+      213: 7968777650445688238
+    second: junta_cristal_agua_05_18
+  - first:
+      213: 2535748176635870906
+    second: junta_cristal_agua_05_19
+  - first:
+      213: 7686016081635533638
+    second: junta_cristal_agua_05_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_0
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 94
+        width: 15
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88491155884ffe500800000000000000
+      internalID: 427829356003431560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_1
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 119
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc8c9186ad739170800000000000000
+      internalID: 8184023101954886856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_2
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 114
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665074a5b13a0c610800000000000000
+      internalID: 1639489602236908902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_3
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 109
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab50a45e9c8613a0800000000000000
+      internalID: -6695009184387146841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_4
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 109
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707c98a7f8cd8c440800000000000000
+      internalID: 4956453898715514631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_5
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 106
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e2b5f2946b4a620800000000000000
+      internalID: 2784550895065181767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 59
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f45bb29150f13bf90800000000000000
+      internalID: -6939168494090209969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_7
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 81
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a46f71d9cf284c690800000000000000
+      internalID: -7582791851106109878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_8
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 59
+        width: 42
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9634db87bca937d60800000000000000
+      internalID: 7886817571150578537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_9
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 65
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c48f9e54e8bf84d10800000000000000
+      internalID: 2110213013899966540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_10
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 45
+        width: 21
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b625a2eba83b3f5f0800000000000000
+      internalID: -724037706599214485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_11
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 50
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68c1c0a7082466700800000000000000
+      internalID: 533186725460843654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_12
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 32
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f329e8b84c39c20800000000000000
+      internalID: 3212127062916743039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_13
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 32
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7367fa09975f5f0800000000000000
+      internalID: -723538502797084688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_14
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 31
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd2cd94335028b70800000000000000
+      internalID: 8899681531478158837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_15
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 12
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74dbbd8bbd538f260800000000000000
+      internalID: 7131509227756698951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_16
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 24
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32c903c3a40fb410800000000000000
+      internalID: 1494918702708671037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_17
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 0
+        width: 13
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd355d7cc35f75d0800000000000000
+      internalID: -3062637083847475728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_18
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 13
+        width: 6
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead13ec7d09c69e60800000000000000
+      internalID: 7968777650445688238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_19
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 13
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abeb93c1889c03320800000000000000
+      internalID: 2535748176635870906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_agua_05_20
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 27
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64363db67e63aaa60800000000000000
+      internalID: 7686016081635533638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      junta_cristal_agua_05_0: 427829356003431560
+      junta_cristal_agua_05_1: 8184023101954886856
+      junta_cristal_agua_05_10: -724037706599214485
+      junta_cristal_agua_05_11: 533186725460843654
+      junta_cristal_agua_05_12: 3212127062916743039
+      junta_cristal_agua_05_13: -723538502797084688
+      junta_cristal_agua_05_14: 8899681531478158837
+      junta_cristal_agua_05_15: 7131509227756698951
+      junta_cristal_agua_05_16: 1494918702708671037
+      junta_cristal_agua_05_17: -3062637083847475728
+      junta_cristal_agua_05_18: 7968777650445688238
+      junta_cristal_agua_05_19: 2535748176635870906
+      junta_cristal_agua_05_2: 1639489602236908902
+      junta_cristal_agua_05_20: 7686016081635533638
+      junta_cristal_agua_05_3: -6695009184387146841
+      junta_cristal_agua_05_4: 4956453898715514631
+      junta_cristal_agua_05_5: 2784550895065181767
+      junta_cristal_agua_05_6: -6939168494090209969
+      junta_cristal_agua_05_7: -7582791851106109878
+      junta_cristal_agua_05_8: 7886817571150578537
+      junta_cristal_agua_05_9: 2110213013899966540
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

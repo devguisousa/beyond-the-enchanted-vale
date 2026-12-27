@@ -172,15 +172,13 @@ def com_olhos(q, nome, iris):
     return rosto.pintar_olhos(r, rosto.achar_olhos(guia, d), guia, iris).crop((14, 14, 66, 66))
 
 
-def folha_acoes_heroi(iris):
-    """Ações do protagonista homem, com o cabelo e os olhos tratados antes."""
-    def parada(nome):
-        q = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); q.alpha_composite(acoes.rot_heroi(nome), (14, 14)); return com_olhos(pentear(q.copy(), q, m.DIRECOES.index(nome)).crop((14, 14, 66, 66)), nome, iris)
-    return acoes.folha(parada)
-
-
-def folha_acoes(iris):
-    return acoes.folha(lambda nome: com_olhos(quadro(acoes.rot_heroi(nome), m.DIRECOES.index(nome), 0, .3), nome, iris), MANGA, "heroina")
+def corpo_do(quem, iris):
+    """Corpo parado de cada direção, com cabelo e olhos já tratados, e a cor da manga."""
+    if quem == "heroi":
+        def parada(nome):
+            q = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); q.alpha_composite(acoes.rot_heroi(nome), (14, 14)); return com_olhos(pentear(q.copy(), q, m.DIRECOES.index(nome)).crop((14, 14, 66, 66)), nome, iris)
+        return parada, None
+    return lambda nome: com_olhos(quadro(acoes.rot_heroi(nome), m.DIRECOES.index(nome), 0, .3), nome, iris), MANGA
 
 
 if __name__ == "__main__":

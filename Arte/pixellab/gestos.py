@@ -261,15 +261,18 @@ def pular_corda(b, i):
 
 
 def pescar(b, i):
-    """Vara na mão, linha na água, e um puxão de vez em quando."""
-    o = b.base.copy(); b.sem_braco(o, 1); a = L((0, 0, 1, 0, 0, -3, -5, -2), i); x, y = b.meio, b.topo; v = Image.new("RGBA", (Q, Q), (0, 0, 0, 0))
+    """De frente para o rio: vara para o alto, linha na água e um puxão de vez em quando."""
+    costas = mo.folha(b.nome).crop((0, 4 * Q, Q, 5 * Q)); seg, topo, x0, x1 = f.partes(Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA").crop((0, 4 * Q, Q, 5 * Q)), 4); meio = (x0 + x1 + 1) / 2; o = costas.copy()
+    for (x, y), k in seg.items():                                      # o braço direito vai para a vara
+        if k in ("manga", "mao") and x - meio > 6 and y > topo + 22:
+            o.putpixel((x, y), (0, 0, 0, 0))
+    a = L((0, 0, 1, 0, 0, -3, -5, -2), i); v = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); px, py = meio + 20 + a * .4, topo - 4 - a; mx, my = meio + 9, topo + 24 + a * .4
     for t in range(60):
-        u = t / 59; ponto(v, x + 8 + 15 * u, y + 28 - (26 - a * 2) * u ** .8, "n"); ponto(v, x + 8 + 15 * u, y + 29 - (26 - a * 2) * u ** .8, "M")
-    for t in range(0, 29 - round(a * 2)):                              # a linha cai na água, atrás dele
-        ponto(v, x + 23, y + 3 + a * 2 + t, "f")
-    for k, c_ in enumerate("rr"):                                      # boia
-        ponto(v, x + 23, y + 32 + k + (1 if a < -1 else 0), c_)
-    b.braco(o, 1, (12, 27), (9, 27 + a * .4)); o.alpha_composite(v); return o
+        u = t / 59; x, y = mx + (px - mx) * u, my + (py - my) * u ** .85; ponto(v, x, y, "n"); ponto(v, x, y + 1, "M")
+    bx, by = meio + 27, topo + 2 + (1 if i % 4 < 2 else 0) + (2 if a < -2 else 0)
+    for t in range(14):                                                # a linha cai adiante dele, dentro do rio
+        u = t / 13; ponto(v, px + (bx - px) * u, py + (by - py) * u + 2 * math.sin(u * math.pi), "f")
+    ponto(v, bx, by, "r"); ponto(v, bx, by + 1, "p"); q = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); q.alpha_composite(v); q.alpha_composite(o); b.braco(q, 1, (11, 25), (9, 24 + a * .4)); return q
 
 
 def polir(b, i):

@@ -86,6 +86,17 @@ def brilho(t, x, y, k, raio=2):
                     t.putpixel((int(x + i), int(y + j)), tuple(int(a * .62 + e * .38) for a, e in zip(p[:3], k[:3])) + (255,))
 
 
+def clarao(im):
+    """O instante da pancada: o corpo todo clareia, só o contorno continua escuro."""
+    o = im.copy(); px = o.load()
+    for y in range(o.height):
+        for x in range(o.width):
+            r, g, z, a = px[x, y]
+            if a > 100 and r + g + z > 110:
+                px[x, y] = tuple(int(v + (w - v) * .72) for v, w in zip((r, g, z), (255, 240, 214))) + (a,)
+    return o
+
+
 def desfazer(im, f, sem=3, afunda=0):
     """Desmancha a criatura: some aos pedaços enquanto afunda."""
     n = b.ruido(sem, 3.2); o = tela(*im.size)
@@ -334,6 +345,20 @@ def folha_troll():
     q = troll(0, .1, 5, 0, -4, 1); d = troll(0, .1, 11, .4, 3, 2); return L + [q, d, desfazer(d, .24, 6, 4), desfazer(d, .44, 6, 8), desfazer(d, .6, 6, 11), desfazer(d, .76, 6, 14)]
 
 
+def dores():
+    """Quatro quadros por criatura: clarão, recuo, tranco e volta."""
+    return {
+        "lobisomem": [lobo(0, .2, 3, -.1, True, -4, 1), lobo(0, .3, 8, -.5, True, -11, 1), lobo(1, .2, 7, -.3, True, -8, 1), lobo(1, .1, 4, 0, False, -3)],
+        "enraizado": [raiz(0, .1, False, -.2, -3, 1), raiz(1, .2, False, -.55, -9, 1), raiz(2, .1, False, -.35, -6, 1), raiz(3, .1, False, -.1, -2)],
+        "fantasma": [fantasma(1, .1, -4, dor=1, boca=1), fantasma(1.6, -.3, -11, .12, 2, 1), fantasma(2.2, -.1, -8, .2, 1, 1), fantasma(2.8, .1, -3, .08)],
+        "troll": [troll(0, .1, 2, 0, -3, 1), troll(0, .2, 6, -.3, -9, 2), troll(1, .1, 5, -.2, -6, 1), troll(1, .1, 2, 0, -2)],
+    }
+
+
+def com_dor(nome):
+    d = dores()[nome]; return FOLHAS[nome]() + [clarao(d[0])] + d[1:]
+
+
 FOLHAS = {"lobisomem": folha_lobo, "enraizado": folha_raiz, "fantasma": folha_fantasma, "troll": folha_troll}
 
 
@@ -347,4 +372,4 @@ def grade(L, col=6):
 if __name__ == "__main__":
     d = sys.argv[1]; heroi = Image.open("png/heroi.png").convert("RGBA").crop((14, 6, 66, 74))
     for n in sys.argv[2:] or FOLHAS:
-        g = grade(FOLHAS[n]()); s = Image.new("RGBA", (g.width + 60, g.height), (86, 104, 96, 255)); s.alpha_composite(g, (60, 0)); s.alpha_composite(heroi, (4, g.height // 4 - 74)); s.resize((s.width * 2, s.height * 2), 0).convert("RGB").save(f"{d}/c_{n}.png")
+        g = grade(com_dor(n)); s = Image.new("RGBA", (g.width + 60, g.height), (86, 104, 96, 255)); s.alpha_composite(g, (60, 0)); s.alpha_composite(heroi, (4, g.height // 4 - 74)); s.resize((s.width * 2, s.height * 2), 0).convert("RGB").save(f"{d}/c_{n}.png")

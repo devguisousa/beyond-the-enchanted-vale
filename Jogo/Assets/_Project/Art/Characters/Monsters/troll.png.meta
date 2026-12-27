@@ -257,7 +257,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 360
+        y: 480
         width: 152
         height: 120
       alignment: 9
@@ -279,7 +279,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 152
-        y: 360
+        y: 480
         width: 152
         height: 120
       alignment: 9
@@ -301,7 +301,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 304
-        y: 360
+        y: 480
         width: 152
         height: 120
       alignment: 9
@@ -323,7 +323,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 456
-        y: 360
+        y: 480
         width: 152
         height: 120
       alignment: 9
@@ -345,7 +345,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 608
-        y: 360
+        y: 480
         width: 152
         height: 120
       alignment: 9
@@ -367,7 +367,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 760
-        y: 360
+        y: 480
         width: 152
         height: 120
       alignment: 9
@@ -389,7 +389,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 240
+        y: 360
         width: 152
         height: 120
       alignment: 9
@@ -411,7 +411,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 152
-        y: 240
+        y: 360
         width: 152
         height: 120
       alignment: 9
@@ -433,7 +433,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 304
-        y: 240
+        y: 360
         width: 152
         height: 120
       alignment: 9
@@ -455,7 +455,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 456
-        y: 240
+        y: 360
         width: 152
         height: 120
       alignment: 9
@@ -477,7 +477,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 608
-        y: 240
+        y: 360
         width: 152
         height: 120
       alignment: 9
@@ -499,7 +499,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 760
-        y: 240
+        y: 360
         width: 152
         height: 120
       alignment: 9
@@ -521,7 +521,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 120
+        y: 240
         width: 152
         height: 120
       alignment: 9
@@ -543,7 +543,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 152
-        y: 120
+        y: 240
         width: 152
         height: 120
       alignment: 9
@@ -565,7 +565,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 304
-        y: 120
+        y: 240
         width: 152
         height: 120
       alignment: 9
@@ -587,7 +587,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 456
-        y: 120
+        y: 240
         width: 152
         height: 120
       alignment: 9
@@ -609,7 +609,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 608
-        y: 120
+        y: 240
         width: 152
         height: 120
       alignment: 9
@@ -631,7 +631,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 760
-        y: 120
+        y: 240
         width: 152
         height: 120
       alignment: 9
@@ -653,7 +653,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
+        y: 120
         width: 152
         height: 120
       alignment: 9
@@ -675,7 +675,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 152
-        y: 0
+        y: 120
         width: 152
         height: 120
       alignment: 9
@@ -697,7 +697,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 304
-        y: 0
+        y: 120
         width: 152
         height: 120
       alignment: 9
@@ -719,7 +719,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 456
-        y: 0
+        y: 120
         width: 152
         height: 120
       alignment: 9
@@ -741,7 +741,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 608
-        y: 0
+        y: 120
         width: 152
         height: 120
       alignment: 9
@@ -763,7 +763,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 760
-        y: 0
+        y: 120
         width: 152
         height: 120
       alignment: 9
@@ -776,6 +776,138 @@ TextureImporter:
       bones: []
       spriteID: b5d2e49bd680c6e3f9b280563ea590de
       internalID: -2143558094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06cdec39bada97ac795f990a4ced29b3
+      internalID: 291825724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_025
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a082a5edf92d949dca7b516b45b3cdb1
+      internalID: -495718779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_026
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5a59c4117fa3838ab0c03893be4cc26
+      internalID: 89939289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_027
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50be98c32c33fe2a5b402ccb80c7b7cb
+      internalID: -1854679838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_028
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14979dfcb5233741c897a38bfb9c6cfd
+      internalID: 1503422549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_029
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 770b1dbdcb0adb65eb5402d34d8f244d
+      internalID: -1165235419
       vertices: []
       indices: 
       edges: []
@@ -818,6 +950,12 @@ TextureImporter:
       troll_021: 493703310
       troll_022: 593328788
       troll_023: -2143558094
+      troll_024: 291825724
+      troll_025: -495718779
+      troll_026: 89939289
+      troll_027: -1854679838
+      troll_028: 1503422549
+      troll_029: -1165235419
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

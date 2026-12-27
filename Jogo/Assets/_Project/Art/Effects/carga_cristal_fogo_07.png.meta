@@ -1,0 +1,429 @@
+fileFormatVersion: 2
+guid: 53df9a12ed220efeabff7f30ab679d02
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8752747862022768802
+    second: carga_cristal_fogo_07_0
+  - first:
+      213: -7269253319789745542
+    second: carga_cristal_fogo_07_1
+  - first:
+      213: 4873082724384060351
+    second: carga_cristal_fogo_07_2
+  - first:
+      213: -1330310242927693633
+    second: carga_cristal_fogo_07_3
+  - first:
+      213: -680877481982223559
+    second: carga_cristal_fogo_07_4
+  - first:
+      213: -7461825907331057395
+    second: carga_cristal_fogo_07_5
+  - first:
+      213: -6434862426846582679
+    second: carga_cristal_fogo_07_6
+  - first:
+      213: 4186516230837349014
+    second: carga_cristal_fogo_07_7
+  - first:
+      213: 3728131864452489833
+    second: carga_cristal_fogo_07_8
+  - first:
+      213: 1612599003772861258
+    second: carga_cristal_fogo_07_9
+  - first:
+      213: -3502722665521675238
+    second: carga_cristal_fogo_07_10
+  - first:
+      213: 4118839082092166507
+    second: carga_cristal_fogo_07_11
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_0
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 102
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a84d647ec1087970800000000000000
+      internalID: 8752747862022768802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_1
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 101
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7a6a9bae9c6e1b90800000000000000
+      internalID: -7269253319789745542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_2
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 95
+        width: 27
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb3310c4beaa0a340800000000000000
+      internalID: 4873082724384060351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_3
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 95
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb03b31e1e9c98de0800000000000000
+      internalID: -1330310242927693633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_4
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 97
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b13ee99890d86f0800000000000000
+      internalID: -680877481982223559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_5
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 89
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d09b9b92fd4427890800000000000000
+      internalID: -7461825907331057395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_6
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 25
+        width: 83
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9682d4557b6c2b6a0800000000000000
+      internalID: -6434862426846582679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_7
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 82
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69aa771b45e791a30800000000000000
+      internalID: 4186516230837349014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_8
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 68
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9626180ad2cfcb330800000000000000
+      internalID: 3728131864452489833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_9
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 58
+        width: 15
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4bb701004a116610800000000000000
+      internalID: 1612599003772861258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_10
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 30
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a140fde3b44d36fc0800000000000000
+      internalID: -3502722665521675238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: carga_cristal_fogo_07_11
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 28
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6d7917925e092930800000000000000
+      internalID: 4118839082092166507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      carga_cristal_fogo_07_0: 8752747862022768802
+      carga_cristal_fogo_07_1: -7269253319789745542
+      carga_cristal_fogo_07_10: -3502722665521675238
+      carga_cristal_fogo_07_11: 4118839082092166507
+      carga_cristal_fogo_07_2: 4873082724384060351
+      carga_cristal_fogo_07_3: -1330310242927693633
+      carga_cristal_fogo_07_4: -680877481982223559
+      carga_cristal_fogo_07_5: -7461825907331057395
+      carga_cristal_fogo_07_6: -6434862426846582679
+      carga_cristal_fogo_07_7: 4186516230837349014
+      carga_cristal_fogo_07_8: 3728131864452489833
+      carga_cristal_fogo_07_9: 1612599003772861258
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

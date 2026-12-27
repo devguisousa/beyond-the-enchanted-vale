@@ -9,6 +9,7 @@ import sys
 from PIL import Image
 
 sys.dont_write_bytecode = True
+import magia  # noqa: E402
 import montar as m  # noqa: E402
 
 b = m.base
@@ -53,13 +54,48 @@ def por_direcao(leste, sudeste, sentido):
     return [girar(ei, HOR), d, e, girar(d, ANTI), girar(ei, ANTI)]
 
 
+# cores das magias, da mais escura à mais clara: arcana (a original), fogo e água
+ARCANA = ("#160a33", "#3d1478", "#7f2ee6", "#c45cff", "#ff8ae6", "#ffdcf6", "#ffffff")
+BRASA = ("#2b0a22", "#6a0f36", "#b51d3c", "#ea4630", "#ff8b3a", "#ffcf74", "#fff7e0")
+TINTAS = {"fogo": BRASA, "agua": ("#071633", "#0d3b78", "#1f7fd0", "#43c3f0", "#8fe8ff", "#dcfaff", "#ffffff"), "magia": ARCANA}
+MAGIAS = ("dardo", "orbe", "impacto", "circulo", "rastro", "junta_chao", "junta_cristal", "carga_chao", "carga_cristal")
+
+
+def tingir(L, de, para):
+    """Troca uma escala de cores por outra, degrau por degrau, sem mexer no desenho."""
+    de, para = [b.c(k)[:3] for k in de], [b.c(k)[:3] for k in para]; memo = {}; o = []
+    for q in L:
+        q = q.copy(); px = q.load()
+        for y in range(q.height):
+            for x in range(q.width):
+                r, g, z, a = px[x, y]
+                if a:
+                    if (r, g, z) not in memo:
+                        memo[r, g, z] = para[min(range(len(de)), key=lambda i: sum((u - v) ** 2 for u, v in zip((r, g, z), de[i])))]
+                    px[x, y] = memo[r, g, z] + (a,)
+        o.append(q)
+    return o
+
+
 def efeitos():
     """Nome -> lista de quadros. Os golpes têm uma lista por direção, em sequência."""
     corte = [recorte("espada", x, 88, 176)[:-1] for x in (88, 264)]; final = [recorte("espada", x, 264, 176) for x in (88, 264)]; o = {}
     for nome, L in (("corte", por_direcao(*corte, 1)), ("volta", por_direcao(*corte, -1)), ("final", por_direcao(*final, 0))):
         o[nome] = [q for d in L for q in d]
-    o["especial_espada"] = quadros("especial_espada")[1:14]; o["dardo"] = recorte("orbes", 36, 56, 40); o["orbe"] = recorte("orbes", 140, 56, 112); o["impacto"] = esvair(quadros("impacto")[:9], 2, 2); o["circulo"] = quadros("circulo")[1:]
-    o["eclipse"] = esvair(quadros("eclipse")[2:], 2, 4); o["acerto"] = recorte("acertos", 48, 72, 96)[:6]; o["garra"] = recorte("acertos", 148, 72, 144)[:7]; o["tremor"] = recorte("acertos", 312, 72, 160, 144); return o
+    par = lambda x1, x2, y: (recorte("armas", x1, y, 176)[:-1], recorte("armas", x2, y, 176)[:-1])
+    for nome, (e, d), sentido in (("adaga", par(88, 264, 88), 0), ("lanca", par(440, 616, 88), 0), ("varrida", par(88, 264, 264), 1), ("marreta", par(440, 616, 264), 1), ("disparo", par(88, 264, 440), 0)):
+        o[nome] = [q for k in por_direcao(e, d, sentido) for q in k]
+    o["preparo"] = quadros("especial_carga"); o["queda"] = quadros("especial_queda")[:20]; o["especial_espada"] = quadros("especial_espada")[1:14]; o["dardo"] = recorte("orbes", 36, 56, 40); o["orbe"] = recorte("orbes", 140, 56, 112); o["impacto"] = esvair(quadros("impacto")[:9], 2, 2); o["circulo"] = quadros("circulo")[1:]
+    o["eclipse"] = quadros("eclipse")[1:]; o["acerto"] = recorte("acertos", 48, 72, 96)[:6]; o["garra"] = recorte("acertos", 148, 72, 144)[:7]; o["tremor"] = recorte("acertos", 312, 72, 160, 144)
+    for nome, arquivo in (("junta", "cajado_juntando"), ("carga", "cajado_carregado")):
+        o[nome + "_chao"], o[nome + "_cristal"] = recorte(arquivo, 88, 88, 160, 144), recorte(arquivo, 256, 88, 144)
+    o["rastro"] = [magia.rastro(i) for i in range(5)]
+    for t in ("fogo", "agua"):
+        for n in MAGIAS:
+            o[f"{n}_{t}"] = tingir(o[n], ARCANA, TINTAS[t])
+    for t in ("agua", "magia"):
+        o["acerto_" + t] = tingir(o["acerto"], BRASA, TINTAS[t])
+    return o
 
 
 def exportar(pasta):

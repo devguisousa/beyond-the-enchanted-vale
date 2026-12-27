@@ -1,0 +1,663 @@
+fileFormatVersion: 2
+guid: 64c0ca719b77550c7bf2702ddd86f825
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1115163427965172319
+    second: junta_cristal_fogo_05_0
+  - first:
+      213: -2327478093191568521
+    second: junta_cristal_fogo_05_1
+  - first:
+      213: -4453520715274862661
+    second: junta_cristal_fogo_05_2
+  - first:
+      213: -1031682569990814309
+    second: junta_cristal_fogo_05_3
+  - first:
+      213: 208739430088328159
+    second: junta_cristal_fogo_05_4
+  - first:
+      213: -5622150451974906270
+    second: junta_cristal_fogo_05_5
+  - first:
+      213: -4505902504728807408
+    second: junta_cristal_fogo_05_6
+  - first:
+      213: -2107919440223091024
+    second: junta_cristal_fogo_05_7
+  - first:
+      213: -1688812500592155334
+    second: junta_cristal_fogo_05_8
+  - first:
+      213: 4398034877081571371
+    second: junta_cristal_fogo_05_9
+  - first:
+      213: -3901360804507432836
+    second: junta_cristal_fogo_05_10
+  - first:
+      213: -1235545090867564211
+    second: junta_cristal_fogo_05_11
+  - first:
+      213: -3820443354991624084
+    second: junta_cristal_fogo_05_12
+  - first:
+      213: -4013782121675357751
+    second: junta_cristal_fogo_05_13
+  - first:
+      213: 6235561012317579684
+    second: junta_cristal_fogo_05_14
+  - first:
+      213: 1384435484912123423
+    second: junta_cristal_fogo_05_15
+  - first:
+      213: 6701261224904412794
+    second: junta_cristal_fogo_05_16
+  - first:
+      213: 3031633208647595366
+    second: junta_cristal_fogo_05_17
+  - first:
+      213: -6777263879412397615
+    second: junta_cristal_fogo_05_18
+  - first:
+      213: -6038290520369012283
+    second: junta_cristal_fogo_05_19
+  - first:
+      213: -4061838368491262240
+    second: junta_cristal_fogo_05_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_0
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 94
+        width: 15
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5afe56ba3bd97f00800000000000000
+      internalID: 1115163427965172319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_1
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 119
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77320d8710323bfd0800000000000000
+      internalID: -2327478093191568521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_2
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 114
+        width: 9
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbfb236518ae132c0800000000000000
+      internalID: -4453520715274862661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_3
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 109
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b954cbe2b2abea1f0800000000000000
+      internalID: -1031682569990814309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_4
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 109
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd3480dd76795e200800000000000000
+      internalID: 208739430088328159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_5
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 106
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26edb3c83fb1af1b0800000000000000
+      internalID: -5622150451974906270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_6
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 59
+        width: 33
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 018b8159b81d771c0800000000000000
+      internalID: -4505902504728807408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_7
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 81
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b6cc56ff6a2fb2e0800000000000000
+      internalID: -2107919440223091024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_8
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 59
+        width: 42
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3527f97af12098e0800000000000000
+      internalID: -1688812500592155334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_9
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 65
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20d93e3b65f80d30800000000000000
+      internalID: 4398034877081571371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_10
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 45
+        width: 21
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78c3b2c4059bd9c0800000000000000
+      internalID: -3901360804507432836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_11
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 50
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d417cda39467adee0800000000000000
+      internalID: -1235545090867564211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_12
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 32
+        width: 16
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c60093d920f0bfac0800000000000000
+      internalID: -3820443354991624084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_13
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 32
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c10abf1d6e2c48c0800000000000000
+      internalID: -4013782121675357751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_14
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 31
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a9e67a04b9298650800000000000000
+      internalID: 6235561012317579684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_15
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 12
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ef1ac0db0863310800000000000000
+      internalID: 1384435484912123423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_16
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 24
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7ec6894499affc50800000000000000
+      internalID: 6701261224904412794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_17
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 0
+        width: 13
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665b7ba4756821a20800000000000000
+      internalID: 3031633208647595366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_18
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 13
+        width: 6
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9c98eb86252f1a0800000000000000
+      internalID: -6777263879412397615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_19
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 13
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c1ebc293cea33ca0800000000000000
+      internalID: -6038290520369012283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: junta_cristal_fogo_05_20
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 27
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eea60f368371a7c0800000000000000
+      internalID: -4061838368491262240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      junta_cristal_fogo_05_0: 1115163427965172319
+      junta_cristal_fogo_05_1: -2327478093191568521
+      junta_cristal_fogo_05_10: -3901360804507432836
+      junta_cristal_fogo_05_11: -1235545090867564211
+      junta_cristal_fogo_05_12: -3820443354991624084
+      junta_cristal_fogo_05_13: -4013782121675357751
+      junta_cristal_fogo_05_14: 6235561012317579684
+      junta_cristal_fogo_05_15: 1384435484912123423
+      junta_cristal_fogo_05_16: 6701261224904412794
+      junta_cristal_fogo_05_17: 3031633208647595366
+      junta_cristal_fogo_05_18: -6777263879412397615
+      junta_cristal_fogo_05_19: -6038290520369012283
+      junta_cristal_fogo_05_2: -4453520715274862661
+      junta_cristal_fogo_05_20: -4061838368491262240
+      junta_cristal_fogo_05_3: -1031682569990814309
+      junta_cristal_fogo_05_4: 208739430088328159
+      junta_cristal_fogo_05_5: -5622150451974906270
+      junta_cristal_fogo_05_6: -4505902504728807408
+      junta_cristal_fogo_05_7: -2107919440223091024
+      junta_cristal_fogo_05_8: -1688812500592155334
+      junta_cristal_fogo_05_9: 4398034877081571371
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

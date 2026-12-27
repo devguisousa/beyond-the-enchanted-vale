@@ -1,0 +1,2392 @@
+fileFormatVersion: 2
+guid: 893d4715b4bb96995a86e5dd37de75f2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3013673777864631890
+    second: heroi_grimorio_0
+  - first:
+      213: 2488667545325056109
+    second: heroi_grimorio_1
+  - first:
+      213: 3060063761560434717
+    second: heroi_grimorio_2
+  - first:
+      213: -4584678894619305237
+    second: heroi_grimorio_3
+  - first:
+      213: 3359256092190027617
+    second: heroi_grimorio_4
+  - first:
+      213: 289856459546508200
+    second: heroi_grimorio_5
+  - first:
+      213: 1639035293346535619
+    second: heroi_grimorio_6
+  - first:
+      213: 205435387729303845
+    second: heroi_grimorio_7
+  - first:
+      213: 7183758244905958059
+    second: heroi_grimorio_8
+  - first:
+      213: 3978262991652969602
+    second: heroi_grimorio_9
+  - first:
+      213: 5986255137313047343
+    second: heroi_grimorio_10
+  - first:
+      213: -1955190890164897051
+    second: heroi_grimorio_11
+  - first:
+      213: -473383148915874393
+    second: heroi_grimorio_12
+  - first:
+      213: 4739505958598353884
+    second: heroi_grimorio_13
+  - first:
+      213: -5783454985454433121
+    second: heroi_grimorio_14
+  - first:
+      213: -6025814553914266848
+    second: heroi_grimorio_15
+  - first:
+      213: 1522579175079340738
+    second: heroi_grimorio_16
+  - first:
+      213: -25711273347633696
+    second: heroi_grimorio_17
+  - first:
+      213: 9150501097036475883
+    second: heroi_grimorio_18
+  - first:
+      213: 1722563609786804735
+    second: heroi_grimorio_19
+  - first:
+      213: 5845593966097874443
+    second: heroi_grimorio_20
+  - first:
+      213: 7618740311433130091
+    second: heroi_grimorio_21
+  - first:
+      213: -201518640800656082
+    second: heroi_grimorio_22
+  - first:
+      213: -8149270327363537701
+    second: heroi_grimorio_23
+  - first:
+      213: 4578864139665607447
+    second: heroi_grimorio_24
+  - first:
+      213: -8906147202795665469
+    second: heroi_grimorio_25
+  - first:
+      213: 1196889018952736627
+    second: heroi_grimorio_26
+  - first:
+      213: -456254427067464748
+    second: heroi_grimorio_27
+  - first:
+      213: -2301847837707125033
+    second: heroi_grimorio_28
+  - first:
+      213: 6699361039897425329
+    second: heroi_grimorio_29
+  - first:
+      213: -7511421549565975747
+    second: heroi_grimorio_30
+  - first:
+      213: -7047930041399045517
+    second: heroi_grimorio_31
+  - first:
+      213: 4711030869569279577
+    second: heroi_grimorio_32
+  - first:
+      213: 3928582887455043223
+    second: heroi_grimorio_33
+  - first:
+      213: 6057040765647330833
+    second: heroi_grimorio_34
+  - first:
+      213: 7053261121443433263
+    second: heroi_grimorio_35
+  - first:
+      213: -1921679101186071513
+    second: heroi_grimorio_36
+  - first:
+      213: -1729533404256135179
+    second: heroi_grimorio_37
+  - first:
+      213: -8690251667056649868
+    second: heroi_grimorio_38
+  - first:
+      213: -4617280900269749931
+    second: heroi_grimorio_39
+  - first:
+      213: 8142330115086974365
+    second: heroi_grimorio_40
+  - first:
+      213: 5647223668990569602
+    second: heroi_grimorio_41
+  - first:
+      213: -4204422910809021160
+    second: heroi_grimorio_42
+  - first:
+      213: 2367257931931912663
+    second: heroi_grimorio_43
+  - first:
+      213: -9195408012996216627
+    second: heroi_grimorio_44
+  - first:
+      213: 1397779612985897669
+    second: heroi_grimorio_45
+  - first:
+      213: -2680660827606206667
+    second: heroi_grimorio_46
+  - first:
+      213: -1865595359556012436
+    second: heroi_grimorio_47
+  - first:
+      213: 2353380639378021503
+    second: heroi_grimorio_48
+  - first:
+      213: -8784593788143738535
+    second: heroi_grimorio_49
+  - first:
+      213: 5308692437399447978
+    second: heroi_grimorio_50
+  - first:
+      213: -7572290838290435974
+    second: heroi_grimorio_51
+  - first:
+      213: 5253177846059720783
+    second: heroi_grimorio_52
+  - first:
+      213: 185973851617117513
+    second: heroi_grimorio_53
+  - first:
+      213: -5239647306476010295
+    second: heroi_grimorio_54
+  - first:
+      213: 3285728996004858387
+    second: heroi_grimorio_55
+  - first:
+      213: 4877878086176657650
+    second: heroi_grimorio_56
+  - first:
+      213: -1912442075501633784
+    second: heroi_grimorio_57
+  - first:
+      213: -7348043520763524516
+    second: heroi_grimorio_58
+  - first:
+      213: -5166944756088574085
+    second: heroi_grimorio_59
+  - first:
+      213: -4276722257797230140
+    second: heroi_grimorio_60
+  - first:
+      213: -507142693828961245
+    second: heroi_grimorio_61
+  - first:
+      213: 5729801493206332969
+    second: heroi_grimorio_62
+  - first:
+      213: 8730371812731867728
+    second: heroi_grimorio_63
+  - first:
+      213: 2274664062764928247
+    second: heroi_grimorio_64
+  - first:
+      213: -3404985159889606311
+    second: heroi_grimorio_65
+  - first:
+      213: -4387172090568826702
+    second: heroi_grimorio_66
+  - first:
+      213: -1255182464886337539
+    second: heroi_grimorio_67
+  - first:
+      213: -6277078979634075870
+    second: heroi_grimorio_68
+  - first:
+      213: 2567076547442805525
+    second: heroi_grimorio_69
+  - first:
+      213: 3969646718089951692
+    second: heroi_grimorio_70
+  - first:
+      213: 2922588385574014286
+    second: heroi_grimorio_71
+  - first:
+      213: 141258971259336336
+    second: heroi_grimorio_72
+  - first:
+      213: -7749310518590761853
+    second: heroi_grimorio_73
+  - first:
+      213: -6331454563536077051
+    second: heroi_grimorio_74
+  - first:
+      213: -5470378103470853678
+    second: heroi_grimorio_75
+  - first:
+      213: -1289952839543795550
+    second: heroi_grimorio_76
+  - first:
+      213: -3662454619491963385
+    second: heroi_grimorio_77
+  - first:
+      213: 7284244693798384520
+    second: heroi_grimorio_78
+  - first:
+      213: -8888147243902644683
+    second: heroi_grimorio_79
+  - first:
+      213: 4404011553759219707
+    second: heroi_grimorio_80
+  - first:
+      213: -3272406960084744452
+    second: heroi_grimorio_81
+  - first:
+      213: -6913593242380981404
+    second: heroi_grimorio_82
+  - first:
+      213: -6880934773744299974
+    second: heroi_grimorio_83
+  - first:
+      213: -7026493231339500513
+    second: heroi_grimorio_84
+  - first:
+      213: -8717608254600503082
+    second: heroi_grimorio_85
+  - first:
+      213: -6111555602169721740
+    second: heroi_grimorio_86
+  - first:
+      213: -5573854307945717659
+    second: heroi_grimorio_87
+  - first:
+      213: 6950290640748649943
+    second: heroi_grimorio_88
+  - first:
+      213: -7864845076074091392
+    second: heroi_grimorio_89
+  - first:
+      213: -3670612747015943676
+    second: heroi_grimorio_90
+  - first:
+      213: 5010383241536001418
+    second: heroi_grimorio_91
+  - first:
+      213: -8898790917825645844
+    second: heroi_grimorio_92
+  - first:
+      213: -134169140199319983
+    second: heroi_grimorio_93
+  - first:
+      213: -5603142084992888583
+    second: heroi_grimorio_94
+  - first:
+      213: 5410952621237885175
+    second: heroi_grimorio_95
+  - first:
+      213: 196463969928822427
+    second: heroi_grimorio_96
+  - first:
+      213: -358293836788756768
+    second: heroi_grimorio_97
+  - first:
+      213: -7544100535229868212
+    second: heroi_grimorio_98
+  - first:
+      213: -6236486317116272992
+    second: heroi_grimorio_99
+  - first:
+      213: 9168362606907680098
+    second: heroi_grimorio_100
+  - first:
+      213: -3793439488946657790
+    second: heroi_grimorio_101
+  - first:
+      213: -4521383834960794154
+    second: heroi_grimorio_102
+  - first:
+      213: -5969114706680253444
+    second: heroi_grimorio_103
+  - first:
+      213: -4949775458821458389
+    second: heroi_grimorio_104
+  - first:
+      213: 1004542466451540926
+    second: heroi_grimorio_105
+  - first:
+      213: -5370969011790184126
+    second: heroi_grimorio_106
+  - first:
+      213: -3633693866691134397
+    second: heroi_grimorio_107
+  - first:
+      213: -5268350002250971902
+    second: heroi_grimorio_108
+  - first:
+      213: -3268403621465910825
+    second: heroi_grimorio_109
+  - first:
+      213: 4252890738524670177
+    second: heroi_grimorio_110
+  - first:
+      213: -7054229424194706624
+    second: heroi_grimorio_111
+  - first:
+      213: -2934003139594669017
+    second: heroi_grimorio_112
+  - first:
+      213: -4123381752826401798
+    second: heroi_grimorio_113
+  - first:
+      213: -8379829653754617121
+    second: heroi_grimorio_114
+  - first:
+      213: -963600538188804118
+    second: heroi_grimorio_115
+  - first:
+      213: 1114312779937248433
+    second: heroi_grimorio_116
+  - first:
+      213: 1390832777369135292
+    second: heroi_grimorio_117
+  - first:
+      213: 4872620973217623647
+    second: heroi_grimorio_118
+  - first:
+      213: 6032751688628402823
+    second: heroi_grimorio_119
+  - first:
+      213: -8933233734731982382
+    second: heroi_grimorio_120
+  - first:
+      213: 8358219729844641944
+    second: heroi_grimorio_121
+  - first:
+      213: 2226477925629402951
+    second: heroi_grimorio_122
+  - first:
+      213: 4014477913084750
+    second: heroi_grimorio_123
+  - first:
+      213: 2892911722485166193
+    second: heroi_grimorio_124
+  - first:
+      213: 8538145653975773258
+    second: heroi_grimorio_125
+  - first:
+      213: 7365745385143732626
+    second: heroi_grimorio_126
+  - first:
+      213: 2493944288970786314
+    second: heroi_grimorio_127
+  - first:
+      213: -9058261066995282208
+    second: heroi_grimorio_128
+  - first:
+      213: 4651879683943523401
+    second: heroi_grimorio_129
+  - first:
+      213: -4893450895302096027
+    second: heroi_grimorio_130
+  - first:
+      213: 1442351680135641307
+    second: heroi_grimorio_131
+  - first:
+      213: -6780293282026487224
+    second: heroi_grimorio_132
+  - first:
+      213: 4118880255065496000
+    second: heroi_grimorio_133
+  - first:
+      213: -1461816349936309513
+    second: heroi_grimorio_134
+  - first:
+      213: 763053649724400279
+    second: heroi_grimorio_135
+  - first:
+      213: -8511423639827189082
+    second: heroi_grimorio_136
+  - first:
+      213: 700108303208532324
+    second: heroi_grimorio_137
+  - first:
+      213: -1191804123985758549
+    second: heroi_grimorio_138
+  - first:
+      213: -8907141273891186775
+    second: heroi_grimorio_139
+  - first:
+      213: 2547295805644954359
+    second: heroi_grimorio_140
+  - first:
+      213: 275913873295399356
+    second: heroi_grimorio_141
+  - first:
+      213: -6750635288969414315
+    second: heroi_grimorio_142
+  - first:
+      213: 1877507590964911566
+    second: heroi_grimorio_143
+  - first:
+      213: 5895495841205310990
+    second: heroi_grimorio_144
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: heroi_grimorio_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d56e4319fdd975f0b977065599deea2
+      internalID: 1441893453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_001
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d17eea416bf3417080c2ec18b09c904
+      internalID: -512875743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_002
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8905c9702d6337168b4ddd15910069b
+      internalID: 1075426201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_003
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a66c8b8e03cee6460881a139f5fcfca2
+      internalID: -1234595843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_004
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af7da640b24b6771d947fe4582cfe000
+      internalID: 244163024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_005
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4de2982524f1cf0fc94da9fdb7c9208a
+      internalID: -1555203247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_006
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 128f6e3b017e0f3a68df3caa12d4e961
+      internalID: -2092259790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_007
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1152
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3289d32931521d6b287dd430f456e57e
+      internalID: -1010801599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_008
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7050cd992925a16a496708bc6f600efd
+      internalID: -2136686757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_009
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 034dd66adac8792ddb6796a10f41165c
+      internalID: 250134724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_010
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 834956d0dd389f3618fc6723beb9d7ff
+      internalID: 1765822891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_011
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 864189edd0380d171b24c55f2bd3de6e
+      internalID: -33435070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_012
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35e48c8fca275fd09a4ffaa13aa50259
+      internalID: -1375235747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_013
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 284202f28d356e981b6fb8ce1cc59eb7
+      internalID: 1420939950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_014
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0363c559f2800ee6bfdd8d52df83bc6
+      internalID: 1562675495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_015
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 1024
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7a66222a833bd8c8873a9bf6baf7ab0
+      internalID: 1863902725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_016
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3c03ca1c8b259b018f7d912e434bd51
+      internalID: 1069822366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_017
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c270b7714078015b0978bbf7ada75b0b
+      internalID: 1214291570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_018
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 789483f73c9c12e4096430de0829b76f
+      internalID: -127904632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_019
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b982bb4dde3d9b08b8cb5cf1aaae96d
+      internalID: -1061235391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_020
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8e0eb906b2b73be0adbf09c2cdc7eae
+      internalID: -388136586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_021
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4444d31486e0254db3b471fc49f9252
+      internalID: -1061495973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_022
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bf1e64987fd836d99173828c1b1a08e
+      internalID: -78329942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_023
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d023d7c05efeeac109a58358013625d3
+      internalID: -1123688372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de3da58d4ced0e3b2b8fd44f84f49aa5
+      internalID: -1609592361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_025
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4a32645df8d1c1ef9026da7283f51a6
+      internalID: -619689325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_026
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ec20ef28df1900ce9d001b0d966c5ec
+      internalID: 1041384662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_027
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdc95f0e2c8aa8860b42d73ecced83ec
+      internalID: 191412665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_028
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 490976282a4f69fb48f14c5be89720db
+      internalID: 1514022380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_029
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8dbf5307aa646b00ba6fce9eeebfa03
+      internalID: -1542839949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_030
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c96e2eec5bc9bf6e0b0f4830066619e4
+      internalID: -1259076655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_031
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82fbe979a578abdada7eb9988923cfc4
+      internalID: -1140387389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_032
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d3a9fe22017007508250f10498c53ca
+      internalID: 1593260662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_033
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e9113f4469fdeb1b8ec8089674cb7a9
+      internalID: -779327600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_034
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c8324d5cdcc01923a322b7f7111ea3b
+      internalID: -1890661911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_035
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd3f66ff7c6bfb0588a24763873a195f
+      internalID: -461792952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_036
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3e61ad37cee50095a2b6b7084b544f7
+      internalID: 1583789516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_037
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42a32a941069e66f3b13ff44f3cbc391
+      internalID: 259491397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_038
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 626d7114b9e9b43c8af568e7309c7a28
+      internalID: 1641002374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_039
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7999efd75ff6ed2e99719eea61c3ab21
+      internalID: 815276229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_040
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fd210b95a851ba85b7c60c6f2c1f9fa
+      internalID: -1574176856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_041
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb2f36d37c1f71d3fb6a2776a90bb503
+      internalID: 869840432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_042
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d224f8212701490918f15226fbca71f8
+      internalID: 891793113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_043
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5901e7e45286c7dab2515d9bf7611fa
+      internalID: 1285311967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_044
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a90055046eef263a2bca1b4b06b2bb09
+      internalID: 1608324478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_045
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d38b208751ce32ccf9d1ec5fde8c76cb
+      internalID: -1743126070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_046
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0c49c1d461595205929af7876208550
+      internalID: -2026028210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_047
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce78a6e94373076559b6f4501ea11c0c
+      internalID: 141682168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_048
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f0be5a0a1fe04dd4a02923a2f037fb6
+      internalID: 2119416790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_049
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e54c1d491e1d33e4382f3f4af8631567
+      internalID: -356484073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_050
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ff8bc608794dcb3bb0e878380b4987
+      internalID: -1905187289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_051
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9397e73d14c9e0bc085ca2c3eaa77e1e
+      internalID: 598382058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_052
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a106071c1e0032e70a8cb441dc2f3aec
+      internalID: -1284836218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_053
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bb219c88c613daeabfc590aff471717
+      internalID: 1678886826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_054
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d508b478d83fa608afc94802d49562f
+      internalID: 697406535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_055
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c197464a28015937a4b32f751c7e31a
+      internalID: -163846338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_056
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1702d8bd2737c2a6c907cc8044b704a5
+      internalID: -1080961705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_057
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d65c78eb4f12c1efbbd1ea8c3b0223d
+      internalID: -253526859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_058
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37522e9d3414b282a9d559caf58dd2f6
+      internalID: 1549214041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_059
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 471ac27ab8dcf75d3b72403dca2fae2d
+      internalID: -1364362244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_060
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48ecf001b9a473b31bbccf9c0ff360c4
+      internalID: -736296486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_061
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a13a312215651f3ad92ad7c8d55f9f1f
+      internalID: 51142063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_062
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b039d4e4d4707276eb82f260bf662483
+      internalID: 560269423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_063
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33f75ba174e07f54f92b4ea364e7ab11
+      internalID: 1687994757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_064
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a7d740acd07f3d5ea746524c294cd08
+      internalID: -841799321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_065
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6c58be16f677a8bbbb3a3849be8dca2
+      internalID: -803338863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_066
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b4ea46f04c29d573a627ace8c5c95aa
+      internalID: 1705470098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_067
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 613979b08050097b7afb7d2607144c60
+      internalID: 988174997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_068
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d9d6c71bff683f6818d300950583bed7
+      internalID: 1595064019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_069
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f2a9af218d17753b90c1cd6b8c5cc94
+      internalID: -1039503580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_070
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d41e01b2bba6606a8b1a2a5c38591aee
+      internalID: 786905193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_071
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 128
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39b171248d2f1d7dbb62ea70006a145e
+      internalID: 1136928888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_072
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b2f07f1cb48f67449be08132ca3919d
+      internalID: 1301159362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_073
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b66f4614f90d51a728e49fc45b2a62c5
+      internalID: 1411657023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_074
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f0d79a311e62dee792abd863f691810
+      internalID: -246692515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_075
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 746f5158212aac8f68e66bd4d0f5d804
+      internalID: 1858462810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_076
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59e300a65fbd777c3895d49301c12131
+      internalID: -945926725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_077
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17c7d8876e8ac510f8c6a8252580bf1d
+      internalID: 519589506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_078
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e88682c6c31976229de6972aa8c62e2
+      internalID: 593869694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: heroi_grimorio_079
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.2265625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e44c118d9ab1816358a9276a975790eb
+      internalID: -1976792409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f9dac4ed7248bd106949a8a2f983f25c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      heroi_grimorio_000: 1441893453
+      heroi_grimorio_001: -512875743
+      heroi_grimorio_002: 1075426201
+      heroi_grimorio_003: -1234595843
+      heroi_grimorio_004: 244163024
+      heroi_grimorio_005: -1555203247
+      heroi_grimorio_006: -2092259790
+      heroi_grimorio_007: -1010801599
+      heroi_grimorio_008: -2136686757
+      heroi_grimorio_009: 250134724
+      heroi_grimorio_010: 1765822891
+      heroi_grimorio_011: -33435070
+      heroi_grimorio_012: -1375235747
+      heroi_grimorio_013: 1420939950
+      heroi_grimorio_014: 1562675495
+      heroi_grimorio_015: 1863902725
+      heroi_grimorio_016: 1069822366
+      heroi_grimorio_017: 1214291570
+      heroi_grimorio_018: -127904632
+      heroi_grimorio_019: -1061235391
+      heroi_grimorio_020: -388136586
+      heroi_grimorio_021: -1061495973
+      heroi_grimorio_022: -78329942
+      heroi_grimorio_023: -1123688372
+      heroi_grimorio_024: -1609592361
+      heroi_grimorio_025: -619689325
+      heroi_grimorio_026: 1041384662
+      heroi_grimorio_027: 191412665
+      heroi_grimorio_028: 1514022380
+      heroi_grimorio_029: -1542839949
+      heroi_grimorio_030: -1259076655
+      heroi_grimorio_031: -1140387389
+      heroi_grimorio_032: 1593260662
+      heroi_grimorio_033: -779327600
+      heroi_grimorio_034: -1890661911
+      heroi_grimorio_035: -461792952
+      heroi_grimorio_036: 1583789516
+      heroi_grimorio_037: 259491397
+      heroi_grimorio_038: 1641002374
+      heroi_grimorio_039: 815276229
+      heroi_grimorio_040: -1574176856
+      heroi_grimorio_041: 869840432
+      heroi_grimorio_042: 891793113
+      heroi_grimorio_043: 1285311967
+      heroi_grimorio_044: 1608324478
+      heroi_grimorio_045: -1743126070
+      heroi_grimorio_046: -2026028210
+      heroi_grimorio_047: 141682168
+      heroi_grimorio_048: 2119416790
+      heroi_grimorio_049: -356484073
+      heroi_grimorio_050: -1905187289
+      heroi_grimorio_051: 598382058
+      heroi_grimorio_052: -1284836218
+      heroi_grimorio_053: 1678886826
+      heroi_grimorio_054: 697406535
+      heroi_grimorio_055: -163846338
+      heroi_grimorio_056: -1080961705
+      heroi_grimorio_057: -253526859
+      heroi_grimorio_058: 1549214041
+      heroi_grimorio_059: -1364362244
+      heroi_grimorio_060: -736296486
+      heroi_grimorio_061: 51142063
+      heroi_grimorio_062: 560269423
+      heroi_grimorio_063: 1687994757
+      heroi_grimorio_064: -841799321
+      heroi_grimorio_065: -803338863
+      heroi_grimorio_066: 1705470098
+      heroi_grimorio_067: 988174997
+      heroi_grimorio_068: 1595064019
+      heroi_grimorio_069: -1039503580
+      heroi_grimorio_070: 786905193
+      heroi_grimorio_071: 1136928888
+      heroi_grimorio_072: 1301159362
+      heroi_grimorio_073: 1411657023
+      heroi_grimorio_074: -246692515
+      heroi_grimorio_075: 1858462810
+      heroi_grimorio_076: -945926725
+      heroi_grimorio_077: 519589506
+      heroi_grimorio_078: 593869694
+      heroi_grimorio_079: -1976792409
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
