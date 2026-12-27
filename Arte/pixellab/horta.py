@@ -1,0 +1,103 @@
+"""Canteiros, plantas e ícones da horta, desenhados por código na paleta do jogo."""
+import os
+import random
+import sys
+from PIL import Image
+
+sys.dont_write_bytecode = True
+import montar as m  # noqa: E402
+
+b, c = m.base, m.base.c
+ESCURO = c("#1a141f")
+CORES = {"v": "#2d5f43", "V": "#447f52", "g": "#66a35f", "G": "#93c272", "L": "#c4dd8e", "o": "#a94a2c", "O": "#d9703a", "Y": "#f0a868", "p": "#7c8f5a", "P": "#a9b98a", "w": "#dfe6c4",
+         "a": "#2f5f7d", "A": "#5b8b9b", "B": "#a5cdc9", "m": "#4a464a", "M": "#8d8476", "N": "#cdc4ab", "s": "#6a4437", "S": "#aa7d57", "T": "#dcc39a", "k": "#1a141f"}
+
+PLANTAS = {
+    "cenoura": (("....", ".LG.", "G..g", ".VV."),
+                ("..G....", "G.gG.G.", ".GgGg..", "..VgV..", "...V..."),
+                ("...G..G..", ".G.gG.gG.", "GgGgGGg.G", ".gGVgVgG.", "..VgVgV..", "...VvV..."),
+                ("...G...G...", ".G.gG.Gg.G.", "GgG.GgG.GgG", ".gGgGgGgGg.", "..VgVgVgV..", "...VvVvV...", "...YOOOo...", "....OOo....")),
+    "couve": (("....", ".LL.", "GggG", ".VV."),
+              ("..LG...", ".GGgG..", "GgLGgg.", ".VgVgV.", "..vVv.."),
+              ("...LGL...", ".LGgGgG..", "GgLGwGgG.", "GgGwwGggV", ".VgGgGVV.", "..vVvVv.."),
+              ("...LGGL.L..", ".LGgGgGGgL.", "LGgLGwLGgGG", "GgLGwwwGLgg", "GGgLwwGgGgV", ".VgGgGgGVV.", "..VvgVgVv..", "...vvVvv...")),
+}
+ICONES = {
+    "regador": ("..........kk....", ".........kAAk...", "........kA..Ak..", "kk......kA..Ak..", "kBk....kkkkkkAk.", ".kBk..kBBAAAAkk.", "..kBkkBBAAAAaak.", "...kBkBAAAAAaak.", "....kkBAAAAAaakk",
+                "......kBAAAAaaAk", "......kBAAAAaaAk", "......kBAAAAaaAk", "......kAAAAAaakk", "......kAAAaaaak.", ".......kkkkkkk.."),
+    "cenoura": ("..........G.g...", ".........gG.Gg..", "........GgGgG...", ".........VgVG...", ".......kkkVV....", "......kYOOkk....", ".....kYOOOok....", "....kYOOoOok....", "...kYOOOOok.....", "...kOoOOok......", "..kYOOOok.......", "..kOOook........", ".kOOok..........", ".kOkk...........", "..k............."),
+    "couve": ("......kkkk......", "....kkLGGLkk....", "...kLGgGGgGLk...", "..kGgLGwLGgGGk..", ".kLGgGwwwGLgGgk.", ".kGgLGwwwwGgGgk.", ".kGGgLwwGwgGgVk.", ".kgGgGgGGgGgVVk.", ".kVgGgGgGgGgVvk.", "..kVgVgGgVgVvk..", "..kkVVgVVgVvkk..", "....kkvVvvkk....", "......kPPk......", "......kPwk......", ".......kk......."),
+    "gota": (".......k........", "......kBk.......", "......kBk.......", ".....kBAAk......", ".....kBAAk......", "....kBAAAak.....", "....kBAAAak.....", "....kAAAaak.....", ".....kAaak......", "......kkk......."),
+}
+
+
+def desenho(linhas, contorno=None):
+    im = Image.new("RGBA", (max(len(l) for l in linhas) + (2 if contorno else 0), len(linhas) + (2 if contorno else 0)), (0, 0, 0, 0))
+    d = 1 if contorno else 0
+    for j, l in enumerate(linhas):
+        for i, k in enumerate(l):
+            if k != ".":
+                im.putpixel((i + d, j + d), c(CORES[k]))
+    return b.contornar(im, contorno) if contorno else im
+
+
+def folha_plantas(nome):
+    """4 fases em quadros de 16x16, com a base encostada embaixo."""
+    o = Image.new("RGBA", (64, 16), (0, 0, 0, 0))
+    for i, fase in enumerate(PLANTAS[nome]):
+        im = desenho(fase, c("#16302c") if i else None)
+        o.alpha_composite(im, (i * 16 + (16 - im.width) // 2, 16 - im.height))
+    return o
+
+
+def sementes(cor1, cor2, planta):
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    b.ret(im, 3, 2, 10, 13, ESCURO); b.ret(im, 4, 3, 8, 11, c(CORES["T"])); b.ret(im, 10, 4, 2, 10, c(CORES["S"])); b.ret(im, 4, 3, 8, 2, c(CORES["S"])); b.ret(im, 4, 5, 8, 1, c(CORES["s"]))
+    p = desenho(planta)
+    im.alpha_composite(p, (4 + (8 - p.width) // 2, 7))
+    b.ret(im, 6, 12, 1, 1, c(cor1)); b.ret(im, 8, 11, 1, 1, c(cor2)); b.ret(im, 9, 13, 1, 1, c(cor1))
+    return im
+
+
+def canteiro(molhado):
+    """Terra lavrada com três sulcos, 30x24."""
+    r = random.Random(3)
+    base = ("#3a2526", "#4a302d", "#5a3d35", "#6b4a3c") if molhado else ("#4f352e", "#694838", "#7f5a44", "#9a7355")
+    im = Image.new("RGBA", (32, 26), (0, 0, 0, 0))
+    for y in range(24):
+        for x in range(30):
+            canto = min(x, 29 - x) + min(y, 23 - y)
+            if canto < 3 or (canto < 4 and r.random() < .5) or (min(x, 29 - x, y, 23 - y) == 0 and r.random() < .35):
+                continue
+            s = y % 8
+            tom = 3 if s in (1, 2) else 2 if s in (3, 4) else 1 if s < 7 else 0
+            if r.random() < .10:
+                tom = max(0, min(3, tom + r.choice((-1, 1))))
+            im.putpixel((x + 1, y + 1), c(base[tom]))
+    return b.contornar(im, c("#3b2a26" if not molhado else "#2b1c1f"))
+
+
+def selecao():
+    """Moldura do canteiro escolhido: só os cantos."""
+    im = Image.new("RGBA", (34, 28), (0, 0, 0, 0))
+    claro = c("#f4ead2")
+    for x0, y0, dx, dy in ((0, 0, 1, 1), (33, 0, -1, 1), (0, 27, 1, -1), (33, 27, -1, -1)):
+        for k in range(7):
+            for e in range(2):
+                b.ponto(im, x0 + dx * k, y0 + dy * e, claro); b.ponto(im, x0 + dx * e, y0 + dy * k, claro)
+    return im
+
+
+def exportar(pasta):
+    os.makedirs(pasta, exist_ok=True)
+    for n in PLANTAS:
+        folha_plantas(n).save(f"{pasta}/planta_{n}.png")
+    canteiro(False).save(f"{pasta}/canteiro_seco.png"); canteiro(True).save(f"{pasta}/canteiro_molhado.png"); selecao().save(f"{pasta}/canteiro_selecao.png")
+    for n, l in ICONES.items():
+        im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); im.alpha_composite(desenho(l), (0, 0)); im.save(f"{pasta}/icone_{n}.png")
+    sementes("#d9703a", "#f0a868", PLANTAS["cenoura"][0]).save(f"{pasta}/icone_sementes_cenoura.png")
+    sementes("#447f52", "#93c272", PLANTAS["couve"][0]).save(f"{pasta}/icone_sementes_couve.png")
+
+
+if __name__ == "__main__":
+    exportar(f"{m.SAIDA}/horta")
