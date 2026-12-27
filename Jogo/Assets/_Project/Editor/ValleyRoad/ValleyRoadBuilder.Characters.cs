@@ -15,11 +15,16 @@ namespace EnchantedVale.EditorTools
         const string MorganaArt = Root + "/Art/Characters/Morgana";
         const string DialogueUi = Root + "/UI/Dialogue";
 
-        /// <summary>Base comum: imagem, sombra, corpo sem gravidade e colisão só nos pés.</summary>
-        static GameObject NewCharacter(string name, string art, string sheet, string setName, float walkCycle, float runCycle, out CharacterView view)
+        /// <summary>Todas as folhas de personagem usam quadros de 80 px, com os pés na linha 65.</summary>
+        static Sprite[] CharacterSheet(string path)
         {
             const int cell = 80, feetFromTop = 65;
-            var frames = ArtImporter.ImportSheet($"{art}/{sheet}.png", cell, new Vector2(0.5f, (cell - feetFromTop) / (float)cell));
+            return ArtImporter.ImportSheet(path, cell, new Vector2(0.5f, (cell - feetFromTop) / (float)cell));
+        }
+
+        static CharacterSpriteSet SpriteSet(string art, string sheet, string setName, float walkCycle, float runCycle, out Sprite[] frames)
+        {
+            frames = CharacterSheet($"{art}/{sheet}.png");
             var set = LoadOrCreate<CharacterSpriteSet>($"{Root}/ScriptableObjects/Characters/{setName}.asset");
             set.SetFrames(frames);
             var data = new SerializedObject(set);
@@ -27,7 +32,13 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("runCycleDistance").floatValue = runCycle;
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(set);
+            return set;
+        }
 
+        /// <summary>Base comum: imagem, sombra, corpo sem gravidade e colisão só nos pés.</summary>
+        static GameObject NewCharacter(string name, string art, string sheet, string setName, float walkCycle, float runCycle, out CharacterView view)
+        {
+            var set = SpriteSet(art, sheet, setName, walkCycle, runCycle, out var frames);
             var root = NewSprite(name, frames[0], 0).gameObject;
             var body = root.AddComponent<Rigidbody2D>();
             body.gravityScale = 0f;
@@ -47,21 +58,40 @@ namespace EnchantedVale.EditorTools
             return root;
         }
 
-        static void BuildMorgana(PlayerController player)
+        static void BuildMorgana(PlayerController player) =>
+            BuildNpc("Morgana", MorganaArt, "morgana", 1.06f, 1.06f, 60f, MorganaDialogue(), player,
+                ToWorld(700, 706), ToWorld(860, 684), ToWorld(1010, 690, 1.8f), ToWorld(860, 684), ToWorld(700, 706, 1.8f));
+
+        /// <summary>A rota começa no primeiro ponto. O z de cada ponto é a pausa, em segundos.</summary>
+        static void BuildNpc(string name, string art, string sheet, float speed, float walkCycle, float promptHeight, DialogueData dialogue, PlayerController player, params Vector3[] route)
         {
-            var root = NewCharacter("Morgana", MorganaArt, "morgana", "MorganaSprites", 1.06f, 1.06f, out var view);
+            var root = NewCharacter(name, art, sheet, name + "Sprites", walkCycle, walkCycle, out var view);
             var body = root.GetComponent<Rigidbody2D>();
             body.bodyType = RigidbodyType2D.Kinematic;
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
 
-            var talker = AddDialogue(root, 60f, "Conversar");
-            SetReferences(talker, ("dialogue", MorganaDialogue()));
-            SetReferences(root.AddComponent<NpcController>(), ("view", view), ("talker", talker));
+            var talker = AddDialogue(root, promptHeight, "Conversar");
+            SetReferences(talker, ("dialogue", dialogue));
+            var npc = root.AddComponent<NpcController>();
+            SetReferences(npc, ("view", view), ("talker", talker));
+            var settings = new SerializedObject(npc);
+            settings.FindProperty("speed").floatValue = speed;
+            settings.ApplyModifiedPropertiesWithoutUndo();
 
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(SavePrefab(root, Root + "/Prefabs/Characters/Morgana.prefab"));
-            instance.transform.position = ToWorld(700, 706);
-            SetReferences(instance.GetComponent<NpcController>(), ("player", player));
-            SetRoute(instance.GetComponent<NpcController>(), (860, 684, 0f), (1010, 690, 1.8f), (860, 684, 0f), (700, 706, 1.8f));
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(SavePrefab(root, $"{Root}/Prefabs/Characters/{name}.prefab"));
+            instance.transform.position = (Vector2)route[0];
+            var controller = instance.GetComponent<NpcController>();
+            SetReferences(controller, ("player", player));
+            var data = new SerializedObject(controller);
+            var stops = data.FindProperty("stops");
+            stops.arraySize = route.Length;
+            for (int i = 0; i < route.Length; i++)
+            {
+                var stop = stops.GetArrayElementAtIndex(i);
+                stop.FindPropertyRelative("position").vector2Value = route[i];
+                stop.FindPropertyRelative("wait").floatValue = route[i].z;
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>Permite ler ou conversar; a tecla aparece à altura dada, em pixels acima do pivô.</summary>
@@ -108,7 +138,7 @@ namespace EnchantedVale.EditorTools
         static DialogueData MorganaDialogue() => Text("MorganaFirstMeeting", "Morgana", ArtImporter.ImportSingle(MorganaArt + "/morgana_rosto.png"),
             new[]
             {
-                "...Você está parado no meio do meu caminho.",
+                "...Você está parad{o|a} no meio do meu caminho.",
                 "Então foi você quem ficou com a casa velha. Achei que ela fosse cair antes de alguém aparecer.",
                 "Morgana. Não precisa decorar. Por aqui, a maioria prefere esquecer.",
                 "Um conselho, de graça: conserte o telhado antes da próxima chuva.",
@@ -127,6 +157,21 @@ namespace EnchantedVale.EditorTools
             "marco1" => Text("StandingStone", "Pedra antiga", null,
                 new[] { "Há sinais gravados, quase apagados pelo musgo. Você não sabe ler isto." },
                 new[] { "Os sinais continuam sem sentido para você. A pedra está morna, mesmo na sombra." }),
+            "foto" => Text("FatherPhoto", "Foto", null,
+                new[] { "Seu pai, ainda jovem, na frente desta mesma casa.", "Ele quase nunca falava deste lugar. Quando falava, logo mudava de assunto." },
+                new[] { "Seu pai, ainda jovem, na frente desta mesma casa." }),
+            "desenhos" => Text("LinaDrawings", "Desenhos da Lina", null,
+                new[] { "Uma árvore, a casa e vocês dois de mãos dadas." },
+                new[] { "Ela deixou espaço na parede para mais desenhos." }),
+            "lina" => Text("LinaFirstMeeting", "Lina", ArtImporter.ImportSingle(Root + "/Art/Characters/Lina/lina_rosto.png"),
+                new[]
+                {
+                    "{nome}! Você demorou. Eu já contei os buracos do telhado. São quatro.",
+                    "Escolhi a cama amarela. Quem chega primeiro escolhe. É a regra.",
+                    "E tem umas pedras com desenhos perto da estrada! Você me leva lá? Se não levar, eu vou sozinha.",
+                    "É brincadeira. Mais ou menos."
+                },
+                new[] { "Fiquei olhando a estrada pela janela. Passa gente grande, mas criança nenhuma. Estranho, né?" }),
             _ => throw new ArgumentException("Sem texto para " + objectName)
         };
 
