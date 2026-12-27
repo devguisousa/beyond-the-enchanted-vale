@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace EnchantedVale.Items
 {
-    public enum ItemKind { Material, Seed, WateringCan }
+    public enum ItemKind { Material, Seed, WateringCan, Weapon, Shield }
 
     /// <summary>Descrição de um item. O id é estável: é ele que vai para o salvamento.</summary>
     [CreateAssetMenu(menuName = "Enchanted Vale/Item")]
@@ -16,6 +16,14 @@ namespace EnchantedVale.Items
         [SerializeField, Min(1)] int maxStack = 99;
         [Tooltip("Quanto a banca paga por um. Zero: ela não compra.")]
         [SerializeField, Min(0)] int sellPrice;
+        [Tooltip("Vida recuperada ao comer. Zero: não é comida.")]
+        [SerializeField, Min(0)] int healing;
+        [Header("Só para armas")]
+        [SerializeField] float damage;
+        [Tooltip("Alcance do golpe, em tiles.")]
+        [SerializeField] float reach;
+        [SerializeField] float energyCost;
+        [SerializeField] float swingSeconds = 0.36f;
 
         public string Id => id;
         public string DisplayName => displayName;
@@ -24,5 +32,10 @@ namespace EnchantedVale.Items
         public ItemKind Kind => kind;
         public int MaxStack => maxStack;
         public int SellPrice => sellPrice;
+        public int Healing => healing;
+        public float Damage => damage;
+        public float Reach => reach;
+        public float EnergyCost => energyCost;
+        public float SwingSeconds => swingSeconds;
     }
 }

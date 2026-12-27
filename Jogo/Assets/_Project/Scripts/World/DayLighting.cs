@@ -12,6 +12,13 @@ namespace EnchantedVale.World
         [SerializeField] Color dusk = new(0.91f, 0.63f, 0.54f);
         [SerializeField] Color night = new(0.19f, 0.25f, 0.45f);
 
+        [Header("Gruta")]
+        [SerializeField] Transform viewer;
+        [SerializeField] Rect cave;
+        [SerializeField] Color caveTint = new(0.40f, 0.46f, 0.60f);
+        [Tooltip("Luz fraca que acompanha o herói debaixo da terra.")]
+        [SerializeField] Light2D lamp;
+
         // hora e escuridão: 0 = dia, 0,5 = amanhecer ou entardecer, 1 = noite
         static readonly (float hour, float darkness)[] Keys =
         {
@@ -20,11 +27,28 @@ namespace EnchantedVale.World
 
         NightGlow[] glows;
         float applied = -1f;
+        bool underground;
 
-        void Start() => glows = FindObjectsByType<NightGlow>(FindObjectsSortMode.None);
+        void Start()
+        {
+            glows = FindObjectsByType<NightGlow>(FindObjectsSortMode.None);
+            lamp.enabled = false;
+        }
 
         void Update()
         {
+            bool inside = cave.Contains(viewer.position);
+            if (inside != underground)
+            {
+                underground = inside;
+                lamp.enabled = inside;
+                applied = -1f;
+            }
+            if (inside)
+            {
+                ambient.color = caveTint.linear;
+                return;
+            }
             float darkness = DarknessAt(time.Clock.Hour);
             // a mudança é lenta: só mexe nas luzes quando dá para notar
             if (Mathf.Abs(darkness - applied) > 0.004f || (darkness is 0f or 1f && darkness != applied)) Apply(darkness);

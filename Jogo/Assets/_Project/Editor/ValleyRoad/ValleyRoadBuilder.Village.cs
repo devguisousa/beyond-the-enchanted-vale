@@ -33,6 +33,7 @@ namespace EnchantedVale.EditorTools
             Thing("banco", new Rect(-23, 0, 46, 12));
             Thing("floreira", new Rect(-15, 0, 30, 10));
             Thing("bigorna", new Rect(-9, 0, 18, 10));
+            Specs["gruta"] = new ObjectSpec { Art = VillageArt, SortLine = 10, Shadow = new Vector2(6, 6), Solids = new[] { new Rect(-60, 0, 38, 44), new Rect(24, 0, 38, 44), new Rect(-24, 16, 50, 30) }, HidesHero = new Rect(-50, 50, 100, 36) };
             Thing("caixote", new Rect(-14, 0, 28, 14));
             Thing("toras", new Rect(-36, 0, 72, 18));
             Thing("feno", new Rect(-25, 0, 50, 18));
@@ -150,6 +151,7 @@ namespace EnchantedVale.EditorTools
             }
 
             BuildRooms(hero, time, fader);
+            BuildCave(hero, time, fader);
             BuildVillagers(hero, time);
             Chickens(hero, time, (75.4f, 36.8f, 0), (76.2f, 36f, 1), (70.4f, 37f, 0), (79.4f, 38.4f, 1), (14.4f, 38f, 0), (13.4f, 38.6f, 1), (62.6f, 38.4f, 0));
 

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 1439457482853558519}
   - component: {fileID: 4795660360764589531}
   - component: {fileID: 5837415026012738976}
+  - component: {fileID: 8945473257573370541}
   - component: {fileID: 3741637832822662632}
   m_Layer: 0
   m_Name: Hero
@@ -195,6 +196,10 @@ MonoBehaviour:
     count: 9
   - item: {fileID: 11400000, guid: 27018f27e96b90ecc9ff9b1288e02171, type: 2}
     count: 6
+  - item: {fileID: 11400000, guid: ac1f114a0e7bca5458d3cdb61e923004, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 3c72bbd0220c0ba5c967ef149e330254, type: 2}
+    count: 1
 --- !u!114 &4795660360764589531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -288,6 +293,46 @@ MonoBehaviour:
   - {fileID: 7404458, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
   - {fileID: -1993182104, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
   - {fileID: -1586821773, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1530720500, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 951223589, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -786405427, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -1630417942, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 637020055, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1868948118, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1654746395, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1836947230, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1297708483, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1390766343, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 2022857319, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -916531044, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 142353384, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1792342363, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -1427254801, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -1680534582, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 663552026, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1271497030, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1185189852, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1685727058, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1031576744, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1927815441, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -951626189, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -2019528829, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1464910605, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 368203295, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -627443618, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1391002730, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1551688331, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -1156241723, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 381479492, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -160133124, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 1490567947, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -905151923, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -76801551, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -997008556, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -1578908486, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 825714133, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: -2142719723, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
+  - {fileID: 333255486, guid: c43a9e8ccd7558fb4b849beaddde2d1b, type: 3}
   view: {fileID: 3829307039644953758}
   frameSeconds: 0.09
 --- !u!114 &5837415026012738976
@@ -311,6 +356,23 @@ MonoBehaviour:
     verticalScale: 0.86
     accelerationTime: 0.07
     brakingTime: 0.045
+--- !u!114 &8945473257573370541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3962440270499012443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d74eedaf9d7a26c03b373ee381ff4d26, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Combat.HeroCombat
+  view: {fileID: 3829307039644953758}
+  image: {fileID: 5714097919770866301}
+  time: {fileID: 0}
+  fader: {fileID: 0}
+  wakePlace: {fileID: 0}
 --- !u!114 &3741637832822662632
 MonoBehaviour:
   m_ObjectHideFlags: 0

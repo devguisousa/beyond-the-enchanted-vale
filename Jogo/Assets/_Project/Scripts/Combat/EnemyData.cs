@@ -1,0 +1,41 @@
+using System;
+using EnchantedVale.Items;
+using UnityEngine;
+
+namespace EnchantedVale.Combat
+{
+    /// <summary>Números de uma criatura. O estado de cada uma fica em Enemy, nunca aqui.</summary>
+    [CreateAssetMenu(menuName = "Enchanted Vale/Enemy")]
+    public sealed class EnemyData : ScriptableObject
+    {
+        [Serializable] public struct Drop { public ItemData item; [Range(0f, 1f)] public float chance; }
+
+        public const float NightPower = 1.35f;
+
+        [SerializeField] string displayName;
+        [SerializeField] float health = 30f;
+        [SerializeField] float damage = 10f;
+        [Tooltip("Golpe forte: o bloqueio no momento certo desequilibra por mais tempo.")]
+        [SerializeField] bool heavy;
+        [SerializeField] float speed = 2f;
+        [Tooltip("De quão longe percebe o herói.")]
+        [SerializeField] float sight = 4f;
+        [Tooltip("Até onde persegue, a partir do próprio canto.")]
+        [SerializeField] float territory = 7f;
+        [SerializeField] float radius = 0.35f;
+        [Tooltip("Recuo ao apanhar: menor para as criaturas pesadas.")]
+        [SerializeField] float recoil = 5f;
+        [SerializeField] Drop[] drops;
+
+        public string DisplayName => displayName;
+        public float Health => health;
+        public float Damage => damage;
+        public bool Heavy => heavy;
+        public float Speed => speed;
+        public float Sight => sight;
+        public float Territory => territory;
+        public float Radius => radius;
+        public float Recoil => recoil;
+        public Drop[] Drops => drops;
+    }
+}

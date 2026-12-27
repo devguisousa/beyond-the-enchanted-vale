@@ -22,10 +22,19 @@ namespace EnchantedVale.Player
         bool running;
         bool locked;
         int unlockFrame = -1;
+        Vector2 drive;
+        float driveUntil;
 
         /// <summary>Falso durante conversas, e no quadro em que uma termina.</summary>
-        public bool CanAct => !locked && Time.frameCount > unlockFrame;
+        public bool CanAct => !locked && !Busy && Time.frameCount > unlockFrame;
         public bool IsLocked => locked;
+        /// <summary>No meio de um golpe: não anda nem interage, mas o tempo do jogo continua.</summary>
+        public bool Busy { get; set; }
+        /// <summary>Multiplica a velocidade: com o escudo erguido, anda devagar.</summary>
+        public float Pace { get; set; } = 1f;
+        public Vector2 MoveInput => input;
+        /// <summary>Levado por uma esquiva ou um empurrão.</summary>
+        public bool IsDriven => Time.time < driveUntil;
         public Vector2 LookDirection => view.Facing.Direction;
         public PlayerInventory Inventory { get; private set; }
         public HeroActions Actions { get; private set; }
@@ -69,6 +78,13 @@ namespace EnchantedVale.Player
             unlockFrame = Time.frameCount;
         }
 
+        /// <summary>Move o herói por conta própria por um instante. As paredes continuam valendo.</summary>
+        public void Drive(Vector2 velocity, float seconds)
+        {
+            drive = velocity;
+            driveUntil = Time.time + seconds;
+        }
+
         public void SetAppearance(HeroAppearance appearance)
         {
             Appearance = appearance;
@@ -92,11 +108,12 @@ namespace EnchantedVale.Player
                 input = moveAction.action.ReadValue<Vector2>();
                 running = runAction.action.IsPressed();
             }
+            if (Busy) input = Vector2.zero;
             // depois da física, a velocidade já desconta o que bateu em paredes
             view.Tick(body.linearVelocity, input, Time.deltaTime);
         }
 
         void FixedUpdate() =>
-            body.linearVelocity = model.NextVelocity(body.linearVelocity, input, running, Time.fixedDeltaTime);
+            body.linearVelocity = IsDriven && !locked ? drive : model.NextVelocity(body.linearVelocity, input * Pace, running && Pace >= 1f, Time.fixedDeltaTime);
     }
 }

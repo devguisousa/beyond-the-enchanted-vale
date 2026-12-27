@@ -1,0 +1,43 @@
+using EnchantedVale.Interaction;
+using EnchantedVale.Items;
+using EnchantedVale.Player;
+using UnityEngine;
+
+namespace EnchantedVale.Combat
+{
+    /// <summary>Baú que se abre uma vez só. O que já foi aberto fica no jogo salvo.</summary>
+    public sealed class TreasureChest : MonoBehaviour, IInteractable
+    {
+        [Tooltip("Estável: vai para o jogo salvo.")]
+        [SerializeField] string id;
+        [SerializeField] int coins;
+        [SerializeField] ItemData item;
+        [SerializeField] int count;
+        [SerializeField] SpriteRenderer image;
+        [SerializeField] Sprite opened;
+        [SerializeField] SpriteRenderer prompt;
+
+        public Vector2 Position => transform.position;
+
+        void Awake() => prompt.enabled = false;
+
+        public string HintFor(PlayerController player)
+        {
+            if (!player.Story.Has(id)) return "Abrir";
+            image.sprite = opened;
+            return null;
+        }
+
+        public void SetHighlighted(bool highlighted) => prompt.enabled = highlighted;
+
+        public void Interact(PlayerController player)
+        {
+            if (!player.Inventory.Items.CanAdd(item, count)) return;
+            player.Story.Add(id);
+            image.sprite = opened;
+            player.Inventory.Wallet.Add(coins);
+            player.Inventory.Items.Add(item, count);
+            player.Inventory.Announce(item, count, coins);
+        }
+    }
+}

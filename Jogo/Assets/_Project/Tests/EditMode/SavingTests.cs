@@ -70,6 +70,16 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(5, people.Hearts("d"), "quem já tinha corações continua com eles");
         }
 
+        [Test]
+        public void JogoAntigoGanhaEspadaEEscudo()
+        {
+            SaveFile.Write(new SaveData { version = 3, inventory = new[] { new SaveData.Slot { item = "carrot", count = 7 }, default, default, default } });
+            var bag = SaveFile.Read().inventory;
+            Assert.AreEqual("carrot", bag[0].item);
+            Assert.AreEqual("old_sword", bag[1].item);
+            Assert.AreEqual("wooden_shield", bag[2].item);
+        }
+
         [TestCase(false, "Você está parado, Ana.")]
         [TestCase(true, "Você está parada, Ana.")]
         public void TextoSeAdaptaAoProtagonista(bool feminine, string expected) =>

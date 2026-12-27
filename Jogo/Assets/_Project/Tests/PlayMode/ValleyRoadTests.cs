@@ -4,6 +4,7 @@ using System.Linq;
 using System.IO;
 using EnchantedVale.Characters;
 using EnchantedVale.Core;
+using EnchantedVale.Combat;
 using EnchantedVale.Dialogue;
 using EnchantedVale.Farming;
 using EnchantedVale.Interaction;
@@ -173,6 +174,143 @@ namespace EnchantedVale.Tests
             Assert.IsEmpty(wrong, string.Join(", ", wrong));
 
             static bool Off(float pixels) => Mathf.Abs(pixels - Mathf.Round(pixels)) > 0.02f;
+        }
+
+        // ---------------------------------------------------------------- combate
+        IEnumerator EnterCave()
+        {
+            var inside = GameObject.Find("Cave Inside Arrival").transform.position;
+            player.Teleport(inside, Vector2.up);
+            yield return new WaitForFixedUpdate();
+            yield return null;
+        }
+
+        void HoldItem(string id)
+        {
+            var bag = player.Inventory;
+            bag.Select(Enumerable.Range(0, bag.Items.Capacity).First(i => !bag.Items[i].IsEmpty && bag.Items[i].Item.Id == id));
+        }
+
+        /// <summary>Leva o herói para perto de uma criatura, já olhando para ela.</summary>
+        IEnumerator Approach(Enemy enemy, float distance)
+        {
+            player.Teleport((Vector2)enemy.transform.position + Vector2.left * distance, Vector2.right);
+            yield return new WaitForFixedUpdate();
+        }
+
+        [UnityTest]
+        public IEnumerator EspadaDerrotaSlimeEDeixaItem()
+        {
+            yield return SetHour(10f);
+            yield return EnterCave();
+            HoldItem("old_sword");
+            var combat = player.GetComponent<HeroCombat>();
+            var slime = Enemy.Alive.First(e => e is Slime);
+            float full = slime.Health;
+            yield return Approach(slime, 0.9f);
+            yield return Tap(Key.J);
+            Assert.IsTrue(combat.IsSwinging);
+            Assert.Less(combat.Vitals.Energy, Vitals.MaxEnergy);
+            float limit = Time.time + 1f;
+            while (slime.Health >= full && Time.time < limit) yield return null;
+            Assert.Less(slime.Health, full, "o golpe deveria acertar");
+            for (int i = 0; i < 30 && !slime.IsDead; i++)
+            {
+                combat.Vitals.Restore();
+                yield return Approach(slime, 0.8f);
+                yield return Tap(Key.J);
+                yield return new WaitForSeconds(0.45f);
+            }
+            Assert.IsTrue(slime.IsDead);
+            Assert.IsFalse(Enemy.Alive.Contains(slime));
+        }
+
+        [UnityTest]
+        public IEnumerator FungoFingeQueECogumelo()
+        {
+            yield return SetHour(10f);
+            yield return EnterCave();
+            var fungus = (LivingFungus)Enemy.Alive.First(e => e is LivingFungus);
+            Assert.IsTrue(fungus.IsAsleep);
+            yield return Approach(fungus, 1.2f);
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsFalse(fungus.IsAsleep, "com alguém perto, acorda");
+            var combat = player.GetComponent<HeroCombat>();
+            float limit = Time.time + 6f;
+            while (combat.Vitals.Health >= Vitals.MaxHealth && Time.time < limit) yield return null;
+            Assert.Less(combat.Vitals.Health, Vitals.MaxHealth, "os esporos deveriam acertar quem fica parado");
+        }
+
+        [UnityTest]
+        public IEnumerator EscudoEEsquivaProtegem()
+        {
+            yield return EnterCave();
+            var combat = player.GetComponent<HeroCombat>();
+            Vector2 front = (Vector2)player.transform.position + Vector2.up;
+            Hold(Key.K);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(combat.IsGuarding);
+            Assert.Greater(combat.TakeHit(20f, front, heavy: false), 0f, "no momento certo, o inimigo fica aberto");
+            Assert.AreEqual(Vitals.MaxHealth, combat.Vitals.Health);
+            Assert.IsTrue(combat.CanCounter);
+            yield return new WaitForSeconds(0.5f);
+            Assert.AreEqual(0f, combat.TakeHit(20f, front, heavy: false));
+            Assert.AreEqual(Vitals.MaxHealth - 5f, combat.Vitals.Health, 0.01f, "segurar o escudo só reduz");
+            Hold();
+            yield return new WaitForSeconds(0.4f);
+
+            float x = player.transform.position.x;
+            Hold(Key.D);
+            yield return null;
+            yield return null;
+            Hold(Key.D, Key.Space);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(combat.IsSafe);
+            combat.TakeHit(50f, front, heavy: true);
+            Assert.AreEqual(Vitals.MaxHealth - 5f, combat.Vitals.Health, 0.01f, "durante a esquiva, nada acerta");
+            yield return new WaitForSeconds(0.3f);
+            Hold();
+            Assert.Greater(player.transform.position.x - x, 1.2f);
+        }
+
+        [UnityTest]
+        public IEnumerator SemVidaAcordaEmCasa()
+        {
+            yield return EnterCave();
+            var combat = player.GetComponent<HeroCombat>();
+            var clock = UnityEngine.Object.FindFirstObjectByType<GameTime>().Clock;
+            int day = clock.Day;
+            combat.TakeHit(500f, (Vector2)player.transform.position + Vector2.up, heavy: false);
+            Assert.IsTrue(player.IsLocked);
+            yield return WaitUntilFree();
+            Assert.AreEqual(day + 1, clock.Day);
+            Assert.Less(player.transform.position.x, 130f, "deveria acordar em casa");
+            Assert.AreEqual(Vitals.MaxHealth, combat.Vitals.Health);
+        }
+
+        [UnityTest]
+        public IEnumerator EntraESaiDaGrutaEAbreOBau()
+        {
+            yield return SetHour(10f);
+            var mouth = GameObject.Find("Cave Outside Arrival").transform.position;
+            yield return Place(mouth.x, MapHeight - mouth.y);
+            yield return Face(Key.W);
+            Assert.AreEqual("Entrar na gruta", player.GetComponent<PlayerInteractor>().Hint);
+            yield return Tap(Key.E);
+            yield return WaitUntilFree();
+            Assert.Greater(player.transform.position.x, 215f);
+            Assert.IsFalse(UnityEngine.Object.FindFirstObjectByType<Hud>().IsUiAt(new Vector2(320f, 180f)), "o clique no meio da tela é golpe, e não interface");
+
+            var chest = GameObject.Find("Chest").transform.position;
+            int coins = player.Inventory.Wallet.Coins;
+            yield return Place(chest.x, MapHeight - chest.y + 0.7f);
+            yield return Face(Key.W);
+            yield return Tap(Key.E);
+            Assert.AreEqual(coins + 40, player.Inventory.Wallet.Coins);
+            yield return null;
+            Assert.AreNotEqual("Abrir", player.GetComponent<PlayerInteractor>().Hint, "só abre uma vez");
         }
 
         /// <summary>Confere o que recebe o clique de verdade, e não só se o botão existe.</summary>
@@ -1045,6 +1183,22 @@ namespace EnchantedVale.Tests
                 yield return new WaitForSeconds(0.6f);
                 yield return Shot(folder, "sala_" + room);
             }
+            yield return SetHour(10f);
+            yield return PlaceInVillage(36f, 7.2f);
+            yield return Shot(folder, "gruta_entrada");
+            HoldItem("old_sword");
+            foreach (var (place, x, y) in new[] { ("gruta_centro", 548f, 500f), ("gruta_fungos", 214f, 470f), ("gruta_slimes", 850f, 500f), ("gruta_bau", 548f, 200f) })
+            {
+                player.Teleport(new Vector2(220f + x / 32f, (800f - y) / 32f), Vector2.up);
+                yield return new WaitForSeconds(place == "gruta_fungos" ? 0.2f : 1.1f);
+                yield return Shot(folder, place);
+            }
+            var target = Enemy.Alive.First(e => e is Slime);
+            yield return Approach(target, 1f);
+            yield return Tap(Key.J);
+            yield return new WaitForSeconds(0.13f);
+            yield return Shot(folder, "gruta_golpe");
+            player.GetComponent<HeroCombat>().Vitals.Restore();
             yield return SetHour(17.2f);
             yield return PlaceInVillage(42f, 41.6f);
             yield return Shot(folder, "vila_entardecer");

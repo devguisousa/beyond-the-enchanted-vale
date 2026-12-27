@@ -237,3 +237,14 @@ Label { margin: 0; padding: 0; }
 #fader-message { -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf"); font-size: 22px; -unity-text-align: middle-center; }
 
 #hotbar .slot:hover { border-color: rgb(240, 208, 128); }
+
+/* ---------------------------------------------------------------- vida e energia */
+#vitals { position: absolute; left: 8px; top: 8px; padding: 4px 6px 3px 6px; background-color: rgba(24, 33, 54, 0.88); border-width: 1px; border-color: rgb(195, 162, 115); }
+.bar { flex-direction: row; align-items: center; height: 10px; margin-bottom: 1px; }
+.bar .heart { margin-right: 4px; }
+.spark { width: 9px; height: 8px; margin-right: 5px; background-image: url("../../Art/UI/Frames/energia.png"); }
+.bar-track { width: 92px; height: 7px; border-width: 1px; border-color: rgb(16, 20, 36); background-color: rgb(52, 42, 54); }
+#health-fill { height: 5px; background-color: rgb(204, 74, 62); border-top-width: 1px; border-top-color: rgb(238, 132, 104); }
+#health-fill.low { background-color: rgb(240, 96, 60); }
+#energy-fill { height: 5px; background-color: rgb(118, 168, 88); border-top-width: 1px; border-top-color: rgb(176, 214, 122); }
+#notice { position: absolute; left: 0; right: 0; bottom: 74px; font-size: 12px; -unity-text-align: middle-center; color: rgb(255, 236, 180); text-shadow: 1px 1px 0 rgb(24, 20, 34); }

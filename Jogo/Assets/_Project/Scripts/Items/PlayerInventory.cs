@@ -18,10 +18,21 @@ namespace EnchantedVale.Items
         public int SelectedIndex { get; private set; }
         public ItemStack Selected => Items[SelectedIndex];
         public event Action SelectionChanged;
+        /// <summary>Algo entrou na mochila durante o jogo: item, quantidade e moedas.</summary>
+        public event Action<ItemData, int, int> Received;
 
         void Awake()
         {
             foreach (var s in startingItems) Items.Add(s.item, s.count);
+        }
+
+        public void Announce(ItemData item, int count, int coins = 0) => Received?.Invoke(item, count, coins);
+
+        public bool Has(ItemKind kind)
+        {
+            for (int i = 0; i < Items.Capacity; i++)
+                if (!Items[i].IsEmpty && Items[i].Item.Kind == kind) return true;
+            return false;
         }
 
         public void Select(int index)

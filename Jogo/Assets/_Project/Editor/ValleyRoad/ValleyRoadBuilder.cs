@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using EnchantedVale.Combat;
 using EnchantedVale.Dialogue;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
@@ -195,7 +196,8 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("target").objectReferenceValue = hero;
             var areas = data.FindProperty("areas");
             var rooms = LoadRooms();
-            areas.arraySize = 3 + rooms.Length;
+            areas.arraySize = 4 + rooms.Length;
+            areas.GetArrayElementAtIndex(3 + rooms.Length).rectValue = CaveArea();
             for (int i = 0; i < rooms.Length; i++) areas.GetArrayElementAtIndex(3 + i).rectValue = new Rect(RoomPlaces[rooms[i].name], new Vector2(rooms[i].width, rooms[i].height) / Ppu);
             areas.GetArrayElementAtIndex(0).rectValue = new Rect(0f, 0f, layout.width / Ppu, layout.height / Ppu);
             areas.GetArrayElementAtIndex(1).rectValue = new Rect(RoomOrigin, RoomSize / Ppu);
@@ -307,6 +309,7 @@ namespace EnchantedVale.EditorTools
             var player = root.AddComponent<PlayerController>();
             SetReferences(player, ("view", view), ("moveAction", ActionReference("Player/Move")), ("runAction", ActionReference("Player/Sprint")));
             SetHeroActions(root.GetComponent<HeroActions>(), view);
+            SetReferences(root.AddComponent<HeroCombat>(), ("view", view), ("image", root.GetComponent<SpriteRenderer>()));
             SetReferences(root.AddComponent<PlayerInteractor>(), ("interactAction", ActionReference("Player/Interact")));
             SetStartingItems(root.GetComponent<PlayerInventory>());
 
@@ -330,7 +333,12 @@ namespace EnchantedVale.EditorTools
         {
             var root = new GameObject("Lighting");
             var ambient = NewLight(root, "Ambient", Light2D.LightType.Global, Color.white, 1f);
-            SetReferences(root.AddComponent<DayLighting>(), ("ambient", ambient), ("time", time));
+            var hero = UnityEngine.Object.FindFirstObjectByType<PlayerController>().transform;
+            var lighting = root.AddComponent<DayLighting>();
+            SetReferences(lighting, ("ambient", ambient), ("time", time), ("viewer", hero), ("lamp", hero.Find("Cave Lamp").GetComponent<Light2D>()));
+            var data = new SerializedObject(lighting);
+            data.FindProperty("cave").rectValue = CaveArea();
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         // ------------------------------------------------------------ apoio

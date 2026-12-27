@@ -109,12 +109,12 @@ namespace EnchantedVale.EditorTools
         static ItemData TomatoSeeds() => Item("tomato_seeds", "Sementes de tomate", "sementes_tomate", ItemKind.Seed, "Leva cinco dias regados. Não devolve semente.");
         static ItemData PumpkinSeeds() => Item("pumpkin_seeds", "Sementes de abóbora", "sementes_abobora", ItemKind.Seed, "Leva sete dias regados. Demora, mas vende bem.");
 
-        static ItemData CarrotItem() => Item("carrot", "Cenoura", "cenoura", ItemKind.Material, "Ainda com terra. É só passar uma água.", sellPrice: 5);
-        static ItemData KaleItem() => Item("kale", "Couve", "couve", ItemKind.Material, "Folha grande, sem nenhum bicho. Quase nenhum.", sellPrice: 8);
-        static ItemData TomatoItem() => Item("tomato", "Tomate", "tomate", ItemKind.Material, "Bem vermelho. Cuidado para não amassar.", sellPrice: 12);
-        static ItemData PumpkinItem() => Item("pumpkin", "Abóbora", "abobora", ItemKind.Material, "Pesada. A Maelis faria um doce com isso.", sellPrice: 22);
+        static ItemData CarrotItem() => Food(Item("carrot", "Cenoura", "cenoura", ItemKind.Material, "Ainda com terra. É só passar uma água.", sellPrice: 5), 12);
+        static ItemData KaleItem() => Food(Item("kale", "Couve", "couve", ItemKind.Material, "Folha grande, sem nenhum bicho. Quase nenhum.", sellPrice: 8), 14);
+        static ItemData TomatoItem() => Food(Item("tomato", "Tomate", "tomate", ItemKind.Material, "Bem vermelho. Cuidado para não amassar.", sellPrice: 12), 18);
+        static ItemData PumpkinItem() => Food(Item("pumpkin", "Abóbora", "abobora", ItemKind.Material, "Pesada. A Maelis faria um doce com isso.", sellPrice: 22), 32);
 
-        static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem() };
+        static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), SlimeGoo(), MushroomItem() };
 
         static Object[] AllCrops() => new Object[]
         {
@@ -160,7 +160,7 @@ namespace EnchantedVale.EditorTools
         {
             var data = new SerializedObject(inventory);
             var list = data.FindProperty("startingItems");
-            var items = new (ItemData item, int count)[] { (WateringCan(), 1), (CarrotSeeds(), 9), (KaleSeeds(), 6) };
+            var items = new (ItemData item, int count)[] { (WateringCan(), 1), (CarrotSeeds(), 9), (KaleSeeds(), 6), (OldSword(), 1), (WoodenShield(), 1) };
             list.arraySize = items.Length;
             for (int i = 0; i < items.Length; i++)
             {

@@ -22,9 +22,31 @@ namespace EnchantedVale.Dialogue
         public event Action GotCloser;
         public DialogueData Dialogue => dialogue;
 
-        void Awake() => prompt.enabled = false;
+        const float PromptOverHero = 2.35f;
 
-        public string HintFor(PlayerController player) => hint;
+        Vector3 promptPlace;
+        PlayerController viewer;
+
+        void Awake()
+        {
+            prompt.enabled = false;
+            promptPlace = prompt.transform.localPosition;
+        }
+
+        public string HintFor(PlayerController player)
+        {
+            viewer = player;
+            return hint;
+        }
+
+        /// <summary>Com o herói logo atrás, a tecla sobe para não cobrir o rosto dele.</summary>
+        void LateUpdate()
+        {
+            if (!prompt.enabled) return;
+            Vector2 offset = viewer.transform.position - transform.position;
+            bool behind = Mathf.Abs(offset.x) < 0.8f && offset.y is > 0.1f and < 2.2f;
+            prompt.transform.localPosition = behind ? new Vector3(promptPlace.x, Mathf.Round((offset.y + PromptOverHero) * 32f) / 32f) : promptPlace;
+        }
 
         public void SetHighlighted(bool highlighted) => prompt.enabled = highlighted;
 

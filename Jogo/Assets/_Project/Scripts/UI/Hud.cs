@@ -1,3 +1,4 @@
+using EnchantedVale.Combat;
 using EnchantedVale.Dialogue;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
@@ -24,7 +25,10 @@ namespace EnchantedVale.UI
         VisualElement hintRow, giftRow, window, bagPage, notebook;
         Button bagTab, peopleTab;
         PeoplePage peoplePage;
-        Label gift;
+        Label gift, notice;
+        VisualElement root, vitals, health, energy, eatRow;
+        HeroCombat combat;
+        float noticeUntil;
         Label clock, hint, itemName, coins;
         PlayerInventory inventory;
         ItemCard card;
@@ -34,10 +38,33 @@ namespace EnchantedVale.UI
 
         public bool IsBagOpen { get; private set; }
 
+        static Hud current;
+
+        /// <summary>O mouse está sobre um botão ou janela: o clique é da interface, e não um golpe.</summary>
+        public static bool IsPointerOverUi => current != null && Mouse.current != null && current.IsUiAt(PointerInPanel());
+
+        public bool IsUiAt(Vector2 panelPoint) => root.panel.Pick(panelPoint) != null;
+
+        static Vector2 PointerInPanel()
+        {
+            var mouse = Mouse.current.position.ReadValue();
+            return RuntimePanelUtils.ScreenToPanel(current.root.panel, new Vector2(mouse.x, Screen.height - mouse.y));
+        }
+
         void Start()
         {
+            current = this;
+            combat = player.GetComponent<HeroCombat>();
             inventory = player.Inventory;
-            var root = GetComponent<UIDocument>().rootVisualElement;
+            root = GetComponent<UIDocument>().rootVisualElement;
+            vitals = root.Q("vitals");
+            health = root.Q("health-fill");
+            energy = root.Q("energy-fill");
+            notice = root.Q<Label>("notice");
+            notice.text = string.Empty;
+            eatRow = root.Q("eat-row");
+            eatRow.style.display = DisplayStyle.None;
+            inventory.Received += ShowNotice;
             clock = root.Q<Label>("clock");
             hint = root.Q<Label>("hint");
             hintRow = root.Q("hint-row");
@@ -88,12 +115,37 @@ namespace EnchantedVale.UI
             inventory.Items.Changed -= RefreshItems;
             inventory.SelectionChanged -= RefreshItems;
             inventory.Wallet.Changed -= RefreshCoins;
+            inventory.Received -= ShowNotice;
+        }
+
+        /// <summary>As barras aparecem com a espada na mão ou quando falta vida ou energia.</summary>
+        void RefreshVitals()
+        {
+            var state = combat.Vitals;
+            bool visible = !player.IsLocked && (combat.Weapon != null || !state.IsFull);
+            vitals.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
+            if (visible)
+            {
+                health.style.width = Length.Percent(state.Health / Vitals.MaxHealth * 100f);
+                energy.style.width = Length.Percent(state.Energy / Vitals.MaxEnergy * 100f);
+                health.EnableInClassList("low", state.Health < Vitals.MaxHealth * 0.3f);
+            }
+            var held = inventory.Selected;
+            eatRow.style.display = !held.IsEmpty && held.Item.Healing > 0 && state.Health < Vitals.MaxHealth && player.CanAct ? DisplayStyle.Flex : DisplayStyle.None;
+            if (notice.text.Length > 0 && Time.time > noticeUntil) notice.text = string.Empty;
+        }
+
+        void ShowNotice(ItemData item, int count, int coins)
+        {
+            notice.text = $"+{count} {item.DisplayName}" + (coins > 0 ? $"\n+{coins} moedas" : string.Empty);
+            noticeUntil = Time.time + 2f;
         }
 
         void Update()
         {
             ReadInput();
             RefreshGiftHint();
+            RefreshVitals();
 
             // o relógio muda de 10 em 10 minutos
             int now = time.Clock.Day * 144 + (int)(time.Clock.Hour * 6f);
@@ -167,7 +219,7 @@ namespace EnchantedVale.UI
         {
             var stack = inventory.Items[index];
             if (stack.IsEmpty) return;
-            card.Show(stack.Item, stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
+            card.Show(stack.Item, stack.Item.Kind == ItemKind.Weapon ? $"Dano {stack.Item.Damage:0}" : stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
         }
 
         // primeiro clique pega, segundo solta

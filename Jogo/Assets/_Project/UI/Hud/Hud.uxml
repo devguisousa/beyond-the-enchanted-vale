@@ -6,6 +6,21 @@
             <ui:VisualElement class="coin" picking-mode="Ignore" />
             <ui:Label name="coins" picking-mode="Ignore" />
         </ui:VisualElement>
+        <ui:VisualElement name="vitals" picking-mode="Ignore">
+            <ui:VisualElement class="bar" picking-mode="Ignore">
+                <ui:VisualElement class="heart full" picking-mode="Ignore" />
+                <ui:VisualElement class="bar-track" picking-mode="Ignore">
+                    <ui:VisualElement name="health-fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="bar" picking-mode="Ignore">
+                <ui:VisualElement class="spark" picking-mode="Ignore" />
+                <ui:VisualElement class="bar-track" picking-mode="Ignore">
+                    <ui:VisualElement name="energy-fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="notice" picking-mode="Ignore" />
         <ui:VisualElement name="shop">
             <ui:Button name="tab-buy" text="Comprar" class="sign" />
             <ui:Button name="tab-sell" text="Vender" class="sign" />
@@ -46,12 +61,16 @@
         <ui:VisualElement name="bottom" picking-mode="Ignore">
             <ui:VisualElement name="hints" picking-mode="Ignore">
                 <ui:VisualElement name="hint-row" class="hint-row" picking-mode="Ignore">
-                    <ui:Label name="hint-key" class="hint-key" text="E" />
-                    <ui:Label name="hint" />
+                    <ui:Label name="hint-key" class="hint-key" text="E" picking-mode="Ignore" />
+                    <ui:Label name="hint" picking-mode="Ignore" />
                 </ui:VisualElement>
                 <ui:VisualElement name="gift-row" class="hint-row" picking-mode="Ignore">
-                    <ui:Label class="hint-key" text="G" />
-                    <ui:Label name="gift-hint" />
+                    <ui:Label class="hint-key" text="G" picking-mode="Ignore" />
+                    <ui:Label name="gift-hint" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="eat-row" class="hint-row" picking-mode="Ignore">
+                    <ui:Label class="hint-key" text="F" picking-mode="Ignore" />
+                    <ui:Label text="Comer" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:Label name="item-name" picking-mode="Ignore" />
