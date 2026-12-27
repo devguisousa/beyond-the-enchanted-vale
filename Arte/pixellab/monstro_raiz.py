@@ -129,8 +129,8 @@ def partes():
     v1 = muda(B, q=(-1, 2), t=(-3, 5), m1=(16, 74), m2=(66, 84), galho=2, boca=.3, dedos=.2); v2 = muda(B, q=(-2, 0), t=(-7, -2), m1=(14, 40), m2=(80, 42), galho=4, boca=.6, dedos=.7, olho=1.15)
     v3 = muda(B, q=(-3, -1), t=(-11, -4), m1=(28, 17), m2=(74, 17), l1=1, galho=3, boca=1, dedos=1, olho=1.3); v4 = muda(v3, t=(-13, -3), m1=(25, 18), m2=(71, 17), galho=1, boca=.95)
     L["aviso"] = [raiz(v1), raiz(v2), folhas(raiz(v3), .1), folhas(raiz(v4), .3)]
-    g1 = muda(B, q=(3, 1), t=(10, 2), m1=(70, 38), m2=(94, 40), l1=-1, galho=-6, boca=1, olho=1.3, dedos=.8); g2 = muda(B, q=(5, 5), t=(14, 13), m1=(70, 90), m2=(87, 87), l1=1, l2=-1, galho=-4, boca=.8, olho=1.2, dedos=.9)
-    g3 = muda(g2, t=(13, 11), galho=5, boca=.6, m1=(69, 88), m2=(87, 86)); g4 = muda(g2, t=(12, 12), galho=2, boca=.4, olho=1); g5 = muda(g2, q=(4, 4), t=(11, 11), galho=-1, boca=.3, olho=1, m1=(67, 89), m2=(89, 87))
+    g1 = muda(B, q=(3, 1), t=(10, 2), m1=(70, 38), m2=(94, 40), l1=-1, galho=-6, boca=1, olho=1.3, dedos=.8); g2 = muda(B, q=(0, 5), t=(14, 13), m1=(70, 90), m2=(87, 87), l1=1, l2=-1, galho=-4, boca=.8, olho=1.2, dedos=.9)
+    g3 = muda(g2, t=(13, 11), galho=5, boca=.6, m1=(69, 88), m2=(87, 86)); g4 = muda(g2, t=(12, 12), galho=2, boca=.4, olho=1); g5 = muda(g2, q=(0, 4), t=(11, 11), galho=-1, boca=.3, olho=1, m1=(67, 89), m2=(89, 87))
     L["golpe"] = [folhas(raiz(g1), .45), espinhos(fx.poeira(raiz(g2), 96, 106, .12, 16, lascas=8, tons=TERRA, frente=-.3), 98, .55), folhas(espinhos(fx.poeira(raiz(g3), 96, 106, .4, 16, lascas=8, tons=TERRA, frente=-.3), 98, 1.15), .25), folhas(fx.poeira(espinhos(raiz(g4), 98, .95), 96, 106, .7, 18, lascas=8, tons=TERRA, frente=-.3), .5), espinhos(raiz(g5), 95, .5)]
     c0 = muda(B, q=(3, 4), t=(11, 10), m1=(60, 89), m2=(85, 87), l1=1, galho=0, boca=.45, olho=.7); L["cansado"] = [raiz(c0), raiz(muda(c0, t=(10, 7.6), galho=1.5, boca=.6, olho=.8)), raiz(muda(c0, t=(11, 9), galho=-1, boca=.3, olho=.55))]
     d0 = muda(B, q=(-2, 3), t=(-10, 6), m1=(18, 84), m2=(70, 84), galho=4, boca=.4, olho=.4, dedos=.2); L["tonto"] = [raiz(d0), raiz(muda(d0, q=(1, 4), t=(8, 7), galho=-4, m1=(24, 86), m2=(80, 85)))]
