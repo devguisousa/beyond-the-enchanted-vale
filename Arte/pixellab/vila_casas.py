@@ -281,25 +281,6 @@ def carpintaria():
 
 
 # ------------------------------------------------------------------ objetos
-def espantalho():
-    im = tela(48, 64); b.ret(im, 21, 22, 6, 42, LINHA); b.ret(im, 22, 22, 4, 41, MAD[3]); b.ret(im, 3, 27, 42, 6, LINHA); b.ret(im, 4, 28, 40, 4, MAD[4])
-    b.ret(im, 11, 24, 26, 22, LINHA); v.b.ret(im, 12, 25, 24, 20, c("#8a4338"))
-    for i in range(24):
-        q = (i * 5) % 7; b.ret(im, 12 + i, 25, 1, 20 - (i * 3 % 4), c("#b0604a" if q < 2 else "#5e2f33" if q == 4 else "#8a4338"))
-    for x in (4, 7, 38, 41, 14, 20, 28, 33):
-        b.ret(im, x, 30 if x < 10 or x > 36 else 43, 2, 6, PALHA[3 + x % 2])
-    for y in range(8, 24):
-        for x in range(15, 33):
-            d = math.hypot((x - 23.5) / 8, (y - 15.5) / 8)
-            if d < 1.05:
-                im.putpixel((x, y), LINHA if d > .92 else PALHA[4 if x < 21 else 3 if x < 28 else 2])
-    b.ret(im, 19, 14, 2, 3, LINHA); b.ret(im, 26, 14, 2, 3, LINHA)
-    for x, y in ((18, 18), (19, 19), (20, 20), (21, 20), (22, 20), (23, 20), (24, 20), (25, 20), (26, 20), (27, 19), (28, 18)):
-        b.ponto(im, x, y, c("#b8482f"))
-    b.ret(im, 11, 8, 26, 4, LINHA); b.ret(im, 12, 9, 24, 2, PALHA[2]); b.ret(im, 16, 1, 16, 8, LINHA); b.ret(im, 17, 2, 14, 7, PALHA[3]); b.ret(im, 17, 2, 5, 7, PALHA[4]); b.ret(im, 17, 7, 14, 2, c("#33586c"))
-    return im
-
-
 NUVEM = (  # fumaça desenhada em bolos desiguais: 0 claro a 2 escuro
     (".00.", "0011", "0112", ".12."),
     ("..00..", ".00010", "000112", "001122", ".1122.", "..2..."),
@@ -345,7 +326,7 @@ def galinhas():
 
 
 PREDIOS = {**v.PREDIOS, "estalagem": estalagem, "sobrado": sobrado, "casa_pedra": casa_pedra, "chale": chale, "chale2": chale2, "chale_alto": chale_alto, "casa_l": casa_l, "cabana": cabana, "celeiro": celeiro, "moinho": moinho, "carpintaria": carpintaria}
-OBJETOS = {**v.OBJETOS, "espantalho": espantalho}
+OBJETOS = v.OBJETOS
 OBJETOS.update(objetos_vila.OBJETOS)                               # versões à mão livre, no lugar das retas
 OBJETOS.update({n: (lambda g=g: g(0)) for n, (g, _) in objetos_vila.VIVOS.items()})
 ANIMADOS = {"pas": (pas, 144), "fumaca": (fumaca, 32), "galinhas": (galinhas, 16)}

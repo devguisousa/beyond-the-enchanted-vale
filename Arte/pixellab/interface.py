@@ -275,24 +275,23 @@ def coracaozinho(cheio):
     return im
 
 
-def presente(cheio):
-    """Caixinha que marca os presentes da semana. 10x10."""
-    im = tela(10, 10); b.ret(im, 0, 2, 9, 8, c("#5a3a34")); b.ret(im, 1, 3, 7, 6, c("#c8793f") if cheio else PAPEL[2]); b.ret(im, 4, 2, 1, 8, c("#f4e0a8") if cheio else c("#b0926a")); b.ret(im, 2, 0, 2, 2, c("#c8483c") if cheio else c("#b0926a")); b.ret(im, 5, 0, 2, 2, c("#c8483c") if cheio else c("#b0926a")); return im
+MARCAS = {"conversa": (".kkkkkkkkk.", "kaaaaaaaaak", "kaaaaaaaaak", "kaakakakaak", "kaaaaaaaaak", "kAAAAAAAAAk", ".kkkAAkkkk.", "...kAk.....", "...kk......"),
+          "companhia": ("..kk.......", ".kook...kk.", ".kook..koOk", "kooook.koOk", "kooookkOOOk", "kooookOOOOk", "kooookOOOOk", ".kkkkkOOOOk", ".......kkk."),
+          "presente": (".....kk.k..", "..kkkvvkvk.", ".kvvvkvvk..", "..kkkkvkk..", ".koooooook.", "koowoooooOk", "koooooooOOk", ".koooooOOk.", "..kkkkkkk..")}
 
 
-def mascara_heroi(k):
-    """Recorte de folhas em volta do herói, em quatro tamanhos. 72x84."""
-    im = tela(72, 84); f = (.3, .55, .8, 1)[k]; n = b.ruido(81, 4)
-    for y in range(84):
-        for x in range(72):
-            e = ((x - 36) / (31 * f)) ** 2 + ((y - 42) / (38 * f)) ** 2 + (n(x, y) - .5) * .30
-            if e < .80 or e < 1 and (x + y) % 2 == 0:
-                im.putpixel((x, y), (255, 255, 255, 255))
+def marca(nome, feita):
+    """Marca do caderno: balão de conversa, duas pessoas juntas ou um agrado da horta. 11x10."""
+    im = tela(11, 10); cor = {"a": "#7fae9c", "A": "#5a8a80", "o": "#d98a45", "O": "#a85f3a", "v": "#74a058", "w": "#f6cf8a", "k": "#5a3a34"}
+    for y, l in enumerate(MARCAS[nome]):
+        for x, k in enumerate(l):
+            if k != "." and (feita or k == "k"):
+                im.putpixel((x, y), c(cor[k]) if feita else c("#b39a78"))
     return im
 
 
 PECAS = {"janela_loja": janela_loja, "janela_mochila": janela_mochila, "caderno": caderno, "placa": lambda: placa(False), "placa_ativa": lambda: placa(True), "etiqueta": etiqueta, "cestinho": cestinho, "foco": foco, "balao_fala": balao_fala, "coracao_cheio": lambda: coracaozinho(True), "coracao_vazio": lambda: coracaozinho(False),
-         "presente_cheio": lambda: presente(True), "presente_vazio": lambda: presente(False), **{f"recorte{k}": (lambda k=k: mascara_heroi(k)) for k in range(4)}, "painel": painel, "papel": papel, "espaco": espaco, "espaco_escolhido": lambda: espaco(True), **{f"oferta_{e}": (lambda e=e: oferta(e)) for e in ("normal", "sobre", "escolhida")},
+         **{f"marca_{n}{f}": (lambda n=n, f=f: marca(n, not f)) for n in MARCAS for f in ("", "_vazia")}, "painel": painel, "papel": papel, "espaco": espaco, "espaco_escolhido": lambda: espaco(True), **{f"oferta_{e}": (lambda e=e: oferta(e)) for e in ("normal", "sobre", "escolhida")},
          **{f"botao_{e}": (lambda e=e: botao(e)) for e in ("normal", "sobre", "apertado", "apagado")}, "aba_ativa": lambda: aba(True), "aba": lambda: aba(False), "cesta": cesta, "prateleira": prateleira}
 
 
@@ -304,7 +303,7 @@ def exportar(pasta):
 
 if __name__ == "__main__":
     s = Image.new("RGBA", (980, 560), (140, 187, 115, 255)); s.alpha_composite(janela_loja(), (4, 4)); s.alpha_composite(janela_mochila(), (510, 4)); s.alpha_composite(caderno(), (4, 320)); x = 450
-    for n in ("placa", "placa_ativa", "etiqueta", "cestinho", "foco", "balao_fala", "coracao_cheio", "coracao_vazio", "presente_cheio", "presente_vazio", "recorte3", "espaco", "espaco_escolhido"):
+    for n in ("placa", "placa_ativa", "etiqueta", "cestinho", "foco", "balao_fala", "coracao_cheio", "coracao_vazio", "marca_conversa", "marca_companhia", "marca_presente", "marca_conversa_vazia", "marca_companhia_vazia", "marca_presente_vazia", "espaco", "espaco_escolhido"):
         im = PECAS[n](); s.alpha_composite(im, (x, 330 + (0 if x < 800 else 90))); x += im.width + 5
         if x > 900:
             x = 450

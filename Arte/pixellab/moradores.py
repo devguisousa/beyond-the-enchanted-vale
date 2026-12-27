@@ -244,6 +244,27 @@ def careca(o, q, seg, d, s, v, topo, x0, x1):
     contornar_cabeca(o, topo, 15)
 
 
+def _rosto_calvo(o, seg, d, topo, x0, x1, meio):
+    """Refaz a frente do rosto: sem a franja do desenho original, sobrava uma mancha preta no lugar do nariz."""
+    if d not in (1, 2):
+        return
+    fim = {10: x1 - 1, 11: x1 - 1, 12: x1 - 1, 13: x1 - 2} if d == 1 else {10: x1 - 1, 11: x1, 12: x1, 13: x1 - 2}
+    for dy, ate in fim.items():
+        y = topo + dy
+        for x in range(int(meio) + 3, x1 + 5):
+            p = o.getpixel((x, y))
+            if x > ate:
+                o.putpixel((x, y), (0, 0, 0, 0))
+            elif not p[3] or sum(p[:3]) < 60:
+                o.putpixel((x, y), PELE[2 if dy > 11 and x > ate - 1 or dy == 13 else 1] + (255,))
+    for y in range(topo + 14, topo + 20):                              # gola vermelha que vazava na frente da barba
+        for x in range(int(meio) + 2, x1 + 5):
+            p = o.getpixel((x, y))
+            if d == 2 and p[3] and p[0] > p[2] + 30:
+                o.putpixel((x, y), (160, 152, 164, 255) if x < x1 - 1 else (0, 0, 0, 0))
+    contornar_cabeca(o, topo, 19)
+
+
 def trancado(o, q, seg, d, s, v, topo, x0, x1):
     """Trança única, jogada sobre o ombro."""
     r = f.solto(o, q, d, s * .5, v * .5, topo, x0, x1, 9)
@@ -344,7 +365,7 @@ RECEITAS = {
     "bento": pessoa(CASTANHO, {"decote": True, "manga": C((232, 214, 176)), "curta": 27, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 134, 164)), "calca": "barra", "bota": C((110, 82, 62)), "pele": PELE, "calca_na_barra": True, "sobre": _bento}, None,
                     lambda o, seg, d, topo, x0, x1, meio: (bigode(o, d, topo, meio, CASTANHO[1:]), chapeu(o, d, topo, meio))),
     # casaco comprido de sempre, agora com a cabeça quase sem cabelo
-    "ambrose": pessoa(BRANCO, {"manga": C((112, 104, 108)), "tronco": "manga", "barra": "manga", "gola": C((122, 62, 66)), "ponta": "gola", "calca": C((92, 82, 82)), "bota": C((80, 58, 58)), "pele": PELE}, careca, barba=("longa", [(244, 240, 232), (208, 202, 202), (160, 152, 164), (112, 104, 122)])),
+    "ambrose": pessoa(BRANCO, {"manga": C((112, 104, 108)), "tronco": "manga", "barra": "manga", "gola": C((122, 62, 66)), "ponta": "gola", "calca": C((92, 82, 82)), "bota": C((80, 58, 58)), "pele": PELE}, careca, _rosto_calvo, ("longa", [(244, 240, 232), (208, 202, 202), (160, 152, 164), (112, 104, 122)])),
     # colete azul, blusa clara, saia longa e cabelo solto
     "eleanor": pessoa(CLARO, {"decote": True, "manga": LINHO, "tronco": C((96, 112, 156)), "barra": C((92, 74, 104)), "gola": LINHO, "ponta": "tronco", "camisa": LINHO, "couro": "tronco", "calca": "barra", "bota": C((84, 60, 60)), "pele": PELE, "vestido": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s, v, topo, x0, x1, 17)),
     # vestido verde-água, jaleco e rabo de cavalo

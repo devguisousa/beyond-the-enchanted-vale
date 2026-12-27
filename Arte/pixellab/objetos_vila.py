@@ -432,7 +432,93 @@ OBJETOS = {"calcada": calcada, "carroca": carroca, "quadro": quadro, "banco": ba
            "banca1": lambda: banca("#b8482f", ((20, 20, cenouras), (43, 21, fruta(("#a6d06a", "#74b061", "#2f6b52"), 3.4)), (64, 18, fruta(("#f08a6a", "#c03a34", "#7a2632"), 2.6, "#4c8c58")), (82, 14, paes)), 141, frente1),
            "banca2": lambda: banca("#3f6a80", ((22, 24, tecidos), (47, 21, potes), (72, 24, paes)), 153, frente2),
            "plantio1": lambda: plantio("planta_cenoura", 5), "plantio2": lambda: plantio("planta_couve", 8)}
-VIVOS = {"balanco": (balanco, 16), "varal": (varal, 8)}
+CORVO = (("..kkk.....", ".kBbkk....", "yykbbbkk..", "..kbBbbbk.", "..kkbbBbbk", "...kkbbbbk", "....kkkkbk", "....y.y.kk"),
+         ("...kkk....", "..kbBkk...", "..kbbkbkk.", "..kybbbbk.", "..kybbBbbk", "...kkbbbbk", "....kkkkbk", "....y.y.kk"))
+
+
+def espantalho(k):
+    """Espantalho velho, meio torto: saco de juta costurado, paletó remendado e chapéu mole. O corvo não liga para ele."""
+    v = .5 - .5 * math.cos(k / 8 * 2 * math.pi); W, H = 76, 84; im = tela(W, H); r = random.Random(17); n = b.ruido(91, 4)
+    t = tela(W, H); pau(t, 38, 83, 35, 20, 5, PAU, 92, 1.4); pau(t, 7, 41, 70, 35, 4, PAU, 93, -1.2); im.alpha_composite(contorno(t))
+    barra = lambda x: 41 - (x - 7) / 63 * 6
+    pal = [c(x) for x in ("#9a6a5a", "#7c4c48", "#5f383c", "#452a32")]
+
+    def feixe(x, y, dx, dy, q, comp):                                  # punhado de palha
+        for _ in range(q):
+            a, u = r.uniform(-.9, .9), r.uniform(.6, 1) * comp; kk = PALHA[r.choice((0, 0, 1, 1, 2, 3))]
+            for i in range(int(u)):
+                pt(t, x + dx * i - dy * a * i * .7 + r.uniform(-.2, .2), y + dy * i + dx * a * i * .7 + i * i * .02, kk)
+    t = tela(W, H); feixe(11, 42, -1, .15, 16, 9); feixe(65, 37, 1, .25, 16, 9); feixe(30, 66, 0, 1, 12, 8); feixe(43, 66, .1, 1, 12, 8); im.alpha_composite(contorno(t))
+    t = tela(W, H)                                                     # mangas penduradas na travessa
+    for x in range(12, 65):
+        perto = 1 - min(1, abs(x - 37) / 26); cai = 8 + 4 * perto + 1.6 * n(x, 2) + v * .9 * math.sin(x / 5)
+        for y in range(int(barra(x)) - 4, int(barra(x) + cai)):
+            g = n(x * .8, y * .8) + (y - barra(x)) / 26; pt(t, x, y, pal[0 if g < .42 else 1 if g < .74 else 2 if g < .98 else 3])
+    for y in range(33, 69):                                            # corpo do paletó, barra puída
+        f_ = (y - 33) / 35; w = 11 + 3.2 * f_ + .8 * math.sin(y / 5); s_ = v * 2.4 * f_ * f_
+        for x in range(int(37 - w), int(38 + w)):
+            if y > 63 + 4 * n(x * 1.7, 9) + (2 if x % 7 < 3 else 0):
+                continue
+            g = n(x * .7, y * .5) + (x - 37) / w * .30 + .16 * math.sin((x + y * .25) / 2.6); pt(t, x + s_, y, pal[0 if g < .34 else 1 if g < .66 else 2 if g < .92 else 3])
+    for y in range(37, 65):                                            # abertura do paletó
+        s_ = v * 2.4 * ((y - 33) / 35) ** 2; x = 38 + (y - 37) * .06 + s_; pt(t, x, y, pal[3]); pt(t, x + 1, y, pal[2]) if y % 4 else None
+    im.alpha_composite(contorno(t)); t = tela(W, H)
+    for (x, y, w, h, ton) in ((27, 53, 7, 7, ("#8aa07a", "#6c8264")), (42, 46, 6, 5, ("#d0a45c", "#a87c42")), (17, 42, 5, 5, ("#7f9aa6", "#5f7c8a"))):   # remendos com linha à mostra
+        s_ = v * 2.4 * ((y - 33) / 35) ** 2 if x > 20 else 0
+        for j in range(h):
+            for i in range(w):
+                if (i, j) in ((0, 0), (w - 1, h - 1)):
+                    continue
+                pt(t, x + i + s_ + (j > 3), y + j, c(ton[(i + j) % 3 == 0]))
+        for i in range(-1, w + 1, 2):
+            pt(t, x + i + s_, y - 1, CORDA[0]); pt(t, x + i + s_ + 1, y + h, CORDA[0])
+    for y in (43, 50):
+        b.ret(t, int(35 + v * .5), y, 2, 2, c("#e0c07a"))
+    for x in range(26, 50):                                            # corda na cintura
+        y = 57 + 1.2 * math.sin((x - 26) / 24 * math.pi); pt(t, x + v * 1.1, y, CORDA[x % 3 > 0]); pt(t, x + v * 1.1, y + 1, CORDA[2])
+    for j in range(8):
+        pt(t, 33 + v * 2 + (j > 4), 58 + j, CORDA[j % 2])
+    im.alpha_composite(t); t = tela(W, H); feixe(33, 34, -.7, .7, 9, 7); feixe(41, 33, .7, .7, 9, 7); feixe(37, 34, 0, 1, 8, 6); im.alpha_composite(contorno(t))
+    cab = tela(W, H); t = tela(W, H); juta = [c(x) for x in ("#e4cc98", "#cbab74", "#a88655", "#80623f")]  # cabeça de saco, caída para o lado
+    for y in range(13, 35):
+        for x in range(24, 50):
+            u = (x - 36.4 - (y - 24) * .12) / (9.6 - (.8 if y > 29 else 0)); e = u * u + ((y - 24) / 10.2) ** 2 + (n(x, y) - .5) * .16
+            if e < 1:
+                g = u * .5 + (y - 24) / 30 + (n(x * 1.4, y * 1.4) - .5) * .5; pt(t, x, y, juta[max(0, min(3, int(1.15 + g * 1.7) + ((x + y * 2) % 7 == 0)))])
+    cab.alpha_composite(contorno(t))
+    for i, j in ((0, 0), (1, 0), (2, 0), (0, 1), (2, 1), (0, 2), (1, 2), (2, 2)):
+        pt(cab, 31 + i, 23 + j, c("#3c2a30"))
+    pt(cab, 32, 24, c("#8c6a50"))                                      # um olho é botão, o outro é linha
+    for i in range(4):
+        pt(cab, 39 + i, 22 + i, c("#3c2a30")); pt(cab, 42 - i, 22 + i, c("#3c2a30"))
+    for i in range(12):                                                # boca costurada
+        y = 29.4 + 1.5 * math.sin(i / 11 * math.pi) - i * .12; pt(cab, 31 + i, y, c("#6b3338"))
+        if i % 3 == 1:
+            pt(cab, 31 + i, y - 1, c("#6b3338")); pt(cab, 31 + i, y + 1, c("#6b3338"))
+    for y in range(18, 22):
+        pt(cab, 45 - (y % 2), y, CORDA[0])
+    t = tela(W, H); cha = [c(x) for x in ("#b89a62", "#94764a", "#6e5538", "#4e3b2e")]                    # chapéu mole, com a ponta tombada
+    for y in range(1, 17):
+        f_ = (y - 1) / 15; cx = 37 + 6.5 * (1 - f_) ** 1.7 + v * .8 * (1 - f_); w = 2.4 + 7 * f_ ** .7
+        for x in range(int(cx - w), int(cx + w + 1)):
+            g = (x - cx) / w * .8 + (n(x, y + 40) - .5) * 1.2; pt(t, x, y, cha[max(0, min(3, int(1.3 + g)))])
+    for x in range(20, 54):
+        u = (x - 37) / 17; meio = 17 - 1.5 * u + 3.4 * u * u * (1 if u < 0 else .55) + v * .6 * abs(u); g = 2.4 * (1 - u * u) ** .5 + .6
+        for y in range(int(meio - g + .5), int(meio + g + 1)):
+            if not (x in (25, 26) and y > meio):                       # rasgo na aba
+                pt(t, x, y, cha[max(0, min(3, int(.7 + (y - meio + g) / (2 * g) * 2.2 + (n(x * 1.3, y) - .5) * 1.2)))])
+    for x in range(29, 46):
+        y = 13.4 - (x - 37) * .08; pt(t, x, y, c("#7d4a4a")); pt(t, x, y + 1, c("#5c343c"))
+    cab.alpha_composite(contorno(t)); im.alpha_composite(cab)
+    t = tela(W, H)
+    for j, l in enumerate(CORVO[1 if k in (4, 5) else 0]):
+        for i, q in enumerate(l):
+            if q != ".":
+                pt(t, 54 + i, 25 + j, {"k": c("#17131f"), "b": c("#34304a"), "B": c("#5c5a7c"), "y": c("#c98f3a")}[q])
+    im.alpha_composite(t); return im
+
+
+VIVOS = {"balanco": (balanco, 16), "varal": (varal, 8), "espantalho": (espantalho, 8)}
 
 
 if __name__ == "__main__":
