@@ -51,7 +51,9 @@ def copa(o, fonte, bolas, escala=(1, 1), sem=1, franja=3):
                 e = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + (n(x, y) - .5) * .42 + (.10 if (x * 7 + y * 3) % 5 < 2 else 0)
                 if e < 1:
                     u, v = (x - x0) / (x1 - x0), (y - y0) / (y1 - y0)
-                    p = folhas(fonte, int(10 + u * (fonte.width - 20)), int(9 + v * 78)); d = (x - cx) / rx * .55 + (y - cy) / ry
+                    # cada massa copia um pedaço da copa original em tamanho real, sem esticar
+                    uc, vc = (cx - x0) / (x1 - x0), (cy - y0) / (y1 - y0)
+                    p = folhas(fonte, int(10 + uc * (fonte.width - 20) + x - cx), int(9 + vc * 78 + y - cy)); d = (x - cx) / rx * .55 + (y - cy) / ry + (n(x * 1.7 + 50, y * 1.7) - .5) * .85
                     k = 1.10 if d < -.72 else 1 if d < .34 else .82 if d < .74 else .64
                     px[(x, y)] = tuple(min(255, int(a * k)) for a in p[:3]) + (255,)
     for (x, y) in px:
@@ -190,6 +192,15 @@ def moita(var):
 VENTO = (0, .6, 1, .4)
 
 
+def pe(o, x0, x1, y, sem, escuro=0):
+    """Pé da touceira: tufos baixos de altura desigual, no lugar de uma linha reta."""
+    r = random.Random(sem)
+    for x in range(x0, x1):
+        u = abs(x - (x0 + x1) / 2) / ((x1 - x0) / 2); h_ = r.randrange(1, 4) if u < .7 else r.randrange(0, 2)
+        for j in range(h_):
+            o.putpixel((x, min(o.height - 1, y - j + (1 if r.random() < .3 and u < .6 else 0))), VERDE[escuro + (1 if j else 0)])
+
+
 def lamina(o, x, base, alt, curva, tons, vento, larg=2):
     """Uma folha de capim, que afina e pende para o lado."""
     for j in range(alt):
@@ -202,7 +213,7 @@ def lamina(o, x, base, alt, curva, tons, vento, larg=2):
 
 def capim(var, v):
     o = tela(28, 22); r = random.Random(20 + var); tons = VERDE[1:5] if var != 3 else [SECO[0], SECO[1], SECO[2], SECO[3]]
-    b.ret(o, 7, 20, 15, 1, VERDE[1]); b.ret(o, 5, 21, 18, 1, VERDE[0] if var != 3 else SECO[0])
+    pe(o, 6, 22, 20, var, 1)
     for k in range(13 if var == 1 else 9):
         x = 5 + k * (18 / (13 if var == 1 else 9)) + r.uniform(-.8, .8); lamina(o, x, 20, r.randrange(9, 19) - abs(int(x) - 14) // 2, (x - 14) * .5, tons, v, 1 + (k % 2))
     if var == 3:
@@ -215,7 +226,7 @@ def capim(var, v):
 def flor(var, v):
     """Touceiras de flores: margaridas, papoulas, lavanda e amarelas."""
     o = tela(34, 26); r = random.Random(30 + var); P = {1: ("#fff6e6", "#d8cbb8", "#f0b440"), 2: ("#f0c050", "#c08a30", "#8a5228"), 3: ("#e06a72", "#a83c52", "#3a2430"), 4: ("#a9a4e0", "#7470b8", "#d8d4f6")}[var]; p = [c(k) for k in P]
-    b.ret(o, 8, 24, 18, 1, VERDE[1]); b.ret(o, 6, 25, 22, 1, VERDE[0])
+    pe(o, 7, 27, 24, 40 + var, 1)
     for k in range(9):
         lamina(o, 7 + k * 2.4, 24, r.randrange(5, 10), (k - 4) * .7, VERDE[1:5], v * .5, 1 + k % 2)
     for k, (x, a) in enumerate(((8, 13), (14, 18), (20, 15), (26, 11), (17, 10))):
@@ -246,7 +257,7 @@ def samambaia(v):
                     q = (int(x - math.sin(a) * j), int(y - math.cos(a) * j))
                     if 0 <= q[0] < 36 and 0 <= q[1] < 24:
                         o.putpixel(q, VERDE[1 if j > 0 else 3 if f > .35 else 2] if j else VERDE[4 if f > .4 else 3])
-    return b.contornar(o, c("#1a4440")) if False else o
+    return o
 
 
 def taboa(v):

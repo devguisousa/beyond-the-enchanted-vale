@@ -79,8 +79,8 @@ def avental(o, seg, topo, meio, d, cores, desde=20, ate=40, larg=6, alca=True):
     """Avental por cima da roupa, com alça no pescoço e amarrado atrás."""
     if d in (0, 1):
         for (x, y), k in seg.items():
-            kk = y - topo; w = larg - 1.4 if kk < 27 else larg + (kk - 27) * .12; u = x - meio + .5 - (2 if d == 1 else 0)
-            if desde <= kk < ate and abs(u) < w and k not in ("manga", "mao", "pele") and not (k == "linha" and (seg.get((x + 1, y)) is None or seg.get((x - 1, y)) is None)):
+            kk = y - topo; w = larg - 1.4 if kk < 27 else larg + (kk - 27) * .12; u = x - meio + .5 - (3 if d == 1 else 0)
+            if desde <= kk < ate and (abs(u) < w or d == 1 and u >= w) and k not in ("manga", "mao", "pele") and not (k == "linha" and (seg.get((x + 1, y)) is None or seg.get((x - 1, y)) is None)):
                 o.putpixel((x, y), cores[(0 if u < -w * .35 else 1 if u < w * .55 else 2) + (1 if kk == 29 or kk == ate - 1 or (kk > 31 and int(u * 2 + kk // 6) % 9 == 0) else 0)] + (255,))
         if alca:
             for kk in range(17, desde):
@@ -155,7 +155,7 @@ def pessoa(cabelo, roupa, penteado=None, depois=None, barba=None, jovem=False, f
     def montar(q, d, i, a):
         seg, topo, x0, x1 = f.partes(q, d); meio = (x0 + x1 + 1) / 2
         s = (.3 if not a else 1.0) * math.sin((i if a else 0) / 8 * 4 * math.pi - .9); v = -1.4 if a and d in (1, 2, 3) else 0
-        o = f.vestir(q, seg, {**roupa, "cabelo": h.FIO}, topo, meio, d)
+        o = h.pentear(f.vestir(q, seg, {**roupa, "cabelo": h.FIO}, topo, meio, d), q, d)
         if roupa.get("sobre"):
             roupa["sobre"](o, seg, topo, meio, d)
         if penteado:
@@ -277,7 +277,7 @@ RECEITAS = {
     # vestido verde de mangas claras, avental de feira e coque
     "cecilia": pessoa(PRETO, {"decote": True, "manga": LINHO, "tronco": C((124, 168, 104)), "barra": "tronco", "gola": "tronco", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((126, 74, 62)), "pele": PELE, "vestido": True, "sobre": _cecilia}, coque, fitas=((226, 190, 122), (184, 144, 88))),
     # camisa xadrez, calça e cinto de ferramentas
-    "thorne": pessoa(LOIRO, {"decote": True, "manga": C((186, 86, 70)), "curta": 27, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": C((236, 222, 196)), "couro": "manga", "barra": C((134, 108, 86)), "calca": "barra", "bota": C((104, 74, 60)), "pele": PELE, "calca_na_barra": True, "estampa": {"manga": f.xadrez}, "sobre": _thorne},
+    "thorne": pessoa(LOIRO, {"decote": True, "manga": C((186, 86, 70)), "curta": 27, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((134, 108, 86)), "calca": "barra", "bota": C((104, 74, 60)), "pele": PELE, "calca_na_barra": True, "estampa": {"manga": f.xadrez}, "sobre": _thorne},
                      lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 8, 4, 10, (110, 74, 58)), _lapis),
     # macacão de brim e chapéu de palha torto
     "bento": pessoa(CASTANHO, {"decote": True, "manga": C((232, 214, 176)), "curta": 27, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 134, 164)), "calca": "barra", "bota": C((110, 82, 62)), "pele": PELE, "calca_na_barra": True, "sobre": _bento}, None,
@@ -291,7 +291,7 @@ RECEITAS = {
     # túnica comprida com cordão de ervas e cabelo grisalho preso
     "orvell": pessoa(GRISALHO, {"manga": C((130, 150, 96)), "tronco": "manga", "barra": "manga", "gola": C((206, 178, 120)), "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "barra", "bota": C((112, 86, 62)), "pele": PELE, "vestido": True, "sobre": _orvell}, lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 14, 5, 11, (120, 90, 60)), barba=("curta", [(196, 186, 180), (160, 150, 150), (122, 112, 118), (84, 76, 88)])),
     # colete de couro, camisa dobrada e cabelo crespo
-    "davi": pessoa(PRETO, {"decote": True, "manga": C((236, 224, 196)), "curta": 26, "tronco": C((168, 116, 74)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((96, 112, 100)), "calca": "barra", "bota": C((120, 82, 58)), "pele": NEGRA, "calca_na_barra": True, "sobre": _davi}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 3, 1), barba=("curta", [(84, 60, 64), (62, 44, 52), (46, 32, 44), (32, 22, 36)])),
+    "davi": pessoa(PRETO, {"decote": True, "manga": C((236, 224, 196)), "curta": 26, "tronco": C((168, 116, 74)), "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "barra": C((96, 112, 100)), "calca": "barra", "bota": C((120, 82, 58)), "pele": NEGRA, "calca_na_barra": True, "sobre": _davi}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 3, 1), barba=("curta", [(84, 60, 64), (62, 44, 52), (46, 32, 44), (32, 22, 36)])),
     # poncho de viagem e trança única
     "vessa": pessoa(CARMIM, {"manga": C((104, 112, 132)), "tronco": "manga", "gola": C((178, 78, 66)), "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "barra": C((104, 88, 82)), "calca": "barra", "bota": C((134, 92, 62)), "pele": PELE, "calca_na_barra": True, "sobre": _vessa}, trancado, fitas=((236, 200, 120), (190, 144, 84))),
     # camisa branca, suspensório e boina

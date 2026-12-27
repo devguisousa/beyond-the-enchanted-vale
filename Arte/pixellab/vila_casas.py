@@ -37,7 +37,7 @@ def empena(larg, alt_parede, oitao, cor, parede, sem, quebra=None):
     Devolve a imagem e a altura da base.
     """
     aba = 11; w = larg + 2 * aba; base = oitao + alt_parede; im = tela(w, base + 10); meio = w / 2
-    q = paredes(parede, larg, base, sem); telhas = telhado(w, w, oitao + 14, TELHADOS[cor], sem)
+    q = paredes(parede, larg, base, sem); telhas = telhado(w + 24, w + 24, oitao + 34, TELHADOS[cor], sem).crop((12, 9, 12 + w, oitao + 34))
 
     def metade(y):                                                  # meia largura do telhado em cada altura
         f = y / (oitao + 8)
@@ -56,7 +56,7 @@ def empena(larg, alt_parede, oitao, cor, parede, sem, quebra=None):
                 if borda or 14 <= d < 16:
                     im.putpixel((x, y), LINHA)
                 elif faixa:
-                    p = telhas.getpixel((x, min(telhas.height - 1, y + 9))); im.putpixel((x, y), p if p[3] else LINHA)
+                    p = telhas.getpixel((x, y)); im.putpixel((x, y), p if p[3] else LINHA)
                 elif 16 <= d < 20:
                     im.putpixel((x, y), MAD[4 if d < 17 else 3 if d < 19 else 1])
                 elif aba <= x < aba + larg:
@@ -281,19 +281,6 @@ def carpintaria():
 
 
 # ------------------------------------------------------------------ objetos
-def carroca():
-    im = tela(76, 46); b.ret(im, 2, 12, 56, 18, LINHA); im.paste(tom(madeira(54, 16, 82), 1.05), (3, 13)); f = objetos_vila.feno().crop((8, 13, 48, 33)); im.alpha_composite(f.crop((0, 0, 40, 14)), (10, 0))
-    im.paste(tom(viga(54, True), 1.1).crop((0, 0, 54, 4)), (3, 13)); b.ret(im, 57, 23, 19, 5, LINHA); b.ret(im, 57, 24, 18, 3, MAD[4])
-    for y in range(25):
-        for x in range(25):
-            d = math.hypot(x - 12, y - 12)
-            if d < 12.4:
-                raio = min(abs(x - 12), abs(y - 12), abs(abs(x - 12) - abs(y - 12))) < 1.2
-                if d > 8 or raio or d < 3:
-                    im.putpixel((16 + x, 20 + y), LINHA if d > 11.3 or 8 < d < 8.9 else MAD[4] if x + y < 22 else MAD[3])
-    return im
-
-
 def espantalho():
     im = tela(48, 64); b.ret(im, 21, 22, 6, 42, LINHA); b.ret(im, 22, 22, 4, 41, MAD[3]); b.ret(im, 3, 27, 42, 6, LINHA); b.ret(im, 4, 28, 40, 4, MAD[4])
     b.ret(im, 11, 24, 26, 22, LINHA); v.b.ret(im, 12, 25, 24, 20, c("#8a4338"))
@@ -313,17 +300,26 @@ def espantalho():
     return im
 
 
+NUVEM = (  # fumaça desenhada em bolos desiguais: 0 claro a 2 escuro
+    (".00.", "0011", "0112", ".12."),
+    ("..00..", ".00010", "000112", "001122", ".1122.", "..2..."),
+    ("...000..", ".0000010", "00000112", "00001112", "00111122", ".0111222", "..1222..", "...22..."),
+    ("....00....", "..000000..", ".0000001100", "00000011112", "0000111122", ".001112222", "..1112222.", "....222..."),
+)
+
+
 def fumaca():
-    """Oito quadros de fumaça de chaminé, em bolas de borda dura. 32x56 cada."""
-    o = tela(32 * 8, 56); cores = [(226, 222, 214), (198, 196, 196), (168, 168, 176)]
+    """Oito quadros de fumaça que sobe, cresce e se desfaz. 32x56 cada."""
+    o = tela(32 * 8, 56); cores = [(236, 232, 224), (206, 204, 204), (172, 172, 182)]
     for k in range(8):
         im = tela(32, 56)
         for p in range(4):
-            f = ((k / 8) + p / 4) % 1; y = 52 - f * 46; x = 12 + 5 * math.sin(f * 4 + 1) + f * 8; raio = 2.2 + f * 4.4; alfa = int(200 * (1 - f) ** .8)
-            for j in range(-8, 9):
-                for i in range(-8, 9):
-                    if i * i + j * j < raio * raio and 0 <= x + i < 32 and 0 <= y + j < 56:
-                        im.putpixel((int(x + i), int(y + j)), cores[0 if i + j < -raio * .4 else 1 if i + j < raio * .7 else 2] + (alfa,))
+            f = ((k / 8) + p) / 4; m_ = NUVEM[p]; y = 48 - f * 48; x = 12 + 3.2 * math.sin(f * 5 + 1) + f * 6 - len(m_[0]) / 2; alfa = int(225 * (1 - f) ** .7)
+            for j, l in enumerate(m_):
+                for i, q in enumerate(l):
+                    xx, yy = int(x + i), int(y + j)
+                    if q != "." and 0 <= xx < 32 and 0 <= yy < 56 and not (f > .72 and (i * 3 + j * 5 + p) % 4 == 0):
+                        im.putpixel((xx, yy), cores[int(q)] + (alfa,))
         o.paste(im, (k * 32, 0))
     return o
 
@@ -349,7 +345,7 @@ def galinhas():
 
 
 PREDIOS = {**v.PREDIOS, "estalagem": estalagem, "sobrado": sobrado, "casa_pedra": casa_pedra, "chale": chale, "chale2": chale2, "chale_alto": chale_alto, "casa_l": casa_l, "cabana": cabana, "celeiro": celeiro, "moinho": moinho, "carpintaria": carpintaria}
-OBJETOS = {**v.OBJETOS, "carroca": carroca, "espantalho": espantalho}
+OBJETOS = {**v.OBJETOS, "espantalho": espantalho}
 OBJETOS.update(objetos_vila.OBJETOS)                               # versões à mão livre, no lugar das retas
 OBJETOS.update({n: (lambda g=g: g(0)) for n, (g, _) in objetos_vila.VIVOS.items()})
 ANIMADOS = {"pas": (pas, 144), "fumaca": (fumaca, 32), "galinhas": (galinhas, 16)}

@@ -42,7 +42,7 @@ CAMINHOS = [
     [(42, 28.6), (37, 28), (35.4, 26), (31, 25.5), (22, 25.7), (11, 25.4)],  # rua de cima, oeste, até o moinho
     [(42, 28.6), (47, 28), (48.8, 26), (54, 25.6), (62, 25.7), (67, 25.5)],  # rua de cima, leste
     [(12, 47.4), (9.6, 46.4), (8.6, 44)],                                    # até o moinho
-    [(21.6, 35.4), (22.2, 38.4)],                                              # até o lago
+    [(21.6, 35.4), (22.0, 37.6)],                                              # até o lago
     [(35.4, 26), (35.9, 22), (35.6, 18), (PONTE_X, 15), (PONTE_X, 6.4)],      # trilha da ponte
     [(72, 35.4), (72.4, 38), (72.4, 45.4)],                                  # entre as plantações
 ]
@@ -153,11 +153,14 @@ MORADORES = {"dalva": (39.4, 40), "cecilia": (37.1, 36.4), "garrick": (57.6, 35.
 
 def cena():
     o = vegetacao.variar(objetos(), 23); r = random.Random(5)
-    fixos = [(x, y, {"poco": 1.2, "banca1": 1.5, "banca2": 1.5, "lago": 3.0, "plantio1": 2.2, "plantio2": 2.2, "cerca": 2.0, "muro": 1.9, "varal": 1.6, "carroca": 1.3}.get(n, .7), 3.6 if n == "lago" else 2.3 if n in CHAO else 1.1) for n, x, y in o if not n.startswith(("arvore", "arbusto", "flores", "pedra")) and n not in casas.DADOS]
+    bx, by = next((x, y) for n, x, y in o if n == "balanco")         # nada crescendo embaixo do balanço
+    o = [q for q in o if not (q[0].startswith(("arbusto", "pedra", "flores")) and abs(q[1] - bx) < 3.2 and -2.4 < q[2] - by < 1.2)]
+    fixos = [(x, y, {"poco": 1.2, "banca1": 1.5, "banca2": 1.5, "lago": 3.0, "plantio1": 2.7, "plantio2": 2.7, "cerca": 2.0, "muro": 1.9, "varal": 1.6, "carroca": 1.3}.get(n, .7), 3.6 if n == "lago" else 2.7 if n in CHAO else 1.1) for n, x, y in o if not n.startswith(("arvore", "arbusto", "flores", "pedra")) and n not in casas.DADOS]
 
     def pode(x, y):
-        return (dist_caminho((x, y)) > .22 and dist_rio(x, y) > .25 and all(abs(x - a) > c + .2 or not -.5 < b - y + .4 < d for a, b, c, d in fixos)
+        return (dist_caminho((x, y)) > .75 and dist_rio(x, y) > .25 and all(abs(x - a) > c + .2 or not -.5 < b - y + .4 < d for a, b, c, d in fixos)
                 and not any(abs(x - a) < meia(n) + .3 and b - 2.2 < y < b + .7 for n, a, b in PREDIOS) and all(math.hypot(x - a, y - b) > .5 for a, b in RESERVADOS))
+    o = [q for q in o if not q[0].startswith("flores") or pode(q[1], q[2])]
     o += vegetacao.semear(330, COLUNAS, LINHAS, pode, 24)
     for _ in range(46):                                              # taboas nas margens do rio
         x = r.uniform(1, COLUNAS - 1); sul = r.random() < .6

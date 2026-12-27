@@ -85,7 +85,7 @@ def cabelo(o, des, x, y, balanco=0.0, inclina=0.0, espelho=False):
 
 def quadro(q, d, i, forca):
     topo, x0, x1 = h.achar_cabeca(q); meio = round((x0 + x1 + 1) / 2)
-    o = encurtar(cores(q, topo), meio); topo += len(FILEIRAS)
+    o = encurtar(h.pentear(cores(q, topo), q, d), meio); topo += len(FILEIRAS)
     s = forca * 1.5 * math.sin(i / 8 * 4 * math.pi - 1.1); v = -forca * 1.6
     if d == 0:
         cabelo(o, TRANCA, x0 - 2, topo + 12, s, -.6); cabelo(o, TRANCA, x1 - 2, topo + 12, s, .6, True)

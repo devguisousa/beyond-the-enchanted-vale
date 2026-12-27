@@ -10,8 +10,8 @@ Q, LINHA = 80, h.LINHA
 def partes(q, d):
     """Diz a que parte pertence cada pixel: cabelo, pele, mao, manga, tronco, barra, gola, ponta, camisa, calca, bota, couro ou linha."""
     topo, x0, x1 = h.achar_cabeca(q); meio = (x0 + x1 + 1) / 2; p, casaco = {}, set()
-    for y in range(Q):
-        for x in range(Q):
+    for y in range(q.height):
+        for x in range(q.width):
             r, g, b, a = q.getpixel((x, y))
             if not a:
                 continue
@@ -21,7 +21,8 @@ def partes(q, d):
             elif b > r + 14 and b >= g - 6 and g > r:
                 casaco.add((x, y))
             elif k < 9 and r > g * 1.2 and r - b > 26 and not (r > 235 and g > 185) or k < 15 and r > g * 1.45 and r - b > 40 and not (r > 215 and g > 140):
-                p[x, y] = "cabelo"
+                # a primeira linha do cachecol tem a cor do cabelo
+                p[x, y] = "gola" if k >= 13 and (d == 0 and abs(x - meio) < 6 or d in (1, 2) and x > meio - 4) else "cabelo"
             elif 14 <= k < 33 and r > (138 if k < 20 else 172) and r > g * 1.5 and r - b > 70 or 15 <= k < 29 and r > 104 and r > g * 1.85 and r - b > 56:
                 p[x, y] = "gola" if k < 20 else "ponta"
             elif k < 18 and r > 150 and r - b > 20:
@@ -97,7 +98,7 @@ def vestir(q, seg, roupa, topo, meio, d):
         return c, k
     for (x, y), k in seg.items():
         kk = y - topo; v = sum(q.getpixel((x, y))[:3]) / 3
-        if roupa.get("vestido") and 24 <= kk < 41 and abs(x - meio + .5) < 8 and k in ("calca", "linha", "couro", "camisa", "ponta", "bota") and d < 2:
+        if roupa.get("vestido") and 24 <= kk < 41 and (abs(x - meio + .5) < 8 if d != 1 else x > meio - 4) and k in ("calca", "linha", "couro", "camisa", "ponta", "bota") and d < 2:
             if k == "linha" and (seg.get((x - 1, y)) is None or seg.get((x + 1, y)) is None):
                 continue
             c, _ = cores("barra" if kk >= 30 else "tronco"); n = 1 if abs(x - meio + (kk - 24) * .12) < 4 else 2
@@ -126,6 +127,10 @@ def vestir(q, seg, roupa, topo, meio, d):
                 c, _ = cores("tronco")
                 if c:
                     o.putpixel((x, y), c[2] + (255,))
+    if roupa.get("decote") and d in (1, 2):                              # a linha do queixo não pode virar coleira
+        for (x, y), k in seg.items():
+            if k == "linha" and 13 <= y - topo <= 16 and seg.get((x - 1, y)) and seg.get((x + 1, y)) and seg.get((x, y + 1)) and x > meio - 5:
+                o.putpixel((x, y), roupa["pele"][3 if y - topo < 15 else 2] + (255,))
     if roupa.get("calca_na_barra") and d in (0, 3, 4):                   # sem casaco comprido: marca a divisão das pernas
         cx = int(meio) - (1 if d == 3 else 0)
         for y in range(topo + 36, topo + 43):

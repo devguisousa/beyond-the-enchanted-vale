@@ -72,7 +72,7 @@ def balanco(k):
     im = tela(150, 166); vai = 3.2 * math.sin(k / 8 * 2 * math.pi)
     elipse(im, 44 + vai * .5, 158, 17, 4, lambda x, y, e: SOMBRA)
     veg.tronco(im, 98, 165, 98); g = tela(150, 166)
-    pau(g, 96, 104, 20, 84, 8, PAU, 5, 5, .5); pau(g, 44, 88, 30, 72, 4, PAU, 6, 1, .5); pau(g, 101, 106, 122, 86, 7, PAU, 8, -2, .4)
+    pau(g, 96, 104, 20, 84, 8, PAU, 5, 5, .5); pau(g, 44, 88, 30, 72, 4, PAU, 6, 1, .5); pau(g, 101, 106, 124, 76, 7, PAU, 8, -2, .4); pau(g, 97, 108, 94, 70, 11, PAU, 9, 1, .3)
     im.alpha_composite(contorno(g)); s = tela(150, 166)
     for x, y, fim, d in ((33, 89, 138, 0), (57, 95, 141, 1)):                      # cordas: uma foi emendada
         for j in range(fim - y):
@@ -85,7 +85,7 @@ def balanco(k):
     for x, y in ((33, 141), (58, 144)):
         b.ret(s, int(x + vai), y, 2, 3, CORDA[1])
     im.alpha_composite(contorno(s))
-    veg.copa(im, veg.A1, [(30, 62, 25, 18), (118, 60, 26, 21), (74, 66, 34, 20), (50, 38, 30, 24), (100, 36, 30, 24), (76, 24, 27, 20)], sem=14)
+    veg.copa(im, veg.A1, [(28, 66, 23, 16), (122, 66, 24, 20), (96, 74, 28, 19), (62, 68, 28, 17), (48, 42, 30, 25), (102, 40, 31, 26), (75, 25, 30, 21)], sem=14)
     return im
 
 
@@ -192,6 +192,55 @@ def feno():
     im.alpha_composite(contorno(t))
     for x, y in ((3, 52), (52, 51), (55, 53), (0, 50)):
         b.ret(im, x, y, 3, 1, PALHA[0]); pt(im, x + 3, y - 1, PALHA[1])
+    return im
+
+
+def carroca():
+    """Carroça de mão, com feno amontoado."""
+    im = tela(84, 54); t = tela(84, 54); n = b.ruido(17, 4); r = random.Random(17)
+    for y in range(4, 30):
+        f = (y - 4) / 25; w = 5 + 21 * f ** .7 + (n(2, y) - .5) * 4
+        for x in range(int(31 - w), int(32 + w)):
+            u = (x - 31) / w; pt(t, x, y, PALHA[max(0, min(4, int(1.3 + u * 1.2 + f * .6 + (n(x, y * 2) - .5) * 2)))])
+    for _ in range(60):
+        x, y = 31 + r.uniform(-20, 20), r.uniform(8, 26)
+        for i in range(5):
+            pt(t, x + i * (1 if x > 31 else -1) * .8, y + i * .8, PALHA[r.choice((0, 0, 1, 3))])
+    im.alpha_composite(contorno(t)); t = tela(84, 54)
+    pau(t, 3, 25, 60, 24, 6, CLARO, 171, .6); pau(t, 4, 31, 60, 30, 6, PAU, 172); pau(t, 5, 34, 3, 20, 4, PAU, 173); pau(t, 58, 34, 60, 19, 4, PAU, 174); pau(t, 60, 31, 82, 35, 3, CLARO, 175, 1); im.alpha_composite(contorno(t)); t = tela(84, 54)
+    for y in range(-12, 13):                                         # roda de raios, um pouco gasta
+        for x in range(-12, 13):
+            d = math.hypot(x, y * 1.03) + (n(x + 30, y + 30) - .5) * .7; a = math.atan2(y, x)
+            if 9 < d < 12:
+                pt(t, 27 + x, 40 + y, PAU[1 if x + y < -3 else 2 if x + y < 8 else 3])
+            elif d <= 9 and (abs(math.sin(a * 3 + .3)) * d < 1.1 or d < 2.8):
+                pt(t, 27 + x, 40 + y, CLARO[2 if d > 2.8 else 0])
+    im.alpha_composite(contorno(t)); return im
+
+
+def calcada():
+    """Pedras de rio assentadas na terra, de formas e tamanhos desiguais."""
+    im = tela(264, 176); r = random.Random(31); pts = []
+    dentro = lambda x, y, f=1.0: ((x - 132) / 126) ** 2 + ((y - 88) / 82) ** 2 < f
+    for _ in range(9000):
+        x, y = r.uniform(4, 260), r.uniform(4, 172); e = ((x - 132) / 126) ** 2 + ((y - 88) / 82) ** 2
+        if e < 1 and r.random() > (e - .66) * 2.2 and all(((x - a) / 1.35) ** 2 + (y - q) ** 2 > (5.2 + t) ** 2 for a, q, t, _ in pts):
+            pts.append((x, y, r.uniform(0, 1.6), r.choice((0, 0, 1, 1, 1, 2))))
+    T = [c(k) for k in ("#c9b692", "#b7a281", "#a38d70", "#897460", "#6f5c50")]; grade = {}
+    for p in pts:
+        grade.setdefault((int(p[0] // 16), int(p[1] // 16)), []).append(p)
+    n = b.ruido(5, 3)
+    for y in range(176):
+        for x in range(264):
+            perto = sorted((math.hypot((x - a) / 1.35, y - q) + (n(x, y) - .5) * 1.1, a, q, k) for gx in (-1, 0, 1) for gy in (-1, 0, 1) for a, q, _, k in grade.get((x // 16 + gx, y // 16 + gy), ()))[:2]
+            if not perto or perto[0][0] > 5.4:
+                continue
+            d, a, q, k = perto[0]; vao = perto[1][0] - d if len(perto) > 1 else 9
+            if vao < 1.0:
+                if dentro(x, y, .9):
+                    pt(im, x, y, c("#94795a"))
+                continue
+            luz = (x - a) * .4 + (y - q); t = k + (-1 if luz < -2.6 else 1 if luz > 2.4 or vao < 2 and luz > 0 else 0); pt(im, x, y, T[max(0, min(4, t + (1 if n(x * 2, y * 2) > .78 else 0)))])
     return im
 
 
@@ -386,7 +435,7 @@ def plantio(planta, sem):
     return im
 
 
-OBJETOS = {"quadro": quadro, "banco": banco, "caixote": caixote, "toras": toras, "feno": feno, "floreira": floreira, "poco": poco,
+OBJETOS = {"calcada": calcada, "carroca": carroca, "quadro": quadro, "banco": banco, "caixote": caixote, "toras": toras, "feno": feno, "floreira": floreira, "poco": poco,
            "banca1": lambda: banca("#b8482f", ((20, 20, cenouras), (43, 21, fruta(("#a6d06a", "#74b061", "#2f6b52"), 3.4)), (64, 18, fruta(("#f08a6a", "#c03a34", "#7a2632"), 2.6, "#4c8c58")), (82, 14, paes)), 141, frente1),
            "banca2": lambda: banca("#3f6a80", ((22, 24, tecidos), (47, 21, potes), (72, 24, paes)), 153, frente2),
            "plantio1": lambda: plantio("planta_cenoura", 5), "plantio2": lambda: plantio("planta_couve", 8)}

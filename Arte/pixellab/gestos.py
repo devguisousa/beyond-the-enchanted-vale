@@ -254,7 +254,8 @@ def barba_(b, i):
 
 
 def cochilar(b, i):
-    return mover_cabeca(b.base.copy(), b.topo, (0, 0, 0, 1, 1, 1, 0, 0)[i], (0, 1, 2, 2, 3, 3, 2, 0)[i])
+    """Sentado no banco: o corpo desce e a cabeça vai caindo."""
+    return agachar(mover_cabeca(b.base.copy(), b.topo, (0, 0, 0, 1, 1, 1, 0, 0)[i], (0, 1, 2, 2, 3, 3, 2, 0)[i]), b.topo, 7)
 
 
 def tricotar(b, i):

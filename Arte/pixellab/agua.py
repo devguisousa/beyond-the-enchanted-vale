@@ -137,8 +137,9 @@ def ninfeia(im, x, y, w, k, flor=False):
 
 def lago():
     """Lago do vilarejo, 176x112."""
-    n = b.ruido(91, 22)
-    fora = lambda x, y: 1 - ((x - 88) / 84) ** 2 - ((y - 56) / 52) ** 2 - (n(x, y) - .5) * .42
+    def fora(x, y):
+        a = math.atan2((y - 57) / 50, (x - 88) / 84); r_ = math.hypot((x - 88) / 84, (y - 57) / 50)
+        return .93 + .022 * math.sin(2 * a + 1.8) + .026 * math.sin(3 * a + .6) + .018 * math.sin(5 * a) - r_
     qs = desenhar(176, 112, fora, sem=5, pedras=((122, 40, 3), (28, 66, 2)))
     for k, im in enumerate(qs):
         for x, y, w, fl in ((52, 44, 14, True), (68, 53, 10, False), (47, 58, 9, False), (116, 78, 15, False), (133, 70, 11, True), (100, 88, 10, False)):

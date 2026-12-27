@@ -117,9 +117,12 @@ def main():
     # os arquivos em png/ guardam os olhos originais, que servem de guia; os do jogo saem pintados
     guia, guia_acoes = (Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA") for n in ("heroi", "heroi_acoes"))
     for n, iris in (("heroi", (70, 118, 150)), ("heroina", (74, 140, 110))):
-        olhos = rosto.folha_olhos(Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA"), guia, iris); d = pasta("Characters", "Hero")
+        base = Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA")
+        if n == "heroi":
+            base = heroina.pentear_folha(base)
+        olhos = rosto.folha_olhos(base, guia, iris); d = pasta("Characters", "Hero")
         olhos.save(f"{d}/{n}.png"); rosto.piscar(olhos, guia).save(f"{d}/{n}_piscar.png")
-        rosto.folha_olhos(Image.open(f"{m.SAIDA}/{n}_acoes.png").convert("RGBA"), guia_acoes, iris).save(f"{d}/{n}_acoes.png")
+        rosto.folha_olhos(heroina.pentear_folha(guia_acoes) if n == "heroi" else Image.open(f"{m.SAIDA}/{n}_acoes.png").convert("RGBA"), guia_acoes, iris).save(f"{d}/{n}_acoes.png")
     for n, folha in (("homem", "heroi"), ("mulher", "heroina")):
         Image.open(f"{pasta('Characters', 'Hero')}/{folha}.png").crop((18, 13, 62, 67)).save(f"{pasta('UI')}/escolha_{n}.png")
     lina.folha().save(f"{m.SAIDA}/lina.png")
