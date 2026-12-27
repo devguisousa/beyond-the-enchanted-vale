@@ -1,0 +1,7 @@
+{
+    "name": "EnchantedVale.Editor",
+    "rootNamespace": "EnchantedVale.EditorTools",
+    "references": ["EnchantedVale", "Unity.InputSystem", "Unity.2D.Sprite.Editor", "Unity.RenderPipelines.Universal.2D.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+    "includePlatforms": ["Editor"],
+    "autoReferenced": true
+}
