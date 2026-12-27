@@ -18,8 +18,10 @@ using UnityEngine.UIElements;
 namespace EnchantedVale.Tests
 {
     /// <summary>Joga a cena de verdade, com teclado simulado.</summary>
-    public sealed class FamilyHouseSceneTests
+    public sealed class ValleyRoadTests
     {
+        const float MapHeight = 34f;
+
         Keyboard keyboard;
         PlayerController player;
         CharacterView view;
@@ -32,7 +34,7 @@ namespace EnchantedVale.Tests
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
 #endif
             keyboard = InputSystem.AddDevice<Keyboard>("TestKeyboard");
-            yield return SceneManager.LoadSceneAsync("FamilyHouseTest");
+            yield return SceneManager.LoadSceneAsync("ValleyRoad");
             player = UnityEngine.Object.FindFirstObjectByType<PlayerController>();
             view = player.GetComponent<CharacterView>();
             yield return null;
@@ -70,8 +72,71 @@ namespace EnchantedVale.Tests
             yield return new WaitForSeconds(2.5f);
             Assert.AreEqual(FacingView.North, view.Facing.View);
             Assert.AreEqual(Gait.Idle, view.Gait, "encostado na parede, não deve andar no lugar");
-            // degraus da casa: base em 213 px a partir do topo
-            Assert.Less(player.transform.position.y, (360f - 208f) / 32f);
+            Assert.Less(player.transform.position.y, MapHeight - 18.8f, "não pode entrar na casa");
+        }
+
+        [UnityTest]
+        public IEnumerator CameraSegueOHeroi()
+        {
+            Hold(Key.D, Key.LeftShift);
+            yield return new WaitForSeconds(1f);
+            Assert.AreEqual(player.transform.position.x, Camera.main.transform.position.x, 0.1f);
+            // no canto do mapa, a câmera para antes da borda
+            Hold();
+            yield return Place(2f, 20f);
+            Assert.AreEqual(10f, Camera.main.transform.position.x, 0.05f);
+        }
+
+        [UnityTest]
+        public IEnumerator PlacaPodeSerLida()
+        {
+            var box = UnityEngine.Object.FindFirstObjectByType<DialogueBox>();
+            yield return Place(36.7f, 20.4f);
+            yield return Tap(Key.E);
+            Assert.IsTrue(box.IsOpen);
+            StringAssert.StartsWith("À esquerda", box.Session.Line);
+        }
+
+        [UnityTest]
+        public IEnumerator EstradaDoSulEstaFechada()
+        {
+            yield return Place(34.6f, 24f);
+            Hold(Key.S);
+            yield return new WaitForSeconds(2f);
+            Assert.Greater(player.transform.position.y, MapHeight - 25.6f);
+        }
+
+        [UnityTest]
+        public IEnumerator PortaoDaPassagemParaOVilarejo()
+        {
+            yield return Place(47f, 10f);
+            Hold(Key.W, Key.LeftShift);
+            yield return new WaitForSeconds(1.8f);
+            Assert.Greater(player.transform.position.y, MapHeight - 6f);
+        }
+
+        [UnityTest]
+        public IEnumerator ArvoreFicaTransparenteComOHeroiAtras()
+        {
+            var tree = Array.Find(UnityEngine.Object.FindObjectsByType<FadeWhenCovering>(FindObjectsSortMode.None), f => f.name.StartsWith("arvore"));
+            var image = tree.GetComponent<SpriteRenderer>();
+            yield return Place(tree.transform.position.x, MapHeight - tree.transform.position.y - 2.5f);
+            yield return new WaitForSeconds(0.4f);
+            Assert.Less(image.color.a, 0.6f);
+            yield return Place(12.4f, 21.1f);
+            yield return new WaitForSeconds(0.4f);
+            Assert.AreEqual(1f, image.color.a, 0.01f);
+        }
+
+        /// <summary>Leva o herói a um ponto do mapa, em tiles a partir do alto à esquerda.</summary>
+        IEnumerator Place(float x, float yFromTop)
+        {
+            var point = new Vector2(x, MapHeight - yFromTop);
+            player.GetComponent<Rigidbody2D>().position = point;
+            player.transform.position = point;
+            yield return new WaitForFixedUpdate();
+            yield return null;
+            yield return null;
         }
 
         [UnityTest]
@@ -139,29 +204,33 @@ namespace EnchantedVale.Tests
             if (string.IsNullOrEmpty(folder)) Assert.Ignore("Defina VALE_SHOTS para gerar capturas.");
             var light = UnityEngine.Object.FindFirstObjectByType<DayNightPreview>();
 
-            yield return Shot(folder, "dia");
-            Hold(Key.D, Key.LeftShift);
-            yield return new WaitForSeconds(0.45f);
-            yield return Shot(folder, "correndo");
-            Hold(Key.A, Key.S);
+            yield return Shot(folder, "casa");
+            yield return WalkToMorgana();
+            yield return Tap(Key.E);
+            yield return Tap(Key.E);
+            yield return Shot(folder, "morgana");
+            for (int i = 0; i < 20 && !player.CanAct; i++) yield return Tap(Key.E);
+
+            yield return Place(25.4f, 18.9f);
+            yield return Shot(folder, "pedras");
+            yield return Place(36.4f, 20.6f);
+            yield return Tap(Key.E);
+            yield return Tap(Key.E);
+            yield return Shot(folder, "placa");
+            for (int i = 0; i < 20 && !player.CanAct; i++) yield return Tap(Key.E);
+
+            yield return Place(34.6f, 23.6f);
+            Hold(Key.S);
+            yield return new WaitForSeconds(0.5f);
+            Hold();
+            yield return Shot(folder, "estrada_fechada");
+            yield return Place(47f, 11.4f);
+            Hold(Key.W);
             yield return new WaitForSeconds(0.5f);
             light.SetImmediate(0.5f);
-            yield return Shot(folder, "entardecer");
-            Hold();
-            yield return new WaitForSeconds(0.4f);
+            yield return Shot(folder, "portao");
             light.SetImmediate(1f);
-            yield return Shot(folder, "noite");
-
-            light.SetImmediate(0f);
-            yield return WalkToMorgana();
-            yield return Shot(folder, "perto");
-            yield return Tap(Key.E);
-            yield return Tap(Key.E);
-            yield return Shot(folder, "conversa1");
-            yield return Tap(Key.E);
-            yield return new WaitForSeconds(0.9f);
-            light.SetImmediate(1f);
-            yield return Shot(folder, "conversa2");
+            yield return Shot(folder, "portao_noite");
         }
 
         void Hold(params Key[] keys) => InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));
