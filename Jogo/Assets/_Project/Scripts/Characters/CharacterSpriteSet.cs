@@ -1,0 +1,36 @@
+using EnchantedVale.Core;
+using UnityEngine;
+
+namespace EnchantedVale.Characters
+{
+    public enum Gait { Idle, Walk, Run }
+
+    /// <summary>
+    /// Quadros de um personagem, na ordem da folha: parado, andar e correr, cada um
+    /// com 5 vistas de 8 quadros. Só dados: nenhum estado de jogo fica aqui.
+    /// </summary>
+    [CreateAssetMenu(menuName = "Enchanted Vale/Character Sprite Set")]
+    public sealed class CharacterSpriteSet : ScriptableObject
+    {
+        public const int FramesPerCycle = 8;
+        public const int ViewCount = 5;
+
+        [SerializeField] Sprite[] frames;
+        [Tooltip("Segundos de cada quadro parado.")]
+        [SerializeField] float idleFrameSeconds = 0.27f;
+        [Tooltip("Unidades percorridas em um ciclo de caminhada (2 passos).")]
+        [SerializeField] float walkCycleDistance = 1.25f;
+        [Tooltip("Unidades percorridas em um ciclo de corrida (2 passos).")]
+        [SerializeField] float runCycleDistance = 2.05f;
+
+        public float IdleFrameSeconds => idleFrameSeconds;
+        public float CycleDistance(Gait gait) => gait == Gait.Run ? runCycleDistance : walkCycleDistance;
+
+        public Sprite Get(Gait gait, FacingView view, int frame) =>
+            frames[((int)gait * ViewCount + (int)view) * FramesPerCycle + frame % FramesPerCycle];
+
+#if UNITY_EDITOR
+        public void SetFrames(Sprite[] value) => frames = value;
+#endif
+    }
+}
