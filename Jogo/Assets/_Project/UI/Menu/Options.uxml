@@ -4,6 +4,8 @@
         <ui:Label text="Configurações" class="panel-title" />
         <ui:Button name="option-animations" class="menu-button" />
         <ui:Button name="option-fullscreen" class="menu-button" />
+        <ui:Button name="option-music" class="menu-button" />
+        <ui:Button name="option-effects" class="menu-button" />
         <ui:Button name="option-back" text="Voltar" class="menu-button" />
     </ui:VisualElement>
 </ui:UXML>

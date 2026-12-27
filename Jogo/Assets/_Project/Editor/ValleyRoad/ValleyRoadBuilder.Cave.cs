@@ -5,6 +5,7 @@ using System.Linq;
 using EnchantedVale.Combat;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEditor;
@@ -239,25 +240,28 @@ namespace EnchantedVale.EditorTools
         static EnemyData KindOf(string name) => name switch
         {
             // lodo: a lâmina atravessa sem machucar muito, a água dilui
-            "slime" => EnemyKind("Slime", "Slime", 1, 12, 32f, 8f, false, 2.1f, 4.2f, 7f, 0.35f, 5.5f, Feels((DamageKind.Water, 1.7f), (DamageKind.Physical, 0.75f)), (SlimeGoo(), 0.8f), (SlimeGoo(), 0.25f)),
+            "slime" => EnemyKind("Slime", (Sfx.SlimeVoice, Sfx.SlimeVoice, Sfx.SlimeDeath), "Slime", 1, 12, 32f, 8f, false, 2.1f, 4.2f, 7f, 0.35f, 5.5f, Feels((DamageKind.Water, 1.7f), (DamageKind.Physical, 0.75f)), (SlimeGoo(), 0.8f), (SlimeGoo(), 0.25f)),
             // carne de cogumelo: queima fácil e bebe a água
-            "fungo" => EnemyKind("LivingFungus", "Fungo vivo", 2, 18, 46f, 13f, true, 1f, 3.2f, 3.6f, 0.35f, 2.4f, Feels((DamageKind.Fire, 1.8f), (DamageKind.Water, 0.4f)), (MushroomItem(), 0.9f), (MushroomItem(), 0.35f)),
+            "fungo" => EnemyKind("LivingFungus", (Sfx.FungusVoice, Sfx.FungusBurst, Sfx.FungusDeath), "Fungo vivo", 2, 18, 46f, 13f, true, 1f, 3.2f, 3.6f, 0.35f, 2.4f, Feels((DamageKind.Fire, 1.8f), (DamageKind.Water, 0.4f)), (MushroomItem(), 0.9f), (MushroomItem(), 0.35f)),
             // couro de pedra: a magia passa, a pancada nem tanto
-            "troll" => EnemyKind("Troll", "Troll", 10, 130, 220f, 34f, true, 1.25f, 6f, 9f, 0.75f, 0f, Feels((DamageKind.Magic, 1.4f), (DamageKind.Physical, 0.65f)), (IronOre(), 1f), (IronOre(), 0.6f)),
-            "enraizado" => EnemyKind("Rooted", "Enraizado", 7, 80, 150f, 24f, true, 1.05f, 5f, 7f, 0.6f, 0f, Feels((DamageKind.Fire, 2f), (DamageKind.Water, 0.3f)), (StoneItem(), 0.7f)),
+            "troll" => EnemyKind("Troll", (Sfx.TrollVoice, Sfx.Slam, Sfx.TrollDeath), "Troll", 10, 130, 220f, 34f, true, 1.25f, 6f, 9f, 0.75f, 0f, Feels((DamageKind.Magic, 1.4f), (DamageKind.Physical, 0.65f)), (IronOre(), 1f), (IronOre(), 0.6f)),
+            "enraizado" => EnemyKind("Rooted", (Sfx.RootVoice, Sfx.Claw, Sfx.RootDeath), "Enraizado", 7, 80, 150f, 24f, true, 1.05f, 5f, 7f, 0.6f, 0f, Feels((DamageKind.Fire, 2f), (DamageKind.Water, 0.3f)), (StoneItem(), 0.7f)),
             // quase não tem corpo para acertar
-            "fantasma" => EnemyKind("Ghost", "Mulher fantasma", 9, 75, 80f, 12f, false, 1.3f, 7f, 11f, 0.4f, 1.6f, Feels((DamageKind.Magic, 1.6f), (DamageKind.Physical, 0.4f))),
+            "fantasma" => EnemyKind("Ghost", (Sfx.GhostVoice, Sfx.GhostVoice, Sfx.GhostDeath), "Mulher fantasma", 9, 75, 80f, 12f, false, 1.3f, 7f, 11f, 0.4f, 1.6f, Feels((DamageKind.Magic, 1.6f), (DamageKind.Physical, 0.4f))),
             // o pelo pega fogo; a maldição que carrega já é magia
-            _ => EnemyKind("Werewolf", "Lobisomem", 8, 90, 120f, 18f, false, 4.4f, 7.5f, 13f, 0.5f, 3f, Feels((DamageKind.Fire, 1.6f), (DamageKind.Magic, 0.5f))),
+            _ => EnemyKind("Werewolf", (Sfx.WolfVoice, Sfx.Claw, Sfx.WolfDeath), "Lobisomem", 8, 90, 120f, 18f, false, 4.4f, 7.5f, 13f, 0.5f, 3f, Feels((DamageKind.Fire, 1.6f), (DamageKind.Magic, 0.5f))),
         };
 
         static (DamageKind kind, float factor)[] Feels(params (DamageKind kind, float factor)[] affinities) => affinities;
 
-        static EnemyData EnemyKind(string file, string displayName, int level, int experience, float health, float damage, bool heavy, float speed, float sight, float territory, float radius, float recoil, (DamageKind kind, float factor)[] affinities, params (ItemData item, float chance)[] drops)
+        static EnemyData EnemyKind(string file, (Sfx voice, Sfx attack, Sfx death) sounds, string displayName, int level, int experience, float health, float damage, bool heavy, float speed, float sight, float territory, float radius, float recoil, (DamageKind kind, float factor)[] affinities, params (ItemData item, float chance)[] drops)
         {
             var asset = LoadOrCreate<EnemyData>($"{Root}/ScriptableObjects/Enemies/{file}.asset");
             var data = new SerializedObject(asset);
             data.FindProperty("displayName").stringValue = displayName;
+            data.FindProperty("voice").enumValueIndex = (int)sounds.voice;
+            data.FindProperty("attack").enumValueIndex = (int)sounds.attack;
+            data.FindProperty("death").enumValueIndex = (int)sounds.death;
             data.FindProperty("level").intValue = level;
             data.FindProperty("experience").intValue = experience;
             data.FindProperty("health").floatValue = health;
