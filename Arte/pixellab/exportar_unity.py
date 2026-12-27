@@ -13,6 +13,8 @@ sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
 import acoes  # noqa: E402
 import agua  # noqa: E402
+import caverna  # noqa: E402
+import combate  # noqa: E402
 import gestos  # noqa: E402
 import heroina  # noqa: E402
 import horta  # noqa: E402
@@ -154,7 +156,11 @@ def main():
         gestos.coracao(cheio).save(f"{pasta('UI')}/coracao_{'cheio' if cheio else 'vazio'}.png")
     for n in gestos.BALOES:
         gestos.balao(n).save(f"{pasta('UI', 'Emotes')}/{n}.png")
+    combate.exportar(pasta("Characters", "Monsters"), pasta("Farming"))
+    for n, w in (("slime", 24), ("fungo", 22)):
+        sombra(w, n).save(f"{pasta('Characters', 'Monsters')}/{n}_sombra.png")
     aldeia = pasta("Environments", "Village")
+    caverna.entrada().save(f"{aldeia}/gruta.png"); sombra(124, "casa").save(f"{aldeia}/gruta_sombra.png")
     vila.exportar(f"{m.SAIDA}/vila"); vila.exportar(aldeia)
     for n in list(vila.PREDIOS) + [k for k in vila.OBJETOS if k not in vila_mapa.CHAO]:
         sombra(100 if n == "balanco" else Image.open(f"{aldeia}/{n}.png").width, "arvore" if n == "balanco" else n).save(f"{aldeia}/{n}_sombra.png")
@@ -205,6 +211,7 @@ def main():
     aldeia_mapa["water"] = [{"art": n, "x": x, "y": y, "frames": len(q)} for n, q, x, y in aguas]
     aldeia_mapa["waterSolids"] = [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in caixas]
     salas.exportar(pasta("Environments", "Rooms"))
+    caverna.exportar(pasta("Environments", "Cave"), f"{ed}/cave_layout.json")
     json.dump({"rooms": [{"name": n, "width": w, "height": h, "furniture": [{"name": p, "x": x, "baseY": y, "width": a, "depth": d} for p, x, y, a, d in mob]} for n, (w, h, mob) in salas.MOBILIA.items()]}, open(f"{ed}/rooms_layout.json", "w"))
     json.dump(aldeia_mapa, open(f"{ed}/village_layout.json", "w"))
     fundo_menu(mapa_vale).save(f"{pasta('UI')}/fundo_menu.png")

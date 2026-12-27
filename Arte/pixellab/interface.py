@@ -263,6 +263,16 @@ def balao_fala():
     im.alpha_composite(b.contornar(t, c("#4a3230"))); return im
 
 
+def energia():
+    """Folha verde que marca a energia. 9x8."""
+    im = tela(9, 8); cor = {"k": "#2a4030", "g": "#b0d67a", "G": "#76a858", "v": "#4e7c46"}
+    for j, l in enumerate((".....kkk.", "...kkggk.", "..kggGgk.", ".kggGgGk.", ".kgGgGk..", ".kGgGkk..", ".kvkk....", "kk.......")):
+        for i, k in enumerate(l):
+            if k != ".":
+                im.putpixel((i, j), c(cor[k]))
+    return im
+
+
 def coracaozinho(cheio):
     """Coração de 9x8, para as fileiras de dez."""
     im = tela(9, 8)
@@ -290,7 +300,7 @@ def marca(nome, feita):
     return im
 
 
-PECAS = {"janela_loja": janela_loja, "janela_mochila": janela_mochila, "caderno": caderno, "placa": lambda: placa(False), "placa_ativa": lambda: placa(True), "etiqueta": etiqueta, "cestinho": cestinho, "foco": foco, "balao_fala": balao_fala, "coracao_cheio": lambda: coracaozinho(True), "coracao_vazio": lambda: coracaozinho(False),
+PECAS = {"janela_loja": janela_loja, "janela_mochila": janela_mochila, "caderno": caderno, "placa": lambda: placa(False), "placa_ativa": lambda: placa(True), "etiqueta": etiqueta, "cestinho": cestinho, "foco": foco, "balao_fala": balao_fala, "energia": energia, "coracao_cheio": lambda: coracaozinho(True), "coracao_vazio": lambda: coracaozinho(False),
          **{f"marca_{n}{f}": (lambda n=n, f=f: marca(n, not f)) for n in MARCAS for f in ("", "_vazia")}, "painel": painel, "papel": papel, "espaco": espaco, "espaco_escolhido": lambda: espaco(True), **{f"oferta_{e}": (lambda e=e: oferta(e)) for e in ("normal", "sobre", "escolhida")},
          **{f"botao_{e}": (lambda e=e: botao(e)) for e in ("normal", "sobre", "apertado", "apagado")}, "aba_ativa": lambda: aba(True), "aba": lambda: aba(False), "cesta": cesta, "prateleira": prateleira}
 

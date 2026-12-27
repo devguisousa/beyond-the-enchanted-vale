@@ -473,10 +473,13 @@ def maelis(q, d, i, a):
     """Cabelo grisalho em coque baixo, vestido rosa-queimado de bolinhas e avental."""
     tons = [(232, 222, 214), (200, 188, 186), (160, 148, 154), (116, 104, 116), (76, 66, 82)]; xale = [(240, 224, 190), (212, 190, 154), (166, 140, 116), (106, 84, 78)]; vest = [(186, 106, 112), (152, 82, 94), (112, 58, 76), (72, 38, 56)]
     B = (".0112.", "001123", "011223", "112233", ".2333.")
+    N = ("..kkkkk..", ".k01112k.", "k0011223k", "k0112123k", "k1121233k", "k1212334k", ".k23343k.", "..kkkkk..")     # coque de costas, na nuca
 
     def atras(r, d, topo, meio):
         x = (None, meio - 10, meio - 11, meio - 7, meio - 3)[d]
-        if x is not None:
+        if d > 2:
+            f.colar(r, {(int(meio) - (4 if d == 4 else 7) + k, topo + 9 + j): LINHA[:3] if c == "k" else tons[int(c)] for j, l in enumerate(N) for k, c in enumerate(l) if c != "."})
+        elif x is not None:
             f.colar(r, {(int(x) + k, topo + 9 + j): tons[int(c)] for j, l in enumerate(B) for k, c in enumerate(l) if c != "."})
         for y in range(topo + 26, topo + 46):
             for x in range(Q):

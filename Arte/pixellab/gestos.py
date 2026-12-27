@@ -118,8 +118,22 @@ class Corpo:
                 o.putpixel(p, (0, 0, 0, 0))
         import vegetacao
         vegetacao.sem_soltos(o, 24, False)
+        borda = {}                                                     # onde a mão cobria o corpo, a silhueta volta a ser contínua
+        for y in range(self.topo + 21, self.topo + 40):
+            k = 0
+            while 0 < int(self.meio + lado * (k + 1)) < Q - 1 and o.getpixel((int(self.meio + lado * (k + 1)), y))[3]:
+                k += 1
+            borda[y] = k
+        for y, k in borda.items():
+            alvo = min(max(v for w, v in borda.items() if w <= y), max(v for w, v in borda.items() if w >= y))
+            if alvo > k + 1 and any((x, y) in fora for x in range(Q)):
+                cor = next((o.getpixel((int(self.meio + lado * j), y)) for j in range(k, 0, -1) if sum(o.getpixel((int(self.meio + lado * j), y))[:3]) > 90), LINHA)
+                for j in range(k, alvo + 1):
+                    o.putpixel((int(self.meio + lado * j), y), cor if j < alvo else LINHA)
         for x, y in fora:
-            if any((x + i, y) not in fora and self.seg.get((x + i, y)) not in (None, "linha") for i in (-1, 1)):
+            if o.getpixel((x, y))[3]:
+                continue
+            if any((x + i, y) not in fora and self.seg.get((x + i, y)) not in (None, "linha") and o.getpixel((x + i, y))[3] for i in (-1, 1)):
                 o.putpixel((x, y), LINHA)
 
     def braco(self, o, lado, cotovelo, mao, na_frente=True):
@@ -311,7 +325,7 @@ def cochilar(b, i):
 
 
 def tricotar(b, i):
-    o = mover_cabeca(b.base.copy(), b.topo, 0, 1); a = L((0, 1, 2, 1, 0, -1, -2, -1), i); x, y = b.meio, b.topo + 27
+    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); o = mover_cabeca(o, b.topo, 0, 1); a = L((0, 1, 2, 1, 0, -1, -2, -1), i); x, y = b.meio, b.topo + 27
     b.braco(o, -1, (-10, 26), (-4, 28)); b.braco(o, 1, (10, 26), (4, 28)); prop(o, "la", x - 3, y - 1)
     for t in range(7):
         ponto(o, x - 5 + t + a * .4, y - 4 + t * .5, "f"); ponto(o, x + 5 - t - a * .4, y - 4 + t * .5, "f")
@@ -319,7 +333,7 @@ def tricotar(b, i):
 
 
 def mexer(b, i):
-    o = mover_cabeca(b.base.copy(), b.topo, 0, 1); a = i / 8 * 2 * math.pi; x, y = b.meio, b.topo; b.braco(o, -1, (-10, 27), (-6, 30)); prop(o, "tigela", x - 6, y + 27); hx, hy = 3 + 2.5 * math.cos(a), 25 + 1.2 * math.sin(a); b.braco(o, 1, (10, 24), (hx, hy - 2))
+    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); o = mover_cabeca(o, b.topo, 0, 1); a = i / 8 * 2 * math.pi; x, y = b.meio, b.topo; b.braco(o, -1, (-10, 27), (-6, 30)); prop(o, "tigela", x - 6, y + 27); hx, hy = 3 + 2.5 * math.cos(a), 25 + 1.2 * math.sin(a); b.braco(o, 1, (10, 24), (hx, hy - 2))
     for t in range(4):
         ponto(o, x + hx - t * .4, y + hy + t, "m")
     return o

@@ -102,12 +102,12 @@ def objetos():
         # rua de cima
         ("lampiao", 26.1, 24.6), ("lampiao", 34.0, 24.5), ("lampiao", 49.6, 24.5), ("lampiao", 61.4, 24.5), ("barril", 60.6, 24.1), ("barril", 59.9, 24.4), ("carroca", 15.6, 24.4), ("feno", 6.6, 24.6), ("feno", 5.6, 42.2), ("carroca", 12.2, 41.2), ("floreira", 24.4, 24.4), ("floreira", 69.9, 24.4), ("cerca", 5.4, 27.6),
         # outro lado do rio
-        ("marco2", 34.0, 4.6), ("marco3", 38.2, 4.9), ("banco", 32.8, 6.4), ("lampiao", 33.9, 14.6),
+        ("gruta", 36.0, 5.2), ("marco2", 32.7, 5.0), ("marco3", 39.4, 5.2), ("banco", 32.2, 7.0), ("lampiao", 33.9, 14.6),
         # rua de baixo
         ("lampiao", 40.2, 49.2), ("lampiao", 43.9, 49.2), ("lampiao", 32.6, 46.6), ("lampiao", 51.6, 46.6), ("lampiao", 61.0, 46.5), ("floreira", 24.4, 46.5), ("floreira", 58.9, 46.4), ("varal", 13.0, 44.8), ("floreira", 20.2, 46.4), ("placa_vila", 44.6, 50.9),
         ("muro", 38.0, 52.6), ("muro", 46.2, 52.6), ("muro", 34.2, 52.8), ("muro", 50.0, 52.8), ("cerca", 61.4, 49.4), ("cerca", 22.0, 50.6)]
     r = random.Random(8)
-    raio = {"calcada": 0, "cerca": 2.4, "muro": 2.1, "banca1": 1.8, "banca2": 1.8, "poco": 1.4, "lago": 3.4, "plantio1": 2.4, "plantio2": 2.4, "carroca": 1.6, "varal": 1.9}
+    raio = {"calcada": 0, "gruta": 2.6, "cerca": 2.4, "muro": 2.1, "banca1": 1.8, "banca2": 1.8, "poco": 1.4, "lago": 3.4, "plantio1": 2.4, "plantio2": 2.4, "carroca": 1.6, "varal": 1.9}
     ocupado = [(a, b, raio.get(n, 1.1)) for n, a, b in o if n not in dict((p[0], 1) for p in PREDIOS)]
 
     def no_predio(a, b, f=0.0):
