@@ -20,3 +20,9 @@ MonoBehaviour:
     Eleanor.\""
   nextMeetings:
   - O bilhete continua na porta.
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "Voc\xEA bate. Do outro lado, algu\xE9m apaga a luz."

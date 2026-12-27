@@ -20,3 +20,9 @@ MonoBehaviour:
   - "Voc\xEA responde que n\xE3o. Ningu\xE9m diz mais nada."
   nextMeetings:
   - "Ningu\xE9m atende."
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "\"Volte de manh\xE3\", diz uma voz, bem baixo. \"Por favor.\""

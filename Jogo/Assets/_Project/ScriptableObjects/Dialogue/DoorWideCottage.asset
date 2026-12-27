@@ -19,3 +19,9 @@ MonoBehaviour:
   - "Cheiro de bolo no forno. Algu\xE9m cantarola, erra a letra e recome\xE7a."
   nextMeetings:
   - "A mesma m\xFAsica, desde o come\xE7o."
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "Ningu\xE9m responde, mas h\xE1 uma respira\xE7\xE3o do outro lado da madeira."

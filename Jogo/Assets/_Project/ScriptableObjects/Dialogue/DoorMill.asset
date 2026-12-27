@@ -19,3 +19,9 @@ MonoBehaviour:
   - O moinho range em um ritmo sempre igual. Quase sempre.
   nextMeetings:
   - O moinho range.
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "\xC0 noite, o moinho range mais alto."

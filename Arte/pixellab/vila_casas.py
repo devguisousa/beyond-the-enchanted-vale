@@ -394,33 +394,6 @@ def plantio(planta, sem):
     return im
 
 
-def lago():
-    """Quatro quadros de um lago pequeno, com margem de pedras e reflexos que andam. 176x104 cada."""
-    n, o = m.base.ruido(91, 14), tela(176 * 4, 104); agua = [c(x) for x in ("#24405a", "#2f5a72", "#3f7690", "#69a4b4")]; pedras = [(140, 187, 145, 191), (161, 186, 172, 191), (176, 186, 187, 191), (143, 193, 153, 198), (155, 192, 166, 198)]
-    for k in range(4):
-        im = tela(176, 104)
-        def d(x, y):
-            return ((x - 88) / 78) ** 2 + ((y - 52) / 42) ** 2 + (n(x, y) - .5) * .3
-        for y in range(104):
-            for x in range(176):
-                e = d(x, y)
-                if e < 1:
-                    s = .5 * math.sin(x / 9 + y / 3 + k * math.pi / 2) + .5 * math.sin(y / 2.4 - x / 21 - k * math.pi / 2)
-                    im.putpixel((x, y), LINHA if e > .965 else agua[0] if e > .84 or d(x, y - 7) > 1 else agua[3] if s > .86 and e < .7 else agua[2] if s > .5 and e < .76 else agua[1])
-        r = random.Random(92)
-        for a in range(0, 360, 9):
-            t = math.radians(a); f = next((q / 100 for q in range(130, 60, -1) if d(88 + 78 * q / 100 * math.cos(t), 52 + 42 * q / 100 * math.sin(t)) < 1), 1)
-            q = tom(limpar(CASA.crop(r.choice(pedras))), r.choice((.95, 1.08))); x, y = int(88 + 78 * f * math.cos(t) - q.width / 2), int(52 + 42 * f * math.sin(t) - q.height / 2)
-            if r.random() < .86:
-                x, y = max(1, min(174 - q.width, x)), max(1, min(102 - q.height, y)); b.ret(im, x - 1, y - 1, q.width + 2, q.height + 2, LINHA); im.paste(q, (x, y))
-        for x, y, w in ((58, 40, 11), (70, 48, 8), (112, 64, 12), (104, 32, 9)):                 # vitórias-régias
-            for j in range(w // 2):
-                l = round(w / 2 * math.sqrt(max(0, 1 - ((j - w / 4 + .5) / (w / 4)) ** 2))); b.ret(im, x - l, y + j, 2 * l, 1, c("#4d8a3c" if j < w // 4 else "#2f6a40"))
-            b.ret(im, x, y, 2, 2, agua[1])
-        b.ret(im, 57, 37, 4, 3, c("#d98a8a")); b.ret(im, 58, 36, 2, 2, c("#efe3c2")); o.paste(im, (k * 176, 0))
-    return o
-
-
 def fumaca():
     """Oito quadros de fumaça de chaminé, em bolas de borda dura. 32x56 cada."""
     o = tela(32 * 8, 56); cores = [(226, 222, 214), (198, 196, 196), (168, 168, 176)]
@@ -459,7 +432,7 @@ def galinhas():
 PREDIOS = {**v.PREDIOS, "estalagem": estalagem, "sobrado": sobrado, "casa_pedra": casa_pedra, "chale": chale, "chale2": chale2, "chale_alto": chale_alto, "casa_l": casa_l, "cabana": cabana, "celeiro": celeiro, "moinho": moinho, "carpintaria": carpintaria}
 OBJETOS = {**v.OBJETOS, "toras": toras, "feno": feno, "carroca": carroca, "varal": varal, "balanco": balanco, "quadro": quadro, "espantalho": espantalho,
            "plantio1": lambda: plantio("planta_cenoura", 1), "plantio2": lambda: plantio("planta_couve", 2)}
-ANIMADOS = {"pas": (pas, 144), "lago": (lago, 176), "fumaca": (fumaca, 32), "galinhas": (galinhas, 16)}
+ANIMADOS = {"pas": (pas, 144), "fumaca": (fumaca, 32), "galinhas": (galinhas, 16)}
 # largura da parede, porta e janela (distância ao centro; sem porta = None) e boca da chaminé (centro, altura acima da base da imagem)
 DADOS = {"biblioteca": (214, 0, -71, None), "loja": (182, 3, -55, None), "ferraria": (188, 4, -56, (55, 199)), "clinica": (186, 1, -57, (-63, 197)), "moradia1": (168, -26, 50, (45, 189)), "moradia2": (164, 28, -50, (-58, 191)),
          "estalagem": (270, 1, -95, (86, 255)), "sobrado": (150, 0, -49, (43, 281)), "casa_pedra": (150, 0, -44, (51, 174)), "chale": (132, 27, -31, None), "chale2": (180, 5, -55, None), "chale_alto": (126, -22, 32, None), "casa_l": (196, 20, 70, (64, 191)),
@@ -490,6 +463,6 @@ if __name__ == "__main__":
     x = 8
     for n in list(OBJETOS)[8:]:
         im = Image.open(f"{pasta}/{n}.png"); s.alpha_composite(im, (x, 610 - im.height)); x += im.width + 12
-    s.alpha_composite(Image.open(f"{pasta}/lago.png").crop((0, 0, 352, 104)), (8, 630)); s.alpha_composite(Image.open(f"{pasta}/galinhas.png"), (380, 640)); s.alpha_composite(Image.open(f"{pasta}/fumaca.png"), (450, 640))
+    s.alpha_composite(Image.open(f"{pasta}/galinhas.png"), (380, 640)); s.alpha_composite(Image.open(f"{pasta}/fumaca.png"), (450, 640))
     s.alpha_composite(Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA").crop((0, 0, 80, 80)), (740, 640))
     s.resize((2120, 1600), 0).convert("RGB").save(sys.argv[1])

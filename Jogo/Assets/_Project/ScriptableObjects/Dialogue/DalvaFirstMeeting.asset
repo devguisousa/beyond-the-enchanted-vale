@@ -23,3 +23,9 @@ MonoBehaviour:
   - "E a sua irm\xE3... n\xE3o deixe a menina na estrada depois que escurece, sim?"
   nextMeetings:
   - "Sente um pouco. O po\xE7o n\xE3o sai do lugar, e eu tamb\xE9m n\xE3o."
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "Olhe a luz, como j\xE1 baixou. V\xE1 ficar perto da sua irm\xE3."

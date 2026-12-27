@@ -22,3 +22,9 @@ MonoBehaviour:
     de porta bem fechada."
   nextMeetings:
   - "O forno est\xE1 quente. Volte quando tiver alguma coisa para eu bater."
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "Terminei por hoje. Agora \xE9 passar a tranca. Voc\xEA devia fazer o mesmo."

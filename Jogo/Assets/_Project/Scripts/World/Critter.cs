@@ -9,6 +9,7 @@ namespace EnchantedVale.World
         [Tooltip("Parado, passo e ciscando. O desenho olha para a esquerda.")]
         [SerializeField] Sprite[] frames;
         [SerializeField] Transform player;
+        [SerializeField] GameTime time;
         [SerializeField] float range = 1.4f;
         [SerializeField] float walkSpeed = 0.6f;
         [SerializeField] float runSpeed = 2.4f;
@@ -28,6 +29,9 @@ namespace EnchantedVale.World
 
         void Update()
         {
+            image.enabled = DayLighting.DarknessAt(time.Clock.Hour) < 0.45f; // ao anoitecer, vão dormir
+            if (!image.enabled) return;
+
             Vector2 position = transform.position;
             Vector2 away = position - (Vector2)player.position;
             bool scared = away.sqrMagnitude < fearDistance * fearDistance;

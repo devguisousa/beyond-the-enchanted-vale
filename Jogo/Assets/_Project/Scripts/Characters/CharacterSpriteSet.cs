@@ -16,6 +16,8 @@ namespace EnchantedVale.Characters
         public const int ViewCount = 5;
 
         [SerializeField] Sprite[] frames;
+        [Tooltip("Olhos fechados, um por vista. Opcional.")]
+        [SerializeField] Sprite[] blink = System.Array.Empty<Sprite>();
         [Tooltip("Segundos de cada quadro parado.")]
         [SerializeField] float idleFrameSeconds = 0.27f;
         [Tooltip("Unidades percorridas em um ciclo de caminhada (2 passos).")]
@@ -23,6 +25,8 @@ namespace EnchantedVale.Characters
         [Tooltip("Unidades percorridas em um ciclo de corrida (2 passos).")]
         [SerializeField] float runCycleDistance = 2.05f;
 
+        public bool CanBlink => blink.Length == ViewCount;
+        public Sprite Blink(FacingView view) => blink[(int)view];
         public float IdleFrameSeconds => idleFrameSeconds;
         public float CycleDistance(Gait gait) => gait == Gait.Run ? runCycleDistance : walkCycleDistance;
 
@@ -36,6 +40,7 @@ namespace EnchantedVale.Characters
 
 #if UNITY_EDITOR
         public void SetFrames(Sprite[] value) => frames = value;
+        public void SetBlink(Sprite[] value) => blink = value;
 #endif
     }
 }

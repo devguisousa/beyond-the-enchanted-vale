@@ -13,11 +13,25 @@ namespace EnchantedVale.Characters
         SpriteRenderer spriteRenderer;
         Facing facing = new(FacingView.South, false);
         bool overridden;
+        float nextBlink;
 
         public Gait Gait => cycle.Gait;
         public Facing Facing => facing;
 
-        void Awake() => spriteRenderer = GetComponent<SpriteRenderer>();
+        void Awake()
+        {
+            spriteRenderer = GetComponent<SpriteRenderer>();
+            nextBlink = Time.time + Random.Range(1f, 5f);
+        }
+
+        /// <summary>Parado, pisca de vez em quando.</summary>
+        bool IsBlinking()
+        {
+            const float closed = 0.13f;
+            if (Time.time < nextBlink || !spriteSet.CanBlink) return false;
+            if (Time.time > nextBlink + closed) nextBlink = Time.time + Random.Range(2.2f, 5.5f);
+            return cycle.Gait == Gait.Idle;
+        }
 
         /// <summary>Mostra um quadro de ação por cima da animação normal, até ClearOverride.</summary>
         public void Override(Sprite sprite)
@@ -36,7 +50,7 @@ namespace EnchantedVale.Characters
             facing = Facing.FromVector(look, facing);
             cycle.Advance(velocity.magnitude, deltaTime, spriteSet);
             if (overridden) return;
-            spriteRenderer.sprite = spriteSet.Get(cycle.Gait, facing.View, cycle.Frame);
+            spriteRenderer.sprite = IsBlinking() ? spriteSet.Blink(facing.View) : spriteSet.Get(cycle.Gait, facing.View, cycle.Frame);
             spriteRenderer.flipX = facing.Mirrored;
         }
     }

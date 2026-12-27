@@ -103,7 +103,15 @@ Só personagens adultos elegíveis podem ter romance.
 - Depois do portão: praça com poço, 17 construções, plantações, lago e moinho. Alegre no começo.
 - Moradores na rua: Garrick, Cecília, Dalva, Thorne, Bento, Eleanor e Ambrose, com as falas aprovadas.
 - Pistas discretas: portas bem trancadas, nomes raspados no poço, nome do lugar coberto na placa, balanço sem uso, vestido pequeno no varal, aviso para fechar as janelas depois das oito.
+- Mais onze moradores: Marina, Orvell, Davi, Vessa, Maelis, Edith, Sebastião, Rowan, Lívia, Nyra e Caio. Todos têm casa e horários.
+- As crianças do vilarejo não aparecem na rua, e os adultos dão desculpas. À noite, as ruas ficam desertas.
+- Rio ao norte, com ponte e uma clareira com pedras antigas.
 - Podem entrar novos moradores, desde que sigam o enredo.
+
+### Como as pessoas falam
+- Português falado: "tá", "pra", "né", frases que começam e param no meio.
+- Cada um tem o seu jeito e fala do que está fazendo. Nem toda conversa traz pista.
+- Evitar: frase de efeito no fim, trocadilho em sequência, três frases curtas seguidas, "não é X, é Y" e apresentação do tipo "Nome. Profissão.".
 
 ### Morgana
 - Encontro na estrada desde o começo. Amizade, segredos e magia se abrem no capítulo 4.
@@ -150,9 +158,9 @@ Só personagens adultos elegíveis podem ter romance.
 - NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
 - Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
 - Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
-- Vilarejo depois do portão, com praça, 17 construções por fora, sete moradores que conversam, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
+- Vilarejo depois do portão, com praça, 17 construções por fora, 18 moradores com rotina, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
 - Placas e objetos que podem ser lidos.
 - Árvores e casa ficam transparentes quando o herói passa atrás.
 
 ## 5. Sistemas não implementados
-Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.
+Todos os demais, entre eles: escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.

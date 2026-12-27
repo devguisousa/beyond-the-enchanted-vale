@@ -23,3 +23,9 @@ MonoBehaviour:
     chegava crian\xE7a de fora."
   nextMeetings:
   - "Amanh\xE3 a banca tem novidade. Eu digo isso todo dia, e um dia vai ser verdade."
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "Fechado! Volte amanh\xE3. De dia, de prefer\xEAncia."

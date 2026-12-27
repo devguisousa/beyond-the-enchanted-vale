@@ -71,6 +71,16 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Construção nova: desenhar em `vila_casas.py`, registrar medidas em `DADOS`, posicionar em `vila_mapa.py` e escrever o texto da porta em `VillageText`. Colisão, luz, fumaça e porta saem das medidas.
 - `SpriteLoop` repete quadros (pás, água, fumaça). `Critter` cuida das galinhas.
 
+## Água e plantas
+- Rio e lago são desenhos de oito quadros gerados por `agua.py`, com caixas sólidas exportadas junto do mapa. Todos usam o mesmo passo.
+- `SpriteLoop.wave` atrasa as plantas conforme a posição, para o vento passar em onda.
+- `png/heroi.png` guarda os olhos originais, que servem de guia. `rosto.py` pinta os olhos do jogo na exportação.
+
+## Rotina dos moradores
+- `NpcController` lê os horários (`RoutineBlock`), pede o caminho ao `RoadGraph` e entra em casa. Em saltos de tempo (dormir, carregar), já aparece no lugar certo.
+- Ruas, casas, horários e falas ficam em `ValleyRoadBuilder.Residents.cs`. O teste `TrajetosDosMoradoresEstaoLivres` acusa qualquer trajeto que passe por algo sólido.
+- `DialogueData.timed` guarda falas por horário.
+
 ## Interior da casa
 - Fica na mesma cena do vale, em x = 100. Horta, relógio e NPCs continuam ativos lá fora.
 - `Doorway` leva o herói de um ponto a outro. `CameraFollow` usa a área que contém o herói.

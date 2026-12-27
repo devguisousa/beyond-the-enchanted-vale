@@ -20,3 +20,9 @@ MonoBehaviour:
   - "N\xE3o \xE9 hora do jantar."
   nextMeetings:
   - '"Ainda estamos jantando!"'
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "Voc\xEA bate. Do outro lado, algu\xE9m apaga a luz."

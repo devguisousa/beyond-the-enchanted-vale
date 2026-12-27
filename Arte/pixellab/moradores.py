@@ -12,6 +12,8 @@ from PIL import Image
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
 import heroina as h  # noqa: E402
+import lina  # noqa: E402
+import rosto  # noqa: E402
 
 Q, LINHA = m.Q, h.LINHA
 
@@ -63,15 +65,7 @@ COMERCIANTE = {"cabelo": [(92, 72, 84), (66, 50, 66), (48, 36, 52), (36, 26, 42)
 def garrick(q, d, i, a):
     """Barba cheia e avental de couro."""
     topo, x0, x1 = h.achar_cabeca(q); o = vestir(q, topo, FERREIRO); meio = (x0 + x1 + 1) // 2; tons = FERREIRO["cabelo"]
-    if d < 3:                                                        # barba, acompanhando o rosto
-        cx = meio + (0, 3, 5)[d]; larg = (11, 10, 8)[d]
-        for j in range(7):
-            w = larg - (0, 0, 0, 1, 3, 5, 8)[j]
-            for x in range(cx - w // 2, cx - w // 2 + w):
-                y = topo + 13 + j
-                if j == 0 and abs(x - cx) < 3 or not o.getpixel((min(Q - 1, x), y))[3]:
-                    continue
-                o.putpixel((x, y), tons[1 if (x + j) % 3 == 0 and j < 4 else 2 if j < 5 else 3] + (255,))
+    rosto.barba(o, q, d, [(134, 108, 92), (100, 78, 72), (70, 52, 54), (46, 34, 42)], "cheia")
     if d < 2:                                                        # avental: couro sobre a roupa clara e as calças
         for y in range(topo + 21, topo + 38):
             for x in range(meio - 5 + d * 2, meio + 6 + d):
@@ -113,9 +107,10 @@ def cecilia(q, d, i, a):
     return s
 
 
-def dalva(q, d, i, a):
-    """Cabelo branco, xale cor de areia e vestido azul-petróleo, com os olhos escuros."""
-    o = q.copy(); px = o.load(); bb = q.getbbox(); topo = bb[1]
+def vestida(q, cabelo, xale, vestido, iris=(108, 76, 60)):
+    """Troca as cores da Morgana: cabelo, xale e vestido. Os olhos azuis são só dela."""
+    o = q.copy(); px = o.load(); topo = q.getbbox()[1]
+    tom4 = lambda v, lims, tons: next((k for lim, k in zip(lims, tons) if v > lim), tons[-1]) + (255,)
     for y in range(Q):
         for x in range(Q):
             r, g, b, al = px[x, y]
@@ -123,14 +118,19 @@ def dalva(q, d, i, a):
                 continue
             hh, ss, vv = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255); v = (r + g + b) / 3
             if .68 < hh < .88 and ss > .24 and vv > .16 and y < topo + 30:
-                px[x, y] = ((244, 238, 226) if v > 112 else (214, 206, 200) if v > 86 else (172, 162, 166) if v > 62 else (122, 112, 124) if v > 42 else (78, 70, 86)) + (255,)
+                px[x, y] = tom4(v, (112, 86, 62, 42), cabelo)
             elif .5 < hh < .68 and ss > .35 and y < topo + 18:
-                px[x, y] = (66, 52, 56, 255)
+                px[x, y] = (iris if v > 96 else tuple(int(k * .62) for k in iris)) + (255,)
             elif g > r and g > b and y < topo + 32:
-                px[x, y] = ((214, 180, 136) if v > 78 else (180, 142, 104) if v > 56 else (132, 98, 78) if v > 36 else (84, 60, 56)) + (255,)
+                px[x, y] = tom4(v, (78, 56, 36), xale)
             elif ss < .28 and 26 < v < 92 and y > topo + 15:
-                px[x, y] = ((78, 122, 126) if v > 66 else (56, 94, 104) if v > 50 else (40, 70, 84) if v > 38 else (28, 48, 62)) + (255,)
+                px[x, y] = tom4(v, (66, 50, 38), vestido)
     return o
+
+
+def dalva(q, d, i, a):
+    """Cabelo branco, xale cor de areia e vestido azul-petróleo, com os olhos escuros."""
+    return vestida(q, [(244, 238, 226), (214, 206, 200), (172, 162, 166), (122, 112, 124), (78, 70, 86)], [(214, 180, 136), (180, 142, 104), (132, 98, 78), (84, 60, 56)], [(78, 122, 126), (56, 94, 104), (40, 70, 84), (28, 48, 62)], (104, 138, 118))
 
 
 CARPINTEIRO = {"cabelo": [(236, 200, 120), (206, 160, 84), (164, 118, 64), (116, 78, 52), (76, 50, 42)],
@@ -142,14 +142,6 @@ AGRICULTOR = {"cabelo": [(150, 104, 70), (118, 78, 56), (88, 56, 46), (62, 40, 4
 IDOSO = {"cabelo": [(238, 234, 226), (206, 200, 196), (166, 160, 164), (118, 112, 124), (78, 72, 86)],
          "casaco": [(128, 122, 122), (98, 92, 98), (70, 66, 76), (50, 46, 60), (34, 30, 44)],
          "cachecol": [(126, 72, 72), (100, 54, 60), (74, 40, 50), (54, 28, 42), (36, 20, 32)]}
-
-
-def barba(o, tons, topo, cx, larg, alt):
-    for j in range(alt):
-        w = larg - max(0, round((j - alt * .4) * larg / alt))
-        for x in range(cx - w // 2, cx - w // 2 + w):
-            if (j > 0 or abs(x - cx) > 2) and o.getpixel((min(Q - 1, x), topo + 13 + j))[3]:
-                o.putpixel((x, topo + 13 + j), tons[1 if (x + j) % 3 == 0 else 2 if x > cx + 2 else 1 if j < 3 else 2] + (255,))
 
 
 def thorne(q, d, i, a):
@@ -190,19 +182,23 @@ def bento(q, d, i, a):
 def ambrose(q, d, i, a):
     """Cabelo e barba brancos, casaco cinza."""
     topo, x0, x1 = h.achar_cabeca(q); o = vestir(q, topo, IDOSO); meio = (x0 + x1 + 1) // 2
-    if d < 3:
-        barba(o, IDOSO["cabelo"], topo, meio + (0, 3, 5)[d], (11, 10, 8)[d], 12)
+    rosto.barba(o, q, d, [(244, 240, 232), (208, 202, 202), (160, 152, 164), (112, 104, 122)], "longa")
     return o
 
 
 LOIRO = [(226, 206, 160), (192, 166, 120), (150, 124, 92), (106, 84, 70), (70, 54, 54)]
 MARINHO = [(112, 128, 168), (82, 96, 138), (58, 68, 106), (42, 48, 80), (28, 32, 56)]
 ROSA = [(204, 112, 120), (170, 80, 96), (128, 56, 78), (90, 40, 62), (58, 28, 48)]
+PRETO = [(96, 78, 88), (70, 54, 66), (50, 38, 52), (36, 26, 42), (26, 18, 32)]
+CASTANHO = [(148, 100, 72), (114, 74, 58), (84, 52, 46), (60, 38, 40), (40, 26, 34)]
+GRISALHO = [(186, 176, 172), (150, 140, 142), (114, 104, 112), (80, 72, 84), (52, 46, 60)]
+MORENA = [(222, 160, 118), (196, 130, 94), (158, 98, 76), (116, 70, 60)]
+NEGRA = [(156, 100, 76), (128, 78, 62), (98, 58, 52), (70, 40, 42)]
 
 
-def eleanor(q, d, i, a):
-    """Cabelo comprido castanho-claro, casaco azul-marinho, cachecol rosa-escuro."""
-    topo, x0, x1 = h.achar_cabeca(q); o = q.copy(); px = o.load(); fios = {k: LOIRO[n] for n, k in enumerate(h.FIO)}
+def comprido(q, topo, cabelo, casaco, cachecol):
+    """Troca as cores da protagonista: cabelo comprido, casaco e cachecol."""
+    o = q.copy(); px = o.load(); fios = {k: cabelo[n] for n, k in enumerate(h.FIO)}
     for y in range(Q):
         for x in range(Q):
             r, g, b, al = px[x, y]
@@ -212,15 +208,142 @@ def eleanor(q, d, i, a):
             if (r, g, b) in fios:
                 px[x, y] = fios[(r, g, b)] + (255,)
             elif y < topo + 9 and r > g * 1.2 and r - b > 26 and not (r > 235 and g > 185) or y < topo + 15 and r > g * 1.45 and r - b > 40 and not (r > 215 and g > 140):
-                px[x, y] = rampa(v * 1.05, LOIRO)
+                px[x, y] = rampa(v * 1.05, cabelo)
             elif g > r * 1.25 and b > r * 1.2:
-                px[x, y] = rampa(v * 1.1, ROSA)
+                px[x, y] = rampa(v * 1.1, cachecol)
             elif y > topo + 14 and r > g * 1.35 and b > g * 1.05:
-                px[x, y] = rampa(v * 1.15, MARINHO)
+                px[x, y] = rampa(v * 1.15, casaco)
     return o
 
 
-QUEM = {"garrick": ("heroi", garrick), "cecilia": ("heroi", cecilia), "dalva": ("morgana", dalva), "thorne": ("heroi", thorne), "bento": ("heroi", bento), "ambrose": ("heroi", ambrose), "eleanor": ("heroina", eleanor)}
+def pele(antes, o, topo, tons):
+    """Tom de pele: rosto e mãos, reconhecidos na cor original."""
+    for y in range(topo + 7, Q):
+        if y > topo + 40:
+            continue
+        for x in range(Q):
+            r, g, b, al = antes.getpixel((x, y))
+            peito = topo + 19 < y and 27 < x - min(antes.getbbox()[0], 27) and abs(x - (antes.getbbox()[0] + antes.getbbox()[2]) // 2) < 6
+            if al and not peito and r > 150 and 1.06 < r / max(1, g) < 1.95 and 22 < r - b < 140 and g > b - 4 and o.getpixel((x, y)) == (r, g, b, al):
+                o.putpixel((x, y), tons[0 if g > 176 else 1 if g > 146 else 2 if g > 118 else 3] + (255,))
+    return o
+
+
+def eleanor(q, d, i, a):
+    """Cabelo comprido castanho-claro, casaco azul-marinho e cachecol rosa-escuro."""
+    return comprido(q, h.achar_cabeca(q)[0], LOIRO, MARINHO, ROSA)
+
+
+JOVEM = (38, 44, 50, 56)                                             # fileiras retiradas: 45 px de altura
+
+
+def rampas(claro):
+    """Cinco tons a partir do mais claro, puxando para o roxo na sombra, como nos originais."""
+    r, g, b = claro
+    return [claro] + [(int(r * f + 6 * (1 - f)), int(g * f * (.92 + .08 * f)), int(b * f + 26 * (1 - f))) for f in (.78, .57, .40, .26)]
+
+
+def pessoa(cabelo, casaco, cachecol, longo=False, tom=None, jovem=False, detalhe=None, barba=None):
+    """Monta a receita de um morador a partir das cores."""
+    casaco, cachecol = rampas(casaco), rampas(cachecol)
+
+    def f(q, d, i, a):
+        topo, x0, x1 = h.achar_cabeca(q); meio = (x0 + x1 + 1) // 2
+        o = comprido(q, topo, cabelo, casaco, cachecol) if longo else vestir(q, topo, {"cabelo": cabelo, "casaco": casaco, "cachecol": cachecol})
+        if tom:
+            o = pele(q, o, topo, tom)
+        if barba:
+            rosto.barba(o, q, d, barba, "curta")
+        if detalhe:
+            detalhe(o, d, topo, x0, x1, meio)
+        return lina.encurtar(o, meio, JOVEM) if jovem else o
+    return f
+
+
+def coque(tons, fita):
+    def f(o, d, topo, x0, x1, meio):
+        cx, cy = ((meio, topo - 1), (meio - 4, topo), (x0, topo + 4), (meio - 2, topo + 3), (meio, topo + 4))[d]
+        for y in range(-5, 6):
+            for x in range(-5, 6):
+                k = x * x + y * y * 1.15; p = (cx + x, cy + y)
+                if k < 22 and (d > 1 or not o.getpixel(p)[3] or o.getpixel(p)[:3] == LINHA[:3] and y < 2):
+                    o.putpixel(p, LINHA if k > 14 else (tons[0 if x + y < -3 else 1 if x + y < 1 else 2] + (255,)))
+    return f
+
+
+def avental(o, d, topo, x0, x1, meio):
+    """Avental branco da médica."""
+    if d < 2:
+        for y in range(topo + 22, topo + 41):
+            for x in range(meio - 5 + d * 2, meio + 6 + d):
+                p = o.getpixel((x, y))
+                if p[3] and sum(p[:3]) > 90:
+                    o.putpixel((x, y), ((236, 230, 216) if abs(x - meio - d) < 4 else (196, 188, 182) if y != topo + 29 else (120, 104, 108)) + (255,))
+
+
+def boina(o, d, topo, x0, x1, meio):
+    """Boina e bigode branco."""
+    P = [(134, 112, 92), (104, 84, 74), (76, 60, 58)]; cy = topo + 4; lado = (0, 2, 3, 1, 0)[d]
+    for y in range(-5, 5):
+        for x in range(-12, 13):
+            e = (x / 9.6) ** 2 + (y / 4.6) ** 2; aba = d < 3 and y in (3, 4) and -7 + lado * 2 < x < 7 + lado * 2
+            if e < 1 or aba:
+                o.putpixel((meio + x, cy + y), LINHA if e > .84 and not aba or y == 4 else (P[0 if x < -3 and y < 0 else 2 if y > 1 or x > 6 else 1] + (255,)))
+    if d < 3:
+        cx = meio + (0, 3, 6)[d]
+        for x in range(-4, 5 if d < 2 else 2):
+            for k in range(2):
+                if abs(x) > k * 2 - 1 and sum(o.getpixel((cx + x, topo + 14 + k))[:3]) > 120 and o.getpixel((cx + x + (1 if d else 0), topo + 14 + k))[3]:
+                    o.putpixel((cx + x, topo + 14 + k), IDOSO["cabelo"][1 if k else 0] + (255,))
+
+
+def faixa(cor):
+    """Faixa na testa, com ponta para trás."""
+    def f(o, d, topo, x0, x1, meio):
+        for x in range(x0 - 1, x1 + 2):
+            for k in range(2):
+                p = o.getpixel((x, topo + 6 + k))
+                if p[3] and sum(p[:3]) > 110:
+                    o.putpixel((x, topo + 6 + k), (cor if k == 0 else tuple(int(v * .7) for v in cor)) + (255,))
+    return f
+
+
+def maelis(q, d, i, a):
+    """Avó doce: coque grisalho, vestido rosa-queimado e xale creme."""
+    tons = [(232, 222, 214), (200, 188, 186), (160, 148, 154), (116, 104, 116), (76, 66, 82)]
+    return vestida(q, tons, [(240, 224, 190), (212, 190, 154), (166, 140, 116), (106, 84, 78)], [(168, 96, 104), (136, 72, 86), (100, 52, 70), (66, 36, 54)])
+
+
+def edith(q, d, i, a):
+    """Cabelo grisalho-escuro, vestido marrom-oliva e xale vinho."""
+    return vestida(q, GRISALHO, [(140, 66, 74), (110, 50, 62), (78, 36, 50), (50, 26, 40)], [(120, 112, 84), (94, 86, 68), (68, 62, 54), (46, 42, 42)])
+
+
+NOVOS = {
+    "marina": ("heroina", pessoa(CASTANHO, (150, 178, 166), (108, 156, 118), True, MORENA, detalhe=avental)),
+    "orvell": ("heroi", pessoa(GRISALHO, (122, 146, 92), (190, 154, 92), barba=[(196, 186, 180), (160, 150, 150), (122, 112, 118), (84, 76, 88)])),
+    "davi": ("heroi", pessoa(PRETO, (206, 162, 100), (86, 128, 158), False, NEGRA, barba=[(84, 60, 64), (62, 44, 52), (46, 32, 44), (32, 22, 36)])),
+    "vessa": ("heroina", pessoa([(176, 84, 80), (140, 60, 64), (104, 44, 54), (72, 32, 44), (46, 22, 34)], (104, 112, 132), (224, 178, 92), True, detalhe=faixa((226, 190, 112)))),
+    "maelis": ("morgana", maelis),
+    "edith": ("morgana", edith),
+    "sebastiao": ("heroi", pessoa(IDOSO["cabelo"], (150, 122, 98), (160, 88, 76), False, MORENA, detalhe=boina)),
+    "rowan": ("heroi", pessoa(PRETO, (112, 104, 120), (196, 74, 66), jovem=True)),
+    "livia": ("heroina", pessoa([(126, 84, 66), (98, 62, 54), (72, 46, 46), (52, 34, 40), (36, 24, 32)], (150, 156, 96), (228, 148, 86), True, jovem=True)),
+    "nyra": ("heroina", pessoa(PRETO, (222, 150, 74), (94, 176, 172), True, NEGRA, True, faixa((94, 176, 172)))),
+    "caio": ("heroi", pessoa(CASTANHO, (106, 158, 118), (236, 196, 96), False, MORENA, True)),
+}
+
+
+QUEM = {"garrick": ("heroi", garrick), "cecilia": ("heroi", cecilia), "dalva": ("morgana", dalva), "thorne": ("heroi", thorne), "bento": ("heroi", bento), "ambrose": ("heroi", ambrose), "eleanor": ("heroina", eleanor), **NOVOS}
+
+
+IRIS = {"garrick": (122, 82, 50), "cecilia": (92, 132, 74), "thorne": (74, 124, 170), "bento": (120, 84, 48), "ambrose": (104, 132, 156), "eleanor": (84, 118, 160), "marina": (96, 60, 40),
+        "orvell": (104, 128, 72), "davi": (92, 56, 38), "vessa": (74, 146, 128), "sebastiao": (108, 72, 48), "rowan": (112, 108, 132), "livia": (128, 88, 48), "nyra": (98, 60, 38), "caio": (110, 122, 62)}
+
+
+def altura(nome):
+    """Quanto a cabeça desce nos adolescentes."""
+    return len(JOVEM) if nome in ("rowan", "livia", "nyra", "caio") else 0
 
 
 def folha(nome):
@@ -229,8 +352,17 @@ def folha(nome):
     im = Image.open(f"{m.SAIDA}/{fonte}.png").convert("RGBA"); o = Image.new("RGBA", (Q * 8, Q * 10), (0, 0, 0, 0))
     for l in range(10):
         for i in range(8):
-            c = (i * Q, l * Q, i * Q + Q, l * Q + Q); o.paste(f(im.crop(c), l % 5, i, l // 5), c[:2])
+            c = (i * Q, l * Q, i * Q + Q, l * Q + Q); q = im.crop(c); s = f(q, l % 5, i, l // 5)
+            if nome in IRIS:
+                s = rosto.pintar_olhos(s, rosto.achar_olhos(q, l % 5), q, IRIS[nome], altura(nome))
+            o.paste(s, c[:2])
     return o
+
+
+def piscar(nome):
+    """Quadros de olhos fechados. As que vêm da Morgana têm olhos próprios e não piscam."""
+    fonte, _ = QUEM[nome]
+    return rosto.piscar(folha(nome), Image.open(f"{m.SAIDA}/{fonte}.png").convert("RGBA"), altura(nome)) if nome in IRIS else None
 
 
 if __name__ == "__main__":

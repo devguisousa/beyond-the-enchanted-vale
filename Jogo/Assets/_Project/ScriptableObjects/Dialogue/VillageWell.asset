@@ -20,3 +20,9 @@ MonoBehaviour:
   - "H\xE1 nomes riscados na pedra. Alguns foram raspados com cuidado."
   nextMeetings:
   - "A \xE1gua \xE9 limpa e gelada. As flores s\xE3o de hoje."
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "N\xE3o d\xE1 para ver a \xE1gua. D\xE1 para ouvir."

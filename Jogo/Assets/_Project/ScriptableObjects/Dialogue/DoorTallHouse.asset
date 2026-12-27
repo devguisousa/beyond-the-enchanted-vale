@@ -19,3 +19,9 @@ MonoBehaviour:
   - "Voc\xEA bate. No andar de cima, uma cortina se fecha devagar."
   nextMeetings:
   - "Ningu\xE9m atende."
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "Voc\xEA bate. Algu\xE9m arrasta um m\xF3vel para perto da porta."

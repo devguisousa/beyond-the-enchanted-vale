@@ -19,3 +19,9 @@ MonoBehaviour:
   - "Fechada. A Cec\xEDlia est\xE1 atendendo na banca da pra\xE7a."
   nextMeetings:
   - "Fechada. A Cec\xEDlia est\xE1 atendendo na banca da pra\xE7a."
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "\"Volte de manh\xE3\", diz uma voz, bem baixo. \"Por favor.\""

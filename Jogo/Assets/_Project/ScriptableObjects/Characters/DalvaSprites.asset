@@ -93,6 +93,7 @@ MonoBehaviour:
   - {fileID: -655922395, guid: 2efd610eab141aa11bc0d6a22b4ef011, type: 3}
   - {fileID: -1773353845, guid: 2efd610eab141aa11bc0d6a22b4ef011, type: 3}
   - {fileID: 1828831546, guid: 2efd610eab141aa11bc0d6a22b4ef011, type: 3}
+  blink: []
   idleFrameSeconds: 0.27
   walkCycleDistance: 1.06
   runCycleDistance: 1.06

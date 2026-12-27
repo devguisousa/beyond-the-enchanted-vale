@@ -11,6 +11,7 @@ from PIL import Image
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
 import pecas  # noqa: E402
+import vegetacao  # noqa: E402
 
 COLUNAS, LINHAS, T = 60, 34, 32
 CASA = (12.0, 19.0)                       # centro x e base y da casa
@@ -103,7 +104,13 @@ def objetos():
 
 
 def cena():
-    return {"linhas": tiles(), "objetos": sorted(objetos(), key=lambda p: p[2])}
+    o = vegetacao.variar(objetos(), 11)
+    fixos = [(x, y, {"casa": 3.6, "portao": 2.6, "canteiro": .8, "cerca": 2.0, "muro": 1.9}.get(n, .7)) for n, x, y in o if not n.startswith(("arvore", "arbusto", "flores", "pedra"))]
+
+    def pode(x, y):
+        return dist_caminho((x, y)) > .22 and all(abs(x - a) > c + .2 or not -.5 < b - y + .4 < (6.8 if c > 3 else 1.1) for a, b, c in fixos)
+    o += vegetacao.semear(230, COLUNAS, LINHAS, pode, 12)
+    return {"linhas": tiles(), "objetos": sorted(o, key=lambda p: p[2])}
 
 
 def previa(c, arq):
@@ -118,7 +125,7 @@ def previa(c, arq):
         for x in range(0, im.width, man.width):
             t = Image.new("RGBA", im.size, (0, 0, 0, 0)); t.paste(man, (x, y)); im = Image.alpha_composite(im, t)
     for n, x, y in sorted(c["objetos"], key=lambda o: (0 if o[0].startswith("flores") or o[0] == "canteiro" else 1, o[2])):
-        p = Image.open(f"{m.SAIDA}/{'horta/canteiro_seco' if n == 'canteiro' else n.replace('_fechado', '')}.png").convert("RGBA")
+        p = Image.open(vegetacao.arte("horta/canteiro_seco" if n == "canteiro" else n.replace("_fechado", ""))).convert("RGBA")
         im.paste(p, (round(x * T - p.width / 2), round(y * T - p.height)), p)
     im.convert("RGB").save(arq)
 

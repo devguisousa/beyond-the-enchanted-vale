@@ -25,10 +25,11 @@ namespace EnchantedVale.Dialogue
         {
             IsOpen = true;
             player.Lock(Position);
-            box.Open(dialogue, player.Story.Has(dialogue.Id), player, Position, () =>
+            bool isMeeting = false;
+            isMeeting = box.Open(dialogue, player.Story.Has(dialogue.Id), player, Position, () =>
             {
                 IsOpen = false;
-                player.Story.Add(dialogue.Id);
+                if (isMeeting) player.Story.Add(dialogue.Id);
                 player.Unlock();
             });
         }

@@ -19,3 +19,9 @@ MonoBehaviour:
   - "H\xE1 um ramo de ervas pregado sobre a porta. Algu\xE9m o troca todo dia."
   nextMeetings:
   - "Ningu\xE9m atende."
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "Voc\xEA bate. Do outro lado, algu\xE9m apaga a luz."

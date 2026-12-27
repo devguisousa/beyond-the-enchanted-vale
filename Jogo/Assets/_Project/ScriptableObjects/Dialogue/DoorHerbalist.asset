@@ -19,3 +19,9 @@ MonoBehaviour:
   - "Cheira a hortel\xE3 e a terra molhada. Um bilhete diz: \"Fui colher. Orvell.\""
   nextMeetings:
   - O bilhete continua na porta.
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "Ningu\xE9m responde, mas h\xE1 uma respira\xE7\xE3o do outro lado da madeira."

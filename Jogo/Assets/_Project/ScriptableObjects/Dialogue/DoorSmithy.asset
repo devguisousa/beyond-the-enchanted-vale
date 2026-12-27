@@ -19,3 +19,9 @@ MonoBehaviour:
   - "Est\xE1 quente at\xE9 do lado de fora. O Garrick trabalha ao lado, na bigorna."
   nextMeetings:
   - "Est\xE1 quente at\xE9 do lado de fora."
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "Voc\xEA bate. Algu\xE9m arrasta um m\xF3vel para perto da porta."
