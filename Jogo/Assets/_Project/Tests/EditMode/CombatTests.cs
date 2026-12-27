@@ -18,7 +18,7 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(10f, vitals.Energy, "ainda está recuperando o fôlego");
             vitals.Tick(0.4f);
             vitals.Tick(10f);
-            Assert.AreEqual(Vitals.MaxEnergy, vitals.Energy);
+            Assert.AreEqual(vitals.MaxEnergy, vitals.Energy);
         }
 
         [TestCase(false, true, 0.1f, false, 100f, GuardResult.None)]

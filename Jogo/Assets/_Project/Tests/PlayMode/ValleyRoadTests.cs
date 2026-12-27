@@ -215,7 +215,7 @@ namespace EnchantedVale.Tests
             yield return Approach(slime, 0.9f);
             yield return Tap(Key.J);
             Assert.IsTrue(combat.IsSwinging);
-            Assert.Less(combat.Vitals.Energy, Vitals.MaxEnergy);
+            Assert.Less(combat.Vitals.Energy, combat.Vitals.MaxEnergy);
             float limit = Time.time + 1f;
             while (slime.Health >= full && Time.time < limit) yield return null;
             Assert.Less(slime.Health, full, "o golpe deveria acertar");
@@ -242,8 +242,8 @@ namespace EnchantedVale.Tests
             Assert.IsFalse(fungus.IsAsleep, "com alguém perto, acorda");
             var combat = player.GetComponent<HeroCombat>();
             float limit = Time.time + 6f;
-            while (combat.Vitals.Health >= Vitals.MaxHealth && Time.time < limit) yield return null;
-            Assert.Less(combat.Vitals.Health, Vitals.MaxHealth, "os esporos deveriam acertar quem fica parado");
+            while (combat.Vitals.Health >= combat.Vitals.MaxHealth && Time.time < limit) yield return null;
+            Assert.Less(combat.Vitals.Health, combat.Vitals.MaxHealth, "os esporos deveriam acertar quem fica parado");
         }
 
         [UnityTest]
@@ -257,11 +257,11 @@ namespace EnchantedVale.Tests
             yield return null;
             Assert.IsTrue(combat.IsGuarding);
             Assert.Greater(combat.TakeHit(20f, front, heavy: false), 0f, "no momento certo, o inimigo fica aberto");
-            Assert.AreEqual(Vitals.MaxHealth, combat.Vitals.Health);
+            Assert.AreEqual(combat.Vitals.MaxHealth, combat.Vitals.Health);
             Assert.IsTrue(combat.CanCounter);
             yield return new WaitForSeconds(0.5f);
             Assert.AreEqual(0f, combat.TakeHit(20f, front, heavy: false));
-            Assert.AreEqual(Vitals.MaxHealth - 5f, combat.Vitals.Health, 0.01f, "segurar o escudo só reduz");
+            Assert.AreEqual(combat.Vitals.MaxHealth - 5f, combat.Vitals.Health, 0.01f, "segurar o escudo só reduz");
             Hold();
             yield return new WaitForSeconds(0.4f);
 
@@ -274,7 +274,7 @@ namespace EnchantedVale.Tests
             yield return null;
             Assert.IsTrue(combat.IsSafe);
             combat.TakeHit(50f, front, heavy: true);
-            Assert.AreEqual(Vitals.MaxHealth - 5f, combat.Vitals.Health, 0.01f, "durante a esquiva, nada acerta");
+            Assert.AreEqual(combat.Vitals.MaxHealth - 5f, combat.Vitals.Health, 0.01f, "durante a esquiva, nada acerta");
             yield return new WaitForSeconds(0.3f);
             Hold();
             Assert.Greater(player.transform.position.x - x, 1.2f);
@@ -356,6 +356,7 @@ namespace EnchantedVale.Tests
         [UnityTest]
         public IEnumerator CriaturasGrandesAtacam()
         {
+            player.Growth.Load(15, 0, null);
             yield return EnterRuin();
             var combat = player.GetComponent<HeroCombat>();
             Assert.IsTrue(Enemy.Alive.OfType<Brute>().Any(b => b.IsDisguised), "o enraizado finge ser árvore");
@@ -366,8 +367,8 @@ namespace EnchantedVale.Tests
                 yield return new WaitForSeconds(1f);
                 yield return Approach(enemy, 1.6f);
                 float limit = Time.time + 9f;
-                while (combat.Vitals.Health >= Vitals.MaxHealth && Time.time < limit) yield return null;
-                Assert.Less(combat.Vitals.Health, Vitals.MaxHealth, kind.Name + " deveria acertar quem fica parado");
+                while (combat.Vitals.Health >= combat.Vitals.MaxHealth && Time.time < limit) yield return null;
+                Assert.Less(combat.Vitals.Health, combat.Vitals.MaxHealth, kind.Name + " deveria acertar quem fica parado");
             }
         }
 
@@ -405,12 +406,13 @@ namespace EnchantedVale.Tests
             yield return WaitUntilFree();
             Assert.AreEqual(day + 1, clock.Day);
             Assert.Less(player.transform.position.x, 130f, "deveria acordar em casa");
-            Assert.AreEqual(Vitals.MaxHealth, combat.Vitals.Health);
+            Assert.AreEqual(combat.Vitals.MaxHealth, combat.Vitals.Health);
         }
 
         [UnityTest]
         public IEnumerator CadaArmaTemGolpeEEspecial()
         {
+            player.Growth.Load(15, 0, null);
             yield return EnterRuin();
             var combat = player.GetComponent<HeroCombat>();
             foreach (var id in new[] { "old_sword", "twin_daggers", "hunting_spear", "war_hammer", "yew_bow", "iron_crossbow", "throwing_knives" })
@@ -421,6 +423,8 @@ namespace EnchantedVale.Tests
                 {
                     combat.Vitals.Restore();
                     yield return Approach(troll, 1.5f);
+                    // o troll pode empurrar o herói bem na hora
+                    for (float wait = Time.time + 2f; !combat.IsFree && Time.time < wait;) yield return null;
                     float health = troll.Health;
                     if (special) combat.Special.Add(SpecialGauge.Max);
                     yield return Tap(special ? Key.R : Key.J);
@@ -436,6 +440,35 @@ namespace EnchantedVale.Tests
                     Assert.IsFalse(troll.IsDead, "sair da gruta traz as criaturas de volta");
                 }
             }
+        }
+
+        [UnityTest]
+        public IEnumerator VencerDaExperienciaENivel()
+        {
+            yield return EnterCave();
+            var combat = player.GetComponent<HeroCombat>();
+            float weak = combat.Vitals.MaxHealth;
+            Assert.AreEqual(1, player.Growth.Level);
+            var slime = Enemy.Alive.First(e => e is Slime);
+            slime.TakeHit(999f, Vector2.zero);
+            Assert.Greater(player.Growth.Experience, 0, "vencer ensina");
+            combat.Vitals.Hurt(20f);
+            player.Growth.Gain(player.Growth.Needed);
+            Assert.AreEqual(2, player.Growth.Level);
+            Assert.Greater(combat.Vitals.MaxHealth, weak);
+            Assert.AreEqual(combat.Vitals.MaxHealth, combat.Vitals.Health, "subir de nível recupera tudo");
+
+            HoldItem("old_sword");
+            float edge = combat.Edge;
+            yield return Tap(Key.Tab);
+            var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
+            Press(hud, "tab-hero");
+            Press(hud, "talent-FirmHand");
+            Press(hud, "talent-learn");
+            Assert.AreEqual(0, player.Growth.Points);
+            Assert.Greater(combat.Edge, edge, "o talento deixa o golpe mais forte");
+            yield return Tap(Key.Tab);
+            Assert.IsTrue(player.CanAct);
         }
 
         [UnityTest]
@@ -480,7 +513,7 @@ namespace EnchantedVale.Tests
             var carrot = Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "carrot");
             player.Inventory.Items.Add(carrot, 2);
             HoldItem("carrot");
-            combat.Vitals.Hurt(50f);
+            combat.Vitals.Hurt(28f);
             yield return Tap(Key.F);
             Assert.IsTrue(combat.IsEating);
             Assert.IsNotNull(GameObject.Find("Food"));
@@ -1465,6 +1498,8 @@ namespace EnchantedVale.Tests
             yield return SetHour(10f);
             yield return PlaceInVillage(36f, 7.2f);
             yield return Shot(folder, "gruta_entrada");
+            player.Growth.Load(12, 260, new[] { 2, 1, 1, 0, 1, 0, 0, 0, 2 });
+            player.GetComponent<HeroCombat>().Vitals.Restore();
             HoldItem("old_sword");
             foreach (var (place, x, y) in new[] { ("gruta_centro", 548f, 500f), ("gruta_fungos", 214f, 470f), ("gruta_slimes", 850f, 500f), ("gruta_bau", 548f, 200f) })
             {
@@ -1557,6 +1592,11 @@ namespace EnchantedVale.Tests
             }
             yield return EnterCave();
             fighter.Vitals.Restore();
+            HoldItem("old_sword");
+            player.Growth.Gain(player.Growth.Needed);
+            yield return new WaitForSeconds(0.42f);
+            yield return Shot(folder, "subiu_de_nivel");
+            yield return new WaitForSeconds(1f);
             fighter.Vitals.Hurt(50f);
             player.Inventory.Items.Add(Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "pumpkin"), 1);
             HoldItem("pumpkin");
@@ -1632,6 +1672,9 @@ namespace EnchantedVale.Tests
                 yield return FinishTalking();
             }
             yield return Tap(Key.Tab);
+            Press(UnityEngine.Object.FindFirstObjectByType<Hud>(), "tab-hero");
+            Press(UnityEngine.Object.FindFirstObjectByType<Hud>(), "talent-KeenEye");
+            yield return Shot(folder, "talentos");
             Press(UnityEngine.Object.FindFirstObjectByType<Hud>(), "tab-people");
             yield return Shot(folder, "pessoas");
             yield return Tap(Key.Tab);
