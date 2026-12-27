@@ -13,7 +13,6 @@ import montar as m  # noqa: E402
 import acoes  # noqa: E402
 import combate as co  # noqa: E402
 import horta  # noqa: E402
-import magia  # noqa: E402
 import objetos_vila as ov  # noqa: E402
 
 b, c = m.base, m.base.c
@@ -171,26 +170,6 @@ def besta(t, x, y, ang, armada=True):
             b.ponto(t, x + dx * (3 + i / 2), y + dy * (3 + i / 2), co.ACO[0 if i > 21 else 2])
 
 
-# capa em três tons, letras e runas
-GRIMORIOS = {"fogo": ("#b0443a", "#7a2434", "#46162a", "#ea4630", "#ffcf74"), "agua": ("#4a86b8", "#285488", "#16305c", "#1f7fd0", "#8fe8ff")}
-
-
-def livro(t, x, y, aberto=1.0, i=0, cor="fogo"):
-    """Grimório que flutua aberto, com runas saindo das páginas."""
-    CAPA, FOLHA = [c(k) for k in GRIMORIOS[cor]], [c(k) for k in ("#f4e8cc", "#d6c4a0", "#a8926e")]; w = int(3 + 7 * aberto)
-    for s in (-1, 1):
-        for k in range(w):
-            alt = 11; y0 = y - k * .35 * aberto + (0 if k < w - 1 else 1)
-            for j in range(alt):
-                b.ponto(t, x + s * (k + .5), y0 + j - 5, CAPA[1 if s < 0 else 2] if j == alt - 1 or k == w - 1 else FOLHA[0 if s < 0 else 1])
-            if k % 3 == 1:
-                for j in range(2, alt - 3, 2):
-                    b.ponto(t, x + s * (k + .5), y0 + j - 5, CAPA[3])
-    if aberto > .8:
-        for k in range(3):
-            f = ((i + k * 2.7) % 8) / 8; magia.runa(t, k + i // 3, int(x + math.sin(k * 2.2 + f * 3) * 8), int(y - 9 - f * 17), CAPA[4 if f < .5 else 3])
-
-
 # ------------------------------------------------------------------ golpes com a arma na mão
 def lamina(arma, frente, sent, i, tipo, dupla=None):
     """Um quadro de golpe. tipo[i]: ângulo, alcance, avanço, inclinação, agachar, salto, giro do tronco e passo."""
@@ -250,6 +229,7 @@ def mirar(qual, frente, sent, i):
 
 def cajado(frente, sent, i, tipo):
     """tipo 0 lança; 1 canaliza, flutuando; 2 é o especial, com o cajado no alto."""
+    import feiticos
     r = math.radians(frente); cx, sy = math.cos(r), math.sin(r)
     if tipo == 0:
         giro, alc, av, incl, ag, tor, passo, luz, rec = ((-50, 9, 0, 0, 1, 0, 0, 0, 0), (-96, 11, -4, -5, 3, -1, 2, 1, 0), (-110, 12, -5, -6, 4, -1, 2, 1, 0), (-30, 14, 3, 3, 2, 0, 1, 1, 4), (0, 16, 8, 7, 4, 0, 1, 1, 6), (4, 15, 8, 6, 4, 0, 1, 1, 6), (12, 12, 4, 3, 2, 0, 1, 0, 4), (30, 9, 0, 0, 0, 0, 0, 0, 0))[i]; ang = frente + giro * sent; pulo = 0
@@ -257,21 +237,16 @@ def cajado(frente, sent, i, tipo):
         s = math.sin(i / 8 * 2 * math.pi); ang, alc, av, incl, ag, tor, passo, luz, rec = -90 + 5 * s, 12, 0, 0, 0, 0, 0, 1, 0; pulo = 2 + 1.5 * s if tipo == 1 else (0, 1, 4, 9, 13, 14, 15, 14)[i] + s
         if tipo == 2:
             alc, ag = 9 + min(6, i * 2), (6, 4, 0, 0, 0, 0, 0, 0)[i]
-    p = Pose(frente + tor * 45 * sent, cx * av, sy * av * .5, cx * incl, ag, pulo, passo); a = math.radians(ang); mao = p.mao(ang, alc * (.6 if tipo else 1)); im = camada(lambda t: co.cajado(t, mao[0] - math.cos(a) * rec, mao[1] - math.sin(a) * rec, ang, luz)); at = p.atras; br = [(p.ombro, mao)]
+    p = Pose(frente + tor * 45 * sent, cx * av, sy * av * .5, cx * incl, ag, pulo, passo); a = math.radians(ang); mao = p.mao(ang, alc * (.6 if tipo else 1)); im = camada(lambda t: feiticos.cajado(t, mao[0] - math.cos(a) * rec, mao[1] - math.sin(a) * rec, ang, luz)); at = p.atras; br = [(p.ombro, mao)]
     if tipo == 2:                                                      # a outra mão aberta para o alto
         br.append((p.outro, p.mao(-60 if not p.esp else -120, 6 + min(8, i * 2), True)))
     return montar(p, () if at else (im,), (im,) if at else (), () if at else br, br if at else ())
 
 
 def grimorio(frente, sent, i, tipo, cor):
-    """O livro flutua à frente. tipo 0: folheia e empurra a magia com a palma. 1: canaliza."""
-    r = math.radians(frente); cx, sy = math.cos(r), math.sin(r); s = math.sin(i / 8 * 2 * math.pi)
-    if tipo == 0:
-        g2, alc2, av, incl, ag, passo = ((60, 8, 0, 0, 1, 0), (-70, 10, -2, -3, 2, 0), (-110, 11, -4, -4, 3, 2), (-50, 13, 0, 0, 2, 2), (0, 17, 6, 6, 3, 1), (0, 17, 7, 6, 3, 1), (20, 13, 4, 3, 2, 1), (60, 8, 0, 0, 0, 0))[i]; pulo = 0
-    else:
-        g2, alc2, av, incl, ag, passo, pulo = -80 + 20 * s, 12, 0, -1, 0, 0, 2 + 1.5 * s
-    p = Pose(frente, cx * av, sy * av * .5, cx * incl, ag, pulo, passo); lx, ly = p.meio[0] + cx * 15, p.meio[1] - 4 + (sy * 5 if abs(cx) > .3 else 6 if sy > 0 else -12) + s * 1.5; im = camada(lambda t: livro(t, lx, ly, min(1, .4 + i * .3) if tipo == 0 and i < 6 else 1, i, cor)); at = p.atras; mao = p.mao(frente + g2 * sent, alc2); br = [(p.outro, (lx - cx * 7 + (6 if abs(cx) < .3 else 0), ly + 6)), (p.ombro, mao if tipo == 0 or abs(cx) > .3 else (lx - 8, ly + 6))]
-    return montar(p, () if at else (im,), (im,) if at else (), () if at else br, br if at else ())
+    """Cada livro tem o próprio desenho e os próprios movimentos, em feiticos.py. tipo 0: toque. 1: canaliza. 2: especial."""
+    import feiticos                                                    # feiticos usa este módulo: importa só na hora
+    return feiticos.grimorio(frente, sent, i, tipo, cor)
 
 
 # ------------------------------------------------------------------ especial da espada, comer e derrota
@@ -320,7 +295,7 @@ MOVIMENTOS = {
     "espada": [lambda f, s, i, k=k: lamina(co.espada, f, s, i, ESPADA[k]) for k in range(3)], "adagas": [lambda f, s, i, k=k: lamina(adaga, f, s, i, ADAGAS[k], ADAGA2[k]) for k in range(3)],
     "lanca": [lambda f, s, i, k=k: lamina(lanca, f, s, i, LANCA[k], "cabo") for k in range(3)], "martelo": [lambda f, s, i, k=k: lamina(martelo, f, s, i, MARTELO[k], "cabo") for k in range(2)],
     "arco": [lambda f, s, i: mirar("arco", f, s, i)], "besta": [lambda f, s, i: mirar("besta", f, s, i)], "facas": [lambda f, s, i: mirar("facas", f, s, i)],
-    "cajado": [lambda f, s, i, k=k: cajado(f, s, i, k) for k in range(3)], "grimorio": [lambda f, s, i, k=k: grimorio(f, s, i, k, "fogo") for k in range(2)], "grimorio_agua": [lambda f, s, i, k=k: grimorio(f, s, i, k, "agua") for k in range(2)],
+    "cajado": [lambda f, s, i, k=k: cajado(f, s, i, k) for k in range(3)], "grimorio": [lambda f, s, i, k=k: grimorio(f, s, i, k, "fogo") for k in range(3)], "grimorio_agua": [lambda f, s, i, k=k: grimorio(f, s, i, k, "agua") for k in range(3)],
     "especial": [lambda f, s, i: especial(f, s, i), lambda f, s, i: especial(f, s, i + 8)],
 }
 
@@ -376,7 +351,7 @@ if __name__ == "__main__":
             for i in range(8):
                 s.alpha_composite(F[nome].crop((i * D + 14, l * D + 14, i * D + 114, l * D + 114)), (i * 100, r * 100))
         return s
-    for grupo, itens in (("a", (("espada", (2, 7, 12)), ("adagas", (2, 7, 12)), ("lanca", (2, 7, 12)))), ("b", (("martelo", (2, 7)), ("arco", (2, 0)), ("besta", (2,)), ("facas", (2,)), ("cajado", (2, 7, 12)))), ("c", (("grimorio", (2, 5)), ("especial", (0, 5, 2, 7)), ("espada", (0, 3))))):
+    for grupo, itens in (("a", (("espada", (2, 7, 12)), ("adagas", (2, 7, 12)), ("lanca", (2, 7, 12)))), ("b", (("martelo", (2, 7)), ("arco", (2, 0)), ("besta", (2,)), ("facas", (2,)), ("cajado", (2, 7, 12)))), ("c", (("grimorio", (2, 7, 12)), ("grimorio_agua", (2, 7, 12)), ("especial", (0, 5, 2, 7)), ("espada", (0, 3))))):
         L = [amostra(*k) for k in itens]; s = Image.new("RGBA", (800, sum(x.height for x in L) + (220 if grupo == "c" else 0)), (140, 187, 115, 255)); y = 0
         for x in L:
             s.alpha_composite(x, (0, y)); y += x.height
