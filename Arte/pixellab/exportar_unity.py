@@ -13,6 +13,7 @@ sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
 import acoes  # noqa: E402
 import agua  # noqa: E402
+import gestos  # noqa: E402
 import heroina  # noqa: E402
 import horta  # noqa: E402
 import interior  # noqa: E402
@@ -140,12 +141,15 @@ def main():
         f, d = moradores.folha(n), pasta("Characters", n.capitalize())
         f.save(f"{m.SAIDA}/{n}.png"); f.save(f"{d}/{n}.png"); f.crop((x, y, x + 28, y + 28)).save(f"{d}/{n}_rosto.png")
         sombra(20, n).save(f"{d}/{n}_sombra.png")
+        gestos.folha(n).save(f"{d}/{n}_gestos.png")
         if n in moradores.IRIS:
             moradores.piscar(n).save(f"{d}/{n}_piscar.png")
+    for n in gestos.BALOES:
+        gestos.balao(n).save(f"{pasta('UI', 'Emotes')}/{n}.png")
     aldeia = pasta("Environments", "Village")
     vila.exportar(f"{m.SAIDA}/vila"); vila.exportar(aldeia)
     for n in list(vila.PREDIOS) + [k for k in vila.OBJETOS if k not in vila_mapa.CHAO]:
-        sombra(Image.open(f"{aldeia}/{n}.png").width, n).save(f"{aldeia}/{n}_sombra.png")
+        sombra(100 if n == "balanco" else Image.open(f"{aldeia}/{n}.png").width, "arvore" if n == "balanco" else n).save(f"{aldeia}/{n}_sombra.png")
     amb, chao = pasta("Environments", "Valley"), pasta("Tilesets", "GrassDirt")
     pecas.main()
     horta.exportar(f"{m.SAIDA}/horta")

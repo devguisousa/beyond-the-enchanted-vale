@@ -71,7 +71,7 @@ def tronco(o, x, base, topo, tipo=1, tinta=None):
     for y in range(t.height - 20):                                    # restos de copa e galhos soltos ao lado do tronco
         for i in range(t.width):
             p = t.getpixel((i, y))
-            if p[3] and (abs(i - 39) > 17 or p[1] > p[0] + 6):
+            if p[3] and (abs(i - 39) > 17 or p[1] > p[0] + 6 and (y < 12 or abs(i - 39) > 11)):
                 t.putpixel((i, y), (0, 0, 0, 0))
     if tinta:
         t = cor(t, tinta)

@@ -1,6 +1,6 @@
 """Moradores do vilarejo, a partir dos quadros aprovados do herói e da Morgana.
 
-Só as cores e detalhes mudam (barba, avental, cabelo preso, óculos), quadro a quadro.
+Cada um tem cabelo, roupa e acabamentos próprios, trocados quadro a quadro com figurino.py.
 Traço, altura e passo continuam os do PixelLab. Podem ser trocados por versões próprias
 quando houver saldo.
 """
@@ -11,6 +11,7 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
+import figurino as f  # noqa: E402
 import heroina as h  # noqa: E402
 import lina  # noqa: E402
 import rosto  # noqa: E402
@@ -18,93 +19,7 @@ import rosto  # noqa: E402
 Q, LINHA = m.Q, h.LINHA
 
 
-def rampa(v, tons):
-    """Escolhe o tom pela luz do pixel original, sem degradê."""
-    for lim, k in zip((132, 98, 70, 46), tons):
-        if v > lim:
-            return k + (255,)
-    return tons[-1] + (255,)
-
-
-def tipo(p, y, topo):
-    """Que parte do herói é este pixel: cabelo, casaco, cachecol ou outra."""
-    r, g, b, a = p
-    if not a or r + g + b < 80:
-        return None
-    if b > r + 14 and b >= g - 6 and g > r:
-        return "casaco"
-    if y < topo + 9 and r > g * 1.2 and r - b > 26 and not (r > 235 and g > 185) or y < topo + 15 and r > g * 1.45 and r - b > 40 and not (r > 215 and g > 140):
-        return "cabelo"
-    if topo + 14 <= y < topo + 33 and r > (138 if y < topo + 20 else 172) and r > g * 1.5 and r - b > 70 or topo + 15 <= y < topo + 29 and r > 104 and r > g * 1.85 and r - b > 56:
-        return "cachecol"
-    return None
-
-
-def vestir(q, topo, cores):
-    antes, o, faixa = q, q.copy(), []
-    px = o.load()
-    for y in range(Q):
-        for x in range(Q):
-            t = tipo(px[x, y], y, topo)
-            if t and t in cores:
-                if t == "cachecol":
-                    faixa.append((x, y))
-                px[x, y] = rampa(sum(px[x, y][:3]) / 3 * (1.12 if t == "cabelo" else 1), cores[t])
-    h.so_manchas_grandes(antes, o, faixa)
-    return o
-
-
-FERREIRO = {"cabelo": [(118, 98, 88), (88, 70, 66), (62, 48, 50), (44, 33, 40), (30, 22, 32)],
-            "casaco": [(176, 92, 74), (142, 68, 60), (106, 50, 50), (72, 36, 42), (46, 24, 34)],
-            "cachecol": [(206, 178, 136), (174, 144, 106), (134, 106, 82), (94, 72, 62), (60, 44, 46)]}
-COMERCIANTE = {"cabelo": [(92, 72, 84), (66, 50, 66), (48, 36, 52), (36, 26, 42), (26, 18, 32)],
-               "casaco": [(134, 172, 112), (98, 138, 88), (68, 104, 72), (46, 74, 60), (30, 48, 46)],
-               "cachecol": [(246, 222, 164), (226, 190, 122), (184, 144, 88), (132, 98, 68), (84, 60, 52)]}
-
-
-def garrick(q, d, i, a):
-    """Barba cheia e avental de couro."""
-    topo, x0, x1 = h.achar_cabeca(q); o = vestir(q, topo, FERREIRO); meio = (x0 + x1 + 1) // 2; tons = FERREIRO["cabelo"]
-    rosto.barba(o, q, d, [(134, 108, 92), (100, 78, 72), (70, 52, 54), (46, 34, 42)], "cheia")
-    if d < 2:                                                        # avental: couro sobre a roupa clara e as calças
-        for y in range(topo + 21, topo + 38):
-            for x in range(meio - 5 + d * 2, meio + 6 + d):
-                p = o.getpixel((x, y))
-                if p[3] and sum(p[:3]) > 90:
-                    e = abs(x - meio - d) / 6; k = (128, 84, 52) if e < .4 else (104, 66, 46) if e < .75 else (78, 48, 40)
-                    if y == topo + 28:
-                        k = (62, 38, 36)
-                    o.putpixel((x, y), k + (255,))
-    return o
-
-
-def cecilia(q, d, i, a):
-    """Cabelo escuro preso em um coque, com fita."""
-    topo, x0, x1 = h.achar_cabeca(q); o = vestir(q, topo, COMERCIANTE); meio = (x0 + x1 + 1) // 2; tons = COMERCIANTE["cabelo"]
-    cx, cy = ((meio, topo - 1), (meio - 4, topo), (x0 + 1, topo + 3), (meio - 3, topo + 2), (meio, topo + 3))[d]
-    atras, px = Image.new("RGBA", o.size, (0, 0, 0, 0)), {}
-    for y in range(-5, 6):
-        for x in range(-5, 6):
-            k = x * x + y * y * 1.15
-            if k < 24:
-                px[(cx + x, cy + y)] = LINHA if k > 15 else (tons[0 if x + y < -3 else 1 if x + y < 1 else 2] + (255,))
-    for (x, y), k in px.items():
-        if 0 <= x < Q and 0 <= y < Q:
-            atras.putpixel((x, y), k)
-    s = Image.new("RGBA", o.size, (0, 0, 0, 0))
-    if d < 2:
-        s.alpha_composite(atras); s.alpha_composite(o)
-    else:
-        s.alpha_composite(o); s.alpha_composite(atras)
-        for x in range(-3, 4):
-            s.putpixel((cx + x, cy + 4), (226, 190, 122, 255))
-    if d < 2:                                                        # saia comprida no lugar das calças
-        for y in range(topo + 32, topo + 43):
-            for x in range(meio - 6, meio + 7 + d):
-                p = s.getpixel((x, y))
-                if p[3] and sum(p[:3]) > 90 and not (p[1] > p[0] and p[1] > p[2]):
-                    s.putpixel((x, y), ((150, 92, 78) if (x - meio) % 4 else (112, 64, 62)) + (255,))
-    return s
+JOVEM = (38, 44, 50, 56)                                             # fileiras retiradas: 45 px de altura
 
 
 def vestida(q, cabelo, xale, vestido, iris=(108, 76, 60)):
@@ -133,210 +48,343 @@ def dalva(q, d, i, a):
     return vestida(q, [(244, 238, 226), (214, 206, 200), (172, 162, 166), (122, 112, 124), (78, 70, 86)], [(214, 180, 136), (180, 142, 104), (132, 98, 78), (84, 60, 56)], [(78, 122, 126), (56, 94, 104), (40, 70, 84), (28, 48, 62)], (104, 138, 118))
 
 
-CARPINTEIRO = {"cabelo": [(236, 200, 120), (206, 160, 84), (164, 118, 64), (116, 78, 52), (76, 50, 42)],
-               "casaco": [(120, 146, 168), (88, 112, 140), (62, 82, 112), (44, 58, 86), (30, 38, 60)],
-               "cachecol": [(196, 104, 74), (160, 76, 62), (120, 54, 52), (84, 38, 44), (54, 26, 36)]}
-AGRICULTOR = {"cabelo": [(150, 104, 70), (118, 78, 56), (88, 56, 46), (62, 40, 40), (42, 28, 34)],
-              "casaco": [(214, 176, 112), (180, 140, 84), (138, 102, 66), (98, 70, 54), (64, 46, 44)],
-              "cachecol": [(142, 172, 104), (108, 140, 80), (76, 106, 66), (52, 76, 56), (34, 50, 44)]}
-IDOSO = {"cabelo": [(238, 234, 226), (206, 200, 196), (166, 160, 164), (118, 112, 124), (78, 72, 86)],
-         "casaco": [(128, 122, 122), (98, 92, 98), (70, 66, 76), (50, 46, 60), (34, 30, 44)],
-         "cachecol": [(126, 72, 72), (100, 54, 60), (74, 40, 50), (54, 28, 42), (36, 20, 32)]}
-
-
-def thorne(q, d, i, a):
-    """Loiro, casaco azul-acinzentado, lápis atrás da orelha e avental claro."""
-    topo, x0, x1 = h.achar_cabeca(q); o = vestir(q, topo, CARPINTEIRO); meio = (x0 + x1 + 1) // 2
-    if d < 2:
-        for y in range(topo + 23, topo + 40):
-            for x in range(meio - 5 + d * 2, meio + 6 + d):
-                p = o.getpixel((x, y))
-                if p[3] and sum(p[:3]) > 90:
-                    k = (206, 184, 144) if abs(x - meio - d) < 3 else (172, 146, 110)
-                    o.putpixel((x, y), ((120, 92, 72) if y == topo + 30 else k) + (255,))
-    if d in (1, 2):
-        for k in range(4):
-            o.putpixel((x0 + 5 + k, topo + 9 - k // 2), ((214, 92, 58) if k else (60, 40, 40)) + (255,))
-    return o
-
-
-def bento(q, d, i, a):
-    """Chapéu de palha de aba larga e bigode."""
-    topo, x0, x1 = h.achar_cabeca(q); o = vestir(q, topo, AGRICULTOR); meio = (x0 + x1 + 1) // 2; P = [(236, 204, 128), (208, 168, 88), (164, 122, 62), (112, 78, 48)]
-    aba = 13 if d in (0, 4) else 12; cy = topo + 6
-    for y in range(-9, 4):
-        for x in range(-aba - 1, aba + 2):
-            copa = (x / 8.4) ** 2 + ((y + 1) / 8.2) ** 2 if y < 0 else 9; ab = (x / (aba + .5)) ** 2 + ((y - .5) / 3) ** 2; e = min(copa, ab)
-            if e < 1.12:
-                k = LINHA[:3] if e > .93 else (74, 104, 74) if y in (-3, -2) and copa < .93 else P[0 if x < -3 and y < -3 else 3 if y > 1 else 2 if x > 4 else 1]
-                if (x + y * 2) % 5 == 0 and k in P[:3]:
-                    k = P[min(3, P.index(k) + 1)]
-                o.putpixel((meio + x, cy + y), k + (255,))
-    if d < 3:
-        cx = meio + (0, 3, 6)[d]
-        for x in range(-3, 4 if d < 2 else 2):
-            o.putpixel((cx + x, topo + 14 + (abs(x) == 3)), AGRICULTOR["cabelo"][2] + (255,))
-    return o
-
-
-def ambrose(q, d, i, a):
-    """Cabelo e barba brancos, casaco cinza."""
-    topo, x0, x1 = h.achar_cabeca(q); o = vestir(q, topo, IDOSO); meio = (x0 + x1 + 1) // 2
-    rosto.barba(o, q, d, [(244, 240, 232), (208, 202, 202), (160, 152, 164), (112, 104, 122)], "longa")
-    return o
-
-
-LOIRO = [(226, 206, 160), (192, 166, 120), (150, 124, 92), (106, 84, 70), (70, 54, 54)]
-MARINHO = [(112, 128, 168), (82, 96, 138), (58, 68, 106), (42, 48, 80), (28, 32, 56)]
-ROSA = [(204, 112, 120), (170, 80, 96), (128, 56, 78), (90, 40, 62), (58, 28, 48)]
-PRETO = [(96, 78, 88), (70, 54, 66), (50, 38, 52), (36, 26, 42), (26, 18, 32)]
-CASTANHO = [(148, 100, 72), (114, 74, 58), (84, 52, 46), (60, 38, 40), (40, 26, 34)]
-GRISALHO = [(186, 176, 172), (150, 140, 142), (114, 104, 112), (80, 72, 84), (52, 46, 60)]
-MORENA = [(222, 160, 118), (196, 130, 94), (158, 98, 76), (116, 70, 60)]
-NEGRA = [(156, 100, 76), (128, 78, 62), (98, 58, 52), (70, 40, 42)]
-
-
-def comprido(q, topo, cabelo, casaco, cachecol):
-    """Troca as cores da protagonista: cabelo comprido, casaco e cachecol."""
-    o = q.copy(); px = o.load(); fios = {k: cabelo[n] for n, k in enumerate(h.FIO)}
-    for y in range(Q):
-        for x in range(Q):
-            r, g, b, al = px[x, y]
-            if not al or r + g + b < 60:
-                continue
-            v = (r + g + b) / 3
-            if (r, g, b) in fios:
-                px[x, y] = fios[(r, g, b)] + (255,)
-            elif y < topo + 9 and r > g * 1.2 and r - b > 26 and not (r > 235 and g > 185) or y < topo + 15 and r > g * 1.45 and r - b > 40 and not (r > 215 and g > 140):
-                px[x, y] = rampa(v * 1.05, cabelo)
-            elif g > r * 1.25 and b > r * 1.2:
-                px[x, y] = rampa(v * 1.1, cachecol)
-            elif y > topo + 14 and r > g * 1.35 and b > g * 1.05:
-                px[x, y] = rampa(v * 1.15, casaco)
-    return o
-
-
-def pele(antes, o, topo, tons):
-    """Tom de pele: rosto e mãos, reconhecidos na cor original."""
-    for y in range(topo + 7, Q):
-        if y > topo + 40:
-            continue
-        for x in range(Q):
-            r, g, b, al = antes.getpixel((x, y))
-            peito = topo + 19 < y and 27 < x - min(antes.getbbox()[0], 27) and abs(x - (antes.getbbox()[0] + antes.getbbox()[2]) // 2) < 6
-            if al and not peito and r > 150 and 1.06 < r / max(1, g) < 1.95 and 22 < r - b < 140 and g > b - 4 and o.getpixel((x, y)) == (r, g, b, al):
-                o.putpixel((x, y), tons[0 if g > 176 else 1 if g > 146 else 2 if g > 118 else 3] + (255,))
-    return o
-
-
-def eleanor(q, d, i, a):
-    """Cabelo comprido castanho-claro, casaco azul-marinho e cachecol rosa-escuro."""
-    return comprido(q, h.achar_cabeca(q)[0], LOIRO, MARINHO, ROSA)
-
-
-JOVEM = (38, 44, 50, 56)                                             # fileiras retiradas: 45 px de altura
-
-
-def rampas(claro):
-    """Cinco tons a partir do mais claro, puxando para o roxo na sombra, como nos originais."""
-    r, g, b = claro
-    return [claro] + [(int(r * f + 6 * (1 - f)), int(g * f * (.92 + .08 * f)), int(b * f + 26 * (1 - f))) for f in (.78, .57, .40, .26)]
-
-
-def pessoa(cabelo, casaco, cachecol, longo=False, tom=None, jovem=False, detalhe=None, barba=None):
-    """Monta a receita de um morador a partir das cores."""
-    casaco, cachecol = rampas(casaco), rampas(cachecol)
-
-    def f(q, d, i, a):
-        topo, x0, x1 = h.achar_cabeca(q); meio = (x0 + x1 + 1) // 2
-        o = comprido(q, topo, cabelo, casaco, cachecol) if longo else vestir(q, topo, {"cabelo": cabelo, "casaco": casaco, "cachecol": cachecol})
-        if tom:
-            o = pele(q, o, topo, tom)
-        if barba:
-            rosto.barba(o, q, d, barba, "curta")
-        if detalhe:
-            detalhe(o, d, topo, x0, x1, meio)
-        return lina.encurtar(o, meio, JOVEM) if jovem else o
-    return f
-
-
-def coque(tons, fita):
-    def f(o, d, topo, x0, x1, meio):
-        cx, cy = ((meio, topo - 1), (meio - 4, topo), (x0, topo + 4), (meio - 2, topo + 3), (meio, topo + 4))[d]
-        for y in range(-5, 6):
-            for x in range(-5, 6):
-                k = x * x + y * y * 1.15; p = (cx + x, cy + y)
-                if k < 22 and (d > 1 or not o.getpixel(p)[3] or o.getpixel(p)[:3] == LINHA[:3] and y < 2):
-                    o.putpixel(p, LINHA if k > 14 else (tons[0 if x + y < -3 else 1 if x + y < 1 else 2] + (255,)))
-    return f
-
-
-def avental(o, d, topo, x0, x1, meio):
-    """Avental branco da médica."""
-    if d < 2:
-        for y in range(topo + 22, topo + 41):
-            for x in range(meio - 5 + d * 2, meio + 6 + d):
-                p = o.getpixel((x, y))
-                if p[3] and sum(p[:3]) > 90:
-                    o.putpixel((x, y), ((236, 230, 216) if abs(x - meio - d) < 4 else (196, 188, 182) if y != topo + 29 else (120, 104, 108)) + (255,))
-
-
-def boina(o, d, topo, x0, x1, meio):
-    """Boina e bigode branco."""
-    P = [(134, 112, 92), (104, 84, 74), (76, 60, 58)]; cy = topo + 4; lado = (0, 2, 3, 1, 0)[d]
-    for y in range(-5, 5):
-        for x in range(-12, 13):
-            e = (x / 9.6) ** 2 + (y / 4.6) ** 2; aba = d < 3 and y in (3, 4) and -7 + lado * 2 < x < 7 + lado * 2
-            if e < 1 or aba:
-                o.putpixel((meio + x, cy + y), LINHA if e > .84 and not aba or y == 4 else (P[0 if x < -3 and y < 0 else 2 if y > 1 or x > 6 else 1] + (255,)))
-    if d < 3:
-        cx = meio + (0, 3, 6)[d]
-        for x in range(-4, 5 if d < 2 else 2):
-            for k in range(2):
-                if abs(x) > k * 2 - 1 and sum(o.getpixel((cx + x, topo + 14 + k))[:3]) > 120 and o.getpixel((cx + x + (1 if d else 0), topo + 14 + k))[3]:
-                    o.putpixel((cx + x, topo + 14 + k), IDOSO["cabelo"][1 if k else 0] + (255,))
-
-
 def faixa(cor):
     """Faixa na testa, com ponta para trás."""
-    def f(o, d, topo, x0, x1, meio):
+    def por(o, seg, d, topo, x0, x1, meio):
         for x in range(x0 - 1, x1 + 2):
             for k in range(2):
                 p = o.getpixel((x, topo + 6 + k))
                 if p[3] and sum(p[:3]) > 110:
                     o.putpixel((x, topo + 6 + k), (cor if k == 0 else tuple(int(v * .7) for v in cor)) + (255,))
-    return f
+    return por
 
 
-def maelis(q, d, i, a):
-    """Avó doce: coque grisalho, vestido rosa-queimado e xale creme."""
-    tons = [(232, 222, 214), (200, 188, 186), (160, 148, 154), (116, 104, 116), (76, 66, 82)]
-    return vestida(q, tons, [(240, 224, 190), (212, 190, 154), (166, 140, 116), (106, 84, 78)], [(168, 96, 104), (136, 72, 86), (100, 52, 70), (66, 36, 54)])
+C = f.rampas
+PRETO = [(96, 78, 88), (70, 54, 66), (50, 38, 52), (36, 26, 42), (26, 18, 32)]
+CASTANHO = [(156, 104, 72), (120, 77, 58), (88, 54, 46), (62, 39, 40), (40, 26, 34)]
+CHOCOLATE = [(120, 80, 64), (93, 59, 52), (69, 44, 45), (50, 32, 38), (34, 22, 30)]
+LOIRO = [(236, 206, 138), (206, 166, 98), (164, 124, 76), (116, 84, 62), (74, 54, 48)]
+CLARO = [(226, 206, 160), (192, 166, 120), (150, 124, 92), (106, 84, 70), (70, 54, 54)]
+GRISALHO = [(186, 176, 172), (150, 140, 142), (114, 104, 112), (80, 72, 84), (52, 46, 60)]
+BRANCO = [(244, 240, 232), (212, 206, 204), (170, 162, 168), (120, 112, 126), (78, 72, 86)]
+CARMIM = [(190, 84, 72), (150, 58, 58), (112, 42, 50), (78, 30, 42), (48, 22, 34)]
+FERRO = [(130, 104, 90), (98, 76, 70), (70, 52, 54), (48, 35, 42), (32, 23, 32)]
+PELE = [(252, 212, 178), (236, 178, 140), (206, 138, 108), (158, 98, 82)]
+MORENA = [(224, 164, 122), (198, 134, 98), (160, 102, 78), (118, 72, 62)]
+NEGRA = [(156, 100, 76), (128, 78, 62), (98, 58, 52), (70, 40, 42)]
+LINHO, COURO = C((240, 228, 200)), C((160, 108, 66))
 
 
-def edith(q, d, i, a):
-    """Cabelo grisalho-escuro, vestido marrom-oliva e xale vinho."""
-    return vestida(q, GRISALHO, [(140, 66, 74), (110, 50, 62), (78, 36, 50), (50, 26, 40)], [(120, 112, 84), (94, 86, 68), (68, 62, 54), (46, 42, 42)])
+def avental(o, seg, topo, meio, d, cores, desde=20, ate=40, larg=6, alca=True):
+    """Avental por cima da roupa, com alça no pescoço e amarrado atrás."""
+    if d in (0, 1):
+        for (x, y), k in seg.items():
+            kk = y - topo; w = larg - 1.4 if kk < 27 else larg + (kk - 27) * .12; u = x - meio + .5 - (2 if d == 1 else 0)
+            if desde <= kk < ate and abs(u) < w and k not in ("manga", "mao", "pele") and not (k == "linha" and (seg.get((x + 1, y)) is None or seg.get((x - 1, y)) is None)):
+                o.putpixel((x, y), cores[(0 if u < -w * .35 else 1 if u < w * .55 else 2) + (1 if kk == 29 or kk == ate - 1 or (kk > 31 and int(u * 2 + kk // 6) % 9 == 0) else 0)] + (255,))
+        if alca:
+            for kk in range(17, desde):
+                for u in (-3, 3):
+                    p = (int(meio + u + (2 if d == 1 else 0)), topo + kk)
+                    if o.getpixel(p)[3]:
+                        o.putpixel(p, cores[2] + (255,))
+    else:                                                            # laço nas costas e na cintura
+        for (x, y), k in seg.items():
+            if y - topo in (28, 29) and k in ("tronco", "manga") and (d != 2 or x < meio) and not (d == 2 and k == "manga" and x > meio - 2):
+                o.putpixel((x, y), cores[1 if y - topo == 28 else 3] + (255,))
+        if d == 4:
+            for i, j in ((-3, 30), (-2, 31), (-3, 32), (2, 30), (1, 31), (2, 32), (3, 33), (-1, 30), (0, 30)):
+                o.putpixel((int(meio) + i, topo + j), cores[1] + (255,))
 
 
-NOVOS = {
-    "marina": ("heroina", pessoa(CASTANHO, (150, 178, 166), (108, 156, 118), True, MORENA, detalhe=avental)),
-    "orvell": ("heroi", pessoa(GRISALHO, (122, 146, 92), (190, 154, 92), barba=[(196, 186, 180), (160, 150, 150), (122, 112, 118), (84, 76, 88)])),
-    "davi": ("heroi", pessoa(PRETO, (206, 162, 100), (86, 128, 158), False, NEGRA, barba=[(84, 60, 64), (62, 44, 52), (46, 32, 44), (32, 22, 36)])),
-    "vessa": ("heroina", pessoa([(176, 84, 80), (140, 60, 64), (104, 44, 54), (72, 32, 44), (46, 22, 34)], (104, 112, 132), (224, 178, 92), True, detalhe=faixa((226, 190, 112)))),
-    "maelis": ("morgana", maelis),
-    "edith": ("morgana", edith),
-    "sebastiao": ("heroi", pessoa(IDOSO["cabelo"], (150, 122, 98), (160, 88, 76), False, MORENA, detalhe=boina)),
-    "rowan": ("heroi", pessoa(PRETO, (112, 104, 120), (196, 74, 66), jovem=True)),
-    "livia": ("heroina", pessoa([(126, 84, 66), (98, 62, 54), (72, 46, 46), (52, 34, 40), (36, 24, 32)], (150, 156, 96), (228, 148, 86), True, jovem=True)),
-    "nyra": ("heroina", pessoa(PRETO, (222, 150, 74), (94, 176, 172), True, NEGRA, True, faixa((94, 176, 172)))),
-    "caio": ("heroi", pessoa(CASTANHO, (106, 158, 118), (236, 196, 96), False, MORENA, True)),
+def tira(o, seg, topo, linhas, cores, partes=("tronco", "barra", "camisa", "couro", "calca", "ponta"), fivela=None, meio=0):
+    """Cinto ou faixa na cintura."""
+    for (x, y), k in seg.items():
+        if y - topo in linhas and k in partes:
+            o.putpixel((x, y), cores[min(4, (y - topo - linhas[0]) * 2 + (1 if x > meio + 4 else 0))] + (255,))
+    if fivela:
+        for i in (0, 1):
+            for j in linhas:
+                if seg.get((int(meio) + i, topo + j)):
+                    o.putpixel((int(meio) + i, topo + j), fivela + (255,))
+
+
+def suspensorio(o, seg, topo, meio, d, cores):
+    for kk in range(19, 29):
+        for u in {0: (-4, 4), 1: (0, 5), 2: (), 3: (-4 + (kk - 19) // 3, 3 - (kk - 19) // 3), 4: (-4 + (kk - 19) // 3, 4 - (kk - 19) // 3)}[d]:
+            for e in (0, 1):
+                p = (int(meio + u) + e, topo + kk)
+                if seg.get(p) not in (None, "linha", "manga", "mao", "pele"):
+                    o.putpixel(p, cores[1 + e] + (255,))
+
+
+def poncho(o, seg, topo, meio, d, cores, barra):
+    """Capa curta com franja, sobre os ombros."""
+    for (x, y), k in seg.items():
+        kk = y - topo; fim = 27 + (1 if (x * 3) % 5 < 2 else 0) - int(abs(x - meio) * .12)
+        if 17 <= kk <= fim and k not in ("linha", "pele", "mao", "cabelo"):
+            u = (x - meio) / 14; n = 0 if u < -.35 else 1 if u < .4 else 2
+            o.putpixel((x, y), (barra[1] if kk in (22, 23) else barra[3] if kk == fim and x % 2 else cores[min(4, n + (1 if (x + kk) % 6 == 0 else 0))]) + (255,))
+
+
+def bigode(o, d, topo, meio, cores):
+    if d < 3:
+        cx = int(meio) + (0, 3, 6)[d]
+        for x in range(-4, 5 if d < 2 else 2):
+            for k in range(2):
+                p = (cx + x, topo + 14 + k)
+                if abs(x) > k * 2 - 1 and sum(o.getpixel(p)[:3]) > 120 and o.getpixel((p[0] + (1 if d else 0), p[1]))[3]:
+                    o.putpixel(p, cores[1 if k else 0] + (255,))
+
+
+def boina(o, d, topo, meio):
+    P = [(134, 112, 92), (104, 84, 74), (76, 60, 58)]; des = {0: ("....1100.....", "..110001112..", ".11000111112.", "1100011111122", "1111111112222", ".33333333333.", "..222222222.."), 2: ("...1100......", ".110001112...", "11000111112..", "110011111122.", "1111111122222", ".333333333333", "........22222")}
+    m_ = des[2 if d in (1, 2) else 0]
+    f.colar(o, {(int(meio) - 6 + (1 if d in (1, 2) else 0) + i, topo - 1 + j): (P + [(44, 34, 40)])[int(k)] for j, l in enumerate(m_) for i, k in enumerate(l) if k != "."})
+
+
+def chapeu(o, d, topo, meio):
+    """Chapéu de palha amassado, de aba torta."""
+    P = [(236, 204, 128), (208, 168, 88), (164, 122, 62), (112, 78, 48), (84, 108, 74)]
+    des = (".........1100...........", ".......11000111.........", "......1000111112........", "......1001111122........", ".....44444444444........", ".....444444444443.......", "..100000111111112222....", ".10000111111111112222231", "..3.1111111122222223331.", ".....33333333333333.....")
+    f.colar(o, {(int(meio) - 12 + i, topo - 2 + j): P[int(k)] for j, l in enumerate(des) for i, k in enumerate(l[::-1] if d in (3, 4) else l) if k != "."})
+
+
+def pessoa(cabelo, roupa, penteado=None, depois=None, barba=None, jovem=False, fitas=None):
+    """Receita de um morador: cores do cabelo, roupa, penteado e acabamentos."""
+    def montar(q, d, i, a):
+        seg, topo, x0, x1 = f.partes(q, d); meio = (x0 + x1 + 1) / 2
+        s = (.3 if not a else 1.0) * math.sin((i if a else 0) / 8 * 4 * math.pi - .9); v = -1.4 if a and d in (1, 2, 3) else 0
+        o = f.vestir(q, seg, {**roupa, "cabelo": h.FIO}, topo, meio, d)
+        if roupa.get("sobre"):
+            roupa["sobre"](o, seg, topo, meio, d)
+        if penteado:
+            o = penteado(o, q, seg, d, s, v, topo, x0, x1) or o
+        o = f.tingir(o, cabelo, fitas)
+        if barba:
+            rosto.barba(o, q, d, barba[1], barba[0])
+        if depois:
+            depois(o, seg, d, topo, x0, x1, meio)
+        return lina.encurtar(o, round(meio), JOVEM) if jovem else o
+    return montar
+
+
+COQUE = ("...0..1...", "..0112..1.", ".101121.2.", ".0112212..", "1011221233", ".112123233", ".21122323.", "..ff22ff..", "...3223...")
+
+
+def coque(o, q, seg, d, s, v, topo, x0, x1):
+    """Coque frouxo no alto, com pontas soltas."""
+    meio = (x0 + x1 + 1) // 2; cx, cy = ((meio, topo - 1), (meio - 4, topo), (x0 + 1, topo + 3), (meio - 3, topo + 2), (meio, topo + 3))[d]
+    px = {(cx - 5 + x, cy - 6 + y): (lina.FITA[0] if k == "f" else h.FIO[int(k)]) for y, l in enumerate(COQUE) for x, k in enumerate(l) if k != "."}
+    f.colar(o, {p: c for p, c in px.items() if d > 1 or not o.getpixel(p)[3] or sum(o.getpixel(p)[:3]) < 60})
+
+
+def careca(o, q, seg, d, s, v, topo, x0, x1):
+    """Sem cabelo no alto; sobra dos lados e atrás."""
+    for (x, y), k in seg.items():
+        lim = 8 if d in (0, 1) else 6 if d == 2 else 7
+        if k == "cabelo" and y - topo < lim - (2 if abs(x - (x0 + x1) / 2) > 6 else 0):
+            u = (x - x0) / (x1 - x0); o.putpixel((x, y), PELE[0 if u < .45 and y - topo > 2 else 1 if u < .75 else 2] + (255,))
+
+
+def trancado(o, q, seg, d, s, v, topo, x0, x1):
+    """Trança única, jogada sobre o ombro."""
+    r = f.solto(o, q, d, s * .5, v * .5, topo, x0, x1, 9)
+    x = (x1 - 2, x0 + 2, x0 + 3, x0 + 3, (x0 + x1) // 2 - 2)[d]; lina.cabelo(r, lina.TRANCA + ("..1..", "..2.."), x, topo + 13, s * 1.4 + v, (.8, -.6, -1, -.6, 0)[d], d == 0); return r
+
+
+def puffs(o, q, seg, d, s, v, topo, x0, x1):
+    """Dois pompons crespos."""
+    P = ("..1.11...", ".1101121.", "110112122", "101121223", "112122233", ".21223233", "..223333.", "...333...")
+    for lado in (((-1, 1), (-1,), (-1,), (-1, 1), (-1, 1))[d]):
+        x = x0 - 4 if lado < 0 else x1 - 3; f.mascara(o, P, x + (2 if d in (1, 2) else 0), topo - 3 + (1 if d == 2 else 0), lado > 0)
+
+
+def _marina(o, seg, topo, meio, d):
+    avental(o, seg, topo, meio, d, LINHO, 21, 41, 5)
+
+
+def _nyra(o, seg, topo, meio, d):
+    tira(o, seg, topo, (27, 28, 29), C((94, 190, 184)), meio=meio)
+
+
+def _davi(o, seg, topo, meio, d):
+    tira(o, seg, topo, (29, 30), COURO, fivela=(226, 190, 110), meio=meio)
+
+
+def _garrick(o, seg, topo, meio, d):
+    avental(o, seg, topo, meio, d, C((146, 96, 60)), 20, 42, 6.4)
+
+
+def _cecilia(o, seg, topo, meio, d):
+    avental(o, seg, topo, meio, d, LINHO, 28, 39, 5.5, False)
+
+
+def _caio(o, seg, topo, meio, d):
+    suspensorio(o, seg, topo, meio, d, C((120, 78, 56)))
+
+
+def _sebastiao(o, seg, topo, meio, d):
+    suspensorio(o, seg, topo, meio, d, C((104, 74, 62)))
+
+
+def _bento(o, seg, topo, meio, d):
+    """Macacão: peito fechado e alças com botão."""
+    J = C((104, 134, 164))
+    if d in (0, 1):
+        for (x, y), k in seg.items():
+            kk = y - topo; u = x - meio + .5 - (2 if d == 1 else 0)
+            if 22 <= kk < 31 and abs(u) < 5.4 and k not in ("manga", "mao", "linha"):
+                o.putpixel((x, y), J[2 if kk == 22 or abs(u) > 4.4 else 1 if u < 2 else 2] + (255,))
+        for u in (-4, 3):
+            p = (int(meio + u + (2 if d == 1 else 0)), topo + 23)
+            if seg.get(p):
+                o.putpixel(p, (236, 206, 120, 255))
+    suspensorio(o, seg, topo, meio, d, J)
+
+
+def _livia(o, seg, topo, meio, d):
+    avental(o, seg, topo, meio, d, C((232, 214, 190)), 27, 40, 5, False)
+
+
+def _vessa(o, seg, topo, meio, d):
+    poncho(o, seg, topo, meio, d, C((232, 178, 92)), C((178, 78, 66)))
+
+
+def _thorne(o, seg, topo, meio, d):
+    tira(o, seg, topo, (28, 29), COURO, fivela=(214, 206, 190), meio=meio)
+
+
+def _orvell(o, seg, topo, meio, d):
+    tira(o, seg, topo, (27, 28), C((206, 178, 120)), meio=meio)
+    for i, (dx, k) in enumerate(((-5, 30), (-4, 31), (-5, 32), (4, 30), (5, 31), (4, 32))):     # raminhos presos no cordão
+        p = (int(meio) + dx, topo + k)
+        if d in (0, 4) and seg.get(p):
+            o.putpixel(p, ((112, 160, 84) if i % 2 else (166, 200, 110)) + (255,))
+
+
+def _lapis(o, seg, d, topo, x0, x1, meio):
+    if d in (1, 2):
+        for k in range(4):
+            o.putpixel((x0 + 5 + k, topo + 9 - k // 2), ((236, 188, 92) if k else (60, 40, 40)) + (255,))
+
+
+BRIM = C((92, 86, 104))
+RECEITAS = {
+    # braços à mostra e avental grosso de couro
+    "garrick": pessoa(FERRO, {"decote": True, "manga": C((150, 74, 62)), "curta": 21, "tronco": C((150, 74, 62)), "gola": "tronco", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "barra": BRIM, "calca": BRIM, "bota": C((90, 66, 60)), "pele": PELE, "calca_na_barra": True, "sobre": _garrick},
+                      lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), barba=("cheia", [(134, 108, 92), (100, 78, 72), (70, 52, 54), (46, 34, 42)])),
+    # vestido verde de mangas claras, avental de feira e coque
+    "cecilia": pessoa(PRETO, {"decote": True, "manga": LINHO, "tronco": C((124, 168, 104)), "barra": "tronco", "gola": "tronco", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((126, 74, 62)), "pele": PELE, "vestido": True, "sobre": _cecilia}, coque, fitas=((226, 190, 122), (184, 144, 88))),
+    # camisa xadrez, calça e cinto de ferramentas
+    "thorne": pessoa(LOIRO, {"decote": True, "manga": C((186, 86, 70)), "curta": 27, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": C((236, 222, 196)), "couro": "manga", "barra": C((134, 108, 86)), "calca": "barra", "bota": C((104, 74, 60)), "pele": PELE, "calca_na_barra": True, "estampa": {"manga": f.xadrez}, "sobre": _thorne},
+                     lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 8, 4, 10, (110, 74, 58)), _lapis),
+    # macacão de brim e chapéu de palha torto
+    "bento": pessoa(CASTANHO, {"decote": True, "manga": C((232, 214, 176)), "curta": 27, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 134, 164)), "calca": "barra", "bota": C((110, 82, 62)), "pele": PELE, "calca_na_barra": True, "sobre": _bento}, None,
+                    lambda o, seg, d, topo, x0, x1, meio: (bigode(o, d, topo, meio, CASTANHO[1:]), chapeu(o, d, topo, meio))),
+    # casaco comprido de sempre, agora com a cabeça quase sem cabelo
+    "ambrose": pessoa(BRANCO, {"manga": C((112, 104, 108)), "tronco": "manga", "barra": "manga", "gola": C((122, 62, 66)), "ponta": "gola", "calca": C((92, 82, 82)), "bota": C((80, 58, 58)), "pele": PELE}, careca, barba=("longa", [(244, 240, 232), (208, 202, 202), (160, 152, 164), (112, 104, 122)])),
+    # colete azul, blusa clara, saia longa e cabelo solto
+    "eleanor": pessoa(CLARO, {"decote": True, "manga": LINHO, "tronco": C((96, 112, 156)), "barra": C((92, 74, 104)), "gola": LINHO, "ponta": "tronco", "camisa": LINHO, "couro": "tronco", "calca": "barra", "bota": C((84, 60, 60)), "pele": PELE, "vestido": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s, v, topo, x0, x1, 17)),
+    # vestido verde-água, jaleco e rabo de cavalo
+    "marina": pessoa(CHOCOLATE, {"decote": True, "manga": C((132, 184, 172)), "tronco": "manga", "barra": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((104, 72, 62)), "pele": MORENA, "vestido": True, "sobre": _marina}, lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 15, 7, 6, (206, 92, 84))),
+    # túnica comprida com cordão de ervas e cabelo grisalho preso
+    "orvell": pessoa(GRISALHO, {"manga": C((130, 150, 96)), "tronco": "manga", "barra": "manga", "gola": C((206, 178, 120)), "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "barra", "bota": C((112, 86, 62)), "pele": PELE, "vestido": True, "sobre": _orvell}, lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 14, 5, 11, (120, 90, 60)), barba=("curta", [(196, 186, 180), (160, 150, 150), (122, 112, 118), (84, 76, 88)])),
+    # colete de couro, camisa dobrada e cabelo crespo
+    "davi": pessoa(PRETO, {"decote": True, "manga": C((236, 224, 196)), "curta": 26, "tronco": C((168, 116, 74)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((96, 112, 100)), "calca": "barra", "bota": C((120, 82, 58)), "pele": NEGRA, "calca_na_barra": True, "sobre": _davi}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 3, 1), barba=("curta", [(84, 60, 64), (62, 44, 52), (46, 32, 44), (32, 22, 36)])),
+    # poncho de viagem e trança única
+    "vessa": pessoa(CARMIM, {"manga": C((104, 112, 132)), "tronco": "manga", "gola": C((178, 78, 66)), "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "barra": C((104, 88, 82)), "calca": "barra", "bota": C((134, 92, 62)), "pele": PELE, "calca_na_barra": True, "sobre": _vessa}, trancado, fitas=((236, 200, 120), (190, 144, 84))),
+    # camisa branca, suspensório e boina
+    "sebastiao": pessoa(BRANCO, {"decote": True, "manga": C((232, 226, 212)), "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((132, 108, 88)), "calca": "barra", "bota": C((92, 66, 58)), "pele": MORENA, "calca_na_barra": True, "sobre": _sebastiao}, lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), lambda o, seg, d, topo, x0, x1, meio: (bigode(o, d, topo, meio, BRANCO), boina(o, d, topo, meio))),
+    # colete escuro sem manga e cabelo espetado
+    "rowan": pessoa(PRETO, {"decote": True, "manga": C((190, 72, 64)), "curta": 22, "tronco": C((92, 84, 102)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((88, 78, 82)), "calca": "barra", "bota": C((70, 54, 60)), "pele": PELE, "calca_na_barra": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.espetado(o, topo, x0, x1, d), jovem=True),
+    # vestido oliva, avental curto e chanel com fita
+    "livia": pessoa(CHOCOLATE, {"decote": True, "manga": C((160, 164, 108)), "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((118, 78, 62)), "pele": PELE, "vestido": True, "sobre": _livia}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s * .5, v * .4, topo, x0, x1, 10), faixa((228, 128, 82)), jovem=True),
+    # túnica laranja com faixa e dois pompons
+    "nyra": pessoa(PRETO, {"decote": True, "manga": C((230, 154, 74)), "curta": 25, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": "manga", "calca": C((112, 76, 66)), "bota": C((104, 70, 58)), "pele": NEGRA, "sobre": _nyra}, puffs, jovem=True),
+    # camisa listrada, suspensório e cabelo cacheado
+    "caio": pessoa(CASTANHO, {"decote": True, "manga": C((226, 220, 200)), "curta": 24, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 126, 98)), "calca": "barra", "bota": C((122, 82, 58)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}, "sobre": _caio}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 4, 1), jovem=True),
 }
 
 
-QUEM = {"garrick": ("heroi", garrick), "cecilia": ("heroi", cecilia), "dalva": ("morgana", dalva), "thorne": ("heroi", thorne), "bento": ("heroi", bento), "ambrose": ("heroi", ambrose), "eleanor": ("heroina", eleanor), **NOVOS}
+def preso(o, q, d, topo, cabelo, xale, vestido, atras):
+    """Tira o cabelo comprido da Morgana: sobra o da cabeça, e o xale e o vestido aparecem por baixo."""
+    bb = q.getbbox(); meio = (bb[0] + bb[2]) / 2; fios = set(cabelo); r = o.copy()
+    for y in range(topo + 11, topo + 36):
+        for x in range(Q):
+            p = o.getpixel((x, y)); k = y - topo
+            if not p[3]:
+                continue
+            corpo = {0: 5 + (k - 16) * .75 if k < 24 else 10.5, 1: 9, 2: 6.5, 3: 9, 4: 6 + (k - 16) * .75 if k < 23 else 10.5}[d]; dentro = abs(x - meio + (1.5 if d in (1, 2) else 0)) < corpo and k > 15
+            u = (x - meio + (1.5 if d == 2 else 0)) / 9.5; barra = 11.4 + 4.6 * max(0, 1 - u * u) ** .6 + (x * 5 % 3 == 0)      # nuca arredondada, com pontas desiguais
+            if p[:3] in fios and k > (barra if d > 1 else 11.5 + (x % 2) if abs(x - meio) > 6.5 else 15):
+                borda = 24 - abs(x - meio) * .22 + (x % 3 == 0); prega = (x * 2 + k // 4) % 7 == 0
+                r.putpixel((x, y), ((xale if k < borda else vestido)[min(3, (1 if x < meio + 1 + k % 3 else 2) + (1 if prega or borda - 1.2 < k < borda else 0) - (1 if k < 18 and x < meio - 2 else 0))] + (255,)) if dentro else (0, 0, 0, 0))
+            elif sum(p[:3]) < 110 and not dentro and 13 < k < 30:
+                r.putpixel((x, y), (0, 0, 0, 0))
+    lim = r.copy()
+    for y in range(topo + 8, topo + 37):                               # contorno novo onde o cabelo saiu
+        for x in range(1, Q - 1):
+            if not lim.getpixel((x, y))[3] and any(lim.getpixel((x + i, y + j))[3] and sum(lim.getpixel((x + i, y + j))[:3]) > 110 for i, j in ((1, 0), (-1, 0), (0, -1), (0, 1))):
+                r.putpixel((x, y), LINHA)
+    atras(r, d, topo, meio)
+    falta = {(x, y) for y in range(Q) for x in range(Q) if r.getpixel((x, y))[3]}
+    while falta:                                                       # restos soltos em volta do corpo
+        fila, grupo = [falta.pop()], []
+        while fila:
+            x, y = fila.pop(); grupo.append((x, y))
+            for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                if (x + i, y + j) in falta:
+                    falta.discard((x + i, y + j)); fila.append((x + i, y + j))
+        if len(grupo) < 60:
+            for p in grupo:
+                r.putpixel(p, (0, 0, 0, 0))
+    return r
 
 
+def maelis(q, d, i, a):
+    """Cabelo grisalho em coque baixo, vestido rosa-queimado de bolinhas e avental."""
+    tons = [(232, 222, 214), (200, 188, 186), (160, 148, 154), (116, 104, 116), (76, 66, 82)]; xale = [(240, 224, 190), (212, 190, 154), (166, 140, 116), (106, 84, 78)]; vest = [(186, 106, 112), (152, 82, 94), (112, 58, 76), (72, 38, 56)]
+    B = (".0112.", "001123", "011223", "112233", ".2333.")
+
+    def atras(r, d, topo, meio):
+        x = (None, meio - 10, meio - 11, meio - 7, meio - 3)[d]
+        if x is not None:
+            f.colar(r, {(int(x) + k, topo + 9 + j): tons[int(c)] for j, l in enumerate(B) for k, c in enumerate(l) if c != "."})
+        for y in range(topo + 26, topo + 46):
+            for x in range(Q):
+                p = r.getpixel((x, y))
+                if p[:3] in vest[:3] and (x * 2 + y * 3) % 11 == 0:
+                    r.putpixel((x, y), (228, 164, 160, 255))
+                if d < 2 and p[:3] in vest and abs(x - meio + .5 - d) < 5 and y > topo + 29:
+                    r.putpixel((x, y), LINHO[1 if x < meio + 2 else 2] + (255,))
+    return preso(vestida(q, tons, xale, vest), q, d, q.getbbox()[1], tons, xale, vest, atras)
+
+
+def edith(q, d, i, a):
+    """Lenço vinho na cabeça, vestido marrom-oliva e xale escuro."""
+    xale = [(116, 94, 84), (90, 72, 70), (64, 50, 56), (42, 32, 42)]; vest = [(140, 130, 96), (110, 100, 78), (80, 72, 62), (52, 46, 46)]; len_ = [(176, 78, 80), (142, 56, 66), (104, 40, 54), (70, 28, 44)]
+    topo = q.getbbox()[1]
+
+    def atras(r, d, topo, meio):
+        for y in range(topo, topo + 15):
+            for x in range(Q):
+                p = r.getpixel((x, y)); k = y - topo
+                if p[3] and p[:3] in GRISALHO and (k < 8 or d > 2 or d == 2 and x < meio + 1 or abs(x - meio) > 6.5):
+                    r.putpixel((x, y), len_[GRISALHO.index(p[:3]) if GRISALHO.index(p[:3]) < 4 else 3] + (255,))
+        if d in (3, 4):                                                # pontas do nó
+            for j in range(8):
+                for k in (-2, -1, 1, 2):
+                    if j > 1 or abs(k) == 1:
+                        r.putpixel((int(meio) + k + (j // 3 if k > 0 else -(j // 3)), topo + 14 + j), len_[1 + (abs(k) == 2) + (j > 5)] + (255,))
+    return preso(vestida(q, GRISALHO, xale, vest), q, d, topo, GRISALHO, xale, vest, atras)
+
+
+def eleanor(q, d, i, a):
+    return RECEITAS["eleanor"](q, d, i, a)
+
+
+QUEM = {**{n: ("heroi", r) for n, r in RECEITAS.items()}, "dalva": ("morgana", dalva), "maelis": ("morgana", maelis), "edith": ("morgana", edith)}
 IRIS = {"garrick": (122, 82, 50), "cecilia": (92, 132, 74), "thorne": (74, 124, 170), "bento": (120, 84, 48), "ambrose": (104, 132, 156), "eleanor": (84, 118, 160), "marina": (96, 60, 40),
         "orvell": (104, 128, 72), "davi": (92, 56, 38), "vessa": (74, 146, 128), "sebastiao": (108, 72, 48), "rowan": (112, 108, 132), "livia": (128, 88, 48), "nyra": (98, 60, 38), "caio": (110, 122, 62)}
 
@@ -348,11 +396,11 @@ def altura(nome):
 
 def folha(nome):
     """Parado e andando, nas cinco direções desenhadas."""
-    fonte, f = QUEM[nome]
+    fonte, receita = QUEM[nome]
     im = Image.open(f"{m.SAIDA}/{fonte}.png").convert("RGBA"); o = Image.new("RGBA", (Q * 8, Q * 10), (0, 0, 0, 0))
     for l in range(10):
         for i in range(8):
-            c = (i * Q, l * Q, i * Q + Q, l * Q + Q); q = im.crop(c); s = f(q, l % 5, i, l // 5)
+            c = (i * Q, l * Q, i * Q + Q, l * Q + Q); q = im.crop(c); s = receita(q, l % 5, i, l // 5)
             if nome in IRIS:
                 s = rosto.pintar_olhos(s, rosto.achar_olhos(q, l % 5), q, IRIS[nome], altura(nome))
             o.paste(s, c[:2])

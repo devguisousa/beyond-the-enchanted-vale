@@ -10,7 +10,7 @@ import montar as m  # noqa: E402
 b, c = m.base, m.base.c
 ESCURO = c("#1a141f")
 CORES = {"v": "#2d5f43", "V": "#447f52", "g": "#66a35f", "G": "#93c272", "L": "#c4dd8e", "o": "#a94a2c", "O": "#d9703a", "Y": "#f0a868", "p": "#7c8f5a", "P": "#a9b98a", "w": "#dfe6c4",
-         "a": "#2f5f7d", "A": "#5b8b9b", "B": "#a5cdc9", "m": "#4a464a", "M": "#8d8476", "N": "#cdc4ab", "s": "#6a4437", "S": "#aa7d57", "T": "#dcc39a", "k": "#1a141f"}
+         "a": "#2f5f7d", "A": "#5b8b9b", "B": "#a5cdc9", "m": "#4a464a", "M": "#8d8476", "N": "#cdc4ab", "s": "#6a4437", "S": "#aa7d57", "T": "#dcc39a", "k": "#1a141f", "r": "#8a2430", "R": "#c8382f", "q": "#f0907a", "z": "#8a5a24", "Z": "#d8a03c", "x": "#f6d878"}
 
 PLANTAS = {
     "cenoura": (("....", ".LG.", "G..g", ".VV."),
@@ -21,12 +21,23 @@ PLANTAS = {
               ("..LG...", ".GGgG..", "GgLGgg.", ".VgVgV.", "..vVv.."),
               ("...LGL...", ".LGgGgG..", "GgLGwGgG.", "GgGwwGggV", ".VgGgGVV.", "..vVvVv.."),
               ("...LGGL.L..", ".LGgGgGGgL.", "LGgLGwLGgGG", "GgLGwwwGLgg", "GGgLwwGgGgV", ".VgGgGgGVV.", "..VvgVgVv..", "...vvVvv...")),
+    "tomate": (("....", ".LG.", "G..g", ".VV."),
+               ("..G.G..", ".GgGg..", "G.VgG..", ".gVgg..", "..V...."),
+               ("..G.GG...", ".GgGgGg..", "GgYVgGgG.", ".gGVgYg..", "GgVgVgG..", "..gVg....", "...V....."),
+               ("...G.GG....", ".GgGgGgG...", "GgRqVgGgGg.", ".gRrVGRqgG.", "GgVgVgRrg..", ".GRqVgGgG..", "..RrVgg....", "....V......")),
+    "abobora": (("....", ".LG.", "G..g", ".VV."),
+                (".G..G..", "GgGgGg.", ".GVgGG.", "..VgV.."),
+                ("..GG..G..", ".GggGgGg.", "GgYGgVgG.", ".GgVgGgVG", "..VgVgV.."),
+                ("..GG...G...", ".GgGgGgGg..", "GgG.YOOYgG.", ".GgYOOoOOg.", "..gOOoOOoV.", "..VoOOoOoV.", "....ooooo..")),
 }
 ICONES = {
     "regador": ("..........kk....", ".........kAAk...", "........kA..Ak..", "kk......kA..Ak..", "kBk....kkkkkkAk.", ".kBk..kBBAAAAkk.", "..kBkkBBAAAAaak.", "...kBkBAAAAAaak.", "....kkBAAAAAaakk",
                 "......kBAAAAaaAk", "......kBAAAAaaAk", "......kBAAAAaaAk", "......kAAAAAaakk", "......kAAAaaaak.", ".......kkkkkkk.."),
     "cenoura": ("..........G.g...", ".........gG.Gg..", "........GgGgG...", ".........VgVG...", ".......kkkVV....", "......kYOOkk....", ".....kYOOOok....", "....kYOOoOok....", "...kYOOOOok.....", "...kOoOOok......", "..kYOOOok.......", "..kOOook........", ".kOOok..........", ".kOkk...........", "..k............."),
     "couve": ("......kkkk......", "....kkLGGLkk....", "...kLGgGGgGLk...", "..kGgLGwLGgGGk..", ".kLGgGwwwGLgGgk.", ".kGgLGwwwwGgGgk.", ".kGGgLwwGwgGgVk.", ".kgGgGgGGgGgVVk.", ".kVgGgGgGgGgVvk.", "..kVgVgGgVgVvk..", "..kkVVgVVgVvkk..", "....kkvVvvkk....", "......kPPk......", "......kPwk......", ".......kk......."),
+    "tomate": ("................", "......G.G.......", ".....kGVGk......", "...kkGgVgGkk....", "..kRRRVRRRRRk...", "..kRqRRRRRRrk...", ".kRqqRRRRRRrrk..", ".kRqRRRRRRRrrk..", ".kRRRRRRRRRrrk..", ".kRRRRRRRRrrrk..", "..kRRRRRRrrrk...", "..krRRRRrrrrk...", "...kkrrrrrkk....", ".....kkkkk......"),
+    "abobora": ("........VV......", ".......VgV......", "....kkkVVkkk....", "..kkYOkOOOkOkk..", ".kYOOoOYOOoOOok.", ".kYOoOOYOOOoOok.", "kYOOoOYYOOOoOook", "kYOOoOYOOOOoOook", "kYOOoOYOOOOoOook", "kOOOoOOOOOOoOook", ".kOOoOOOOOOoook.", ".kkOoOOOOOOookk.", "...kkooooookk...", ".....kkkkkk....."),
+    "moeda": ("................", ".....kkkkkk.....", "...kkxxZZZZkk...", "..kxxZZZZZZZzk..", ".kxxZZzzzzZZZzk.", ".kxZZzxxZZzZZzk.", "kxxZzxZZZZZzZZzk", "kxZZzxZkkZZzZZzk", "kxZZzZZkkZZzZZzk", "kxZZzZZZZZZzZzzk", ".kZZZzZZZZzZZzk.", ".kZZZZzzzzZZzzk.", "..kZZZZZZZZzzk..", "...kkzzzzzzkk...", ".....kkkkkk....."),
     "gota": (".......k........", "......kBk.......", "......kBk.......", ".....kBAAk......", ".....kBAAk......", "....kBAAAak.....", "....kBAAAak.....", "....kAAAaak.....", ".....kAaak......", "......kkk......."),
 }
 
@@ -96,6 +107,8 @@ def exportar(pasta):
     for n, l in ICONES.items():
         im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); im.alpha_composite(desenho(l), (0, 0)); im.save(f"{pasta}/icone_{n}.png")
     sementes("#d9703a", "#f0a868", PLANTAS["cenoura"][0]).save(f"{pasta}/icone_sementes_cenoura.png")
+    sementes("#c8382f", "#f0907a", PLANTAS["tomate"][0]).save(f"{pasta}/icone_sementes_tomate.png")
+    sementes("#d8a03c", "#f6d878", PLANTAS["abobora"][0]).save(f"{pasta}/icone_sementes_abobora.png")
     sementes("#447f52", "#93c272", PLANTAS["couve"][0]).save(f"{pasta}/icone_sementes_couve.png")
 
 

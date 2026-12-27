@@ -95,7 +95,7 @@ def objetos():
         ("lampiao", x - 2.4, y - 3.1), ("lampiao", x + 5.2, y - 3.7), ("lampiao", x - 6.4, y + 1.8), ("lampiao", x + 6.4, y + 1.8),
         ("caixote", 34.1, 34.2), ("caixote", 34.9, 34.6), ("floreira", 38.4, 27.5), ("floreira", 45.6, 27.5), ("banco", 37.0, 29.7),
         # rua oeste
-        ("lampiao", 25.6, 34.2), ("barril", 26.5, 33.6), ("floreira", 18.2, 34.2), ("lampiao", 15.3, 34.0), ("toras", 5.2, 34.4), ("toras", 4.4, 36.6), ("toco", 5.0, 38.4), ("lago", 22.1, 41.9), ("banco", 18.3, 38.4), ("balanco", 33.6, 42.2),
+        ("lampiao", 25.6, 34.2), ("barril", 26.5, 33.6), ("floreira", 18.2, 34.2), ("lampiao", 15.3, 34.0), ("toras", 5.2, 34.4), ("toras", 4.4, 36.6), ("toco", 5.0, 38.4), ("lago", 22.1, 41.9), ("banco", 18.3, 38.4), ("balanco", 33.5, 42.3),
         # rua leste
         ("bigorna", 59.0, 34.9), ("barril", 60.2, 34.0), ("caixote", 50.6, 34.2), ("lampiao", 61.2, 34.3), ("lampiao", 70.0, 34.0), ("feno", 78.6, 33.9), ("feno", 79.6, 34.9), ("carroca", 77.6, 37.0),
         ("plantio1", 67.8, 39.4), ("plantio2", 77.0, 40.4), ("plantio1", 77.0, 43.2), ("espantalho", 79.9, 42.0), ("cerca", 77.2, 45.4), ("cerca", 73.4 + 7.6, 45.4),
