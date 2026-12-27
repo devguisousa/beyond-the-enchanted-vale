@@ -4,8 +4,13 @@
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.
-- Combate: espada, escudo com três bloqueios, esquiva, vida, energia e desmaio.
-- Gruta depois da ponte, com slimes, fungos vivos, itens caídos e um baú.
+- Combate: sequência de três golpes, escudo com três bloqueios, esquiva, especial, vida, energia e desmaio.
+- Magia com cajado: dardo, orbe carregada, círculo de runas e eclipse.
+- Efeitos de golpe e magia feitos no PixelLab, com luz e tremor de câmera.
+- Gruta de recursos depois da ponte, em estilo de ruína, e uma ruína de teste abaixo dela.
+- Seis criaturas: slime, fungo vivo, troll, enraizado, lobisomem e mulher fantasma.
+- Minérios que se quebram com a espada.
+- Barras de vida, energia e especial em moldura de pedra e ferro.
 - Comer colheita recupera vida.
 - Correção das mãos duplicadas ao tricotar e mexer a tigela, do coque da Maelis e do aviso E sobre o protagonista.
 - Quatro crianças no vilarejo, do tamanho da Lina, e seis moradores novos que completam as famílias.

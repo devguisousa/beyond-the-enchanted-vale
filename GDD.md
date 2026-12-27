@@ -156,13 +156,20 @@ Só personagens adultos elegíveis podem ter romance.
 - Falas e respostas a presentes dos moradores novos, e respostas a presentes de todos, em `Falas.txt`.
 - Falas de amigo e de próximo para os 18 moradores, em `Falas.txt`.
 - Combate: vida 100 e energia 100. A energia volta depois de 0,6 s sem gastar.
-- Espada velha: dano 12, gasta 11 de energia. Ataca para onde o mouse aponta.
+- Espada velha: dano 12, gasta 11 de energia por golpe. Sequência de corte, volta e batida final, que vale 1,8 vez.
+- Barra de especial: enche ao acertar (7), bloquear bem (24) e apanhar (5). Com ela cheia, R solta o giro em brasa ou o eclipse. Um contra-ataque com a barra cheia vira especial.
+- Cajado torto, para teste: dardo (9 de energia), orbe carregada (28), círculo de runas (36) e eclipse, o especial.
 - Escudo: segurar reduz 75% do dano e gasta energia. Erguer até 0,2 s antes do golpe anula o dano, abre o inimigo e faz o próximo golpe valer o dobro. Contra golpe forte, desequilibra por mais tempo.
 - Esquiva: 22 de energia, com um instante sem levar dano.
 - Comer colheita ou cogumelo recupera vida.
 - Sem vida, o protagonista desmaia e acorda em casa no dia seguinte. Só perde o dia.
-- Gruta depois da ponte: slimes, que caçam aos pulos, e fungos vivos, que fingem ser cogumelos e defendem o canto deles. À noite há menos, mais fortes e com mais itens. Um baú com 40 moedas e 5 cogumelos.
-- Jogos antigos recebem a espada e o escudo ao carregar.
+- Gruta depois da ponte, para aprender e colher: slimes, que caçam aos pulos, fungos vivos, que fingem ser cogumelos, e veios de pedra, cobre e ferro, que voltam em 3 dias. À noite há menos criaturas, mais fortes e com mais itens. Um baú com 40 moedas e 5 cogumelos.
+- Ruína abaixo dela, só para teste, com as quatro criaturas novas:
+  - Troll: lento, golpe em área com aviso longo.
+  - Enraizado: finge ser uma árvore seca e defende o canto dele.
+  - Lobisomem: ronda e salta, às vezes duas vezes. No jogo final, caça à noite.
+  - Mulher fantasma: atravessa paredes, some, aparece nas costas e o toque dela deixa o protagonista lento.
+- Jogos antigos recebem a espada, o escudo e o cajado ao carregar.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -197,7 +204,7 @@ Só personagens adultos elegíveis podem ter romance.
 - Loja da Cecília, das 7h30 às 17h, com moedas salvas no jogo.
 - Dez corações por pessoa, salvos no jogo, com conversa, companhia, presentes, retribuição e página de pessoas na mochila.
 - Reação, distância e falas próprias conforme os corações.
-- Combate com espada, escudo e esquiva, vida e energia, em uma gruta com duas criaturas, itens caídos e um baú.
+- Combate com espada, escudo, esquiva, especial e magia, contra seis criaturas, com itens caídos, minérios e um baú.
 - Clique na barra rápida para escolher o item, além dos números e da roda do mouse.
 - Loja com prateleira, cartão do produto, quantidade e cesta. Mochila com cartão do item.
 - Gestos de trabalho, reações e balões de emoção dos moradores.
@@ -205,4 +212,4 @@ Só personagens adultos elegíveis podem ter romance.
 - Interior da estalagem e da biblioteca, com horário de funcionamento.
 
 ## 5. Sistemas não implementados
-Todos os demais, entre eles: escolhas de diálogo, troca de regiões, especiais e outras armas, durabilidade, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.
+Todos os demais, entre eles: escolhas de diálogo, troca de regiões, outras armas, durabilidade, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.

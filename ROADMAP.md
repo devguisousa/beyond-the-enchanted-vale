@@ -8,11 +8,11 @@ Mapa, casa, vilarejo, tempo, horta, loja, salvamento, 29 moradores com rotina, r
 ## A construir
 | Ordem | Parte | O que entra |
 |---|---|---|
-| 1 | Combate e primeira caverna | **Em andamento.** Prontos: vida, energia, espada, escudo, esquiva, slime, fungo vivo, itens caídos e desmaio. Faltam: especial, outras armas, durabilidade e mais criaturas |
+| 1 | Combate e primeira caverna | **Em andamento.** Prontos: espada, escudo, esquiva, especial, magia de teste, seis criaturas, minérios e desmaio. Faltam: outras armas, equipamentos, durabilidade, ferreiro e as demais criaturas |
 | 2 | Missões e escolhas | Diário, missões, respostas nos diálogos e escolhas que o jogo lembra. Capítulo 1 jogável |
 | 3 | Habilidades e atividades | Sobrevivência, Exploração, Construção, Conhecimento e Magia. Pesca, mineração e fabricação |
 | 4 | Capítulos 2 a 4 | O despertar, sussurros na escuridão, Morgana e o começo da magia |
-| 5 | Regiões novas | Estrada do lago, mata, minas e montanhas |
+| 5 | Regiões novas | Mapa amplo, com estrada do lago, mata, minas, montanhas e 8 cavernas longe da cidade |
 | 6 | Capítulos 5 a 8 | Marcas do passado, confiança, captura da irmã e resgate |
 | 7 | Capítulos 9 a 12 e finais | Verdade proibida, vilarejo em ruínas, confronto e desfechos |
 | 8 | Novo Jogo+ | Casamento e continuação |

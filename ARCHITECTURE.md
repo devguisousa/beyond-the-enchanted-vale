@@ -102,14 +102,17 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 
 ## Combate
 ```
-HeroCombat -> Vitals e Guard (regras) -> Enemy.TakeHit
-Enemy (vida, recuo, morte, itens) -> Slime, LivingFungus (comportamento) -> HeroCombat.TakeHit
+HeroCombat (golpes, guarda, esquiva, especial) -> Vitals, Guard e SpecialGauge (regras)
+HeroMagic (dardo, orbe, círculo, eclipse) -> Projectile e AreaSpell
+        \-> HeroCombat.Hit -> Enemy.TakeHit
+Enemy (vida, recuo, tontura, morte, itens) -> Slime, LivingFungus, Brute, Werewolf, Ghost -> HeroCombat.TakeHit
 ```
-- Criatura nova: desenhar a folha em `combate.py`, herdar de `Enemy`, criar o `EnemyData` em `ValleyRoadBuilder.Cave.cs` e posicionar em `caverna.py`.
+- Criatura nova: desenhar a folha em `criaturas.py`, herdar de `Enemy`, registrar tamanho e números em `ValleyRoadBuilder.Cave.cs` e posicionar em `caverna.py`.
 - `EnemyData` guarda só os números da espécie. O estado de cada criatura fica em `Enemy`.
-- Golpe e guarda são as linhas 10 a 14 da folha de ações do herói. Vale para todas as aparências.
+- Folha de ações do herói: seis grupos de cinco vistas com oito quadros. Na ordem: regar, plantar, corte, volta, batida final e guarda com conjuro.
+- `EffectLibrary` reúne os efeitos. `Effect.Play` toca um deles, com luz própria.
 - `PlayerController.Busy` impede andar e agir sem parar o relógio. `Lock` para tudo.
-- `DayLighting` troca a luz do dia pela da gruta quando o herói está nela.
+- Gruta nova: acrescentar em `MAPAS`, de `caverna.py`, e em `CavePlaces`. Paredes, colisão e luz saem do desenho.
 
 ## Imagens alinhadas aos pixels
 - `ArtImporter` põe o pivô de toda imagem em um pixel inteiro, e os objetos ficam em posições inteiras. Em meio pixel, a placa de vídeo troca de coluna conforme a câmera anda, e tracinhos correm pelo desenho. O teste `CenarioFicaAlinhadoAosPixels` acusa.

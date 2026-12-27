@@ -75,8 +75,18 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 
 ## Monstros
 - Referências do diretor: `jogo referencias/monstros` e `jogo referencias/Boss`, fora do repositório. Orientam clima e tipo de criatura, sem copiar o desenho.
-- Feitos, aguardando aprovação: slime e fungo vivo (`combate.py`).
+- Sombrios desde o início, com corpo torto, olhos acesos e poucas cores. Adulto até o dobro da altura do protagonista.
+- Feitos, aguardando aprovação: slime e fungo (`combate.py`), troll, enraizado, fantasma e lobisomem (`criaturas.py`).
 - Todo golpe tem um aviso visível antes, como encolher ou inchar.
+
+## Grutas
+- Ruína de calcário dourado sobre sombra azul-escura. A luz entra em feixes e bate no chão, e o resto quase some.
+- Estátuas encapuzadas sem rosto, colunas rachadas, lajes quebradas, capim seco e velas.
+
+## Golpes e magia
+- Feitos na oficina de efeitos do PixelLab, que é gratuita. Originais em `Arte/pixellab/original/efeitos/`, recorte em `efeitos.py`.
+- Espada: brasa, do vinho ao branco, com borda magenta. Magia: roxo vivo, com toques de rosa e laranja.
+- Todo golpe forte tem clarão, fagulhas que ficam no ar e um tremor curto da câmera.
 
 ## Produção com o PixelLab
 1. Personagem novo: `create_character_pro_flash`, 52×52, `low top-down`, com o herói (sul) como imagem de estilo e **sem** copiar a paleta dele. Custa 6 gerações.
