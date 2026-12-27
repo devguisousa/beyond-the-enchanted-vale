@@ -1,0 +1,6331 @@
+fileFormatVersion: 2
+guid: 0e3f5d35a71b3c4559528d59d3216335
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 761442439881433037
+    second: calcada_0
+  - first:
+      213: -1131063196966404760
+    second: calcada_1
+  - first:
+      213: 1163384810484753294
+    second: calcada_2
+  - first:
+      213: 3761952369692392786
+    second: calcada_3
+  - first:
+      213: -4808623601108916116
+    second: calcada_4
+  - first:
+      213: 5673955270321867272
+    second: calcada_5
+  - first:
+      213: -6068337222870121026
+    second: calcada_6
+  - first:
+      213: 1643009579998111813
+    second: calcada_7
+  - first:
+      213: -7856227655199341857
+    second: calcada_8
+  - first:
+      213: -2679545383062657485
+    second: calcada_9
+  - first:
+      213: -5794127673870643267
+    second: calcada_10
+  - first:
+      213: 5593017366408039725
+    second: calcada_11
+  - first:
+      213: -6867474061937055512
+    second: calcada_12
+  - first:
+      213: 8937154572571360259
+    second: calcada_13
+  - first:
+      213: 6053723489384915896
+    second: calcada_14
+  - first:
+      213: 5479478030772142090
+    second: calcada_15
+  - first:
+      213: -8801131695580562786
+    second: calcada_16
+  - first:
+      213: -825275442668117314
+    second: calcada_17
+  - first:
+      213: -2892378521611118654
+    second: calcada_18
+  - first:
+      213: -1649846150016181932
+    second: calcada_19
+  - first:
+      213: -3203385540371493288
+    second: calcada_20
+  - first:
+      213: -1664535474183567347
+    second: calcada_21
+  - first:
+      213: 5684817464395527453
+    second: calcada_22
+  - first:
+      213: 9074526634132434136
+    second: calcada_23
+  - first:
+      213: 3091312173416069356
+    second: calcada_24
+  - first:
+      213: 1960821360621129695
+    second: calcada_25
+  - first:
+      213: 4501705692970170747
+    second: calcada_26
+  - first:
+      213: 8224144220369445611
+    second: calcada_27
+  - first:
+      213: 4731528406153800083
+    second: calcada_28
+  - first:
+      213: -1789520183449849155
+    second: calcada_29
+  - first:
+      213: -1219572088482060253
+    second: calcada_30
+  - first:
+      213: 954528649323158649
+    second: calcada_31
+  - first:
+      213: -8848171901263819016
+    second: calcada_32
+  - first:
+      213: 3036448347836259672
+    second: calcada_33
+  - first:
+      213: -8654057426433090597
+    second: calcada_34
+  - first:
+      213: 6677339502730554037
+    second: calcada_35
+  - first:
+      213: 3320785376123929592
+    second: calcada_36
+  - first:
+      213: -6314933928191032221
+    second: calcada_37
+  - first:
+      213: -1387189586278431246
+    second: calcada_38
+  - first:
+      213: -5359366849562660021
+    second: calcada_39
+  - first:
+      213: -5806190092607863231
+    second: calcada_40
+  - first:
+      213: 2265690607815783591
+    second: calcada_41
+  - first:
+      213: -8279173905984682738
+    second: calcada_42
+  - first:
+      213: -2341286981166241345
+    second: calcada_43
+  - first:
+      213: 2215646982494290558
+    second: calcada_44
+  - first:
+      213: -5128614462682250982
+    second: calcada_45
+  - first:
+      213: -2228352141845471457
+    second: calcada_46
+  - first:
+      213: -2475861234351626498
+    second: calcada_47
+  - first:
+      213: 9059041393612778212
+    second: calcada_48
+  - first:
+      213: -1802629190666530996
+    second: calcada_49
+  - first:
+      213: 6128981758602232741
+    second: calcada_50
+  - first:
+      213: 4106678256625859573
+    second: calcada_51
+  - first:
+      213: 8447871763849623805
+    second: calcada_52
+  - first:
+      213: 1345700954192921299
+    second: calcada_53
+  - first:
+      213: -2541930095960531166
+    second: calcada_54
+  - first:
+      213: -3167136790002823143
+    second: calcada_55
+  - first:
+      213: -3404876182301721261
+    second: calcada_56
+  - first:
+      213: -6035303590449523703
+    second: calcada_57
+  - first:
+      213: 898903729160975102
+    second: calcada_58
+  - first:
+      213: -4616084399404161922
+    second: calcada_59
+  - first:
+      213: 5575423910999453909
+    second: calcada_60
+  - first:
+      213: -3617025049753077199
+    second: calcada_61
+  - first:
+      213: 7656752429159984856
+    second: calcada_62
+  - first:
+      213: 4927711270901032558
+    second: calcada_63
+  - first:
+      213: -937171278987633782
+    second: calcada_64
+  - first:
+      213: 2538760963983278469
+    second: calcada_65
+  - first:
+      213: -1050919487611688278
+    second: calcada_66
+  - first:
+      213: 1089227734779970447
+    second: calcada_67
+  - first:
+      213: 9055084010504247534
+    second: calcada_68
+  - first:
+      213: 1069018955408459479
+    second: calcada_69
+  - first:
+      213: -1867917417091153757
+    second: calcada_70
+  - first:
+      213: 5565055606344037886
+    second: calcada_71
+  - first:
+      213: -1112604357619735099
+    second: calcada_72
+  - first:
+      213: 990986334978642425
+    second: calcada_73
+  - first:
+      213: -3371914126613814181
+    second: calcada_74
+  - first:
+      213: 8846755251137374002
+    second: calcada_75
+  - first:
+      213: -2764608535801158643
+    second: calcada_76
+  - first:
+      213: -3793226687250800850
+    second: calcada_77
+  - first:
+      213: -2796012572370997518
+    second: calcada_78
+  - first:
+      213: 1911192801481786110
+    second: calcada_79
+  - first:
+      213: 19847446799220906
+    second: calcada_80
+  - first:
+      213: -5779122646857167644
+    second: calcada_81
+  - first:
+      213: 172084460623670622
+    second: calcada_82
+  - first:
+      213: 8211079566358259155
+    second: calcada_83
+  - first:
+      213: 4472424767261427350
+    second: calcada_84
+  - first:
+      213: -6801214414207438762
+    second: calcada_85
+  - first:
+      213: -7829411133122379616
+    second: calcada_86
+  - first:
+      213: -8038980130801163296
+    second: calcada_87
+  - first:
+      213: 1391578025518375453
+    second: calcada_88
+  - first:
+      213: -6664125102045789237
+    second: calcada_89
+  - first:
+      213: -229485113269767522
+    second: calcada_90
+  - first:
+      213: -546244845265157347
+    second: calcada_91
+  - first:
+      213: 4399342147456857982
+    second: calcada_92
+  - first:
+      213: 5575500246395764130
+    second: calcada_93
+  - first:
+      213: 3244105557679273827
+    second: calcada_94
+  - first:
+      213: 2546304485146591719
+    second: calcada_95
+  - first:
+      213: 7496189806270258857
+    second: calcada_96
+  - first:
+      213: -6095499010168042729
+    second: calcada_97
+  - first:
+      213: 3556723138195054418
+    second: calcada_98
+  - first:
+      213: -2681003283660890960
+    second: calcada_99
+  - first:
+      213: -6677382716401920693
+    second: calcada_100
+  - first:
+      213: -6026337113549641486
+    second: calcada_101
+  - first:
+      213: -8964605556717890974
+    second: calcada_102
+  - first:
+      213: -6862528536928813459
+    second: calcada_103
+  - first:
+      213: 3903970354867116656
+    second: calcada_104
+  - first:
+      213: -3102754739563654026
+    second: calcada_105
+  - first:
+      213: 5306642668067003406
+    second: calcada_106
+  - first:
+      213: -5409422039911938497
+    second: calcada_107
+  - first:
+      213: -7548698867751548036
+    second: calcada_108
+  - first:
+      213: -5021903175156745721
+    second: calcada_109
+  - first:
+      213: 325158401076250182
+    second: calcada_110
+  - first:
+      213: 5320354658350385598
+    second: calcada_111
+  - first:
+      213: 6273668486319471705
+    second: calcada_112
+  - first:
+      213: -1639656014755766677
+    second: calcada_113
+  - first:
+      213: 4086915578015052437
+    second: calcada_114
+  - first:
+      213: 1130610329964263111
+    second: calcada_115
+  - first:
+      213: 3901715612145389604
+    second: calcada_116
+  - first:
+      213: -4076987177877957846
+    second: calcada_117
+  - first:
+      213: -8902984503315074296
+    second: calcada_118
+  - first:
+      213: -3133181713044077142
+    second: calcada_119
+  - first:
+      213: -1518738005505026241
+    second: calcada_120
+  - first:
+      213: -5922576236812124655
+    second: calcada_121
+  - first:
+      213: -1595453870486503258
+    second: calcada_122
+  - first:
+      213: -4298816827731148869
+    second: calcada_123
+  - first:
+      213: -3046249484534925580
+    second: calcada_124
+  - first:
+      213: -4213564874484877677
+    second: calcada_125
+  - first:
+      213: -6864836551461684594
+    second: calcada_126
+  - first:
+      213: 6248269027142311517
+    second: calcada_127
+  - first:
+      213: -6722218015028011923
+    second: calcada_128
+  - first:
+      213: -389098345336223355
+    second: calcada_129
+  - first:
+      213: 4842012233955531207
+    second: calcada_130
+  - first:
+      213: 4302922698485237136
+    second: calcada_131
+  - first:
+      213: -1031190150575998647
+    second: calcada_132
+  - first:
+      213: 3437073901500277683
+    second: calcada_133
+  - first:
+      213: -2282530134440851199
+    second: calcada_134
+  - first:
+      213: 1039794375090554422
+    second: calcada_135
+  - first:
+      213: 2833269033686928255
+    second: calcada_136
+  - first:
+      213: -87864821685052245
+    second: calcada_137
+  - first:
+      213: -6033549576684659597
+    second: calcada_138
+  - first:
+      213: -6123154101152071585
+    second: calcada_139
+  - first:
+      213: -2166561667850593861
+    second: calcada_140
+  - first:
+      213: 942936170904422690
+    second: calcada_141
+  - first:
+      213: 5730375137668858604
+    second: calcada_142
+  - first:
+      213: 7163646052281143965
+    second: calcada_143
+  - first:
+      213: 7566465642313119890
+    second: calcada_144
+  - first:
+      213: -7734961707744019652
+    second: calcada_145
+  - first:
+      213: -5402987308342435030
+    second: calcada_146
+  - first:
+      213: 4163271622958004880
+    second: calcada_147
+  - first:
+      213: 4162399155258206350
+    second: calcada_148
+  - first:
+      213: -8213854215767299187
+    second: calcada_149
+  - first:
+      213: -7311735701614983146
+    second: calcada_150
+  - first:
+      213: -3202175953831184994
+    second: calcada_151
+  - first:
+      213: 5927560999528392817
+    second: calcada_152
+  - first:
+      213: 6823294208510980533
+    second: calcada_153
+  - first:
+      213: 3745053666788111195
+    second: calcada_154
+  - first:
+      213: -526308035430026896
+    second: calcada_155
+  - first:
+      213: 7354927351502841463
+    second: calcada_156
+  - first:
+      213: 6019738769271881183
+    second: calcada_157
+  - first:
+      213: -6249820473904844077
+    second: calcada_158
+  - first:
+      213: -8330834793423003597
+    second: calcada_159
+  - first:
+      213: -1192733448713472169
+    second: calcada_160
+  - first:
+      213: 4940517402030545050
+    second: calcada_161
+  - first:
+      213: 7812020337569318626
+    second: calcada_162
+  - first:
+      213: 6447659014006459568
+    second: calcada_163
+  - first:
+      213: 2193151178331694337
+    second: calcada_164
+  - first:
+      213: -6604643052887120749
+    second: calcada_165
+  - first:
+      213: 5993004174725748740
+    second: calcada_166
+  - first:
+      213: -2546916750861347890
+    second: calcada_167
+  - first:
+      213: -3096355341394274531
+    second: calcada_168
+  - first:
+      213: 7589799152016350363
+    second: calcada_169
+  - first:
+      213: 2060117578325775255
+    second: calcada_170
+  - first:
+      213: 7973208820870005635
+    second: calcada_171
+  - first:
+      213: 4747479909143538294
+    second: calcada_172
+  - first:
+      213: 2293671424989360011
+    second: calcada_173
+  - first:
+      213: -3305141317474706789
+    second: calcada_174
+  - first:
+      213: 7727329893781327130
+    second: calcada_175
+  - first:
+      213: 5573549515815738338
+    second: calcada_176
+  - first:
+      213: 1316814705616524541
+    second: calcada_177
+  - first:
+      213: -698478857409482799
+    second: calcada_178
+  - first:
+      213: 6652172404851710438
+    second: calcada_179
+  - first:
+      213: -7413180541702639009
+    second: calcada_180
+  - first:
+      213: -8432754200727082705
+    second: calcada_181
+  - first:
+      213: -6122268038465841249
+    second: calcada_182
+  - first:
+      213: 5372025788031882460
+    second: calcada_183
+  - first:
+      213: -5249417172122185576
+    second: calcada_184
+  - first:
+      213: -4494748823624167159
+    second: calcada_185
+  - first:
+      213: 8824962572516673773
+    second: calcada_186
+  - first:
+      213: 4915474429391906203
+    second: calcada_187
+  - first:
+      213: 3685399418357352947
+    second: calcada_188
+  - first:
+      213: -5182478625919276842
+    second: calcada_189
+  - first:
+      213: -5192692532032936879
+    second: calcada_190
+  - first:
+      213: -556294328051170502
+    second: calcada_191
+  - first:
+      213: 873062169257130485
+    second: calcada_192
+  - first:
+      213: 5533968009105815612
+    second: calcada_193
+  - first:
+      213: -8808530749593836277
+    second: calcada_194
+  - first:
+      213: -8760834493861357692
+    second: calcada_195
+  - first:
+      213: -1933916531606738755
+    second: calcada_196
+  - first:
+      213: -3054959878017794181
+    second: calcada_197
+  - first:
+      213: 3450149236663354891
+    second: calcada_198
+  - first:
+      213: -3105310123096744507
+    second: calcada_199
+  - first:
+      213: -5294795668549759906
+    second: calcada_200
+  - first:
+      213: 286431160155631045
+    second: calcada_201
+  - first:
+      213: -6820769385532576166
+    second: calcada_202
+  - first:
+      213: -1683554167380767766
+    second: calcada_203
+  - first:
+      213: -4186433399059356139
+    second: calcada_204
+  - first:
+      213: -54184370993417540
+    second: calcada_205
+  - first:
+      213: 3351443498790954325
+    second: calcada_206
+  - first:
+      213: -5965712918921277980
+    second: calcada_207
+  - first:
+      213: -6316106807904104131
+    second: calcada_208
+  - first:
+      213: 7734858878574330742
+    second: calcada_209
+  - first:
+      213: -4007262585742691325
+    second: calcada_210
+  - first:
+      213: -6601892741132317151
+    second: calcada_211
+  - first:
+      213: 8059467127275829247
+    second: calcada_212
+  - first:
+      213: 7144458297827859875
+    second: calcada_213
+  - first:
+      213: 4245941512090560864
+    second: calcada_214
+  - first:
+      213: 6477442953583409553
+    second: calcada_215
+  - first:
+      213: -7027111871418792698
+    second: calcada_216
+  - first:
+      213: 8302019695338456122
+    second: calcada_217
+  - first:
+      213: -5499519743127277308
+    second: calcada_218
+  - first:
+      213: -8662223782485627643
+    second: calcada_219
+  - first:
+      213: -2516800246237577101
+    second: calcada_220
+  - first:
+      213: 8741996104397581058
+    second: calcada_221
+  - first:
+      213: 6671337277723061807
+    second: calcada_222
+  - first:
+      213: 602836795022237717
+    second: calcada_223
+  - first:
+      213: -3256056333026813145
+    second: calcada_224
+  - first:
+      213: -3993679657819289594
+    second: calcada_225
+  - first:
+      213: 7285797846769518365
+    second: calcada_226
+  - first:
+      213: 4674085424235753418
+    second: calcada_227
+  - first:
+      213: -6825671377231182977
+    second: calcada_228
+  - first:
+      213: -6959235440380472505
+    second: calcada_229
+  - first:
+      213: 6068293888632789480
+    second: calcada_230
+  - first:
+      213: -7612909878011255571
+    second: calcada_231
+  - first:
+      213: 1646154602135833284
+    second: calcada_232
+  - first:
+      213: -2570952392493586420
+    second: calcada_233
+  - first:
+      213: 6601412635910039052
+    second: calcada_234
+  - first:
+      213: -6540292890275823968
+    second: calcada_235
+  - first:
+      213: 935603853536578851
+    second: calcada_236
+  - first:
+      213: -1659802344645199921
+    second: calcada_237
+  - first:
+      213: 3056273838033385160
+    second: calcada_238
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.029761905}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: calcada_0
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 149
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf1a026ddf219a00800000000000000
+      internalID: 761442439881433037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_1
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 157
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86dbc46d308ad40f0800000000000000
+      internalID: -1131063196966404760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_2
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 148
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83670e325c252010800000000000000
+      internalID: 1163384810484753294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_3
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 157
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25d3471afb3253430800000000000000
+      internalID: 3761952369692392786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_4
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 149
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c68e75ddf46544db0800000000000000
+      internalID: -4808623601108916116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_5
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 148
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80a8df6a140fdbe40800000000000000
+      internalID: 5673955270321867272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_6
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 148
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb5cb8d727fe8cba0800000000000000
+      internalID: -6068337222870121026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_7
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 140
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 548e95a02842dc610800000000000000
+      internalID: 1643009579998111813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_8
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 141
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd24e39529219f290800000000000000
+      internalID: -7856227655199341857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_9
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 140
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3362303cba750dad0800000000000000
+      internalID: -2679545383062657485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_10
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 141
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbf0ea7449f179fa0800000000000000
+      internalID: -5794127673870643267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_11
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 141
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2d875369a36e9d40800000000000000
+      internalID: 5593017366408039725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_12
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 141
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e86802e9b4d1b0a0800000000000000
+      internalID: -6867474061937055512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_13
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 141
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30cbfd09bb6270c70800000000000000
+      internalID: 8937154572571360259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_14
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 142
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3e9398075230450800000000000000
+      internalID: 6053723489384915896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_15
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 141
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a000bbacc340b0c40800000000000000
+      internalID: 5479478030772142090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_16
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 140
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9a3d7f6a591cd580800000000000000
+      internalID: -8801131695580562786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_17
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 132
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2e9ed7b580c84f0800000000000000
+      internalID: -825275442668117314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_18
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 134
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c7566f1f053cd7d0800000000000000
+      internalID: -2892378521611118654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_19
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 132
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4595d36faa19a19e0800000000000000
+      internalID: -1649846150016181932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_20
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 133
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ec883c2d94b83d0800000000000000
+      internalID: -3203385540371493288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_21
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 133
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0880492ec166e8e0800000000000000
+      internalID: -1664535474183567347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_22
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 133
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d157b3a4d5784ee40800000000000000
+      internalID: 5684817464395527453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_23
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 132
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dce84415e13fed70800000000000000
+      internalID: 9074526634132434136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_24
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 134
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce83e421b0c86ea20800000000000000
+      internalID: 3091312173416069356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_25
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 133
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdf02db73ac363b10800000000000000
+      internalID: 1960821360621129695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_26
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 132
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7937d80a75497e30800000000000000
+      internalID: 4501705692970170747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_27
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 133
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2e3b45897022270800000000000000
+      internalID: 8224144220369445611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_28
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 126
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 399a7754404c9a140800000000000000
+      internalID: 4731528406153800083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_29
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 124
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db2741bdfd85a27e0800000000000000
+      internalID: -1789520183449849155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_30
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 126
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328ab08a5a5331fe0800000000000000
+      internalID: -1219572088482060253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_31
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 124
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c17decfba2f3d00800000000000000
+      internalID: 954528649323158649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_32
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 125
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fec391198af43580800000000000000
+      internalID: -8848171901263819016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_33
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 125
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d1a9f3fa1a32a20800000000000000
+      internalID: 3036448347836259672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_34
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 124
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdbdf9f2f9c96e780800000000000000
+      internalID: -8654057426433090597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_35
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 126
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ba20f056ecaaac50800000000000000
+      internalID: 6677339502730554037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_36
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 125
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3cd2f84bcc51e20800000000000000
+      internalID: 3320785376123929592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_37
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 125
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3648c1edc09dc58a0800000000000000
+      internalID: -6314933928191032221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_38
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 124
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f5c0c1cb66bfbce0800000000000000
+      internalID: -1387189586278431246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_39
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 124
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4330d6de34bf95b0800000000000000
+      internalID: -5359366849562660021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_40
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 124
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14647bf8fd44c6fa0800000000000000
+      internalID: -5806190092607863231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_41
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 124
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a47cc98a99517f10800000000000000
+      internalID: 2265690607815783591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_42
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 126
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e05891c82377a1d80800000000000000
+      internalID: -8279173905984682738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_43
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 117
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9e65235e3128fd0800000000000000
+      internalID: -2341286981166241345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_44
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 117
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e720d3b013f8fbe10800000000000000
+      internalID: 2215646982494290558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_45
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 117
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a11c4e9915083d8b0800000000000000
+      internalID: -5128614462682250982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_46
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 116
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1fd1d6888d4311e0800000000000000
+      internalID: -2228352141845471457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_47
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 117
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef6af453359f3add0800000000000000
+      internalID: -2475861234351626498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_48
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 117
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea69df862e28bd70800000000000000
+      internalID: 9059041393612778212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_49
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 117
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f42944d46cbf6e0800000000000000
+      internalID: -1802629190666530996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_50
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 117
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a3c55ccf648e0550800000000000000
+      internalID: 6128981758602232741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_51
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 117
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb3105cd1addf830800000000000000
+      internalID: 4106678256625859573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_52
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 118
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df83f484c9edc3570800000000000000
+      internalID: 8447871763849623805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_53
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 117
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d2c29453e3eca210800000000000000
+      internalID: 1345700954192921299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_54
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 116
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22fd562ab0049bcd0800000000000000
+      internalID: -2541930095960531166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_55
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 117
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9109fc4aed11c04d0800000000000000
+      internalID: -3167136790002823143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_56
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 117
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35db7b9e6237fb0d0800000000000000
+      internalID: -3404876182301721261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_57
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 109
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904dd936c5b4e3ca0800000000000000
+      internalID: -6035303590449523703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_58
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 108
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2f9e7dd2c897c00800000000000000
+      internalID: 898903729160975102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_59
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 109
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e74ea4022bf50ffb0800000000000000
+      internalID: -4616084399404161922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_60
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 109
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d07757d182ef5d40800000000000000
+      internalID: 5575423910999453909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_61
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 109
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a37cd81eebdcdc0800000000000000
+      internalID: -3617025049753077199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_62
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 110
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dea03164cf324a60800000000000000
+      internalID: 7656752429159984856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_63
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 108
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e66aeb1fa4fb26440800000000000000
+      internalID: 4927711270901032558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_64
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 108
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b5e36efaf7ef2f0800000000000000
+      internalID: -937171278987633782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_65
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 109
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5810ad355ad7b3320800000000000000
+      internalID: 2538760963983278469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_66
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 109
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaaae554b426a61f0800000000000000
+      internalID: -1050919487611688278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_67
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 109
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8340139ad6bd1f00800000000000000
+      internalID: 1089227734779970447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_68
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 109
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8dc618eee1aad70800000000000000
+      internalID: 9055084010504247534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_69
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 109
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d6c747731be5de00800000000000000
+      internalID: 1069018955408459479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_70
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 109
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0448c7103d316e0800000000000000
+      internalID: -1867917417091153757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_71
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 110
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5be6bc69c0b3d40800000000000000
+      internalID: 5565055606344037886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_72
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 109
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c526884b3c3f80f0800000000000000
+      internalID: -1112604357619735099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_73
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 101
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f11ba932d0b0cd00800000000000000
+      internalID: 990986334978642425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_74
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 101
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b54ef0e87fd8431d0800000000000000
+      internalID: -3371914126613814181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_75
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 101
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2376dde570df5ca70800000000000000
+      internalID: 8846755251137374002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_76
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 101
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d042f882f2322a9d0800000000000000
+      internalID: -2764608535801158643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_77
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 100
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f52e1ec60cb5bc0800000000000000
+      internalID: -3793226687250800850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_78
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 100
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2feec4c11619239d0800000000000000
+      internalID: -2796012572370997518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_79
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 100
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef20b9d1abbe58a10800000000000000
+      internalID: 1911192801481786110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_80
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 101
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa08a20d523864000800000000000000
+      internalID: 19847446799220906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_81
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 100
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ecc9a0629e6ccfa0800000000000000
+      internalID: -5779122646857167644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_82
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 101
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5da6dab7ed536200800000000000000
+      internalID: 172084460623670622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_83
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 100
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d5a0478c5d93f170800000000000000
+      internalID: 8211079566358259155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_84
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 101
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696c64141ae311e30800000000000000
+      internalID: 4472424767261427350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_85
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 100
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65036ef468b3d91a0800000000000000
+      internalID: -6801214414207438762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_86
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 100
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a080c17e08585390800000000000000
+      internalID: -7829411133122379616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_87
+      rect:
+        serializedVersion: 2
+        x: 220
+        y: 102
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e36c23d92ecf6090800000000000000
+      internalID: -8038980130801163296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_88
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 93
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d12234067d0ef4310800000000000000
+      internalID: 1391578025518375453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_89
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 93
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc30cc917854483a0800000000000000
+      internalID: -6664125102045789237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_90
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 94
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e92b05e5184b0dcf0800000000000000
+      internalID: -229485113269767522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_91
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 93
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13059515395b68f0800000000000000
+      internalID: -546244845265157347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_92
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 93
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e77f198df5a9d0d30800000000000000
+      internalID: 4399342147456857982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_93
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 92
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2adb58f0fe7206d40800000000000000
+      internalID: 5575500246395764130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_94
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 93
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367f75311d0650d20800000000000000
+      internalID: 3244105557679273827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_95
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 93
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e18527307a465320800000000000000
+      internalID: 2546304485146591719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_96
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 93
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae94ab89e0d70860800000000000000
+      internalID: 7496189806270258857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_97
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 93
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b403212ff686ba0800000000000000
+      internalID: -6095499010168042729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_98
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 92
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f578099d40c5130800000000000000
+      internalID: 3556723138195054418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_99
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 93
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc9cb3d7b92bcad0800000000000000
+      internalID: -2681003283660890960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_100
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 85
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b45d7873ccb2553a0800000000000000
+      internalID: -6677382716401920693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_101
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 86
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f8ee1af2562e5ca0800000000000000
+      internalID: -6026337113549641486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_102
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 85
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26256502eb2579380800000000000000
+      internalID: -8964605556717890974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_103
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 84
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e7067a7a663c0a0800000000000000
+      internalID: -6862528536928813459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_104
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 86
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07a92878a50bd2630800000000000000
+      internalID: 3903970354867116656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_105
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 85
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6741623e00dc0f4d0800000000000000
+      internalID: -3102754739563654026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_106
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 85
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0c901c046bf4a940800000000000000
+      internalID: 5306642668067003406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_107
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 85
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3641e6a05fdde4b0800000000000000
+      internalID: -5409422039911938497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_108
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 84
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b864fdf52ad3790800000000000000
+      internalID: -7548698867751548036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_109
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 84
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a306c5bad9e4ab0800000000000000
+      internalID: -5021903175156745721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_110
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 85
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64642efc7d1338400800000000000000
+      internalID: 325158401076250182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_111
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 85
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb9c1129f52b5d940800000000000000
+      internalID: 5320354658350385598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_112
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 86
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c72adbf3c801750800000000000000
+      internalID: 6273668486319471705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_113
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 86
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6e56a6ba85ce39e0800000000000000
+      internalID: -1639656014755766677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_114
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 76
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592f8969014a7b830800000000000000
+      internalID: 4086915578015052437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_115
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 78
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c638e8da1cb0bf00800000000000000
+      internalID: 1130610329964263111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_116
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 77
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42095845dada52630800000000000000
+      internalID: 3901715612145389604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_117
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 77
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2313c433c1ab67c0800000000000000
+      internalID: -4076987177877957846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_118
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 78
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 803f817a3ce327480800000000000000
+      internalID: -8902984503315074296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_119
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 77
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa5024115d3b484d0800000000000000
+      internalID: -3133181713044077142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_120
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 77
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37dcf2a4db5ceae0800000000000000
+      internalID: -1518738005505026241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_121
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 77
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11eb4a1ba48cecda0800000000000000
+      internalID: -5922576236812124655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_122
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 76
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0412a682fcbd9e0800000000000000
+      internalID: -1595453870486503258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_123
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 77
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbffc9c0fd88754c0800000000000000
+      internalID: -4298816827731148869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_124
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 77
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f63419cb3c89b5d0800000000000000
+      internalID: -3046249484534925580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_125
+      rect:
+        serializedVersion: 2
+        x: 210
+        y: 77
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 396f34232196685c0800000000000000
+      internalID: -4213564874484877677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_126
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 76
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8a320527833bb0a0800000000000000
+      internalID: -6864836551461684594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_127
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 78
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5e94ef439f46b650800000000000000
+      internalID: 6248269027142311517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_128
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 70
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c1687c452e5b2a0800000000000000
+      internalID: -6722218015028011923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_129
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 70
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 589ca8fcd15a99af0800000000000000
+      internalID: -389098345336223355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_130
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 68
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9d3030978423340800000000000000
+      internalID: 4842012233955531207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_131
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 68
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0958d2b756d07bb30800000000000000
+      internalID: 4302922698485237136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_132
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 68
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9493903850a70b1f0800000000000000
+      internalID: -1031190150575998647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_133
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 69
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3a0b5c080f2bf20800000000000000
+      internalID: 3437073901500277683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_134
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 68
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1094783afe2d250e0800000000000000
+      internalID: -2282530134440851199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_135
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 68
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 636c8be99771e6e00800000000000000
+      internalID: 1039794375090554422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_136
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 69
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7b0602cc2bc15720800000000000000
+      internalID: 2833269033686928255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_137
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 69
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac95330967d7cef0800000000000000
+      internalID: -87864821685052245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_138
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 69
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37c900b80a6844ca0800000000000000
+      internalID: -6033549576684659597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_139
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 69
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50cadf69cf260ba0800000000000000
+      internalID: -6123154101152071585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_140
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 60
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb999cb54a3dee1e0800000000000000
+      internalID: -2166561667850593861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_141
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 60
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22900a8937bf51d00800000000000000
+      internalID: 942936170904422690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_142
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 61
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce28b7ea3d1668f40800000000000000
+      internalID: 5730375137668858604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_143
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 61
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92d8d241226a6360800000000000000
+      internalID: 7163646052281143965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_144
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 61
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298754fa96c710960800000000000000
+      internalID: 7566465642313119890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_145
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 62
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3b3ba2fe45e7a490800000000000000
+      internalID: -7734961707744019652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_146
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 61
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a232e485babb405b0800000000000000
+      internalID: -5402987308342435030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_147
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 61
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a30edab79e6c930800000000000000
+      internalID: 4163271622958004880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_148
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 60
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e882d867affc3c930800000000000000
+      internalID: 4162399155258206350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_149
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 60
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b68501c17820e80800000000000000
+      internalID: -8213854215767299187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_150
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 61
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61882bd5e1f778a90800000000000000
+      internalID: -7311735701614983146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_151
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 60
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9538939fe59f83d0800000000000000
+      internalID: -3202175953831184994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_152
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 61
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1786951d25de24250800000000000000
+      internalID: 5927560999528392817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_153
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 60
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1f6486ee531be50800000000000000
+      internalID: 6823294208510980533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_154
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 61
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53fda1c77a19f330800000000000000
+      internalID: 3745053666788111195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_155
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 61
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07172c951ad22b8f0800000000000000
+      internalID: -526308035430026896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_156
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 60
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 776a1274573f11660800000000000000
+      internalID: 7354927351502841463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_157
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 53
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fddf81744886a8350800000000000000
+      internalID: 6019738769271881183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_158
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 53
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d230f6546d2449a0800000000000000
+      internalID: -6249820473904844077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_159
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 52
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 330ae8fd4ede26c80800000000000000
+      internalID: -8330834793423003597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_160
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 53
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 757f4bd6f3f827fe0800000000000000
+      internalID: -1192733448713472169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_161
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 53
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a989aa2b66e309440800000000000000
+      internalID: 4940517402030545050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_162
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 53
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e642fe6b1fd96c60800000000000000
+      internalID: 7812020337569318626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_163
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 53
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc43ba46bfaa7950800000000000000
+      internalID: 6447659014006459568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_164
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 52
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105a03b7063af6e10800000000000000
+      internalID: 2193151178331694337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_165
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 54
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3946964e2289754a0800000000000000
+      internalID: -6604643052887120749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_166
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 54
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40816fb6b8d6b2350800000000000000
+      internalID: 5993004174725748740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_167
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 53
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec3da6095b887acd0800000000000000
+      internalID: -2546916750861347890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_168
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 54
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d179fc1e8398705d0800000000000000
+      internalID: -3096355341394274531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_169
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 54
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9cde74cd12645960800000000000000
+      internalID: 7589799152016350363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_170
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 52
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79355a3c502079c10800000000000000
+      internalID: 2060117578325775255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_171
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 53
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 383c7ffbd2786ae60800000000000000
+      internalID: 7973208820870005635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_172
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 53
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67aedcaf2df62e140800000000000000
+      internalID: 4747479909143538294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_173
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 53
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f64f53202c4df10800000000000000
+      internalID: 2293671424989360011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_174
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 52
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9a147fab77c122d0800000000000000
+      internalID: -3305141317474706789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_175
+      rect:
+        serializedVersion: 2
+        x: 234
+        y: 53
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1dc715e89dfc3b60800000000000000
+      internalID: 7727329893781327130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_176
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 45
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2eb5f3431c9395d40800000000000000
+      internalID: 5573549515815738338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_177
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 45
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4984b7ff3464210800000000000000
+      internalID: 1316814705616524541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_178
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 44
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dfacfc0e218e46f0800000000000000
+      internalID: -698478857409482799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_179
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 44
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e997d7be83415c50800000000000000
+      internalID: 6652172404851710438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_180
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 46
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f52f9f3f2971f1990800000000000000
+      internalID: -7413180541702639009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_181
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 44
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29aa7babb6d8fa80800000000000000
+      internalID: -8432754200727082705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_182
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 45
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f97148bf7a5590ba0800000000000000
+      internalID: -6122268038465841249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_183
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 45
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd4d0e3fdf44d8a40800000000000000
+      internalID: 5372025788031882460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_184
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 45
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89052d105e25627b0800000000000000
+      internalID: -5249417172122185576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_185
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 44
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 901d64552c17f91c0800000000000000
+      internalID: -4494748823624167159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_186
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 45
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de849faf3b0987a70800000000000000
+      internalID: 8824962572516673773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_187
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 44
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95ab6243f5473440800000000000000
+      internalID: 4915474429391906203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_188
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 46
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f90f92be3b252330800000000000000
+      internalID: 3685399418357352947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_189
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 44
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d8e60ec5232418b0800000000000000
+      internalID: -5182478625919276842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_190
+      rect:
+        serializedVersion: 2
+        x: 211
+        y: 45
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1546a5877a9dfe7b0800000000000000
+      internalID: -5192692532032936879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_191
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 37
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3302f98145a748f0800000000000000
+      internalID: -556294328051170502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_192
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 38
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f93761da6dbd1c00800000000000000
+      internalID: 873062169257130485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_193
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 36
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c38b025859a9ccc40800000000000000
+      internalID: 5533968009105815612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_194
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 37
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05aa5de3ffc1c580800000000000000
+      internalID: -8808530749593836277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_195
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 37
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4879769d1734b6680800000000000000
+      internalID: -8760834493861357692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_196
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 37
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db8235c29295925e0800000000000000
+      internalID: -1933916531606738755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_197
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 38
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7fbda34d2a9a95d0800000000000000
+      internalID: -3054959878017794181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_198
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 37
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b068769737461ef20800000000000000
+      internalID: 3450149236663354891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_199
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 36
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cdd46b45e8b7e4d0800000000000000
+      internalID: -3105310123096744507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_200
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 37
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c80d9746b1586b0800000000000000
+      internalID: -5294795668549759906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_201
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 38
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cdeda16f9b99f300800000000000000
+      internalID: 286431160155631045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_202
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 37
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5ea870c162c751a0800000000000000
+      internalID: -6820769385532576166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_203
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 37
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb04259760d2a8e0800000000000000
+      internalID: -1683554167380767766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_204
+      rect:
+        serializedVersion: 2
+        x: 189
+        y: 36
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5166c35110dc6e5c0800000000000000
+      internalID: -4186433399059356139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_205
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 37
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb23f860a9f7f3ff0800000000000000
+      internalID: -54184370993417540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_206
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 38
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5552a3efa18b28e20800000000000000
+      internalID: 3351443498790954325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_207
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 29
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ed0dbb35b7853da0800000000000000
+      internalID: -5965712918921277980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_208
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 29
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d311377825ea858a0800000000000000
+      internalID: -6316106807904104131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_209
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 30
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67303354b2db75b60800000000000000
+      internalID: 7734858878574330742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_210
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 29
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304f71fd8e75368c0800000000000000
+      internalID: -4007262585742691325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_211
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 29
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12e049fb78d5164a0800000000000000
+      internalID: -6601892741132317151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_212
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 28
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff7b630c6aaf8df60800000000000000
+      internalID: 8059467127275829247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_213
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 28
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ad1f9a08f6362360800000000000000
+      internalID: 7144458297827859875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_214
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 28
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0692e3d2f4d9cea30800000000000000
+      internalID: 4245941512090560864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_215
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 29
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 199323d1c0084e950800000000000000
+      internalID: 6477442953583409553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_216
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 30
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6050723fbfeaa7e90800000000000000
+      internalID: -7027111871418792698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_217
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 29
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3402fa4de2b63370800000000000000
+      internalID: 8302019695338456122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_218
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 28
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 401b6ab6ee7cda3b0800000000000000
+      internalID: -5499519743127277308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_219
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 30
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50de0004d5999c780800000000000000
+      internalID: -8662223782485627643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_220
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 20
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 370c468b287821dd0800000000000000
+      internalID: -2516800246237577101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_221
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 20
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b677ec32fc15970800000000000000
+      internalID: 8741996104397581058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_222
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 22
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e218768e9559c50800000000000000
+      internalID: 6671337277723061807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_223
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 21
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 510e5d00fd4bd5800800000000000000
+      internalID: 602836795022237717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_224
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 21
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b9645340a20d2d0800000000000000
+      internalID: -3256056333026813145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_225
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 21
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6084af8b2899398c0800000000000000
+      internalID: -3993679657819289594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_226
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 21
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d17c0023a8a5c1560800000000000000
+      internalID: 7285797846769518365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_227
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 20
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf2761ddefadd040800000000000000
+      internalID: 4674085424235753418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_228
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 21
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73859edb085641a0800000000000000
+      internalID: -6825671377231182977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_229
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 13
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74310d31d34db6f90800000000000000
+      internalID: -6959235440380472505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_230
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 13
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e991a8f329e63450800000000000000
+      internalID: 6068293888632789480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_231
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 14
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4a3160dc2895690800000000000000
+      internalID: -7612909878011255571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_232
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 13
+        width: 14
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ca4ea193e058d610800000000000000
+      internalID: 1646154602135833284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_233
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 12
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c08aaf6ab64225cd0800000000000000
+      internalID: -2570952392493586420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_234
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 13
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06613b01ddec9b50800000000000000
+      internalID: 6601412635910039052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_235
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 13
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aeb81ca4463c35a0800000000000000
+      internalID: -6540292890275823968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_236
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 12
+        width: 16
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32dc88c6fbeebfc00800000000000000
+      internalID: 935603853536578851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_237
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 5
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc7ff02cf8237f8e0800000000000000
+      internalID: -1659802344645199921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: calcada_238
+      rect:
+        serializedVersion: 2
+        x: 126
+        y: 5
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c6bc44ecd01a6a20800000000000000
+      internalID: 3056273838033385160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      calcada_0: 761442439881433037
+      calcada_1: -1131063196966404760
+      calcada_10: -5794127673870643267
+      calcada_100: -6677382716401920693
+      calcada_101: -6026337113549641486
+      calcada_102: -8964605556717890974
+      calcada_103: -6862528536928813459
+      calcada_104: 3903970354867116656
+      calcada_105: -3102754739563654026
+      calcada_106: 5306642668067003406
+      calcada_107: -5409422039911938497
+      calcada_108: -7548698867751548036
+      calcada_109: -5021903175156745721
+      calcada_11: 5593017366408039725
+      calcada_110: 325158401076250182
+      calcada_111: 5320354658350385598
+      calcada_112: 6273668486319471705
+      calcada_113: -1639656014755766677
+      calcada_114: 4086915578015052437
+      calcada_115: 1130610329964263111
+      calcada_116: 3901715612145389604
+      calcada_117: -4076987177877957846
+      calcada_118: -8902984503315074296
+      calcada_119: -3133181713044077142
+      calcada_12: -6867474061937055512
+      calcada_120: -1518738005505026241
+      calcada_121: -5922576236812124655
+      calcada_122: -1595453870486503258
+      calcada_123: -4298816827731148869
+      calcada_124: -3046249484534925580
+      calcada_125: -4213564874484877677
+      calcada_126: -6864836551461684594
+      calcada_127: 6248269027142311517
+      calcada_128: -6722218015028011923
+      calcada_129: -389098345336223355
+      calcada_13: 8937154572571360259
+      calcada_130: 4842012233955531207
+      calcada_131: 4302922698485237136
+      calcada_132: -1031190150575998647
+      calcada_133: 3437073901500277683
+      calcada_134: -2282530134440851199
+      calcada_135: 1039794375090554422
+      calcada_136: 2833269033686928255
+      calcada_137: -87864821685052245
+      calcada_138: -6033549576684659597
+      calcada_139: -6123154101152071585
+      calcada_14: 6053723489384915896
+      calcada_140: -2166561667850593861
+      calcada_141: 942936170904422690
+      calcada_142: 5730375137668858604
+      calcada_143: 7163646052281143965
+      calcada_144: 7566465642313119890
+      calcada_145: -7734961707744019652
+      calcada_146: -5402987308342435030
+      calcada_147: 4163271622958004880
+      calcada_148: 4162399155258206350
+      calcada_149: -8213854215767299187
+      calcada_15: 5479478030772142090
+      calcada_150: -7311735701614983146
+      calcada_151: -3202175953831184994
+      calcada_152: 5927560999528392817
+      calcada_153: 6823294208510980533
+      calcada_154: 3745053666788111195
+      calcada_155: -526308035430026896
+      calcada_156: 7354927351502841463
+      calcada_157: 6019738769271881183
+      calcada_158: -6249820473904844077
+      calcada_159: -8330834793423003597
+      calcada_16: -8801131695580562786
+      calcada_160: -1192733448713472169
+      calcada_161: 4940517402030545050
+      calcada_162: 7812020337569318626
+      calcada_163: 6447659014006459568
+      calcada_164: 2193151178331694337
+      calcada_165: -6604643052887120749
+      calcada_166: 5993004174725748740
+      calcada_167: -2546916750861347890
+      calcada_168: -3096355341394274531
+      calcada_169: 7589799152016350363
+      calcada_17: -825275442668117314
+      calcada_170: 2060117578325775255
+      calcada_171: 7973208820870005635
+      calcada_172: 4747479909143538294
+      calcada_173: 2293671424989360011
+      calcada_174: -3305141317474706789
+      calcada_175: 7727329893781327130
+      calcada_176: 5573549515815738338
+      calcada_177: 1316814705616524541
+      calcada_178: -698478857409482799
+      calcada_179: 6652172404851710438
+      calcada_18: -2892378521611118654
+      calcada_180: -7413180541702639009
+      calcada_181: -8432754200727082705
+      calcada_182: -6122268038465841249
+      calcada_183: 5372025788031882460
+      calcada_184: -5249417172122185576
+      calcada_185: -4494748823624167159
+      calcada_186: 8824962572516673773
+      calcada_187: 4915474429391906203
+      calcada_188: 3685399418357352947
+      calcada_189: -5182478625919276842
+      calcada_19: -1649846150016181932
+      calcada_190: -5192692532032936879
+      calcada_191: -556294328051170502
+      calcada_192: 873062169257130485
+      calcada_193: 5533968009105815612
+      calcada_194: -8808530749593836277
+      calcada_195: -8760834493861357692
+      calcada_196: -1933916531606738755
+      calcada_197: -3054959878017794181
+      calcada_198: 3450149236663354891
+      calcada_199: -3105310123096744507
+      calcada_2: 1163384810484753294
+      calcada_20: -3203385540371493288
+      calcada_200: -5294795668549759906
+      calcada_201: 286431160155631045
+      calcada_202: -6820769385532576166
+      calcada_203: -1683554167380767766
+      calcada_204: -4186433399059356139
+      calcada_205: -54184370993417540
+      calcada_206: 3351443498790954325
+      calcada_207: -5965712918921277980
+      calcada_208: -6316106807904104131
+      calcada_209: 7734858878574330742
+      calcada_21: -1664535474183567347
+      calcada_210: -4007262585742691325
+      calcada_211: -6601892741132317151
+      calcada_212: 8059467127275829247
+      calcada_213: 7144458297827859875
+      calcada_214: 4245941512090560864
+      calcada_215: 6477442953583409553
+      calcada_216: -7027111871418792698
+      calcada_217: 8302019695338456122
+      calcada_218: -5499519743127277308
+      calcada_219: -8662223782485627643
+      calcada_22: 5684817464395527453
+      calcada_220: -2516800246237577101
+      calcada_221: 8741996104397581058
+      calcada_222: 6671337277723061807
+      calcada_223: 602836795022237717
+      calcada_224: -3256056333026813145
+      calcada_225: -3993679657819289594
+      calcada_226: 7285797846769518365
+      calcada_227: 4674085424235753418
+      calcada_228: -6825671377231182977
+      calcada_229: -6959235440380472505
+      calcada_23: 9074526634132434136
+      calcada_230: 6068293888632789480
+      calcada_231: -7612909878011255571
+      calcada_232: 1646154602135833284
+      calcada_233: -2570952392493586420
+      calcada_234: 6601412635910039052
+      calcada_235: -6540292890275823968
+      calcada_236: 935603853536578851
+      calcada_237: -1659802344645199921
+      calcada_238: 3056273838033385160
+      calcada_24: 3091312173416069356
+      calcada_25: 1960821360621129695
+      calcada_26: 4501705692970170747
+      calcada_27: 8224144220369445611
+      calcada_28: 4731528406153800083
+      calcada_29: -1789520183449849155
+      calcada_3: 3761952369692392786
+      calcada_30: -1219572088482060253
+      calcada_31: 954528649323158649
+      calcada_32: -8848171901263819016
+      calcada_33: 3036448347836259672
+      calcada_34: -8654057426433090597
+      calcada_35: 6677339502730554037
+      calcada_36: 3320785376123929592
+      calcada_37: -6314933928191032221
+      calcada_38: -1387189586278431246
+      calcada_39: -5359366849562660021
+      calcada_4: -4808623601108916116
+      calcada_40: -5806190092607863231
+      calcada_41: 2265690607815783591
+      calcada_42: -8279173905984682738
+      calcada_43: -2341286981166241345
+      calcada_44: 2215646982494290558
+      calcada_45: -5128614462682250982
+      calcada_46: -2228352141845471457
+      calcada_47: -2475861234351626498
+      calcada_48: 9059041393612778212
+      calcada_49: -1802629190666530996
+      calcada_5: 5673955270321867272
+      calcada_50: 6128981758602232741
+      calcada_51: 4106678256625859573
+      calcada_52: 8447871763849623805
+      calcada_53: 1345700954192921299
+      calcada_54: -2541930095960531166
+      calcada_55: -3167136790002823143
+      calcada_56: -3404876182301721261
+      calcada_57: -6035303590449523703
+      calcada_58: 898903729160975102
+      calcada_59: -4616084399404161922
+      calcada_6: -6068337222870121026
+      calcada_60: 5575423910999453909
+      calcada_61: -3617025049753077199
+      calcada_62: 7656752429159984856
+      calcada_63: 4927711270901032558
+      calcada_64: -937171278987633782
+      calcada_65: 2538760963983278469
+      calcada_66: -1050919487611688278
+      calcada_67: 1089227734779970447
+      calcada_68: 9055084010504247534
+      calcada_69: 1069018955408459479
+      calcada_7: 1643009579998111813
+      calcada_70: -1867917417091153757
+      calcada_71: 5565055606344037886
+      calcada_72: -1112604357619735099
+      calcada_73: 990986334978642425
+      calcada_74: -3371914126613814181
+      calcada_75: 8846755251137374002
+      calcada_76: -2764608535801158643
+      calcada_77: -3793226687250800850
+      calcada_78: -2796012572370997518
+      calcada_79: 1911192801481786110
+      calcada_8: -7856227655199341857
+      calcada_80: 19847446799220906
+      calcada_81: -5779122646857167644
+      calcada_82: 172084460623670622
+      calcada_83: 8211079566358259155
+      calcada_84: 4472424767261427350
+      calcada_85: -6801214414207438762
+      calcada_86: -7829411133122379616
+      calcada_87: -8038980130801163296
+      calcada_88: 1391578025518375453
+      calcada_89: -6664125102045789237
+      calcada_9: -2679545383062657485
+      calcada_90: -229485113269767522
+      calcada_91: -546244845265157347
+      calcada_92: 4399342147456857982
+      calcada_93: 5575500246395764130
+      calcada_94: 3244105557679273827
+      calcada_95: 2546304485146591719
+      calcada_96: 7496189806270258857
+      calcada_97: -6095499010168042729
+      calcada_98: 3556723138195054418
+      calcada_99: -2681003283660890960
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

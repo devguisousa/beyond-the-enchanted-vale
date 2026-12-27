@@ -17,7 +17,10 @@ import horta  # noqa: E402
 import interior  # noqa: E402
 import lina  # noqa: E402
 import mapa  # noqa: E402
+import moradores  # noqa: E402
 import pecas  # noqa: E402
+import vila  # noqa: E402
+import vila_mapa  # noqa: E402
 
 PROJ = os.path.join(m.AQUI, "..", "..", "Jogo", "Assets", "_Project")
 ART = os.path.join(PROJ, "Art")
@@ -36,7 +39,7 @@ def sombra(w, nome):
     """Sombra em massa única, com borda irregular, separada do objeto."""
     if nome.startswith("arvore"):
         rx, ry = w * .42, 15
-    elif nome == "casa":
+    elif nome == "casa" or nome in vila.PREDIOS:
         rx, ry = w * .55, 14
     else:
         rx, ry = w * .5 + 3, 5 if w < 60 else 6
@@ -126,6 +129,14 @@ def main():
     # rosto provisório para o diálogo: recorte do próprio sprite, até existir um retrato
     Image.open(f"{m.SAIDA}/morgana.png").convert("RGBA").crop((26, 15, 54, 43)).save(f"{mor}/morgana_rosto.png")
     tecla("E").save(f"{pasta('UI')}/tecla_e.png")
+    for n, (x, y) in {"garrick": (26, 15), "cecilia": (26, 11), "dalva": (26, 15)}.items():
+        f, d = moradores.folha(n), pasta("Characters", n.capitalize())
+        f.save(f"{m.SAIDA}/{n}.png"); f.save(f"{d}/{n}.png"); f.crop((x, y, x + 28, y + 28)).save(f"{d}/{n}_rosto.png")
+        sombra(20, n).save(f"{d}/{n}_sombra.png")
+    aldeia = pasta("Environments", "Village")
+    vila.exportar(f"{m.SAIDA}/vila"); vila.exportar(aldeia)
+    for n in list(vila.PREDIOS) + [k for k in vila.OBJETOS if k != "calcada"]:
+        sombra(Image.open(f"{aldeia}/{n}.png").width, n).save(f"{aldeia}/{n}_sombra.png")
     amb, chao = pasta("Environments", "Valley"), pasta("Tilesets", "GrassDirt")
     pecas.main()
     horta.exportar(f"{m.SAIDA}/horta")
@@ -146,14 +157,18 @@ def main():
     for t in json.load(open(f"{m.ORI}/tileset/grama_terra.json"))["tileset_data"]["tiles"]:
         b, c = t["bounding_box"], t["corners"]
         indice[tuple(c[i] == "upper" for i in ("NW", "NE", "SW", "SE"))] = b["y"] // m.T * 4 + b["x"] // m.T
-    mapa_vale = mapa.cena()
-    tiles = [16 if v == "liso" else 17 if v == "espelhado" else indice[k] for l in mapa_vale["linhas"] for k, v in l]
     T = mapa.T
-    cena = {"width": mapa.COLUNAS * T, "height": mapa.LINHAS * T, "tile": T, "columns": mapa.COLUNAS, "rows": mapa.LINHAS, "fullGrass": indice[(True,) * 4], "tiles": tiles,
-            "objects": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in mapa_vale["objetos"]]}
+
+    def disposicao(mod, dados):
+        tiles = [16 if v == "liso" else 17 if v == "espelhado" else indice[k] for l in dados["linhas"] for k, v in l]
+        return {"width": mod.COLUNAS * T, "height": mod.LINHAS * T, "tile": T, "columns": mod.COLUNAS, "rows": mod.LINHAS, "fullGrass": indice[(True,) * 4], "tiles": tiles,
+                "objects": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in dados["objetos"]]}
+
+    mapa_vale = mapa.cena()
     ed = os.path.join(PROJ, "Editor", "ValleyRoad")
     os.makedirs(ed, exist_ok=True)
-    json.dump(cena, open(f"{ed}/valley_road_layout.json", "w"))
+    json.dump(disposicao(mapa, mapa_vale), open(f"{ed}/valley_road_layout.json", "w"))
+    json.dump(disposicao(vila_mapa, vila_mapa.cena()), open(f"{ed}/village_layout.json", "w"))
     fundo_menu(mapa_vale).save(f"{pasta('UI')}/fundo_menu.png")
     print("exportado:", sum(len(f) for _, _, f in os.walk(ART)), "imagens")
 
