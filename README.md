@@ -14,7 +14,7 @@ Em pré-produção. O estilo visual está definido, e a primeira cena roda na Un
 
 1. Instale a **Unity 6.3 LTS** (6000.3.31f1).
 2. Abra a pasta `Jogo/`.
-3. Abra a cena `Assets/_Project/Scenes/ValleyRoad` e aperte Play.
+3. Abra a cena `Assets/_Project/Scenes/MainMenu` e aperte Play. A `ValleyRoad` também roda sozinha.
 
 | Tecla | Ação |
 |---|---|
@@ -23,7 +23,10 @@ Em pré-produção. O estilo visual está definido, e a primeira cena roda na Un
 | E | Agir: conversar, ler, plantar, regar, colher, dormir |
 | 1 a 8 ou roda do mouse | Escolher o item na mão |
 | Tab ou I | Inventário |
+| Esc | Pausa e configurações |
 | N | Adiantar uma hora (provisório, para testes) |
+
+O jogo salva ao dormir, em `~/.config/unity3d/EnchantedVale/Beyond the Enchanted Vale/saves` no Linux.
 
 O menu **Enchanted Vale** reconstrói o mapa e gera o jogo para Linux. Reconstruir desfaz mudanças feitas à mão na cena; os textos em `ScriptableObjects/Dialogue` são preservados.
 
