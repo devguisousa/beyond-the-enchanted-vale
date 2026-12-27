@@ -95,7 +95,8 @@ def efeitos():
             o[f"{n}_{t}"] = tingir(o[n], ARCANA, TINTAS[t])
     for t in ("agua", "magia"):
         o["acerto_" + t] = tingir(o["acerto"], BRASA, TINTAS[t])
-    return o
+    import feiticos                                                    # feiticos usa este módulo: importa só na hora
+    o.update(feiticos.novos()); return o
 
 
 def exportar(pasta):

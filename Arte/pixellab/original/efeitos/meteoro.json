@@ -1,0 +1,495 @@
+{
+ "frames": [
+  {
+   "filename": "vale-meteoro 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 1.png",
+   "frame": {
+    "x": 151,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 2.png",
+   "frame": {
+    "x": 302,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 3.png",
+   "frame": {
+    "x": 453,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 4.png",
+   "frame": {
+    "x": 604,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 5.png",
+   "frame": {
+    "x": 0,
+    "y": 172,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 6.png",
+   "frame": {
+    "x": 151,
+    "y": 172,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 7.png",
+   "frame": {
+    "x": 302,
+    "y": 172,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 8.png",
+   "frame": {
+    "x": 453,
+    "y": 172,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 9.png",
+   "frame": {
+    "x": 604,
+    "y": 172,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 10.png",
+   "frame": {
+    "x": 0,
+    "y": 344,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 11.png",
+   "frame": {
+    "x": 151,
+    "y": 344,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 12.png",
+   "frame": {
+    "x": 302,
+    "y": 344,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 13.png",
+   "frame": {
+    "x": 453,
+    "y": 344,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 14.png",
+   "frame": {
+    "x": 604,
+    "y": 344,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 15.png",
+   "frame": {
+    "x": 0,
+    "y": 516,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 16.png",
+   "frame": {
+    "x": 151,
+    "y": 516,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-meteoro 17.png",
+   "frame": {
+    "x": 302,
+    "y": 516,
+    "w": 151,
+    "h": 172
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 151,
+    "h": 172
+   },
+   "sourceSize": {
+    "w": 151,
+    "h": 172
+   },
+   "pivot": {
+    "x": 0.41721854304635764,
+    "y": 0.8488372093023255
+   },
+   "duration": 56
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "vale-meteoro.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 755,
+   "h": 688
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 63,
+   "y": 146
+  },
+  "frameTags": [
+   {
+    "name": "vale-meteoro",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ]
+ }
+}

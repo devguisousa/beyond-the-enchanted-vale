@@ -104,59 +104,16 @@ def guardar(nome, i):
     return q
 
 
-# ------------------------------------------------------------------ slime
-GOSMA = [c(x) for x in ("#b8cbb4", "#5f7f74", "#355052", "#1f3038", "#131c26")]
-CRANIO = ("..wwwww..", ".wwwwwwW.", "wwwwwwwWW", "wkkwwkkwW", "wkykwkykW", "wwwwkwwWW", ".WwWwWwW.", "..kWkWk..")
-
-
-def clarao(im):
-    import criaturas                                                   # criaturas usa este módulo: importa só na hora
-    return criaturas.clarao(im)
-
-
-def slime(w, h, dx=0.0, chao=42, olho=1, ferido=False, abre=0.0):
-    """Lodo escuro que engoliu alguém: um crânio boia lá dentro, com luz nas órbitas."""
-    im = Image.new("RGBA", (48, 48), (0, 0, 0, 0)); n = b.ruido(19, 5); n2 = b.ruido(20, 2.4); t = im.copy()
-    for y in range(int(chao - h) - 1, chao + 1):
-        v = (chao - y) / h
-        if not 0 <= v <= 1:
-            continue
-        larg = w * (1 - v ** 3.1) ** .5 * (1 + .10 * math.sin(v * 5 + 1) + (n2(y, 3) - .5) * .16) * (.95 if v < .08 else 1); cx = 23.5 + dx * v * v - 1.1 * v
-        for x in range(int(cx - larg), int(cx + larg * 1.04) + 1):
-            u = (x - cx) / (larg + .01); g = u * .5 - v * .75 + .74 + (n(x, y) - .5) * .6; k = max(0, min(4, int(1 + g * 2.6)))
-            if abre and n(x * 1.7 + 9, y * 1.7) < abre:
-                continue
-            t.putpixel((x, y), GOSMA[max(1, k)] if not ferido else GOSMA[max(0, k - 1)])
-    r = random.Random(7)
-    for _ in range(5):                                                 # fios que escorrem do alto
-        x = int(23 + r.uniform(-.7, .7) * w); y = int(chao - h * r.uniform(.4, .8))
-        for k in range(r.randrange(3, 8)):
-            if 0 <= y + k < 48 and t.getpixel((x, y + k))[3]:
-                t.putpixel((x, y + k), GOSMA[1 if k < 2 else 2])
-    if not abre:
-        b.ret(t, int(23 - w * .55 + dx * .6), int(chao - h * .78), 4, 1, GOSMA[0]); b.ponto(t, 23 - w * .55 + dx * .6 - 1, chao - h * .78 + 1, GOSMA[0])
-        for bx, by in ((-w * .62, h * .22), (w * .55, h * .4), (w * .2, h * .12)):
-            b.ponto(t, 23 + bx, chao - by, GOSMA[0])
-    im.alpha_composite(b.contornar(t, c("#0a0f18")))
-    cor = {"w": c("#d9d2ba"), "W": c("#9b9684"), "k": c("#0d1218"), "y": c("#ffb347") if olho != 3 else c("#7a3a24")}
-    if h > 6 and abre < .4:
-        x0, y0 = int(20 + dx * .5), int(chao - h * .52 - 4) if h > 11 else int(chao - 8)
-        for j_, l in enumerate(CRANIO):
-            for i_, k in enumerate(l):
-                if k != "." and 0 <= y0 + j_ < chao and im.getpixel((x0 + i_, y0 + j_))[3]:
-                    p = cor[k]; q = im.getpixel((x0 + i_, y0 + j_)); f = 1 if k == "y" else .78; im.putpixel((x0 + i_, y0 + j_), tuple(int(a * f + e * (1 - f)) for a, e in zip(p[:3], q[:3])) + (255,))
-        for i_ in range(4):                                            # um osso atravessado
-            b.ponto(im, x0 - 7 + i_, chao - 4 - i_ // 2, cor["W"])
-    return im
-
-
+# ------------------------------------------------------------------ slime e fungo: desenho em monstro_slime.py e monstro_fungo.py
 def folha_slime():
-    """Seis por linha: parado; pulo; apanhar e se desfazer."""
-    L = [slime(13 + d, 17 - d * 1.2, .4 * d) for d in (0, .5, 1, 1.2, .8, .3)]
-    L += [slime(16, 12, 0), slime(11, 21, 1.5, 40), slime(11.5, 19, 1, 34), slime(12.5, 17, 0, 34), slime(16.5, 11, 0), slime(14, 15.5, 0)]
-    L += [slime(14.5, 14, -3, olho=2, ferido=True), slime(16, 11, 0, olho=3), slime(18, 7, 0, olho=0, abre=.12), slime(20, 5, 0, olho=0, abre=.34), slime(21, 3.4, 0, olho=0, abre=.52), slime(21, 2.6, 0, olho=0, abre=.72)]
-    L += [clarao(slime(14.5, 14, -1, olho=2)), slime(11, 19, -5, olho=2, ferido=True), slime(17, 10.5, -3, olho=2, ferido=True), slime(12.5, 17, 1, olho=1)]
-    return grade(L)
+    """Seis por linha. Onde começa cada movimento: criaturas.QUADROS."""
+    import criaturas
+    return grade(criaturas.folha("slime"))
+
+
+def folha_fungo():
+    import criaturas
+    return grade(criaturas.folha("fungo"))
 
 
 def grade(quadros, col=6):
@@ -166,83 +123,28 @@ def grade(quadros, col=6):
     return o
 
 
-# ------------------------------------------------------------------ fungo vivo
-CHAPEU = [c(x) for x in ("#b7a48c", "#7f6a5c", "#524248", "#2f2834")]
-TALO = [c(x) for x in ("#d8ccb4", "#a89a88", "#756a68", "#48424c")]
-
-
-def fungo(cw, ch, talo, olhos=0, passo=0.0, dx=0.0, ferido=False, abre=0.0, cai=0):
-    """Cogumelo podre. Dormindo, é só um cogumelo. Acordado, tem um rosto que não devia estar ali."""
-    im = Image.new("RGBA", (48, 48), (0, 0, 0, 0)); n = b.ruido(31, 4); chao = 43; base = chao - (2 if olhos else 0); topo_t = base - talo + cai
-    if olhos:                                                          # raízes que andam
-        t = im.copy()
-        for s, g in ((-5, 0), (-1.5, 2.1), (2, 4.2), (5.5, 1)):
-            sobe = max(0, math.sin(passo + g)) * 2.4
-            for k in range(6):
-                b.ponto(t, 24 + s + k * s * .12 + dx * .2, chao - 5 + k - sobe, TALO[1 if k < 3 else 2]); b.ponto(t, 25 + s + k * s * .12 + dx * .2, chao - 5 + k - sobe, TALO[2])
-        im.alpha_composite(b.contornar(t, LINHA))
-    t = Image.new("RGBA", (48, 48), (0, 0, 0, 0))
-    for y in range(int(topo_t), base + 1):
-        v = (y - topo_t) / max(1, talo); larg = 6.2 + 1.8 * v ** 2 + .8 * math.sin(v * 7)
-        for x in range(int(24 - larg + dx * (1 - v)), int(24 + larg + dx * (1 - v)) + 1):
-            u = (x - 24 - dx * (1 - v)) / larg; t.putpixel((x, y), TALO[max(0, min(3, int(1 + u * 1.1 + (1.2 if v < .25 else 0) + (n(x * .6, y * 1.6) - .5) * 1.5)))])
-    im.alpha_composite(b.contornar(t, LINHA)); t.paste((0, 0, 0, 0), (0, 0, 48, 48)); cy = topo_t + 2; r = random.Random(11)
-    for y in range(int(cy - ch), int(cy + 4)):
-        v = min(1, (cy - y) / ch); larg = (cw * (1 - max(0, v) ** 2.1) ** .5 if v > 0 else cw - 1.4 * (y - cy) ** 1.3) * (1 + (n(y * 2, 4) - .5) * .12); cx = 24 + dx + 1.6 * max(0, v) ** 2
-        if larg <= 0:
-            continue
-        for x in range(int(cx - larg), int(cx + larg) + 1):
-            if abre and n(x * 1.5 + 5, y * 1.5) < abre:
-                continue
-            u = (x - cx) / (larg + .01); g = .5 + u * .55 - v * .6 + (n(x, y + 30) - .5) * .7; t.putpixel((x, y), CHAPEU[max(0, min(3, int(.9 + g * 1.7) + (1 if v < 0 else 0)))])
-    if not abre:
-        for sx, sy, r_ in ((-.55, .42, 2.3), (.12, .72, 1.8), (.5, .3, 2.6), (-.1, .22, 1.5), (-.84, .12, 1.3)):          # buracos podres
-            ov.elipse(t, 24 + dx + sx * cw, cy - sy * ch, r_, r_ * .8, lambda x, y, e: c("#17131f") if e < .5 else CHAPEU[3] if x + y < 24 + dx + sx * cw + cy - sy * ch else CHAPEU[0])
-        for k in range(6):                                             # gosma que pinga da aba
-            x = 24 + dx + (k - 2.5) * cw * .33; comp = r.randrange(2, 6)
-            for j_ in range(comp):
-                b.ponto(t, x, cy + 2 + j_, CHAPEU[1 if j_ < comp - 1 else 0])
-    im.alpha_composite(b.contornar(t, LINHA))
-    if olhos and not abre:
-        ey = int(topo_t + 6); ex = int(23 + dx * .6)
-        for s in (-4, 2):
-            if olhos == 1:
-                b.ret(im, ex + s, ey + 1, 3, 1, LINHA)
-            else:
-                b.ret(im, ex + s, ey, 3, 3, LINHA); b.ponto(im, ex + s, ey + 3, LINHA); im.putpixel((ex + s + 1, ey + 1), c("#ffcf5a") if olhos == 3 else c("#a8702e"))
-        alt = 3 if olhos == 3 else 1
-        for i_ in range(-4, 6):                                        # boca rasgada, com dentes
-            for j_ in range(alt):
-                b.ponto(im, ex + i_, ey + 5 + j_ + (abs(i_ - .5) > 3), c("#1a0c12"))
-            if alt > 1 and i_ % 2:
-                b.ponto(im, ex + i_, ey + 5 + (abs(i_ - .5) > 3), c("#cfc3a4")); b.ponto(im, ex + i_ + 1, ey + 4 + alt, c("#cfc3a4"))
-    if ferido:
-        for x, y in ((8, 14), (40, 17), (11, 30)):
-            b.ret(im, x, y, 2, 2, CHAPEU[1])
-    return im
-
-
-def folha_fungo():
-    """Seis por linha: acordar; andar; soltar esporos; apanhar e murchar."""
-    L = [fungo(13, 11, 9), fungo(13, 11, 10, dx=.6), fungo(13, 12, 12, 1, dx=-.6), fungo(12.5, 12, 14, 1), fungo(12.5, 12, 14, 2), fungo(12.5, 12, 14, 3)]
-    L += [fungo(12.5, 12 + (.6 if i % 3 == 1 else 0), 14 - (i % 3 == 0), 3, i / 6 * 2 * math.pi, 1.4 * math.sin(i / 6 * 2 * math.pi)) for i in range(6)]
-    L += [fungo(13, 12, 13, 3), fungo(14.5, 14, 12, 3), fungo(16.5, 16, 10, 3), fungo(18, 10, 11, 3), fungo(14, 9, 12, 1), fungo(13, 10.5, 13, 1)]
-    L += [fungo(12, 11, 13, 1, dx=-3, ferido=True), fungo(13.5, 9, 10, 1, dx=3), fungo(15, 7, 7, 0, abre=.12), fungo(15.5, 5, 5, 0, abre=.34), fungo(16, 4, 3, 0, abre=.55), fungo(16, 3, 2, 0, abre=.76)]
-    L += [clarao(fungo(13, 11, 13, 1, dx=-1)), fungo(11, 13, 14, 1, dx=-5, ferido=True), fungo(14.5, 9.5, 11, 1, dx=-3, ferido=True), fungo(12, 12.5, 14, 1, dx=1)]
-    return grade(L)
-
-
 def esporos():
-    """Nuvem que se abre em volta do fungo e some. Seis quadros de 96x72."""
-    r = random.Random(3); bolos = [(r.uniform(0, 2 * math.pi), r.uniform(.35, 1), r.uniform(6, 11), r.uniform(0, 6)) for _ in range(17)]; L = []; n = b.ruido(5, 3)
-    cor = [c(x) for x in ("#c9c69a", "#94966e", "#5e6450")]
+    """Nuvem que se abre em volta do fungo e se rasga. Seis quadros de 96x72."""
+    r = random.Random(3); bolos = [(r.uniform(0, 2 * math.pi), r.uniform(.3, 1), r.uniform(5, 11), r.uniform(0, 6)) for _ in range(20)]; graos = [(r.uniform(0, 2 * math.pi), r.uniform(.5, 1.25), r.randrange(3)) for _ in range(46)]
+    L = []; n, n2 = b.ruido(5, 3.6), b.ruido(6, 1.8); cor = [c(x) for x in ("#dcd58e", "#a3a062", "#6a7050", "#454d42")]
     for k in range(6):
-        im = Image.new("RGBA", (96, 72), (0, 0, 0, 0)); u = (k + 1) / 6; ab = u ** .6
+        im = Image.new("RGBA", (96, 72), (0, 0, 0, 0)); u = (k + 1) / 6; ab = u ** .55; m = {}
         for a, d, t_, z in bolos:
-            cx, cy, rr = 48 + math.cos(a) * d * 36 * ab, 38 + math.sin(a) * d * 24 * ab - k, t_ * (.6 + .6 * ab)
-            ov.elipse(im, cx, cy, rr, rr * .8, lambda x, y, e: None if n(x + z * 9, y) < (k - 2) * .24 or e > .8 and (x + y) % 2 else cor[0 if x + y < cx + cy - 3 else 1 if x + y < cx + cy + 4 else 2])
+            cx, cy, rr = 48 + math.cos(a + .25 * u) * d * 36 * ab, 40 + math.sin(a + .25 * u) * d * 23 * ab - 1.6 * k, t_ * (.55 + .6 * ab)
+            for y in range(max(0, int(cy - rr)), min(72, int(cy + rr) + 1)):
+                for x in range(max(0, int(cx - rr * 1.2)), min(96, int(cx + rr * 1.2) + 1)):
+                    e = ((x - cx) / rr / 1.2) ** 2 + ((y - cy) / rr) ** 2 + (n2(x, y) - .5) * .7
+                    if e < 1 and n(x + z * 2, y * 1.2) > (k - 1.4) * .19 + max(0, e) * .16:
+                        m[x, y] = max(m.get((x, y), -9), -((x - cx) * .5 + (y - cy)) / rr + (n(x * 1.3, y) - .5) * 1.4)
+        for p, v in m.items():
+            im.putpixel(p, cor[0 if v > .85 else 1 if v > .2 else 2 if v > -.55 else 3])
+        for a, d, z in graos:                                          # grãos acesos, que passam da nuvem
+            x, y = 48 + math.cos(a) * d * 38 * ab, 38 + math.sin(a) * d * 25 * ab - 2 * k
+            if (z + k) % 4 and 1 < x < 94 and 1 < y < 70:
+                b.ponto(im, x, y, c("#f4eeb0")); b.ponto(im, x + 1, y, cor[0]) if z else None
         L.append(im)
     return grade(L)
+
 
 
 # ------------------------------------------------------------------ ícones
