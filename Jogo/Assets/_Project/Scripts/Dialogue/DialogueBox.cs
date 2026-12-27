@@ -1,6 +1,8 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using EnchantedVale.Player;
+using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,7 +18,8 @@ namespace EnchantedVale.Dialogue
         [SerializeField] GameTime time;
         [SerializeField] float lettersPerSecond = 45f;
 
-        VisualElement root, portrait, arrow, hearts;
+        VisualElement root, portrait, arrow;
+        HeartRow hearts;
         Label speaker, text;
         DialogueSession session;
         Action closed;
@@ -32,7 +35,7 @@ namespace EnchantedVale.Dialogue
             root = document.Q("dialogue");
             portrait = document.Q("portrait");
             arrow = document.Q("arrow");
-            hearts = document.Q("hearts");
+            document.Q("heading").Add(hearts = new HeartRow());
             speaker = document.Q<Label>("speaker");
             text = document.Q<Label>("text");
             root.style.display = DisplayStyle.None;
@@ -42,21 +45,27 @@ namespace EnchantedVale.Dialogue
         /// <returns>Se a conversa conta como encontro.</returns>
         public bool Open(DialogueData data, bool alreadyMet, PlayerController player, Vector2 speakerPosition, Action onClosed)
         {
+            var lines = data.LinesFor(alreadyMet, time.Clock.Hour, player.Relations.LevelOf(data.Id), out bool isMeeting);
+            Show(data, lines, player, speakerPosition, onClosed);
+            return isMeeting;
+        }
+
+        /// <summary>Mostra falas avulsas de uma pessoa, como a resposta a um presente.</summary>
+        public void Show(DialogueData data, IEnumerable<string> rawLines, PlayerController player, Vector2 speakerPosition, Action onClosed)
+        {
             bool feminine = player.Appearance != null && player.Appearance.Feminine;
-            var lines = data.LinesFor(alreadyMet, time.Clock.Hour, player.Relations.LevelOf(data.Id), out bool isMeeting).Select(l => TextTokens.Fill(l, player.HeroName, feminine)).ToArray();
+            var lines = rawLines.Select(l => TextTokens.Fill(l, player.HeroName, feminine)).ToArray();
             session = new DialogueSession(lines, lettersPerSecond);
             closed = onClosed;
             openedFrame = Time.frameCount;
             speaker.text = data.SpeakerName;
             hearts.style.display = data.IsPerson ? DisplayStyle.Flex : DisplayStyle.None;
-            int level = (int)player.Relations.LevelOf(data.Id);
-            for (int i = 0; i < hearts.childCount; i++) hearts[i].EnableInClassList("full", i < level);
+            hearts.Show(player.Relations.Hearts(data.Id));
             portrait.style.display = data.Portrait != null ? DisplayStyle.Flex : DisplayStyle.None;
             portrait.style.backgroundImage = new StyleBackground(data.Portrait);
             root.EnableInClassList("on-top", Camera.main.WorldToViewportPoint(speakerPosition).y < 0.5f);
             root.style.display = DisplayStyle.Flex;
             Refresh();
-            return isMeeting;
         }
 
         void Update()

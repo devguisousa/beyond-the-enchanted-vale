@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: OtavioFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: OtavioFirstMeeting
+  speakerName: "Ot\xE1vio"
+  portrait: {fileID: 21300000, guid: 1f604d6bc9914fe998961bee42252363, type: 3}
+  firstMeeting:
+  - Shhh. ...Pronto, foi embora. Tudo bem, ele era pequeno.
+  - "Eu sou o Ot\xE1vio. Pesco aqui no rio. Sou casado com a Marina, a m\xE9dica.
+    Pai da Clara e do Miguel."
+  - "Antes eu ia at\xE9 o lago grande. L\xE1 sim tinha peixe. Agora o caminho t\xE1
+    fechado."
+  nextMeetings:
+  - "Hoje n\xE3o t\xE1 pra peixe. Ontem tamb\xE9m n\xE3o tava."
+  friendLines:
+  - "Fala, {nome}. Senta a\xED. Pescar em dois \xE9 melhor, d\xE1 pra reclamar com
+    algu\xE9m."
+  closeLines:
+  - "Vou te falar uma coisa. Quando fecharam a estrada do lago, ningu\xE9m me avisou.
+    E minha rede sumiu de l\xE1."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "O rio de noite eu n\xE3o gosto. Fica com um barulho diferente."

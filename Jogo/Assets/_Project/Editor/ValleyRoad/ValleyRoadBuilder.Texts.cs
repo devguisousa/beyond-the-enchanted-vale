@@ -16,7 +16,7 @@ namespace EnchantedVale.EditorTools
         sealed class Entry
         {
             public string File, Speaker;
-            public readonly List<string> First = new(), Next = new(), Friend = new(), Close = new(), Late = new();
+            public readonly List<string> First = new(), Next = new(), Friend = new(), Close = new(), Late = new(), Loved = new(), Liked = new(), Disliked = new();
         }
 
         static Dictionary<string, Entry> texts;
@@ -75,8 +75,8 @@ namespace EnchantedVale.EditorTools
                     all.Add(line[1..close], current = new Entry { File = names[0].Trim(), Speaker = names[1].Trim() });
                     continue;
                 }
-                var target = line[0] switch { '-' => current?.First, '~' => current?.Next, '+' => line.StartsWith("++") ? current?.Close : current?.Friend, '*' => current?.Late, _ => null };
-                if (target == null) throw new FormatException($"Falas.txt, linha {number}: comece com -, ~, +, ++ ou *");
+                var target = line[0] switch { '-' => current?.First, '~' => current?.Next, '+' => line.StartsWith("++") ? current?.Close : current?.Friend, '*' => current?.Late, '>' => line.StartsWith(">>") ? current?.Loved : current?.Liked, '<' => current?.Disliked, _ => null };
+                if (target == null) throw new FormatException($"Falas.txt, linha {number}: comece com -, ~, +, ++, >>, >, < ou *");
                 target.Add(line.TrimStart(line[0]).Trim());
             }
             return all;

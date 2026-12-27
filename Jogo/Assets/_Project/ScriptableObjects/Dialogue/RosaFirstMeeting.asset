@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: RosaFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: RosaFirstMeeting
+  speakerName: Rosa
+  portrait: {fileID: 21300000, guid: 25bf9e0ed9806820582e198d7d2a6356, type: 3}
+  firstMeeting:
+  - Oi! Cuidado que eu acabei de varrer. Brincadeira, pode pisar.
+  - "Eu sou a Rosa, mulher do Bento. Ele planta, eu cozinho, e o Tom\xE1s come. Funciona
+    bem."
+  - Passa em casa qualquer hora. De dia, que de noite a gente tranca cedo.
+  nextMeetings:
+  - "J\xE1 varri isso aqui duas vezes hoje. O vento n\xE3o ajuda."
+  friendLines:
+  - "{nome}! O Tom\xE1s fez um boneco de milho e falou que \xE9 voc\xEA. Ficou parecido!"
+  closeLines:
+  - "\xC0s vezes eu acordo de madrugada s\xF3 pra ver se ele t\xE1 na cama. Toda
+    m\xE3e faz isso, n\xE9?"
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "Tom\xE1s! Pra dentro! ...Desculpa, {nome}. At\xE9 amanh\xE3."

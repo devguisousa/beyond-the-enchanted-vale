@@ -52,6 +52,7 @@ namespace EnchantedVale.NPCs
             nextThought = Time.time + Random.Range(4f, 14f);
             workPhase = Random.value * 16f;
             npc.Talker.GotCloser += CelebrateSoon;
+            if (TryGetComponent(out GiftReceiver gifts)) gifts.Received += ShowTaste;
         }
 
         void OnDestroy() => npc.Talker.GotCloser -= CelebrateSoon;
@@ -59,6 +60,14 @@ namespace EnchantedVale.NPCs
         void Start() => player.Relations.Ensure(npc.Talker.Dialogue.Id, npc.Talker.Dialogue.StartingRelation);
 
         void CelebrateSoon() => Say(gotCloser);
+
+        void ShowTaste(GiftTaste taste)
+        {
+            Say(taste == GiftTaste.Disliked ? bumped : taste == GiftTaste.Loved ? gotCloser : greetings[(int)RelationLevel.Friend]);
+            if (taste != GiftTaste.Loved || reactions.Length == 0) return;
+            level = RelationLevel.Close; // quem adorou reage como quem é próximo
+            reactionStart = Time.time;
+        }
 
         void LateUpdate()
         {
@@ -75,7 +84,7 @@ namespace EnchantedVale.NPCs
 
         void Notice()
         {
-            level = player.Relations.LevelOf(npc.Talker.Dialogue.Id);
+            if (!IsReacting) level = player.Relations.LevelOf(npc.Talker.Dialogue.Id);
             npc.NoticeDistance = NoticeDistances[(int)level];
             bool near = npc.NoticesPlayer && !npc.IsTravelling;
             if (near && !wasNear && !npc.IsTalking && Time.time > nextGreeting)

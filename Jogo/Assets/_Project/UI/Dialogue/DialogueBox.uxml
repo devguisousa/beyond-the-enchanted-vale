@@ -6,11 +6,6 @@
             <ui:VisualElement name="content">
                 <ui:VisualElement name="heading">
                     <ui:Label name="speaker" />
-                    <ui:VisualElement name="hearts">
-                        <ui:VisualElement class="heart" />
-                        <ui:VisualElement class="heart" />
-                        <ui:VisualElement class="heart" />
-                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:Label name="text" enable-rich-text="true" />
             </ui:VisualElement>

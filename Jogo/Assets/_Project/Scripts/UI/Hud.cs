@@ -1,3 +1,4 @@
+using EnchantedVale.Dialogue;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
@@ -15,10 +16,15 @@ namespace EnchantedVale.UI
         [SerializeField] PlayerController player;
         [SerializeField] PlayerInteractor interactor;
         [SerializeField] GameTime time;
+        [Tooltip("Todas as pessoas do jogo, para a página de relações.")]
+        [SerializeField] DialogueData[] people;
 
         readonly SlotView[] hotbar = new SlotView[PlayerInventory.HotbarSize];
         readonly SlotView[] bag = new SlotView[PlayerInventory.Capacity];
-        VisualElement hintRow, window;
+        VisualElement hintRow, giftRow, window, bagPage, notebook;
+        Button bagTab, peopleTab;
+        PeoplePage peoplePage;
+        Label gift;
         Label clock, hint, itemName, coins;
         PlayerInventory inventory;
         ItemCard card;
@@ -40,6 +46,14 @@ namespace EnchantedVale.UI
             coins = root.Q<Label>("coins");
             window.style.display = DisplayStyle.None;
             hintRow.style.visibility = Visibility.Hidden;
+            gift = root.Q<Label>("gift-hint");
+            giftRow = root.Q("gift-row");
+            giftRow.style.display = DisplayStyle.None;
+            bagPage = root.Q("bag-page");
+            notebook = root.Q("notebook");
+            peoplePage = new PeoplePage(root.Q<ScrollView>("people"), people);
+            (bagTab = root.Q<Button>("tab-bag")).clicked += () => ShowPeople(false);
+            (peopleTab = root.Q<Button>("tab-people")).clicked += () => ShowPeople(true);
 
             var bar = root.Q("hotbar");
             for (int i = 0; i < hotbar.Length; i++) bar.Add(hotbar[i] = new SlotView((i + 1).ToString()));
@@ -71,6 +85,7 @@ namespace EnchantedVale.UI
         void Update()
         {
             ReadInput();
+            RefreshGiftHint();
 
             // o relógio muda de 10 em 10 minutos
             int now = time.Clock.Day * 144 + (int)(time.Clock.Hour * 6f);
@@ -88,7 +103,23 @@ namespace EnchantedVale.UI
             }
         }
 
+        void ShowPeople(bool show)
+        {
+            bagPage.style.display = show ? DisplayStyle.None : DisplayStyle.Flex;
+            notebook.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
+            bagTab.EnableInClassList("active", !show);
+            peopleTab.EnableInClassList("active", show);
+            if (show) peoplePage.Refresh(player, time.Clock.Day);
+        }
+
         void RefreshCoins() => coins.text = inventory.Wallet.Coins.ToString();
+
+        void RefreshGiftHint()
+        {
+            if (interactor.GiftHint == gift.text) return;
+            gift.text = interactor.GiftHint;
+            giftRow.style.display = string.IsNullOrEmpty(gift.text) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
 
         void ReadInput()
         {
@@ -118,6 +149,7 @@ namespace EnchantedVale.UI
             picked = -1;
             window.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             if (open) ShowCard(inventory.SelectedIndex);
+            if (open) ShowPeople(false);
             if (open) player.Lock();
             else player.Unlock();
             RefreshItems();

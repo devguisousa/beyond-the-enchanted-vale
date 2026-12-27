@@ -111,21 +111,55 @@ namespace EnchantedVale.Tests
         }
 
         [Test]
-        public void RelacaoCresceUmaVezPorDiaERespeitaOLimite()
+        public void ConversaContaUmaVezPorDiaERespeitaOLimite()
         {
             var people = new Relationships();
             Assert.AreEqual(RelationLevel.Stranger, people.LevelOf("a"));
-            Assert.IsTrue(people.Talk("a", 1));
-            Assert.IsFalse(people.Talk("a", 1));
+            Assert.IsFalse(people.Talk("a", 1), "uma conversa não vale um coração");
+            people.Talk("a", 1);
+            Assert.AreEqual(Relationships.TalkPoints, people.ToArray()[0].points);
             Assert.AreEqual(RelationLevel.Acquaintance, people.LevelOf("a"));
-            for (int day = 2; day <= 6; day++) people.Talk("a", day);
-            Assert.AreEqual(RelationLevel.Friend, people.LevelOf("a"));
-            for (int day = 1; day <= 40; day++) people.Talk("b", day, RelationLevel.Acquaintance);
-            Assert.AreEqual(RelationLevel.Acquaintance, people.LevelOf("b"));
+            int gained = 0;
+            for (int day = 2; day <= 200; day++) if (people.Talk("a", day)) gained++;
+            Assert.AreEqual(Relationships.MaxHearts, gained);
+            Assert.AreEqual(Relationships.MaxHearts, people.Hearts("a"), "não passa de dez");
+            for (int day = 1; day <= 200; day++) people.Talk("b", day, RelationLevel.Acquaintance);
+            Assert.AreEqual(3, people.Hearts("b"), "a história segura antes da amizade");
 
             var loaded = new Relationships();
             loaded.Load(people.ToArray());
-            Assert.AreEqual(RelationLevel.Friend, loaded.LevelOf("a"));
+            Assert.AreEqual(RelationLevel.Close, loaded.LevelOf("a"));
+        }
+
+        [Test]
+        public void PresentesTemLimiteEGosto()
+        {
+            var people = new Relationships();
+            Assert.IsFalse(people.CanGift("a", 1), "primeiro é preciso se conhecer");
+            people.Talk("a", 1);
+            people.Gift("a", 1, GiftTaste.Loved);
+            Assert.AreEqual(100, Points());
+            Assert.IsFalse(people.CanGift("a", 1), "um por dia");
+            people.Gift("a", 2, GiftTaste.Disliked);
+            Assert.AreEqual(80, Points());
+            Assert.IsFalse(people.CanGift("a", 7), "dois por semana");
+            Assert.IsTrue(people.CanGift("a", 8), "semana nova");
+
+            int Points() => people.ToArray()[0].points;
+        }
+
+        [Test]
+        public void QuemFicaSemConversaEsfriaDevagar()
+        {
+            var people = new Relationships();
+            people.Talk("a", 1);
+            people.StartDay(2);
+            Assert.AreEqual(20, people.ToArray()[0].points, "conversou ontem");
+            people.StartDay(3);
+            Assert.AreEqual(18, people.ToArray()[0].points);
+            for (int day = 4; day < 40; day++) people.StartDay(day);
+            Assert.AreEqual(0, people.ToArray()[0].points);
+            Assert.AreEqual(RelationLevel.Acquaintance, people.LevelOf("a"), "não vira estranho de novo");
         }
 
         [Test]

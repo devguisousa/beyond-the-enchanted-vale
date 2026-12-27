@@ -1,48 +1,56 @@
 using System.Collections;
+using System.Linq;
 using EnchantedVale.Player;
 using UnityEngine;
 
 namespace EnchantedVale.World
 {
-    /// <summary>Deixa o objeto transparente enquanto o herói está atrás dele. A área é um colisor de gatilho.</summary>
+    /// <summary>
+    /// Árvore ou construção que esconde o herói quando ele passa atrás. Continua inteira, com
+    /// um recorte só em volta dele. A área é um colisor de gatilho.
+    /// </summary>
     [RequireComponent(typeof(SpriteRenderer))]
-    public sealed class FadeWhenCovering : MonoBehaviour
+    public sealed class OpenAroundHero : MonoBehaviour
     {
-        const float FadedAlpha = 0.42f;
-        const float Seconds = 0.18f;
+        SpriteRenderer[] images;
+        Coroutine closing;
 
-        SpriteRenderer spriteRenderer;
-        Coroutine fade;
+        public bool IsOpen { get; private set; }
 
-        void Awake() => spriteRenderer = GetComponent<SpriteRenderer>();
+        // sombras ficam no chão e não escondem ninguém
+        void Awake() => images = GetComponentsInChildren<SpriteRenderer>().Where(r => r.sortingOrder >= 0).ToArray();
 
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (other.TryGetComponent<PlayerController>(out _)) FadeTo(FadedAlpha);
+            if (!other.TryGetComponent<PlayerController>(out _)) return;
+            if (closing != null) StopCoroutine(closing);
+            closing = null;
+            if (IsOpen) return;
+            other.GetComponentInChildren<HeroCutout>().Cover();
+            SetOpen(true);
         }
 
         void OnTriggerExit2D(Collider2D other)
         {
-            if (other.TryGetComponent<PlayerController>(out _)) FadeTo(1f);
+            if (!IsOpen || !isActiveAndEnabled || !other.TryGetComponent<PlayerController>(out _)) return;
+            var cutout = other.GetComponentInChildren<HeroCutout>();
+            cutout.Uncover();
+            IsOpen = false;
+            closing = StartCoroutine(CloseAfter(cutout));
         }
 
-        void FadeTo(float alpha)
+        IEnumerator CloseAfter(HeroCutout cutout)
         {
-            if (!isActiveAndEnabled) return;
-            if (fade != null) StopCoroutine(fade);
-            fade = StartCoroutine(Fade(alpha));
+            float limit = Time.time + 0.3f;
+            while (cutout.IsVisible && Time.time < limit) yield return null;
+            SetOpen(false);
+            closing = null;
         }
 
-        IEnumerator Fade(float target)
+        void SetOpen(bool open)
         {
-            var color = spriteRenderer.color;
-            while (!Mathf.Approximately(color.a, target))
-            {
-                color.a = Mathf.MoveTowards(color.a, target, Time.deltaTime * (1f - FadedAlpha) / Seconds);
-                spriteRenderer.color = color;
-                yield return null;
-            }
-            fade = null;
+            IsOpen = open;
+            foreach (var image in images) image.maskInteraction = open ? SpriteMaskInteraction.VisibleOutsideMask : SpriteMaskInteraction.None;
         }
     }
 }

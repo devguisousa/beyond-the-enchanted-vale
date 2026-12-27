@@ -3,6 +3,7 @@ using EnchantedVale.Farming;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Relations;
 using EnchantedVale.Saving;
 using EnchantedVale.Shop;
 using EnchantedVale.UI;
@@ -23,6 +24,7 @@ namespace EnchantedVale.EditorTools
         {
             var time = new GameObject("Game Time").AddComponent<GameTime>();
             SetReferences(time, ("player", hero));
+            SetReferences(time.gameObject.AddComponent<DailyRelations>(), ("time", time), ("player", hero));
             return time;
         }
 
@@ -30,7 +32,6 @@ namespace EnchantedVale.EditorTools
         {
             // imagens usadas só pelo estilo: precisam da importação de pixel art
             foreach (var file in System.IO.Directory.GetFiles(Root + "/Art/UI/Frames", "*.png")) ArtImporter.ImportSingle(file.Replace('\\', '/'));
-            foreach (var file in new[] { "coracao_cheio", "coracao_vazio" }) ArtImporter.ImportSingle($"{Root}/Art/UI/{file}.png");
             ArtImporter.ImportSingle(FarmingArt + "/icone_moeda.png");
             var go = new GameObject("HUD");
             var document = go.AddComponent<UIDocument>();
@@ -128,6 +129,7 @@ namespace EnchantedVale.EditorTools
             var shop = LoadOrCreate<ShopData>(Root + "/ScriptableObjects/Shops/Cecilia.asset");
             var data = new SerializedObject(shop);
             data.FindProperty("displayName").stringValue = "Banca da Cecília";
+            data.FindProperty("keeper").objectReferenceValue = ArtImporter.ImportSingle(Root + "/Art/Characters/Cecilia/cecilia_rosto.png");
             var offers = new (ItemData item, int price)[] { (CarrotSeeds(), 4), (KaleSeeds(), 6), (TomatoSeeds(), 9), (PumpkinSeeds(), 15) };
             var list = data.FindProperty("offers");
             list.arraySize = offers.Length;

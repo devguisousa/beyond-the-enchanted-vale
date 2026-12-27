@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: NaevraFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: NaevraFirstMeeting
+  speakerName: Naevra
+  portrait: {fileID: 21300000, guid: d4fb1d265eaf81d44bd3c4a6346f97ad, type: 3}
+  firstMeeting:
+  - "Bom dia. Voc\xEA eu n\xE3o tinha anotado ainda."
+  - "Naevra. Eu cuidava dos registros antes da Eleanor. Trinta e um anos. Hoje eu
+    s\xF3 anoto por costume."
+  nextMeetings:
+  - "Dia de sol, vento fraco, tr\xEAs nuvens. Pronto, anotado."
+  friendLines:
+  - "{nome}. Escrevi seu nome com tinta boa, da que n\xE3o apaga."
+  closeLines:
+  - "A Eleanor me perguntou dos anos que faltam. Eu disse que n\xE3o lembrava. Eu
+    lembro o que comi no dia do meu casamento, {nome}. \xC9 claro que eu lembro."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "N\xE3o se escreve \xE0 noite. A vela engana a vista."

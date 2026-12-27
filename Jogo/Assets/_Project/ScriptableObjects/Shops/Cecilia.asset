@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Cecilia
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Shop.ShopData
   displayName: "Banca da Cec\xEDlia"
+  keeper: {fileID: 21300000, guid: 60211c80c22c85997942a7e35d125041, type: 3}
   offers:
   - item: {fileID: 11400000, guid: 020f3d5416f523d65bb838b49be41b2f, type: 2}
     price: 4

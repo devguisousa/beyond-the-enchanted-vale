@@ -27,6 +27,21 @@ namespace EnchantedVale.Dialogue
 
         public void SetHighlighted(bool highlighted) => prompt.enabled = highlighted;
 
+        public int Day => box.Day;
+
+        /// <summary>Falas avulsas, sem contar como conversa.</summary>
+        public void Say(PlayerController player, string[] lines, Action onClosed)
+        {
+            IsOpen = true;
+            player.Lock(Position);
+            box.Show(dialogue, lines, player, Position, () =>
+            {
+                IsOpen = false;
+                player.Unlock();
+                onClosed?.Invoke();
+            });
+        }
+
         public void Interact(PlayerController player)
         {
             IsOpen = true;

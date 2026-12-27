@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using EnchantedVale.Relations;
 using EnchantedVale.Saving;
 using NUnit.Framework;
 using UnityEngine;
@@ -52,6 +53,17 @@ namespace EnchantedVale.Tests
             File.WriteAllText(Path.Combine(folder, "save.json"), "{ quebrado");
             UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("ilegível"));
             Assert.AreEqual("Antigo", SaveFile.Read().heroName);
+        }
+
+        [Test]
+        public void RelacoesAntigasViramCoracoes()
+        {
+            SaveFile.Write(new SaveData { version = 1, relations = new[] { new RelationRecord { person = "a", points = 150 }, new RelationRecord { person = "b", points = 60 }, new RelationRecord { person = "c", points = 20 } } });
+            var people = new Relationships();
+            people.Load(SaveFile.Read().relations);
+            Assert.AreEqual(RelationLevel.Close, people.LevelOf("a"));
+            Assert.AreEqual(RelationLevel.Friend, people.LevelOf("b"));
+            Assert.AreEqual(RelationLevel.Acquaintance, people.LevelOf("c"));
         }
 
         [TestCase(false, "Você está parado, Ana.")]

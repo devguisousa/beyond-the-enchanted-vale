@@ -79,7 +79,7 @@ namespace EnchantedVale.Tests
             float walked = player.transform.position.x - start.x;
             Assert.AreEqual(Gait.Walk, view.Gait);
             Assert.AreEqual(FacingView.East, view.Facing.View);
-            Assert.That(walked, Is.InRange(0.7f, 1.4f));
+            Assert.That(walked, Is.InRange(1.2f, 1.8f));
 
             float from = player.transform.position.x;
             Hold(Key.D, Key.LeftShift);
@@ -149,16 +149,20 @@ namespace EnchantedVale.Tests
         }
 
         [UnityTest]
-        public IEnumerator ArvoreFicaTransparenteComOHeroiAtras()
+        public IEnumerator ArvoreAbreEmVoltaDoHeroi()
         {
-            var tree = Array.Find(UnityEngine.Object.FindObjectsByType<FadeWhenCovering>(FindObjectsSortMode.None), f => f.name.StartsWith("arvore"));
+            var tree = Array.Find(UnityEngine.Object.FindObjectsByType<OpenAroundHero>(FindObjectsSortMode.None), f => f.name.StartsWith("arvore"));
             var image = tree.GetComponent<SpriteRenderer>();
             yield return Place(tree.transform.position.x, MapHeight - tree.transform.position.y - 2.5f);
             yield return new WaitForSeconds(0.4f);
-            Assert.Less(image.color.a, 0.6f);
+            Assert.IsTrue(tree.IsOpen);
+            Assert.IsTrue(player.GetComponentInChildren<SpriteMask>().enabled);
+            Assert.AreEqual(SpriteMaskInteraction.VisibleOutsideMask, image.maskInteraction);
+            Assert.AreEqual(1f, image.color.a, "a árvore continua inteira, só com o recorte");
             yield return Place(12.4f, 21.1f);
-            yield return new WaitForSeconds(0.4f);
-            Assert.AreEqual(1f, image.color.a, 0.01f);
+            yield return new WaitForSeconds(0.6f);
+            Assert.IsFalse(player.GetComponentInChildren<SpriteMask>().enabled);
+            Assert.AreEqual(SpriteMaskInteraction.None, image.maskInteraction);
         }
 
         IEnumerator WalkUntil(Key key, Func<bool> done)
@@ -174,7 +178,7 @@ namespace EnchantedVale.Tests
         IEnumerator PlaceInVillage(float x, float yFromTop) => Place(x, MapHeight - (156f - yFromTop));
 
         [UnityTest]
-        public IEnumerator MoradoresDoVilarejoConversam([Values("Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose", "Marina", "Orvell", "Davi", "Vessa", "Maelis", "Edith", "Sebastiao", "Rowan", "Livia", "Nyra", "Caio")] string who)
+        public IEnumerator MoradoresDoVilarejoConversam([Values("Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose", "Marina", "Orvell", "Davi", "Vessa", "Maelis", "Edith", "Sebastiao", "Rowan", "Livia", "Nyra", "Caio", "Jonas")] string who)
         {
             yield return SetHour(10f);
             var villager = GameObject.Find(who).transform;
@@ -265,6 +269,44 @@ namespace EnchantedVale.Tests
         }
 
         [UnityTest]
+        public IEnumerator PresenteAproximaEGastaOItem()
+        {
+            yield return SetHour(10f);
+            var garrick = GameObject.Find("Garrick").transform;
+            string id = garrick.GetComponent<NpcController>().Talker.Dialogue.Id;
+            var bag = player.Inventory;
+            var tomato = Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "tomato");
+            bag.Items.Add(tomato, 2);
+            bag.Select(Enumerable.Range(0, bag.Items.Capacity).First(i => !bag.Items[i].IsEmpty && bag.Items[i].Item == tomato));
+            yield return Place(garrick.position.x - 0.9f, MapHeight - garrick.position.y);
+            yield return Face(Key.D);
+            var hint = player.GetComponent<PlayerInteractor>();
+            Assert.IsNull(hint.GiftHint, "ainda não se conhecem");
+            yield return Tap(Key.E);
+            yield return FinishTalking();
+            yield return null;
+            yield return null;
+            Assert.AreEqual("Dar tomate", hint.GiftHint);
+            yield return Tap(Key.G);
+            StringAssert.StartsWith("Tomate!", UnityEngine.Object.FindFirstObjectByType<DialogueBox>().Session.Line);
+            yield return FinishTalking();
+            Assert.AreEqual(1, bag.Items.CountOf(tomato));
+            Assert.AreEqual(100, player.Relations.ToArray().First(r => r.person == id).points, "conversa mais um presente que adora");
+            yield return null;
+            Assert.IsNull(hint.GiftHint, "só um por dia");
+        }
+
+        [UnityTest]
+        public IEnumerator CriancasSoSaemDeDia()
+        {
+            var children = new[] { "Clara", "Miguel", "Tomas" }.Select(GameObject.Find).ToArray();
+            yield return SetHour(10f);
+            foreach (var child in children) Assert.IsTrue(child.GetComponent<SpriteRenderer>().enabled, child.name + " deveria estar na rua de manhã");
+            yield return SetHour(19f);
+            foreach (var child in children) Assert.IsFalse(child.GetComponent<SpriteRenderer>().enabled, child.name + " deveria estar em casa à noite");
+        }
+
+        [UnityTest]
         public IEnumerator MoradorTrabalhaEReage()
         {
             yield return SetHour(10f);
@@ -300,7 +342,7 @@ namespace EnchantedVale.Tests
         public IEnumerator RuasEsvaziamANoite()
         {
             yield return SetHour(10f);
-            Assert.AreEqual(18, Residents().Count(n => !n.IsInside));
+            Assert.AreEqual(26, Residents().Count(n => !n.IsInside), "a Eleanor e a Wren estão na biblioteca");
             yield return SetHour(20f);
             CollectionAssert.AreEquivalent(new[] { "Ambrose", "Vessa" }, Residents().Where(n => !n.IsInside).Select(n => n.name));
             yield return SetHour(23f);
@@ -337,9 +379,10 @@ namespace EnchantedVale.Tests
                 for (int i = 0; i < routine.Length; i++)
                 {
                     var stops = routine[i].stops.Select(x => x.position).ToArray();
-                    foreach (var from in stops)
+                    var starts = routine[i].throughDoor ? new[] { routine[i].door } : stops;
+                    foreach (var from in starts)
                     {
-                        Check(resident.name, new[] { from }.Concat(graph.FindPath(from, routine[(i + 1) % routine.Length].stops[0].position)).ToArray());
+                        Check(resident.name, new[] { from }.Concat(graph.FindPath(from, routine[(i + 1) % routine.Length].StreetEnd)).ToArray());
                         Check(resident.name, stops);
                     }
                 }
@@ -357,6 +400,43 @@ namespace EnchantedVale.Tests
                             if (!hit.isTrigger && hit.attachedRigidbody == null) problems.Add($"{who}: {hit.name} em {point.x:0.0}, {156f - point.y:0.0}");
                     }
             }
+        }
+
+        [UnityTest]
+        public IEnumerator BibliotecaTemHorario()
+        {
+            var hint = player.GetComponent<PlayerInteractor>();
+            yield return SetHour(18.5f);
+            yield return PlaceInVillage(42f, 28.2f);
+            yield return Face(Key.W);
+            Assert.AreEqual("Bater", hint.Hint, "às 18h30 já fechou");
+            yield return SetHour(11f);
+            yield return null;
+            Assert.AreEqual("Entrar", hint.Hint);
+            yield return Tap(Key.E);
+            yield return WaitUntilFree();
+            Assert.Greater(player.transform.position.x, 180f);
+            var eleanor = GameObject.Find("Eleanor").transform;
+            Assert.Greater(eleanor.position.x, 180f, "ela trabalha lá dentro");
+            Assert.AreEqual(187.5f, Camera.main.transform.position.x, 0.1f);
+            yield return Face(Key.S);
+            Assert.AreEqual("Sair", hint.Hint);
+            yield return Tap(Key.E);
+            yield return WaitUntilFree();
+            Assert.Greater(player.transform.position.y, 100f);
+        }
+
+        [UnityTest]
+        public IEnumerator EleanorEntraParaTrabalhar()
+        {
+            yield return SetHour(8.97f);
+            var eleanor = GameObject.Find("Eleanor").transform;
+            Assert.Less(eleanor.position.x, 100f);
+            Time.timeScale = 5f;
+            float limit = Time.time + 30f;
+            while (eleanor.position.x < 100f && Time.time < limit) yield return null;
+            Time.timeScale = 1f;
+            Assert.Greater(eleanor.position.x, 180f, "às nove, ela deveria entrar na biblioteca");
         }
 
         [UnityTest]
@@ -398,7 +478,7 @@ namespace EnchantedVale.Tests
                 Hold();
                 yield return null;
                 Assert.Less(player.transform.position.y, at.y + 0.4f, $"não pode atravessar {door.name}");
-                Assert.That(player.GetComponent<PlayerInteractor>().Hint, Is.EqualTo("Bater").Or.EqualTo("Examinar"), door.name);
+                Assert.That(player.GetComponent<PlayerInteractor>().Hint, Is.EqualTo("Bater").Or.EqualTo("Examinar").Or.EqualTo("Entrar"), door.name);
             }
         }
 
@@ -870,6 +950,13 @@ namespace EnchantedVale.Tests
                     yield return Shot(folder, "vila_" + name + part);
                 }
             }
+            foreach (var (room, x, y, hour) in new[] { ("estalagem", 147f, 3.4f, 12.8f), ("estalagem_noite", 148f, 2.6f, 20.5f), ("biblioteca", 188f, 3.4f, 11f) })
+            {
+                yield return SetHour(hour);
+                yield return Place(x, MapHeight - y);
+                yield return new WaitForSeconds(0.6f);
+                yield return Shot(folder, "sala_" + room);
+            }
             yield return SetHour(17.2f);
             yield return PlaceInVillage(42f, 41.6f);
             yield return Shot(folder, "vila_entardecer");
@@ -882,7 +969,7 @@ namespace EnchantedVale.Tests
                 yield return new WaitForSeconds(1.2f);
                 yield return Shot(folder, "vila_" + place);
             }
-            foreach (var who in new[] { "Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose", "Marina", "Orvell", "Davi", "Vessa", "Maelis", "Edith", "Sebastiao", "Rowan", "Livia", "Nyra", "Caio" })
+            foreach (var who in new[] { "Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose", "Marina", "Orvell", "Davi", "Vessa", "Maelis", "Edith", "Sebastiao", "Rowan", "Livia", "Nyra", "Caio", "Hazel", "Rosa", "Otavio", "Teresa", "Ysla", "Naevra", "Clara", "Miguel", "Tomas" })
             {
                 var villager = GameObject.Find(who).transform;
                 yield return Place(villager.position.x - 0.9f, MapHeight - villager.position.y);
@@ -908,6 +995,10 @@ namespace EnchantedVale.Tests
                 }
                 yield return FinishTalking();
             }
+            yield return Tap(Key.Tab);
+            Press(UnityEngine.Object.FindFirstObjectByType<Hud>(), "tab-people");
+            yield return Shot(folder, "pessoas");
+            yield return Tap(Key.Tab);
             yield return Tap(Key.Escape);
             yield return Shot(folder, "pausa");
             Press(UnityEngine.Object.FindFirstObjectByType<PauseMenu>(), "pause-continue");

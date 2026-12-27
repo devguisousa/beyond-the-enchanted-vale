@@ -23,8 +23,11 @@ namespace EnchantedVale.UI
             note.AddToClassList("card-note");
             Footer.AddToClassList("card-footer");
             frame.Add(picture);
-            Add(frame);
-            Add(title);
+            var top = new VisualElement();
+            top.AddToClassList("card-top");
+            top.Add(frame);
+            top.Add(title);
+            Add(top);
             Add(description);
             Add(note);
             Add(Footer);

@@ -132,6 +132,7 @@ namespace EnchantedVale.EditorTools
             BuildBounds();
             BuildVillage(hero, time, fader);
             ConnectDialogues(BuildDialogueBox(time));
+            ListPeople();
             BuildAmbientLight(time);
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));
@@ -193,7 +194,9 @@ namespace EnchantedVale.EditorTools
             var data = new SerializedObject(follow);
             data.FindProperty("target").objectReferenceValue = hero;
             var areas = data.FindProperty("areas");
-            areas.arraySize = 3;
+            var rooms = LoadRooms();
+            areas.arraySize = 3 + rooms.Length;
+            for (int i = 0; i < rooms.Length; i++) areas.GetArrayElementAtIndex(3 + i).rectValue = new Rect(RoomPlaces[rooms[i].name], new Vector2(rooms[i].width, rooms[i].height) / Ppu);
             areas.GetArrayElementAtIndex(0).rectValue = new Rect(0f, 0f, layout.width / Ppu, layout.height / Ppu);
             areas.GetArrayElementAtIndex(1).rectValue = new Rect(RoomOrigin, RoomSize / Ppu);
             var village = LoadLayout(VillageLayoutPath);
@@ -263,7 +266,7 @@ namespace EnchantedVale.EditorTools
             if (spec.HidesHero.HasValue)
             {
                 AddBox(root, spec.HidesHero.Value, spec.SortLine).isTrigger = true;
-                root.AddComponent<FadeWhenCovering>();
+                root.AddComponent<OpenAroundHero>();
             }
             if (spec.Lamp.HasValue)
             {
@@ -296,7 +299,8 @@ namespace EnchantedVale.EditorTools
 
         static PlayerController BuildHero()
         {
-            var root = NewCharacter("Hero", HeroArt, "heroi", "HeroSprites", 1.25f, 2.05f, out var view);
+            var root = NewCharacter("Hero", HeroArt, "heroi", "HeroSprites", HeroWalkCycle, HeroRunCycle, out var view);
+            AddCutout(root);
             var body = root.GetComponent<Rigidbody2D>();
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
@@ -310,6 +314,21 @@ namespace EnchantedVale.EditorTools
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(SavePrefab(root, Root + "/Prefabs/Characters/Hero.prefab"));
             instance.transform.position = ToWorld(396, 676);
             return instance.GetComponent<PlayerController>();
+        }
+
+        // distância coberta em um ciclo de passos; acompanha as velocidades de MovementSettings
+        const float HeroWalkCycle = 1.6f, HeroRunCycle = 2.6f;
+
+        /// <summary>Recorte que abre árvores e casas em volta do herói quando ele passa atrás delas.</summary>
+        static void AddCutout(GameObject hero)
+        {
+            var go = new GameObject("Cutout");
+            go.transform.SetParent(hero.transform, false);
+            go.transform.localPosition = new Vector3(0f, 24f) / Ppu;
+            go.AddComponent<SpriteMask>().alphaCutoff = 0.5f;
+            var data = new SerializedObject(go.AddComponent<HeroCutout>());
+            SetArray(data.FindProperty("sizes"), Enumerable.Range(0, 4).Select(i => ArtImporter.ImportSingle($"{Root}/Art/UI/Frames/recorte{i}.png")).ToArray<UnityEngine.Object>());
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static void BuildBounds()

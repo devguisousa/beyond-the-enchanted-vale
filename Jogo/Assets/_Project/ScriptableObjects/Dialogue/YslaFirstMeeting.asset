@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: YslaFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: YslaFirstMeeting
+  speakerName: Ysla
+  portrait: {fileID: 21300000, guid: b6b07853e5591a6e59f591a7ef85044d, type: 3}
+  firstMeeting:
+  - "Oi! N\xE3o repara a farinha, eu t\xF4 sempre assim."
+  - "Eu sou a Ysla, cuido do moinho. A Nyra \xE9 minha filha, e a Maelis \xE9 minha
+    m\xE3e. \xC9, a do bolo. A farinha \xE9 daqui."
+  nextMeetings:
+  - "O moinho t\xE1 rangendo de novo. J\xE1 passei \xF3leo, j\xE1 xinguei, nada."
+  friendLines:
+  - "{nome}! Leva um saquinho de farinha pra sua casa. Pega, \xE9 resto."
+  closeLines:
+  - "A Nyra puxou a mim. Eu tamb\xE9m tinha uma mochila pronta, quando era da idade
+    dela. Minha m\xE3e chorou uma semana. A\xED eu fiquei."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "Vou parar as p\xE1s. Quer dizer, vou tentar. De noite elas giram sozinhas."

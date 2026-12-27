@@ -17,13 +17,14 @@ MonoBehaviour:
   portrait: {fileID: 21300000, guid: 3702a5672636af615a07b26ae94bc7da, type: 3}
   firstMeeting:
   - Ah, oi. Desculpa, eu tava contando uma coisa e perdi a conta.
-  - "Eu sou a Eleanor, da biblioteca. Hoje t\xE1 fechada, que eu n\xE3o acho a chave."
+  - "Eu sou a Eleanor, da biblioteca. Pode pegar o que quiser, s\xF3 p\xF5e de volta
+    no lugar. Ningu\xE9m p\xF5e."
   - "Tem bastante livro sobre o vilarejo, se voc\xEA gosta disso. S\xF3 que faltam
     uns. De uma \xE9poca inteira, na verdade. J\xE1 procurei em tudo."
   nextMeetings:
-  - "Ainda n\xE3o achei a chave. J\xE1 olhei no bolso, antes que voc\xEA pergunte."
+  - "Se achar livro fora do lugar, me d\xE1. Eu perdi a conta de quantos s\xE3o."
   friendLines:
-  - Ah, oi, {nome}! Achei a chave. E perdi de novo.
+  - "Ah, oi, {nome}! Voc\xEA viu minha caneta? ...T\xE1 na minha m\xE3o. Deixa."
   - "Lembrei de voc\xEA ontem. Tem um livro de viagem que voc\xEA ia gostar."
   closeLines:
   - "Que bom que voc\xEA veio. Tava falando sozinha h\xE1 uma hora."

@@ -17,10 +17,12 @@ namespace EnchantedVale.Shop
     [RequireComponent(typeof(UIDocument))]
     public sealed class ShopWindow : MonoBehaviour
     {
-        const int PerShelf = 4, MinShelves = 2;
+        // medidas da banca desenhada em janela_loja.png
+        const int PerShelf = 4, MaxOffers = 8;
+        const float OfferWidth = 74f, ShelfHeight = 82f;
 
         VisualElement root, shelf, basketRow, addCoin;
-        Label title, coins, message, amount, total, addText, addPrice;
+        Label title, message, amount, total, addText, addPrice;
         Button buyTab, sellTab, minus, plus, max, add, checkout;
         ItemCard card;
         ShopData shop;
@@ -39,7 +41,6 @@ namespace EnchantedVale.Shop
         {
             root = GetComponent<UIDocument>().rootVisualElement.Q("shop");
             title = root.Q<Label>("shop-title");
-            coins = root.Q<Label>("shop-coins");
             message = root.Q<Label>("shop-message");
             total = root.Q<Label>("shop-total");
             shelf = root.Q("shop-shelf");
@@ -73,6 +74,7 @@ namespace EnchantedVale.Shop
             buying.Clear();
             selling.Clear();
             title.text = data.DisplayName;
+            root.Q("shop-keeper").style.backgroundImage = new StyleBackground(data.Keeper);
             root.style.display = DisplayStyle.Flex;
             ShowTab(false);
             message.text = "O que vai ser hoje?";
@@ -157,21 +159,17 @@ namespace EnchantedVale.Shop
         {
             buyTab.EnableInClassList("active", !isSelling);
             sellTab.EnableInClassList("active", isSelling);
-            coins.text = Wallet.Coins.ToString();
 
             shelf.Clear();
             var products = Products().ToArray();
-            for (int board = 0; board < Mathf.Max(MinShelves, (products.Length + PerShelf - 1) / PerShelf); board++)
+            for (int i = 0; i < products.Length && i < MaxOffers; i++)
             {
-                var row = new VisualElement();
-                row.AddToClassList("shelf-row");
-                foreach (var (item, price) in products.Skip(board * PerShelf).Take(PerShelf)) row.Add(Offer(item, price));
-                if (products.Length == 0 && board == 0) row.Add(Text("Nada da horta por enquanto. Volte depois da colheita!", "shop-empty"));
-                shelf.Add(row);
-                var plank = new VisualElement();
-                plank.AddToClassList("shelf-board");
-                shelf.Add(plank);
+                var offer = Offer(products[i].item, products[i].price);
+                offer.style.left = i % PerShelf * OfferWidth;
+                offer.style.top = i / PerShelf * ShelfHeight;
+                shelf.Add(offer);
             }
+            if (products.Length == 0) shelf.Add(Text("Nada da horta por enquanto. Volte depois da colheita!", "shop-empty"));
 
             basketRow.Clear();
             foreach (var line in Current.Lines) basketRow.Add(InBasket(line));
@@ -209,6 +207,9 @@ namespace EnchantedVale.Shop
             icon.AddToClassList("offer-icon");
             icon.style.backgroundImage = new StyleBackground(item.Icon);
             offer.Add(icon);
+            var basket = new VisualElement { pickingMode = PickingMode.Ignore };
+            basket.AddToClassList("offer-basket");
+            offer.Add(basket);
             var tag = new VisualElement { pickingMode = PickingMode.Ignore };
             tag.AddToClassList("offer-tag");
             tag.Add(Coin());

@@ -142,10 +142,12 @@ namespace EnchantedVale.EditorTools
 
             foreach (var b in layout.buildings)
             {
+                if (RoomPlaces.ContainsKey(b.name)) continue;
                 var o = layout.objects.First(x => x.name == b.name);
                 Examine(null, "porta_" + b.name, ToWorld(o.x + b.door, o.baseY - 4), 34f, 74f, b.name is "celeiro" or "moinho" ? "Examinar" : "Bater");
             }
 
+            BuildRooms(hero, time, fader);
             BuildVillagers(hero, time);
             Chickens(hero, time, (75.4f, 36.8f, 0), (76.2f, 36f, 1), (70.4f, 37f, 0), (79.4f, 38.4f, 1), (14.4f, 38f, 0), (13.4f, 38.6f, 1), (62.6f, 38.4f, 0));
 

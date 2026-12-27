@@ -119,6 +119,7 @@ namespace EnchantedVale.NPCs
 
             int now = day.IndexAt(time.Clock.Hour);
             if (now == block && !jumped) return;
+            int before = block;
             block = now;
             var current = routine[block];
             route = new PatrolRoute(current.stops, speed);
@@ -127,13 +128,13 @@ namespace EnchantedVale.NPCs
             var destination = current.stops[0].position;
             if (jumped)
             {
-                body.position = destination;
-                transform.position = destination;
+                MoveTo(destination);
                 SetInside(current.indoors);
                 return;
             }
             SetInside(false);
-            foreach (var point in roads.Graph.FindPath(body.position, destination)) path.Enqueue(point);
+            if (routine[before].throughDoor) MoveTo(routine[before].door);
+            foreach (var point in roads.Graph.FindPath(body.position, current.StreetEnd)) path.Enqueue(point);
         }
 
         Vector2 Travel()
@@ -142,8 +143,16 @@ namespace EnchantedVale.NPCs
             float distance = offset.magnitude;
             if (distance > ArriveDistance) return offset / distance * Mathf.Min(speed, distance / Time.fixedDeltaTime);
             path.Dequeue();
-            if (path.Count == 0 && routine[block].indoors) SetInside(true);
+            if (path.Count > 0) return Vector2.zero;
+            if (routine[block].indoors) SetInside(true);
+            if (routine[block].throughDoor) MoveTo(routine[block].stops[0].position);
             return Vector2.zero;
+        }
+
+        void MoveTo(Vector2 point)
+        {
+            body.position = point;
+            transform.position = point;
         }
 
         void SetInside(bool inside)

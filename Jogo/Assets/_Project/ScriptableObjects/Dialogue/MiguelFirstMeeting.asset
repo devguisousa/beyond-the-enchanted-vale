@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: MiguelFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: MiguelFirstMeeting
+  speakerName: Miguel
+  portrait: {fileID: 21300000, guid: 3ac43f62cdf5177ad9ecc9089331d253, type: 3}
+  firstMeeting:
+  - "Quarenta e um, quarenta e dois... Ah n\xE3o, perdi! Foi voc\xEA que me distraiu!"
+  - "Eu sou o Miguel. Meu recorde \xE9 sessenta. Quer dizer, cinquenta e oito."
+  nextMeetings:
+  - "Conta pra mim? Come\xE7a do um. J\xE1!"
+  friendLines:
+  - "{nome}! Hoje eu cheguei em setenta! A Clara viu! Clara, fala que voc\xEA viu!"
+  closeLines:
+  - Quando eu crescer eu vou pescar no lago grande com meu pai. Ele falou que um
+    dia abre de novo.
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "S\xF3 mais uma vez! ...T\xE1 bom, m\xE3e, j\xE1 vou!"

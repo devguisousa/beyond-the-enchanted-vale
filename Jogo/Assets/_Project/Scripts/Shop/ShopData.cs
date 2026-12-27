@@ -17,9 +17,11 @@ namespace EnchantedVale.Shop
     public sealed class ShopData : ScriptableObject
     {
         [SerializeField] string displayName;
+        [SerializeField] Sprite keeper;
         [SerializeField] ShopOffer[] offers;
 
         public string DisplayName => displayName;
+        public Sprite Keeper => keeper;
         public IReadOnlyList<ShopOffer> Offers => offers;
     }
 }
