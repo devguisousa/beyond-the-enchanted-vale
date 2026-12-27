@@ -29,3 +29,4 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 023 | 2026-12-27 | Animações de trabalho | Plantar e regar têm animação, que pode ser desligada nas configurações | Feitas por código. Podem ser trocadas por versões do PixelLab. |
 | 024 | 2026-12-27 | Irmã | Curiosa, falante, valente e teimosa | Mistura das opções A e C apresentadas. O nome Lina ainda é proposta. |
 | 025 | 2026-12-27 | Protagonista | O jogador escolhe entre homem e mulher | Textos usam `{o\|a}`. Todo novo gesto do herói precisa das duas versões. |
+| 026 | 2026-12-27 | Unidade visual | O jogo inteiro segue o estilo do lado de fora da casa, inclusive interiores e personagens | Interior e Lina refeitos com as texturas e os quadros aprovados. Regras em `ART_GUIDELINES.md`. |
