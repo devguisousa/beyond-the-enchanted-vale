@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="DialogueBox.uss" />
+    <ui:VisualElement name="dialogue" picking-mode="Ignore">
+        <ui:VisualElement name="frame">
+            <ui:VisualElement name="portrait" />
+            <ui:VisualElement name="content">
+                <ui:Label name="speaker" />
+                <ui:Label name="text" enable-rich-text="true" />
+            </ui:VisualElement>
+            <ui:VisualElement name="arrow" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

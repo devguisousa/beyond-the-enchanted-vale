@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using EnchantedVale.Characters;
+using EnchantedVale.Interaction;
 using EnchantedVale.Player;
 using EnchantedVale.World;
 using UnityEditor;
@@ -19,7 +20,7 @@ namespace EnchantedVale.EditorTools
     /// Monta a cena de teste do terreno da casa a partir da arte exportada.
     /// Menu: Enchanted Vale > Construir cena de teste.
     /// </summary>
-    public static class TestSceneBuilder
+    public static partial class TestSceneBuilder
     {
         const string Root = "Assets/_Project";
         const string EnvironmentArt = Root + "/Art/Environments/FamilyHouse";
@@ -75,7 +76,8 @@ namespace EnchantedVale.EditorTools
             BuildCamera();
             BuildGround();
             var house = BuildObjects();
-            BuildHero();
+            var hero = BuildHero();
+            BuildMorgana(hero, BuildDialogueBox());
             BuildBounds();
             BuildLights(house);
 
@@ -196,39 +198,20 @@ namespace EnchantedVale.EditorTools
             return SavePrefab(root, Root + "/Prefabs/Environment/" + name + ".prefab");
         }
 
-        static void BuildHero()
+        static PlayerController BuildHero()
         {
-            const int cell = 80, feetFromTop = 65;
-            var frames = ArtImporter.ImportSheet(HeroArt + "/heroi.png", cell, new Vector2(0.5f, (cell - feetFromTop) / (float)cell));
-            var set = LoadOrCreate<CharacterSpriteSet>(Root + "/ScriptableObjects/Characters/HeroSprites.asset");
-            set.SetFrames(frames);
-            EditorUtility.SetDirty(set);
-
-            var renderer = NewSprite("Hero", frames[0], 0);
-            var root = renderer.gameObject;
-            var body = root.AddComponent<Rigidbody2D>();
-            body.gravityScale = 0f;
-            body.freezeRotation = true;
+            var root = NewCharacter("Hero", HeroArt, "heroi", "HeroSprites", 1.25f, 2.05f, out var view);
+            var body = root.GetComponent<Rigidbody2D>();
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-            var feet = root.AddComponent<CapsuleCollider2D>();
-            feet.direction = CapsuleDirection2D.Horizontal;
-            feet.size = new Vector2(16f, 8f) / Ppu;
-            feet.offset = new Vector2(0f, 2f) / Ppu;
-            feet.sharedMaterial = SlipperyMaterial();
 
-            var shadow = NewSprite("Shadow", ArtImporter.ImportSingle(HeroArt + "/heroi_sombra.png"), -40);
-            shadow.transform.SetParent(root.transform, false);
-            shadow.transform.localPosition = new Vector3(3f, 1f) / Ppu;
-
-            var view = root.AddComponent<CharacterView>();
-            SetReferences(view, ("spriteSet", set));
             var player = root.AddComponent<PlayerController>();
             SetReferences(player, ("view", view), ("moveAction", ActionReference("Player/Move")), ("runAction", ActionReference("Player/Sprint")));
+            SetReferences(root.AddComponent<PlayerInteractor>(), ("interactAction", ActionReference("Player/Interact")));
 
-            var prefab = SavePrefab(root, Root + "/Prefabs/Characters/Hero.prefab");
-            var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(SavePrefab(root, Root + "/Prefabs/Characters/Hero.prefab"));
             instance.transform.position = ToWorld(298, 276);
+            return instance.GetComponent<PlayerController>();
         }
 
         static void BuildBounds()

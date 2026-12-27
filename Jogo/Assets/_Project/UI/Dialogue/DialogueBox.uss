@@ -1,0 +1,47 @@
+/* Medidas em pixels da resolução base (640x360). */
+#dialogue {
+    position: absolute;
+    left: 0; right: 0; bottom: 10px;
+    align-items: center;
+}
+
+#dialogue.on-top { top: 10px; bottom: auto; }
+
+#frame {
+    flex-direction: row;
+    width: 460px;
+    min-height: 78px;
+    padding: 8px 14px 8px 10px;
+    background-color: rgb(24, 33, 54);
+    border-width: 2px;
+    border-color: rgb(195, 162, 115);
+}
+
+#portrait {
+    width: 56px;
+    height: 56px;
+    margin-right: 12px;
+    align-self: center;
+    flex-shrink: 0;
+    background-color: rgb(54, 83, 92);
+    border-width: 1px;
+    border-color: rgb(125, 97, 70);
+}
+
+#content { flex-grow: 1; flex-shrink: 1; }
+
+#speaker, #text {
+    margin: 0;
+    padding: 0;
+    -unity-font-definition: url("../../Art/Fonts/PixelifySans/PixelifySans.ttf");
+}
+
+#speaker { font-size: 15px; color: rgb(232, 192, 105); margin-bottom: 3px; }
+#text { font-size: 14px; color: rgb(244, 234, 210); white-space: normal; }
+
+#arrow {
+    position: absolute;
+    right: 8px; bottom: 7px;
+    width: 6px; height: 6px;
+    background-color: rgb(232, 192, 105);
+}
