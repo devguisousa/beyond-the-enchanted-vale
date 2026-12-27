@@ -76,6 +76,8 @@ Só personagens adultos elegíveis podem ter romance.
 - Pixel art com base nas três referências do briefing: personagens da 1, mundo de dia da 2, noite e cavernas da 3.
 - Adulto de 48 px de altura.
 - Herói e cenário aprovados na versão feita no PixelLab (`Arte/pixellab/`), combinada com ajustes por código.
+- O jogo inteiro segue o estilo do lado de fora da casa.
+- Interior da casa e visual da irmã aprovados: tranças ruivas, casaco mostarda e cachecol azul.
 - Padrão completo em `ART_GUIDELINES.md`.
 
 ### Tempo e horta
@@ -101,7 +103,7 @@ Só personagens adultos elegíveis podem ter romance.
 - Usar raridade ou qualidade nos equipamentos, não as duas.
 - Repositório privado `beyond-the-enchanted-vale`.
 
-- Nome da irmã: Lina. Visual: tranças ruivas, casaco mostarda e cachecol azul.
+- Nome da irmã: Lina.
 - Visual da protagonista: cabelo ruivo comprido, casaco vinho e cachecol verde-azulado.
 - Falas da Lina e textos da foto do pai e dos desenhos.
 - Interior da casa na mesma cena do vale, em uma área separada. Regiões grandes continuam previstas em cenas próprias.

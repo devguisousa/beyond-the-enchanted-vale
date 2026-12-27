@@ -25,7 +25,7 @@ A referência de estilo do jogo inteiro é o lado de fora da casa (`Arte/pixella
 | Tile e Pixels Per Unit | 32 px, PPU 32 **(proposta)** |
 | Adulto | 48 px de altura. Os sprites do PixelLab medem 49 a 50 px com o contorno |
 | Proporção do adulto | cerca de 3 cabeças |
-| Criança | 40 px com o contorno **(proposta)** |
+| Criança | 40 px com o contorno |
 | Quadro de personagem na folha | 80×80 px, pés na linha 65, centro na coluna 40 **(proposta)** |
 | Casa pequena | cerca de 220×210 px, porta com altura maior que a de um adulto |
 
@@ -80,4 +80,5 @@ Ainda não definidos.
 - Aprovados, feitos por código em `Arte/pixellab/pecas.py`: portão, placa, pedras antigas, arbustos e pedras.
 - Aprovados: canteiros, plantas e ícones, em `Arte/pixellab/horta.py`.
 - Aprovados: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.
-- Aguardando aprovação: protagonista mulher (`heroina.py`), Lina (`lina.py`) e interior da casa (`interior.py`). A Lina mede 40 px com o contorno.
+- Aprovados: Lina (`lina.py`) e interior da casa (`interior.py`).
+- Em uso, sem ressalvas até agora: protagonista mulher (`heroina.py`). A Lina mede 40 px com o contorno.
