@@ -8,22 +8,22 @@ RPG 2D top-down em pixel art, feito em Unity e C#. Uma família se muda para a c
 
 ## Situação
 
-Em pré-produção. O estilo visual está definido, e a primeira cena roda na Unity: o herói anda, corre e conversa com a Morgana no terreno da casa, de dia e à noite.
+Em pré-produção. O estilo visual está definido, e a primeira cena roda na Unity: o herói anda, corre, conversa com a Morgana e percorre o caminho da casa até a entrada do vilarejo, de dia e à noite.
 
 ## Abrir o projeto
 
 1. Instale a **Unity 6.3 LTS** (6000.3.31f1).
 2. Abra a pasta `Jogo/`.
-3. Abra a cena `Assets/_Project/Scenes/FamilyHouseTest` e aperte Play.
+3. Abra a cena `Assets/_Project/Scenes/ValleyRoad` e aperte Play.
 
 | Tecla | Ação |
 |---|---|
 | WASD ou setas | Andar |
 | Shift | Correr |
-| E | Conversar e avançar a fala |
-| N | Alternar dia e noite (só na cena de teste) |
+| E | Conversar, ler placas e avançar o texto |
+| N | Alternar dia e noite (provisório) |
 
-O menu **Enchanted Vale** reconstrói a cena de teste e gera o jogo para Linux.
+O menu **Enchanted Vale** reconstrói o mapa e gera o jogo para Linux. Reconstruir desfaz mudanças feitas à mão na cena; os textos em `ScriptableObjects/Dialogue` são preservados.
 
 ## Documentação
 
@@ -51,7 +51,8 @@ Precisa de Python 3 e Pillow.
 ```bash
 cd Arte/pixellab
 python3 montar.py           # ajusta e monta a arte
-python3 exportar_unity.py   # leva para o projeto da Unity
+python3 mapa.py previa.png   # desenha uma prévia do mapa
+python3 exportar_unity.py   # leva arte e mapa para o projeto da Unity
 ```
 
 ## Direitos

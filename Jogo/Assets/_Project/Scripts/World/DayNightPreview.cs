@@ -5,28 +5,25 @@ using UnityEngine.Rendering.Universal;
 namespace EnchantedVale.World
 {
     /// <summary>
-    /// Só para a cena de teste: a tecla N alterna dia e noite. O ciclo de tempo do
-    /// jogo ainda não foi definido.
+    /// Provisório: a tecla N alterna dia e noite. O ciclo de tempo do jogo ainda não
+    /// foi definido.
     /// </summary>
     public sealed class DayNightPreview : MonoBehaviour
     {
         [SerializeField] Light2D ambient;
-        [SerializeField] Light2D[] lamps;
-        [SerializeField] SpriteRenderer[] glows;
         [SerializeField] Color day = Color.white;
         [SerializeField] Color dusk = new(0.91f, 0.63f, 0.54f);
         [SerializeField] Color night = new(0.19f, 0.25f, 0.45f);
         [SerializeField] float transitionSeconds = 2.5f;
 
-        float[] lampIntensities;
+        NightGlow[] glows;
         float darkness;
         float target;
 
-        void Awake()
+        void Start()
         {
-            lampIntensities = new float[lamps.Length];
-            for (int i = 0; i < lamps.Length; i++) lampIntensities[i] = lamps[i].intensity;
-            Apply(0f);
+            glows = FindObjectsByType<NightGlow>(FindObjectsSortMode.None);
+            Apply(darkness);
         }
 
         void Update()
@@ -50,8 +47,7 @@ namespace EnchantedVale.World
             // a luz é multiplicada em espaço linear; sem converter, a noite sai clara demais
             ambient.color = tint.linear;
             float glow = Mathf.Clamp01((value - 0.35f) / 0.65f);
-            for (int i = 0; i < lamps.Length; i++) lamps[i].intensity = lampIntensities[i] * glow;
-            foreach (var g in glows) g.color = new Color(1f, 1f, 1f, glow);
+            foreach (var g in glows) g.Apply(glow);
         }
     }
 }

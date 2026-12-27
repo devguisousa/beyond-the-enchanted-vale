@@ -1,0 +1,372 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using EnchantedVale.Dialogue;
+using EnchantedVale.Interaction;
+using EnchantedVale.Player;
+using EnchantedVale.World;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Rendering.Universal;
+using UnityEngine.SceneManagement;
+using UnityEngine.Tilemaps;
+
+namespace EnchantedVale.EditorTools
+{
+    /// <summary>
+    /// Monta o mapa da casa até a entrada do vilarejo a partir da arte exportada.
+    /// Refaz a cena do zero: mudanças feitas à mão nela se perdem.
+    /// Menu: Enchanted Vale > Construir caminho do vale.
+    /// </summary>
+    public static partial class ValleyRoadBuilder
+    {
+        const string Root = "Assets/_Project";
+        const string EnvironmentArt = Root + "/Art/Environments/Valley";
+        const string TileArt = Root + "/Art/Tilesets/GrassDirt";
+        const string HeroArt = Root + "/Art/Characters/Hero";
+        const string LayoutPath = Root + "/Editor/ValleyRoad/valley_road_layout.json";
+        const string InputPath = "Assets/Settings/InputSystem_Actions.inputactions";
+        const string Materials = "Packages/com.unity.render-pipelines.universal/Runtime/Materials/";
+        public const string ScenePath = Root + "/Scenes/ValleyRoad.unity";
+        const float Ppu = ArtImporter.PixelsPerUnit;
+        const int ViewWidth = 640, ViewHeight = 360;
+
+        [Serializable] class Layout
+        {
+            public int width, height, tile, columns, rows, fullGrass;
+            public int[] tiles;
+            public Placement[] objects;
+        }
+
+        [Serializable] class Placement { public string name; public float x, baseY; }
+
+        /// <summary>Medidas em pixels, relativas ao centro e à base do objeto.</summary>
+        class ObjectSpec
+        {
+            public float SortLine = 5;
+            public Vector2 Shadow = new(4, 2);
+            public bool HasShadow = true;
+            public int Order;
+            public Rect[] Solids = Array.Empty<Rect>();   // x a partir do centro, y para cima a partir da base
+            public Rect? HidesHero;                       // área em que os pés do herói ficam atrás do desenho
+            public (Vector2 position, float intensity, float radius)? Lamp;
+            public float? PromptHeight;                   // tem texto para ler
+        }
+
+        static readonly ObjectSpec Tree = new() { Shadow = new Vector2(14, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-60, 16, 120, 134) };
+        static readonly ObjectSpec Bush = new() { SortLine = 4, Shadow = new Vector2(3, 3), Solids = new[] { new Rect(-14, 0, 28, 9) } };
+        static readonly ObjectSpec Stone = new() { SortLine = 4, Shadow = new Vector2(2, 2), Solids = new[] { new Rect(-9, 0, 18, 8) } };
+        static readonly ObjectSpec Flowers = new() { HasShadow = false, Order = -80 };
+
+        static readonly Dictionary<string, ObjectSpec> Specs = new()
+        {
+            ["casa"] = new ObjectSpec { SortLine = 12, Shadow = new Vector2(8, 8), Solids = new[] { new Rect(-104, 3, 206, 57), new Rect(-25, -3, 50, 13) }, HidesHero = new Rect(-100, 64, 200, 126), Lamp = (new Vector2(-56, 54), 0.55f, 2.0f) },
+            ["arvore1"] = Tree, ["arvore2"] = Tree,
+            ["arbusto1"] = Bush, ["arbusto2"] = Bush, ["arbusto3"] = Bush,
+            ["pedra1"] = Stone, ["pedra2"] = Stone, ["pedra3"] = Stone,
+            ["flores1"] = Flowers, ["flores2"] = Flowers, ["flores3"] = Flowers, ["horta"] = Flowers,
+            ["muro"] = new ObjectSpec { Solids = new[] { new Rect(-58, 1, 117, 12) } },
+            ["cerca"] = new ObjectSpec { Solids = new[] { new Rect(-61, 0, 122, 11) } },
+            ["barril"] = new ObjectSpec { Solids = new[] { new Rect(-12, 1, 24, 12) } },
+            ["toco"] = new ObjectSpec { Solids = new[] { new Rect(-18, 0, 36, 12) } },
+            ["lampiao"] = new ObjectSpec { Solids = new[] { new Rect(-7, 0, 14, 8) }, Lamp = (new Vector2(0, 36), 1.0f, 3.2f) },
+            ["placa"] = new ObjectSpec { Solids = new[] { new Rect(-7, 0, 14, 8) }, PromptHeight = 70 },
+            ["marco1"] = new ObjectSpec { SortLine = 6, Solids = new[] { new Rect(-13, 0, 26, 12) }, PromptHeight = 76 },
+            ["marco2"] = new ObjectSpec { SortLine = 6, Solids = new[] { new Rect(-11, 0, 22, 11) } },
+            ["marco3"] = new ObjectSpec { SortLine = 6, Solids = new[] { new Rect(-15, 0, 30, 13) } },
+            ["portao"] = new ObjectSpec { SortLine = 8, Shadow = new Vector2(6, 2), Solids = new[] { new Rect(-77, 0, 26, 14), new Rect(51, 0, 26, 14) } },
+        };
+
+        /// <summary>O mesmo desenho com outro texto, por exemplo.</summary>
+        static string PrefabFor(string name) => name == "placa_fechado" ? "placa" : name;
+
+        static Layout layout;
+        static Material lit, unlit;
+
+        [MenuItem("Enchanted Vale/Construir caminho do vale")]
+        public static void Build()
+        {
+            layout = JsonUtility.FromJson<Layout>(File.ReadAllText(LayoutPath));
+            lit = AssetDatabase.LoadAssetAtPath<Material>(Materials + "Sprite-Lit-Default.mat");
+            unlit = AssetDatabase.LoadAssetAtPath<Material>(Materials + "Sprite-Unlit-Default.mat");
+
+            ConfigureProject();
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            BuildGround();
+            BuildObjects();
+            var hero = BuildHero();
+            BuildMorgana(hero);
+            BuildCamera(hero.transform);
+            ConnectDialogues(BuildDialogueBox());
+            BuildBounds();
+            BuildAmbientLight();
+
+            EnsureFolder(Path.GetDirectoryName(ScenePath));
+            EditorSceneManager.SaveScene(scene, ScenePath);
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            AssetDatabase.SaveAssets();
+            Debug.Log("[Vale] Cena construída em " + ScenePath);
+        }
+
+        // ------------------------------------------------------------ projeto
+        static void ConfigureProject()
+        {
+            PlayerSettings.productName = "Beyond the Enchanted Vale";
+            PlayerSettings.defaultScreenWidth = 1280;
+            PlayerSettings.defaultScreenHeight = 720;
+            PlayerSettings.fullScreenMode = FullScreenMode.Windowed;
+            PlayerSettings.resizableWindow = true;
+
+            // entra no modo de jogo sem recarregar todo o código: mais rápido e leve
+            EditorSettings.enterPlayModeOptionsEnabled = true;
+            EditorSettings.enterPlayModeOptions = EnterPlayModeOptions.DisableDomainReload;
+
+            // objetos mais abaixo na tela ficam na frente
+            var renderer = new SerializedObject(AssetDatabase.LoadMainAssetAtPath("Assets/Settings/Renderer2D.asset"));
+            renderer.FindProperty("m_TransparencySortMode").intValue = (int)TransparencySortMode.CustomAxis;
+            renderer.FindProperty("m_TransparencySortAxis").vector3Value = Vector3.up;
+            renderer.ApplyModifiedPropertiesWithoutUndo();
+
+            var pipeline = AssetDatabase.LoadAssetAtPath<UniversalRenderPipelineAsset>("Assets/Settings/UniversalRP.asset");
+            pipeline.supportsHDR = false;
+            pipeline.msaaSampleCount = 1;
+            EditorUtility.SetDirty(pipeline);
+        }
+
+        // ------------------------------------------------------------ cena
+        static void BuildCamera(Transform hero)
+        {
+            var go = new GameObject("Main Camera") { tag = "MainCamera" };
+            go.transform.position = new Vector3(0f, 0f, -10f);
+            var camera = go.AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = ViewHeight / Ppu / 2f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = Color.black;
+            go.AddComponent<AudioListener>();
+            camera.GetUniversalAdditionalCameraData().renderPostProcessing = false;
+
+            var pixelPerfect = go.AddComponent<PixelPerfectCamera>();
+            pixelPerfect.assetsPPU = ArtImporter.PixelsPerUnit;
+            pixelPerfect.refResolutionX = ViewWidth;
+            pixelPerfect.refResolutionY = ViewHeight;
+            pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
+            pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.Windowbox;
+
+            var follow = go.AddComponent<CameraFollow>();
+            var data = new SerializedObject(follow);
+            data.FindProperty("target").objectReferenceValue = hero;
+            data.FindProperty("mapArea").rectValue = new Rect(0f, 0f, layout.width / Ppu, layout.height / Ppu);
+            data.FindProperty("halfView").vector2Value = new Vector2(ViewWidth, ViewHeight) / Ppu / 2f;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void BuildGround()
+        {
+            var center = new Vector2(0.5f, 0.5f);
+            var tiles = ArtImporter.ImportSheet(TileArt + "/grama_terra.png", layout.tile, center).Select(TileFor).ToList();
+            tiles.Add(TileFor(ArtImporter.ImportSingle(TileArt + "/grama_lisa.png")));
+
+            var grid = new GameObject("Ground").AddComponent<Grid>();
+            grid.transform.position = new Vector3(0f, layout.height / Ppu - layout.rows, 0f);
+            var map = new GameObject("Grass and Dirt").AddComponent<Tilemap>();
+            map.transform.SetParent(grid.transform, false);
+            var renderer = map.gameObject.AddComponent<TilemapRenderer>();
+            renderer.sortingOrder = -100;
+            renderer.sharedMaterial = lit;
+
+            for (int i = 0; i < layout.tiles.Length; i++)
+            {
+                var cell = new Vector3Int(i % layout.columns, layout.rows - 1 - i / layout.columns, 0);
+                bool mirrored = layout.tiles[i] == 17;
+                map.SetTile(cell, tiles[mirrored ? layout.fullGrass : layout.tiles[i]]);
+                if (mirrored) map.SetTransformMatrix(cell, Matrix4x4.Scale(new Vector3(-1f, 1f, 1f)));
+            }
+
+            // manchas largas de tom, para o gramado não parecer uma grade
+            var patches = NewSprite("Grass Patches", ArtImporter.ImportSingle(TileArt + "/manchas_grama.png"), -95);
+            patches.transform.SetParent(grid.transform, false);
+            patches.transform.position = new Vector3(layout.width, layout.height) / Ppu / 2f;
+            patches.drawMode = SpriteDrawMode.Tiled;
+            patches.size = new Vector2(layout.width, layout.height) / Ppu;
+        }
+
+        static void BuildObjects()
+        {
+            var parent = new GameObject("Environment").transform;
+            var prefabs = layout.objects.Select(o => PrefabFor(o.name)).Distinct().ToDictionary(n => n, ObjectPrefab);
+            foreach (var o in layout.objects)
+            {
+                var type = PrefabFor(o.name);
+                var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefabs[type], parent);
+                instance.transform.position = ToWorld(o.x, o.baseY - Specs[type].SortLine);
+                if (instance.TryGetComponent(out DialogueTrigger trigger)) SetReferences(trigger, ("dialogue", TextFor(o.name)));
+            }
+        }
+
+        static GameObject ObjectPrefab(string name)
+        {
+            var spec = Specs[name];
+            var root = NewSprite(name, ArtImporter.ImportSingle($"{EnvironmentArt}/{name}.png", 0.5f, spec.SortLine), spec.Order).gameObject;
+            if (spec.HasShadow)
+            {
+                var shadow = NewSprite("Shadow", ArtImporter.ImportSingle($"{EnvironmentArt}/{name}_sombra.png"), -50);
+                shadow.transform.SetParent(root.transform, false);
+                shadow.transform.localPosition = new Vector3(spec.Shadow.x, spec.Shadow.y - spec.SortLine) / Ppu;
+            }
+            foreach (var r in spec.Solids) AddBox(root, r, spec.SortLine);
+            if (spec.HidesHero.HasValue)
+            {
+                AddBox(root, spec.HidesHero.Value, spec.SortLine).isTrigger = true;
+                root.AddComponent<FadeWhenCovering>();
+            }
+            if (spec.Lamp.HasValue)
+            {
+                var (position, intensity, radius) = spec.Lamp.Value;
+                var light = NewLight(root, "Lamp", Light2D.LightType.Point, new Color(1f, 0.6f, 0.28f), intensity);
+                light.transform.localPosition = new Vector3(position.x, position.y - spec.SortLine) / Ppu;
+                light.pointLightInnerRadius = 0.15f;
+                light.pointLightOuterRadius = radius;
+                light.falloffIntensity = 0.5f;
+                SetReferences(light.gameObject.AddComponent<NightGlow>(), ("lamp", light));
+            }
+            if (name == "casa")
+            {
+                var glow = NewSprite("Window Glow", ArtImporter.ImportSingle(EnvironmentArt + "/casa_janela_acesa.png", 0.5f, spec.SortLine), 1);
+                glow.sharedMaterial = unlit;
+                glow.transform.SetParent(root.transform, false);
+                SetReferences(glow.gameObject.AddComponent<NightGlow>(), ("sprite", glow));
+            }
+            if (spec.PromptHeight.HasValue) AddDialogue(root, spec.PromptHeight.Value - spec.SortLine);
+            return SavePrefab(root, Root + "/Prefabs/Environment/" + name + ".prefab");
+        }
+
+        static BoxCollider2D AddBox(GameObject root, Rect pixels, float sortLine)
+        {
+            var box = root.AddComponent<BoxCollider2D>();
+            box.size = pixels.size / Ppu;
+            box.offset = new Vector2(pixels.center.x, pixels.center.y - sortLine) / Ppu;
+            return box;
+        }
+
+        static PlayerController BuildHero()
+        {
+            var root = NewCharacter("Hero", HeroArt, "heroi", "HeroSprites", 1.25f, 2.05f, out var view);
+            var body = root.GetComponent<Rigidbody2D>();
+            body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+
+            var player = root.AddComponent<PlayerController>();
+            SetReferences(player, ("view", view), ("moveAction", ActionReference("Player/Move")), ("runAction", ActionReference("Player/Sprint")));
+            SetReferences(root.AddComponent<PlayerInteractor>(), ("interactAction", ActionReference("Player/Interact")));
+
+            var instance = (GameObject)PrefabUtility.InstantiatePrefab(SavePrefab(root, Root + "/Prefabs/Characters/Hero.prefab"));
+            instance.transform.position = ToWorld(396, 676);
+            return instance.GetComponent<PlayerController>();
+        }
+
+        static void BuildBounds()
+        {
+            var edge = new GameObject("Bounds").AddComponent<EdgeCollider2D>();
+            float right = layout.width - 4f, bottom = layout.height - 4f;
+            Vector2 a = ToWorld(4, 40), b = ToWorld(right, 40), c = ToWorld(right, bottom), d = ToWorld(4, bottom);
+            edge.points = new[] { a, b, c, d, a };
+        }
+
+        static void BuildAmbientLight()
+        {
+            var root = new GameObject("Lighting");
+            var ambient = NewLight(root, "Ambient", Light2D.LightType.Global, Color.white, 1f);
+            SetReferences(root.AddComponent<DayNightPreview>(), ("ambient", ambient));
+        }
+
+        // ------------------------------------------------------------ apoio
+        static Vector3 ToWorld(float px, float pyFromTop) => new(px / Ppu, (layout.height - pyFromTop) / Ppu, 0f);
+
+        static SpriteRenderer NewSprite(string name, Sprite sprite, int order)
+        {
+            var renderer = new GameObject(name).AddComponent<SpriteRenderer>();
+            renderer.sprite = sprite;
+            renderer.sharedMaterial = lit;
+            renderer.sortingOrder = order;
+            renderer.spriteSortPoint = SpriteSortPoint.Pivot;
+            return renderer;
+        }
+
+        static Light2D NewLight(GameObject parent, string name, Light2D.LightType type, Color color, float intensity)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(parent.transform, false);
+            var light = go.AddComponent<Light2D>();
+            light.lightType = type;
+            light.color = color;
+            light.intensity = intensity;
+            light.targetSortingLayers = SortingLayer.layers.Select(l => l.id).ToArray();
+            return light;
+        }
+
+        static TileBase TileFor(Sprite sprite)
+        {
+            var tile = LoadOrCreate<Tile>($"{TileArt}/Tiles/{sprite.name}.asset");
+            tile.sprite = sprite;
+            tile.colliderType = Tile.ColliderType.None;
+            EditorUtility.SetDirty(tile);
+            return tile;
+        }
+
+        static PhysicsMaterial2D SlipperyMaterial()
+        {
+            const string path = Root + "/Settings/Character.physicsMaterial2D";
+            var material = AssetDatabase.LoadAssetAtPath<PhysicsMaterial2D>(path);
+            if (material != null) return material;
+            EnsureFolder(Path.GetDirectoryName(path));
+            material = new PhysicsMaterial2D { friction = 0f, bounciness = 0f };
+            AssetDatabase.CreateAsset(material, path);
+            return material;
+        }
+
+        static InputActionReference ActionReference(string path)
+        {
+            var parts = path.Split('/');
+            return AssetDatabase.LoadAllAssetsAtPath(InputPath).OfType<InputActionReference>()
+                .First(r => r.action != null && r.action.actionMap.name == parts[0] && r.action.name == parts[1]);
+        }
+
+        static void SetReferences(Component target, params (string field, UnityEngine.Object value)[] values)
+        {
+            var data = new SerializedObject(target);
+            foreach (var (field, value) in values) data.FindProperty(field).objectReferenceValue = value;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static T LoadOrCreate<T>(string path) where T : ScriptableObject
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<T>(path);
+            if (asset != null) return asset;
+            EnsureFolder(Path.GetDirectoryName(path));
+            asset = ScriptableObject.CreateInstance<T>();
+            AssetDatabase.CreateAsset(asset, path);
+            return asset;
+        }
+
+        static GameObject SavePrefab(GameObject source, string path)
+        {
+            EnsureFolder(Path.GetDirectoryName(path));
+            var prefab = PrefabUtility.SaveAsPrefabAsset(source, path);
+            UnityEngine.Object.DestroyImmediate(source);
+            return prefab;
+        }
+
+        static void EnsureFolder(string path)
+        {
+            path = path.Replace('\\', '/');
+            if (AssetDatabase.IsValidFolder(path)) return;
+            var parent = Path.GetDirectoryName(path)!.Replace('\\', '/');
+            EnsureFolder(parent);
+            AssetDatabase.CreateFolder(parent, Path.GetFileName(path));
+        }
+    }
+}

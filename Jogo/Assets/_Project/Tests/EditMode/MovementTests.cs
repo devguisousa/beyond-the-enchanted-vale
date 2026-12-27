@@ -66,6 +66,15 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(4, cycle.Frame);
         }
 
+        [TestCase(0f, 0f, 10f, 5f)]
+        [TestCase(30f, 17f, 30f, 17f)]
+        [TestCase(99f, 99f, 50f, 29f)]
+        public void CameraNaoSaiDoMapa(float x, float y, float expectedX, float expectedY)
+        {
+            var center = World.CameraFollow.CenterFor(new Vector2(x, y), new Rect(0, 0, 60, 34), new Vector2(10, 5));
+            Assert.AreEqual(new Vector2(expectedX, expectedY), center);
+        }
+
         static Vector2 SteadyVelocity(Vector2 input, bool running)
         {
             var model = new MovementModel(MovementSettings.Default);

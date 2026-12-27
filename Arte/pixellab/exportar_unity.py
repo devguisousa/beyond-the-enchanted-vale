@@ -1,21 +1,23 @@
 """Leva a arte aprovada para o projeto da Unity (Jogo/Assets/_Project/Art).
 
-Além das imagens, grava a disposição da cena de teste em JSON, lida pelo
+Além das imagens, grava a disposição do mapa em JSON, lida pelo
 construtor de cena do editor.
 """
 import json
 import os
-import random
 import shutil
 import sys
 from PIL import Image
 
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
+import mapa  # noqa: E402
+import pecas  # noqa: E402
 
 PROJ = os.path.join(m.AQUI, "..", "..", "Jogo", "Assets", "_Project")
 ART = os.path.join(PROJ, "Art")
 OBJETOS = ("casa", "arvore1", "arvore2", "muro", "cerca", "barril", "toco", "lampiao")
+SEM_SOMBRA = ("horta", "flores1", "flores2", "flores3")
 JANELA = (38, 136, 72, 156)          # vidros da casa, acima das flores (no recorte da casa)
 
 
@@ -80,39 +82,32 @@ def main():
     # rosto provisório para o diálogo: recorte do próprio sprite, até existir um retrato
     Image.open(f"{m.SAIDA}/morgana.png").convert("RGBA").crop((26, 15, 54, 43)).save(f"{mor}/morgana_rosto.png")
     tecla("E").save(f"{pasta('UI')}/tecla_e.png")
-    amb, chao = pasta("Environments", "FamilyHouse"), pasta("Tilesets", "GrassDirt")
-    for n in OBJETOS:
+    amb, chao = pasta("Environments", "Valley"), pasta("Tilesets", "GrassDirt")
+    pecas.main()
+    for n in OBJETOS + tuple(pecas.PECAS):
         im = Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA")
         im.save(f"{amb}/{n}.png")
-        sombra(im.width, n).save(f"{amb}/{n}_sombra.png")
+        if n not in SEM_SOMBRA:
+            sombra(im.width, n).save(f"{amb}/{n}_sombra.png")
         if n == "casa":
             janela_acesa(im).save(f"{amb}/casa_janela_acesa.png")
     shutil.copy(f"{m.SAIDA}/tileset_grama_terra.png", f"{chao}/grama_terra.png")
     shutil.copy(f"{m.SAIDA}/tile_grama_lisa.png", f"{chao}/grama_lisa.png")
+    shutil.copy(f"{m.SAIDA}/manchas_grama.png", f"{chao}/manchas_grama.png")
 
     # grade do chão: 0 a 15 = tile da folha; 16 = grama lisa; 17 = grama com tufos espelhada
     indice = {}
     for t in json.load(open(f"{m.ORI}/tileset/grama_terra.json"))["tileset_data"]["tiles"]:
         b, c = t["bounding_box"], t["corners"]
         indice[tuple(c[i] == "upper" for i in ("NW", "NE", "SW", "SE"))] = b["y"] // m.T * 4 + b["x"] // m.T
-    linhas = m.grade(random.Random(5))
-    tiles = [16 if v == "liso" else 17 if v == "espelhado" else indice[k] for l in linhas for k, v in l]
-
-    # decoração: tudo o que foi pintado por cima dos tiles (manchas de tom, flores e horta)
-    base, final = m.chao_base(linhas, m.tileset()), m.chao()
-    deco = Image.new("RGBA", base.size, (0, 0, 0, 0))
-    for y in range(base.height):
-        for x in range(base.width):
-            p = final.getpixel((x, y))
-            if p != base.getpixel((x, y)):
-                deco.putpixel((x, y), p)
-    deco.save(f"{amb}/chao_decoracao.png")
-
-    cena = {"width": m.W, "height": m.H, "tile": m.T, "columns": m.W // m.T, "rows": len(linhas), "fullGrass": indice[(True,) * 4], "tiles": tiles,
-            "objects": [{"name": n, "x": x, "baseY": b} for n, x, b in m.POSICOES]}
-    ed = os.path.join(PROJ, "Editor", "TestScene")
+    mapa_vale = mapa.cena()
+    tiles = [16 if v == "liso" else 17 if v == "espelhado" else indice[k] for l in mapa_vale["linhas"] for k, v in l]
+    T = mapa.T
+    cena = {"width": mapa.COLUNAS * T, "height": mapa.LINHAS * T, "tile": T, "columns": mapa.COLUNAS, "rows": mapa.LINHAS, "fullGrass": indice[(True,) * 4], "tiles": tiles,
+            "objects": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in mapa_vale["objetos"]]}
+    ed = os.path.join(PROJ, "Editor", "ValleyRoad")
     os.makedirs(ed, exist_ok=True)
-    json.dump(cena, open(f"{ed}/family_house_layout.json", "w"), indent=1)
+    json.dump(cena, open(f"{ed}/valley_road_layout.json", "w"))
     print("exportado:", sum(len(f) for _, _, f in os.walk(ART)), "imagens")
 
 
