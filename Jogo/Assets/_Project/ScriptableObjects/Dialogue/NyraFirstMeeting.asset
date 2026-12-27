@@ -22,6 +22,16 @@ MonoBehaviour:
   - "Na segunda, minha av\xF3 quase teve um tro\xE7o."
   nextMeetings:
   - "Me conta mais de l\xE1. Qualquer coisa serve."
+  friendLines:
+  - "{nome}! Conta outra coisa de l\xE1!"
+  - "\xC9 verdade que tem cidade com mais de cem casas?"
+  closeLines:
+  - "A\xED est\xE1 voc\xEA! Sobe aqui, d\xE1 pra ver a estrada."
+  - "Quando eu for, voc\xEA me ensina o caminho? N\xE3o precisa ir junto. S\xF3 me
+    ensina."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

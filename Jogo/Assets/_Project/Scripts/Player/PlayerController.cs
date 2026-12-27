@@ -1,5 +1,6 @@
 using EnchantedVale.Characters;
 using EnchantedVale.Items;
+using EnchantedVale.Relations;
 using EnchantedVale.Saving;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -29,6 +30,7 @@ namespace EnchantedVale.Player
         public PlayerInventory Inventory { get; private set; }
         public HeroActions Actions { get; private set; }
         public StoryFlags Story { get; } = new();
+        public Relationships Relations { get; } = new();
         public string HeroName { get; set; } = GameSession.DefaultName;
         public HeroAppearance Appearance { get; private set; }
 

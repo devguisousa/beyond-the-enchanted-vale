@@ -23,6 +23,11 @@ MonoBehaviour:
     na chamin\xE9."
   nextMeetings:
   - "O telhado. Voc\xEA olhou o telhado?"
+  friendLines: []
+  closeLines: []
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 1
   timed:
   - fromHour: 17
     toHour: 6

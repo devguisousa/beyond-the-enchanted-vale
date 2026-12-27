@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Items.ItemData
   id: kale_seeds
   displayName: Sementes de couve
+  description: "Leva quatro dias regados. O Bento jura que \xE9 f\xE1cil."
   icon: {fileID: 21300000, guid: bf0eb76034ca49dd5a8bfc0134a10da4, type: 3}
   kind: 1
   maxStack: 99

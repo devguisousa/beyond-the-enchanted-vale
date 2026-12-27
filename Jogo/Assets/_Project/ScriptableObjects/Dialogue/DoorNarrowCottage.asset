@@ -19,6 +19,11 @@ MonoBehaviour:
   - Penduraram um galho de arruda em cima da porta.
   nextMeetings:
   - "A arruda \xE9 fresca."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

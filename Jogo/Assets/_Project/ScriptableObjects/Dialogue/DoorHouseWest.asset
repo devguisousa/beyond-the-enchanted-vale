@@ -19,6 +19,11 @@ MonoBehaviour:
   - "Voc\xEA bate. Algu\xE9m estava andando l\xE1 dentro e parou."
   nextMeetings:
   - Nada.
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

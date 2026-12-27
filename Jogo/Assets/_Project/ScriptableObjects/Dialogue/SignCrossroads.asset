@@ -20,4 +20,9 @@ MonoBehaviour:
   - "Tinha outra t\xE1bua em cima. S\xF3 sobraram os pregos."
   nextMeetings:
   - Para a esquerda, a casa velha. Para a direita, o vilarejo.
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

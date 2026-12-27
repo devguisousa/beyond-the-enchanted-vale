@@ -11,6 +11,7 @@ using EnchantedVale.Items;
 using EnchantedVale.NPCs;
 using EnchantedVale.Menu;
 using EnchantedVale.Player;
+using EnchantedVale.Relations;
 using EnchantedVale.Saving;
 using EnchantedVale.Shop;
 using EnchantedVale.Settings;
@@ -211,18 +212,56 @@ namespace EnchantedVale.Tests
 
             var bag = player.Inventory;
             int seeds = Count("carrot_seeds");
-            Press(shop, "buy-carrot_seeds");
+            Press(shop, "offer-carrot_seeds");
+            Press(shop, "qty-plus");
+            Press(shop, "qty-plus");
+            Press(shop, "shop-add");
+            Assert.AreEqual(seeds, Count("carrot_seeds"), "na cesta, ainda não comprou");
+            Press(shop, "shop-checkout");
             yield return null;
-            Assert.AreEqual(seeds + 1, Count("carrot_seeds"));
-            Assert.AreEqual(Wallet.StartingCoins - 4, bag.Wallet.Coins);
-            Press(shop, "buy-pumpkin_seeds");
-            Press(shop, "buy-pumpkin_seeds");
-            Assert.AreEqual(1, Count("pumpkin_seeds"), "a segunda não cabe no bolso");
+            Assert.AreEqual(seeds + 3, Count("carrot_seeds"));
+            Assert.AreEqual(Wallet.StartingCoins - 12, bag.Wallet.Coins);
+
+            bag.Items.Add(Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "carrot"), 6);
+            Press(shop, "tab-sell");
+            Press(shop, "offer-carrot");
+            Press(shop, "qty-max");
+            Press(shop, "shop-add");
+            Press(shop, "shop-checkout");
+            Assert.AreEqual(0, Count("carrot"));
+            Assert.AreEqual(Wallet.StartingCoins - 12 + 30, bag.Wallet.Coins);
             Press(shop, "shop-close");
             yield return null;
             Assert.IsTrue(player.CanAct);
 
             int Count(string id) => Enumerable.Range(0, bag.Items.Capacity).Where(i => !bag.Items[i].IsEmpty && bag.Items[i].Item.Id == id).Sum(i => bag.Items[i].Count);
+        }
+
+        [UnityTest]
+        public IEnumerator AmigoReageDeOutroJeito()
+        {
+            yield return SetHour(10f);
+            var garrick = GameObject.Find("Garrick");
+            var expression = garrick.GetComponent<NpcExpression>();
+            string id = garrick.GetComponent<NpcController>().Talker.Dialogue.Id;
+            yield return PlaceInVillage(42f, 48f);
+            yield return null;
+            Assert.AreEqual(RelationLevel.Stranger, expression.Level);
+            player.Relations.Ensure(id, RelationLevel.Close);
+            Vector2 post = garrick.transform.position;
+            yield return Place(post.x - 2.8f, MapHeight - post.y + 0.4f);
+            yield return null;
+            yield return null;
+            Assert.AreEqual(RelationLevel.Close, expression.Level);
+            Assert.IsTrue(expression.IsReacting, "de longe, quem é próximo já nota");
+            Assert.AreEqual("brilho", expression.Emotion.name);
+            yield return new WaitForSeconds(1.6f);
+            Assert.Greater(Vector2.Distance(post, garrick.transform.position), 0.25f, "deveria vir ao encontro");
+
+            yield return PlaceInVillage(42f, 48f);
+            yield return new WaitForSeconds(2.5f);
+            Assert.Less(Vector2.Distance(post, garrick.transform.position), 0.8f, "e depois voltar ao lugar");
+            Assert.AreEqual(RelationLevel.Close, player.Relations.LevelOf("LinaFirstMeeting"), "a irmã já começa próxima");
         }
 
         [UnityTest]
@@ -857,8 +896,15 @@ namespace EnchantedVale.Tests
                     for (int i = 0; i < 20 && !shop.IsOpen; i++) yield return Tap(Key.E);
                     var carrot = Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "carrot");
                     player.Inventory.Items.Add(carrot, 6);
-                    Press(shop, "buy-carrot_seeds");
+                    Press(shop, "offer-kale_seeds");
+                    Press(shop, "shop-add");
+                    Press(shop, "offer-tomato_seeds");
+                    Press(shop, "qty-plus");
                     yield return Shot(folder, "loja");
+                    Press(shop, "tab-sell");
+                    Press(shop, "qty-plus");
+                    Press(shop, "shop-add");
+                    yield return Shot(folder, "loja_vender");
                 }
                 yield return FinishTalking();
             }

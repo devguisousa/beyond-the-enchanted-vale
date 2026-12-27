@@ -22,6 +22,16 @@ MonoBehaviour:
   - "N\xE3o tem nada pra fazer aqui, j\xE1 vou avisando."
   nextMeetings:
   - "E a\xED, j\xE1 t\xE1 entediad{o|a}? Eu falei."
+  friendLines:
+  - "E a\xED. Beleza?"
+  - "T\xF4 vendo se acerto aquela pedra ali. J\xE1 errei onze."
+  closeLines:
+  - "Ah, finalmente algu\xE9m. Tava um saco."
+  - "O Caio acha que eu enrolo pra ir na mata porque tenho medo. E tenho mesmo. N\xE3o
+    fala pra ele."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

@@ -16,7 +16,7 @@ namespace EnchantedVale.Dialogue
         [SerializeField] GameTime time;
         [SerializeField] float lettersPerSecond = 45f;
 
-        VisualElement root, portrait, arrow;
+        VisualElement root, portrait, arrow, hearts;
         Label speaker, text;
         DialogueSession session;
         Action closed;
@@ -24,6 +24,7 @@ namespace EnchantedVale.Dialogue
 
         public bool IsOpen => session != null;
         public DialogueSession Session => session;
+        public int Day => time.Clock.Day;
 
         void OnEnable()
         {
@@ -31,6 +32,7 @@ namespace EnchantedVale.Dialogue
             root = document.Q("dialogue");
             portrait = document.Q("portrait");
             arrow = document.Q("arrow");
+            hearts = document.Q("hearts");
             speaker = document.Q<Label>("speaker");
             text = document.Q<Label>("text");
             root.style.display = DisplayStyle.None;
@@ -41,11 +43,14 @@ namespace EnchantedVale.Dialogue
         public bool Open(DialogueData data, bool alreadyMet, PlayerController player, Vector2 speakerPosition, Action onClosed)
         {
             bool feminine = player.Appearance != null && player.Appearance.Feminine;
-            var lines = data.LinesFor(alreadyMet, time.Clock.Hour, out bool isMeeting).Select(l => TextTokens.Fill(l, player.HeroName, feminine)).ToArray();
+            var lines = data.LinesFor(alreadyMet, time.Clock.Hour, player.Relations.LevelOf(data.Id), out bool isMeeting).Select(l => TextTokens.Fill(l, player.HeroName, feminine)).ToArray();
             session = new DialogueSession(lines, lettersPerSecond);
             closed = onClosed;
             openedFrame = Time.frameCount;
             speaker.text = data.SpeakerName;
+            hearts.style.display = data.IsPerson ? DisplayStyle.Flex : DisplayStyle.None;
+            int level = (int)player.Relations.LevelOf(data.Id);
+            for (int i = 0; i < hearts.childCount; i++) hearts[i].EnableInClassList("full", i < level);
             portrait.style.display = data.Portrait != null ? DisplayStyle.Flex : DisplayStyle.None;
             portrait.style.backgroundImage = new StyleBackground(data.Portrait);
             root.EnableInClassList("on-top", Camera.main.WorldToViewportPoint(speakerPosition).y < 0.5f);

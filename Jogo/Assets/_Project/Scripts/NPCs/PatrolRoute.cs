@@ -50,7 +50,9 @@ namespace EnchantedVale.NPCs
                 return Vector2.zero;
             }
             // no último passo, vai só até o ponto, sem passar dele
-            return offset / distance * Mathf.Min(speed, distance / deltaTime);
+            // antes de uma pausa, desacelera em vez de travar
+            float pace = stops[next].wait > 0f ? speed * Mathf.Clamp(distance / 0.25f, 0.35f, 1f) : speed;
+            return offset / distance * Mathf.Min(pace, distance / deltaTime);
         }
     }
 }

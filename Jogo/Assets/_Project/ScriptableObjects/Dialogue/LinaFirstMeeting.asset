@@ -25,6 +25,14 @@ MonoBehaviour:
   nextMeetings:
   - "Fiquei um temp\xE3o na janela. Passou um monte de gente, mas nenhuma crian\xE7a.
     Ser\xE1 que t\xE1 todo mundo na escola?"
+  friendLines: []
+  closeLines:
+  - "{nome}! Olha, eu desenhei a gente de novo. Voc\xEA t\xE1 maior porque voc\xEA
+    \xE9 grande."
+  - Quando a gente vai ver as pedras?
+  isPerson: 1
+  startingRelation: 3
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

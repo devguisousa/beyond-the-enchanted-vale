@@ -25,6 +25,16 @@ MonoBehaviour:
   nextMeetings:
   - "Se voc\xEA vir minha av\xF3 carregando lenha, me grita? Ela n\xE3o pode e faz
     mesmo assim."
+  friendLines:
+  - "Oi, {nome}! J\xE1 terminei tudo, posso conversar."
+  - Quer dizer, falta varrer ali. Mas pode falar.
+  closeLines:
+  - "Oi! Eu tava torcendo pra voc\xEA passar."
+  - "Achei uma manta de beb\xEA no arm\xE1rio da minha av\xF3. Eu perguntei se era
+    minha. Ela disse que sim, mas demorou."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

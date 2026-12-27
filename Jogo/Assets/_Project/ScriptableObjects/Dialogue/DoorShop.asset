@@ -19,6 +19,11 @@ MonoBehaviour:
   - "Fechada. A Cec\xEDlia est\xE1 na banca, ali na pra\xE7a."
   nextMeetings:
   - "Fechada. A Cec\xEDlia est\xE1 na banca, ali na pra\xE7a."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

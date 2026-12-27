@@ -20,6 +20,11 @@ MonoBehaviour:
     pisa aqui."
   nextMeetings:
   - Range um pouquinho.
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

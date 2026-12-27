@@ -20,6 +20,11 @@ MonoBehaviour:
   - Riscaram uns nomes na pedra. Alguns foram raspados depois.
   nextMeetings:
   - "D\xE1 vontade de jogar uma moeda."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

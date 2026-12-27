@@ -19,6 +19,11 @@ MonoBehaviour:
   - Tem quatro nomes entalhados no batente. Um deles foi lixado.
   nextMeetings:
   - "Ningu\xE9m atende. Parece vazia."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

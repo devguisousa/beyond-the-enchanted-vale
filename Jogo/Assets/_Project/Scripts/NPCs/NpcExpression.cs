@@ -1,5 +1,6 @@
 using EnchantedVale.Characters;
 using EnchantedVale.Player;
+using EnchantedVale.Relations;
 using EnchantedVale.World;
 using UnityEngine;
 
@@ -12,7 +13,9 @@ namespace EnchantedVale.NPCs
     [RequireComponent(typeof(NpcController))]
     public sealed class NpcExpression : MonoBehaviour
     {
-        const float WorkFps = 7f, ReactionFps = 9f, BubbleSeconds = 1.7f;
+        const float WorkFps = 13f, ReactionFps = 17f, BubbleSeconds = 1.7f;
+        const int ReactionFrames = 16;
+        static readonly float[] NoticeDistances = { 1.6f, 1.9f, 2.7f, 3.6f };
         const float GreetAgain = 25f, BumpDistance = 0.62f, BumpSeconds = 0.8f;
 
         [SerializeField] CharacterView view;
@@ -20,20 +23,26 @@ namespace EnchantedVale.NPCs
         [SerializeField] GameTime time;
         [SerializeField] SpriteRenderer bubble;
         [SerializeField] Sprite[] work;
-        [SerializeField] Sprite[] reaction;
+        [Tooltip("Oito quadros para cada nível de relação, do desconhecido ao mais próximo.")]
+        [SerializeField] Sprite[] reactions;
         [Header("Balões")]
-        [SerializeField] Sprite greeting;
+        [Tooltip("Um para cada nível de relação.")]
+        [SerializeField] Sprite[] greetings;
         [SerializeField] Sprite lateGreeting;
         [SerializeField] Sprite bumped;
+        [SerializeField] Sprite gotCloser;
         [SerializeField] Sprite[] thoughts;
 
         NpcController npc;
         Vector3 bubblePlace;
         float reactionStart = -1f, bubbleUntil, bubbleStart, nextGreeting, nextThought, touching, workPhase;
         bool wasNear, gesturing;
+        RelationLevel level;
 
         public bool IsReacting => reactionStart >= 0f;
         public bool IsShowingBubble => bubble.enabled;
+        public Sprite Emotion => bubble.sprite;
+        public RelationLevel Level => level;
 
         void Awake()
         {
@@ -41,8 +50,15 @@ namespace EnchantedVale.NPCs
             bubblePlace = bubble.transform.localPosition;
             bubble.enabled = false;
             nextThought = Time.time + Random.Range(4f, 14f);
-            workPhase = Random.value * 8f;
+            workPhase = Random.value * 16f;
+            npc.Talker.GotCloser += CelebrateSoon;
         }
+
+        void OnDestroy() => npc.Talker.GotCloser -= CelebrateSoon;
+
+        void Start() => player.Relations.Ensure(npc.Talker.Dialogue.Id, npc.Talker.Dialogue.StartingRelation);
+
+        void CelebrateSoon() => Say(gotCloser);
 
         void LateUpdate()
         {
@@ -59,12 +75,17 @@ namespace EnchantedVale.NPCs
 
         void Notice()
         {
+            level = player.Relations.LevelOf(npc.Talker.Dialogue.Id);
+            npc.NoticeDistance = NoticeDistances[(int)level];
             bool near = npc.NoticesPlayer && !npc.IsTravelling;
             if (near && !wasNear && !npc.IsTalking && Time.time > nextGreeting)
             {
                 nextGreeting = Time.time + GreetAgain;
-                Say(time.Clock.Hour is >= 17f or < 6f ? lateGreeting : greeting);
-                if (reaction.Length > 0) reactionStart = Time.time;
+                // à noite, só quem já é amigo se alegra ao ver o herói
+                bool late = time.Clock.Hour is >= 17f or < 6f;
+                Say(late && level < RelationLevel.Friend ? lateGreeting : greetings[(int)level]);
+                if (reactions.Length > 0) reactionStart = Time.time;
+                if (level == RelationLevel.Close) npc.Approach();
             }
             wasNear = near;
 
@@ -104,9 +125,9 @@ namespace EnchantedVale.NPCs
             if (IsReacting)
             {
                 int frame = (int)((Time.time - reactionStart) * ReactionFps);
-                if (frame < reaction.Length && !npc.IsTalking)
+                if (frame < ReactionFrames && !npc.IsTalking)
                 {
-                    Play(reaction[frame]);
+                    Play(reactions[(int)level * ReactionFrames + frame]);
                     return;
                 }
                 reactionStart = -1f;

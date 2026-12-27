@@ -21,4 +21,9 @@ MonoBehaviour:
   - "Tem outro papel, sem nome: \"Fechar as janelas \xE0s 8.\""
   nextMeetings:
   - "Nada de novo. Ningu\xE9m achou o gato."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

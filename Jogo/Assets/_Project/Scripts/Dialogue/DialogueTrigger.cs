@@ -17,6 +17,9 @@ namespace EnchantedVale.Dialogue
         public bool IsOpen { get; private set; }
         /// <summary>A conversa acabou. O segundo valor diz se ela contou como encontro.</summary>
         public event Action<PlayerController, bool> Finished;
+        /// <summary>A relação com o herói subiu de nível nesta conversa.</summary>
+        public event Action GotCloser;
+        public DialogueData Dialogue => dialogue;
 
         void Awake() => prompt.enabled = false;
 
@@ -33,6 +36,7 @@ namespace EnchantedVale.Dialogue
             {
                 IsOpen = false;
                 if (isMeeting) player.Story.Add(dialogue.Id);
+                if (dialogue.IsPerson && player.Story.Has(dialogue.Id) && player.Relations.Talk(dialogue.Id, box.Day, dialogue.RelationLimit)) GotCloser?.Invoke();
                 player.Unlock();
                 Finished?.Invoke(player, isMeeting);
             });

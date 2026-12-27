@@ -23,6 +23,16 @@ MonoBehaviour:
     Cada um me fala uma coisa."
   nextMeetings:
   - "Achou alguma coisa legal andando por a\xED? Me conta, que eu ponho no mapa."
+  friendLines:
+  - "{nome}! Olha, refiz essa parte aqui. Agora o rio t\xE1 certo."
+  - "Quer dizer, t\xE1 certo hoje."
+  closeLines:
+  - "At\xE9 que enfim! Tenho uma coisa pra te mostrar."
+  - "No mapa velho do meu av\xF4 tem uma gruta marcada. No meu, eu nunca achei. Um
+    dia a gente procura, n\xF3s dois."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

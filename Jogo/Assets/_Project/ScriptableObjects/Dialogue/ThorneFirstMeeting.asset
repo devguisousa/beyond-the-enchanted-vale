@@ -23,6 +23,16 @@ MonoBehaviour:
     d\xE1 trabalho."
   nextMeetings:
   - E aquele telhado?
+  friendLines:
+  - "Fala, {nome}. Segura essa ponta pra mim? S\xF3 um segundo."
+  - "A\xED, valeu. Voc\xEA leva jeito."
+  closeLines:
+  - "\xD3, separei umas t\xE1buas boas pra sua casa. T\xE3o ali atr\xE1s, ningu\xE9m
+    mexe."
+  - "N\xE3o precisa agradecer. Quer dizer, pode, se quiser."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

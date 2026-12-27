@@ -204,7 +204,15 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b3feb90e836d03f8f8db85451c083518, type: 3}
   - {fileID: 21300000, guid: 7e54e8eb815c607b2b0a1262f79796b3, type: 3}
   - {fileID: 21300000, guid: 882a407f5779ba672af86ad5827a47d2, type: 3}
-  framesPerSecond: 5
+  - {fileID: 21300000, guid: 4ec767ad8fcee81d097d0c44da2f5ef5, type: 3}
+  - {fileID: 21300000, guid: 9e43d163ef7f25093becc62d94e3c62a, type: 3}
+  - {fileID: 21300000, guid: 31e02ec6ad47a350590ed7f2adacc9f8, type: 3}
+  - {fileID: 21300000, guid: cafd273fcb9f835268ac785e676042c8, type: 3}
+  - {fileID: 21300000, guid: 1e72ec9ed76d9db0abaf5d0d0214e6c7, type: 3}
+  - {fileID: 21300000, guid: 3609704e0a8d8a12584f5de5ef9dcb05, type: 3}
+  - {fileID: 21300000, guid: 20fd0e8866b7aefe28dcc6e181499a8a, type: 3}
+  - {fileID: 21300000, guid: 0c65f362a2822ba93a2eec2e6b3a3260, type: 3}
+  framesPerSecond: 9
   wave: -1
 --- !u!1 &4030434373653197078
 GameObject:

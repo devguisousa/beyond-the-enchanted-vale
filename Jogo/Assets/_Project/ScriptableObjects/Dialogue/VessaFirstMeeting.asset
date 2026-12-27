@@ -23,6 +23,16 @@ MonoBehaviour:
     um amor."
   nextMeetings:
   - "Voc\xEA sabe como chama esse lugar? Eu perguntei e ficaram me enrolando."
+  friendLines:
+  - "Oi! Senta comigo, t\xF4 cansada de comer sozinha."
+  - "Ia embora hoje. A\xED fizeram torta."
+  closeLines:
+  - Que bom, uma cara conhecida!
+  - "Posso te falar uma coisa? De noite, eu ponho a cadeira na porta. N\xE3o sei
+    por qu\xEA. Ningu\xE9m me fez nada."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

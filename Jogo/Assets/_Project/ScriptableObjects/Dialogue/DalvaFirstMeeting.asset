@@ -24,6 +24,16 @@ MonoBehaviour:
   - "E cuida da sua irm\xE3, viu? N\xE3o deixa ela na rua depois que escurece."
   nextMeetings:
   - "Senta um pouquinho. Eu t\xF4 s\xF3 esperando a L\xEDvia."
+  friendLines:
+  - "Oi, meu bem. Senta. T\xF4 acabando essa manga, depois eu fa\xE7o a outra."
+  - "Seu pai tamb\xE9m n\xE3o parava quieto na cadeira."
+  closeLines:
+  - "Vem c\xE1 me dar um abra\xE7o."
+  - "Eu sonhei com seu pai essa noite. Ele ria. Fazia tempo que eu n\xE3o lembrava
+    da risada dele."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

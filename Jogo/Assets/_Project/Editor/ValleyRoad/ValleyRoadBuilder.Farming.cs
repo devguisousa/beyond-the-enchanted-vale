@@ -28,6 +28,10 @@ namespace EnchantedVale.EditorTools
 
         static ScreenFader BuildHud(PlayerController hero, GameTime time)
         {
+            // imagens usadas só pelo estilo: precisam da importação de pixel art
+            foreach (var file in System.IO.Directory.GetFiles(Root + "/Art/UI/Frames", "*.png")) ArtImporter.ImportSingle(file.Replace('\\', '/'));
+            foreach (var file in new[] { "coracao_cheio", "coracao_vazio" }) ArtImporter.ImportSingle($"{Root}/Art/UI/{file}.png");
+            ArtImporter.ImportSingle(FarmingArt + "/icone_moeda.png");
             var go = new GameObject("HUD");
             var document = go.AddComponent<UIDocument>();
             document.panelSettings = GamePanel();
@@ -84,12 +88,13 @@ namespace EnchantedVale.EditorTools
         }
 
         // ------------------------------------------------------------ dados
-        static ItemData Item(string id, string displayName, string icon, ItemKind kind, int maxStack = 99, int sellPrice = 0)
+        static ItemData Item(string id, string displayName, string icon, ItemKind kind, string description, int maxStack = 99, int sellPrice = 0)
         {
             var item = LoadOrCreate<ItemData>($"{Root}/ScriptableObjects/Items/{id}.asset");
             var data = new SerializedObject(item);
             data.FindProperty("id").stringValue = id;
             data.FindProperty("displayName").stringValue = displayName;
+            data.FindProperty("description").stringValue = description;
             data.FindProperty("icon").objectReferenceValue = ArtImporter.ImportSingle($"{FarmingArt}/icone_{icon}.png");
             data.FindProperty("kind").enumValueIndex = (int)kind;
             data.FindProperty("maxStack").intValue = maxStack;
@@ -99,16 +104,16 @@ namespace EnchantedVale.EditorTools
             return item;
         }
 
-        static ItemData WateringCan() => Item("watering_can", "Regador", "regador", ItemKind.WateringCan, 1);
-        static ItemData CarrotSeeds() => Item("carrot_seeds", "Sementes de cenoura", "sementes_cenoura", ItemKind.Seed);
-        static ItemData KaleSeeds() => Item("kale_seeds", "Sementes de couve", "sementes_couve", ItemKind.Seed);
-        static ItemData TomatoSeeds() => Item("tomato_seeds", "Sementes de tomate", "sementes_tomate", ItemKind.Seed);
-        static ItemData PumpkinSeeds() => Item("pumpkin_seeds", "Sementes de abóbora", "sementes_abobora", ItemKind.Seed);
+        static ItemData WateringCan() => Item("watering_can", "Regador", "regador", ItemKind.WateringCan, "Está meio amassado, mas não vaza.", 1);
+        static ItemData CarrotSeeds() => Item("carrot_seeds", "Sementes de cenoura", "sementes_cenoura", ItemKind.Seed, "Regando todo dia, dá em três dias. Boa para começar.");
+        static ItemData KaleSeeds() => Item("kale_seeds", "Sementes de couve", "sementes_couve", ItemKind.Seed, "Leva quatro dias regados. O Bento jura que é fácil.");
+        static ItemData TomatoSeeds() => Item("tomato_seeds", "Sementes de tomate", "sementes_tomate", ItemKind.Seed, "Leva cinco dias regados. Não devolve semente.");
+        static ItemData PumpkinSeeds() => Item("pumpkin_seeds", "Sementes de abóbora", "sementes_abobora", ItemKind.Seed, "Leva sete dias regados. Demora, mas vende bem.");
 
-        static ItemData CarrotItem() => Item("carrot", "Cenoura", "cenoura", ItemKind.Material, sellPrice: 5);
-        static ItemData KaleItem() => Item("kale", "Couve", "couve", ItemKind.Material, sellPrice: 8);
-        static ItemData TomatoItem() => Item("tomato", "Tomate", "tomate", ItemKind.Material, sellPrice: 12);
-        static ItemData PumpkinItem() => Item("pumpkin", "Abóbora", "abobora", ItemKind.Material, sellPrice: 22);
+        static ItemData CarrotItem() => Item("carrot", "Cenoura", "cenoura", ItemKind.Material, "Ainda com terra. É só passar uma água.", sellPrice: 5);
+        static ItemData KaleItem() => Item("kale", "Couve", "couve", ItemKind.Material, "Folha grande, sem nenhum bicho. Quase nenhum.", sellPrice: 8);
+        static ItemData TomatoItem() => Item("tomato", "Tomate", "tomate", ItemKind.Material, "Bem vermelho. Cuidado para não amassar.", sellPrice: 12);
+        static ItemData PumpkinItem() => Item("pumpkin", "Abóbora", "abobora", ItemKind.Material, "Pesada. A Maelis faria um doce com isso.", sellPrice: 22);
 
         static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem() };
 

@@ -20,6 +20,11 @@ MonoBehaviour:
   - "Que horas s\xE3o?"
   nextMeetings:
   - "\"Ainda t\xE1 jantando!\""
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

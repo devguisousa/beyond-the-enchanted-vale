@@ -19,4 +19,9 @@ MonoBehaviour:
   - Repintaram a cara dele. A tinta ainda gruda no dedo.
   nextMeetings:
   - "De perto, \xE9 meio feio."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

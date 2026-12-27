@@ -19,4 +19,9 @@ MonoBehaviour:
   - "Roupa secando. No meio, um vestidinho de crian\xE7a."
   nextMeetings:
   - "Ainda est\xE1 \xFAmido."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

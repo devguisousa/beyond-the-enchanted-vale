@@ -74,7 +74,7 @@ namespace EnchantedVale.EditorTools
         static readonly ObjectSpec Tree = new() { Shadow = new Vector2(14, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-60, 16, 120, 134) };
         static readonly ObjectSpec Bush = new() { SortLine = 4, Shadow = new Vector2(3, 3), Solids = new[] { new Rect(-14, 0, 28, 9) } };
         static readonly ObjectSpec Stone = new() { SortLine = 4, Shadow = new Vector2(2, 2), Solids = new[] { new Rect(-9, 0, 18, 8) } };
-        static readonly ObjectSpec Plant = new() { SortLine = 2, HasShadow = false, Frames = 4, Sways = true };
+        static readonly ObjectSpec Plant = new() { SortLine = 2, HasShadow = false, Frames = 8, Sways = true };
         static readonly ObjectSpec Pine = new() { Shadow = new Vector2(8, 3), Solids = new[] { new Rect(-13, 0, 26, 12) }, HidesHero = new Rect(-40, 16, 80, 118) };
         static readonly ObjectSpec LowTree = new() { Shadow = new Vector2(12, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-56, 16, 112, 106) };
         static readonly ObjectSpec YoungTree = new() { Shadow = new Vector2(6, 2), Solids = new[] { new Rect(-7, 0, 14, 9) }, HidesHero = new Rect(-28, 14, 56, 60) };
@@ -251,7 +251,7 @@ namespace EnchantedVale.EditorTools
             var spec = Specs[name];
             var frames = Enumerable.Range(0, spec.Frames).Select(i => ArtImporter.ImportSingle($"{spec.Art}/{name}_{i}.png", 0.5f, spec.SortLine)).ToArray();
             var root = NewSprite(name, spec.Frames > 0 ? frames[0] : ArtImporter.ImportSingle($"{spec.Art}/{name}.png", 0.5f, spec.SortLine), spec.Order).gameObject;
-            if (spec.Frames > 0) Animate(root, frames, spec.Sways ? 3f : 4f, spec.Sways ? 0.35f : 0f);
+            if (spec.Frames > 0) Animate(root, frames, spec.Sways ? 6f : 8f, spec.Sways ? 0.7f : 0f);
             if (spec.Art == VillageArt) AddVillageDetails(root, name, spec.SortLine);
             if (spec.HasShadow)
             {

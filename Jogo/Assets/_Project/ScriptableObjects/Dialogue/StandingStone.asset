@@ -20,4 +20,9 @@ MonoBehaviour:
     nada."
   nextMeetings:
   - "Os mesmos sinais. Engra\xE7ado, a pedra est\xE1 morna."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

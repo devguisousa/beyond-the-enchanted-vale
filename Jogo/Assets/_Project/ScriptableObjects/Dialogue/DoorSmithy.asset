@@ -19,6 +19,11 @@ MonoBehaviour:
   - "N\xE3o tem ningu\xE9m aqui dentro. O Garrick trabalha ali do lado."
   nextMeetings:
   - "O Garrick est\xE1 ali do lado."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

@@ -20,4 +20,9 @@ MonoBehaviour:
   - A placa parece nova.
   nextMeetings:
   - Caminho do lago fechado.
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

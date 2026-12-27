@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Items.ItemData
   id: kale
   displayName: Couve
+  description: Folha grande, sem nenhum bicho. Quase nenhum.
   icon: {fileID: 21300000, guid: 67e5e5272df59487c8904c19f11853ed, type: 3}
   kind: 0
   maxStack: 99

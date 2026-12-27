@@ -152,6 +152,7 @@ namespace EnchantedVale.EditorTools
             panel.referenceResolution = new Vector2Int(ViewWidth, ViewHeight);
             panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
             panel.match = 1f;
+            panel.referenceSpritePixelsPerUnit = Ppu; // molduras no mesmo tamanho de pixel do mundo
             EditorUtility.SetDirty(panel);
             return panel;
         }

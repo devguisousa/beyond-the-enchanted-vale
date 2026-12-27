@@ -19,6 +19,11 @@ MonoBehaviour:
   - "Cheiro de bolo. Algu\xE9m canta l\xE1 dentro, bem desafinado."
   nextMeetings:
   - Errou a letra de novo.
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

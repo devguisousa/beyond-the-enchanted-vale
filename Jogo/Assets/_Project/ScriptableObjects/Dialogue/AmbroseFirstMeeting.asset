@@ -21,6 +21,15 @@ MonoBehaviour:
   - "Voc\xEA veio pela estrada, n\xE9? E trouxe crian\xE7a. ...Hum."
   nextMeetings:
   - "Voc\xEA de novo."
+  friendLines:
+  - "Hum. \xC9 voc\xEA. Tudo bem."
+  - "A Edith disse que voc\xEA \xE9 boa gente. Ela erra pouco."
+  closeLines:
+  - "Senta. N\xE3o precisa falar nada."
+  - "...Voc\xEA me lembra um amigo. Ele tamb\xE9m fazia pergunta demais."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

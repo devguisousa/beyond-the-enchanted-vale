@@ -22,6 +22,16 @@ MonoBehaviour:
     uns. De uma \xE9poca inteira, na verdade. J\xE1 procurei em tudo."
   nextMeetings:
   - "Ainda n\xE3o achei a chave. J\xE1 olhei no bolso, antes que voc\xEA pergunte."
+  friendLines:
+  - Ah, oi, {nome}! Achei a chave. E perdi de novo.
+  - "Lembrei de voc\xEA ontem. Tem um livro de viagem que voc\xEA ia gostar."
+  closeLines:
+  - "Que bom que voc\xEA veio. Tava falando sozinha h\xE1 uma hora."
+  - "Sabe os livros que faltam? N\xE3o parece que se perderam. As fichas tamb\xE9m
+    sumiram. Isso algu\xE9m fez."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

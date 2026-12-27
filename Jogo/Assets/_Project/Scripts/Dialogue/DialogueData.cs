@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using EnchantedVale.Relations;
 using UnityEngine;
 
 namespace EnchantedVale.Dialogue
@@ -27,14 +28,24 @@ namespace EnchantedVale.Dialogue
         [SerializeField] Sprite portrait;
         [SerializeField, TextArea] string[] firstMeeting;
         [SerializeField, TextArea] string[] nextMeetings;
+        [Tooltip("Substituem as próximas conversas conforme a relação cresce.")]
+        [SerializeField, TextArea] string[] friendLines = Array.Empty<string>();
+        [SerializeField, TextArea] string[] closeLines = Array.Empty<string>();
+        [SerializeField] bool isPerson;
+        [SerializeField] RelationLevel startingRelation;
+        [Tooltip("Até onde a relação pode ir neste ponto da história.")]
+        [SerializeField] RelationLevel relationLimit = RelationLevel.Close;
         [SerializeField] TimedLines[] timed = Array.Empty<TimedLines>();
 
         public string Id => id;
         public string SpeakerName => speakerName;
         public Sprite Portrait => portrait;
+        public bool IsPerson => isPerson;
+        public RelationLevel StartingRelation => startingRelation;
+        public RelationLevel RelationLimit => relationLimit;
 
         /// <param name="isMeeting">Falso quando a fala não conta como primeiro encontro.</param>
-        public IReadOnlyList<string> LinesFor(bool alreadyMet, float hour, out bool isMeeting)
+        public IReadOnlyList<string> LinesFor(bool alreadyMet, float hour, RelationLevel relation, out bool isMeeting)
         {
             isMeeting = true;
             foreach (var option in timed)
@@ -43,7 +54,10 @@ namespace EnchantedVale.Dialogue
                 isMeeting = false;
                 return option.lines;
             }
-            return alreadyMet && nextMeetings.Length > 0 ? nextMeetings : firstMeeting;
+            if (!alreadyMet) return firstMeeting;
+            if (relation == RelationLevel.Close && closeLines.Length > 0) return closeLines;
+            if (relation >= RelationLevel.Friend && friendLines.Length > 0) return friendLines;
+            return nextMeetings.Length > 0 ? nextMeetings : firstMeeting;
         }
     }
 }

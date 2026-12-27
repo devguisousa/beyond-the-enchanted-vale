@@ -20,4 +20,9 @@ MonoBehaviour:
   - Embaixo estava o nome do lugar, mas passaram tinta por cima.
   nextMeetings:
   - Bem-vindos!
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

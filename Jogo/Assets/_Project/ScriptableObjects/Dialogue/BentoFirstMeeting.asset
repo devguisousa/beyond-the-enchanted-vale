@@ -23,6 +23,16 @@ MonoBehaviour:
     mais sair de casa. Sei l\xE1. Deve ser a idade."
   nextMeetings:
   - "T\xE1 regando direitinho? De manh\xE3 \xE9 melhor."
+  friendLines:
+  - "Opa, {nome}! Viu que tamanho t\xE1 essa couve?"
+  - "O Tom\xE1s perguntou de voc\xEA. Ele te v\xEA da janela."
+  closeLines:
+  - "Chegou na hora boa, ia parar pra um caf\xE9."
+  - "Eu queria que o Tom\xE1s sa\xEDsse mais. A\xED chega a hora e eu mesmo falo
+    pra ele ficar. Vai entender."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

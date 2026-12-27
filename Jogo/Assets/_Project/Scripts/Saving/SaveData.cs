@@ -1,5 +1,6 @@
 using System;
 using EnchantedVale.Items;
+using EnchantedVale.Relations;
 using UnityEngine;
 
 namespace EnchantedVale.Saving
@@ -28,5 +29,6 @@ namespace EnchantedVale.Saving
         public Slot[] inventory = Array.Empty<Slot>();
         public Plot[] garden = Array.Empty<Plot>();
         public string[] story = Array.Empty<string>();
+        public RelationRecord[] relations = Array.Empty<RelationRecord>();
     }
 }

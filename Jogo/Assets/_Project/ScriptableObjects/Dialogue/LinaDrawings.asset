@@ -19,4 +19,9 @@ MonoBehaviour:
   - "Ela j\xE1 pendurou os desenhos. Uma \xE1rvore, a casa e voc\xEAs {dois|duas}."
   nextMeetings:
   - "Um deles est\xE1 de cabe\xE7a para baixo."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

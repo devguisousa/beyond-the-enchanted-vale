@@ -38,12 +38,12 @@ namespace EnchantedVale.EditorTools
             Thing("feno", new Rect(-25, 0, 50, 18));
             Thing("carroca", new Rect(-36, 0, 60, 14));
             Thing("varal", new Rect(-52, 0, 104, 8), 74);
-            Specs["varal"].Frames = 4;
+            Specs["varal"].Frames = 8;
             Specs["varal"].Sways = true;
-            Thing("balanco", new Rect(9, 0, 30, 12), 62);
-            Specs["balanco"].Frames = 8;
+            Thing("balanco", new Rect(-21, 0, 30, 12), 62);
+            Specs["balanco"].Frames = 16;
             Specs["balanco"].HidesHero = new Rect(-60, 18, 120, 126);
-            Specs["balanco"].Shadow = new Vector2(30, 3);
+            Specs["balanco"].Shadow = new Vector2(8, 3);
             Thing("quadro", new Rect(-30, 0, 60, 10), 78);
             Thing("espantalho", new Rect(-6, 0, 12, 8), 72);
 
@@ -68,8 +68,8 @@ namespace EnchantedVale.EditorTools
             }
             var building = layout.buildings.FirstOrDefault(b => b.name == name);
             if (building == null) return;
-            if (name == "moinho") Part("pas", 6, 7f, new Vector2(0f, building.height - 66f), 1);
-            if (building.hasSmoke) Part("fumaca", 8, 5f, new Vector2(building.smokeX + 4f, building.smokeY + 24f), 2);
+            if (name == "moinho") Part("pas", 12, 14f, new Vector2(0f, building.height - 66f), 1);
+            if (building.hasSmoke) Part("fumaca", 16, 9f, new Vector2(building.smokeX + 4f, building.smokeY + 24f), 2);
         }
 
         /// <summary>Rio e lago: desenhos grandes, todos no mesmo passo, e caixas que impedem de entrar na água.</summary>

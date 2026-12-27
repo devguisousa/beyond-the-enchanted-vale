@@ -23,6 +23,16 @@ MonoBehaviour:
     um dia. ...De manh\xE3, que \xE9 melhor."
   nextMeetings:
   - "Voltou! Vai levar o qu\xEA hoje?"
+  friendLines:
+  - "{nome}! Guardei um p\xE3o pra voc\xEA, t\xE1 meio torto mas \xE9 bom."
+  - "Hoje j\xE1 vendi dois metros de pano pra Maelis. N\xE3o me pergunte pra qu\xEA."
+  closeLines:
+  - "Ai, que bom que \xE9 voc\xEA! Fica aqui um pouco, me ajuda a fingir que tem
+    movimento."
+  - "Sua irm\xE3 t\xE1 bem? T\xE1 mesmo? T\xE1. Desculpa, eu pergunto demais."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

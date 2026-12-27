@@ -109,5 +109,9 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f67231efd16fea103a31bda2574beee4, type: 3}
   - {fileID: 21300000, guid: 89ac1a92fafc9cf5eb98d7da83dcb069, type: 3}
   - {fileID: 21300000, guid: b6029d1b8453c70a08a6f01e4d915a92, type: 3}
-  framesPerSecond: 3
-  wave: 0.35
+  - {fileID: 21300000, guid: db84241eede8338b2ba9fc9e6766aa25, type: 3}
+  - {fileID: 21300000, guid: e3bce51a5b4ef358aa6e2b01c5baa211, type: 3}
+  - {fileID: 21300000, guid: c759a764a4bca1c359ff81bb1e3dc2ff, type: 3}
+  - {fileID: 21300000, guid: d086f6d617eb5c78b8d1d5bfa1a67726, type: 3}
+  framesPerSecond: 6
+  wave: 0.7

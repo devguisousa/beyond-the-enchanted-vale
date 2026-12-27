@@ -23,6 +23,15 @@ MonoBehaviour:
     dia a gente combina, l\xE1 em casa."
   nextMeetings:
   - "Dormiu bem? T\xE1 com cara de quem n\xE3o dormiu."
+  friendLines:
+  - "Oi, {nome}! Deixa eu ver essa m\xE3o. T\xE1, sarou bem."
+  - "A Clara fez um desenho pra Lina. Eu esqueci em casa, l\xF3gico."
+  closeLines:
+  - "Ei, que bom te ver. Eu precisava de algu\xE9m que n\xE3o t\xE1 doente."
+  - "\xC0s vezes eu queria pegar os dois e ir embora, sabia? A\xED passa."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

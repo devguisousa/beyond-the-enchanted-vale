@@ -19,6 +19,11 @@ MonoBehaviour:
   - "Um cheiro forte de hortel\xE3. O bilhete diz: \"Fui colher. Orvell.\""
   nextMeetings:
   - "Ele ainda n\xE3o voltou."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

@@ -22,6 +22,16 @@ MonoBehaviour:
   - "Ele n\xE3o era assim, n\xE3o. A gente ria muito, ele, eu e a Maelis."
   nextMeetings:
   - "Vai pra mata? Vai com cuidado, t\xE1? Eu ia muito, quando era nova."
+  friendLines:
+  - "Ah, \xE9 voc\xEA. Que al\xEDvio."
+  - "Fica um pouquinho comigo? S\xF3 at\xE9 aquela nuvem passar."
+  closeLines:
+  - "Oi, querid{o|a}. Com voc\xEA aqui eu fico mais calma."
+  - "Se um dia eu te contar uma coisa, voc\xEA promete que n\xE3o conta pro Ambrose?
+    ...Hoje n\xE3o. Outro dia."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

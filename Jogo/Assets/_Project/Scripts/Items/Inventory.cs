@@ -34,6 +34,13 @@ namespace EnchantedVale.Items
             Changed?.Invoke();
         }
 
+        public Inventory Copy()
+        {
+            var copy = new Inventory(slots.Length);
+            copy.Load(slots);
+            return copy;
+        }
+
         public int CountOf(ItemData item)
         {
             int total = 0;

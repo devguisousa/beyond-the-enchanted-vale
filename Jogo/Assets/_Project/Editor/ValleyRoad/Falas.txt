@@ -2,6 +2,7 @@
 #
 # [chave] NomeDoArquivo | Quem fala
 # -  primeira conversa          ~  próximas conversas
+# +  quando já é amigo          ++ quando é bem próximo
 # *  quando escurece (pessoas: das 17h às 6h, só depois de conhecer; portas e objetos: das 20h às 6h)
 #
 # {nome} vira o nome do protagonista. {o|a} escolhe a forma masculina ou feminina.
@@ -21,6 +22,8 @@
 - A cama amarela é minha, tá? Já botei minhas coisas.
 - E tem umas pedras com desenho lá perto da estrada. A gente vai lá? Vamos hoje? Senão eu vou sozinha, hein!
 ~ Fiquei um tempão na janela. Passou um monte de gente, mas nenhuma criança. Será que tá todo mundo na escola?
+++ {nome}! Olha, eu desenhei a gente de novo. Você tá maior porque você é grande.
+++ Quando a gente vai ver as pedras?
 * Tá muito quieto lá fora, né? Deixa uma luz acesa?
 
 [garrick] GarrickFirstMeeting | Garrick
@@ -28,6 +31,10 @@
 - Eu sou o Garrick, da ferraria. Enxada, panela furada, dobradiça, traz que eu vejo.
 - Essa semana foi só tranca. Fiz nove. Nem sei onde essa gente põe tanta tranca.
 ~ Cuidado aí que tá quente. Precisando de alguma coisa, fala.
++ Ô, {nome}! Chega aí, tá sossegado hoje.
++ O Rowan não quer nem ouvir falar de ferraria. Eu era igual com meu pai, acredita?
+++ Olha quem veio! Já ia mandar te chamar.
+++ Quer saber? Aquelas trancas... Eu não gosto de fazer. Mas quando me pedem eu não consigo dizer não.
 * Já fechei. Amanhã cedo eu tô aqui.
 
 [cecilia] CeciliaFirstMeeting | Cecília
@@ -35,6 +42,10 @@
 - Você é da casa velha! Eu sou a Cecília. Vendo semente e compro o que sair da sua horta, pago na hora.
 - E a menina que veio com você, é sua irmã? Que gracinha. Traz ela aqui um dia. ...De manhã, que é melhor.
 ~ Voltou! Vai levar o quê hoje?
++ {nome}! Guardei um pão pra você, tá meio torto mas é bom.
++ Hoje já vendi dois metros de pano pra Maelis. Não me pergunte pra quê.
+++ Ai, que bom que é você! Fica aqui um pouco, me ajuda a fingir que tem movimento.
+++ Sua irmã tá bem? Tá mesmo? Tá. Desculpa, eu pergunto demais.
 * Ih, já guardei tudo. Volta amanhã?
 
 [dalva] DalvaFirstMeeting | Dalva
@@ -43,6 +54,10 @@
 - Eu sou a Dalva. Moro ali embaixo, na casa do telhado vinho. Passa lá pra tomar um chá.
 - E cuida da sua irmã, viu? Não deixa ela na rua depois que escurece.
 ~ Senta um pouquinho. Eu tô só esperando a Lívia.
++ Oi, meu bem. Senta. Tô acabando essa manga, depois eu faço a outra.
++ Seu pai também não parava quieto na cadeira.
+++ Vem cá me dar um abraço.
+++ Eu sonhei com seu pai essa noite. Ele ria. Fazia tempo que eu não lembrava da risada dele.
 * Já tá tarde, meu bem. Vai pra casa, vai.
 
 [thorne] ThorneFirstMeeting | Thorne
@@ -50,6 +65,10 @@
 - Pronto. Thorne, eu que mexo com madeira por aqui. Você é da casa velha, né? Vi o telhado outro dia. Tá feio.
 - Arruma umas tábuas que eu te mostro como faz. Não é difícil, só dá trabalho.
 ~ E aquele telhado?
++ Fala, {nome}. Segura essa ponta pra mim? Só um segundo.
++ Aí, valeu. Você leva jeito.
+++ Ó, separei umas tábuas boas pra sua casa. Tão ali atrás, ninguém mexe.
+++ Não precisa agradecer. Quer dizer, pode, se quiser.
 * Tô guardando as ferramentas. Se precisar, só amanhã.
 
 [bento] BentoFirstMeeting | Bento
@@ -57,6 +76,10 @@
 - Eu sou o Bento. Se for plantar lá na sua casa, começa com cenoura. Eu errei muita couve antes de acertar uma.
 - Quem cuidava das galinhas era o Tomás, meu menino. Agora ele não quer mais sair de casa. Sei lá. Deve ser a idade.
 ~ Tá regando direitinho? De manhã é melhor.
++ Opa, {nome}! Viu que tamanho tá essa couve?
++ O Tomás perguntou de você. Ele te vê da janela.
+++ Chegou na hora boa, ia parar pra um café.
+++ Eu queria que o Tomás saísse mais. Aí chega a hora e eu mesmo falo pra ele ficar. Vai entender.
 * Já tô indo. Nem as galinhas ficam aqui até essa hora.
 
 [eleanor] EleanorFirstMeeting | Eleanor
@@ -64,6 +87,10 @@
 - Eu sou a Eleanor, da biblioteca. Hoje tá fechada, que eu não acho a chave.
 - Tem bastante livro sobre o vilarejo, se você gosta disso. Só que faltam uns. De uma época inteira, na verdade. Já procurei em tudo.
 ~ Ainda não achei a chave. Já olhei no bolso, antes que você pergunte.
++ Ah, oi, {nome}! Achei a chave. E perdi de novo.
++ Lembrei de você ontem. Tem um livro de viagem que você ia gostar.
+++ Que bom que você veio. Tava falando sozinha há uma hora.
+++ Sabe os livros que faltam? Não parece que se perderam. As fichas também sumiram. Isso alguém fez.
 * Amanhã eu abro. Eu acho.
 
 [ambrose] AmbroseFirstMeeting | Ambrose
@@ -71,6 +98,10 @@
 - Ambrose. Pronto, já sabe meu nome. Mais alguma coisa?
 - Você veio pela estrada, né? E trouxe criança. ...Hum.
 ~ Você de novo.
++ Hum. É você. Tudo bem.
++ A Edith disse que você é boa gente. Ela erra pouco.
+++ Senta. Não precisa falar nada.
+++ ...Você me lembra um amigo. Ele também fazia pergunta demais.
 * Vai dormir. Eu também já vou.
 
 [marina] MarinaFirstMeeting | Marina
@@ -78,6 +109,10 @@
 - Eu sou a Marina, a médica. Fico na casa do telhado verde. Se cortar, se cair, se der febre, me chama.
 - Eu tenho dois, a Clara e o Miguel. Eles iam adorar conhecer sua irmã. Um dia a gente combina, lá em casa.
 ~ Dormiu bem? Tá com cara de quem não dormiu.
++ Oi, {nome}! Deixa eu ver essa mão. Tá, sarou bem.
++ A Clara fez um desenho pra Lina. Eu esqueci em casa, lógico.
+++ Ei, que bom te ver. Eu precisava de alguém que não tá doente.
+++ Às vezes eu queria pegar os dois e ir embora, sabia? Aí passa.
 * É urgente? Se não for, amanhã eu te vejo, tá?
 
 [orvell] OrvellFirstMeeting | Orvell
@@ -85,6 +120,10 @@
 - Eu sou o Orvell. Mexo com erva, chá, pomada, essas coisas.
 - Você já deve ter visto a Morgana na estrada. Ela é assim com todo mundo no começo. Depois passa.
 ~ Se tiver dormindo mal, eu tenho hortelã. Quase todo mundo aqui leva.
++ Oi, {nome}. Cheira isso aqui. É bom, né?
++ Alecrim. Leva um galho.
+++ Eu tava te esperando. Fiz chá pra dois.
+++ A Morgana perguntou de você. Do jeito dela. Perguntou se você já tinha caído em algum buraco.
 * Tá esfriando. Vou entrar.
 
 [davi] DaviFirstMeeting | Davi
@@ -92,6 +131,10 @@
 - Eu sou o Davi. Eu faço mapa. Quer dizer, tento. O rio muda de lugar e eu tenho que começar tudo de novo.
 - Queria chegar no lago grande, mas fecharam o caminho. Já perguntei por quê. Cada um me fala uma coisa.
 ~ Achou alguma coisa legal andando por aí? Me conta, que eu ponho no mapa.
++ {nome}! Olha, refiz essa parte aqui. Agora o rio tá certo.
++ Quer dizer, tá certo hoje.
+++ Até que enfim! Tenho uma coisa pra te mostrar.
+++ No mapa velho do meu avô tem uma gruta marcada. No meu, eu nunca achei. Um dia a gente procura, nós dois.
 * Eu não ando de noite, não. Nem me chama.
 
 [vessa] VessaFirstMeeting | Vessa
@@ -99,6 +142,10 @@
 - Eu sou a Vessa. Ia ficar dois dias, já faz uma semana. A comida é muito boa, não me julga.
 - Só acho esquisito a estalagem ser enorme e só ter eu. Mas o pessoal é um amor.
 ~ Você sabe como chama esse lugar? Eu perguntei e ficaram me enrolando.
++ Oi! Senta comigo, tô cansada de comer sozinha.
++ Ia embora hoje. Aí fizeram torta.
+++ Que bom, uma cara conhecida!
+++ Posso te falar uma coisa? De noite, eu ponho a cadeira na porta. Não sei por quê. Ninguém me fez nada.
 * Ué, cadê todo mundo? Agora há pouco a praça tava cheia.
 
 [maelis] MaelisFirstMeeting | Maelis
@@ -106,6 +153,10 @@
 - Eu sou a Maelis, avó da Nyra. Quer bolo de fubá? Fiz demais, como sempre.
 - Leva um pedaço pra sua irmã. Criança nessa idade come que é uma beleza. ...Leva dois.
 ~ E aí, ela gostou do bolo?
++ Meu bem! Vem provar isso, vê se falta açúcar.
++ Falta, né? Eu sabia.
+++ Dá cá um beijo. Você tá comendo direito?
+++ A Nyra só fala em ir embora. Eu devia ficar triste. Mas tem dia que eu acho que ela tá certa.
 * Vai pra casa, meu bem, que já escureceu. Amanhã a gente conversa.
 
 [edith] EdithFirstMeeting | Edith
@@ -113,6 +164,10 @@
 - Eu sou a Edith. Moro com o Ambrose, meu irmão. Ele já deve ter sido grosso com você.
 - Ele não era assim, não. A gente ria muito, ele, eu e a Maelis.
 ~ Vai pra mata? Vai com cuidado, tá? Eu ia muito, quando era nova.
++ Ah, é você. Que alívio.
++ Fica um pouquinho comigo? Só até aquela nuvem passar.
+++ Oi, querid{o|a}. Com você aqui eu fico mais calma.
+++ Se um dia eu te contar uma coisa, você promete que não conta pro Ambrose? ...Hoje não. Outro dia.
 * Se aparecer alguém que você não conhece puxando conversa, não para. Dá boa-noite e continua andando.
 
 [sebastiao] SebastiaoFirstMeeting | Sebastião
@@ -120,6 +175,10 @@
 - Eu sou o Sebastião. O Bento da horta é meu filho. E o Caio, que vive correndo por aí, é meu neto.
 - Antes, uma hora dessas, tinha menino pra tudo que é lado aqui. Quebraram minha janela duas vezes com bola.
 ~ Tá calor hoje, né? Ou sou eu.
++ Ó, guardei seu lugar.
++ Tava aqui lembrando de quando o Bento caiu no poço. Tinha sete anos. Saiu rindo, o danado.
+++ Senta aqui, {nome}, que eu já tava sentindo falta.
+++ Quer saber de uma? Quarenta anos nesse banco, e eu ainda conto as crianças que passam. Costume bobo.
 * Vou indo, que o joelho reclama quando esfria.
 
 [rowan] RowanFirstMeeting | Rowan
@@ -127,6 +186,10 @@
 - Rowan. Meu pai é o ferreiro. Ele já te falou das trancas? Ele fala das trancas pra todo mundo.
 - Não tem nada pra fazer aqui, já vou avisando.
 ~ E aí, já tá entediad{o|a}? Eu falei.
++ E aí. Beleza?
++ Tô vendo se acerto aquela pedra ali. Já errei onze.
+++ Ah, finalmente alguém. Tava um saco.
+++ O Caio acha que eu enrolo pra ir na mata porque tenho medo. E tenho mesmo. Não fala pra ele.
 * Tenho que ir, senão meu pai vem atrás de mim.
 
 [livia] LiviaFirstMeeting | Lívia
@@ -134,6 +197,10 @@
 - Eu sou a Lívia. Moro com a minha avó, a Dalva. Meus pais morreram quando eu era pequena.
 - Tá tudo bem, faz tempo. É que ela não gosta de falar disso, então eu nem pergunto mais.
 ~ Se você vir minha avó carregando lenha, me grita? Ela não pode e faz mesmo assim.
++ Oi, {nome}! Já terminei tudo, posso conversar.
++ Quer dizer, falta varrer ali. Mas pode falar.
+++ Oi! Eu tava torcendo pra você passar.
+++ Achei uma manta de bebê no armário da minha avó. Eu perguntei se era minha. Ela disse que sim, mas demorou.
 * Ai, já é essa hora? Ela deve tá na janela. Tchau!
 
 [nyra] NyraFirstMeeting | Nyra
@@ -141,6 +208,10 @@
 - Eu sou a Nyra. Nunca saí daqui. Quer dizer, já fui até depois da ponte. Duas vezes.
 - Na segunda, minha avó quase teve um troço.
 ~ Me conta mais de lá. Qualquer coisa serve.
++ {nome}! Conta outra coisa de lá!
++ É verdade que tem cidade com mais de cem casas?
+++ Aí está você! Sobe aqui, dá pra ver a estrada.
+++ Quando eu for, você me ensina o caminho? Não precisa ir junto. Só me ensina.
 * Eu não tô com medo, não. Só tá frio.
 
 [caio] CaioFirstMeeting | Caio
@@ -148,6 +219,10 @@
 - Eu sou o Caio. Só tem eu, o Rowan e a Nyra, nunca dá pra fazer dois times.
 - Qualquer dia a gente vai na mata do outro lado do rio. O Rowan fica enrolando. Vai com a gente?
 ~ Hoje eu tenho que ajudar na horta. Amanhã também. Mas depois a gente vai, tá combinado.
++ E aí, {nome}! Olha isso, vou fazer dez seguidas. ...Quase.
++ Você viu, né? Foi quase.
+++ {nome}!! Bora jogar!
+++ O Tomás era bom de bola, sabia? Agora ele só fica olhando da janela. Eu chuto pra lá às vezes, pra ver se ele desce.
 * Vou nessa! Se eu chegar depois das oito, meu avô me mata.
 
 # ---------------------------------------------------------------- vale e casa

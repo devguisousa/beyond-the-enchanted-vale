@@ -10,8 +10,7 @@
 Label { margin: 0; padding: 0; }
 
 /* números: na Pixelify Sans, o 2 se confunde com o 8 */
-#clock, #coins, #shop-coins, #hint-key, .slot-count, .slot-key, .shop-price, .shop-owned {
-    -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf");
+#clock, #coins, #hint-key, #qty, .number, .slot-count, .slot-key, .slot-key, .offer-price, .card-note {    -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf");
 }
 
 #clock {
@@ -36,58 +35,7 @@ Label { margin: 0; padding: 0; }
 }
 
 .coin { width: 16px; height: 16px; background-image: url("../../Art/Farming/icone_moeda.png"); }
-#coins, #shop-coins { font-size: 16px; margin-left: 3px; color: rgb(244, 216, 140); }
-
-#shop {
-    position: absolute;
-    left: 94px; top: 54px;
-    width: 452px; height: 232px;
-    padding: 9px 11px 9px 11px;
-    background-color: rgb(24, 33, 54);
-    border-width: 2px;
-    border-color: rgb(195, 162, 115);
-}
-
-#shop-top { flex-direction: row; align-items: center; margin-bottom: 6px; }
-#shop-title { flex-grow: 1; font-size: 15px; color: rgb(232, 192, 105); }
-#shop-columns { flex-direction: row; flex-grow: 1; }
-.shop-column { width: 209px; margin-right: 8px; }
-.shop-heading { font-size: 11px; color: rgb(163, 183, 189); margin-bottom: 3px; }
-.shop-empty { font-size: 11px; color: rgb(163, 183, 189); margin-top: 6px; }
-
-.shop-row {
-    flex-direction: row;
-    align-items: center;
-    height: 26px;
-    margin: 0 0 3px 0;
-    padding: 0 6px 0 4px;
-    background-color: rgb(34, 46, 72);
-    border-width: 1px;
-    border-radius: 0;
-    border-color: rgb(54, 70, 96);
-    color: rgb(244, 234, 210);
-}
-
-.shop-row:hover, .shop-row:focus { border-color: rgb(232, 192, 105); background-color: rgb(54, 83, 92); }
-.shop-row.too-expensive { opacity: 0.5; }
-.shop-icon { width: 16px; height: 16px; margin-right: 6px; }
-.shop-name { flex-grow: 1; font-size: 11px; -unity-text-align: middle-left; }
-.shop-owned { font-size: 13px; color: rgb(163, 183, 189); margin-left: 6px; margin-right: 8px; }
-.shop-price { font-size: 16px; color: rgb(244, 216, 140); min-width: 16px; -unity-text-align: middle-right; }
-
-#shop-bottom { flex-direction: row; align-items: center; }
-#shop-message { flex-grow: 1; font-size: 11px; color: rgb(214, 204, 184); }
-#shop-close {
-    width: 64px; height: 22px;
-    margin: 0;
-    font-size: 12px;
-    color: rgb(244, 234, 210);
-    background-color: rgb(34, 46, 72);
-    border-width: 1px;
-    border-radius: 0;
-    border-color: rgb(94, 84, 80);
-}
-#shop-close:hover, #shop-close:focus { border-color: rgb(232, 192, 105); }
+#coins { font-size: 16px; margin-left: 3px; color: rgb(244, 216, 140); }
 
 #bottom {
     position: absolute;
@@ -118,31 +66,142 @@ Label { margin: 0; padding: 0; }
 .slot {
     width: 24px; height: 24px;
     margin: 0 1px;
-    background-color: rgba(24, 33, 54, 0.88);
-    border-width: 1px;
-    border-color: rgb(94, 84, 80);
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../../Art/UI/Frames/espaco.png");
+    -unity-slice-left: 6; -unity-slice-right: 6; -unity-slice-top: 6; -unity-slice-bottom: 6;
 }
 
-.slot.selected { border-color: rgb(232, 192, 105); background-color: rgb(54, 83, 92); }
+.slot.selected, .slot:hover, .slot:focus { background-image: url("../../Art/UI/Frames/espaco_escolhido.png"); }
 
 .slot-icon { position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; }
 .slot-count { position: absolute; right: 1px; bottom: -3px; font-size: 12px; text-shadow: 1px 1px 0 rgb(10, 12, 20); }
 .slot-key { position: absolute; left: 1px; top: -3px; font-size: 10px; color: rgb(163, 183, 189); }
 
-#bag {
+/* ---------------------------------------------------------------- molduras */
+.wood-panel {
     position: absolute;
-    left: 212px; top: 92px;
-    width: 216px;
-    padding: 8px 9px 7px 9px;
-    background-color: rgb(24, 33, 54);
-    border-width: 2px;
-    border-color: rgb(195, 162, 115);
+    background-image: url("../../Art/UI/Frames/painel.png");
+    -unity-slice-left: 16; -unity-slice-right: 16; -unity-slice-top: 16; -unity-slice-bottom: 16;
 }
 
-#bag-title { font-size: 14px; color: rgb(232, 192, 105); margin-bottom: 5px; }
+.window-title { font-size: 16px; color: rgb(240, 200, 120); }
+
+.wood-button {
+    height: 22px;
+    margin: 0;
+    padding: 0 9px 3px 9px;
+    border-width: 0;
+    font-size: 11px;
+    color: rgb(255, 244, 218);
+    text-shadow: 1px 1px 0 rgb(67, 40, 43);
+    -unity-text-align: middle-center;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../../Art/UI/Frames/botao_normal.png");
+    -unity-slice-left: 7; -unity-slice-right: 7; -unity-slice-top: 6; -unity-slice-bottom: 7;
+}
+
+.wood-button:hover, .wood-button:focus { background-image: url("../../Art/UI/Frames/botao_sobre.png"); }
+.wood-button:active { background-image: url("../../Art/UI/Frames/botao_apertado.png"); padding: 1px 9px 2px 9px; }
+.wood-button:disabled { background-image: url("../../Art/UI/Frames/botao_apagado.png"); color: rgb(176, 168, 160); opacity: 1; }
+
+.item-card {
+    width: 158px;
+    flex-grow: 1;
+    align-items: center;
+    padding: 7px 10px 8px 10px;
+    background-image: url("../../Art/UI/Frames/papel.png");
+    -unity-slice-left: 13; -unity-slice-right: 13; -unity-slice-top: 13; -unity-slice-bottom: 13;
+}
+
+.card-frame {
+    width: 56px; height: 54px;
+    align-items: center; justify-content: center;
+    background-image: url("../../Art/UI/Frames/espaco.png");
+    -unity-slice-left: 6; -unity-slice-right: 6; -unity-slice-top: 6; -unity-slice-bottom: 6;
+}
+
+.card-picture { width: 48px; height: 48px; }
+.card-title { margin-top: 5px; font-size: 13px; color: rgb(74, 42, 38); white-space: normal; -unity-text-align: middle-center; }
+.card-description { width: 136px; margin-top: 2px; font-size: 10px; color: rgb(104, 76, 62); white-space: normal; -unity-text-align: upper-center; }
+.card-note { margin-top: 2px; font-size: 13px; color: rgb(150, 72, 46); }
+.card-footer { width: 136px; margin-top: auto; }
+
+/* ---------------------------------------------------------------- loja */
+#shop { left: 74px; top: 48px; width: 492px; height: 276px; padding: 15px 18px 14px 18px; }
+
+#shop-tabs { position: absolute; left: 22px; top: -14px; flex-direction: row; }
+
+.tab {
+    width: 76px; height: 19px;
+    margin: 0 3px 0 0;
+    padding: 1px 0 0 0;
+    border-width: 0;
+    font-size: 12px;
+    color: rgb(214, 190, 156);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../../Art/UI/Frames/aba.png");
+    -unity-slice-left: 8; -unity-slice-right: 8; -unity-slice-top: 7; -unity-slice-bottom: 5;
+}
+
+.tab:hover, .tab:focus { color: rgb(255, 236, 196); }
+.tab.active { color: rgb(255, 246, 222); background-image: url("../../Art/UI/Frames/aba_ativa.png"); }
+
+#shop-top { flex-direction: row; align-items: center; height: 20px; margin-bottom: 6px; }
+.number { font-size: 17px; margin-left: 3px; color: rgb(250, 222, 150); }
+
+#shop-middle { flex-direction: row; height: 172px; }
+#shop-shelf { flex-grow: 1; margin-right: 12px; }
+.shelf-row { height: 77px; flex-direction: row; align-items: flex-end; padding-left: 6px; }
+.shelf-board { height: 9px; background-image: url("../../Art/UI/Frames/prateleira.png"); -unity-slice-left: 8; -unity-slice-right: 8; -unity-slice-top: 2; -unity-slice-bottom: 4; }
+#shop-side { width: 158px; }
+
+.offer {
+    width: 62px; height: 68px;
+    margin: 0 5px 1px 0;
+    padding: 5px 0 0 0;
+    border-width: 0;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../../Art/UI/Frames/oferta_normal.png");
+    -unity-slice-left: 8; -unity-slice-right: 8; -unity-slice-top: 8; -unity-slice-bottom: 8;
+}
+
+.offer:hover, .offer:focus { background-image: url("../../Art/UI/Frames/oferta_sobre.png"); }
+.offer.chosen { background-image: url("../../Art/UI/Frames/oferta_escolhida.png"); }
+.offer-icon { width: 32px; height: 32px; margin: 2px 0 5px 0; }
+.offer-tag { flex-direction: row; align-items: center; }
+.offer-price { font-size: 17px; margin-left: 2px; color: rgb(110, 62, 40); }
+
+#shop-add { flex-direction: row; align-items: center; justify-content: center; padding-left: 4px; padding-right: 4px; }
+#shop-add .coin { margin-left: 6px; }
+#shop-add .number { margin-left: 2px; }
+
+#shop-quantity { flex-direction: row; align-items: center; justify-content: center; margin-bottom: 4px; }
+#qty { width: 28px; font-size: 18px; -unity-text-align: middle-center; color: rgb(74, 42, 38); }
+#qty-minus, #qty-plus { width: 24px; padding-left: 0; padding-right: 0; font-size: 14px; }
+#qty-max { margin-left: 5px; padding-left: 7px; padding-right: 7px; }
+
+#shop-bottom { flex-direction: row; align-items: center; height: 26px; margin-top: 7px; }
+#basket-picture { width: 24px; height: 20px; margin-right: 5px; background-image: url("../../Art/UI/Frames/cesta.png"); }
+#shop-basket { flex-grow: 1; flex-direction: row; align-items: center; }
+#shop-total { width: 34px; }
+#shop-checkout { width: 74px; margin-right: 5px; }
+.shop-empty { font-size: 11px; color: rgb(163, 183, 189); white-space: normal; max-width: 220px; }
+
+#shop-message { flex-grow: 1; font-size: 11px; -unity-text-align: middle-center; color: rgb(214, 206, 190); }
+
+/* ---------------------------------------------------------------- mochila */
+#bag { left: 98px; top: 62px; width: 444px; height: 222px; padding: 15px 18px 14px 18px; flex-direction: row; }
+#bag-main { width: 244px; margin-right: 6px; }
+#bag-title { margin-bottom: 7px; }
 #bag-grid { flex-direction: row; flex-wrap: wrap; }
-#bag-grid .slot { margin: 0 0 1px 0; }
-#bag-help { font-size: 9px; white-space: normal; margin-top: 4px; color: rgb(163, 183, 189); }
+#bag-grid .slot { width: 28px; height: 28px; margin: 0 2px 3px 0; }
+#bag-grid .slot-icon { left: 6px; top: 5px; }
+#bag-grid .slot-count { right: 3px; bottom: -1px; }
+#bag-help { font-size: 10px; white-space: normal; margin-top: 5px; margin-right: 8px; color: rgb(163, 183, 189); }
+#bag-side { width: 158px; }
 
 #fader { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(10, 12, 24); align-items: center; justify-content: center; }
 #fader-message { -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf"); font-size: 22px; -unity-text-align: middle-center; }

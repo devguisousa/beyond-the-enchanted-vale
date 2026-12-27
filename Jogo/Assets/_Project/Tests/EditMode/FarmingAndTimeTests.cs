@@ -1,5 +1,6 @@
 using EnchantedVale.Farming;
 using EnchantedVale.Items;
+using EnchantedVale.Relations;
 using EnchantedVale.Shop;
 using EnchantedVale.World;
 using NUnit.Framework;
@@ -68,34 +69,63 @@ namespace EnchantedVale.Tests
         }
 
         [Test]
-        public void CompraSoAconteceSeTemMoedaEEspaco()
+        public void CompraLevaACestaInteiraOuNada()
         {
-            var seed = ItemWithPrice(0);
+            var (carrot, kale) = (ItemWithPrice(0), ItemWithPrice(0));
             var bag = new Inventory(1);
             var wallet = new Wallet();
+            var basket = new Basket();
             wallet.Load(10);
-            var offer = new ShopOffer { item = seed, price = 4 };
-            Assert.AreEqual(TradeResult.Done, Trade.Buy(bag, wallet, offer, 2));
+            basket.Add(carrot, 4, 1);
+            basket.Add(carrot, 4, 1);
+            Assert.AreEqual(8, basket.Total);
+            Assert.AreEqual(1, basket.Lines.Count, "o mesmo produto fica em uma linha só");
+            Assert.AreEqual(TradeResult.Done, Trade.Buy(bag, wallet, basket));
             Assert.AreEqual(2, wallet.Coins);
-            Assert.AreEqual(TradeResult.NoCoins, Trade.Buy(bag, wallet, offer));
+            Assert.IsTrue(basket.IsEmpty);
+
+            basket.Add(carrot, 4, 1);
+            Assert.AreEqual(TradeResult.NoCoins, Trade.Buy(bag, wallet, basket));
             wallet.Load(100);
-            Assert.AreEqual(TradeResult.NoRoom, Trade.Buy(bag, wallet, new ShopOffer { item = ItemWithPrice(0), price = 1 }));
+            basket.Add(kale, 1, 1);
+            Assert.AreEqual(TradeResult.NoRoom, Trade.Buy(bag, wallet, basket));
             Assert.AreEqual(100, wallet.Coins, "sem espaço, não pode cobrar");
-            Assert.AreEqual(2, bag.CountOf(seed));
+            Assert.AreEqual(2, bag.CountOf(carrot), "nem levar só uma parte");
         }
 
         [Test]
-        public void VendaPagaSoOQueSaiu()
+        public void VendaPagaACesta()
         {
             var carrot = ItemWithPrice(5);
             var bag = new Inventory(3);
             bag.Add(carrot, 3);
             var wallet = new Wallet();
             wallet.Load(0);
-            Assert.AreEqual(3, Trade.Sell(bag, wallet, carrot, 5));
-            Assert.AreEqual(15, wallet.Coins);
-            Assert.AreEqual(0, Trade.Sell(bag, wallet, carrot));
-            Assert.AreEqual(0, Trade.Sell(bag, wallet, ItemWithPrice(0)));
+            var basket = new Basket();
+            basket.Add(carrot, 5, 2);
+            Assert.AreEqual(TradeResult.Done, Trade.Sell(bag, wallet, basket));
+            Assert.AreEqual(10, wallet.Coins);
+            basket.Add(carrot, 5, 2);
+            Assert.AreEqual(TradeResult.NoItem, Trade.Sell(bag, wallet, basket));
+            Assert.AreEqual(1, bag.CountOf(carrot));
+        }
+
+        [Test]
+        public void RelacaoCresceUmaVezPorDiaERespeitaOLimite()
+        {
+            var people = new Relationships();
+            Assert.AreEqual(RelationLevel.Stranger, people.LevelOf("a"));
+            Assert.IsTrue(people.Talk("a", 1));
+            Assert.IsFalse(people.Talk("a", 1));
+            Assert.AreEqual(RelationLevel.Acquaintance, people.LevelOf("a"));
+            for (int day = 2; day <= 6; day++) people.Talk("a", day);
+            Assert.AreEqual(RelationLevel.Friend, people.LevelOf("a"));
+            for (int day = 1; day <= 40; day++) people.Talk("b", day, RelationLevel.Acquaintance);
+            Assert.AreEqual(RelationLevel.Acquaintance, people.LevelOf("b"));
+
+            var loaded = new Relationships();
+            loaded.Load(people.ToArray());
+            Assert.AreEqual(RelationLevel.Friend, loaded.LevelOf("a"));
         }
 
         [Test]

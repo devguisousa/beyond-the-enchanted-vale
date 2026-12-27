@@ -19,6 +19,11 @@ MonoBehaviour:
   - "A oficina \xE9 aberta, ali do lado. O Thorne n\xE3o deve estar longe."
   nextMeetings:
   - "A oficina \xE9 ali do lado."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

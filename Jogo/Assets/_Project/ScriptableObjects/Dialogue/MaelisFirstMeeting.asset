@@ -22,6 +22,16 @@ MonoBehaviour:
     beleza. ...Leva dois."
   nextMeetings:
   - "E a\xED, ela gostou do bolo?"
+  friendLines:
+  - "Meu bem! Vem provar isso, v\xEA se falta a\xE7\xFAcar."
+  - "Falta, n\xE9? Eu sabia."
+  closeLines:
+  - "D\xE1 c\xE1 um beijo. Voc\xEA t\xE1 comendo direito?"
+  - "A Nyra s\xF3 fala em ir embora. Eu devia ficar triste. Mas tem dia que eu acho
+    que ela t\xE1 certa."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

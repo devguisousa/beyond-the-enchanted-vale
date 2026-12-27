@@ -22,6 +22,16 @@ MonoBehaviour:
     no come\xE7o. Depois passa."
   nextMeetings:
   - "Se tiver dormindo mal, eu tenho hortel\xE3. Quase todo mundo aqui leva."
+  friendLines:
+  - "Oi, {nome}. Cheira isso aqui. \xC9 bom, n\xE9?"
+  - Alecrim. Leva um galho.
+  closeLines:
+  - "Eu tava te esperando. Fiz ch\xE1 pra dois."
+  - "A Morgana perguntou de voc\xEA. Do jeito dela. Perguntou se voc\xEA j\xE1 tinha
+    ca\xEDdo em algum buraco."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

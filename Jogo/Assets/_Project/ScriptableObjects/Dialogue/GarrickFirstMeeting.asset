@@ -23,6 +23,16 @@ MonoBehaviour:
     tranca."
   nextMeetings:
   - "Cuidado a\xED que t\xE1 quente. Precisando de alguma coisa, fala."
+  friendLines:
+  - "\xD4, {nome}! Chega a\xED, t\xE1 sossegado hoje."
+  - "O Rowan n\xE3o quer nem ouvir falar de ferraria. Eu era igual com meu pai, acredita?"
+  closeLines:
+  - "Olha quem veio! J\xE1 ia mandar te chamar."
+  - "Quer saber? Aquelas trancas... Eu n\xE3o gosto de fazer. Mas quando me pedem
+    eu n\xE3o consigo dizer n\xE3o."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

@@ -113,8 +113,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 101cf018d411e99c2bc62dbb0865cf20, type: 3}
   - {fileID: 21300000, guid: 718940df38ae924c88bb4bce848bc1c0, type: 3}
   - {fileID: 21300000, guid: cfd5105dd28c7fe508452d71a4075eef, type: 3}
-  framesPerSecond: 3
-  wave: 0.35
+  - {fileID: 21300000, guid: f76d37817af32a751901d8e79d10c51d, type: 3}
+  - {fileID: 21300000, guid: 3a5fa1750e7a30119863e170a7dad763, type: 3}
+  - {fileID: 21300000, guid: bf1fa46b57c7a7abd8fb62c4e4ddbe79, type: 3}
+  - {fileID: 21300000, guid: 1632fc679106f3f14ac6e9664dcc65fa, type: 3}
+  framesPerSecond: 6
+  wave: 0.7
 --- !u!61 &1752803654493260478
 BoxCollider2D:
   m_ObjectHideFlags: 0

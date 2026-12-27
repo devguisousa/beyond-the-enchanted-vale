@@ -19,6 +19,11 @@ MonoBehaviour:
   - "\"J\xE1 volto. Eleanor.\" O papel est\xE1 todo amarelado."
   nextMeetings:
   - Trancada.
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6

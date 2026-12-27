@@ -21,6 +21,7 @@ namespace EnchantedVale.UI
         VisualElement hintRow, window;
         Label clock, hint, itemName, coins;
         PlayerInventory inventory;
+        ItemCard card;
         int shownClock = -1;
         string shownHint;
         int picked = -1;
@@ -42,12 +43,14 @@ namespace EnchantedVale.UI
 
             var bar = root.Q("hotbar");
             for (int i = 0; i < hotbar.Length; i++) bar.Add(hotbar[i] = new SlotView((i + 1).ToString()));
+            root.Q("bag-side").Add(card = new ItemCard { name = "bag-card" });
             var grid = root.Q("bag-grid");
             for (int i = 0; i < bag.Length; i++)
             {
                 int index = i;
                 grid.Add(bag[i] = new SlotView(null));
                 bag[i].RegisterCallback<PointerDownEvent>(_ => ClickSlot(index));
+                bag[i].RegisterCallback<PointerEnterEvent>(_ => ShowCard(index));
             }
 
             inventory.Items.Changed += RefreshItems;
@@ -114,9 +117,17 @@ namespace EnchantedVale.UI
             IsBagOpen = open;
             picked = -1;
             window.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+            if (open) ShowCard(inventory.SelectedIndex);
             if (open) player.Lock();
             else player.Unlock();
             RefreshItems();
+        }
+
+        void ShowCard(int index)
+        {
+            var stack = inventory.Items[index];
+            if (stack.IsEmpty) return;
+            card.Show(stack.Item, stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
         }
 
         // primeiro clique pega, segundo solta
@@ -129,6 +140,7 @@ namespace EnchantedVale.UI
                 picked = -1;
                 inventory.Items.Move(from, index);
             }
+            ShowCard(index);
             RefreshItems();
         }
 

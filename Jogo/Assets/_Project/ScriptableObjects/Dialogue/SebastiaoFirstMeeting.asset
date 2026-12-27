@@ -23,6 +23,17 @@ MonoBehaviour:
     minha janela duas vezes com bola."
   nextMeetings:
   - "T\xE1 calor hoje, n\xE9? Ou sou eu."
+  friendLines:
+  - "\xD3, guardei seu lugar."
+  - "Tava aqui lembrando de quando o Bento caiu no po\xE7o. Tinha sete anos. Saiu
+    rindo, o danado."
+  closeLines:
+  - "Senta aqui, {nome}, que eu j\xE1 tava sentindo falta."
+  - "Quer saber de uma? Quarenta anos nesse banco, e eu ainda conto as crian\xE7as
+    que passam. Costume bobo."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using EnchantedVale.Dialogue;
+using EnchantedVale.Relations;
 using UnityEditor;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ namespace EnchantedVale.EditorTools
         sealed class Entry
         {
             public string File, Speaker;
-            public readonly List<string> First = new(), Next = new(), Late = new();
+            public readonly List<string> First = new(), Next = new(), Friend = new(), Close = new(), Late = new();
         }
 
         static Dictionary<string, Entry> texts;
@@ -35,6 +36,12 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("portrait").objectReferenceValue = isPerson ? ArtImporter.ImportSingle(face) : null;
             SetLines(data.FindProperty("firstMeeting"), entry.First.ToArray());
             SetLines(data.FindProperty("nextMeetings"), entry.Next.ToArray());
+            SetLines(data.FindProperty("friendLines"), entry.Friend.ToArray());
+            SetLines(data.FindProperty("closeLines"), entry.Close.ToArray());
+            data.FindProperty("isPerson").boolValue = isPerson;
+            data.FindProperty("startingRelation").enumValueIndex = (int)(key == "lina" ? RelationLevel.Close : RelationLevel.Stranger);
+            // decisão 032: a amizade com a Morgana só se abre no capítulo 4
+            data.FindProperty("relationLimit").enumValueIndex = (int)(key == "morgana" ? RelationLevel.Acquaintance : RelationLevel.Close);
             var timed = data.FindProperty("timed");
             timed.arraySize = entry.Late.Count > 0 ? 1 : 0;
             if (entry.Late.Count > 0)
@@ -68,9 +75,9 @@ namespace EnchantedVale.EditorTools
                     all.Add(line[1..close], current = new Entry { File = names[0].Trim(), Speaker = names[1].Trim() });
                     continue;
                 }
-                var target = line[0] switch { '-' => current?.First, '~' => current?.Next, '*' => current?.Late, _ => null };
-                if (target == null) throw new FormatException($"Falas.txt, linha {number}: comece com -, ~ ou *");
-                target.Add(line[1..].Trim());
+                var target = line[0] switch { '-' => current?.First, '~' => current?.Next, '+' => line.StartsWith("++") ? current?.Close : current?.Friend, '*' => current?.Late, _ => null };
+                if (target == null) throw new FormatException($"Falas.txt, linha {number}: comece com -, ~, +, ++ ou *");
+                target.Add(line.TrimStart(line[0]).Trim());
             }
             return all;
         }

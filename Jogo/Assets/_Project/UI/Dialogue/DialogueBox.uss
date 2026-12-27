@@ -30,6 +30,11 @@
 
 #content { flex-grow: 1; flex-shrink: 1; }
 
+#heading { flex-direction: row; align-items: center; }
+#hearts { flex-direction: row; margin-left: 7px; }
+.heart { width: 10px; height: 10px; margin-right: 1px; background-image: url("../../Art/UI/coracao_vazio.png"); }
+.heart.full { background-image: url("../../Art/UI/coracao_cheio.png"); }
+
 #speaker, #text {
     margin: 0;
     padding: 0;
