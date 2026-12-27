@@ -113,24 +113,43 @@ TERRA = {(9, 6), (9, 7), (9, 8), (10, 8), (9, 9), (10, 9), (11, 9), (12, 9), (12
          (18, 9), (19, 9), (20, 9), (21, 9), (8, 9), (8, 10), (9, 10), (8, 11), (7, 11), (7, 12), (8, 12)}
 
 
-def chao():
-    r = random.Random(5)
-    ch, tiles = Image.new("RGBA", (W, H)), tileset()
-    cheio = tiles[(True,) * 4]
+def tile_liso(cheio):
+    """O mesmo tile de grama, sem os tufos."""
     cor = max(cheio.getcolors(4096))[1]
-    liso = cheio.copy()                                  # mesmo tile sem os tufos
+    liso = cheio.copy()
     for y in range(T):
         for x in range(T):
             if sum(cheio.getpixel((x, y))[:3]) < sum(cor[:3]) - 14:
                 liso.putpixel((x, y), cor)
-    liso.save(f"{SAIDA}/tile_grama_lisa.png")
+    return liso
+
+
+def grade(r):
+    """Qual tile vai em cada célula: (cantos, variante), com variante normal, liso ou espelhado."""
+    linhas = []
     for j in range(math.ceil(H / T)):
+        linhas.append([])
         for i in range(W // T):
             k = tuple((i + a, j + b) not in TERRA for a, b in ((0, 0), (1, 0), (0, 1), (1, 1)))
-            t = tiles[k]
-            if all(k):                                   # grama cheia: alterna liso, normal e espelhado
-                t = r.choices((liso, t, t.transpose(Image.FLIP_LEFT_RIGHT)), (6, 2, 2))[0]
+            v = r.choices(("liso", "normal", "espelhado"), (6, 2, 2))[0] if all(k) else "normal"
+            linhas[-1].append((k, v))
+    return linhas
+
+
+def chao_base(linhas, tiles):
+    ch, liso = Image.new("RGBA", (W, H)), tile_liso(tiles[(True,) * 4])
+    for j, linha in enumerate(linhas):
+        for i, (k, v) in enumerate(linha):
+            t = liso if v == "liso" else tiles[k].transpose(Image.FLIP_LEFT_RIGHT) if v == "espelhado" else tiles[k]
             ch.paste(t, (i * T, j * T))
+    return ch
+
+
+def chao():
+    r = random.Random(5)
+    tiles = tileset()
+    tile_liso(tiles[(True,) * 4]).save(f"{SAIDA}/tile_grama_lisa.png")
+    ch = chao_base(grade(r), tiles)
     n = base.ruido(1, 74)
     n3 = base.ruido(3, 5)
     grama = lambda p: p[1] > p[0]
@@ -179,17 +198,19 @@ def objeto(nome):
     return im.crop(im.getbbox())
 
 
+# nome, centro x e base y (onde o objeto toca o chão)
+POSICOES = [("arvore1", 462, 70), ("arvore1", 34, 112), ("arvore2", 128, 122), ("arvore1", 540, 126), ("arvore2", 622, 168), ("casa", 288, 210),
+       ("barril", 164, 216), ("toco", 446, 214), ("lampiao", 348, 236), ("cerca", 112, 226), ("muro", 566, 236), ("arvore1", -18, 350), ("arvore1", 640, 398)]
+
+
 def main():
     os.makedirs(SAIDA, exist_ok=True)
     personagem("heroi", ("andar", "correr")).save(f"{SAIDA}/heroi.png")
     personagem("morgana", ("andar",), ajuste=realcar_roxo).save(f"{SAIDA}/morgana.png")
     ch = chao()
     ob = {n: objeto(n) for n in ("casa", "arvore1", "arvore2", "muro", "cerca", "barril", "toco", "lampiao")}
-    # nome, centro x e base y (onde o objeto toca o chão)
-    pos = [("arvore1", 462, 70), ("arvore1", 34, 112), ("arvore2", 128, 122), ("arvore1", 540, 126), ("arvore2", 622, 168), ("casa", 288, 210),
-           ("barril", 164, 216), ("toco", 446, 214), ("lampiao", 348, 236), ("cerca", 112, 226), ("muro", 566, 236), ("arvore1", -18, 350), ("arvore1", 640, 398)]
     ordem = []
-    for n, x, b in sorted(pos, key=lambda p: p[2]):
+    for n, x, b in sorted(POSICOES, key=lambda p: p[2]):
         im = ob[n]
         w = im.width
         if n.startswith("arvore"):
