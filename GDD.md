@@ -87,6 +87,9 @@ Só personagens adultos elegíveis podem ter romance.
 - Usar raridade ou qualidade nos equipamentos, não as duas.
 - Repositório privado `beyond-the-enchanted-vale`.
 
+- Falas do primeiro encontro com a Morgana, em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/MorganaFirstMeeting.asset`.
+- Fonte Pixelify Sans na interface (licença livre OFL).
+
 ## 3. Questões em aberto
 - Com que frequência o demônio exige uma criança?
 - Por que e quando o demônio rapta a irmã?
@@ -103,7 +106,9 @@ Só personagens adultos elegíveis podem ter romance.
 - Movimento do herói: 8 direções, andar, correr e colisão.
 - Animação de personagens: parado, andar e correr.
 - Iluminação de dia, entardecer e noite, só como teste (tecla N).
-- Cena de teste do terreno da casa.
+- NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
+- Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
+- Cena de teste do terreno da casa, com a Morgana.
 
 ## 5. Sistemas não implementados
-Todos os demais, entre eles: NPCs, diálogos, câmera que segue o herói, regiões, inventário, combate, agricultura, pesca, construção, magia, relacionamentos, missões, ciclo de tempo e salvamento.
+Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, câmera que segue o herói, regiões, inventário, combate, agricultura, pesca, construção, magia, relacionamentos, missões, ciclo de tempo e salvamento.

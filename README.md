@@ -8,7 +8,7 @@ RPG 2D top-down em pixel art, feito em Unity e C#. Uma família se muda para a c
 
 ## Situação
 
-Em pré-produção. O estilo visual está definido, e a primeira cena roda na Unity: o herói anda e corre pelo terreno da casa, de dia e à noite.
+Em pré-produção. O estilo visual está definido, e a primeira cena roda na Unity: o herói anda, corre e conversa com a Morgana no terreno da casa, de dia e à noite.
 
 ## Abrir o projeto
 
@@ -20,6 +20,7 @@ Em pré-produção. O estilo visual está definido, e a primeira cena roda na Un
 |---|---|
 | WASD ou setas | Andar |
 | Shift | Correr |
+| E | Conversar e avançar a fala |
 | N | Alternar dia e noite (só na cena de teste) |
 
 O menu **Enchanted Vale** reconstrói a cena de teste e gera o jogo para Linux.
