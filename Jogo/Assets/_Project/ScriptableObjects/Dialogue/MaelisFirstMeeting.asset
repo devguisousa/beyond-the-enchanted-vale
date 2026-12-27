@@ -16,15 +16,15 @@ MonoBehaviour:
   speakerName: Maelis
   portrait: {fileID: 21300000, guid: ad8d1957bfaf6d27aae787451021f1c0, type: 3}
   firstMeeting:
-  - "Ah, que rosto bom! J\xE1 comeu? N\xE3o importa, vai comer de novo."
-  - "Maelis. Av\xF3 da Nyra e, quando deixam, de todo mundo."
-  - "Fa\xE7o bolo todo dia. Enquanto a massa cresce, a gente n\xE3o pensa em mais
-    nada."
+  - "Oi, meu bem! Que magreza \xE9 essa? J\xE1 almo\xE7ou?"
+  - "Eu sou a Maelis, av\xF3 da Nyra. Quer bolo de fub\xE1? Fiz demais, como sempre."
+  - "Leva um peda\xE7o pra sua irm\xE3. Crian\xE7a nessa idade come que \xE9 uma
+    beleza. ...Leva dois."
   nextMeetings:
-  - "Leve um peda\xE7o para a sua irm\xE3. Diga que ela pode vir. De manh\xE3."
+  - "E a\xED, ela gostou do bolo?"
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "J\xE1 para casa, meu bem. O bolo fica para amanh\xE3."
+    - "Vai pra casa, meu bem, que j\xE1 escureceu. Amanh\xE3 a gente conversa."

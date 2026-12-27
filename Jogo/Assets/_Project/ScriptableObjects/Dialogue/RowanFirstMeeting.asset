@@ -16,15 +16,15 @@ MonoBehaviour:
   speakerName: Rowan
   portrait: {fileID: 21300000, guid: aaf9b8e7f82caad4fbc56e233493c650, type: 3}
   firstMeeting:
-  - "Ah, a novidade da semana. Pode olhar, n\xE3o cobro."
-  - "Rowan. Filho do ferreiro. E n\xE3o, n\xE3o quero ser ferreiro."
-  - "Aqui, a divers\xE3o \xE9 ver quem tranca a porta primeiro. Meu pai \xE9 campe\xE3o."
+  - "Fala. Ent\xE3o \xE9 voc\xEA."
+  - "Rowan. Meu pai \xE9 o ferreiro. Ele j\xE1 te falou das trancas? Ele fala das
+    trancas pra todo mundo."
+  - "N\xE3o tem nada pra fazer aqui, j\xE1 vou avisando."
   nextMeetings:
-  - Se descobrir alguma coisa para fazer neste lugar, me avise. Estou esperando desde
-    que nasci.
+  - "E a\xED, j\xE1 t\xE1 entediad{o|a}? Eu falei."
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Indo para casa cedo tamb\xE9m? Parab\xE9ns. J\xE1 virou gente daqui."
+    - "Tenho que ir, sen\xE3o meu pai vem atr\xE1s de mim."

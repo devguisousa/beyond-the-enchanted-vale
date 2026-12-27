@@ -10,7 +10,7 @@
 Label { margin: 0; padding: 0; }
 
 /* números: na Pixelify Sans, o 2 se confunde com o 8 */
-#clock, #hint-key, .slot-count, .slot-key {
+#clock, #coins, #shop-coins, #hint-key, .slot-count, .slot-key, .shop-price, .shop-owned {
     -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf");
 }
 
@@ -23,6 +23,69 @@ Label { margin: 0; padding: 0; }
     border-width: 1px;
     border-color: rgb(195, 162, 115);
 }
+
+#purse {
+    position: absolute;
+    right: 8px; top: 34px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 7px 1px 4px;
+    background-color: rgba(24, 33, 54, 0.88);
+}
+
+.coin { width: 16px; height: 16px; background-image: url("../../Art/Farming/icone_moeda.png"); }
+#coins, #shop-coins { font-size: 16px; margin-left: 3px; color: rgb(244, 216, 140); }
+
+#shop {
+    position: absolute;
+    left: 94px; top: 54px;
+    width: 452px; height: 232px;
+    padding: 9px 11px 9px 11px;
+    background-color: rgb(24, 33, 54);
+    border-width: 2px;
+    border-color: rgb(195, 162, 115);
+}
+
+#shop-top { flex-direction: row; align-items: center; margin-bottom: 6px; }
+#shop-title { flex-grow: 1; font-size: 15px; color: rgb(232, 192, 105); }
+#shop-columns { flex-direction: row; flex-grow: 1; }
+.shop-column { width: 209px; margin-right: 8px; }
+.shop-heading { font-size: 11px; color: rgb(163, 183, 189); margin-bottom: 3px; }
+.shop-empty { font-size: 11px; color: rgb(163, 183, 189); margin-top: 6px; }
+
+.shop-row {
+    flex-direction: row;
+    align-items: center;
+    height: 26px;
+    margin: 0 0 3px 0;
+    padding: 0 6px 0 4px;
+    background-color: rgb(34, 46, 72);
+    border-width: 1px;
+    border-radius: 0;
+    border-color: rgb(54, 70, 96);
+    color: rgb(244, 234, 210);
+}
+
+.shop-row:hover, .shop-row:focus { border-color: rgb(232, 192, 105); background-color: rgb(54, 83, 92); }
+.shop-row.too-expensive { opacity: 0.5; }
+.shop-icon { width: 16px; height: 16px; margin-right: 6px; }
+.shop-name { flex-grow: 1; font-size: 11px; -unity-text-align: middle-left; }
+.shop-owned { font-size: 13px; color: rgb(163, 183, 189); margin-left: 6px; margin-right: 8px; }
+.shop-price { font-size: 16px; color: rgb(244, 216, 140); min-width: 16px; -unity-text-align: middle-right; }
+
+#shop-bottom { flex-direction: row; align-items: center; }
+#shop-message { flex-grow: 1; font-size: 11px; color: rgb(214, 204, 184); }
+#shop-close {
+    width: 64px; height: 22px;
+    margin: 0;
+    font-size: 12px;
+    color: rgb(244, 234, 210);
+    background-color: rgb(34, 46, 72);
+    border-width: 1px;
+    border-radius: 0;
+    border-color: rgb(94, 84, 80);
+}
+#shop-close:hover, #shop-close:focus { border-color: rgb(232, 192, 105); }
 
 #bottom {
     position: absolute;

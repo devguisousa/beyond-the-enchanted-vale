@@ -62,8 +62,8 @@ namespace EnchantedVale.EditorTools
             return root;
         }
 
-        static void BuildMorgana(PlayerController player) =>
-            BuildNpc("Morgana", MorganaArt, "morgana", 1.06f, 1.06f, 60f, MorganaDialogue(), player,
+        static NpcController BuildMorgana(PlayerController player) =>
+            BuildNpc("Morgana", MorganaArt, "morgana", 1.06f, 1.06f, 60f, TextFor("morgana"), player,
                 ToWorld(700, 706), ToWorld(860, 684), ToWorld(1010, 690, 1.8f), ToWorld(860, 684), ToWorld(700, 706, 1.8f));
 
         /// <summary>A rota começa no primeiro ponto. O z de cada ponto é a pausa, em segundos.</summary>
@@ -124,78 +124,6 @@ namespace EnchantedVale.EditorTools
         {
             foreach (var trigger in UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None))
                 SetReferences(trigger, ("box", box));
-        }
-
-        static DialogueData MorganaDialogue() => Text("MorganaFirstMeeting", "Morgana", ArtImporter.ImportSingle(MorganaArt + "/morgana_rosto.png"),
-            new[]
-            {
-                "...Você está parad{o|a} no meio do meu caminho.",
-                "Então foi você quem ficou com a casa velha. Achei que ela fosse cair antes de alguém aparecer.",
-                "Morgana. Não precisa decorar. Por aqui, a maioria prefere esquecer.",
-                "Um conselho, de graça: conserte o telhado antes da próxima chuva.",
-                "E as pessoas daqui sorriem bastante. Repare em quando elas param."
-            },
-            new[] { "De novo? Eu disse o telhado. É aquela coisa em cima da casa, com os buracos." });
-
-        static DialogueData TextFor(string objectName) => objectName switch
-        {
-            "placa" => Text("SignCrossroads", "Placa", null,
-                new[] { "À esquerda, casa velha. À direita, vilarejo.", "Havia uma terceira tábua no alto. Alguém a arrancou." },
-                new[] { "À esquerda, casa velha. À direita, vilarejo." }),
-            "placa_fechado" => Text("SignClosedRoad", "Placa", null,
-                new[] { "Caminho do lago. Fechado até segunda ordem.", "A tinta é recente. A cerca, nem tanto." },
-                new[] { "Caminho do lago. Fechado até segunda ordem." }),
-            "marco1" => Text("StandingStone", "Pedra antiga", null,
-                new[] { "Há sinais gravados, quase apagados pelo musgo. Você não sabe ler isto." },
-                new[] { "Os sinais continuam sem sentido para você. A pedra está morna, mesmo na sombra." }),
-            "foto" => Text("FatherPhoto", "Foto", null,
-                new[] { "Seu pai, ainda jovem, na frente desta mesma casa.", "Ele quase nunca falava deste lugar. Quando falava, logo mudava de assunto." },
-                new[] { "Seu pai, ainda jovem, na frente desta mesma casa." }),
-            "desenhos" => Text("LinaDrawings", "Desenhos da Lina", null,
-                new[] { "Uma árvore, a casa e vocês {dois|duas} de mãos dadas." },
-                new[] { "Ela deixou espaço na parede para mais desenhos." }),
-            "lina" => Text("LinaFirstMeeting", "Lina", ArtImporter.ImportSingle(Root + "/Art/Characters/Lina/lina_rosto.png"),
-                new[]
-                {
-                    "{nome}! Você demorou. Eu já contei os buracos do telhado. São quatro.",
-                    "Escolhi a cama amarela. Quem chega primeiro escolhe. É a regra.",
-                    "E tem umas pedras com desenhos perto da estrada! Você me leva lá? Se não levar, eu vou sozinha.",
-                    "É brincadeira. Mais ou menos."
-                },
-                new[] { "Fiquei olhando a estrada pela janela. Passa gente grande, mas criança nenhuma. Estranho, né?" },
-                "Já fechei a janela. Você também achou que a rua fica quieta demais quando escurece?"),
-            _ => VillageText(objectName) ?? throw new ArgumentException("Sem texto para " + objectName)
-        };
-
-        /// <summary>Cria o arquivo de texto uma única vez; depois, ele é editado no próprio arquivo.</summary>
-        /// <param name="late">Fala de quando escurece, das 17h às 6h. Em portas e objetos, das 20h às 6h, mesmo na primeira vez.</param>
-        static DialogueData Text(string file, string speaker, Sprite portrait, string[] first, string[] next, params string[] late)
-        {
-            var path = $"{Root}/ScriptableObjects/Dialogue/{file}.asset";
-            bool isNew = AssetDatabase.LoadAssetAtPath<DialogueData>(path) == null;
-            var asset = LoadOrCreate<DialogueData>(path);
-            var data = new SerializedObject(asset);
-            data.FindProperty("id").stringValue = file;
-            data.FindProperty("portrait").objectReferenceValue = portrait;
-            if (isNew)
-            {
-                data.FindProperty("speakerName").stringValue = speaker;
-                SetLines(data.FindProperty("firstMeeting"), first);
-                SetLines(data.FindProperty("nextMeetings"), next);
-            }
-            var timed = data.FindProperty("timed");
-            if (late.Length > 0 && timed.arraySize == 0)
-            {
-                timed.arraySize = 1;
-                var option = timed.GetArrayElementAtIndex(0);
-                option.FindPropertyRelative("fromHour").floatValue = portrait != null ? 17f : 20f;
-                option.FindPropertyRelative("toHour").floatValue = 6f;
-                option.FindPropertyRelative("beforeMeeting").boolValue = portrait == null;
-                SetLines(option.FindPropertyRelative("lines"), late);
-            }
-            data.ApplyModifiedPropertiesWithoutUndo();
-            EditorUtility.SetDirty(asset);
-            return asset;
         }
 
         static void SetLines(SerializedProperty array, params string[] lines)

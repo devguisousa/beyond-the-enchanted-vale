@@ -16,16 +16,16 @@ MonoBehaviour:
   speakerName: "Cec\xEDlia"
   portrait: {fileID: 21300000, guid: 60211c80c22c85997942a7e35d125041, type: 3}
   firstMeeting:
-  - "Bem-vind{o|a}! Pode olhar \xE0 vontade. Olhar ainda \xE9 de gra\xE7a."
-  - "Cec\xEDlia. Vendo semente, tecido, sal e conversa. A conversa \xE9 o que mais
-    sai."
-  - "Voc\xEA trouxe uma menina, n\xE3o trouxe? Que... que bom. Fazia tempo que n\xE3o
-    chegava crian\xE7a de fora."
+  - "Oi, oi! Chega mais, pode mexer. S\xF3 n\xE3o aperta o p\xE3o."
+  - "Voc\xEA \xE9 da casa velha! Eu sou a Cec\xEDlia. Vendo semente e compro o que
+    sair da sua horta, pago na hora."
+  - "E a menina que veio com voc\xEA, \xE9 sua irm\xE3? Que gracinha. Traz ela aqui
+    um dia. ...De manh\xE3, que \xE9 melhor."
   nextMeetings:
-  - "Amanh\xE3 a banca tem novidade. Eu digo isso todo dia, e um dia vai ser verdade."
+  - "Voltou! Vai levar o qu\xEA hoje?"
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Fechado! Volte amanh\xE3. De dia, de prefer\xEAncia."
+    - "Ih, j\xE1 guardei tudo. Volta amanh\xE3?"

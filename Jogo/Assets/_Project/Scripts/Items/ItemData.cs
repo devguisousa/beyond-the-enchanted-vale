@@ -13,11 +13,14 @@ namespace EnchantedVale.Items
         [SerializeField] Sprite icon;
         [SerializeField] ItemKind kind;
         [SerializeField, Min(1)] int maxStack = 99;
+        [Tooltip("Quanto a banca paga por um. Zero: ela não compra.")]
+        [SerializeField, Min(0)] int sellPrice;
 
         public string Id => id;
         public string DisplayName => displayName;
         public Sprite Icon => icon;
         public ItemKind Kind => kind;
         public int MaxStack => maxStack;
+        public int SellPrice => sellPrice;
     }
 }

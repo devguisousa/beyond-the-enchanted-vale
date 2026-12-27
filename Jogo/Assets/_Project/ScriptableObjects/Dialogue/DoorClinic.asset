@@ -16,12 +16,12 @@ MonoBehaviour:
   speakerName: "Cl\xEDnica"
   portrait: {fileID: 0}
   firstMeeting:
-  - "H\xE1 um bilhete na porta: \"Em visita. Se for urgente, grite. Marina.\""
+  - '"Fui atender. Se for urgente, grita que eu escuto. Marina."'
   nextMeetings:
-  - O bilhete continua na porta.
+  - "Ningu\xE9m."
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "Ningu\xE9m responde, mas h\xE1 uma respira\xE7\xE3o do outro lado da madeira."
+    - "\"\xC9 urgente?\", pergunta a Marina, l\xE1 de dentro. N\xE3o \xE9."

@@ -1,5 +1,6 @@
 using EnchantedVale.Farming;
 using EnchantedVale.Items;
+using EnchantedVale.Shop;
 using EnchantedVale.World;
 using NUnit.Framework;
 using UnityEngine;
@@ -57,6 +58,44 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(plot.IsMature);
             Assert.AreSame(crop, plot.TakeHarvest());
             Assert.IsTrue(plot.IsEmpty);
+        }
+
+        static ItemData ItemWithPrice(int price)
+        {
+            var item = ScriptableObject.CreateInstance<ItemData>();
+            typeof(ItemData).GetField("sellPrice", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(item, price);
+            return item;
+        }
+
+        [Test]
+        public void CompraSoAconteceSeTemMoedaEEspaco()
+        {
+            var seed = ItemWithPrice(0);
+            var bag = new Inventory(1);
+            var wallet = new Wallet();
+            wallet.Load(10);
+            var offer = new ShopOffer { item = seed, price = 4 };
+            Assert.AreEqual(TradeResult.Done, Trade.Buy(bag, wallet, offer, 2));
+            Assert.AreEqual(2, wallet.Coins);
+            Assert.AreEqual(TradeResult.NoCoins, Trade.Buy(bag, wallet, offer));
+            wallet.Load(100);
+            Assert.AreEqual(TradeResult.NoRoom, Trade.Buy(bag, wallet, new ShopOffer { item = ItemWithPrice(0), price = 1 }));
+            Assert.AreEqual(100, wallet.Coins, "sem espaço, não pode cobrar");
+            Assert.AreEqual(2, bag.CountOf(seed));
+        }
+
+        [Test]
+        public void VendaPagaSoOQueSaiu()
+        {
+            var carrot = ItemWithPrice(5);
+            var bag = new Inventory(3);
+            bag.Add(carrot, 3);
+            var wallet = new Wallet();
+            wallet.Load(0);
+            Assert.AreEqual(3, Trade.Sell(bag, wallet, carrot, 5));
+            Assert.AreEqual(15, wallet.Coins);
+            Assert.AreEqual(0, Trade.Sell(bag, wallet, carrot));
+            Assert.AreEqual(0, Trade.Sell(bag, wallet, ItemWithPrice(0)));
         }
 
         [Test]

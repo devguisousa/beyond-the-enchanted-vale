@@ -16,16 +16,16 @@ MonoBehaviour:
   speakerName: Thorne
   portrait: {fileID: 21300000, guid: d34caa85a79355f21b1d0eac2c9c0728, type: 3}
   firstMeeting:
-  - "Cuidado com a serragem. Ela entra em tudo, at\xE9 no p\xE3o."
-  - "Thorne. Fa\xE7o porta, janela e telhado. Soube que o seu tem quatro buracos."
-  - Quando tiver madeira, me procure. Casa vazia apodrece depressa. Casa com medo,
-    mais ainda.
+  - "Opa, espera, n\xE3o encosta a\xED que t\xE1 solto."
+  - "Pronto. Thorne, eu que mexo com madeira por aqui. Voc\xEA \xE9 da casa velha,
+    n\xE9? Vi o telhado outro dia. T\xE1 feio."
+  - "Arruma umas t\xE1buas que eu te mostro como faz. N\xE3o \xE9 dif\xEDcil, s\xF3
+    d\xE1 trabalho."
   nextMeetings:
-  - "Me\xE7a duas vezes, corte uma, reclame quantas quiser."
+  - E aquele telhado?
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "J\xE1 guardei o serrote. Depois das oito, n\xE3o abro nem para madeira de
-      gra\xE7a."
+    - "T\xF4 guardando as ferramentas. Se precisar, s\xF3 amanh\xE3."

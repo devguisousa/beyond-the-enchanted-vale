@@ -37,6 +37,9 @@ namespace EnchantedVale.NPCs
 
         public bool IsInside { get; private set; }
         public bool IsTravelling => path.Count > 0;
+        public bool IsTalking => talker.IsOpen;
+        /// <summary>Parado no lugar de trabalho, sem ninguém por perto.</summary>
+        public bool IsWorking => day != null && !IsInside && !IsTravelling && routine[block].works && route.WaitingAt == 0 && !NoticesPlayer;
 
         void Awake()
         {
@@ -48,7 +51,7 @@ namespace EnchantedVale.NPCs
         Vector2 ToPlayer => player.transform.position - transform.position;
 
         /// <summary>A caminho de algum lugar, só para se o jogador estiver bem na frente.</summary>
-        bool NoticesPlayer
+        public bool NoticesPlayer
         {
             get
             {

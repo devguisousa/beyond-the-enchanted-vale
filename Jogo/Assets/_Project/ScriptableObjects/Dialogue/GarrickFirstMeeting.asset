@@ -16,15 +16,16 @@ MonoBehaviour:
   speakerName: Garrick
   portrait: {fileID: 21300000, guid: 3f4abd4de25d394ce8753d3814c2ecfa, type: 3}
   firstMeeting:
-  - "Opa! Cara nova. {nome}, n\xE3o \xE9? A not\xEDcia chegou antes de voc\xEA."
-  - "Garrick, ferreiro. Se quebrar, eu conserto. Se n\xE3o quebrar, eu dou um jeito."
-  - "Panela, enxada, dobradi\xE7a. Tranca \xE9 o que mais sai. O pessoal daqui gosta
-    de porta bem fechada."
+  - "Opa. Voc\xEA \xE9 que \xE9 {nome}, n\xE9? J\xE1 me falaram."
+  - "Eu sou o Garrick, da ferraria. Enxada, panela furada, dobradi\xE7a, traz que
+    eu vejo."
+  - "Essa semana foi s\xF3 tranca. Fiz nove. Nem sei onde essa gente p\xF5e tanta
+    tranca."
   nextMeetings:
-  - "O forno est\xE1 quente. Volte quando tiver alguma coisa para eu bater."
+  - "Cuidado a\xED que t\xE1 quente. Precisando de alguma coisa, fala."
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Terminei por hoje. Agora \xE9 passar a tranca. Voc\xEA devia fazer o mesmo."
+    - "J\xE1 fechei. Amanh\xE3 cedo eu t\xF4 aqui."

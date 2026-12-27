@@ -16,12 +16,12 @@ MonoBehaviour:
   speakerName: Estalagem
   portrait: {fileID: 0}
   firstMeeting:
-  - "Pela janela, d\xE1 para ver oito mesas postas e nenhum h\xF3spede."
+  - "As mesas est\xE3o todas arrumadas. N\xE3o tem ningu\xE9m."
   nextMeetings:
-  - As oito mesas continuam postas.
+  - Continua vazia.
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "Uma estalagem trancada \xE0 noite, com todas as luzes acesas."
+    - Trancada, com as luzes todas acesas.

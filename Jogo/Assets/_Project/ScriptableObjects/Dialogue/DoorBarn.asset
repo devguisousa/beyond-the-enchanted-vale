@@ -16,12 +16,12 @@ MonoBehaviour:
   speakerName: Celeiro
   portrait: {fileID: 0}
   firstMeeting:
-  - "Tr\xEAs cadeados na porta. \xC9 muito cadeado para guardar feno."
+  - "Tr\xEAs cadeados. Para guardar feno."
   nextMeetings:
-  - "Os tr\xEAs cadeados continuam fechados."
+  - Fechado.
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "Os cadeados est\xE3o gelados. L\xE1 dentro, o feno faz barulho com o vento."
+    - "O vento mexe em alguma coisa l\xE1 dentro."

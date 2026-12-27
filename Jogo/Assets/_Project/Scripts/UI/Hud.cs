@@ -19,7 +19,7 @@ namespace EnchantedVale.UI
         readonly SlotView[] hotbar = new SlotView[PlayerInventory.HotbarSize];
         readonly SlotView[] bag = new SlotView[PlayerInventory.Capacity];
         VisualElement hintRow, window;
-        Label clock, hint, itemName;
+        Label clock, hint, itemName, coins;
         PlayerInventory inventory;
         int shownClock = -1;
         string shownHint;
@@ -36,6 +36,7 @@ namespace EnchantedVale.UI
             hintRow = root.Q("hint-row");
             window = root.Q("bag");
             itemName = root.Q<Label>("item-name");
+            coins = root.Q<Label>("coins");
             window.style.display = DisplayStyle.None;
             hintRow.style.visibility = Visibility.Hidden;
 
@@ -51,7 +52,9 @@ namespace EnchantedVale.UI
 
             inventory.Items.Changed += RefreshItems;
             inventory.SelectionChanged += RefreshItems;
+            inventory.Wallet.Changed += RefreshCoins;
             RefreshItems();
+            RefreshCoins();
         }
 
         void OnDestroy()
@@ -59,6 +62,7 @@ namespace EnchantedVale.UI
             if (inventory == null) return;
             inventory.Items.Changed -= RefreshItems;
             inventory.SelectionChanged -= RefreshItems;
+            inventory.Wallet.Changed -= RefreshCoins;
         }
 
         void Update()
@@ -80,6 +84,8 @@ namespace EnchantedVale.UI
                 hintRow.style.visibility = shownHint == null ? Visibility.Hidden : Visibility.Visible;
             }
         }
+
+        void RefreshCoins() => coins.text = inventory.Wallet.Coins.ToString();
 
         void ReadInput()
         {

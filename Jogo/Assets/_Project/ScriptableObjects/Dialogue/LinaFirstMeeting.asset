@@ -16,18 +16,18 @@ MonoBehaviour:
   speakerName: Lina
   portrait: {fileID: 21300000, guid: dde28b2fdd492d070a97d1d47e72a9f4, type: 3}
   firstMeeting:
-  - "{nome}! Voc\xEA demorou. Eu j\xE1 contei os buracos do telhado. S\xE3o quatro."
-  - "Escolhi a cama amarela. Quem chega primeiro escolhe. \xC9 a regra."
-  - "E tem umas pedras com desenhos perto da estrada! Voc\xEA me leva l\xE1? Se n\xE3o
-    levar, eu vou sozinha."
-  - "\xC9 brincadeira. Mais ou menos."
+  - "{nome}! At\xE9 que enfim! Eu j\xE1 olhei a casa inteira."
+  - "Tem buraco no telhado. Quatro! D\xE1 pra ver o c\xE9u deitada na cama, \xE9
+    muito legal."
+  - "A cama amarela \xE9 minha, t\xE1? J\xE1 botei minhas coisas."
+  - "E tem umas pedras com desenho l\xE1 perto da estrada. A gente vai l\xE1? Vamos
+    hoje? Sen\xE3o eu vou sozinha, hein!"
   nextMeetings:
-  - "Fiquei olhando a estrada pela janela. Passa gente grande, mas crian\xE7a nenhuma.
-    Estranho, n\xE9?"
+  - "Fiquei um temp\xE3o na janela. Passou um monte de gente, mas nenhuma crian\xE7a.
+    Ser\xE1 que t\xE1 todo mundo na escola?"
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "J\xE1 fechei a janela. Voc\xEA tamb\xE9m achou que a rua fica quieta demais
-      quando escurece?"
+    - "T\xE1 muito quieto l\xE1 fora, n\xE9? Deixa uma luz acesa?"

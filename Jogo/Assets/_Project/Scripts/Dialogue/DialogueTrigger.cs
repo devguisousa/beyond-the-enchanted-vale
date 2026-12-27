@@ -1,3 +1,4 @@
+using System;
 using EnchantedVale.Interaction;
 using EnchantedVale.Player;
 using UnityEngine;
@@ -14,6 +15,8 @@ namespace EnchantedVale.Dialogue
 
         public Vector2 Position => transform.position;
         public bool IsOpen { get; private set; }
+        /// <summary>A conversa acabou. O segundo valor diz se ela contou como encontro.</summary>
+        public event Action<PlayerController, bool> Finished;
 
         void Awake() => prompt.enabled = false;
 
@@ -31,6 +34,7 @@ namespace EnchantedVale.Dialogue
                 IsOpen = false;
                 if (isMeeting) player.Story.Add(dialogue.Id);
                 player.Unlock();
+                Finished?.Invoke(player, isMeeting);
             });
         }
     }

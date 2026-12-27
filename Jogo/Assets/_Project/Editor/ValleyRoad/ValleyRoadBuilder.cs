@@ -112,6 +112,7 @@ namespace EnchantedVale.EditorTools
         public static void Build()
         {
             layout = LoadLayout(LayoutPath);
+            texts = null; // relê Falas.txt a cada construção
             lit = AssetDatabase.LoadAssetAtPath<Material>(Materials + "Sprite-Lit-Default.mat");
             unlit = AssetDatabase.LoadAssetAtPath<Material>(Materials + "Sprite-Unlit-Default.mat");
 
@@ -121,9 +122,9 @@ namespace EnchantedVale.EditorTools
             BuildGround();
             BuildObjects("Environment");
             var hero = BuildHero();
-            BuildMorgana(hero);
             BuildCamera(hero.transform);
             var time = BuildTime(hero);
+            AddExpression(BuildMorgana(hero), "Morgana", hero, time);
             var fader = BuildHud(hero, time);
             var garden = BuildGarden(time);
             BuildPauseMenu(hero);

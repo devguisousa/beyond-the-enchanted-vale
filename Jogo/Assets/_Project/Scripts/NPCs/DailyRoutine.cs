@@ -13,6 +13,8 @@ namespace EnchantedVale.NPCs
         public PatrolStop[] stops;
         [Tooltip("O destino é uma porta: ele entra e some até o próximo horário.")]
         public bool indoors;
+        [Tooltip("Faz o seu gesto de trabalho enquanto espera no primeiro ponto.")]
+        public bool works;
     }
 
     /// <summary>Diz qual parte do dia vale em cada hora. Os horários ficam em ordem crescente.</summary>

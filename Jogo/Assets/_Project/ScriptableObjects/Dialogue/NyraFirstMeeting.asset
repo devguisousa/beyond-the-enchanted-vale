@@ -16,15 +16,15 @@ MonoBehaviour:
   speakerName: Nyra
   portrait: {fileID: 21300000, guid: b08f3858f97ff6819998b6f765cd6748, type: 3}
   firstMeeting:
-  - "Voc\xEA veio pela estrada? Sozinh{o|a}? E n\xE3o aconteceu nada?"
-  - "Nyra. Um dia eu passo daquele port\xE3o e s\xF3 volto quando quiser."
-  - "Minha av\xF3 finge que n\xE3o escuta quando eu falo isso."
+  - "Voc\xEA veio de fora mesmo? S\xE9rio? Como \xE9 l\xE1?"
+  - "Eu sou a Nyra. Nunca sa\xED daqui. Quer dizer, j\xE1 fui at\xE9 depois da ponte.
+    Duas vezes."
+  - "Na segunda, minha av\xF3 quase teve um tro\xE7o."
   nextMeetings:
-  - "J\xE1 contei os passos da pra\xE7a at\xE9 o port\xE3o. A mochila est\xE1 pronta.
-    S\xF3 falta eu."
+  - "Me conta mais de l\xE1. Qualquer coisa serve."
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "N\xE3o estou com medo. S\xF3 estou indo para casa r\xE1pido."
+    - "Eu n\xE3o t\xF4 com medo, n\xE3o. S\xF3 t\xE1 frio."

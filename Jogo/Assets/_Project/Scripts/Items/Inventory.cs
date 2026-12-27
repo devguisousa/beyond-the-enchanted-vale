@@ -57,6 +57,21 @@ namespace EnchantedVale.Items
             return left;
         }
 
+        /// <summary>Tira de várias pilhas, se preciso. Sem o suficiente, não tira nada.</summary>
+        public bool Remove(ItemData item, int count)
+        {
+            if (CountOf(item) < count) return false;
+            for (int i = slots.Length - 1; i >= 0 && count > 0; i--)
+            {
+                if (slots[i].IsEmpty || slots[i].Item != item) continue;
+                int taken = Math.Min(count, slots[i].Count);
+                slots[i] = slots[i].Count == taken ? default : new ItemStack(item, slots[i].Count - taken);
+                count -= taken;
+            }
+            Changed?.Invoke();
+            return true;
+        }
+
         public bool RemoveAt(int index, int count = 1)
         {
             var s = slots[index];

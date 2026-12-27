@@ -46,8 +46,8 @@ namespace EnchantedVale.EditorTools
         {
             var catalog = LoadOrCreate<GameCatalog>(Root + "/ScriptableObjects/GameCatalog.asset");
             var data = new SerializedObject(catalog);
-            SetArray(data.FindProperty("items"), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem());
-            SetArray(data.FindProperty("crops"), Carrots(), Kales());
+            SetArray(data.FindProperty("items"), AllItems());
+            SetArray(data.FindProperty("crops"), AllCrops());
             SetArray(data.FindProperty("appearances"), Appearance("man", "Homem", false, "homem", "heroi", "HeroSprites"), Appearance("woman", "Mulher", true, "mulher", "heroina", "HeroineSprites"));
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(catalog);

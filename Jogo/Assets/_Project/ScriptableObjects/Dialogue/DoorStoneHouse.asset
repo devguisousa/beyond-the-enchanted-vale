@@ -16,12 +16,12 @@ MonoBehaviour:
   speakerName: Porta
   portrait: {fileID: 0}
   firstMeeting:
-  - "Quatro nomes entalhados no batente. O \xFAltimo foi lixado h\xE1 pouco tempo."
+  - Tem quatro nomes entalhados no batente. Um deles foi lixado.
   nextMeetings:
-  - "Ningu\xE9m atende."
+  - "Ningu\xE9m atende. Parece vazia."
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "\"Volte de manh\xE3\", diz uma voz, bem baixo. \"Por favor.\""
+    - "Parece vazia. A ma\xE7aneta est\xE1 quente."

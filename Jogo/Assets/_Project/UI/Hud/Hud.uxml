@@ -2,6 +2,31 @@
     <Style src="Hud.uss" />
     <ui:VisualElement name="screen" picking-mode="Ignore">
         <ui:Label name="clock" picking-mode="Ignore" />
+        <ui:VisualElement name="purse" picking-mode="Ignore">
+            <ui:VisualElement class="coin" picking-mode="Ignore" />
+            <ui:Label name="coins" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="shop">
+            <ui:VisualElement name="shop-top">
+                <ui:Label name="shop-title" />
+                <ui:VisualElement class="coin" />
+                <ui:Label name="shop-coins" />
+            </ui:VisualElement>
+            <ui:VisualElement name="shop-columns">
+                <ui:VisualElement class="shop-column">
+                    <ui:Label text="Comprar" class="shop-heading" />
+                    <ui:VisualElement name="shop-buy" />
+                </ui:VisualElement>
+                <ui:VisualElement class="shop-column">
+                    <ui:Label text="Vender" class="shop-heading" />
+                    <ui:VisualElement name="shop-sell" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="shop-bottom">
+                <ui:Label name="shop-message" />
+                <ui:Button name="shop-close" text="Sair" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="bag">
             <ui:Label name="bag-title" text="Inventário" />
             <ui:VisualElement name="bag-grid" />

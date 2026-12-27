@@ -16,16 +16,16 @@ MonoBehaviour:
   speakerName: Vessa
   portrait: {fileID: 21300000, guid: c9c4e329a6f0fee48a9dafd1f4b9cb14, type: 3}
   firstMeeting:
-  - "At\xE9 que enfim, algu\xE9m que tamb\xE9m n\xE3o \xE9 daqui. D\xE1 para ver
-    pelo sapato."
-  - Vessa. Cheguei faz uma semana, para ficar dois dias.
-  - "O lugar \xE9 lindo, e a comida \xE9 boa. S\xF3 n\xE3o entendo por que sou a
-    \xFAnica h\xF3spede."
+  - "Voc\xEA tamb\xE9m n\xE3o \xE9 daqui, n\xE9? Ai, que bom."
+  - "Eu sou a Vessa. Ia ficar dois dias, j\xE1 faz uma semana. A comida \xE9 muito
+    boa, n\xE3o me julga."
+  - "S\xF3 acho esquisito a estalagem ser enorme e s\xF3 ter eu. Mas o pessoal \xE9
+    um amor."
   nextMeetings:
-  - "Perguntei a tr\xEAs pessoas o nome do vilarejo. Ganhei tr\xEAs sorrisos."
+  - "Voc\xEA sabe como chama esse lugar? Eu perguntei e ficaram me enrolando."
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Olhe isso. Mal escureceu, e n\xE3o h\xE1 mais ningu\xE9m na rua. S\xF3 n\xF3s."
+    - "U\xE9, cad\xEA todo mundo? Agora h\xE1 pouco a pra\xE7a tava cheia."

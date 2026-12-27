@@ -16,13 +16,13 @@ MonoBehaviour:
   speakerName: Porta
   portrait: {fileID: 0}
   firstMeeting:
-  - "Voc\xEA bate. \"Estamos jantando!\""
-  - "N\xE3o \xE9 hora do jantar."
+  - "\"A gente t\xE1 jantando!\""
+  - "Que horas s\xE3o?"
   nextMeetings:
-  - '"Ainda estamos jantando!"'
+  - "\"Ainda t\xE1 jantando!\""
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "Voc\xEA bate. Do outro lado, algu\xE9m apaga a luz."
+    - "Sil\xEAncio. Agora, sim, devia ser hora do jantar."

@@ -4,6 +4,7 @@ using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.Saving;
+using EnchantedVale.Shop;
 using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEditor;
@@ -32,6 +33,7 @@ namespace EnchantedVale.EditorTools
             document.panelSettings = GamePanel();
             document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(Root + "/UI/Hud/Hud.uxml");
             SetReferences(go.AddComponent<Hud>(), ("player", hero), ("interactor", hero.GetComponent<PlayerInteractor>()), ("time", time));
+            go.AddComponent<ShopWindow>();
             return go.AddComponent<ScreenFader>();
         }
 
@@ -51,7 +53,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(garden, ("time", time));
             var data = new SerializedObject(garden);
             SetArray(data.FindProperty("plots"), plots);
-            SetArray(data.FindProperty("crops"), Carrots(), Kales());
+            SetArray(data.FindProperty("crops"), AllCrops());
             data.ApplyModifiedPropertiesWithoutUndo();
             return garden;
         }
@@ -82,7 +84,7 @@ namespace EnchantedVale.EditorTools
         }
 
         // ------------------------------------------------------------ dados
-        static ItemData Item(string id, string displayName, string icon, ItemKind kind, int maxStack = 99)
+        static ItemData Item(string id, string displayName, string icon, ItemKind kind, int maxStack = 99, int sellPrice = 0)
         {
             var item = LoadOrCreate<ItemData>($"{Root}/ScriptableObjects/Items/{id}.asset");
             var data = new SerializedObject(item);
@@ -91,6 +93,7 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("icon").objectReferenceValue = ArtImporter.ImportSingle($"{FarmingArt}/icone_{icon}.png");
             data.FindProperty("kind").enumValueIndex = (int)kind;
             data.FindProperty("maxStack").intValue = maxStack;
+            data.FindProperty("sellPrice").intValue = sellPrice;
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(item);
             return item;
@@ -99,20 +102,49 @@ namespace EnchantedVale.EditorTools
         static ItemData WateringCan() => Item("watering_can", "Regador", "regador", ItemKind.WateringCan, 1);
         static ItemData CarrotSeeds() => Item("carrot_seeds", "Sementes de cenoura", "sementes_cenoura", ItemKind.Seed);
         static ItemData KaleSeeds() => Item("kale_seeds", "Sementes de couve", "sementes_couve", ItemKind.Seed);
+        static ItemData TomatoSeeds() => Item("tomato_seeds", "Sementes de tomate", "sementes_tomate", ItemKind.Seed);
+        static ItemData PumpkinSeeds() => Item("pumpkin_seeds", "Sementes de abóbora", "sementes_abobora", ItemKind.Seed);
 
-        static ItemData CarrotItem() => Item("carrot", "Cenoura", "cenoura", ItemKind.Material);
-        static ItemData KaleItem() => Item("kale", "Couve", "couve", ItemKind.Material);
-        static CropData Carrots() => Crop("cenoura", "Carrot", 3);
-        static CropData Kales() => Crop("couve", "Kale", 4);
+        static ItemData CarrotItem() => Item("carrot", "Cenoura", "cenoura", ItemKind.Material, sellPrice: 5);
+        static ItemData KaleItem() => Item("kale", "Couve", "couve", ItemKind.Material, sellPrice: 8);
+        static ItemData TomatoItem() => Item("tomato", "Tomate", "tomate", ItemKind.Material, sellPrice: 12);
+        static ItemData PumpkinItem() => Item("pumpkin", "Abóbora", "abobora", ItemKind.Material, sellPrice: 22);
 
-        static CropData Crop(string art, string file, int days)
+        static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem() };
+
+        static Object[] AllCrops() => new Object[]
+        {
+            Crop("cenoura", "Carrot", CarrotSeeds(), CarrotItem(), 3, 1), Crop("couve", "Kale", KaleSeeds(), KaleItem(), 4, 1),
+            Crop("tomate", "Tomato", TomatoSeeds(), TomatoItem(), 5, 0), Crop("abobora", "Pumpkin", PumpkinSeeds(), PumpkinItem(), 7, 0),
+        };
+
+        static ShopData CeciliaShop()
+        {
+            var shop = LoadOrCreate<ShopData>(Root + "/ScriptableObjects/Shops/Cecilia.asset");
+            var data = new SerializedObject(shop);
+            data.FindProperty("displayName").stringValue = "Banca da Cecília";
+            var offers = new (ItemData item, int price)[] { (CarrotSeeds(), 4), (KaleSeeds(), 6), (TomatoSeeds(), 9), (PumpkinSeeds(), 15) };
+            var list = data.FindProperty("offers");
+            list.arraySize = offers.Length;
+            for (int i = 0; i < offers.Length; i++)
+            {
+                list.GetArrayElementAtIndex(i).FindPropertyRelative("item").objectReferenceValue = offers[i].item;
+                list.GetArrayElementAtIndex(i).FindPropertyRelative("price").intValue = offers[i].price;
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(shop);
+            return shop;
+        }
+
+        static CropData Crop(string art, string file, ItemData seed, ItemData harvest, int days, int seedsReturned)
         {
             var crop = LoadOrCreate<CropData>($"{Root}/ScriptableObjects/Crops/{file}.asset");
             var data = new SerializedObject(crop);
             data.FindProperty("id").stringValue = file.ToLowerInvariant();
-            data.FindProperty("seed").objectReferenceValue = art == "cenoura" ? CarrotSeeds() : KaleSeeds();
-            data.FindProperty("harvest").objectReferenceValue = art == "cenoura" ? CarrotItem() : KaleItem();
+            data.FindProperty("seed").objectReferenceValue = seed;
+            data.FindProperty("harvest").objectReferenceValue = harvest;
             data.FindProperty("daysToGrow").intValue = days;
+            data.FindProperty("seedsReturned").intValue = seedsReturned;
             SetArray(data.FindProperty("stages"), ArtImporter.ImportSheet($"{FarmingArt}/planta_{art}.png", 16, new Vector2(0.5f, 0f)).ToArray<Object>());
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(crop);

@@ -16,13 +16,13 @@ MonoBehaviour:
   speakerName: "Po\xE7o"
   portrait: {fileID: 0}
   firstMeeting:
-  - "A \xE1gua \xE9 limpa e gelada. Algu\xE9m deixou flores na borda."
-  - "H\xE1 nomes riscados na pedra. Alguns foram raspados com cuidado."
+  - "\xC1gua limpa e bem gelada."
+  - Riscaram uns nomes na pedra. Alguns foram raspados depois.
   nextMeetings:
-  - "A \xE1gua \xE9 limpa e gelada. As flores s\xE3o de hoje."
+  - "D\xE1 vontade de jogar uma moeda."
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "N\xE3o d\xE1 para ver a \xE1gua. D\xE1 para ouvir."
+    - "Est\xE1 escuro l\xE1 embaixo. D\xE1 para ouvir a \xE1gua."

@@ -16,12 +16,12 @@ MonoBehaviour:
   speakerName: Porta
   portrait: {fileID: 0}
   firstMeeting:
-  - "Voc\xEA bate. No andar de cima, uma cortina se fecha devagar."
+  - "Voc\xEA bate. Algu\xE9m mexe na cortina l\xE1 em cima."
   nextMeetings:
-  - "Ningu\xE9m atende."
+  - Nada.
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "Voc\xEA bate. Algu\xE9m arrasta um m\xF3vel para perto da porta."
+    - "Voc\xEA bate. Arrastam um m\xF3vel l\xE1 dentro."

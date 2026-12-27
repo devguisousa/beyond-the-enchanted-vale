@@ -14,6 +14,7 @@ namespace EnchantedVale.Items
         [SerializeField] StartingItem[] startingItems;
 
         public Inventory Items { get; } = new(Capacity);
+        public Wallet Wallet { get; } = new();
         public int SelectedIndex { get; private set; }
         public ItemStack Selected => Items[SelectedIndex];
         public event Action SelectionChanged;

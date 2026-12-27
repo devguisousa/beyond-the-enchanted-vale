@@ -7,10 +7,12 @@ using EnchantedVale.Core;
 using EnchantedVale.Dialogue;
 using EnchantedVale.Farming;
 using EnchantedVale.Interaction;
+using EnchantedVale.Items;
 using EnchantedVale.NPCs;
 using EnchantedVale.Menu;
 using EnchantedVale.Player;
 using EnchantedVale.Saving;
+using EnchantedVale.Shop;
 using EnchantedVale.Settings;
 using EnchantedVale.UI;
 using EnchantedVale.World;
@@ -118,7 +120,7 @@ namespace EnchantedVale.Tests
             yield return Place(36.7f, 20.4f);
             yield return Tap(Key.E);
             Assert.IsTrue(box.IsOpen);
-            StringAssert.StartsWith("À esquerda", box.Session.Line);
+            StringAssert.StartsWith("Para a esquerda", box.Session.Line);
         }
 
         [UnityTest]
@@ -182,8 +184,67 @@ namespace EnchantedVale.Tests
             var box = UnityEngine.Object.FindFirstObjectByType<DialogueBox>();
             Assert.IsTrue(box.IsOpen);
             StringAssert.DoesNotContain("{", box.Session.Line);
-            for (int i = 0; i < 20 && !player.CanAct; i++) yield return Tap(Key.E);
+            yield return FinishTalking();
             Assert.IsTrue(player.CanAct);
+        }
+
+        /// <summary>Vai até o fim da conversa e fecha a banca, se ela abrir.</summary>
+        IEnumerator FinishTalking()
+        {
+            var shop = UnityEngine.Object.FindFirstObjectByType<ShopWindow>();
+            for (int i = 0; i < 20 && !player.CanAct && !shop.IsOpen; i++) yield return Tap(Key.E);
+            if (shop.IsOpen) yield return Tap(Key.Tab);
+        }
+
+        [UnityTest]
+        public IEnumerator CeciliaCompraEVende()
+        {
+            yield return SetHour(10f);
+            var cecilia = GameObject.Find("Cecilia").transform;
+            yield return Place(cecilia.position.x - 0.9f, MapHeight - cecilia.position.y);
+            yield return Face(Key.D);
+            yield return Tap(Key.E);
+            var shop = UnityEngine.Object.FindFirstObjectByType<ShopWindow>();
+            for (int i = 0; i < 20 && !shop.IsOpen; i++) yield return Tap(Key.E);
+            Assert.IsTrue(shop.IsOpen, "a banca deveria abrir depois da conversa");
+            Assert.IsFalse(player.CanAct);
+
+            var bag = player.Inventory;
+            int seeds = Count("carrot_seeds");
+            Press(shop, "buy-carrot_seeds");
+            yield return null;
+            Assert.AreEqual(seeds + 1, Count("carrot_seeds"));
+            Assert.AreEqual(Wallet.StartingCoins - 4, bag.Wallet.Coins);
+            Press(shop, "buy-pumpkin_seeds");
+            Press(shop, "buy-pumpkin_seeds");
+            Assert.AreEqual(1, Count("pumpkin_seeds"), "a segunda não cabe no bolso");
+            Press(shop, "shop-close");
+            yield return null;
+            Assert.IsTrue(player.CanAct);
+
+            int Count(string id) => Enumerable.Range(0, bag.Items.Capacity).Where(i => !bag.Items[i].IsEmpty && bag.Items[i].Item.Id == id).Sum(i => bag.Items[i].Count);
+        }
+
+        [UnityTest]
+        public IEnumerator MoradorTrabalhaEReage()
+        {
+            yield return SetHour(10f);
+            var garrick = GameObject.Find("Garrick");
+            var image = garrick.GetComponent<SpriteRenderer>();
+            yield return PlaceInVillage(42f, 48f);
+            float limit = Time.time + 4f;
+            while (!image.sprite.name.Contains("gestos") && Time.time < limit) yield return null;
+            StringAssert.Contains("gestos", image.sprite.name, "deveria estar martelando");
+
+            var expression = garrick.GetComponent<NpcExpression>();
+            yield return Place(garrick.transform.position.x - 1.2f, MapHeight - garrick.transform.position.y + 0.3f);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(expression.IsShowingBubble, "deveria notar o herói");
+            Assert.IsTrue(expression.IsReacting);
+            yield return new WaitForSeconds(1.2f);
+            Assert.IsFalse(expression.IsReacting);
+            StringAssert.DoesNotContain("gestos", image.sprite.name, "com alguém por perto, para e olha");
         }
 
         IEnumerator SetHour(float hour)
@@ -408,7 +469,7 @@ namespace EnchantedVale.Tests
             // na segunda vez, a fala é outra
             yield return Tap(Key.E);
             Assert.IsTrue(box.IsOpen);
-            StringAssert.StartsWith("De novo?", box.Session.Line);
+            StringAssert.StartsWith("O telhado.", box.Session.Line);
         }
 
         [UnityTest]
@@ -776,6 +837,12 @@ namespace EnchantedVale.Tests
             yield return SetHour(10f);
             yield return PlaceInVillage(42f, 38.6f);
             yield return Shot(folder, "vila_manha");
+            foreach (var (place, x, y) in new[] { ("gesto_ferraria", 56.6f, 38.2f), ("gesto_oficina", 10.6f, 38.2f), ("gesto_campo", 70.4f, 45.6f), ("gesto_praca", 42f, 42.6f), ("gesto_biblioteca", 42f, 32.2f), ("balanco", 36f, 44.6f), ("varal", 11f, 47f) })
+            {
+                yield return PlaceInVillage(x, y);
+                yield return new WaitForSeconds(1.2f);
+                yield return Shot(folder, "vila_" + place);
+            }
             foreach (var who in new[] { "Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose", "Marina", "Orvell", "Davi", "Vessa", "Maelis", "Edith", "Sebastiao", "Rowan", "Livia", "Nyra", "Caio" })
             {
                 var villager = GameObject.Find(who).transform;
@@ -784,7 +851,16 @@ namespace EnchantedVale.Tests
                 yield return Tap(Key.E);
                 yield return Tap(Key.E);
                 yield return Shot(folder, "vila_" + who.ToLowerInvariant());
-                for (int i = 0; i < 20 && !player.CanAct; i++) yield return Tap(Key.E);
+                if (who == "Cecilia")
+                {
+                    var shop = UnityEngine.Object.FindFirstObjectByType<ShopWindow>();
+                    for (int i = 0; i < 20 && !shop.IsOpen; i++) yield return Tap(Key.E);
+                    var carrot = Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "carrot");
+                    player.Inventory.Items.Add(carrot, 6);
+                    Press(shop, "buy-carrot_seeds");
+                    yield return Shot(folder, "loja");
+                }
+                yield return FinishTalking();
             }
             yield return Tap(Key.Escape);
             yield return Shot(folder, "pausa");
