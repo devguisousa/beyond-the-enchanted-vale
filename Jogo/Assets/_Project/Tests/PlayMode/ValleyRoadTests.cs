@@ -188,7 +188,11 @@ namespace EnchantedVale.Tests
         void HoldItem(string id)
         {
             var bag = player.Inventory;
-            bag.Select(Enumerable.Range(0, bag.Items.Capacity).First(i => !bag.Items[i].IsEmpty && bag.Items[i].Item.Id == id));
+            int from = Enumerable.Range(0, bag.Items.Capacity).First(i => !bag.Items[i].IsEmpty && bag.Items[i].Item.Id == id);
+            // o que está fora da barra rápida troca de lugar com o último espaço dela
+            int slot = from < PlayerInventory.HotbarSize ? from : PlayerInventory.HotbarSize - 1;
+            bag.Items.Move(from, slot);
+            bag.Select(slot);
         }
 
         /// <summary>Leva o herói para perto de uma criatura, já olhando para ela.</summary>
@@ -289,7 +293,7 @@ namespace EnchantedVale.Tests
             HoldItem("old_sword");
             var combat = player.GetComponent<HeroCombat>();
             for (int i = 0; i < 40; i++) yield return Tap(Key.J);
-            yield return new WaitForSeconds(1.2f);
+            yield return new WaitForSeconds(2f);
             Assert.IsFalse(combat.IsSwinging, "a sequência termina no terceiro golpe");
             Assert.IsTrue(player.CanAct);
         }
@@ -307,8 +311,8 @@ namespace EnchantedVale.Tests
             yield return Tap(Key.R);
             Assert.IsTrue(combat.IsSwinging);
             Assert.IsTrue(combat.IsSafe, "durante o especial, nada acerta o herói");
-            yield return new WaitForSeconds(1.2f);
-            Assert.IsTrue(slime.IsDead, "o giro alcança em volta");
+            yield return new WaitForSeconds(2.6f);
+            Assert.IsTrue(slime.IsDead, "a queda alcança em volta");
             Assert.IsFalse(combat.Special.IsFull);
             Assert.IsTrue(player.CanAct);
         }
@@ -401,6 +405,94 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(day + 1, clock.Day);
             Assert.Less(player.transform.position.x, 130f, "deveria acordar em casa");
             Assert.AreEqual(Vitals.MaxHealth, combat.Vitals.Health);
+        }
+
+        [UnityTest]
+        public IEnumerator CadaArmaTemGolpeEEspecial()
+        {
+            yield return EnterRuin();
+            var combat = player.GetComponent<HeroCombat>();
+            foreach (var id in new[] { "old_sword", "twin_daggers", "hunting_spear", "war_hammer", "yew_bow", "iron_crossbow", "throwing_knives" })
+            {
+                HoldItem(id);
+                var troll = (Brute)Enemy.Alive.First(e => e is Brute b && !b.IsDisguised);
+                foreach (bool special in new[] { false, true })
+                {
+                    combat.Vitals.Restore();
+                    yield return Approach(troll, 1.5f);
+                    float health = troll.Health;
+                    if (special) combat.Special.Add(SpecialGauge.Max);
+                    yield return Tap(special ? Key.R : Key.J);
+                    Assert.IsTrue(combat.IsSwinging, id);
+                    float limit = Time.time + 4f;
+                    while ((combat.IsSwinging || troll.Health >= health) && Time.time < limit) yield return null;
+                    Assert.Less(troll.Health, health, id + (special ? ": o especial deveria acertar" : ": o golpe deveria acertar"));
+                    Assert.IsFalse(combat.IsSwinging, id);
+                    if (!troll.IsDead) continue;
+                    // sai e volta, para a criatura se refazer
+                    yield return EnterCave();
+                    yield return EnterRuin();
+                    Assert.IsFalse(troll.IsDead, "sair da gruta traz as criaturas de volta");
+                }
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator FraquezaEResistenciaMudamODano()
+        {
+            yield return EnterRuin();
+            var ghost = Enemy.Alive.First(e => e is Ghost);
+            float health = ghost.Health;
+            ghost.TakeHit(10f, Vector2.zero, DamageKind.Physical);
+            float physical = health - ghost.Health;
+            Assert.Less(physical, 10f, "a lâmina quase não pega no fantasma");
+            Assert.IsNotNull(GameObject.Find("Affinity Mark"), "um sinal avisa da resistência");
+            health = ghost.Health;
+            ghost.TakeHit(10f, Vector2.zero, DamageKind.Magic);
+            Assert.Greater(health - ghost.Health, 10f, "a magia machuca mais");
+        }
+
+        [UnityTest]
+        public IEnumerator CriaturaVoltaComOTempo()
+        {
+            yield return EnterCave();
+            var slime = Enemy.Alive.First(e => e is Slime);
+            slime.TakeHit(999f, Vector2.zero);
+            Assert.IsTrue(slime.IsDead);
+            var home = (Vector2)slime.transform.position;
+            float speed = Time.timeScale;
+            Time.timeScale = 20f;
+            yield return new WaitForSeconds(Enemy.ReturnSeconds + 5f);
+            Time.timeScale = speed;
+            // de perto, ela não aparece do nada; de longe, sim
+            if (Vector2.Distance(player.transform.position, home) < Enemy.ReturnDistance) Assert.IsTrue(slime.IsDead);
+            player.Teleport(home + Vector2.left * (Enemy.ReturnDistance + 4f));
+            yield return null;
+            yield return null;
+            Assert.IsFalse(slime.IsDead);
+        }
+
+        [UnityTest]
+        public IEnumerator ComerTemGestoECura()
+        {
+            var combat = player.GetComponent<HeroCombat>();
+            var carrot = Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "carrot");
+            player.Inventory.Items.Add(carrot, 2);
+            HoldItem("carrot");
+            combat.Vitals.Hurt(50f);
+            yield return Tap(Key.F);
+            Assert.IsTrue(combat.IsEating);
+            Assert.IsNotNull(GameObject.Find("Food"));
+            combat.TakeHit(5f, (Vector2)player.transform.position + Vector2.up, heavy: false);
+            Assert.IsFalse(combat.IsEating, "apanhar interrompe");
+            Assert.AreEqual(2, player.Inventory.Items.CountOf(carrot), "e a comida não se perde");
+            yield return new WaitForSeconds(1f);
+            float health = combat.Vitals.Health;
+            yield return Tap(Key.F);
+            yield return new WaitForSeconds(1.5f);
+            Assert.Greater(combat.Vitals.Health, health);
+            Assert.AreEqual(1, player.Inventory.Items.CountOf(carrot));
+            Assert.IsTrue(player.CanAct);
         }
 
         [UnityTest]
@@ -587,7 +679,7 @@ namespace EnchantedVale.Tests
             var bag = player.Inventory;
             var tomato = Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "tomato");
             bag.Items.Add(tomato, 2);
-            bag.Select(Enumerable.Range(0, bag.Items.Capacity).First(i => !bag.Items[i].IsEmpty && bag.Items[i].Item == tomato));
+            HoldItem("tomato");
             yield return Place(garrick.position.x - 0.9f, MapHeight - garrick.position.y);
             yield return Face(Key.D);
             var hint = player.GetComponent<PlayerInteractor>();
@@ -1351,10 +1443,62 @@ namespace EnchantedVale.Tests
             player.Teleport(new Vector2(270f + 640f / 32f, (928f - 600f) / 32f), Vector2.down);
             yield return new WaitForFixedUpdate();
             yield return Tap(Key.R);
-            yield return new WaitForSeconds(0.38f);
+            yield return new WaitForSeconds(0.9f);
             yield return Shot(folder, "especial_espada");
-            yield return new WaitForSeconds(1f);
+            yield return new WaitForSeconds(2f);
             fighter.Vitals.Restore();
+            foreach (var (item, key, waits) in new[]
+            {
+                ("old_sword", Key.R, new[] { 0.45f, 0.35f, 0.42f, 0.18f, 0.25f }), ("twin_daggers", Key.J, new[] { 0.12f }), ("hunting_spear", Key.J, new[] { 0.24f }), ("war_hammer", Key.J, new[] { 0.3f, 0.28f }),
+                ("war_hammer", Key.R, new[] { 0.95f }), ("yew_bow", Key.J, new[] { 0.32f, 0.2f }), ("iron_crossbow", Key.J, new[] { 0.32f }), ("throwing_knives", Key.R, new[] { 0.4f }),
+                ("ember_grimoire", Key.R, new[] { 0.75f }), ("tide_grimoire", Key.Q, new[] { 0.95f }),
+            })
+            {
+                HoldItem(item);
+                fighter.Vitals.Restore();
+                fighter.Special.Add(SpecialGauge.Max);
+                player.Teleport(new Vector2(270f + 640f / 32f, (928f - 600f) / 32f), Vector2.right);
+                yield return new WaitForFixedUpdate();
+                yield return Tap(key);
+                for (int i = 0; i < waits.Length; i++)
+                {
+                    yield return new WaitForSeconds(waits[i]);
+                    yield return Shot(folder, $"arma_{item}_{key}_{i}");
+                }
+                yield return new WaitForSeconds(1.8f);
+            }
+            foreach (var book in new[] { "old_staff", "ember_grimoire", "tide_grimoire" })
+            {
+                HoldItem(book);
+                fighter.Vitals.Restore();
+                player.Teleport(new Vector2(270f + 640f / 32f, (928f - 600f) / 32f), Vector2.right);
+                yield return new WaitForFixedUpdate();
+                Hold(Key.J);
+                yield return new WaitForSeconds(0.5f);
+                yield return Shot(folder, "carga_" + book + "_0");
+                yield return new WaitForSeconds(0.45f);
+                yield return Shot(folder, "carga_" + book + "_1");
+                Hold();
+                yield return new WaitForSeconds(0.6f);
+            }
+            yield return EnterCave();
+            fighter.Vitals.Restore();
+            fighter.Vitals.Hurt(50f);
+            player.Inventory.Items.Add(Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "pumpkin"), 1);
+            HoldItem("pumpkin");
+            yield return Tap(Key.F);
+            yield return new WaitForSeconds(0.4f);
+            yield return Shot(folder, "comendo");
+            yield return new WaitForSeconds(1.2f);
+            fighter.TakeHit(500f, (Vector2)player.transform.position + Vector2.up, heavy: false);
+            yield return new WaitForSeconds(0.5f);
+            yield return Shot(folder, "derrota_0");
+            yield return new WaitForSeconds(1f);
+            yield return Shot(folder, "derrota_1");
+            yield return WaitUntilFree();
+            yield return SetHour(10f);
+            yield return PlaceInVillage(33f, 15f);
+            yield return Shot(folder, "pesca");
             yield return SetHour(17.2f);
             yield return PlaceInVillage(42f, 41.6f);
             yield return Shot(folder, "vila_entardecer");

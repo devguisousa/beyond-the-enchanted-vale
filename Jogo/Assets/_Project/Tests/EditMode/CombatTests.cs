@@ -1,4 +1,5 @@
 using EnchantedVale.Combat;
+using EnchantedVale.Items;
 using EnchantedVale.Saving;
 using NUnit.Framework;
 
@@ -50,5 +51,26 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(20f, Guard.DamageAfter(GuardResult.Broken, 20f));
             Assert.Greater(Guard.StunSeconds(GuardResult.Impact), Guard.StunSeconds(GuardResult.Precise));
         }
+
+        [Test]
+        public void MovimentosDasArmasCabemNaFolha()
+        {
+            foreach (WeaponStyle style in System.Enum.GetValues(typeof(WeaponStyle)))
+                foreach (var move in WeaponMove.Of(style))
+                {
+                    Assert.AreEqual(WeaponMove.Frames, move.Rhythm.Length, style.ToString());
+                    float total = 0f;
+                    for (int i = 0; i < WeaponMove.Frames; i++) total += move.SecondsOf(i, 0.5f);
+                    Assert.AreEqual(0.5f, total, 0.001f, "o ritmo só divide o tempo, não muda o total");
+                    foreach (int hit in move.Hits) Assert.That(hit, Is.InRange(1, WeaponMove.Frames - 1));
+                }
+        }
+
+        [TestCase(1f, 0f, 0)]
+        [TestCase(0f, -1f, 4)]
+        [TestCase(-1f, 0f, 8)]
+        [TestCase(0f, 1f, 12)]
+        [TestCase(1f, 0.05f, 0)]
+        public void ProjetilApontaParaOndeVoa(float x, float y, int expected) => Assert.AreEqual(expected, Projectile.PartFor(new UnityEngine.Vector2(x, y), 16));
     }
 }
