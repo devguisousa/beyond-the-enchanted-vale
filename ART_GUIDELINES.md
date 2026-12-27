@@ -82,4 +82,4 @@ Ainda não definidos.
 - Aprovados: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.
 - Aprovados: Lina (`lina.py`) e interior da casa (`interior.py`).
 - Em uso, sem ressalvas até agora: protagonista mulher (`heroina.py`).
-- Aguardando aprovação: construções e objetos do vilarejo (`vila.py`) e moradores (`moradores.py`). A Lina mede 40 px com o contorno.
+- Aguardando aprovação: construções e objetos do vilarejo (`vila.py` e `vila_casas.py`) e moradores (`moradores.py`). A Lina mede 40 px com o contorno.

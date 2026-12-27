@@ -115,8 +115,8 @@ Só personagens adultos elegíveis podem ter romance.
 - Visual da protagonista: cabelo ruivo comprido, casaco vinho e cachecol verde-azulado.
 - Falas da Lina e textos da foto do pai e dos desenhos.
 - Interior da casa na mesma cena do vale, em uma área separada. Regiões grandes continuam previstas em cenas próprias.
-- Vilarejo: disposição, seis construções (biblioteca, loja, ferraria, clínica e duas moradias), visual e falas de Garrick, Cecília e Dalva, textos das portas, do poço e da placa.
-- Pistas discretas no vilarejo alegre: portas bem trancadas, nomes raspados no poço, nome do lugar coberto na placa.
+- Vilarejo: disposição, 17 construções de formatos variados, visual e falas de Garrick, Cecília, Dalva, Thorne, Bento, Eleanor e Ambrose, e textos das portas, placas e objetos.
+- Pistas discretas no vilarejo alegre: portas bem trancadas, nomes raspados no poço, nome do lugar coberto na placa, balanço sem uso, vestido pequeno no varal, aviso para fechar as janelas depois das oito.
 - Vilarejo na mesma cena do vale, em uma área separada.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
@@ -147,7 +147,7 @@ Só personagens adultos elegíveis podem ter romance.
 - NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
 - Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
 - Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
-- Vilarejo depois do portão, com praça, seis construções por fora e três moradores que conversam.
+- Vilarejo depois do portão, com praça, 17 construções por fora, sete moradores que conversam, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
 - Placas e objetos que podem ser lidos.
 - Árvores e casa ficam transparentes quando o herói passa atrás.
 
