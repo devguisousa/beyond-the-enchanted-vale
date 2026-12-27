@@ -81,6 +81,15 @@ namespace EnchantedVale.Tests
             Assert.AreEqual("old_staff", bag[3].item);
         }
 
+        [Test]
+        public void GuardaDesgasteEQualidade()
+        {
+            SaveFile.Write(new SaveData { inventory = new[] { new SaveData.Slot { item = "old_sword", count = 1, wear = 37, level = 2 } } });
+            var slot = SaveFile.Read().inventory[0];
+            Assert.AreEqual(37, slot.wear);
+            Assert.AreEqual(2, slot.level);
+        }
+
         [TestCase(false, "Você está parado, Ana.")]
         [TestCase(true, "Você está parada, Ana.")]
         public void TextoSeAdaptaAoProtagonista(bool feminine, string expected) =>

@@ -72,5 +72,16 @@ namespace EnchantedVale.Tests
         [TestCase(0f, 1f, 12)]
         [TestCase(1f, 0.05f, 0)]
         public void ProjetilApontaParaOndeVoa(float x, float y, int expected) => Assert.AreEqual(expected, Projectile.PartFor(new UnityEngine.Vector2(x, y), 16));
+
+        [Test]
+        public void QualidadeAumentaDanoEResistencia()
+        {
+            for (int level = 1; level <= Quality.Max; level++)
+            {
+                Assert.Greater(Quality.Damage(level), Quality.Damage(level - 1));
+                Assert.Greater(Quality.Endurance(90, level), Quality.Endurance(90, level - 1));
+            }
+            Assert.AreEqual(Quality.Damage(Quality.Max), Quality.Damage(99), "um número estranho no jogo salvo não quebra nada");
+        }
     }
 }

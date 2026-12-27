@@ -6,6 +6,7 @@ using EnchantedVale.Characters;
 using EnchantedVale.Core;
 using EnchantedVale.Combat;
 using EnchantedVale.Dialogue;
+using EnchantedVale.Forge;
 using EnchantedVale.Farming;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
@@ -595,12 +596,85 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(player.CanAct);
         }
 
-        /// <summary>Vai até o fim da conversa e fecha a banca, se ela abrir.</summary>
+        /// <summary>Vai até o fim da conversa e fecha a banca ou a ferraria, se abrir.</summary>
         IEnumerator FinishTalking()
         {
             var shop = UnityEngine.Object.FindFirstObjectByType<ShopWindow>();
-            for (int i = 0; i < 20 && !player.CanAct && !shop.IsOpen; i++) yield return Tap(Key.E);
-            if (shop.IsOpen) yield return Tap(Key.Tab);
+            var forge = UnityEngine.Object.FindFirstObjectByType<ForgeWindow>();
+            for (int i = 0; i < 20 && !player.CanAct && !shop.IsOpen && !forge.IsOpen; i++) yield return Tap(Key.E);
+            if (shop.IsOpen || forge.IsOpen) yield return Tap(Key.Tab);
+        }
+
+        [UnityTest]
+        public IEnumerator GarrickDerreteFabricaMelhoraEConserta()
+        {
+            yield return SetHour(10f);
+            var garrick = GameObject.Find("Garrick").transform;
+            yield return Place(garrick.position.x - 0.9f, MapHeight - garrick.position.y);
+            yield return Face(Key.D);
+            yield return Tap(Key.E);
+            var forge = UnityEngine.Object.FindFirstObjectByType<ForgeWindow>();
+            for (int i = 0; i < 20 && !forge.IsOpen; i++) yield return Tap(Key.E);
+            Assert.IsTrue(forge.IsOpen, "a ferraria deveria abrir depois da conversa");
+            var bag = player.Inventory;
+            Press(forge, "forge-action");
+            Assert.AreEqual(0, Count("copper_bar"), "sem minério, não derrete");
+
+            Give("copper_ore", 6);
+            Give("iron_ore", 12);
+            Give("slime_goo", 2);
+            bag.Wallet.Add(200);
+            Press(forge, "forge-tab-0");
+            Press(forge, "forge-action");
+            Press(forge, "forge-action");
+            Assert.AreEqual(2, Count("copper_bar"));
+            Press(forge, "piece-1");
+            for (int i = 0; i < 4; i++) Press(forge, "forge-action");
+            Assert.AreEqual(4, Count("iron_bar"));
+            Assert.AreEqual(0, Count("iron_ore"));
+
+            // melhora a primeira peça da mochila: a espada velha
+            Press(forge, "forge-tab-2");
+            Press(forge, "forge-action");
+            int sword = Enumerable.Range(0, bag.Items.Capacity).First(i => !bag.Items[i].IsEmpty && bag.Items[i].Item.Id == "old_sword");
+            Assert.AreEqual(1, bag.Items[sword].Level);
+            Assert.Greater(bag.Items[sword].Damage, bag.Items[sword].Item.Damage);
+
+            Give("copper_bar", 1);
+            Press(forge, "forge-tab-1");
+            Press(forge, "forge-action");
+            Assert.AreEqual(1, Count("iron_sword"));
+
+            bag.Items.WearOut(sword, 999);
+            Assert.IsTrue(bag.Items[sword].IsBroken);
+            Give("copper_bar", 1);
+            Press(forge, "forge-tab-3");
+            Press(forge, "forge-action");
+            Assert.AreEqual(0, bag.Items[sword].Wear);
+            Assert.AreEqual(1, bag.Items[sword].Level, "o conserto não perde a qualidade");
+            yield return Tap(Key.Escape);
+            Assert.IsFalse(forge.IsOpen);
+
+            int Count(string id) => Enumerable.Range(0, bag.Items.Capacity).Where(i => !bag.Items[i].IsEmpty && bag.Items[i].Item.Id == id).Sum(i => bag.Items[i].Count);
+            void Give(string id, int count) => bag.Items.Add(Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == id), count);
+        }
+
+        [UnityTest]
+        public IEnumerator ArmaGastaNaoGolpeia()
+        {
+            yield return EnterCave();
+            HoldItem("old_sword");
+            var combat = player.GetComponent<HeroCombat>();
+            var bag = player.Inventory;
+            var slime = Enemy.Alive.First(e => e is Slime);
+            yield return Approach(slime, 0.9f);
+            yield return Tap(Key.J);
+            yield return new WaitForSeconds(0.8f);
+            Assert.Greater(bag.Selected.Wear, 0, "acertar gasta a arma");
+            bag.Items.WearOut(bag.SelectedIndex, 999);
+            yield return Tap(Key.J);
+            Assert.IsFalse(combat.IsSwinging);
+            Assert.IsFalse(bag.Selected.IsEmpty, "gasta, ela continua na mochila");
         }
 
         [UnityTest]
@@ -1519,6 +1593,26 @@ namespace EnchantedVale.Tests
                 yield return Tap(Key.E);
                 yield return Tap(Key.E);
                 yield return Shot(folder, "vila_" + who.ToLowerInvariant());
+                if (who == "Garrick")
+                {
+                    var forge = UnityEngine.Object.FindFirstObjectByType<ForgeWindow>();
+                    for (int i = 0; i < 20 && !forge.IsOpen; i++) yield return Tap(Key.E);
+                    foreach (var (id, count) in new[] { ("copper_ore", 9), ("iron_ore", 4), ("iron_bar", 3), ("copper_bar", 4), ("slime_goo", 5) })
+                        player.Inventory.Items.Add(Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == id), count);
+                    player.Inventory.Wallet.Add(120);
+                    Press(forge, "forge-tab-0");
+                    yield return Shot(folder, "ferraria_derreter");
+                    Press(forge, "forge-tab-1");
+                    Press(forge, "piece-6");
+                    yield return Shot(folder, "ferraria_fabricar");
+                    Press(forge, "forge-tab-2");
+                    Press(forge, "forge-action");
+                    yield return Shot(folder, "ferraria_melhorar");
+                    var pack = player.Inventory.Items;
+                    for (int i = 0; i < pack.Capacity; i++) if (pack[i].Endurance > 0) pack.WearOut(i, 25 + i * 9);
+                    Press(forge, "forge-tab-3");
+                    yield return Shot(folder, "ferraria_consertar");
+                }
                 if (who == "Cecilia")
                 {
                     var shop = UnityEngine.Object.FindFirstObjectByType<ShopWindow>();
