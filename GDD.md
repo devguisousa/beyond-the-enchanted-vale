@@ -132,6 +132,8 @@ Só personagens adultos elegíveis podem ter romance.
 - Loja: 30 moedas no início. Sementes: cenoura 4, couve 6, tomate 9, abóbora 15. Venda: cenoura 5, couve 8, tomate 12, abóbora 22.
 - Tomate em 5 dias regados e abóbora em 7. As duas não devolvem semente. Cenoura e couve continuam devolvendo 1.
 - Falas reescritas de todos os personagens, em `Falas.txt`, inclusive as que já estavam aprovadas.
+- Relações: uma conversa por dia vale 10 pontos. Conhecido com 10, amigo com 60, próximo com 150. Não diminui. A Lina começa próxima, e a Morgana para em conhecida até o capítulo 4.
+- Falas de amigo e de próximo para os 18 moradores, em `Falas.txt`.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -164,6 +166,8 @@ Só personagens adultos elegíveis podem ter romance.
 - Vilarejo depois do portão, com praça, 17 construções por fora, 18 moradores com rotina, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
 - Placas e objetos que podem ser lidos.
 - Loja da Cecília, das 7h30 às 17h, com moedas salvas no jogo.
+- Níveis de relação salvos no jogo, com reação, distância e falas próprias para cada nível.
+- Loja com prateleira, cartão do produto, quantidade e cesta. Mochila com cartão do item.
 - Gestos de trabalho, reações e balões de emoção dos moradores.
 - Árvores e casa ficam transparentes quando o herói passa atrás.
 

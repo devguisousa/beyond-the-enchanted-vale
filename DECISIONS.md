@@ -43,3 +43,5 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 037 | 2026-12-27 | Figurino | Cada morador tem penteado e roupa próprios, dentro do mesmo estilo | Vale para personagens novos. Nada de formas geométricas em partes que se movem, como cabelo. |
 | 038 | 2026-12-27 | Personalidade | Moradores têm gestos de trabalho, reações e balões de emoção, conforme o jeito de cada um | Tabela em `ValleyRoadBuilder.Expressions.cs`. |
 | 039 | 2026-12-27 | Loja | A banca da Cecília compra e vende, com moedas | Preços, moedas iniciais e plantas novas ainda são proposta. |
+| 040 | 2026-12-27 | Relações | Cada morador reage ao herói conforme o nível de relação | Quatro níveis: desconhecido, conhecido, amigo e próximo. Pontos e ritmo ainda são proposta. |
+| 041 | 2026-12-27 | Loja | Escolher o produto, a quantidade e juntar na cesta antes de fechar negócio | A mochila usa o mesmo cartão de item. |

@@ -15,6 +15,7 @@ São referências de linguagem visual. Não copiar personagens, cenários nem el
 A referência de estilo do jogo inteiro é o lado de fora da casa (`Arte/pixellab/png/casa.png` e `cena_dia.png`).
 - **Interiores e construções novas:** partir dos recortes da casa (tábuas, vigas, pedras, janelas, porta, hera), sem redimensionar. Modelo em `Arte/pixellab/interior.py`.
 - **Personagens novos:** gerar no PixelLab ou partir de quadros já aprovados. Não desenhar do zero por código.
+- **Animação:** a cabeça não muda de desenho entre os passos (`estavel.py`). Gestos têm 16 quadros, com partida e chegada suaves.
 - **Evitar:** superfícies lisas, linhas retas perfeitas, degradê suave e objetos sem desgaste.
 - **Conferir** ao lado da casa e do herói antes de mostrar.
 

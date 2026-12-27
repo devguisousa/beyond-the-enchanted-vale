@@ -75,12 +75,17 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Todas as falas ficam em `Editor/ValleyRoad/Falas.txt`. A construção da cena lê o arquivo e regrava os `DialogueData`: mudanças feitas direto neles se perdem.
 
 ## Loja
-- `Trade` tem as regras de compra e venda, sem interface. `Wallet` guarda as moedas. `ShopWindow` mostra a banca, e `ShopKeeper` a abre no fim da conversa.
+- `Basket` junta o que foi escolhido, e `Trade` fecha negócio: troca a cesta inteira ou nada. `Wallet` guarda as moedas. `ShopWindow` mostra a banca, e `ShopKeeper` a abre no fim da conversa.
 - Produto novo: criar o item com preço de venda e incluir na lista de `CeciliaShop()`.
 
 ## Jeito dos moradores
+- `Relationships` guarda pontos e níveis. `DialogueTrigger` soma uma conversa por dia, e `NpcExpression` escolhe a reação do nível.
 - `NpcExpression` observa o `NpcController` e mostra gesto, reação e balão. Não decide para onde o morador vai.
 - Desenho: `figurino.py` separa o quadro em partes, `moradores.py` veste e penteia, `gestos.py` anima.
+
+## Interface
+- As molduras são imagens de nove partes, geradas por `interface.py`. O painel usa 32 pixels por unidade para elas saírem no tamanho do mundo.
+- `ItemCard` é o cartão de item da loja e da mochila.
 
 ## Água e plantas
 - Rio e lago são desenhos de oito quadros gerados por `agua.py`, com caixas sólidas exportadas junto do mapa. Todos usam o mesmo passo.
