@@ -49,7 +49,11 @@ namespace EnchantedVale.Menu
                 picture.AddToClassList("appearance-picture");
                 picture.style.backgroundImage = new StyleBackground(appearance.Picture);
                 button.Add(picture);
-                button.clicked += () => Choose(choices, button, appearance);
+                button.clicked += () =>
+                {
+                    Choose(choices, button, appearance);
+                    heroName.Focus(); // para digitar o nome sem precisar clicar no campo
+                };
                 choices.Add(button);
                 if (chosen == null) Choose(choices, button, appearance);
             }

@@ -161,7 +161,7 @@ namespace EnchantedVale.EditorTools
                 new[] { "Seu pai, ainda jovem, na frente desta mesma casa.", "Ele quase nunca falava deste lugar. Quando falava, logo mudava de assunto." },
                 new[] { "Seu pai, ainda jovem, na frente desta mesma casa." }),
             "desenhos" => Text("LinaDrawings", "Desenhos da Lina", null,
-                new[] { "Uma árvore, a casa e vocês dois de mãos dadas." },
+                new[] { "Uma árvore, a casa e vocês {dois|duas} de mãos dadas." },
                 new[] { "Ela deixou espaço na parede para mais desenhos." }),
             "lina" => Text("LinaFirstMeeting", "Lina", ArtImporter.ImportSingle(Root + "/Art/Characters/Lina/lina_rosto.png"),
                 new[]

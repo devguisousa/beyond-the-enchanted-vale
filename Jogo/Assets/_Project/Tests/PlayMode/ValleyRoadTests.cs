@@ -372,7 +372,11 @@ namespace EnchantedVale.Tests
             Assert.IsFalse(root.Q<Button>("continue").enabledSelf, "sem jogo salvo, não há o que continuar");
             Press(menu, "new-game");
             Press(menu, "appearance-woman");
-            root.Q<TextField>("hero-name").value = "Ana";
+            yield return null;
+            var nameField = root.Q<TextField>("hero-name");
+            var focused = root.focusController.focusedElement as VisualElement;
+            Assert.IsTrue(focused != null && (focused == nameField || nameField.Contains(focused)), "deveria dar para digitar o nome logo depois da escolha");
+            nameField.value = "Ana";
             Press(menu, "start");
             yield return null;
             yield return null;

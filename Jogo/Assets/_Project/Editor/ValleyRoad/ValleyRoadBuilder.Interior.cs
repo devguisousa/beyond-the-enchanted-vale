@@ -62,8 +62,8 @@ namespace EnchantedVale.EditorTools
             var bed = Spot(room, "Hero Bed", InRoom(42, 128), new Vector2(46f, 66f));
             SetReferences(bed.AddComponent<Bed>(), ("time", time), ("fader", fader), ("saves", saves), ("prompt", AddPrompt(bed, 48f)));
 
-            Examine(room, "foto", InRoom(227, 86), 26f, 66f);
-            Examine(room, "desenhos", InRoom(190, 86), 34f, 66f);
+            Examine(room, "foto", InRoom(229, 86), 26f, 66f);
+            Examine(room, "desenhos", InRoom(181, 86), 48f, 66f);
             BuildDoors(room, fader);
             BuildNpc("Lina", Root + "/Art/Characters/Lina", "lina", 0.95f, 0.72f, 50f, TextFor("lina"), hero,
                 InRoom(176, 200), InRoom(200, 150, 3f), InRoom(240, 146), InRoom(258, 124, 4f), InRoom(240, 146), InRoom(176, 200, 3.5f));
