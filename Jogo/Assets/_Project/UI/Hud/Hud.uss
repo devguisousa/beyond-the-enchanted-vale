@@ -239,12 +239,16 @@ Label { margin: 0; padding: 0; }
 #hotbar .slot:hover { border-color: rgb(240, 208, 128); }
 
 /* ---------------------------------------------------------------- vida e energia */
-#vitals { position: absolute; left: 8px; top: 8px; padding: 4px 6px 3px 6px; background-color: rgba(24, 33, 54, 0.88); border-width: 1px; border-color: rgb(195, 162, 115); }
-.bar { flex-direction: row; align-items: center; height: 10px; margin-bottom: 1px; }
-.bar .heart { margin-right: 4px; }
-.spark { width: 9px; height: 8px; margin-right: 5px; background-image: url("../../Art/UI/Frames/energia.png"); }
-.bar-track { width: 92px; height: 7px; border-width: 1px; border-color: rgb(16, 20, 36); background-color: rgb(52, 42, 54); }
-#health-fill { height: 5px; background-color: rgb(204, 74, 62); border-top-width: 1px; border-top-color: rgb(238, 132, 104); }
-#health-fill.low { background-color: rgb(240, 96, 60); }
-#energy-fill { height: 5px; background-color: rgb(118, 168, 88); border-top-width: 1px; border-top-color: rgb(176, 214, 122); }
+/* as medidas seguem o desenho de moldura_vitais, em interface.py */
+#vitals { position: absolute; left: 6px; top: 5px; width: 168px; height: 50px; background-image: url("../../Art/UI/Frames/vitais.png"); }
+.bar-track { position: absolute; left: 44px; overflow: hidden; }
+#health-track { top: 9px; width: 112px; height: 10px; }
+#energy-track { top: 24px; width: 96px; height: 7px; }
+#special-track { top: 36px; width: 80px; height: 6px; }
+.bar-fill { height: 100%; overflow: hidden; border-right-width: 1px; border-right-color: rgb(255, 246, 214); }
+#health-fill .bar-image { width: 112px; height: 10px; background-image: url("../../Art/UI/Frames/vida_cheia.png"); }
+#energy-fill .bar-image { width: 96px; height: 7px; background-image: url("../../Art/UI/Frames/energia_cheia.png"); }
+#special-fill .bar-image { width: 80px; height: 6px; background-image: url("../../Art/UI/Frames/especial_cheia.png"); }
+.bright .bar-image { -unity-background-image-tint-color: rgb(255, 210, 190); opacity: 0.72; }
+#special-hint { position: absolute; left: 134px; top: 31px; }
 #notice { position: absolute; left: 0; right: 0; bottom: 74px; font-size: 12px; -unity-text-align: middle-center; color: rgb(255, 236, 180); text-shadow: 1px 1px 0 rgb(24, 20, 34); }

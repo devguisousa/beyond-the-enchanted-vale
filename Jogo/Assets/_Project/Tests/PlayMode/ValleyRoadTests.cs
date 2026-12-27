@@ -179,7 +179,7 @@ namespace EnchantedVale.Tests
         // ---------------------------------------------------------------- combate
         IEnumerator EnterCave()
         {
-            var inside = GameObject.Find("Cave Inside Arrival").transform.position;
+            var inside = GameObject.Find("Cave Entrance Inside").transform.position;
             player.Teleport(inside, Vector2.up);
             yield return new WaitForFixedUpdate();
             yield return null;
@@ -275,6 +275,119 @@ namespace EnchantedVale.Tests
             Assert.Greater(player.transform.position.x - x, 1.2f);
         }
 
+        IEnumerator EnterRuin()
+        {
+            player.Teleport(GameObject.Find("Ruin Stairs Inside").transform.position, Vector2.up);
+            yield return new WaitForFixedUpdate();
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator SequenciaDeTresGolpes()
+        {
+            yield return EnterCave();
+            HoldItem("old_sword");
+            var combat = player.GetComponent<HeroCombat>();
+            for (int i = 0; i < 40; i++) yield return Tap(Key.J);
+            yield return new WaitForSeconds(1.2f);
+            Assert.IsFalse(combat.IsSwinging, "a sequência termina no terceiro golpe");
+            Assert.IsTrue(player.CanAct);
+        }
+
+        [UnityTest]
+        public IEnumerator EspecialSoComABarraCheia()
+        {
+            yield return EnterCave();
+            HoldItem("old_sword");
+            var combat = player.GetComponent<HeroCombat>();
+            Assert.IsFalse(combat.UseSpecial());
+            var slime = Enemy.Alive.First(e => e is Slime);
+            yield return Approach(slime, 2f);
+            combat.Special.Add(SpecialGauge.Max);
+            yield return Tap(Key.R);
+            Assert.IsTrue(combat.IsSwinging);
+            Assert.IsTrue(combat.IsSafe, "durante o especial, nada acerta o herói");
+            yield return new WaitForSeconds(1.2f);
+            Assert.IsTrue(slime.IsDead, "o giro alcança em volta");
+            Assert.IsFalse(combat.Special.IsFull);
+            Assert.IsTrue(player.CanAct);
+        }
+
+        [UnityTest]
+        public IEnumerator MagiaDardoOrbeECirculo()
+        {
+            yield return EnterRuin();
+            HoldItem("old_staff");
+            var combat = player.GetComponent<HeroCombat>();
+            var troll = (Brute)Enemy.Alive.First(e => e is Brute b && !b.IsDisguised);
+            float health = troll.Health;
+            yield return Approach(troll, 4f);
+            yield return Tap(Key.J);
+            float limit = Time.time + 2f;
+            while (troll.Health >= health && Time.time < limit) yield return null;
+            Assert.Less(troll.Health, health, "o dardo deveria acertar");
+
+            health = troll.Health;
+            combat.Vitals.Restore();
+            yield return new WaitForSeconds(0.4f);
+            yield return Approach(troll, 4.5f);
+            Hold(Key.J);
+            yield return new WaitForSeconds(0.9f);
+            Assert.IsTrue(player.GetComponent<HeroMagic>().IsCharging);
+            Hold();
+            limit = Time.time + 2.5f;
+            while (troll.Health > health - 20f && Time.time < limit) yield return null;
+            Assert.LessOrEqual(troll.Health, health - 20f, "a orbe carregada bate mais forte");
+
+            health = troll.Health;
+            combat.Vitals.Restore();
+            yield return new WaitForSeconds(0.4f);
+            yield return Approach(troll, 2.5f);
+            yield return Tap(Key.Q);
+            yield return new WaitForSeconds(1.3f);
+            Assert.Less(troll.Health, health, "o círculo acerta quem está dentro");
+        }
+
+        [UnityTest]
+        public IEnumerator CriaturasGrandesAtacam()
+        {
+            yield return EnterRuin();
+            var combat = player.GetComponent<HeroCombat>();
+            Assert.IsTrue(Enemy.Alive.OfType<Brute>().Any(b => b.IsDisguised), "o enraizado finge ser árvore");
+            foreach (var kind in new[] { typeof(Brute), typeof(Werewolf), typeof(Ghost) })
+            {
+                var enemy = Enemy.Alive.First(e => e.GetType() == kind);
+                combat.Vitals.Restore();
+                yield return new WaitForSeconds(1f);
+                yield return Approach(enemy, 1.6f);
+                float limit = Time.time + 9f;
+                while (combat.Vitals.Health >= Vitals.MaxHealth && Time.time < limit) yield return null;
+                Assert.Less(combat.Vitals.Health, Vitals.MaxHealth, kind.Name + " deveria acertar quem fica parado");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator MinerioQuebraEDeixaItem()
+        {
+            yield return EnterCave();
+            HoldItem("old_sword");
+            var rock = ResourceNode.Standing.First(n => n.name == "minerio_cobre");
+            var combat = player.GetComponent<HeroCombat>();
+            for (int i = 0; i < 8 && ResourceNode.Standing.Contains(rock); i++)
+            {
+                combat.Vitals.Restore();
+                player.Teleport((Vector2)rock.transform.position + Vector2.left, Vector2.right);
+                yield return new WaitForFixedUpdate();
+                yield return Tap(Key.J);
+                yield return new WaitForSeconds(0.5f);
+            }
+            Assert.IsFalse(ResourceNode.Standing.Contains(rock));
+            player.Teleport(rock.transform.position);
+            yield return new WaitForSeconds(0.8f);
+            var ore = Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "copper_ore");
+            Assert.Greater(player.Inventory.Items.CountOf(ore), 0);
+        }
+
         [UnityTest]
         public IEnumerator SemVidaAcordaEmCasa()
         {
@@ -294,7 +407,7 @@ namespace EnchantedVale.Tests
         public IEnumerator EntraESaiDaGrutaEAbreOBau()
         {
             yield return SetHour(10f);
-            var mouth = GameObject.Find("Cave Outside Arrival").transform.position;
+            var mouth = GameObject.Find("Cave Entrance Outside").transform.position;
             yield return Place(mouth.x, MapHeight - mouth.y);
             yield return Face(Key.W);
             Assert.AreEqual("Entrar na gruta", player.GetComponent<PlayerInteractor>().Hint);
@@ -1198,7 +1311,50 @@ namespace EnchantedVale.Tests
             yield return Tap(Key.J);
             yield return new WaitForSeconds(0.13f);
             yield return Shot(folder, "gruta_golpe");
-            player.GetComponent<HeroCombat>().Vitals.Restore();
+            var fighter = player.GetComponent<HeroCombat>();
+            fighter.Vitals.Restore();
+            yield return EnterRuin();
+            foreach (var (name, x, y) in new[] { ("ruina_centro", 640f, 610f), ("ruina_troll", 560f, 300f), ("ruina_raiz", 960f, 540f), ("ruina_fantasma", 320f, 520f) })
+            {
+                player.Teleport(new Vector2(270f + x / 32f, (928f - y) / 32f), Vector2.up);
+                yield return new WaitForSeconds(0.9f);
+                fighter.Vitals.Restore();
+                yield return Shot(folder, name);
+            }
+            HoldItem("old_staff");
+            var victim = Enemy.Alive.First(e => e is Brute b && !b.IsDisguised);
+            foreach (var (name, key, wait) in new[] { ("magia_circulo", Key.Q, 0.72f), ("magia_eclipse", Key.R, 0.75f), ("magia_eclipse_fim", Key.None, 0.42f) })
+            {
+                fighter.Vitals.Restore();
+                if (key != Key.None)
+                {
+                    yield return Approach(victim, 3f);
+                    fighter.Special.Add(SpecialGauge.Max);
+                    yield return Tap(key);
+                }
+                yield return new WaitForSeconds(wait);
+                yield return Shot(folder, name);
+            }
+            yield return new WaitForSeconds(1.5f);
+            fighter.Vitals.Restore();
+            yield return Approach(victim, 3.6f);
+            Hold(Key.J);
+            yield return new WaitForSeconds(0.85f);
+            yield return Shot(folder, "magia_carga");
+            Hold();
+            yield return new WaitForSeconds(0.4f);
+            yield return Shot(folder, "magia_orbe");
+            HoldItem("old_sword");
+            yield return new WaitForSeconds(0.8f);
+            fighter.Vitals.Restore();
+            fighter.Special.Add(SpecialGauge.Max);
+            player.Teleport(new Vector2(270f + 640f / 32f, (928f - 600f) / 32f), Vector2.down);
+            yield return new WaitForFixedUpdate();
+            yield return Tap(Key.R);
+            yield return new WaitForSeconds(0.38f);
+            yield return Shot(folder, "especial_espada");
+            yield return new WaitForSeconds(1f);
+            fighter.Vitals.Restore();
             yield return SetHour(17.2f);
             yield return PlaceInVillage(42f, 41.6f);
             yield return Shot(folder, "vila_entardecer");

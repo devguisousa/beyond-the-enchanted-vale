@@ -1,0 +1,49 @@
+using System.Collections;
+using UnityEngine;
+
+namespace EnchantedVale.Combat
+{
+    /// <summary>Magia lançada em um ponto do chão, que acerta tudo em volta em momentos marcados.</summary>
+    public sealed class AreaSpell : MonoBehaviour
+    {
+        const float PullSpeed = 3.4f;
+
+        HeroCombat caster;
+        float radius, pullUntil;
+
+        /// <param name="pulls">Arrasta as criaturas para o centro até o primeiro golpe.</param>
+        /// <param name="blows">Quando cada golpe acontece, em segundos, e o dano.</param>
+        public static void Play(HeroCombat caster, EffectLibrary library, EffectClip clip, Vector2 point, float radius, bool pulls, params (float time, float damage)[] blows)
+        {
+            Effect.Play(library, clip, point, 19);
+            var spell = new GameObject("Area Spell").AddComponent<AreaSpell>();
+            spell.transform.position = point;
+            spell.caster = caster;
+            spell.radius = radius;
+            spell.pullUntil = pulls ? Time.time + blows[0].time : 0f;
+            spell.StartCoroutine(spell.Run(blows));
+        }
+
+        IEnumerator Run((float time, float damage)[] blows)
+        {
+            float start = Time.time;
+            foreach (var (time, damage) in blows)
+            {
+                while (Time.time - start < time) yield return null;
+                caster.HitAround(transform.position, radius, damage);
+                CameraShake.Kick(damage > 40f ? 7f : 3f);
+            }
+            Destroy(gameObject);
+        }
+
+        void Update()
+        {
+            if (Time.time > pullUntil) return;
+            foreach (var enemy in Enemy.Alive)
+            {
+                Vector2 offset = transform.position - enemy.transform.position;
+                if (offset.magnitude < radius * 1.4f && offset.magnitude > 0.3f) enemy.Pull(offset.normalized * PullSpeed);
+            }
+        }
+    }
+}

@@ -30,6 +30,19 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(expected, Guard.Resolve(raised, facing, seconds, heavy, 16f, energy));
 
         [Test]
+        public void EspecialSoSaiComABarraCheia()
+        {
+            var gauge = new SpecialGauge();
+            gauge.Add(SpecialGauge.Max - 1f);
+            Assert.IsFalse(gauge.Use());
+            Assert.AreEqual(SpecialGauge.Max - 1f, gauge.Value, "tentar cedo não gasta nada");
+            gauge.Add(50f);
+            Assert.AreEqual(SpecialGauge.Max, gauge.Value);
+            Assert.IsTrue(gauge.Use());
+            Assert.AreEqual(0f, gauge.Value);
+        }
+
+        [Test]
         public void BloqueioCertoAnulaEOContinuoReduz()
         {
             Assert.AreEqual(0f, Guard.DamageAfter(GuardResult.Precise, 20f));

@@ -32,6 +32,8 @@ namespace EnchantedVale.Player
         public bool Busy { get; set; }
         /// <summary>Multiplica a velocidade: com o escudo erguido, anda devagar.</summary>
         public float Pace { get; set; } = 1f;
+        /// <summary>Lentidão causada por uma criatura, somada à do escudo.</summary>
+        public float Chill { get; set; } = 1f;
         public Vector2 MoveInput => input;
         /// <summary>Levado por uma esquiva ou um empurrão.</summary>
         public bool IsDriven => Time.time < driveUntil;
@@ -114,6 +116,6 @@ namespace EnchantedVale.Player
         }
 
         void FixedUpdate() =>
-            body.linearVelocity = IsDriven && !locked ? drive : model.NextVelocity(body.linearVelocity, input * Pace, running && Pace >= 1f, Time.fixedDeltaTime);
+            body.linearVelocity = IsDriven && !locked ? drive : model.NextVelocity(body.linearVelocity, input * (Pace * Chill), running && Pace >= 1f, Time.fixedDeltaTime);
     }
 }

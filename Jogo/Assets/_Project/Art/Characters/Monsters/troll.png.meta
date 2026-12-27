@@ -1,0 +1,825 @@
+fileFormatVersion: 2
+guid: 608ba32f20a5004eaad3410d86619181
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4189353577452319699
+    second: troll_0
+  - first:
+      213: 8812212675125320136
+    second: troll_1
+  - first:
+      213: -4728298183976067129
+    second: troll_2
+  - first:
+      213: 5026614338272840031
+    second: troll_3
+  - first:
+      213: -4810810095545614232
+    second: troll_4
+  - first:
+      213: -7633419460903790858
+    second: troll_5
+  - first:
+      213: 495126975529019136
+    second: troll_6
+  - first:
+      213: 9158376199868651643
+    second: troll_7
+  - first:
+      213: -5624848419379542704
+    second: troll_8
+  - first:
+      213: 7793017743512788951
+    second: troll_9
+  - first:
+      213: -2458143726803550266
+    second: troll_10
+  - first:
+      213: -2601486927475668550
+    second: troll_11
+  - first:
+      213: 3083128526644447620
+    second: troll_12
+  - first:
+      213: 3493386712918283742
+    second: troll_13
+  - first:
+      213: 7092602050113557591
+    second: troll_14
+  - first:
+      213: -8057667846526183815
+    second: troll_15
+  - first:
+      213: 8500636020596018746
+    second: troll_16
+  - first:
+      213: -7204009753470913845
+    second: troll_17
+  - first:
+      213: 2327268919451107844
+    second: troll_18
+  - first:
+      213: -1350153102320810904
+    second: troll_19
+  - first:
+      213: 1411676749509554338
+    second: troll_20
+  - first:
+      213: -4317833001796843679
+    second: troll_21
+  - first:
+      213: 4766368345343136999
+    second: troll_22
+  - first:
+      213: -1975767895061203330
+    second: troll_23
+  - first:
+      213: -7627764670097190948
+    second: troll_24
+  - first:
+      213: 3782718722082347714
+    second: troll_25
+  - first:
+      213: 5864893779493391416
+    second: troll_26
+  - first:
+      213: 7303925229073263975
+    second: troll_27
+  - first:
+      213: 5684345882691423036
+    second: troll_28
+  - first:
+      213: -654451945277983434
+    second: troll_29
+  - first:
+      213: -4582297454116423718
+    second: troll_30
+  - first:
+      213: 5050815981296233334
+    second: troll_31
+  - first:
+      213: -8055567306599144478
+    second: troll_32
+  - first:
+      213: 7306772999170100964
+    second: troll_33
+  - first:
+      213: -5580626146165946725
+    second: troll_34
+  - first:
+      213: 3251309603171718059
+    second: troll_35
+  - first:
+      213: 7660056801165857155
+    second: troll_36
+  - first:
+      213: -8566158549605289793
+    second: troll_37
+  - first:
+      213: -30873763974984807
+    second: troll_38
+  - first:
+      213: 868433468745067664
+    second: troll_39
+  - first:
+      213: 7304576791501382683
+    second: troll_40
+  - first:
+      213: 5105607483273050974
+    second: troll_41
+  - first:
+      213: -8937447692272984835
+    second: troll_42
+  - first:
+      213: -3396201623542543401
+    second: troll_43
+  - first:
+      213: -7896680903404570995
+    second: troll_44
+  - first:
+      213: -7278587883134140327
+    second: troll_45
+  - first:
+      213: 457875434216449119
+    second: troll_46
+  - first:
+      213: -4735699540296856834
+    second: troll_47
+  - first:
+      213: 6871057785031774224
+    second: troll_48
+  - first:
+      213: -3353096314058410893
+    second: troll_49
+  - first:
+      213: 8498695468068908389
+    second: troll_50
+  - first:
+      213: -1605017085656211308
+    second: troll_51
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: troll_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 360
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92e40bd266d6d6a02be14e98314fefc3
+      internalID: -1568127310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_001
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 360
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a430939aed77f2f888fb4b5e11ced09
+      internalID: -2002619437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_002
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 360
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8ac9f2821fe8abc795c72fcc1b3799a
+      internalID: 1127819015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_003
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 360
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e391675edfaaa2962b3d2d89fa45d888
+      internalID: 384602726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_004
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 360
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 963176dda773621efa1216fe0083bad0
+      internalID: -388528036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_005
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 360
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78e92b8ec09fff835adc37ed3d58c4a8
+      internalID: -1728950235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 240
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb47676f0e4c681309d3cd175ec405f9
+      internalID: -608942142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_007
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 240
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81026cad46e506dd5acc4cd4c569ee05
+      internalID: 241216681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_008
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 240
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bab3cbbbd04f846b8f034f09042b3b2
+      internalID: -882287808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_009
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 240
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a54b8d87554c1398ad36348b4a5fd67
+      internalID: -1865970475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_010
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 240
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85f9ea1a7c049e0df8cf705e6efe6896
+      internalID: 507694442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_011
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 240
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d9e70cbee962762bae0f4cfb1738e2a
+      internalID: 2083330391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 120
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fb0221252b2aa49d8554101bb8e7a3f
+      internalID: 1226798033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_013
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 120
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2803be2c9f8ddd702bb51d5b34f9ff97
+      internalID: -1577872270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_014
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 120
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edfdb02e679c8fb00b90dc43ded8d41b
+      internalID: 978165549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_015
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 120
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 531440d0a9a8a70ccab96ac903f49514
+      internalID: 1168414487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_016
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 120
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c3ab7e68cad14a77955292da70a9395
+      internalID: 1279224282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_017
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 120
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1055feaee054c0e95b7807ed136deda4
+      internalID: -1994208933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_018
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 635c90adc4fc1d62c8ba4cc7bb59710c
+      internalID: -1497097803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_019
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af8d3a45d86d0acfe9c9765a4cf71a9d
+      internalID: 367361037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_020
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2080f839040b1696e925b70fa0c46f22
+      internalID: 1419863702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_021
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4f92d9c485d55da29d809786f716971
+      internalID: 493703310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_022
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a2d3ea4887d91944ab32ea49acbc6de
+      internalID: 593328788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: troll_023
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 0
+        width: 152
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5, y: 0.058333334}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5d2e49bd680c6e3f9b280563ea590de
+      internalID: -2143558094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: aee859bc806a353f8a701304a18f7a59
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      troll_000: -1568127310
+      troll_001: -2002619437
+      troll_002: 1127819015
+      troll_003: 384602726
+      troll_004: -388528036
+      troll_005: -1728950235
+      troll_006: -608942142
+      troll_007: 241216681
+      troll_008: -882287808
+      troll_009: -1865970475
+      troll_010: 507694442
+      troll_011: 2083330391
+      troll_012: 1226798033
+      troll_013: -1577872270
+      troll_014: 978165549
+      troll_015: 1168414487
+      troll_016: 1279224282
+      troll_017: -1994208933
+      troll_018: -1497097803
+      troll_019: 367361037
+      troll_020: 1419863702
+      troll_021: 493703310
+      troll_022: 593328788
+      troll_023: -2143558094
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

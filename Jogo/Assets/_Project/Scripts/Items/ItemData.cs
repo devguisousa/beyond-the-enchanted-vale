@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace EnchantedVale.Items
 {
-    public enum ItemKind { Material, Seed, WateringCan, Weapon, Shield }
+    public enum ItemKind { Material, Seed, WateringCan, Weapon, Shield, Staff }
 
     /// <summary>Descrição de um item. O id é estável: é ele que vai para o salvamento.</summary>
     [CreateAssetMenu(menuName = "Enchanted Vale/Item")]

@@ -32,14 +32,15 @@ namespace EnchantedVale.EditorTools
         }
 
         /// <summary>Corta uma folha em grade, da esquerda para a direita e de cima para baixo.</summary>
-        public static Sprite[] ImportSheet(string path, int cell, Vector2 pivot)
+        public static Sprite[] ImportSheet(string path, int cell, Vector2 pivot, int? cellHeight = null)
         {
+            int tall = cellHeight ?? cell;
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.GetSourceTextureWidthAndHeight(out int width, out int height);
             ApplyPixelArt(importer, SpriteImportMode.Multiple);
             importer.SaveAndReimport();
 
-            int columns = width / cell, rows = height / cell;
+            int columns = width / cell, rows = height / tall;
             var factory = new SpriteDataProviderFactories();
             factory.Init();
             var provider = factory.GetSpriteEditorDataProviderFromObject(importer);
@@ -56,7 +57,7 @@ namespace EnchantedVale.EditorTools
                 {
                     name = name,
                     spriteID = known.TryGetValue(name, out var id) ? id : GUID.Generate(),
-                    rect = new Rect(i % columns * cell, height - (i / columns + 1) * cell, cell, cell),
+                    rect = new Rect(i % columns * cell, height - (i / columns + 1) * tall, cell, tall),
                     alignment = SpriteAlignment.Custom,
                     pivot = pivot
                 });
@@ -84,7 +85,7 @@ namespace EnchantedVale.EditorTools
             importer.alphaIsTransparency = true;
             importer.npotScale = TextureImporterNPOTScale.None;
             importer.textureCompression = TextureImporterCompression.Uncompressed;
-            importer.maxTextureSize = 2048;
+            importer.maxTextureSize = 4096;
         }
     }
 }

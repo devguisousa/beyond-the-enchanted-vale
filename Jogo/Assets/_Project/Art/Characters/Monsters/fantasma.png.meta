@@ -1,0 +1,789 @@
+fileFormatVersion: 2
+guid: 6e9d659ae666fdb83834b6f8342b53f8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7472134275414604681
+    second: fantasma_0
+  - first:
+      213: -581456948883957868
+    second: fantasma_1
+  - first:
+      213: -6764109852549553895
+    second: fantasma_2
+  - first:
+      213: -2792829353326496938
+    second: fantasma_3
+  - first:
+      213: -878627440630738721
+    second: fantasma_4
+  - first:
+      213: -7059434164536881831
+    second: fantasma_5
+  - first:
+      213: 7813150595895915132
+    second: fantasma_6
+  - first:
+      213: 166054062835247651
+    second: fantasma_7
+  - first:
+      213: 7656775091830488221
+    second: fantasma_8
+  - first:
+      213: 7142279068760527267
+    second: fantasma_9
+  - first:
+      213: 3051201361784395250
+    second: fantasma_10
+  - first:
+      213: -8806460209206377296
+    second: fantasma_11
+  - first:
+      213: -5370526890720265519
+    second: fantasma_12
+  - first:
+      213: -8720143948296848685
+    second: fantasma_13
+  - first:
+      213: -1061924403183410545
+    second: fantasma_14
+  - first:
+      213: -8801233121723781055
+    second: fantasma_15
+  - first:
+      213: -8973153219788721545
+    second: fantasma_16
+  - first:
+      213: 7065147624368813316
+    second: fantasma_17
+  - first:
+      213: -1474064956314759506
+    second: fantasma_18
+  - first:
+      213: -4724314070088396939
+    second: fantasma_19
+  - first:
+      213: -6234055493871028971
+    second: fantasma_20
+  - first:
+      213: -3573999290167671035
+    second: fantasma_21
+  - first:
+      213: 850929057366456003
+    second: fantasma_22
+  - first:
+      213: -3311173221006345128
+    second: fantasma_23
+  - first:
+      213: 2000780454155036631
+    second: fantasma_24
+  - first:
+      213: 2303542073824584115
+    second: fantasma_25
+  - first:
+      213: -6254241635713488851
+    second: fantasma_26
+  - first:
+      213: -7477646208377721345
+    second: fantasma_27
+  - first:
+      213: 7047320393166352887
+    second: fantasma_28
+  - first:
+      213: -7856406401520485669
+    second: fantasma_29
+  - first:
+      213: 3350623783472098776
+    second: fantasma_30
+  - first:
+      213: -2543994600717053265
+    second: fantasma_31
+  - first:
+      213: 293397321536646579
+    second: fantasma_32
+  - first:
+      213: 6928009846966005471
+    second: fantasma_33
+  - first:
+      213: 5015193188881095968
+    second: fantasma_34
+  - first:
+      213: 8290036596708234045
+    second: fantasma_35
+  - first:
+      213: -720449021074102207
+    second: fantasma_36
+  - first:
+      213: -1163082624170793014
+    second: fantasma_37
+  - first:
+      213: -4441329275716676292
+    second: fantasma_38
+  - first:
+      213: 5618992846427329658
+    second: fantasma_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fantasma_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 288
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d1283ec9619bb2b4b469068bc94da35
+      internalID: 1394104606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_001
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 288
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 784949c55a67ac23c8c9f2ff33175f6c
+      internalID: 863760721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_002
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 288
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c5fd3e3af3d32f5eabef6cd9b56e71b
+      internalID: 1032825595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_003
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 288
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5952c306b6691c126a932528877d340c
+      internalID: 826999036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_004
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 288
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86252d147f6ed8c6989750f76c99321a
+      internalID: -1941663308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_005
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 288
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89ed1b2776438017eb4c39523e483c89
+      internalID: -884511766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7cca74699761e45f8be8efed8e888b6
+      internalID: 1076570510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_007
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 192
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aeb329d7b7d1a68fb4e9be234bfa610
+      internalID: 257519790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_008
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 192
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5bb875ca20dced44bb539ca64d157af
+      internalID: 1170784289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_009
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 192
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 603f7daf6f10191db88afe7edd60225b
+      internalID: -2001369110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_010
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 192
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbc9820fefdafe9a8b5e8d3303919669
+      internalID: 670821114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_011
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 192
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3ab0122cd36446f98ba34208a29d3cd
+      internalID: -1483311808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04a1b5b747cc4dea48322d1b44f4a418
+      internalID: -1201258268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_013
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 96
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73cc06223631fda2fbfd53a025186d9d
+      internalID: -1355180135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_014
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 96
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2fe3fdfdffb56f29815d0b8b2d8cb6e
+      internalID: 1985589740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_015
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 96
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06ca45480417cc6898df8a76281ff756
+      internalID: 945360791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_016
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 96
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e669644d595ac1a89cbea18e0eb7cb1
+      internalID: -486384058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_017
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 96
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fd8694178e3567ef821dd314f9ecc53
+      internalID: 579336005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_018
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f3559592c6dacb5e98fe70ac262fa2f
+      internalID: 994638117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_019
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 359ea9dc4ea4be0cfa0e60795ea231c1
+      internalID: 1083627229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_020
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54889d6001e5ffc98b0da5c34119b99b
+      internalID: -1691497675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_021
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cdbac3757263a519a9a09ffe7496ea9
+      internalID: 1489310780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_022
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4e04ecbe636a52bda94df8c86176166
+      internalID: -1549559146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fantasma_023
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 0
+        width: 104
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18d8c1affb0cc3b949448a9b8fff0ec6
+      internalID: 261995006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b361d50201f1c52a7aa2d8f4a85fa021
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fantasma_000: 1394104606
+      fantasma_001: 863760721
+      fantasma_002: 1032825595
+      fantasma_003: 826999036
+      fantasma_004: -1941663308
+      fantasma_005: -884511766
+      fantasma_006: 1076570510
+      fantasma_007: 257519790
+      fantasma_008: 1170784289
+      fantasma_009: -2001369110
+      fantasma_010: 670821114
+      fantasma_011: -1483311808
+      fantasma_012: -1201258268
+      fantasma_013: -1355180135
+      fantasma_014: 1985589740
+      fantasma_015: 945360791
+      fantasma_016: -486384058
+      fantasma_017: 579336005
+      fantasma_018: 994638117
+      fantasma_019: 1083627229
+      fantasma_020: -1691497675
+      fantasma_021: 1489310780
+      fantasma_022: -1549559146
+      fantasma_023: 261995006
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using EnchantedVale.Relations;
 using UnityEngine;
 
@@ -43,9 +44,9 @@ namespace EnchantedVale.Saving
             // a contagem das relações mudou nas versões 2 e 3
             for (int i = 0; i < data.relations.Length; i++)
                 data.relations[i].points = Relationships.UpgradeTrust(data.relations[i].points, data.version);
-            // a versão 4 trouxe o combate: quem já jogava recebe a espada e o escudo iniciais
-            if (data.version < 4)
-                foreach (var id in new[] { "old_sword", "wooden_shield" })
+            // as versões 4 e 5 trouxeram o combate e a magia: quem já jogava recebe o que falta
+            if (data.version < 5)
+                foreach (var id in new[] { "old_sword", "wooden_shield", "old_staff" }.Where(id => data.inventory.All(s => s.item != id)))
                 {
                     int free = Array.FindIndex(data.inventory, s => string.IsNullOrEmpty(s.item));
                     if (free >= 0) data.inventory[free] = new SaveData.Slot { item = id, count = 1 };

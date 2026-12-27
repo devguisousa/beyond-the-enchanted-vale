@@ -151,7 +151,7 @@ namespace EnchantedVale.EditorTools
             }
 
             BuildRooms(hero, time, fader);
-            BuildCave(hero, time, fader);
+            BuildCaves(hero, time, fader);
             BuildVillagers(hero, time);
             Chickens(hero, time, (75.4f, 36.8f, 0), (76.2f, 36f, 1), (70.4f, 37f, 0), (79.4f, 38.4f, 1), (14.4f, 38f, 0), (13.4f, 38.6f, 1), (62.6f, 38.4f, 0));
 

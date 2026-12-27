@@ -7,18 +7,22 @@
             <ui:Label name="coins" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="vitals" picking-mode="Ignore">
-            <ui:VisualElement class="bar" picking-mode="Ignore">
-                <ui:VisualElement class="heart full" picking-mode="Ignore" />
-                <ui:VisualElement class="bar-track" picking-mode="Ignore">
-                    <ui:VisualElement name="health-fill" picking-mode="Ignore" />
+            <ui:VisualElement name="health-track" class="bar-track" picking-mode="Ignore">
+                <ui:VisualElement name="health-fill" class="bar-fill" picking-mode="Ignore">
+                    <ui:VisualElement class="bar-image" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:VisualElement class="bar" picking-mode="Ignore">
-                <ui:VisualElement class="spark" picking-mode="Ignore" />
-                <ui:VisualElement class="bar-track" picking-mode="Ignore">
-                    <ui:VisualElement name="energy-fill" picking-mode="Ignore" />
+            <ui:VisualElement name="energy-track" class="bar-track" picking-mode="Ignore">
+                <ui:VisualElement name="energy-fill" class="bar-fill" picking-mode="Ignore">
+                    <ui:VisualElement class="bar-image" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
+            <ui:VisualElement name="special-track" class="bar-track" picking-mode="Ignore">
+                <ui:VisualElement name="special-fill" class="bar-fill" picking-mode="Ignore">
+                    <ui:VisualElement class="bar-image" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="special-hint" class="hint-key" text="R" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:Label name="notice" picking-mode="Ignore" />
         <ui:VisualElement name="shop">

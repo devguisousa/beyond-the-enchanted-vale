@@ -1,0 +1,689 @@
+fileFormatVersion: 2
+guid: 29509fb74b830f84facc242cd2c41947
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4484807274245061403
+    second: especial_espada_01_0
+  - first:
+      213: -5015123538893337552
+    second: especial_espada_01_1
+  - first:
+      213: -4573602447336829940
+    second: especial_espada_01_2
+  - first:
+      213: 1287143716405631064
+    second: especial_espada_01_3
+  - first:
+      213: 6562630593959994480
+    second: especial_espada_01_4
+  - first:
+      213: 6899173860641858218
+    second: especial_espada_01_5
+  - first:
+      213: -971456129492352112
+    second: especial_espada_01_6
+  - first:
+      213: 4197632254908356266
+    second: especial_espada_01_7
+  - first:
+      213: -7708139244267256889
+    second: especial_espada_01_8
+  - first:
+      213: 1571530617536232837
+    second: especial_espada_01_9
+  - first:
+      213: 5540996720150950122
+    second: especial_espada_01_10
+  - first:
+      213: -5287651850353653714
+    second: especial_espada_01_11
+  - first:
+      213: 384530735264081301
+    second: especial_espada_01_12
+  - first:
+      213: -9199136062663549868
+    second: especial_espada_01_13
+  - first:
+      213: 2936300416673729460
+    second: especial_espada_01_14
+  - first:
+      213: 1022145329451584041
+    second: especial_espada_01_15
+  - first:
+      213: -8246480257831143042
+    second: especial_espada_01_16
+  - first:
+      213: 5772540863056832926
+    second: especial_espada_01_17
+  - first:
+      213: -8830754451973412679
+    second: especial_espada_01_18
+  - first:
+      213: -1421774414143316528
+    second: especial_espada_01_19
+  - first:
+      213: -6338678780724111586
+    second: especial_espada_01_20
+  - first:
+      213: -2249951863776251394
+    second: especial_espada_01_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.45}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: especial_espada_01_0
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 133
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e4098cab83c2c1c0800000000000000
+      internalID: -4484807274245061403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_1
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 132
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c009f66b3b66ab0800000000000000
+      internalID: -5015123538893337552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_2
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 135
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0c81ae5ecc4780c0800000000000000
+      internalID: -4573602447336829940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_3
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 139
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858db37f36adcd110800000000000000
+      internalID: 1287143716405631064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_4
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 139
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 074a81141c5231b50800000000000000
+      internalID: 6562630593959994480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_5
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 130
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa2e737a21acebf50800000000000000
+      internalID: 6899173860641858218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_6
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 131
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0938bb61cc1b482f0800000000000000
+      internalID: -971456129492352112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_7
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 126
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa6d88bbb4cf04a30800000000000000
+      internalID: 4197632254908356266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_8
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 125
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c3c3326230370590800000000000000
+      internalID: -7708139244267256889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_9
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 118
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58db5e335c23fc510800000000000000
+      internalID: 1571530617536232837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_10
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 117
+        width: 22
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0b336d82395ec40800000000000000
+      internalID: 5540996720150950122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_11
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 94
+        width: 20
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28cbb348ac7e96b0800000000000000
+      internalID: -5287651850353653714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_12
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 84
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 595a2a89aa0265500800000000000000
+      internalID: 384530735264081301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_13
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 83
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c14787d7a165080800000000000000
+      internalID: -9199136062663549868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_14
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 76
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bb4ba9fba5dfb820800000000000000
+      internalID: 2936300416673729460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_15
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 64
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a49c6f2c36f2e00800000000000000
+      internalID: 1022145329451584041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_16
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 73
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e79f3b0b5ed9e8d80800000000000000
+      internalID: -8246480257831143042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_17
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 67
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e99ede9a45f2c1050800000000000000
+      internalID: 5772540863056832926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_18
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 66
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b8ec6ffc9bd27580800000000000000
+      internalID: -8830754451973412679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_19
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 61
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd9f3604b7d44ce0800000000000000
+      internalID: -1421774414143316528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_20
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 61
+        width: 13
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1712a19b3d7808a0800000000000000
+      internalID: -6338678780724111586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: especial_espada_01_21
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 67
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef173ed53b096c0e0800000000000000
+      internalID: -2249951863776251394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      especial_espada_01_0: -4484807274245061403
+      especial_espada_01_1: -5015123538893337552
+      especial_espada_01_10: 5540996720150950122
+      especial_espada_01_11: -5287651850353653714
+      especial_espada_01_12: 384530735264081301
+      especial_espada_01_13: -9199136062663549868
+      especial_espada_01_14: 2936300416673729460
+      especial_espada_01_15: 1022145329451584041
+      especial_espada_01_16: -8246480257831143042
+      especial_espada_01_17: 5772540863056832926
+      especial_espada_01_18: -8830754451973412679
+      especial_espada_01_19: -1421774414143316528
+      especial_espada_01_2: -4573602447336829940
+      especial_espada_01_20: -6338678780724111586
+      especial_espada_01_21: -2249951863776251394
+      especial_espada_01_3: 1287143716405631064
+      especial_espada_01_4: 6562630593959994480
+      especial_espada_01_5: 6899173860641858218
+      especial_espada_01_6: -971456129492352112
+      especial_espada_01_7: 4197632254908356266
+      especial_espada_01_8: -7708139244267256889
+      especial_espada_01_9: 1571530617536232837
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

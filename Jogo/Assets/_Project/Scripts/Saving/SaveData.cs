@@ -12,7 +12,7 @@ namespace EnchantedVale.Saving
     [Serializable]
     public sealed class SaveData
     {
-        public const int CurrentVersion = 4;
+        public const int CurrentVersion = 5;
 
         [Serializable] public struct Slot { public string item; public int count; }
         [Serializable] public struct Plot { public string crop; public int grownDays; public bool watered; }

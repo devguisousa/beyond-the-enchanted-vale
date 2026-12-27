@@ -26,7 +26,7 @@ namespace EnchantedVale.UI
         Button bagTab, peopleTab;
         PeoplePage peoplePage;
         Label gift, notice;
-        VisualElement root, vitals, health, energy, eatRow;
+        VisualElement root, vitals, health, energy, special, specialHint, eatRow;
         HeroCombat combat;
         float noticeUntil;
         Label clock, hint, itemName, coins;
@@ -60,6 +60,8 @@ namespace EnchantedVale.UI
             vitals = root.Q("vitals");
             health = root.Q("health-fill");
             energy = root.Q("energy-fill");
+            special = root.Q("special-fill");
+            specialHint = root.Q("special-hint");
             notice = root.Q<Label>("notice");
             notice.text = string.Empty;
             eatRow = root.Q("eat-row");
@@ -122,13 +124,18 @@ namespace EnchantedVale.UI
         void RefreshVitals()
         {
             var state = combat.Vitals;
-            bool visible = !player.IsLocked && (combat.Weapon != null || !state.IsFull);
+            bool visible = !player.IsLocked && (combat.Weapon != null || combat.Held(ItemKind.Staff) != null || !state.IsFull);
             vitals.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
             if (visible)
             {
                 health.style.width = Length.Percent(state.Health / Vitals.MaxHealth * 100f);
                 energy.style.width = Length.Percent(state.Energy / Vitals.MaxEnergy * 100f);
-                health.EnableInClassList("low", state.Health < Vitals.MaxHealth * 0.3f);
+                special.style.width = Length.Percent(combat.Special.Value / SpecialGauge.Max * 100f);
+                // cheia, a barra de especial pulsa; com pouca vida, a de vida
+                bool beat = Time.time * 3f % 1f < 0.5f;
+                special.EnableInClassList("bright", combat.Special.IsFull && beat);
+                health.EnableInClassList("bright", state.Health < Vitals.MaxHealth * 0.3f && beat);
+                specialHint.style.display = combat.Special.IsFull ? DisplayStyle.Flex : DisplayStyle.None;
             }
             var held = inventory.Selected;
             eatRow.style.display = !held.IsEmpty && held.Item.Healing > 0 && state.Health < Vitals.MaxHealth && player.CanAct ? DisplayStyle.Flex : DisplayStyle.None;
@@ -219,7 +226,7 @@ namespace EnchantedVale.UI
         {
             var stack = inventory.Items[index];
             if (stack.IsEmpty) return;
-            card.Show(stack.Item, stack.Item.Kind == ItemKind.Weapon ? $"Dano {stack.Item.Damage:0}" : stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
+            card.Show(stack.Item, stack.Item.Damage > 0f ? $"Dano {stack.Item.Damage:0}" : stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
         }
 
         // primeiro clique pega, segundo solta

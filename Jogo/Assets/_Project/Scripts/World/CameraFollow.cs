@@ -1,3 +1,4 @@
+using EnchantedVale.Combat;
 using UnityEngine;
 
 namespace EnchantedVale.World
@@ -17,6 +18,7 @@ namespace EnchantedVale.World
         void LateUpdate()
         {
             Vector2 center = CenterFor((Vector2)target.position + offset, AreaOf(target.position), halfView);
+            center += CameraShake.Offset();
             transform.position = new Vector3(center.x, center.y, transform.position.z);
         }
 

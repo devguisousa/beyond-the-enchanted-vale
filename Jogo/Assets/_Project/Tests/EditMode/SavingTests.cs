@@ -71,13 +71,14 @@ namespace EnchantedVale.Tests
         }
 
         [Test]
-        public void JogoAntigoGanhaEspadaEEscudo()
+        public void JogoAntigoGanhaAsArmasIniciais()
         {
-            SaveFile.Write(new SaveData { version = 3, inventory = new[] { new SaveData.Slot { item = "carrot", count = 7 }, default, default, default } });
+            SaveFile.Write(new SaveData { version = 3, inventory = new[] { new SaveData.Slot { item = "carrot", count = 7 }, default, default, default, default } });
             var bag = SaveFile.Read().inventory;
             Assert.AreEqual("carrot", bag[0].item);
             Assert.AreEqual("old_sword", bag[1].item);
             Assert.AreEqual("wooden_shield", bag[2].item);
+            Assert.AreEqual("old_staff", bag[3].item);
         }
 
         [TestCase(false, "Você está parado, Ana.")]

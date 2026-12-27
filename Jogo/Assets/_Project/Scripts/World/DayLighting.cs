@@ -14,8 +14,8 @@ namespace EnchantedVale.World
 
         [Header("Gruta")]
         [SerializeField] Transform viewer;
-        [SerializeField] Rect cave;
-        [SerializeField] Color caveTint = new(0.40f, 0.46f, 0.60f);
+        [SerializeField] Rect[] caves;
+        [SerializeField] Color caveTint = new(0.33f, 0.34f, 0.48f);
         [Tooltip("Luz fraca que acompanha o herói debaixo da terra.")]
         [SerializeField] Light2D lamp;
 
@@ -37,7 +37,7 @@ namespace EnchantedVale.World
 
         void Update()
         {
-            bool inside = cave.Contains(viewer.position);
+            bool inside = System.Array.Exists(caves, c => c.Contains(viewer.position));
             if (inside != underground)
             {
                 underground = inside;

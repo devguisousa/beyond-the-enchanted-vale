@@ -5,6 +5,8 @@ using UnityEngine;
 
 namespace EnchantedVale.Combat
 {
+    public enum Presence { Always, Day, Night }
+
     /// <summary>
     /// O que toda criatura tem: vida, dano, recuo, tontura, morte, itens e retorno no dia seguinte.
     /// O jeito de cada uma fica nas classes que herdam daqui.
@@ -23,8 +25,9 @@ namespace EnchantedVale.Combat
         [SerializeField] SpriteRenderer shadow;
         [SerializeField] SpriteRenderer bar;
         [SerializeField] SpriteRenderer barFill;
-        [Tooltip("Some à noite: há menos criaturas, porém mais fortes.")]
-        [SerializeField] bool dayOnly;
+        [SerializeField] protected EffectLibrary effects;
+        [Tooltip("Quando aparece. À noite há menos criaturas, porém mais fortes.")]
+        [SerializeField] Presence presence;
 
         protected Rigidbody2D Body { get; private set; }
         protected HeroCombat Target { get; private set; }
@@ -37,6 +40,8 @@ namespace EnchantedVale.Combat
         public float Radius => data.Radius;
         public float Health => health;
         public bool IsDead => deathStart >= 0f;
+        /// <summary>Se um golpe a alcança agora.</summary>
+        public virtual bool CanBeHit => present && !IsDead;
         public bool IsStunned => Time.time < stunnedUntil;
         protected bool IsNight => time.Clock.Hour is >= 20f or < 6f;
         float Power => IsNight ? EnemyData.NightPower : 1f;
@@ -54,7 +59,7 @@ namespace EnchantedVale.Combat
             solid = GetComponent<Collider2D>();
             Target = hero.GetComponent<HeroCombat>();
             Home = transform.position;
-            present = true;
+            present = BelongsNow;
             Revive();
         }
 
@@ -76,9 +81,11 @@ namespace EnchantedVale.Combat
             Body.position = Home;
             Body.linearVelocity = Vector2.zero;
             stunnedUntil = barUntil = 0f;
-            SetPresent(present);
+            SetPresent(BelongsNow);
             OnRevived();
         }
+
+        bool BelongsNow => presence == Presence.Always || presence == Presence.Night == IsNight;
 
         void SetPresent(bool value)
         {
@@ -103,7 +110,7 @@ namespace EnchantedVale.Combat
             }
             float distance = ToHero.magnitude;
             // aparece ou some só com o herói longe
-            if (dayOnly && distance > WakeUpDistance && present == IsNight) SetPresent(!IsNight);
+            if (distance > WakeUpDistance && present != BelongsNow) Revive();
             if (!present) return;
             if (hero.IsLocked || Target.Vitals.IsDown || distance > WakeUpDistance)
             {
@@ -128,6 +135,12 @@ namespace EnchantedVale.Combat
         protected virtual void OnRevived() { }
         /// <summary>Apanhou ou ficou tonta: interrompe o que estava fazendo.</summary>
         protected virtual void OnInterrupted() { }
+        /// <summary>Levou um golpe, mesmo que não tenha interrompido nada.</summary>
+        protected virtual void OnHurt() { }
+        /// <summary>Se um golpe comum a interrompe e empurra.</summary>
+        protected virtual bool FlinchesWhenHit => true;
+
+        protected void SetVisible(bool visible) => image.enabled = shadow.enabled = visible && present;
 
         protected void Show(int frame) => image.sprite = frames[frame];
         protected void Face(float x)
@@ -135,10 +148,20 @@ namespace EnchantedVale.Combat
             if (Mathf.Abs(x) > 0.05f) image.flipX = x < 0f;
         }
 
-        /// <summary>Acerta o herói se ele estiver perto o bastante.</summary>
-        protected bool TryHit(float range)
+        /// <summary>Arrastada por uma magia.</summary>
+        public void Pull(Vector2 velocity)
         {
-            if (ToHero.magnitude > range) return false;
+            if (!CanBeHit) return;
+            Body.linearVelocity = velocity * (FlinchesWhenHit ? 1f : 0.5f);
+            recoilUntil = Time.time + 0.06f;
+        }
+
+        /// <summary>Acerta o herói se ele estiver perto o bastante.</summary>
+        protected bool TryHit(float range) => TryHitAt(transform.position, range);
+
+        protected bool TryHitAt(Vector2 point, float range)
+        {
+            if (Vector2.Distance(hero.transform.position, point) > range) return false;
             float stun = Target.TakeHit(data.Damage * Power, transform.position, data.Heavy);
             if (stun > 0f)
             {
@@ -150,14 +173,18 @@ namespace EnchantedVale.Combat
 
         public void TakeHit(float damage, Vector2 push)
         {
-            if (IsDead || !present) return;
+            if (!CanBeHit) return;
             health -= damage;
             tintUntil = Time.time + 0.12f;
             barUntil = Time.time + BarSeconds;
-            recoilUntil = Time.time + 0.14f;
-            Body.linearVelocity = push * data.Recoil;
-            Show(HurtFrame);
-            OnInterrupted();
+            if (FlinchesWhenHit)
+            {
+                recoilUntil = Time.time + 0.14f;
+                Body.linearVelocity = push * data.Recoil;
+                Show(HurtFrame);
+                OnInterrupted();
+            }
+            OnHurt();
             if (health <= 0f) Die();
         }
 
