@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: Rooted
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Combat.EnemyData
   displayName: Enraizado
+  level: 7
+  experience: 80
   health: 150
   damage: 24
   heavy: 1

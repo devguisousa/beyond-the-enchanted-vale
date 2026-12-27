@@ -1,3 +1,4 @@
+using EnchantedVale.Combat;
 using System.Linq;
 using EnchantedVale.Farming;
 using EnchantedVale.Items;
@@ -40,6 +41,9 @@ namespace EnchantedVale.Saving
                 coins = player.Inventory.Wallet.Coins,
                 inventory = Enumerable.Range(0, bag.Capacity).Select(i => bag[i].IsEmpty ? default : new SaveData.Slot { item = bag[i].Item.Id, count = bag[i].Count, wear = bag[i].Wear, level = bag[i].Level }).ToArray(),
                 garden = garden.Plots.Select(p => new SaveData.Plot { crop = p.State.Crop != null ? p.State.Crop.Id : null, grownDays = p.State.GrownDays, watered = p.State.Watered }).ToArray(),
+                level = player.Growth.Level,
+                experience = player.Growth.Experience,
+                talents = player.Growth.Ranks,
                 story = player.Story.ToArray(),
                 relations = player.Relations.ToArray()
             };
@@ -53,6 +57,8 @@ namespace EnchantedVale.Saving
             player.Inventory.Items.Load(data.inventory.Select(s => new ItemStack(catalog.Item(s.item), s.count, s.wear, s.level)).ToArray());
             player.Inventory.Select(data.selectedSlot);
             player.Inventory.Wallet.Load(data.coins);
+            player.Growth.Load(data.level, data.experience, data.talents);
+            player.GetComponent<HeroCombat>().Vitals.Restore();
             for (int i = 0; i < garden.Plots.Count && i < data.garden.Length; i++)
                 garden.Plots[i].Load(catalog.Crop(data.garden[i].crop), data.garden[i].grownDays, data.garden[i].watered);
             player.Story.Load(data.story);

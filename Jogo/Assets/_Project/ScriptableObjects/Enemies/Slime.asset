@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: Slime
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Combat.EnemyData
   displayName: Slime
+  level: 1
+  experience: 12
   health: 32
-  damage: 10
+  damage: 8
   heavy: 0
   speed: 2.1
   sight: 4.2

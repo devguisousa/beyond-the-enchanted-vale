@@ -19,12 +19,18 @@ namespace EnchantedVale.UI
         [SerializeField] GameTime time;
         [Tooltip("Todas as pessoas do jogo, para a página de relações.")]
         [SerializeField] DialogueData[] people;
+        [Tooltip("Desenho de cada talento, na ordem de Talent.")]
+        [SerializeField] Sprite[] talentIcons;
 
         readonly SlotView[] hotbar = new SlotView[PlayerInventory.HotbarSize];
         readonly SlotView[] bag = new SlotView[PlayerInventory.Capacity];
-        VisualElement hintRow, giftRow, window, bagPage, notebook;
-        Button bagTab, peopleTab;
+        VisualElement hintRow, giftRow, window, bagPage, notebook, heroNotes, experience;
+        Button bagTab, peopleTab, heroTab;
+        Label level;
         PeoplePage peoplePage;
+        HeroPage heroPage;
+
+        enum Page { Bag, Hero, People }
         Label gift, notice;
         VisualElement root, vitals, health, energy, special, specialHint, eatRow;
         HeroCombat combat;
@@ -82,8 +88,13 @@ namespace EnchantedVale.UI
             bagPage = root.Q("bag-page");
             notebook = root.Q("notebook");
             peoplePage = new PeoplePage(root.Q<ScrollView>("people"), people);
-            (bagTab = root.Q<Button>("tab-bag")).clicked += () => ShowPeople(false);
-            (peopleTab = root.Q<Button>("tab-people")).clicked += () => ShowPeople(true);
+            (bagTab = root.Q<Button>("tab-bag")).clicked += () => ShowPage(Page.Bag);
+            (peopleTab = root.Q<Button>("tab-people")).clicked += () => ShowPage(Page.People);
+            (heroTab = root.Q<Button>("tab-hero")).clicked += () => ShowPage(Page.Hero);
+            heroNotes = root.Q("hero-notes");
+            heroPage = new HeroPage(heroNotes, talentIcons);
+            level = root.Q<Label>("level");
+            experience = root.Q("experience-fill");
 
             var bar = root.Q("hotbar");
             for (int i = 0; i < hotbar.Length; i++)
@@ -126,22 +137,26 @@ namespace EnchantedVale.UI
         void RefreshVitals()
         {
             var state = combat.Vitals;
+            heroTab.EnableInClassList("news", player.Growth.Points > 0);
             bool visible = !player.IsLocked && (combat.Weapon != null || combat.Held(ItemKind.Staff) != null || !state.IsFull);
             vitals.style.display = visible ? DisplayStyle.Flex : DisplayStyle.None;
             if (visible)
             {
-                health.style.width = Length.Percent(state.Health / Vitals.MaxHealth * 100f);
-                energy.style.width = Length.Percent(state.Energy / Vitals.MaxEnergy * 100f);
+                health.style.width = Length.Percent(state.Health / state.MaxHealth * 100f);
+                energy.style.width = Length.Percent(state.Energy / state.MaxEnergy * 100f);
+                level.text = player.Growth.Level.ToString();
+                experience.style.width = Length.Percent(player.Growth.IsAtTop ? 100f : player.Growth.Experience * 100f / player.Growth.Needed);
                 special.style.width = Length.Percent(combat.Special.Value / SpecialGauge.Max * 100f);
                 // cheia, a barra de especial pulsa; com pouca vida, a de vida
                 bool beat = Time.time * 3f % 1f < 0.5f;
                 special.EnableInClassList("bright", combat.Special.IsFull && beat);
-                health.EnableInClassList("bright", state.Health < Vitals.MaxHealth * 0.3f && beat);
+                health.EnableInClassList("bright", state.Health < state.MaxHealth * 0.3f && beat);
                 specialHint.style.display = combat.Special.IsFull ? DisplayStyle.Flex : DisplayStyle.None;
             }
             var held = inventory.Selected;
-            eatRow.style.display = !held.IsEmpty && held.Item.Healing > 0 && state.Health < Vitals.MaxHealth && player.CanAct ? DisplayStyle.Flex : DisplayStyle.None;
+            eatRow.style.display = !held.IsEmpty && held.Item.Healing > 0 && state.Health < state.MaxHealth && player.CanAct ? DisplayStyle.Flex : DisplayStyle.None;
             if (notice.text.Length > 0 && Time.time > noticeUntil) notice.text = string.Empty;
+            notice.style.display = notice.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         void ShowNotice(ItemData item, int count, int coins)
@@ -178,13 +193,16 @@ namespace EnchantedVale.UI
             }
         }
 
-        void ShowPeople(bool show)
+        void ShowPage(Page page)
         {
-            bagPage.style.display = show ? DisplayStyle.None : DisplayStyle.Flex;
-            notebook.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
-            bagTab.EnableInClassList("active", !show);
-            peopleTab.EnableInClassList("active", show);
-            if (show) peoplePage.Refresh(player, time.Clock.Day);
+            bagPage.style.display = page == Page.Bag ? DisplayStyle.Flex : DisplayStyle.None;
+            notebook.style.display = page == Page.People ? DisplayStyle.Flex : DisplayStyle.None;
+            heroNotes.style.display = page == Page.Hero ? DisplayStyle.Flex : DisplayStyle.None;
+            bagTab.EnableInClassList("active", page == Page.Bag);
+            peopleTab.EnableInClassList("active", page == Page.People);
+            heroTab.EnableInClassList("active", page == Page.Hero);
+            if (page == Page.People) peoplePage.Refresh(player, time.Clock.Day);
+            if (page == Page.Hero) heroPage.Show(player.Growth, player.HeroName, player.Appearance.Picture);
         }
 
         void RefreshCoins() => coins.text = inventory.Wallet.Coins.ToString();
@@ -224,7 +242,7 @@ namespace EnchantedVale.UI
             picked = -1;
             window.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             if (open) ShowCard(inventory.SelectedIndex);
-            if (open) ShowPeople(false);
+            if (open) ShowPage(Page.Bag);
             if (open) player.Lock();
             else player.Unlock();
             RefreshItems();

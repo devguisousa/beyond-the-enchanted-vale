@@ -22,6 +22,10 @@
                     <ui:VisualElement class="bar-image" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
+            <ui:Label name="level" picking-mode="Ignore" />
+            <ui:VisualElement name="experience" picking-mode="Ignore">
+                <ui:VisualElement name="experience-fill" picking-mode="Ignore" />
+            </ui:VisualElement>
             <ui:Label name="special-hint" class="hint-key" text="R" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:Label name="notice" picking-mode="Ignore" />
@@ -72,7 +76,9 @@
                 </ui:VisualElement>
                 <ui:ScrollView name="people" horizontal-scroller-visibility="Hidden" />
             </ui:VisualElement>
+            <ui:VisualElement name="hero-notes" />
             <ui:Button name="tab-bag" text="Mochila" class="sign" />
+            <ui:Button name="tab-hero" text="Talentos" class="sign" />
             <ui:Button name="tab-people" text="Pessoas" class="sign" />
         </ui:VisualElement>
         <ui:VisualElement name="bottom" picking-mode="Ignore">

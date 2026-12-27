@@ -39,6 +39,8 @@ namespace EnchantedVale.Combat
 
         public bool IsCharging => chargeStart >= 0f;
         public ItemData Staff => combat.Held(ItemKind.Staff);
+        float ChargeTime => ChargeSeconds * player.Growth.ChargeTime;
+        bool Spend(float energy) => combat.Vitals.Spend(energy * player.Growth.SpellCost);
         MagicClips Clips => effects.MagicOf(Staff.Element);
 
         void Awake()
@@ -75,7 +77,7 @@ namespace EnchantedVale.Combat
             view.Tick(Vector2.zero, combat.AimDirection(), 0f);
             view.Override(Frame(ChannelMove, (int)(time * ChannelFps) % Frames));
             if (ground == null) ShowEnergy(Clips.gatherGround, Clips.gatherCrystal, loop: false);
-            if (!ready && time >= ChargeSeconds)
+            if (!ready && time >= ChargeTime)
             {
                 ready = true;
                 HideEnergy();
@@ -104,11 +106,11 @@ namespace EnchantedVale.Combat
 
         void Release()
         {
-            bool charged = Time.time - chargeStart >= ChargeSeconds;
+            bool charged = Time.time - chargeStart >= ChargeTime;
             StopCharging();
             Vector2 direction = combat.AimDirection();
-            if (charged && combat.Vitals.Spend(OrbEnergy)) StartCoroutine(Cast(direction, () => Shoot(Clips.orb, 6.5f, 2.6f, 0.55f, 1.9f)));
-            else if (combat.Vitals.Spend(BoltEnergy)) StartCoroutine(Cast(direction, () => Shoot(Clips.bolt, 11f, 1f, 0.28f, 0.7f)));
+            if (charged && Spend(OrbEnergy)) StartCoroutine(Cast(direction, () => Shoot(Clips.orb, 6.5f, 2.6f, 0.55f, 1.9f)));
+            else if (Spend(BoltEnergy)) StartCoroutine(Cast(direction, () => Shoot(Clips.bolt, 11f, 1f, 0.28f, 0.7f)));
         }
 
         void StopCharging()
@@ -146,7 +148,7 @@ namespace EnchantedVale.Combat
         // ---------------------------------------------------------------- círculo e especiais
         public bool CastCircle(Vector2 point)
         {
-            if (Staff == null || !combat.IsFree || !combat.Vitals.Spend(CircleEnergy)) return false;
+            if (Staff == null || !combat.IsFree || !Spend(CircleEnergy)) return false;
             StartCoroutine(Cast(point - (Vector2)transform.position, () => Circle(point, 1f)));
             return true;
         }
@@ -154,7 +156,7 @@ namespace EnchantedVale.Combat
         void Circle(Vector2 point, float power)
         {
             float damage = combat.Edge * power;
-            AreaSpell.Play(combat, effects, Clips.circle, point, CircleRadius, Staff.Element, false, (0.52f, damage * 1.6f), (0.64f, damage * 0.8f), (0.76f, damage * 0.8f));
+            AreaSpell.Play(combat, effects, Clips.circle, point, CircleRadius * player.Growth.CircleSize, Staff.Element, false, (0.52f, damage * 1.6f), (0.64f, damage * 0.8f), (0.76f, damage * 0.8f));
         }
 
         /// <summary>Cajado: o eclipse. Grimórios: três círculos seguidos.</summary>

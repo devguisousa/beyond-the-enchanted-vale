@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace EnchantedVale.Combat
 {
-    /// <summary>Sinal que sobe da criatura quando um golpe pega em uma fraqueza ou em uma resistência.</summary>
+    /// <summary>Sinal que sobe da criatura: fraqueza, resistência ou golpe em cheio.</summary>
     public sealed class AffinityMark : MonoBehaviour
     {
         const float Seconds = 0.8f, Rise = 0.5f;
@@ -12,11 +12,14 @@ namespace EnchantedVale.Combat
         Vector3 from;
         float start;
 
-        public static void Show(EffectLibrary library, DamageKind kind, bool weak, Vector3 position)
+        public static void Show(EffectLibrary library, DamageKind kind, bool weak, Vector3 position) =>
+            Show(library, (weak ? library.weakMarks : library.resistMarks)[(int)kind], position);
+
+        public static void Show(EffectLibrary library, Sprite sign, Vector3 position)
         {
             var mark = new GameObject("Affinity Mark").AddComponent<AffinityMark>();
             mark.image = mark.gameObject.AddComponent<SpriteRenderer>();
-            mark.image.sprite = (weak ? library.weakMarks : library.resistMarks)[(int)kind];
+            mark.image.sprite = sign;
             mark.image.sharedMaterial = library.material;
             mark.image.sortingOrder = 30;
             mark.from = position;

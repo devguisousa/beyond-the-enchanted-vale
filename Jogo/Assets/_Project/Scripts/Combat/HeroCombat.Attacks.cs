@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using EnchantedVale.Characters;
 using EnchantedVale.Items;
+using EnchantedVale.Progress;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -25,7 +26,7 @@ namespace EnchantedVale.Combat
             }
             // com a barra cheia, o contra-ataque vira especial
             if (CanCounter && UseSpecial()) return true;
-            if (!Vitals.Spend(weapon.EnergyCost)) return false;
+            if (!Vitals.Spend(weapon.EnergyCost * player.Growth.BlowCost)) return false;
             if (direction != Vector2.zero) view.Tick(Vector2.zero, direction, 0f);
             aim = direction == Vector2.zero ? view.Facing.Direction : direction.normalized;
             StartCoroutine(Swing(weapon));
@@ -57,13 +58,13 @@ namespace EnchantedVale.Combat
                         Fire(weapon, aim);
                         WearOut(player.Inventory.SelectedIndex);
                     }
-                    else if (hit >= 0) Strike(weapon, move, direction, breaksRocks: hit == 0);
+                    else if (hit >= 0) Strike(weapon, move, direction, breaksRocks: hit == 0, isLast: moves.Length > 1 && combo == moves.Length - 1);
                     if (i >= 6 && queued) break;
                     yield return new WaitForSeconds(move.SecondsOf(i, weapon.SwingSeconds));
                 }
                 combo = (combo + 1) % moves.Length;
             }
-            while (queued && combo != 0 && !player.Inventory.Selected.IsBroken && Vitals.Spend(weapon.EnergyCost));
+            while (queued && combo != 0 && !player.Inventory.Selected.IsBroken && Vitals.Spend(weapon.EnergyCost * player.Growth.BlowCost));
             comboUntil = Time.time + ComboSeconds;
             FinishMove();
         }
@@ -79,9 +80,9 @@ namespace EnchantedVale.Combat
         void PlayFromChest(EffectClip clip) =>
             Effect.Play(effects, clip, (Vector2)transform.position + Vector2.up * ChestHeight, 20, view.Facing.Mirrored, (int)view.Facing.View, Views);
 
-        void Strike(ItemData weapon, WeaponMove move, Vector2 direction, bool breaksRocks)
+        void Strike(ItemData weapon, WeaponMove move, Vector2 direction, bool breaksRocks, bool isLast)
         {
-            float power = move.Power * (CanCounter ? CounterPower : 1f), reach = weapon.Reach + move.ExtraReach;
+            float power = move.Power * (CanCounter ? CounterPower : 1f) * (isLast ? player.Growth.LastBlow : 1f), reach = weapon.Reach + move.ExtraReach;
             bool any = false;
             Vector2 here = transform.position;
             for (int i = Enemy.Alive.Count - 1; i >= 0; i--)
@@ -142,6 +143,13 @@ namespace EnchantedVale.Combat
         public void Hit(Enemy enemy, float damage, Vector2 push, DamageKind kind)
         {
             Effect.Play(effects, effects.HitOf(kind), enemy.transform.position + Vector3.up * 0.6f, 21);
+            // só golpes de arma acertam em cheio
+            if (Weapon != null && UnityEngine.Random.value < player.Growth.CriticalChance)
+            {
+                damage *= HeroGrowth.CriticalPower;
+                AffinityMark.Show(effects, effects.criticalMark, enemy.transform.position + Vector3.up * 1.2f);
+                CameraShake.Kick(4f);
+            }
             enemy.TakeHit(damage, push, kind);
             Special.Add(SpecialGauge.PerHit);
         }

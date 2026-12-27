@@ -36,6 +36,10 @@ namespace EnchantedVale.Combat
         [SerializeField] Presence presence;
         [Tooltip("A gruta onde vive. Quando o herói sai dela, a criatura se refaz.")]
         [SerializeField] Rect area;
+        [Tooltip("Zero: o nível da espécie.")]
+        [SerializeField, Min(0)] int level;
+        [Tooltip("Dezena e unidade do nível, ao lado da barra de vida.")]
+        [SerializeField] SpriteRenderer[] levelDigits;
 
         protected Rigidbody2D Body { get; private set; }
         protected HeroCombat Target { get; private set; }
@@ -52,7 +56,9 @@ namespace EnchantedVale.Combat
         public virtual bool CanBeHit => present && !IsDead;
         public bool IsStunned => Time.time < stunnedUntil;
         protected bool IsNight => time.Clock.Hour is >= 20f or < 6f;
-        float Power => IsNight ? EnemyData.NightPower : 1f;
+        public int Level => level > 0 ? level : data.Level;
+        float Growth => 1f + EnemyData.PowerPerLevel * (Level - data.Level);
+        float Power => Growth * (IsNight ? EnemyData.NightPower : 1f);
         protected Vector2 ToHero => (Vector2)hero.transform.position - (Vector2)transform.position;
         protected float FromHome => Vector2.Distance(transform.position, Home);
 
@@ -232,15 +238,31 @@ namespace EnchantedVale.Combat
             Body.linearVelocity = Vector2.zero;
             solid.enabled = false;
             alive.Remove(this);
+            hero.Growth.Gain(hero.Growth.WorthOf(Mathf.RoundToInt(data.Experience * Power), Level));
             float luck = IsNight ? 1.5f : 1f;
             foreach (var drop in data.Drops)
                 if (Random.value < drop.chance * luck) Loot.Drop(drop.item, transform.position, hero, image.sharedMaterial);
+        }
+
+        /// <summary>O número fica vermelho quando a criatura está bem acima do herói.</summary>
+        void ShowLevel(bool visible)
+        {
+            var color = Level - hero.Growth.Level >= 3 ? new Color(1f, 0.42f, 0.36f) : Color.white;
+            for (int i = 0; i < levelDigits.Length; i++)
+            {
+                int digit = i == 0 ? Level / 10 : Level % 10;
+                levelDigits[i].enabled = visible && (i > 0 || digit > 0);
+                if (!levelDigits[i].enabled) continue;
+                levelDigits[i].sprite = effects.digits[digit];
+                levelDigits[i].color = color;
+            }
         }
 
         void ShowBar()
         {
             bool visible = present && !IsDead && Time.time < barUntil;
             bar.enabled = barFill.enabled = visible;
+            ShowLevel(visible);
             if (visible) barFill.transform.localScale = new Vector3(Mathf.Clamp01(health / (data.Health * Power)), 1f, 1f);
         }
     }

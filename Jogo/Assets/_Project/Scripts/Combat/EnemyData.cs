@@ -12,9 +12,12 @@ namespace EnchantedVale.Combat
 
         [Serializable] public struct Affinity { public DamageKind kind; [Tooltip("Acima de 1, fraqueza; abaixo, resistência.")] public float factor; }
 
-        public const float NightPower = 1.35f;
+        public const float NightPower = 1.35f, PowerPerLevel = 0.12f;
 
         [SerializeField] string displayName;
+        [Tooltip("Nível em que valem a vida, o dano e a experiência abaixo.")]
+        [SerializeField, Min(1)] int level = 1;
+        [SerializeField, Min(0)] int experience = 10;
         [SerializeField] float health = 30f;
         [SerializeField] float damage = 10f;
         [Tooltip("Golpe forte: o bloqueio no momento certo desequilibra por mais tempo.")]
@@ -31,6 +34,8 @@ namespace EnchantedVale.Combat
         [SerializeField] Drop[] drops;
 
         public string DisplayName => displayName;
+        public int Level => level;
+        public int Experience => experience;
         public float Health => health;
         public float Damage => damage;
         public bool Heavy => heavy;

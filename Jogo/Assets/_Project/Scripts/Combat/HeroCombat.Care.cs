@@ -41,7 +41,7 @@ namespace EnchantedVale.Combat
                 int bites = Mathf.Max(0, (i - FirstBite) / 2 + (i >= FirstBite ? 1 : 0));
                 food.enabled = bites < 3;
                 if (food.enabled) food.sprite = Bitten(item.Icon, bites);
-                if (i == SwallowFrame && player.Inventory.Items.Remove(item, 1)) Vitals.Heal(item.Healing);
+                if (i == SwallowFrame && player.Inventory.Items.Remove(item, 1)) Vitals.Heal(item.Healing * player.Growth.FoodPower);
                 yield return new WaitForSeconds(EatFrameSeconds);
             }
             StopEating();

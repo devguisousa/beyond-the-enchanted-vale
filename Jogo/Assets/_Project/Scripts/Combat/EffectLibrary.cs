@@ -59,6 +59,10 @@ namespace EnchantedVale.Combat
         [Header("Avisos sobre a criatura, na ordem de DamageKind")]
         public Sprite[] weakMarks;
         public Sprite[] resistMarks;
+        public Sprite criticalMark;
+        [Tooltip("Números de 0 a 9, para o nível das criaturas.")] public Sprite[] digits;
+        [Header("Evolução")]
+        public EffectClip levelUp;
 
         public Material material;
 

@@ -24,6 +24,9 @@ namespace EnchantedVale.Saving
         public int day;
         public Vector2 heroPosition;
         public int selectedSlot;
+        /// <summary>Zero em jogos salvos antes dos níveis: começa do primeiro.</summary>
+        public int level, experience;
+        public int[] talents = Array.Empty<int>();
         /// <summary>Jogos salvos antes da loja começam com o valor inicial.</summary>
         public int coins = Wallet.StartingCoins;
         public Slot[] inventory = Array.Empty<Slot>();

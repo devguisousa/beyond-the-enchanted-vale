@@ -69,6 +69,7 @@ namespace EnchantedVale.Farming
                     inventory.Items.Add(crop.Harvest, crop.HarvestCount);
                     if (crop.SeedsReturned > 0) inventory.Items.Add(crop.Seed, crop.SeedsReturned);
                     FloatingIcon.Show(crop.Harvest.Icon, Position);
+                    player.Growth.Gain(crop.Experience);
                     break;
             }
             Refresh();

@@ -10,7 +10,7 @@
 Label { margin: 0; padding: 0; }
 
 /* números: na Pixelify Sans, o 2 se confunde com o 8 */
-#clock, #coins, .hint-key, #qty, .number, .slot-count, .slot-key, .slot-key, .offer-price, .card-note, .part-count, #forge-side .card-description {    -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf");
+#clock, #coins, .hint-key, #qty, .number, .slot-count, .slot-key, .slot-key, .offer-price, .card-note, .part-count, #forge-side .card-description, #level, #hero-level, #hero-experience, #hero-stats, #hero-points, #talent-text {    -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf");
 }
 
 #clock {
@@ -236,7 +236,9 @@ Label { margin: 0; padding: 0; }
 /* ---------------------------------------------------------------- mochila e caderno */
 #bag { position: absolute; left: 90px; top: 58px; width: 460px; height: 240px; background-image: url("../../Art/UI/Frames/janela_mochila.png"); }
 #tab-bag { left: 98px; top: 6px; }
-#tab-people { left: 180px; top: 6px; }
+#tab-hero { left: 180px; top: 6px; }
+#tab-hero.news { color: rgb(255, 214, 110); }
+#tab-people { left: 262px; top: 6px; }
 #bag-page { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
 #bag-grid { position: absolute; left: 18px; top: 46px; width: 260px; flex-direction: row; flex-wrap: wrap; }
 #bag-grid .slot { width: 30px; height: 30px; margin: 0 2px 2px 0; }
@@ -246,6 +248,33 @@ Label { margin: 0; padding: 0; }
 #bag-side { position: absolute; left: 298px; top: 52px; width: 136px; height: 160px; }
 
 #notebook { position: absolute; left: 14px; top: 34px; width: 432px; height: 188px; background-image: url("../../Art/UI/Frames/caderno.png"); }
+/* talentos: retrato e números à esquerda, três caminhos à direita, o escolhido embaixo */
+#hero-notes { position: absolute; left: 14px; top: 34px; width: 432px; height: 188px; background-image: url("../../Art/UI/Frames/caderno_talentos.png"); }
+#hero-side { position: absolute; left: 12px; top: 9px; width: 98px; height: 172px; }
+#hero-face { width: 40px; height: 48px; -unity-background-scale-mode: scale-to-fit; }
+#hero-name { position: absolute; left: 43px; top: 6px; width: 56px; font-size: 10px; white-space: normal; color: rgb(74, 42, 38); }
+#hero-level { position: absolute; left: 43px; top: 30px; font-size: 16px; color: rgb(150, 72, 46); }
+#hero-track { height: 6px; margin-top: 4px; padding: 1px; background-color: rgb(74, 48, 50); }
+#hero-fill { height: 4px; background-color: rgb(232, 170, 66); }
+#hero-experience { font-size: 13px; color: rgb(140, 104, 80); }
+#hero-stats { margin-top: 3px; font-size: 15px; color: rgb(74, 42, 38); }
+#hero-points { margin-top: 3px; font-size: 13px; white-space: normal; color: rgb(150, 72, 46); }
+#hero-paths { position: absolute; left: 124px; top: 7px; width: 300px; height: 122px; flex-direction: row; }
+.path { width: 100px; align-items: center; }
+.path-title { font-size: 12px; color: rgb(74, 42, 38); margin-bottom: 2px; }
+.path-grid { width: 88px; flex-direction: row; flex-wrap: wrap; }
+.talent { width: 40px; height: 48px; margin: 0 2px 3px 2px; padding: 3px 0 0 0; border-width: 0; align-items: center; background-color: rgba(0, 0, 0, 0); }
+.talent:hover, .talent:focus { background-color: rgba(200, 140, 70, 0.22); }
+.talent-icon { width: 32px; height: 32px; }
+.talent.locked .talent-icon { opacity: 0.35; }
+.talent.chosen { background-color: rgba(200, 140, 70, 0.4); }
+.pips { flex-direction: row; margin-top: 2px; }
+.pip { width: 7px; height: 7px; margin: 0 1px; background-image: url("../../Art/UI/Frames/qualidade_vazia.png"); }
+.pip.full { background-image: url("../../Art/UI/Frames/qualidade.png"); }
+#talent-title { position: absolute; left: 130px; top: 134px; font-size: 12px; color: rgb(74, 42, 38); }
+#talent-text { position: absolute; left: 130px; top: 149px; width: 208px; font-size: 13px; white-space: normal; color: rgb(104, 76, 62); }
+#talent-learn { position: absolute; left: 346px; top: 148px; width: 72px; }
+
 #people-legend { position: absolute; left: 12px; top: 6px; flex-direction: row; align-items: center; }
 #people-legend Label { margin-right: 8px; font-size: 10px; color: rgb(140, 104, 80); }
 #people { position: absolute; left: 10px; right: 6px; top: 24px; bottom: 9px; }
@@ -292,5 +321,8 @@ Label { margin: 0; padding: 0; }
 #energy-fill .bar-image { width: 96px; height: 7px; background-image: url("../../Art/UI/Frames/energia_cheia.png"); }
 #special-fill .bar-image { width: 80px; height: 6px; background-image: url("../../Art/UI/Frames/especial_cheia.png"); }
 .bright .bar-image { -unity-background-image-tint-color: rgb(255, 210, 190); opacity: 0.72; }
+#level { position: absolute; left: 7px; top: 15px; width: 32px; font-size: 18px; -unity-text-align: middle-center; color: rgb(255, 246, 224); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(60, 16, 30); }
+#experience { position: absolute; left: 44px; top: 47px; width: 70px; height: 3px; padding: 1px; background-color: rgb(26, 18, 32); }
+#experience-fill { height: 1px; background-color: rgb(255, 208, 92); }
 #special-hint { position: absolute; left: 134px; top: 31px; }
-#notice { position: absolute; left: 0; right: 0; bottom: 74px; font-size: 12px; -unity-text-align: middle-center; color: rgb(255, 236, 180); text-shadow: 1px 1px 0 rgb(24, 20, 34); }
+#notice { position: absolute; left: 200px; right: 200px; top: 64px; padding: 3px 8px 4px 8px; background-color: rgba(24, 33, 54, 0.82); font-size: 12px; -unity-text-align: middle-center; color: rgb(255, 236, 180); text-shadow: 1px 1px 0 rgb(24, 20, 34); }

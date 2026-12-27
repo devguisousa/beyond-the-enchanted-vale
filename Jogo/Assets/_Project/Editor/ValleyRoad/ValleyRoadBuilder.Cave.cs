@@ -121,12 +121,13 @@ namespace EnchantedVale.EditorTools
 
         static void BuildNode(GameObject rock, string name, PlayerController hero, GameTime time)
         {
-            var (item, count, blows) = name switch { "minerio_cobre" => (CopperOre(), 2, 4), "minerio_ferro" => (IronOre(), 2, 6), _ => (StoneItem(), 3, 3) };
+            var (item, count, blows, experience) = name switch { "minerio_cobre" => (CopperOre(), 2, 4, 6), "minerio_ferro" => (IronOre(), 2, 6, 10), _ => (StoneItem(), 3, 3, 3) };
             var node = rock.AddComponent<ResourceNode>();
             SetReferences(node, ("item", item), ("hero", hero), ("time", time));
             var data = new SerializedObject(node);
             data.FindProperty("count").intValue = count;
             data.FindProperty("blows").intValue = blows;
+            data.FindProperty("experience").intValue = experience;
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -185,6 +186,16 @@ namespace EnchantedVale.EditorTools
             var bar = Bar("barra", 0.5f, 0f, 8);
             var fill = Bar("barra_cheia", 0f, -10f, 9);
 
+            SpriteRenderer Digit(float x)
+            {
+                var digit = NewSprite("Level Digit", library.digits[0], 9);
+                digit.sharedMaterial = unlit;
+                digit.transform.SetParent(go.transform, false);
+                digit.transform.localPosition = new Vector3(x, shape.bar) / Ppu;
+                digit.enabled = false;
+                return digit;
+            }
+
             Enemy enemy = name switch
             {
                 "slime" => go.AddComponent<Slime>(), "fungo" => go.AddComponent<LivingFungus>(), "fantasma" => go.AddComponent<Ghost>(),
@@ -194,6 +205,9 @@ namespace EnchantedVale.EditorTools
             var data = new SerializedObject(enemy);
             SetArray(data.FindProperty("frames"), frames);
             data.FindProperty("area").rectValue = area;
+            // os pequenos variam de nível, para a gruta não ser toda igual
+            data.FindProperty("level").intValue = KindOf(name).Level + (name is "slime" or "fungo" ? index % 2 : 0);
+            SetArray(data.FindProperty("levelDigits"), Digit(-17f), Digit(-13f));
             // um em cada três pequenos some à noite
             data.FindProperty("presence").enumValueIndex = (int)(name is "slime" or "fungo" && index % 3 == 2 ? Presence.Day : Presence.Always);
             if (name == "enraizado") data.FindProperty("disguised").boolValue = true;
@@ -225,25 +239,27 @@ namespace EnchantedVale.EditorTools
         static EnemyData KindOf(string name) => name switch
         {
             // lodo: a lâmina atravessa sem machucar muito, a água dilui
-            "slime" => EnemyKind("Slime", "Slime", 32f, 10f, false, 2.1f, 4.2f, 7f, 0.35f, 5.5f, Feels((DamageKind.Water, 1.7f), (DamageKind.Physical, 0.75f)), (SlimeGoo(), 0.8f), (SlimeGoo(), 0.25f)),
+            "slime" => EnemyKind("Slime", "Slime", 1, 12, 32f, 8f, false, 2.1f, 4.2f, 7f, 0.35f, 5.5f, Feels((DamageKind.Water, 1.7f), (DamageKind.Physical, 0.75f)), (SlimeGoo(), 0.8f), (SlimeGoo(), 0.25f)),
             // carne de cogumelo: queima fácil e bebe a água
-            "fungo" => EnemyKind("LivingFungus", "Fungo vivo", 46f, 16f, true, 1f, 3.2f, 3.6f, 0.35f, 2.4f, Feels((DamageKind.Fire, 1.8f), (DamageKind.Water, 0.4f)), (MushroomItem(), 0.9f), (MushroomItem(), 0.35f)),
+            "fungo" => EnemyKind("LivingFungus", "Fungo vivo", 2, 18, 46f, 13f, true, 1f, 3.2f, 3.6f, 0.35f, 2.4f, Feels((DamageKind.Fire, 1.8f), (DamageKind.Water, 0.4f)), (MushroomItem(), 0.9f), (MushroomItem(), 0.35f)),
             // couro de pedra: a magia passa, a pancada nem tanto
-            "troll" => EnemyKind("Troll", "Troll", 220f, 34f, true, 1.25f, 6f, 9f, 0.75f, 0f, Feels((DamageKind.Magic, 1.4f), (DamageKind.Physical, 0.65f)), (IronOre(), 1f), (IronOre(), 0.6f)),
-            "enraizado" => EnemyKind("Rooted", "Enraizado", 150f, 24f, true, 1.05f, 5f, 7f, 0.6f, 0f, Feels((DamageKind.Fire, 2f), (DamageKind.Water, 0.3f)), (StoneItem(), 0.7f)),
+            "troll" => EnemyKind("Troll", "Troll", 10, 130, 220f, 34f, true, 1.25f, 6f, 9f, 0.75f, 0f, Feels((DamageKind.Magic, 1.4f), (DamageKind.Physical, 0.65f)), (IronOre(), 1f), (IronOre(), 0.6f)),
+            "enraizado" => EnemyKind("Rooted", "Enraizado", 7, 80, 150f, 24f, true, 1.05f, 5f, 7f, 0.6f, 0f, Feels((DamageKind.Fire, 2f), (DamageKind.Water, 0.3f)), (StoneItem(), 0.7f)),
             // quase não tem corpo para acertar
-            "fantasma" => EnemyKind("Ghost", "Mulher fantasma", 80f, 12f, false, 1.3f, 7f, 11f, 0.4f, 1.6f, Feels((DamageKind.Magic, 1.6f), (DamageKind.Physical, 0.4f))),
+            "fantasma" => EnemyKind("Ghost", "Mulher fantasma", 9, 75, 80f, 12f, false, 1.3f, 7f, 11f, 0.4f, 1.6f, Feels((DamageKind.Magic, 1.6f), (DamageKind.Physical, 0.4f))),
             // o pelo pega fogo; a maldição que carrega já é magia
-            _ => EnemyKind("Werewolf", "Lobisomem", 120f, 18f, false, 4.4f, 7.5f, 13f, 0.5f, 3f, Feels((DamageKind.Fire, 1.6f), (DamageKind.Magic, 0.5f))),
+            _ => EnemyKind("Werewolf", "Lobisomem", 8, 90, 120f, 18f, false, 4.4f, 7.5f, 13f, 0.5f, 3f, Feels((DamageKind.Fire, 1.6f), (DamageKind.Magic, 0.5f))),
         };
 
         static (DamageKind kind, float factor)[] Feels(params (DamageKind kind, float factor)[] affinities) => affinities;
 
-        static EnemyData EnemyKind(string file, string displayName, float health, float damage, bool heavy, float speed, float sight, float territory, float radius, float recoil, (DamageKind kind, float factor)[] affinities, params (ItemData item, float chance)[] drops)
+        static EnemyData EnemyKind(string file, string displayName, int level, int experience, float health, float damage, bool heavy, float speed, float sight, float territory, float radius, float recoil, (DamageKind kind, float factor)[] affinities, params (ItemData item, float chance)[] drops)
         {
             var asset = LoadOrCreate<EnemyData>($"{Root}/ScriptableObjects/Enemies/{file}.asset");
             var data = new SerializedObject(asset);
             data.FindProperty("displayName").stringValue = displayName;
+            data.FindProperty("level").intValue = level;
+            data.FindProperty("experience").intValue = experience;
             data.FindProperty("health").floatValue = health;
             data.FindProperty("damage").floatValue = damage;
             data.FindProperty("heavy").boolValue = heavy;
@@ -291,6 +307,9 @@ namespace EnchantedVale.EditorTools
             Clip("shot", "disparo", 26f, Color.black, 0f);
             Clip("gather", "preparo", 18f, fire, 4.5f);
             Clip("fall", "queda", 18f, fire, 9f);
+            Clip("levelUp", "nivel", 18f, new Color(1f, 0.86f, 0.46f), 7f);
+            data.FindProperty("criticalMark").objectReferenceValue = ArtImporter.ImportSingle(MonsterArt + "/sinal_critico.png");
+            SetArray(data.FindProperty("digits"), Enumerable.Range(0, 10).Select(i => ArtImporter.ImportSingle($"{MonsterArt}/nivel_{i}.png")).ToArray<UnityEngine.Object>());
             Clip("arrow", "flecha", 1f, Color.black, 0f, HeroArt);
             Clip("quarrel", "virote", 1f, Color.black, 0f, HeroArt);
             Clip("knife", "faca", 1f, Color.black, 0f, HeroArt);
@@ -327,7 +346,7 @@ namespace EnchantedVale.EditorTools
                 var files = Directory.GetFiles(folder, art + "_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal);
                 var clip = data.FindProperty(field);
                 // altura do chão no desenho, para os efeitos que nascem dele
-                float? pivot = art.StartsWith("circulo") ? 68f : art.Contains("_chao") ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
+                float? pivot = art.StartsWith("circulo") ? 68f : art.Contains("_chao") ? 44f : art == "nivel" ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
                 SetArray(clip.FindPropertyRelative("frames"), files.Select(f => ArtImporter.ImportSingle(f, 0.5f, pivot)).ToArray<UnityEngine.Object>());
                 clip.FindPropertyRelative("fps").floatValue = fps;
                 clip.FindPropertyRelative("light").colorValue = light;

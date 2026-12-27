@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: LivingFungus
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Combat.EnemyData
   displayName: Fungo vivo
+  level: 2
+  experience: 18
   health: 46
-  damage: 16
+  damage: 13
   heavy: 1
   speed: 1
   sight: 3.2
