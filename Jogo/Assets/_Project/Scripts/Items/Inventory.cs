@@ -1,0 +1,92 @@
+using System;
+
+namespace EnchantedVale.Items
+{
+    public readonly struct ItemStack
+    {
+        public readonly ItemData Item;
+        public readonly int Count;
+
+        public ItemStack(ItemData item, int count)
+        {
+            Item = item;
+            Count = count;
+        }
+
+        public bool IsEmpty => Item == null || Count <= 0;
+    }
+
+    /// <summary>Espaços com itens empilhados. Regra pura, sem interface.</summary>
+    public sealed class Inventory
+    {
+        readonly ItemStack[] slots;
+
+        public Inventory(int capacity) => slots = new ItemStack[capacity];
+
+        public event Action Changed;
+        public int Capacity => slots.Length;
+        public ItemStack this[int index] => slots[index];
+
+        public int CountOf(ItemData item)
+        {
+            int total = 0;
+            foreach (var s in slots) if (s.Item == item) total += s.Count;
+            return total;
+        }
+
+        public bool CanAdd(ItemData item, int count)
+        {
+            int room = 0;
+            foreach (var s in slots) room += s.IsEmpty ? item.MaxStack : s.Item == item ? item.MaxStack - s.Count : 0;
+            return room >= count;
+        }
+
+        /// <summary>Completa pilhas existentes antes de abrir espaço novo. Devolve o que não coube.</summary>
+        public int Add(ItemData item, int count)
+        {
+            int left = Fill(item, count, onlyExisting: true);
+            left = Fill(item, left, onlyExisting: false);
+            if (left != count) Changed?.Invoke();
+            return left;
+        }
+
+        public bool RemoveAt(int index, int count = 1)
+        {
+            var s = slots[index];
+            if (s.IsEmpty || s.Count < count) return false;
+            slots[index] = s.Count == count ? default : new ItemStack(s.Item, s.Count - count);
+            Changed?.Invoke();
+            return true;
+        }
+
+        /// <summary>Move de um espaço para outro: junta se for o mesmo item, troca se não for.</summary>
+        public void Move(int from, int to)
+        {
+            if (from == to || slots[from].IsEmpty) return;
+            var (a, b) = (slots[from], slots[to]);
+            if (a.Item == b.Item && b.Count < b.Item.MaxStack)
+            {
+                int moved = Math.Min(a.Count, b.Item.MaxStack - b.Count);
+                slots[to] = new ItemStack(b.Item, b.Count + moved);
+                slots[from] = a.Count == moved ? default : new ItemStack(a.Item, a.Count - moved);
+            }
+            else (slots[from], slots[to]) = (b, a);
+            Changed?.Invoke();
+        }
+
+        int Fill(ItemData item, int count, bool onlyExisting)
+        {
+            for (int i = 0; i < slots.Length && count > 0; i++)
+            {
+                var s = slots[i];
+                if (onlyExisting ? s.IsEmpty || s.Item != item : !s.IsEmpty) continue;
+                int current = s.IsEmpty ? 0 : s.Count;
+                int added = Math.Min(count, item.MaxStack - current);
+                if (added <= 0) continue;
+                slots[i] = new ItemStack(item, current + added);
+                count -= added;
+            }
+            return count;
+        }
+    }
+}

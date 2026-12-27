@@ -17,6 +17,23 @@ namespace EnchantedVale.Core
             Mirrored = mirrored;
         }
 
+        /// <summary>Para onde aponta, como vetor de tamanho 1.</summary>
+        public Vector2 Direction
+        {
+            get
+            {
+                float side = Mirrored ? -1f : 1f;
+                return View switch
+                {
+                    FacingView.South => Vector2.down,
+                    FacingView.SouthEast => new Vector2(side, -1f).normalized,
+                    FacingView.East => new Vector2(side, 0f),
+                    FacingView.NorthEast => new Vector2(side, 1f).normalized,
+                    _ => Vector2.up
+                };
+            }
+        }
+
         /// <summary>Converte um vetor em uma das 8 direções. Sem movimento, mantém a atual.</summary>
         public static Facing FromVector(Vector2 direction, Facing current)
         {

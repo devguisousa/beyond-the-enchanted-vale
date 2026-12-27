@@ -1,0 +1,33 @@
+using EnchantedVale.Items;
+using UnityEngine;
+
+namespace EnchantedVale.Farming
+{
+    /// <summary>Uma planta: semente, colheita e tempo para crescer.</summary>
+    [CreateAssetMenu(menuName = "Enchanted Vale/Crop")]
+    public sealed class CropData : ScriptableObject
+    {
+        [SerializeField] ItemData seed;
+        [SerializeField] ItemData harvest;
+        [SerializeField, Min(1)] int harvestCount = 2;
+        [Tooltip("Sementes devolvidas ao colher.")]
+        [SerializeField, Min(0)] int seedsReturned = 1;
+        [Tooltip("Dias regados até amadurecer.")]
+        [SerializeField, Min(1)] int daysToGrow = 3;
+        [Tooltip("Da semente à planta madura.")]
+        [SerializeField] Sprite[] stages;
+
+        public ItemData Seed => seed;
+        public ItemData Harvest => harvest;
+        public int HarvestCount => harvestCount;
+        public int SeedsReturned => seedsReturned;
+        public int DaysToGrow => daysToGrow;
+
+        /// <summary>A última imagem só aparece quando está pronta para colher.</summary>
+        public Sprite StageSprite(int grownDays)
+        {
+            int last = stages.Length - 1;
+            return stages[grownDays >= daysToGrow ? last : Mathf.Min(last - 1, grownDays * last / daysToGrow)];
+        }
+    }
+}

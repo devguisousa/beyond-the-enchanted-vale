@@ -1,11 +1,12 @@
 using EnchantedVale.Characters;
+using EnchantedVale.Items;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace EnchantedVale.Player
 {
     /// <summary>Liga os controles à regra de movimento, à física e à imagem do personagem.</summary>
-    [RequireComponent(typeof(Rigidbody2D))]
+    [RequireComponent(typeof(Rigidbody2D), typeof(PlayerInventory))]
     public sealed class PlayerController : MonoBehaviour
     {
         [SerializeField] InputActionReference moveAction;
@@ -22,10 +23,14 @@ namespace EnchantedVale.Player
 
         /// <summary>Falso durante conversas, e no quadro em que uma termina.</summary>
         public bool CanAct => !locked && Time.frameCount > unlockFrame;
+        public bool IsLocked => locked;
+        public Vector2 LookDirection => view.Facing.Direction;
+        public PlayerInventory Inventory { get; private set; }
 
         void Awake()
         {
             body = GetComponent<Rigidbody2D>();
+            Inventory = GetComponent<PlayerInventory>();
             model = new MovementModel(movement);
         }
 
