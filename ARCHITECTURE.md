@@ -112,6 +112,8 @@ Enemy (vida, recuo, tontura, morte, itens) -> Slime, LivingFungus, Brute, Werewo
 - Folha de ações do herói: três grupos de cinco vistas com oito quadros, em células de 80 px: regar, plantar e guarda.
 - Folhas de luta, em células de 128 px, com os pés na linha 99: uma por arma, uma do especial da espada e uma com comer e derrota. Saem de `golpes.py`, para as duas aparências.
 - Arma nova: desenhar os movimentos em `golpes.py`, criar o tipo em `WeaponStyle`, a sequência em `WeaponMove`, o especial em `HeroCombat.Specials.cs`, e registrar folha e item no construtor.
+- Ferraria: `Smithing` (regras) e `ForgeData` (receitas e custos, em `ValleyRoadBuilder.Forge.cs`), abertas por `BlacksmithKeeper` na `ForgeWindow`.
+- `ItemStack` guarda desgaste e qualidade de cada peça, e eles vão para o jogo salvo. `Quality` diz o que cada nível muda.
 - `ItemData.Element` e `EnemyData.FactorFor` decidem quanto do dano passa.
 - Toda folha de criatura termina com quatro quadros de dano: clarão, recuo, tranco e volta. Criaturas grandes sentem a dor, mas não param o próprio golpe.
 - `Enemy.area` é a gruta onde a criatura vive. Quando o herói sai dela, a criatura se refaz.

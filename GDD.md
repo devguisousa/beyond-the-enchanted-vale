@@ -135,7 +135,6 @@ Só personagens adultos elegíveis podem ter romance.
 - Roxo saturado reservado para Morgana e para a magia.
 - Personalização por camadas, com muitas cores e poucas formas.
 - Primeira versão jogável: casa, trecho do vilarejo, uma caverna, 3 NPCs, 2 monstros e 1 arma.
-- Usar raridade ou qualidade nos equipamentos, não as duas.
 - Repositório privado `beyond-the-enchanted-vale`.
 
 - Nome da irmã: Lina.
@@ -171,6 +170,12 @@ Só personagens adultos elegíveis podem ter romance.
 | Grimório das brasas | 11 | por magia | Magia de fogo | Três círculos de runas |
 | Grimório das marés | 11 | por magia | Magia de água | Três círculos de runas |
 
+- Ferraria do Garrick, depois de conversar com ele perto da bigorna, de dia:
+  - Derreter: 3 minérios viram 1 barra, por 2 moedas (cobre) ou 4 (ferro).
+  - Fabricar: seis armas físicas, com barras, pedra e gosma, mais a espada de ferro (dano 17) e o escudo de ferro (resistência 180).
+  - Melhorar: três níveis de qualidade, Reforçada, Temperada e Obra-prima. O dano vai a 1,2, 1,45 e 1,75 vez, e a resistência, a 1,25, 1,6 e 2 vezes.
+  - Consertar: até 24 moedas, conforme o desgaste e a qualidade, e 1 barra de cobre se passou da metade.
+- Armas físicas e escudos gastam ao acertar, atirar ou segurar uma pancada. No fim, deixam de servir, mas não somem. Cajado e grimórios não gastam.
 - Flechas, virotes e facas não acabam: gastam só energia. Munição ainda não foi decidida.
 - Quatro tipos de dano: físico, magia, fogo e água. Cada criatura tem uma fraqueza e uma resistência, e um sinal sobe dela quando o golpe pega em uma das duas:
 
