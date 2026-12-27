@@ -229,11 +229,11 @@ class Cena:
         return o
 
 
-def brilho(im, x, y, cor, raio=2, forca=.38):
+def brilho(im, x, y, cor, raio=2, forca=.38, so=None):
     """Luz fraca em volta de um olho ou brasa, só sobre o corpo."""
     px = im.load()
     for j in range(-raio, raio + 1):
         for i in range(-raio, raio + 1):
             d = math.hypot(i, j); a, z = int(x + i), int(y + j)
-            if .5 < d <= raio + .3 and 0 <= a < im.width and 0 <= z < im.height and px[a, z][3]:
+            if .5 < d <= raio + .3 and 0 <= a < im.width and 0 <= z < im.height and px[a, z][3] and (so is None or so(a, z)):
                 f = forca * (1 - d / (raio + 1.5)); px[a, z] = tuple(int(p * (1 - f) + q * f) for p, q in zip(px[a, z][:3], cor[:3])) + (255,)
