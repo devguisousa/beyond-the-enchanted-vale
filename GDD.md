@@ -78,8 +78,10 @@ Só personagens adultos elegíveis podem ter romance.
 - Herói e cenário aprovados na versão feita no PixelLab (`Arte/pixellab/`), combinada com ajustes por código.
 - Padrão completo em `ART_GUIDELINES.md`.
 
+### Morgana
+- Aparência e primeira conversa aprovadas. Texto em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/MorganaFirstMeeting.asset`.
+
 ## 2. Propostas aguardando aprovação
-- Aparência da Morgana em `Arte/pixellab/png/morgana.png`: vestido escuro, xale verde-musgo, broche de lua, frascos e ervas.
 - Restante do padrão visual: base de 640×360, tile de 32 px, contorno colorido de 1 px, três direções desenhadas. Altura das crianças a definir.
 - Roxo saturado reservado para Morgana e para a magia.
 - Personalização por camadas, com muitas cores e poucas formas.
@@ -87,7 +89,8 @@ Só personagens adultos elegíveis podem ter romance.
 - Usar raridade ou qualidade nos equipamentos, não as duas.
 - Repositório privado `beyond-the-enchanted-vale`.
 
-- Falas do primeiro encontro com a Morgana, em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/MorganaFirstMeeting.asset`.
+- Traçado do mapa da casa até o vilarejo: clareira com pedras antigas, encruzilhada, estrada do lago ao sul (fechada) e portão ao norte.
+- Textos das placas e da pedra antiga, em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/`.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -105,10 +108,12 @@ Só personagens adultos elegíveis podem ter romance.
 ## 4. Sistemas implementados
 - Movimento do herói: 8 direções, andar, correr e colisão.
 - Animação de personagens: parado, andar e correr.
-- Iluminação de dia, entardecer e noite, só como teste (tecla N).
+- Iluminação de dia, entardecer e noite, ainda provisória (tecla N).
 - NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
 - Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
-- Cena de teste do terreno da casa, com a Morgana.
+- Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
+- Placas e objetos que podem ser lidos.
+- Árvores e casa ficam transparentes quando o herói passa atrás.
 
 ## 5. Sistemas não implementados
-Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, câmera que segue o herói, regiões, inventário, combate, agricultura, pesca, construção, magia, relacionamentos, missões, ciclo de tempo e salvamento.
+Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, troca de regiões, inventário, combate, agricultura, pesca, construção, magia, relacionamentos, missões, ciclo de tempo e salvamento.

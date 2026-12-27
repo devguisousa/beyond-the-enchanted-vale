@@ -29,18 +29,28 @@ Input System -> PlayerController -> MovementModel (velocidade)
 
 ## NPCs e conversa
 ```
-PlayerInteractor -> IInteractable (NpcTalker) -> DialogueBox (tela) -> DialogueSession (regra)
+PlayerInteractor -> IInteractable (DialogueTrigger) -> DialogueBox (tela) -> DialogueSession (regra)
 NpcController -> PatrolRoute (regra) -> Rigidbody2D
 ```
-- `PlayerInteractor` escolhe o alvo mais próximo. Portas e placas podem usar a mesma `IInteractable`.
+- `PlayerInteractor` escolhe o alvo mais próximo. NPCs, placas e pedras usam o mesmo `DialogueTrigger`.
 - Durante a conversa, `PlayerController.Lock` trava os controles.
-- As falas ficam em `DialogueData`. Saber se o herói já conheceu o NPC é estado de jogo: hoje fica no `NpcTalker` e vai para o salvamento quando ele existir.
+- As falas ficam em `DialogueData`. Saber se o herói já conheceu o NPC é estado de jogo: hoje fica no `DialogueTrigger` e vai para o salvamento quando ele existir.
+
+## Mapa
+```
+Arte/pixellab/mapa.py -> valley_road_layout.json -> ValleyRoadBuilder -> ValleyRoad.unity
+```
+- `mapa.py` define caminhos, pontos de interesse e floresta. Uma prévia sai em PNG, sem abrir a Unity.
+- `ValleyRoadBuilder` refaz a cena e os prefabs. Quando o mapa passar a ser editado à mão na Unity, o construtor deve ser aposentado.
+- `CameraFollow` segue o herói sem mostrar nada fora do mapa.
+- `FadeWhenCovering` usa um colisor de gatilho, sem verificação a cada quadro.
+- `NightGlow` marca luzes e janelas que acendem à noite.
 
 ## Desenho em camadas
 | Ordem | Conteúdo |
 |---|---|
 | -100 | Chão (Tilemap) |
-| -90 | Decoração do chão |
+| -95 e -80 | Manchas de tom, flores e horta |
 | -50 e -40 | Sombras |
 | 0 | Objetos e personagens, ordenados pela posição vertical do pivô |
 | 1 | Brilhos sem iluminação, como a janela acesa |

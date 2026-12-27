@@ -65,5 +65,5 @@ Ainda não definidos.
 6. Conferir na cena, de dia e à noite, antes de aprovar.
 
 ## Exemplos
-- Aprovados: herói, casa, árvores, objetos e chão em `Arte/pixellab/png/`.
-- Aguardando aprovação: Morgana, em `Arte/pixellab/png/morgana.png`.
+- Aprovados: herói, Morgana, casa, árvores, objetos e chão em `Arte/pixellab/png/`.
+- Aguardando aprovação: portão, placa, pedras antigas, arbustos e pedras, feitos por código em `Arte/pixellab/pecas.py` com texturas já aprovadas.
