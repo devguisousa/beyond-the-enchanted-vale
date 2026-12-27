@@ -31,9 +31,25 @@ def achar_cabeca(q):
     return topo, min(xs), max(xs)
 
 
+def so_manchas_grandes(antes, depois, azuis, minimo=7):
+    """O cachecol é uma mancha grande. Pixels soltos são pele do rosto ou das mãos: voltam à cor original."""
+    falta = set(azuis)
+    while falta:
+        grupo, fila = set(), [falta.pop()]
+        while fila:
+            x, y = fila.pop(); grupo.add((x, y))
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    if (x + i, y + j) in falta:
+                        falta.remove((x + i, y + j)); fila.append((x + i, y + j))
+        if len(grupo) < minimo:
+            for p in grupo:
+                depois.putpixel(p, antes.getpixel(p))
+
+
 def recolorir(q, topo):
     """Casaco vinho e cachecol verde-azulado. O cachecol ruivo, junto do cabelo, pareceria barba."""
-    q = q.copy()
+    antes, q, azuis = q, q.copy(), []
     px = q.load()
     for y in range(q.height):
         for x in range(q.width):
@@ -45,7 +61,8 @@ def recolorir(q, topo):
                 px[x, y] = (min(255, int(v * 1.36)), int(v * .80), int(v * .92), 255)
             elif topo + 14 <= y < topo + 33 and r > (138 if y < topo + 20 else 172) and r > g * 1.5 and r - b > 70:
                 v = (r * 1.1 + g + b) / 3
-                px[x, y] = (int(v * .60), min(255, int(v * 1.16)), min(255, int(v * 1.12)), 255)
+                px[x, y] = (int(v * .60), min(255, int(v * 1.16)), min(255, int(v * 1.12)), 255); azuis.append((x, y))
+    so_manchas_grandes(antes, q, azuis)
     return q
 
 

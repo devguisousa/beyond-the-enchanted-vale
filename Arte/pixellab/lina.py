@@ -1,156 +1,110 @@
-"""Lina, a irmã do protagonista: criança de 36 px, com o esqueleto articulado do primeiro herói.
+"""Lina, a irmã: 39 px de altura, a partir dos quadros do herói feitos no PixelLab.
 
-Casaco mostarda, cachecol azul como o casaco do irmão e duas tranças ruivas.
+O corpo é encurtado retirando fileiras e colunas inteiras, sempre as mesmas em todos os
+quadros. Nada é redimensionado, então o traço e o passo continuam os do original.
+Depois vêm as cores dela e as duas tranças. Pode ser trocada por uma versão do PixelLab
+quando houver saldo.
 """
 import math
-import os
 import sys
 from PIL import Image
 
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
+import heroina as h  # noqa: E402
 
-sys.path.insert(0, os.path.join(m.AQUI, "..", "teste-visual"))
-import personagem as p  # noqa: E402
-
-PALETA = {
-    "casaco": ("#f8e096", "#e3b653", "#bd8a3a", "#875c2f", "#553727", "#2a1a18"),
-    "forro": ("#8a5a4a", "#6d4540", "#533436", "#3d272e", "#2b1c25", "#170f19"),
-    "camisa": ("#fdf5de", "#e9dab8", "#c5ad8d", "#947a6c", "#604b4c", "#33262e"),
-    "cachecol": ("#8cc0bd", "#559096", "#386c79", "#274d5e", "#1a3546", "#101e2d"),
-    "couro": ("#c99a66", "#97693f", "#6f4733", "#4d302c", "#332023", "#211319"),
-    "calca": ("#7f8a86", "#5c6766", "#434c50", "#2f353c", "#212530", "#141820"),
-    "cabelo": ("#ea9a5a", "#cc6c3c", "#a34c31", "#74332b", "#4a2025", "#24101a"),
-}
-
-CAB_FRENTE = """
-.......bbbbbbb........
-.....bbaabbbbbcc......
-....baaabbbbbbccc.....
-...baaabbbabbbcccd....
-..baabbbbaabbbbcccd...
-..babbbbbabbbbbcccd...
-.cbbbbabbbbbbcbbccdd..
-.cbbbbabbbabbcbbccdd..
-.cbbcbb1bbabcbbcccdd..
-.cbbc11cb11cb1bcccdd..
-..cb11111111111ccdd...
-..b11K1111K1112ccd....
-...11K1111KI112c3d....
-...22111111122233.....
-....2111441122233.....
-.....1111112223.......
-.......222233.........
-........3333..........
-""".split()
-CAB_LADO = """
-......bbbbbbb.........
-....bbaabbbbbbb.......
-...baabbbbbbbbbbc.....
-..cbaabbbabbbbbbbc....
-..cbabbbaabbbbbbbbc...
-.ccbbbbbabbbbcbbbbc...
-.dcbbbbabbbbcbbbb1b...
-.dcbbbbabbbcbbb11b1...
-.dccbbcbbbccb11111b...
-.dccbcbbbcd3111111....
-.ddccbbbcc3211111K1...
-..dccbbcdd321111IK1...
-..ddccdcdd331111111...
-...dddccd.3322111111..
-....ddd...332221114...
-...........3322111....
-...........33322......
-...........3333.......
-""".replace(" ", "1").split()
-CAB_COSTAS = """
-.......bbbbbbb........
-.....bbaabbbbbcc......
-....baaabbbbbbccc.....
-...baaabbbdbbbcccd....
-..baabbbbbdbbbbcccd...
-..babbbbbbdbbbbcccd...
-.cbbbbabbbdbbcbbccdd..
-.cbbbbabbbdbbcbbccdd..
-.cbbcbbbbbdbbbbcccdd..
-.cbbcbbbbcdcbbbcccdd..
-..cbbbbbcc.dcbbccdd...
-..ccbbbcc444dccccdd...
-...cccccd333dccccd....
-....cccd33334dccd.....
-.....dd.333344dd......
-........33334.........
-........3334..........
-.........333..........
-""".split()
+Q, LINHA = m.Q, h.LINHA
+FILEIRAS = (36, 39, 42, 45, 47, 50, 52, 55, 57, 60)        # fileiras retiradas do corpo
+MOSTARDA = [(236, 186, 84), (205, 146, 56), (160, 104, 44), (108, 68, 40), (62, 38, 36)]
+FITA = [(110, 176, 190), (58, 116, 138)]
 
 
-def tranca(t, x, y, comp, balanco, atras=False):
-    """Trança: gomos que alternam, com laço na ponta."""
-    pts = {}
-    for i in range(comp):
-        f = i / comp
-        cx = x + balanco * f * f
-        w = 2.4 if i % 4 != 3 else 1.6
-        for k in range(-2, 3):
-            if abs(k) <= w - .4:
-                pts[(round(cx + k), y + i)] = ("cabelo", min(4, (1 if k < 0 else 2 if k < 1 else 3) + (1 if i % 4 == 3 else 0) + (1 if atras else 0)))
-    fx = round(x + balanco)
-    for i, j in ((-1, 0), (0, 0), (1, 0), (0, 1), (-1, 2), (1, 2), (0, 2)):
-        pts[(fx + i, y + comp + j)] = ("cachecol", 1 if j < 1 else 2) if j < 2 else ("cabelo", 3)
-    t.peca(pts, 1)
+def cores(q, topo):
+    """Casaco mostarda, cachecol azul e cabelo um pouco mais vivo que o do irmão."""
+    antes, q, azuis = q, q.copy(), []; px = q.load()
+    for y in range(q.height):
+        for x in range(q.width):
+            r, g, b, a = px[x, y]
+            if not a:
+                continue
+            if b > r + 14 and b >= g - 6 and g > r:
+                v = (r + g + b) / 3
+                px[x, y] = MOSTARDA[0 if v > 128 else 1 if v > 92 else 2 if v > 66 else 3 if v > 44 else 4] + (255,)
+            elif topo + 14 <= y < topo + 33 and r > (138 if y < topo + 20 else 172) and r > g * 1.5 and r - b > 70:
+                v = (r * 1.1 + g + b) / 3
+                px[x, y] = (int(v * .50), min(255, int(v * 1.02)), min(255, int(v * 1.22)), 255); azuis.append((x, y))
+            elif y < topo + 15 and r > g * 1.45 and r - b > 40 and r > 80:
+                px[x, y] = (min(255, int(r * 1.10)), min(255, int(g * 1.06)), b, 255)
+    h.so_manchas_grandes(antes, q, azuis)
+    return q
 
 
-def configurar():
-    """Corpo de criança: mais baixo e estreito, com a cabeça quase do tamanho da de um adulto."""
-    p.EX, p.EY, p.ER = .80, .545, .80
-    p.CAB_FRENTE, p.CAB_LADO, p.CAB_COSTAS = CAB_FRENTE, CAB_LADO, CAB_COSTAS
-    p.PISCA_LINHA = {id(CAB_FRENTE): 12, id(CAB_LADO): 11, id(CAB_COSTAS): -1}
-    p.bolsa = lambda *a, **k: None                 # sem bolsa nem alça
-    p.linha = lambda *a, **k: None
+def encurtar(q, meio):
+    """Retira as fileiras do corpo e duas colunas de cada lado do tronco. A cabeça fica inteira."""
+    o = Image.new("RGBA", q.size, (0, 0, 0, 0)); y1 = Q - 1
+    for y in range(Q - 1, -1, -1):
+        if y in FILEIRAS:
+            continue
+        lin = q.crop((0, y, Q, y + 1))
+        if y > 35:
+            e, d = meio - 5, meio + 4
+            n = Image.new("RGBA", (Q, 1), (0, 0, 0, 0))
+            n.paste(lin.crop((0, 0, e, 1)), (1, 0)); n.paste(lin.crop((e + 1, 0, d, 1)), (e + 1, 0)); n.paste(lin.crop((d + 1, 0, Q, 1)), (d, 0))
+            lin = n
+        o.paste(lin, (0, y1)); y1 -= 1
+    return o
 
 
-def quadro(vista, anim, i):
-    c = p.ciclo(anim, i)
-    c["vento"] *= .5
-    t = p.VISTAS[vista](c)
-    xs = [x for (x, y), (mat, _) in t.p.items() if mat == "cabelo"]
-    ys = [y for (x, y), (mat, _) in t.p.items() if mat == "cabelo"]
-    x0, x1, topo = min(xs), max(xs), min(ys)
-    s = (1.5 if anim == "andar" else .4) * math.sin(c["fase"] - .7)
-    if vista == "frente":
-        tranca(t, x0 + 1, topo + 13, 9, -.8 + s); tranca(t, x1 - 1, topo + 13, 9, .8 + s)
-    elif vista == "lado":
-        tranca(t, x0 + 5, topo + 12, 9, -1.2 + s - (1.2 if anim == "andar" else 0))
+def tranca(o, x, y, alt, sway, luz=0):
+    """Trança em gomos, com fita na ponta."""
+    px = {}
+    for j in range(alt):
+        f = j / (alt - 1); cx = x + sway * f ** 1.4; g = j % 4
+        w = 4 if g in (1, 2) else 3
+        if j >= alt - 3:
+            w = 3 if j < alt - 1 else 2
+        for i in range(w):
+            k = 1 if g == 1 and i == luz else 0 if g == 1 and i == luz + 1 else 3 if g == 0 or i == w - 1 else 2 if g == 3 else 1
+            cor = FITA[0 if i == 0 else 1] if j == alt - 4 else h.FIO[k]
+            px[(round(cx - w / 2) + i, y + j)] = cor
+    for (a, b) in px:
+        for i, j in ((1, 0), (-1, 0), (0, 1)):
+            p = (a + i, b + j)
+            if p not in px:
+                o.putpixel(p, LINHA)
+    for p, cor in px.items():
+        o.putpixel(p, cor + (255,))
+
+
+def quadro(q, d, i, forca):
+    topo, x0, x1 = h.achar_cabeca(q)
+    q = encurtar(cores(q, topo), round((x0 + x1 + 1) / 2))
+    topo += len(FILEIRAS); s = forca * math.sin(i / 8 * 4 * math.pi - .8); v = -forca * 1.5 if d in (1, 2, 3) else 0
+    tras, frente = Image.new("RGBA", q.size, (0, 0, 0, 0)), Image.new("RGBA", q.size, (0, 0, 0, 0))
+    if d == 0:
+        tranca(frente, x0 - .5, topo + 11, 14, s); tranca(frente, x1 + 2, topo + 11, 14, s)
+    elif d == 1:
+        tranca(tras, x1 + 1, topo + 11, 11, s + v * .5); tranca(frente, x0 + 1, topo + 11, 14, s + v)
+    elif d == 2:
+        tranca(frente, x0 + 3, topo + 11, 14, s + v * 1.3)
+    elif d == 3:
+        tranca(tras, x1 + 1, topo + 11, 10, s + v * .5); tranca(frente, x0 + 3, topo + 12, 14, s + v)
     else:
-        tranca(t, x0 + 3, topo + 12, 9, -.4 + s); tranca(t, x1 - 4, topo + 12, 9, .6 + s)
-    return t
+        tranca(frente, x0 + 2, topo + 12, 14, s); tranca(frente, x1, topo + 12, 14, s)
+    o = Image.new("RGBA", q.size, (0, 0, 0, 0)); o.alpha_composite(tras); o.alpha_composite(q); o.alpha_composite(frente)
+    return o
 
 
 def folha():
-    """Parado e andar, 5 direções de 8 quadros em 80 px, como os outros personagens."""
-    guardado = {k: getattr(p, k) for k in ("EX", "EY", "ER", "CAB_FRENTE", "CAB_LADO", "CAB_COSTAS", "PISCA_LINHA", "bolsa", "linha")}
-    configurar()
-    pal = p.paleta(PALETA)
-    o = Image.new("RGBA", (m.Q * 8, m.Q * 10), (0, 0, 0, 0))
-    # o desenho de frente e o de costas olham para a esquerda; os quadros guardam o lado direito
-    vistas = (("frente", False), ("frente", True), ("lado", False), ("costas", True), ("costas", False))
-    for a, anim in enumerate(("parado", "andar")):
-        for d, (vista, espelha) in enumerate(vistas):
+    """Parada e andando, nas cinco direções desenhadas."""
+    im = Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA"); o = Image.new("RGBA", (Q * 8, Q * 10), (0, 0, 0, 0))
+    for a, forca in enumerate((.3, 1.0)):
+        for d in range(5):
             for i in range(8):
-                im = quadro(vista, anim, i).imagem(pal)
-                if espelha:
-                    im = im.transpose(Image.FLIP_LEFT_RIGHT)
-                q = Image.new("RGBA", (m.Q, m.Q), (0, 0, 0, 0))
-                q.alpha_composite(im, (8, 4))
-                o.paste(q, (i * m.Q, (a * 5 + d) * m.Q))
-    for k, v in guardado.items():
-        setattr(p, k, v)
+                y = (a * 5 + d) * Q
+                o.paste(quadro(im.crop((i * Q, y, i * Q + Q, y + Q)), d, i if a else 0, forca), (i * Q, y))
     return o
 
 
 if __name__ == "__main__":
-    f = folha()
-    f.save(f"{m.SAIDA}/lina.png")
-    b = f.crop((0, 0, 80, 80)).getbbox()
-    print("altura", b[3] - b[1], "pés na linha", b[3])
+    folha().save(f"{m.SAIDA}/lina.png")

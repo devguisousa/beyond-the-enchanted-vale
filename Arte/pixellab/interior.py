@@ -1,5 +1,10 @@
-"""Interior da casa da família: sala única com duas camas, fogão, mesa e lembranças."""
-import math
+"""Interior da casa da família, montado com as texturas da própria casa aprovada.
+
+Tábuas, vigas, janelas, pedras, chaminé, porta e hera são recortes de `png/casa.png`,
+sem redimensionar. Assim, o lado de dentro tem o mesmo traço, paleta e desgaste do lado
+de fora. Só tecidos, papéis e objetos pequenos são desenhados aqui, com as cores da casa
+e dos personagens.
+"""
 import os
 import random
 import sys
@@ -9,214 +14,302 @@ sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
 
 b, c = m.base, m.base.c
-MAD = [c(x) for x in ("#241519", "#3d2526", "#5a382f", "#77503c", "#946a4b", "#b58b62", "#d2ad80")]
-CHAO = [c(x) for x in ("#2e1d20", "#4a302b", "#674538", "#7d5843", "#926b50")]
-PED = b.PEDRA
-LINHA = c("#120d18")
+CASA = Image.open(f"{m.SAIDA}/casa.png").convert("RGBA")
+LINHA = c("#120b1c")
+MAD = [c(x) for x in ("#1d1220", "#43262b", "#5c382f", "#754b38", "#8a5f41", "#a5754a")]
+PEDRA = [c(x) for x in ("#2b2430", "#504650", "#6d645f", "#857b72", "#a89a88")]
 LARG, ALT, PAREDE, LADO = 416, 288, 86, 12       # sala, altura da parede do fundo, espessura lateral
+
+# recortes da casa: x0, y0, x1, y1
+TABUAS = [(140, 179, 197, 186), (35, 179, 82, 186), (150, 124, 197, 131), (36, 124, 70, 131), (141, 172, 197, 179), (30, 172, 82, 179)]
+PEDRAS = [(137, 186, 208, 200), (41, 186, 83, 200), (86, 196, 134, 209)]
+VIGA, JANELA, PREGADA, PORTA, HERA = (84, 124, 90, 199), (35, 131, 74, 174), (146, 131, 186, 174), (96, 136, 124, 195), (8, 112, 36, 172)
 
 
 def tela(w, h):
     return Image.new("RGBA", (w, h), (0, 0, 0, 0))
 
 
-def tabuas(im, x, y, w, h, rampa, alto, sem, vertical=False):
-    """Tábuas com veio, nós e emendas."""
-    r = random.Random(sem)
-    n = (w if vertical else h) // alto + 1
-    for k in range(n):
-        tom = r.choice((2, 2, 3, 3, 3))
-        for j in range(alto):
-            for i in range(h if vertical else w):
-                xx, yy = (x + k * alto + j, y + i) if vertical else (x + i, y + k * alto + j)
-                if not (x <= xx < x + w and y <= yy < y + h):
-                    continue
-                t = tom + 1 if j == 0 else 1 if j == alto - 1 else tom
-                im.putpixel((xx, yy), rampa[min(len(rampa) - 1, t)])
-        for _ in range((h if vertical else w) // 26):                # veios
-            i, j, comp = r.randrange(h if vertical else w), r.randrange(2, alto - 2), r.randrange(6, 20)
-            for q in range(comp):
-                xx, yy = (x + k * alto + j, y + i + q) if vertical else (x + i + q, y + k * alto + j)
-                if x <= xx < x + w and y <= yy < y + h:
-                    im.putpixel((xx, yy), rampa[max(1, tom - 1)])
-        for _ in range(1 + (h if vertical else w) // 150):           # emendas
-            i = r.randrange(8, (h if vertical else w) - 8)
-            for j in range(alto):
-                xx, yy = (x + k * alto + j, y + i) if vertical else (x + i, y + k * alto + j)
-                if x <= xx < x + w and y <= yy < y + h:
-                    im.putpixel((xx, yy), rampa[0 if j else 1])
+def rec(caixa):
+    return CASA.crop(caixa)
 
 
-def caixa(im, x, y, w, h, cor, claro, escuro):
-    b.ret(im, x, y, w, h, cor); b.ret(im, x, y, w, 1, claro); b.ret(im, x, y, 1, h, claro); b.ret(im, x, y + h - 1, w, 1, escuro); b.ret(im, x + w - 1, y, 1, h, escuro)
-
-
-def fundo():
-    im = tela(LARG, ALT)
-    b.ret(im, 0, 0, LARG, ALT, LINHA)
-    tabuas(im, LADO, 6, LARG - 2 * LADO, PAREDE - 6, MAD[1:], 11, 4)
-    tabuas(im, LADO, PAREDE, LARG - 2 * LADO, ALT - PAREDE - 12, CHAO, 14, 9)
-    for y, t in ((PAREDE - 7, 4), (PAREDE - 6, 3), (PAREDE - 5, 2), (PAREDE - 4, 2), (PAREDE - 3, 1), (PAREDE - 2, 0), (PAREDE - 1, 0)):
-        b.ret(im, LADO, y, LARG - 2 * LADO, 1, MAD[t])               # rodapé
-    for y in range(12):                                             # sombra da parede no chão
-        for x in range(LADO, LARG - LADO):
-            if (x + y) % 2 == 0 or y < 7:
-                p = im.getpixel((x, PAREDE + y)); f = .62 + y * .03
-                im.putpixel((x, PAREDE + y), tuple(int(v * f) for v in p[:3]) + (255,))
-    for x in (LADO, 146, 270, LARG - LADO - 8):                       # vigas
-        for i in range(8):
-            b.ret(im, x + i, 6, 1, PAREDE - 8, MAD[4 if i == 0 else 3 if i < 4 else 2 if i < 7 else 0])
-    for j in range(8):
-        b.ret(im, LADO, 4 + j, LARG - 2 * LADO, 1, MAD[4 if j == 0 else 3 if j < 5 else 1 if j < 7 else 0])
-    for x0, s in ((0, 1), (LARG - LADO, -1)):                         # paredes laterais, vistas de cima
-        b.ret(im, x0, 0, LADO, ALT, MAD[1]); b.ret(im, x0 + (LADO - 2 if s > 0 else 0), 0, 2, ALT, MAD[3 if s > 0 else 0])
-    b.ret(im, 0, ALT - 12, LARG, 12, MAD[1]); b.ret(im, 0, ALT - 12, LARG, 2, MAD[3])
-    px = LARG // 2                                                  # porta de saída, embaixo
-    b.ret(im, px - 22, ALT - 14, 44, 14, CHAO[1]); caixa(im, px - 20, ALT - 26, 40, 20, c("#5b4a3a"), c("#8a7355"), c("#33272a"))
-    for i in range(0, 36, 4):
-        b.ret(im, px - 18 + i, ALT - 24, 2, 16, c("#6d5a45"))
-    for x in (px - 24, px + 20):
-        b.ret(im, x, ALT - 16, 4, 16, MAD[4]); b.ret(im, x + 3, ALT - 16, 1, 16, MAD[1])
-    # janela inteira (à esquerda, do lado de fora com flores) e janela pregada
-    for x, pregada in ((64, False), (302, True)):
-        b.ret(im, x - 3, 21, 40, 40, MAD[0]); caixa(im, x - 2, 22, 38, 38, MAD[4], MAD[5], MAD[1])
-        b.ret(im, x + 1, 25, 32, 32, c("#5f97a0") if not pregada else c("#191522"))
-        if not pregada:
-            for i in range(32):
-                for j in range(32):
-                    if 18 < i + j < 27 or 32 < i + j < 36:
-                        b.ponto(im, x + 1 + i, 25 + j, c("#a5cdc9"))
-            b.ret(im, x + 16, 25, 2, 32, MAD[4]); b.ret(im, x + 1, 40, 32, 2, MAD[4])
-        else:
-            for d in range(34):
-                for e in range(5):
-                    b.ponto(im, x + d, 26 + d * .82 + e, MAD[5 - min(4, e)]); b.ponto(im, x + 33 - d, 27 + d * .82 + e, MAD[4 - min(3, e)])
-        b.ret(im, x - 5, 60, 44, 4, MAD[4]); b.ret(im, x - 5, 60, 44, 1, MAD[6]); b.ret(im, x - 5, 64, 44, 1, MAD[0])
-    # foto do pai
-    caixa(im, 214, 27, 26, 30, MAD[4], MAD[6], MAD[1]); b.ret(im, 217, 30, 20, 24, c("#cdb893")); b.ret(im, 217, 44, 20, 10, c("#94805f"))
-    b.ret(im, 219, 35, 9, 9, c("#6e5a45")); b.ret(im, 218, 33, 11, 3, c("#54443a"))
-    b.ret(im, 230, 36, 4, 4, c("#8a6f58")); b.ret(im, 229, 40, 6, 9, c("#4c3f3a")); b.ret(im, 230, 34, 4, 2, c("#4c3a32"))
-    # desenhos da Lina na parede
-    for x, y, cor in ((156, 30, "#e6dcc4"), (174, 38, "#ddd0b4"), (192, 28, "#e6dcc4")):
-        b.ret(im, x, y, 14, 17, c(cor)); b.ret(im, x, y + 16, 14, 1, c("#a89a7e")); b.ret(im, x + 6, y - 1, 2, 2, c("#a94a2c"))
-    for x, y, k in ((159, 40, "#6aa56b"), (160, 38, "#6aa56b"), (161, 37, "#6aa56b"), (162, 38, "#6aa56b"), (163, 40, "#6aa56b"), (161, 41, "#8a5f45"), (161, 42, "#8a5f45"),
-                    (177, 48, "#a94a2c"), (178, 47, "#a94a2c"), (179, 46, "#a94a2c"), (180, 45, "#a94a2c"), (181, 46, "#a94a2c"), (182, 47, "#a94a2c"), (183, 48, "#a94a2c"), (179, 49, "#54443a"), (181, 49, "#54443a"),
-                    (196, 34, "#3f7884"), (196, 35, "#3f7884"), (196, 36, "#3f7884"), (196, 33, "#c25a34"), (200, 36, "#e3b653"), (200, 35, "#c25a34"), (200, 37, "#e3b653")):
-        b.ret(im, x, y, 1, 1 if k != "#3f7884" else 2, c(k)); b.ponto(im, x + 1, y, c(k))
+def tom(im, f, contraste=1.0):
+    """Clareia ou escurece e, se pedido, acalma o contraste em torno da média."""
+    im = im.copy(); px = im.load()
+    pts = [px[x, y][:3] for y in range(im.height) for x in range(im.width) if px[x, y][3]]
+    med = [sum(p[i] for p in pts) / len(pts) for i in range(3)]
+    for y in range(im.height):
+        for x in range(im.width):
+            p = px[x, y]
+            if p[3]:
+                px[x, y] = tuple(max(0, min(255, int((med[i] + (p[i] - med[i]) * contraste) * f))) for i in range(3)) + (255,)
     return im
 
 
-def cama(manta, sem):
-    """Cama de solteiro com a cabeceira no fundo, 44x74."""
-    r, im = random.Random(sem), tela(46, 76)
-    caixa(im, 2, 2, 42, 16, MAD[3], MAD[5], MAD[1]); b.ret(im, 2, 9, 42, 1, MAD[2])
-    b.ret(im, 4, 16, 38, 54, MAD[2])
-    caixa(im, 5, 15, 36, 48, c("#d9c8aa"), c("#f4ead2"), c("#a8927d"))
-    caixa(im, 9, 17, 28, 13, c("#efe4ca"), c("#fdf5de"), c("#bca78b")); b.ret(im, 12, 23, 22, 1, c("#d3c2a4"))
-    for y in range(32, 66):
-        for x in range(4, 42):
-            onda = math.sin(x / 5 + y / 9 + sem) + math.sin(y / 4 + x / 11)
-            t = 0 if y < 34 else 1 if onda > .9 else 3 if onda < -1.1 or x > 38 or y > 62 else 2
-            im.putpixel((x, y), c(manta[t]))
-    for x in range(4, 42, 8):                                       # retalhos
-        for y in range(36, 64, 9):
-            if r.random() < .4:
-                b.ret(im, x + 1, y, 5, 5, c(manta[1])); b.ret(im, x + 1, y + 4, 5, 1, c(manta[3]))
-    caixa(im, 2, 64, 42, 10, MAD[3], MAD[5], MAD[0])
-    return b.contornar(im, LINHA)
+def fileira(w, fontes, r, emenda=True, alto=7):
+    """Uma fileira de tábuas ou pedras, feita de recortes emendados."""
+    o, x = tela(w, alto), 0
+    while x < w:
+        s = rec(r.choice(fontes)); s = s.crop((0, 0, s.width, min(alto, s.height)))
+        if r.random() < .5:
+            s = s.transpose(Image.FLIP_LEFT_RIGHT)
+        o.paste(s, (x, 0)); x += s.width
+        if emenda and x < w:
+            b.ret(o, x - 1, 0, 1, alto, LINHA)
+    return o
+
+
+def madeira(w, h, sem, inicio=0):
+    r, o, y = random.Random(sem), tela(w, h), inicio
+    while y < h:
+        f = fileira(w + 40, TABUAS, r); d = r.randrange(40); o.paste(tom(f.crop((d, 0, d + w, 7)), r.choice((.9, .97, 1.0, 1.04))), (0, y)); y += 7
+    return o
+
+
+def pedra(w, h, sem):
+    r, o, y = random.Random(sem), tela(w, h), 0
+    b.ret(o, 0, 0, w, h, LINHA)
+    while y < h:
+        fonte = r.choice(PEDRAS); f = fileira(w + 60, [fonte], r, False, 14); d = r.randrange(60); q = f.crop((d, 0, d + w, 14)); o.alpha_composite(q.crop((0, 0, w, min(14, h - y))), (0, y)); y += 13
+    return o
+
+
+def viga(alto, deitada=False):
+    v, o, y = rec(VIGA), tela(6, alto), 0
+    while y < alto:
+        o.paste(v, (0, y)); y += v.height
+    return o.rotate(90, expand=True) if deitada else o
+
+
+def piso(w, h):
+    """Mesmas tábuas, mais largas e calmas, para os personagens se destacarem."""
+    r, o, y = random.Random(12), tela(w, h), 0
+    while y < h:
+        q = tela(w, 13)
+        q.paste(fileira(w + 40, TABUAS, r, False).crop((20, 0, 20 + w, 7)), (0, 0)); q.paste(fileira(w + 40, TABUAS, r, False).crop((9, 1, 9 + w, 7)), (0, 7))
+        q = tom(q, r.choice((.80, .85, .90)), .50)
+        b.ret(q, 0, 12, w, 1, MAD[0]); b.ret(q, 0, 0, w, 1, tuple(int(v * .86) for v in MAD[3][:3]) + (255,))
+        x = r.randrange(20, 110)
+        while x < w:
+            b.ret(q, x, 0, 1, 12, MAD[0]); b.ponto(q, x - 3, 3, MAD[0]); b.ponto(q, x + 3, 3, MAD[0]); x += r.randrange(70, 150)
+        o.paste(q, (0, y)); y += 13
+    return o
+
+
+def fundo():
+    im = tela(LARG, ALT); b.ret(im, 0, 0, LARG, ALT, LINHA)
+    im.paste(madeira(LARG - 2 * LADO, PAREDE - 12, 4), (LADO, 6)); im.paste(piso(LARG - 2 * LADO, ALT - PAREDE - 10), (LADO, PAREDE))
+    im.alpha_composite(pedra(LARG - 2 * LADO, 13, 3), (LADO, PAREDE - 13))
+    r = random.Random(5)
+    for x in range(LADO, LARG - LADO):                               # sombra em massa única, de borda irregular
+        for y in range(7 + (x // 5 * 7 % 3)):
+            p = im.getpixel((x, PAREDE + y)); im.putpixel((x, PAREDE + y), tuple(int(v * k) for v, k in zip(p[:3], (.50, .48, .60))) + (255,))
+    for x in (LADO, 142, 246, LARG - LADO - 6):
+        b.ret(im, x - 1, 6, 8, PAREDE - 7, LINHA); im.paste(viga(PAREDE - 8), (x, 6))
+    b.ret(im, LADO, 4, LARG - 2 * LADO, 10, LINHA); im.paste(viga(LARG - 2 * LADO, True), (LADO, 5))
+    for x in range(LADO, LARG - LADO, 1):                            # sombra do beiral, como do lado de fora
+        for y in range(12, 15 + (x // 4 * 5 % 4)):
+            p = im.getpixel((x, y)); im.putpixel((x, y), tuple(int(v * .5) for v in p[:3]) + (255,))
+    for x in (0, LARG - LADO):
+        b.ret(im, x, 0, LADO, ALT, LINHA); im.paste(tom(viga(ALT), .62), (x + 3, 0))
+    b.ret(im, 0, ALT - 11, LARG, 11, LINHA); im.paste(tom(viga(LARG, True), .62), (0, ALT - 9))
+    px = LARG // 2                                                  # saída: degrau de pedra e capacho
+    b.ret(im, px - 25, ALT - 13, 50, 13, LINHA); im.alpha_composite(rec(PEDRAS[2]), (px - 24, ALT - 13))
+    im.alpha_composite(capacho(), (px - 21, ALT - 33))
+    im.alpha_composite(rec(JANELA), (58, 24)); im.alpha_composite(rec(PREGADA), (296, 24))
+    hera(im, LADO + 6, 10)
+    papeis(im)
+    return im
+
+
+def hera(im, x, y):
+    """A hera de fora entrou pelo canto do telhado."""
+    h = rec(HERA)
+    for j in range(h.height):
+        for i in range(h.width):
+            r, g, bb, a = h.getpixel((i, j))
+            if a and j < 46 - i * 1.4 + (i * 7 % 5) and (g > r + 8 or r + g + bb < 90):
+                im.putpixel((x + i, y + j), (r, g, bb, 255))
+
+
+def capacho():
+    im, r = tela(42, 20), random.Random(3); b.ret(im, 0, 0, 42, 20, LINHA)
+    for y in range(18):
+        for x in range(r.randrange(0, 2), 40 - r.randrange(0, 2)):
+            k = (y // 2 + (x // 3) % 2) % 3
+            im.putpixel((x + 1, y + 1), c(("#6b5a3c", "#85714a", "#4c3f33")[k if r.random() > .12 else 2]))
+    return im
+
+
+def papeis(im):
+    for x, y, cor, som in ((154, 32, "#d9cba9", "#a8967a"), (174, 41, "#c9b78f", "#94805f"), (193, 30, "#d9cba9", "#a8967a")):
+        b.ret(im, x - 1, y - 1, 16, 19, LINHA); b.ret(im, x, y, 14, 17, c(cor)); b.ret(im, x, y + 14, 14, 3, c(som)); b.ret(im, x + 12, y + 3, 2, 12, c(som))
+        b.ponto(im, x, y + 16, LINHA); b.ponto(im, x + 13, y, LINHA); b.ret(im, x + 6, y, 2, 2, c("#b8482f"))
+    def p(x, y, w, h, k):
+        b.ret(im, x, y, w, h, c(k))
+    p(159, 38, 4, 3, "#4d8a3c"); p(158, 40, 6, 2, "#2f6a40"); p(160, 42, 2, 3, "#754b38")
+    p(178, 48, 6, 4, "#8a5f41"); p(177, 47, 8, 1, "#8a3b30"); p(178, 46, 6, 1, "#b8482f"); p(180, 45, 2, 1, "#b8482f"); p(180, 50, 2, 2, "#43262b")
+    p(196, 37, 2, 2, "#c4663a"); p(196, 39, 2, 4, "#3a6d80"); p(202, 39, 2, 2, "#c4663a"); p(202, 41, 2, 3, "#d9a441"); p(198, 41, 4, 1, "#c99a76")
+    x, y = 216, 28                                                   # foto do pai, em moldura de madeira da casa
+    b.ret(im, x - 1, y - 1, 28, 32, LINHA); q = madeira(26, 30, 2); im.paste(tom(q, 1.12), (x, y)); b.ret(im, x + 3, y + 3, 20, 24, LINHA)
+    b.ret(im, x + 4, y + 4, 18, 13, c("#b39c74")); b.ret(im, x + 4, y + 17, 18, 9, c("#7c6a4e")); b.ret(im, x + 4, y + 4, 18, 3, c("#cbb68c"))
+    b.ret(im, x + 5, y + 10, 9, 8, c("#5e4c40")); b.ret(im, x + 4, y + 8, 11, 3, c("#43363a")); b.ret(im, x + 8, y + 13, 3, 5, c("#2b2430"))
+    b.ret(im, x + 16, y + 12, 4, 4, c("#a98867")); b.ret(im, x + 16, y + 10, 4, 3, c("#43363a")); b.ret(im, x + 15, y + 16, 6, 8, c("#43363a")); b.ret(im, x + 16, y + 17, 2, 4, c("#5e4c40"))
+
+
+def pano(im, x0, y0, w, h, cores, sem):
+    """Tecido com dobras em massas de borda dura, como o casaco dos personagens."""
+    r = random.Random(sem)
+    b.ret(im, x0, y0, w, h, cores[1])
+    for _ in range(w * h // 95):                                    # dobras: traços inclinados que afinam
+        x, y, comp, k = r.randrange(x0, x0 + w), r.randrange(y0 + 4, y0 + h), r.randrange(5, 14), r.choice((0, 2, 2))
+        for i in range(comp):
+            for j in range(3 if i < comp * .4 else 2 if i < comp * .75 else 1):
+                xx, yy = x + i // 2 + j, y + i
+                if x0 <= xx < x0 + w and y0 <= yy < y0 + h:
+                    im.putpixel((xx, yy), cores[k])
+    for y in range(y0, y0 + h):                                     # lados caídos
+        n = 3 + (y * 5 // 4) % 3
+        b.ret(im, x0 + w - n, y, n, 1, cores[2]); b.ret(im, x0 + w - 2, y, 2, 1, cores[3]); b.ret(im, x0, y, 1 + y % 3 // 2, 1, cores[2])
+    for x in range(x0, x0 + w):
+        n = 2 + (x * 3 // 5) % 3; b.ret(im, x, y0 + h - n, 1, n, cores[2]); b.ponto(im, x, y0 + h - 1, cores[3])
+
+
+def cama(cores, remendo, sem):
+    im = tela(46, 76); r = random.Random(sem)
+    b.ret(im, 1, 14, 44, 56, LINHA)
+    q = c("#cdbb99"); b.ret(im, 5, 16, 36, 22, q); b.ret(im, 36, 16, 5, 22, c("#94805f"))
+    b.ret(im, 8, 17, 30, 14, LINHA); b.ret(im, 9, 18, 28, 12, c("#d9cba9")); b.ret(im, 10, 18, 24, 3, c("#efe3c2")); b.ret(im, 9, 27, 28, 3, c("#a8967a"))
+    for x, y, w in ((15, 23, 9), (17, 24, 5), (28, 22, 5), (12, 26, 4)):
+        b.ret(im, x, y, w, 1, c("#a8967a"))
+    pano(im, 4, 34, 38, 34, cores, sem); b.ret(im, 4, 33, 38, 1, LINHA); b.ret(im, 4, 34, 38, 4, cores[0])
+    for x in range(4, 42):
+        if x * 7 % 5 < 2:
+            b.ret(im, x, 37, 1, 2, cores[1])
+    for x, y, w, h in ((9, 45, 9, 8), (25, 53, 10, 8)):                # remendos costurados
+        b.ret(im, x, y, w, h, c(remendo[0])); b.ret(im, x, y + h - 2, w, 2, c(remendo[1])); b.ret(im, x + w - 2, y, 2, h, c(remendo[1]))
+        for i in range(0, w, 3):
+            b.ponto(im, x + i, y - 1, LINHA); b.ponto(im, x + i, y + h, LINHA)
+    for y, h, s in ((1, 14, 7), (65, 10, 9)):                          # cabeceira e pés
+        b.ret(im, 0, y - 1, 46, h + 2, LINHA); im.paste(madeira(44, h, sem + s), (1, y)); v = viga(h)
+        for x in (1, 39):
+            b.ret(im, x - 1, y - 1, 8, h + 2, LINHA); im.paste(v, (x, y))
+    return im
 
 
 def fogao():
-    """Fogão a lenha de pedra, com chaminé que sobe pela parede. 66x96."""
-    im, r = tela(68, 98), random.Random(2)
-    def pedras(x, y, w, h):
-        b.ret(im, x, y, w, h, PED[1])
-        for fila in range(h // 8 + 1):
-            xx = x - (fila % 2) * 6
-            while xx < x + w:
-                l = r.randrange(9, 16); a0, a1 = max(x, xx), min(x + w, xx + l - 1); y0, y1 = y + fila * 8, min(y + h, y + fila * 8 + 7)
-                if a1 > a0 and y1 > y0:
-                    k = r.choice((2, 3, 3)); b.ret(im, a0, y0, a1 - a0, y1 - y0, PED[k]); b.ret(im, a0, y0, a1 - a0, 1, PED[k + 1]); b.ret(im, a0, y1 - 1, a1 - a0, 1, PED[k - 1])
-                xx += l
-    pedras(18, 2, 32, 46); pedras(3, 46, 62, 48)
-    caixa(im, 1, 42, 66, 7, PED[4], PED[5], PED[1])
-    for y in range(58, 92):                                         # boca em arco
-        w = 17 if y > 66 else int(17 * math.sqrt(max(0, 1 - ((66 - y) / 9) ** 2)))
-        b.ret(im, 34 - w, y, 2 * w, 1, c("#17101a"))
-    for x, y, w in ((22, 86, 24), (25, 82, 18)):
-        b.ret(im, x, y, w, 4, MAD[2]); b.ret(im, x, y, w, 1, MAD[3])
-    b.ret(im, 24, 32, 20, 10, c("#3a3640")); b.ret(im, 24, 32, 20, 2, c("#5b5663")); b.ret(im, 21, 35, 3, 2, c("#3a3640")); b.ret(im, 44, 35, 3, 2, c("#3a3640"))
-    return b.contornar(im, LINHA)
+    """Chaminé e alicerce da casa, com a boca do fogo. 68x98."""
+    im = tela(68, 98)
+    b.ret(im, 15, 0, 38, 46, LINHA); im.alpha_composite(pedra(36, 46, 6), (16, 0))
+    b.ret(im, 1, 44, 66, 54, LINHA); im.alpha_composite(pedra(64, 52, 8), (2, 45))
+    b.ret(im, 0, 40, 68, 8, LINHA); im.paste(viga(66, True), (1, 41))
+    arco = {58: 9, 59: 12, 60: 14, 61: 15, 62: 16, 63: 17}
+    for y in range(56, 94):
+        w = 0 if y < 58 else arco.get(y, 18)
+        if w:
+            b.ret(im, 34 - w - 2, y, 2 * w + 4, 1, PEDRA[1 if y % 6 else 0]); b.ret(im, 34 - w, y, 2 * w, 1, LINHA)
+    for y in range(64, 92, 6):                                      # pedras do arco
+        b.ret(im, 13, y, 3, 4, PEDRA[3]); b.ret(im, 13, y, 3, 1, PEDRA[4]); b.ret(im, 52, y, 3, 4, PEDRA[2])
+    q = tom(viga(26, True), .8); im.paste(q.crop((0, 0, 26, 5)), (21, 87)); im.paste(q.crop((4, 0, 24, 5)), (24, 82))
+    b.ret(im, 23, 27, 22, 14, LINHA); b.ret(im, 24, 28, 20, 12, PEDRA[0]); b.ret(im, 24, 28, 20, 2, PEDRA[2]); b.ret(im, 26, 31, 3, 6, PEDRA[1]); b.ret(im, 31, 25, 6, 3, PEDRA[1])
+    b.ret(im, 20, 31, 3, 3, LINHA); b.ret(im, 45, 31, 3, 3, LINHA)
+    return im
 
 
 def fogo():
     im = tela(68, 98)
-    for x, h in ((24, 8), (27, 13), (30, 17), (33, 20), (36, 16), (39, 12), (42, 7)):
+    linguas = ((22, 5), (24, 9), (26, 8), (28, 14), (30, 18), (32, 16), (34, 21), (36, 15), (38, 17), (40, 10), (42, 12), (44, 6))
+    for x, h in linguas:
         for j in range(h):
-            f = j / h
-            b.ret(im, x + (j % 3 == 1), 85 - j, 3 if f < .7 else 2, 1, c("#fbe3a2") if f < .35 and 26 < x < 41 else c("#f6a540") if f < .7 else c("#d9572c"))
+            f = j / h; k = "#ffe7a0" if f < .3 and 26 < x < 42 else "#ffb545" if f < .55 else "#ee7b2e" if f < .82 else "#b8402a"
+            b.ret(im, x + (1 if j % 5 > 2 else 0), 86 - j, 2, 1, c(k))
+    for x, y in ((25, 72), (39, 66), (31, 63)):
+        b.ponto(im, x, y, c("#ee7b2e"))
     return im
 
 
 def mesa():
     im = tela(68, 50)
-    for x in (6, 56):
-        b.ret(im, x, 28, 6, 18, MAD[2]); b.ret(im, x, 28, 1, 18, MAD[4])
-    tabuas(im, 2, 4, 64, 26, MAD[1:], 9, 21); b.ret(im, 2, 30, 64, 5, MAD[2]); b.ret(im, 2, 30, 64, 1, MAD[1]); b.ret(im, 2, 4, 64, 1, MAD[6])
-    for x, y in ((14, 14), (48, 12)):                                # pratos
-        b.ret(im, x, y, 10, 6, c("#cfc6b0")); b.ret(im, x + 1, y - 1, 8, 8, c("#e9e0c8")); b.ret(im, x + 3, y + 1, 4, 4, c("#cfc6b0"))
-    b.ret(im, 31, 8, 7, 11, c("#3f7884")); b.ret(im, 31, 8, 2, 11, c("#7db4b8")); b.ret(im, 32, 4, 2, 4, b.FOLHA[3]); b.ret(im, 34, 2, 2, 6, b.FOLHA[4]); b.ret(im, 33, 1, 4, 3, c("#e8b04e"))
-    return b.contornar(im, LINHA)
-
-
-def cadeira():
-    im = tela(24, 34)
-    caixa(im, 3, 2, 18, 13, MAD[3], MAD[5], MAD[1]); b.ret(im, 6, 5, 12, 2, MAD[1]); b.ret(im, 6, 10, 12, 2, MAD[1])
-    caixa(im, 2, 15, 20, 9, MAD[4], MAD[6], MAD[2])
-    for x in (3, 18):
-        b.ret(im, x, 24, 3, 8, MAD[2])
-    return b.contornar(im, LINHA)
-
-
-def estante():
-    im, r = tela(54, 74), random.Random(8)
-    caixa(im, 2, 2, 50, 70, MAD[3], MAD[5], MAD[1])
-    for y in (6, 27, 48):
-        b.ret(im, 6, y, 42, 18, MAD[0]); b.ret(im, 5, y + 18, 44, 3, MAD[4])
-        x = 8
-        while x < 44:
-            if r.random() < .3:
-                b.ret(im, x, y + 9, 6, 9, c(r.choice(("#8f9f8a", "#b59a6d", "#7d8f9b")))); b.ret(im, x + 1, y + 7, 4, 2, c("#c9bda0")); x += 8; continue
-            h, w = r.randrange(10, 16), r.randrange(3, 5)
-            k = r.choice((("#8c4a3a", "#b0654d"), ("#4c6b5a", "#6c8f78"), ("#5b5470", "#7a7392"), ("#a07c42", "#c7a35f"), ("#3f5f73", "#5d8298")))
-            b.ret(im, x, y + 18 - h, w, h, c(k[0])); b.ret(im, x, y + 18 - h, 1, h, c(k[1])); b.ret(im, x, y + 21 - h, w, 1, c(k[1])); x += w + (r.random() < .2) * 2
-    return b.contornar(im, LINHA)
-
-
-def bau():
-    im = tela(38, 30)
-    tabuas(im, 2, 12, 34, 16, MAD[1:], 8, 3); tabuas(im, 2, 2, 34, 11, MAD[2:], 6, 5)
-    for x in (6, 29):
-        b.ret(im, x, 2, 3, 26, PED[1]); b.ret(im, x, 2, 1, 26, PED[3])
-    b.ret(im, 2, 12, 34, 1, MAD[0]); b.ret(im, 17, 10, 5, 6, c("#a5773a")); b.ret(im, 17, 10, 5, 1, c("#e8c069")); b.ret(im, 19, 13, 1, 2, MAD[0])
-    return b.contornar(im, LINHA)
-
-
-def tapete():
-    im = tela(124, 66)
-    cores = [c(x) for x in ("#7d3a35", "#a4553f", "#d9b27a", "#3f5f6b")]
-    for y in range(62):
-        for x in range(120):
-            d = min(x, 119 - x, y, 61 - y)
-            losango = (abs((x % 24) - 12) + abs((y % 20) - 10)) if d > 9 else 99
-            k = 0 if d < 3 else 2 if d < 5 else 3 if d < 8 else 2 if d == 8 else 2 if losango in (8, 9) else 3 if losango < 4 else 1 if (x + y) % 2 else 0
-            im.putpixel((x + 2, y + 2), tuple(int(v * (.92 if (x * 3 + y * 5) % 7 == 0 else 1)) for v in cores[k][:3]) + (255,))
-    for y in range(0, 62, 3):
-        b.ret(im, 0, y + 2, 2, 1, cores[2]); b.ret(im, 122, y + 2, 2, 1, cores[2])
+    for x in (4, 57):
+        b.ret(im, x, 28, 8, 21, LINHA); im.paste(viga(19), (x + 1, 29))
+    b.ret(im, 1, 2, 66, 35, LINHA)
+    t = rec(PORTA).rotate(90, expand=True)                          # tampo: tábuas da porta, deitadas
+    im.paste(t.crop((0, 1, 59, 28)), (2, 3)); im.paste(t.crop((4, 1, 9, 28)), (61, 3)); im.paste(tom(viga(64, True), .8), (2, 31))
+    for x, y in ((12, 13), (46, 11)):
+        b.ret(im, x + 1, y - 1, 10, 10, LINHA); b.ret(im, x, y, 12, 8, LINHA); b.ret(im, x + 1, y, 10, 8, PEDRA[3]); b.ret(im, x + 2, y, 8, 6, PEDRA[4]); b.ret(im, x + 4, y + 2, 4, 3, PEDRA[2])
+    fl = CASA.crop((52, 153, 68, 167)); b.ret(im, 28, 13, 10, 11, LINHA); b.ret(im, 29, 14, 8, 9, c("#33586c")); b.ret(im, 30, 14, 2, 7, c("#4f8296")); b.ret(im, 35, 14, 2, 9, c("#1f3a40"))
+    for j in range(13):                                             # flores da janela, em um pote
+        for i in range(16):
+            p = fl.getpixel((i, j))
+            if p[3] and abs(i - 7.5) < 7.5 - abs(j - 6) * .5 and (p[0] > 150 or p[1] > p[2] + 14):
+                im.putpixel((25 + i, 1 + j), p)
     return im
 
 
-PECAS = {"interior_fundo": fundo, "cama_heroi": lambda: cama(("#8cc0bd", "#4f8288", "#34606d", "#244556"), 1), "cama_lina": lambda: cama(("#f8e096", "#e3b653", "#bd8a3a", "#875c2f"), 4),
+def cadeira():
+    im = tela(24, 34); q = madeira(16, 12, 31)
+    b.ret(im, 2, 0, 20, 33, LINHA); b.ret(im, 9, 27, 6, 7, (0, 0, 0, 0)); im.paste(q, (4, 2)); b.ret(im, 4, 7, 16, 2, LINHA)
+    im.paste(viga(16).crop((0, 0, 3, 16)), (3, 1)); im.paste(viga(16).crop((3, 0, 6, 16)), (18, 1))
+    b.ret(im, 1, 15, 22, 12, LINHA); im.paste(tom(madeira(20, 7, 33), 1.12), (2, 16)); im.paste(tom(viga(20, True), .7).crop((0, 0, 20, 3)), (2, 23))
+    im.paste(viga(7).crop((0, 0, 4, 7)), (3, 26)); im.paste(viga(7).crop((0, 0, 4, 7)), (17, 26)); b.ret(im, 2, 33, 20, 1, (0, 0, 0, 0)); b.ret(im, 2, 32, 6, 1, LINHA); b.ret(im, 16, 32, 6, 1, LINHA)
+    return im
+
+
+def estante():
+    im, r = tela(54, 74), random.Random(8); b.ret(im, 0, 0, 54, 74, LINHA)
+    im.paste(viga(52, True), (1, 1)); im.paste(viga(66), (1, 7)); im.paste(viga(66), (47, 7))
+    cores = (("#5e2f33", "#8a4338", "#b0604a"), ("#24493c", "#2f6a40", "#4d8a3c"), ("#2c4258", "#33586c", "#4f8296"), ("#6b4a2c", "#94703a", "#bd9650"), ("#43363a", "#5e4c50", "#7d6a68"))
+    for y in (8, 29, 50):
+        b.ret(im, 8, y, 38, 17, c("#1d1220")); im.paste(viga(38, True).crop((0, 0, 38, 4)), (8, y + 17))
+        x = 9
+        while x < 43:
+            k = [c(v) for v in r.choice(cores)]
+            if r.random() < .3 and x < 38:                          # pote de barro com tampa de pano
+                b.ret(im, x, y + 9, 7, 8, k[1]); b.ret(im, x + 1, y + 10, 2, 4, k[2]); b.ret(im, x + 5, y + 9, 2, 8, k[0]); b.ret(im, x + 1, y + 6, 5, 3, c("#a8967a")); b.ret(im, x + 1, y + 6, 3, 1, c("#d9cba9")); x += 8; continue
+            h, w = r.randrange(9, 15), r.randrange(3, 5)
+            b.ret(im, x, y + 17 - h, w, h, k[1]); b.ret(im, x, y + 17 - h, 1, h, k[2]); b.ret(im, x + w - 1, y + 18 - h, 1, h - 1, k[0]); b.ret(im, x, y + 20 - h, w, 1, k[2]); b.ret(im, x, y + 14, w, 1, k[0]); x += w + (1 if r.random() < .5 else 3 if r.random() < .3 else 0)
+    im.paste(tom(viga(52, True), .7).crop((0, 0, 52, 3)), (1, 71))
+    return im
+
+
+def bau():
+    im = tela(38, 30); b.ret(im, 0, 1, 38, 29, LINHA); b.ret(im, 0, 1, 1, 1, (0, 0, 0, 0)); b.ret(im, 37, 1, 1, 1, (0, 0, 0, 0))
+    im.paste(tom(madeira(36, 10, 41), 1.1), (1, 2)); im.paste(tom(madeira(36, 14, 43), .88), (1, 14))
+    for x in (5, 28):
+        b.ret(im, x - 1, 1, 7, 28, LINHA); b.ret(im, x, 2, 5, 26, PEDRA[1]); b.ret(im, x, 2, 2, 9, PEDRA[3]); b.ret(im, x, 15, 1, 12, PEDRA[2])
+        for y in (4, 17, 25):
+            b.ponto(im, x + 3, y, PEDRA[4])
+    b.ret(im, 15, 9, 8, 10, LINHA); b.ret(im, 16, 10, 6, 7, c("#94703a")); b.ret(im, 16, 10, 5, 2, c("#d9a441")); b.ret(im, 18, 13, 2, 3, LINHA)
+    return im
+
+
+def tapete():
+    """Tapete gasto: bordas desfiadas, cores queimadas e falhas na trama."""
+    im, r = tela(124, 66), random.Random(6)
+    esc, ver, cla, azu = c("#5a2c31"), c("#7d3f38"), c("#b08a56"), c("#33505c")
+    for y in range(62):
+        for x in range(r.choice((0, 0, 1)), 120 - r.choice((0, 0, 1))):
+            d = min(x, 119 - x, y, 61 - y); lx, ly = abs((x % 30) - 15), abs(((y - 1) % 30) - 15); l = lx + ly
+            k = esc if d < 2 else azu if d < 7 else cla if d == 7 else ver if l > 12 else cla if l > 10 else azu if l > 5 else ver if l > 2 else cla
+            if d in (3, 4, 5) and (x + y) % 8 < 3:
+                k = cla if d == 4 else azu
+            im.putpixel((x + 2, y + 2), k)
+    for _ in range(95):                                             # sujeira e desgaste, em manchas curtas
+        x, y, w, f = r.randrange(4, 112), r.randrange(4, 62), r.randrange(2, 9), r.choice((.72, .8, 1.14))
+        for i in range(w):
+            p = im.getpixel((x + i, y))
+            if p[3]:
+                im.putpixel((x + i, y), tuple(min(255, int(v * f)) for v in p[:3]) + (255,))
+    for y in range(0, 62, 2):
+        if r.random() < .8:
+            b.ret(im, 0, y + 2, 2, 1, cla); b.ret(im, 122, y + 2, 2, 1, cla)
+    return im
+
+
+AZUL = [c(x) for x in ("#4f8296", "#33586c", "#24405a", "#1a2740")]
+AMARELO = [c(x) for x in ("#d9a441", "#b07c34", "#80552d", "#4f3129")]
+PECAS = {"interior_fundo": fundo, "cama_heroi": lambda: cama(AZUL, ("#7d6a68", "#5e4c50"), 1), "cama_lina": lambda: cama(AMARELO, ("#8a4338", "#5e2f33"), 4),
          "fogao": fogao, "fogao_fogo": fogo, "mesa": mesa, "cadeira": cadeira, "estante": estante, "bau": bau, "tapete": tapete}
 # nome, centro x e base y, em pixels da sala
 POSICOES = [("tapete", 208, 210), ("cama_heroi", 42, 160), ("cama_lina", 118, 160), ("bau", 168, 116), ("fogao", 370, 118), ("estante", 270, 108), ("mesa", 312, 206), ("cadeira", 262, 200)]
@@ -234,7 +327,7 @@ def previa(arq):
         q = PECAS[n](); im.alpha_composite(q, (round(x - q.width / 2), y - q.height))
         if n == "fogao":
             im.alpha_composite(fogo(), (round(x - q.width / 2), y - q.height))
-    for f, x, y, l in (("heroina", 196, 236, 0), ("lina", 170, 200, 1)):
+    for f, x, y, l in (("heroi", 214, 240, 0), ("lina", 176, 236, 0)):
         q = Image.open(f"{m.SAIDA}/{f}.png").crop((0, l * 80, 80, l * 80 + 80)); im.alpha_composite(q, (x - 40, y - 65))
     im.convert("RGB").resize((LARG * 3, ALT * 3), 0).save(arq)
 
