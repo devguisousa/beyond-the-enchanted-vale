@@ -4,6 +4,7 @@
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.
+- Níveis e talentos: o protagonista começa fraco e escolhe entre golpes, feitiços e resistência. Criaturas também têm nível.
 - Ferraria do Garrick: derreter minério, fabricar, melhorar e consertar. Armas e escudos têm desgaste e qualidade.
 - Dez armas com animação, ritmo, efeito e especial próprios: espada, adagas, lança, marreta, arco, besta, facas, cajado e dois grimórios.
 - O corpo do protagonista acompanha todos os golpes e magias.
