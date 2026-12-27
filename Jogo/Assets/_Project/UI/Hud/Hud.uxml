@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Hud.uss" />
+    <ui:VisualElement name="screen" picking-mode="Ignore">
+        <ui:Label name="clock" picking-mode="Ignore" />
+        <ui:VisualElement name="bag">
+            <ui:Label name="bag-title" text="Inventário" />
+            <ui:VisualElement name="bag-grid" />
+            <ui:Label name="bag-help" text="Clique em um item e depois no espaço de destino. Tab fecha." />
+        </ui:VisualElement>
+        <ui:VisualElement name="bottom" picking-mode="Ignore">
+            <ui:VisualElement name="hint-row" picking-mode="Ignore">
+                <ui:Label name="hint-key" text="E" />
+                <ui:Label name="hint" />
+            </ui:VisualElement>
+            <ui:Label name="item-name" picking-mode="Ignore" />
+            <ui:VisualElement name="hotbar" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="fader" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

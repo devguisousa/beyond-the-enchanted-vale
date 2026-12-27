@@ -1,0 +1,82 @@
+/* Medidas em pixels da resolução base (640x360). */
+#screen {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    -unity-font-definition: url("../../Art/Fonts/PixelifySans/PixelifySans.ttf");
+    color: rgb(244, 234, 210);
+    font-size: 12px;
+}
+
+Label { margin: 0; padding: 0; }
+
+/* números: na Pixelify Sans, o 2 se confunde com o 8 */
+#clock, #hint-key, .slot-count, .slot-key {
+    -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf");
+}
+
+#clock {
+    position: absolute;
+    right: 8px; top: 8px;
+    padding: 1px 9px 2px 9px;
+    font-size: 17px;
+    background-color: rgba(24, 33, 54, 0.88);
+    border-width: 1px;
+    border-color: rgb(195, 162, 115);
+}
+
+#bottom {
+    position: absolute;
+    left: 0; right: 0; bottom: 6px;
+    align-items: center;
+}
+
+#hint-row {
+    flex-direction: row;
+    align-items: center;
+    padding: 2px 9px 3px 4px;
+    margin-bottom: 3px;
+    background-color: rgba(24, 33, 54, 0.88);
+}
+
+#hint-key {
+    width: 15px; height: 15px;
+    margin-right: 6px;
+    -unity-text-align: middle-center;
+    font-size: 14px;
+    color: rgb(28, 44, 70);
+    background-color: rgb(244, 234, 210);
+}
+
+#item-name { font-size: 11px; margin-bottom: 2px; text-shadow: 1px 1px 0 rgb(20, 26, 40); }
+#hotbar { flex-direction: row; }
+
+.slot {
+    width: 24px; height: 24px;
+    margin: 0 1px;
+    background-color: rgba(24, 33, 54, 0.88);
+    border-width: 1px;
+    border-color: rgb(94, 84, 80);
+}
+
+.slot.selected { border-color: rgb(232, 192, 105); background-color: rgb(54, 83, 92); }
+
+.slot-icon { position: absolute; left: 3px; top: 3px; width: 16px; height: 16px; }
+.slot-count { position: absolute; right: 1px; bottom: -3px; font-size: 12px; text-shadow: 1px 1px 0 rgb(10, 12, 20); }
+.slot-key { position: absolute; left: 1px; top: -3px; font-size: 10px; color: rgb(163, 183, 189); }
+
+#bag {
+    position: absolute;
+    left: 212px; top: 92px;
+    width: 216px;
+    padding: 8px 9px 7px 9px;
+    background-color: rgb(24, 33, 54);
+    border-width: 2px;
+    border-color: rgb(195, 162, 115);
+}
+
+#bag-title { font-size: 14px; color: rgb(232, 192, 105); margin-bottom: 5px; }
+#bag-grid { flex-direction: row; flex-wrap: wrap; }
+#bag-grid .slot { margin: 0 0 1px 0; }
+#bag-help { font-size: 9px; white-space: normal; margin-top: 4px; color: rgb(163, 183, 189); }
+
+#fader { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(10, 12, 24); }

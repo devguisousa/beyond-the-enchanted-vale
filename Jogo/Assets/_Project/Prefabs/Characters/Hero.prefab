@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6395925797525912624}
   - component: {fileID: 1747420142348558963}
   - component: {fileID: 3829307039644953758}
+  - component: {fileID: 1439457482853558519}
   - component: {fileID: 5837415026012738976}
   - component: {fileID: 3741637832822662632}
   m_Layer: 0
@@ -174,6 +175,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Characters.CharacterView
   spriteSet: {fileID: 11400000, guid: f5f458c30eea99ab686890c0604d0b03, type: 2}
+--- !u!114 &1439457482853558519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3962440270499012443}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d348fbe80fe116e2f9fedc4636e6c5a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Items.PlayerInventory
+  startingItems:
+  - item: {fileID: 11400000, guid: 47046f7eac2185328a2c03fc566f2ac5, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 020f3d5416f523d65bb838b49be41b2f, type: 2}
+    count: 9
+  - item: {fileID: 11400000, guid: 27018f27e96b90ecc9ff9b1288e02171, type: 2}
+    count: 6
 --- !u!114 &5837415026012738976
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,6 +229,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Interaction.PlayerInteractor
   interactAction: {fileID: 1781555164194001046, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   reach: 1.25
+  lookAhead: 0.5
 --- !u!1 &6829081048431527442
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,8 +4,11 @@ using System.IO;
 using EnchantedVale.Characters;
 using EnchantedVale.Core;
 using EnchantedVale.Dialogue;
+using EnchantedVale.Farming;
+using EnchantedVale.Interaction;
 using EnchantedVale.NPCs;
 using EnchantedVale.Player;
+using EnchantedVale.UI;
 using EnchantedVale.World;
 using NUnit.Framework;
 using UnityEngine;
@@ -198,13 +201,126 @@ namespace EnchantedVale.Tests
         }
 
         [UnityTest]
+        public IEnumerator PlantarRegarDormirEColher()
+        {
+            var interactor = player.GetComponent<PlayerInteractor>();
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            var carrots = 0;
+            yield return PlantAndWater(1);
+            var plot = Array.Find(UnityEngine.Object.FindObjectsByType<SoilPlot>(FindObjectsSortMode.None), p => !p.State.IsEmpty);
+            Assert.IsNotNull(plot, "deveria ter plantado");
+            Assert.IsTrue(plot.State.Watered);
+            Assert.IsNull(interactor.Hint, "regada, não há o que fazer hoje");
+
+            for (int day = 2; day <= 4; day++)
+            {
+                if (day > 2) yield return Tap(Key.E);
+                yield return SleepAtTheDoor();
+                Assert.AreEqual(day, time.Clock.Day);
+                yield return StandAtFirstPlot();
+            }
+            Assert.IsNull(UnityEngine.Object.FindFirstObjectByType<FloatingIcon>(), "as gotas deveriam ter sumido");
+            Assert.IsTrue(plot.State.IsMature);
+            Assert.AreEqual("Colher cenoura", interactor.Hint);
+            yield return Tap(Key.E);
+            Assert.IsTrue(plot.State.IsEmpty);
+            var items = player.Inventory.Items;
+            for (int i = 0; i < items.Capacity; i++) if (!items[i].IsEmpty && items[i].Item.Id == "carrot") carrots += items[i].Count;
+            Assert.AreEqual(2, carrots);
+        }
+
+        [UnityTest]
+        public IEnumerator InventarioAbreEPausaOTempo()
+        {
+            var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
+            var clock = UnityEngine.Object.FindFirstObjectByType<GameTime>().Clock;
+            yield return Tap(Key.Tab);
+            Assert.IsTrue(hud.IsBagOpen);
+            float hour = clock.Hour;
+            yield return new WaitForSeconds(0.3f);
+            Assert.AreEqual(hour, clock.Hour);
+            yield return Tap(Key.Tab);
+            Assert.IsFalse(hud.IsBagOpen);
+            yield return new WaitForSeconds(0.3f);
+            Assert.Greater(clock.Hour, hour);
+        }
+
+        [UnityTest]
+        public IEnumerator LampiaoAcendeANoite()
+        {
+            var lamp = GameObject.Find("lampiao").GetComponentInChildren<UnityEngine.Rendering.Universal.Light2D>(true);
+            yield return null;
+            Assert.IsFalse(lamp.enabled);
+            UnityEngine.Object.FindFirstObjectByType<GameTime>().Clock.SetHour(22f);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(lamp.enabled);
+        }
+
+        // canteiros: colunas em x = 3,7 a 7,7; primeira fila com centro em y = 21,24
+        IEnumerator StandAtFirstPlot(int column = 0)
+        {
+            yield return Place(3.7f + column, 22.05f);
+            Hold(Key.W);
+            yield return null;
+            yield return null;
+            Hold();
+            yield return new WaitForSeconds(0.1f);
+        }
+
+        IEnumerator PlantAndWater(int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                yield return StandAtFirstPlot(i);
+                yield return Tap(Key.Digit2);
+                yield return Tap(Key.E);
+                yield return Tap(Key.Digit1);
+                yield return Tap(Key.E);
+            }
+        }
+
+        IEnumerator SleepAtTheDoor()
+        {
+            yield return Place(12f, 20.2f);
+            Assert.AreEqual("Dormir até amanhecer", player.GetComponent<PlayerInteractor>().Hint);
+            yield return Tap(Key.E);
+            float limit = Time.time + 5f;
+            while (!player.CanAct && Time.time < limit) yield return null;
+            Assert.IsTrue(player.CanAct, "deveria ter acordado");
+        }
+
+        [UnityTest]
         public IEnumerator CapturasParaRevisao()
         {
             var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
             if (string.IsNullOrEmpty(folder)) Assert.Ignore("Defina VALE_SHOTS para gerar capturas.");
-            var light = UnityEngine.Object.FindFirstObjectByType<DayNightPreview>();
+            var clock = UnityEngine.Object.FindFirstObjectByType<GameTime>().Clock;
 
             yield return Shot(folder, "casa");
+            yield return PlantAndWater(3);
+            yield return Shot(folder, "horta");
+            yield return new WaitForSeconds(1f);
+            for (int i = 0; i < 2; i++)
+            {
+                UnityEngine.Object.FindFirstObjectByType<GameTime>().SleepUntilMorning();
+                clock.SetHour(9f);
+                foreach (var plot in UnityEngine.Object.FindObjectsByType<SoilPlot>(FindObjectsSortMode.None)) if (i == 0) plot.State.Water();
+            }
+            foreach (var plot in UnityEngine.Object.FindObjectsByType<SoilPlot>(FindObjectsSortMode.None)) plot.State.Water();
+            UnityEngine.Object.FindFirstObjectByType<GameTime>().SleepUntilMorning();
+            clock.SetHour(9f);
+            yield return StandAtFirstPlot(1);
+            yield return Shot(folder, "colheita");
+            yield return Place(12f, 20.2f);
+            clock.SetHour(20f);
+            yield return null;
+            yield return Shot(folder, "porta");
+            clock.SetHour(9f);
+            yield return Tap(Key.Tab);
+            yield return Shot(folder, "inventario");
+            yield return Tap(Key.Tab);
+            yield return Place(12.4f, 21.1f);
             yield return WalkToMorgana();
             yield return Tap(Key.E);
             yield return Tap(Key.E);
@@ -227,9 +343,11 @@ namespace EnchantedVale.Tests
             yield return Place(47f, 11.4f);
             Hold(Key.W);
             yield return new WaitForSeconds(0.5f);
-            light.SetImmediate(0.5f);
+            clock.SetHour(18.75f);
+            yield return null;
             yield return Shot(folder, "portao");
-            light.SetImmediate(1f);
+            clock.SetHour(22f);
+            yield return null;
             yield return Shot(folder, "portao_noite");
         }
 

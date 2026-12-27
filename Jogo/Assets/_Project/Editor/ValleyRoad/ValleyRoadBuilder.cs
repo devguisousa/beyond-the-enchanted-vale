@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using EnchantedVale.Dialogue;
 using EnchantedVale.Interaction;
+using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.World;
 using UnityEditor;
@@ -67,7 +68,7 @@ namespace EnchantedVale.EditorTools
             ["arvore1"] = Tree, ["arvore2"] = Tree,
             ["arbusto1"] = Bush, ["arbusto2"] = Bush, ["arbusto3"] = Bush,
             ["pedra1"] = Stone, ["pedra2"] = Stone, ["pedra3"] = Stone,
-            ["flores1"] = Flowers, ["flores2"] = Flowers, ["flores3"] = Flowers, ["horta"] = Flowers,
+            ["flores1"] = Flowers, ["flores2"] = Flowers, ["flores3"] = Flowers,
             ["muro"] = new ObjectSpec { Solids = new[] { new Rect(-58, 1, 117, 12) } },
             ["cerca"] = new ObjectSpec { Solids = new[] { new Rect(-61, 0, 122, 11) } },
             ["barril"] = new ObjectSpec { Solids = new[] { new Rect(-12, 1, 24, 12) } },
@@ -100,9 +101,13 @@ namespace EnchantedVale.EditorTools
             var hero = BuildHero();
             BuildMorgana(hero);
             BuildCamera(hero.transform);
+            var time = BuildTime(hero);
+            var fader = BuildHud(hero, time);
+            BuildGarden(time);
+            BuildSleepDoor(time, fader);
             ConnectDialogues(BuildDialogueBox());
             BuildBounds();
-            BuildAmbientLight();
+            BuildAmbientLight(time);
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -197,8 +202,9 @@ namespace EnchantedVale.EditorTools
         static void BuildObjects()
         {
             var parent = new GameObject("Environment").transform;
-            var prefabs = layout.objects.Select(o => PrefabFor(o.name)).Distinct().ToDictionary(n => n, ObjectPrefab);
-            foreach (var o in layout.objects)
+            var scenery = layout.objects.Where(o => o.name != PlotName).ToArray();
+            var prefabs = scenery.Select(o => PrefabFor(o.name)).Distinct().ToDictionary(n => n, ObjectPrefab);
+            foreach (var o in scenery)
             {
                 var type = PrefabFor(o.name);
                 var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefabs[type], parent);
@@ -240,7 +246,7 @@ namespace EnchantedVale.EditorTools
                 glow.transform.SetParent(root.transform, false);
                 SetReferences(glow.gameObject.AddComponent<NightGlow>(), ("sprite", glow));
             }
-            if (spec.PromptHeight.HasValue) AddDialogue(root, spec.PromptHeight.Value - spec.SortLine);
+            if (spec.PromptHeight.HasValue) AddDialogue(root, spec.PromptHeight.Value - spec.SortLine, name == "placa" ? "Ler" : "Examinar");
             return SavePrefab(root, Root + "/Prefabs/Environment/" + name + ".prefab");
         }
 
@@ -262,6 +268,7 @@ namespace EnchantedVale.EditorTools
             var player = root.AddComponent<PlayerController>();
             SetReferences(player, ("view", view), ("moveAction", ActionReference("Player/Move")), ("runAction", ActionReference("Player/Sprint")));
             SetReferences(root.AddComponent<PlayerInteractor>(), ("interactAction", ActionReference("Player/Interact")));
+            SetStartingItems(root.GetComponent<PlayerInventory>());
 
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(SavePrefab(root, Root + "/Prefabs/Characters/Hero.prefab"));
             instance.transform.position = ToWorld(396, 676);
@@ -276,11 +283,11 @@ namespace EnchantedVale.EditorTools
             edge.points = new[] { a, b, c, d, a };
         }
 
-        static void BuildAmbientLight()
+        static void BuildAmbientLight(GameTime time)
         {
             var root = new GameObject("Lighting");
             var ambient = NewLight(root, "Ambient", Light2D.LightType.Global, Color.white, 1f);
-            SetReferences(root.AddComponent<DayNightPreview>(), ("ambient", ambient));
+            SetReferences(root.AddComponent<DayLighting>(), ("ambient", ambient), ("time", time));
         }
 
         // ------------------------------------------------------------ apoio

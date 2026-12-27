@@ -1,0 +1,147 @@
+using System.Linq;
+using EnchantedVale.Farming;
+using EnchantedVale.Interaction;
+using EnchantedVale.Items;
+using EnchantedVale.Player;
+using EnchantedVale.UI;
+using EnchantedVale.World;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace EnchantedVale.EditorTools
+{
+    /// <summary>Parte do construtor que cuida de tempo, horta, itens e interface.</summary>
+    public static partial class ValleyRoadBuilder
+    {
+        const string PlotName = "canteiro";
+        const string FarmingArt = Root + "/Art/Farming";
+
+        static GameTime BuildTime(PlayerController hero)
+        {
+            var time = new GameObject("Game Time").AddComponent<GameTime>();
+            SetReferences(time, ("player", hero));
+            return time;
+        }
+
+        static ScreenFader BuildHud(PlayerController hero, GameTime time)
+        {
+            var go = new GameObject("HUD");
+            var document = go.AddComponent<UIDocument>();
+            document.panelSettings = GamePanel();
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(Root + "/UI/Hud/Hud.uxml");
+            SetReferences(go.AddComponent<Hud>(), ("player", hero), ("interactor", hero.GetComponent<PlayerInteractor>()), ("time", time));
+            return go.AddComponent<ScreenFader>();
+        }
+
+        static void BuildSleepDoor(GameTime time, ScreenFader fader)
+        {
+            var house = layout.objects.First(o => o.name == "casa");
+            var go = new GameObject("House Door");
+            go.transform.position = ToWorld(house.x, house.baseY - 4);
+            var area = go.AddComponent<BoxCollider2D>();
+            area.isTrigger = true;
+            area.size = new Vector2(34f, 22f) / Ppu;
+            SetReferences(go.AddComponent<SleepDoor>(), ("time", time), ("fader", fader), ("prompt", AddPrompt(go, 74f)));
+        }
+
+        static void BuildGarden(GameTime time)
+        {
+            var parent = new GameObject("Garden");
+            var garden = parent.AddComponent<Garden>();
+            var prefab = PlotPrefab();
+            var plots = layout.objects.Where(o => o.name == PlotName).Select(o =>
+            {
+                var plot = (GameObject)PrefabUtility.InstantiatePrefab(prefab, parent.transform);
+                plot.transform.position = ToWorld(o.x, o.baseY - 13);
+                SetReferences(plot.GetComponent<SoilPlot>(), ("garden", garden));
+                return plot.GetComponent<SoilPlot>();
+            }).ToArray<Object>();
+
+            SetReferences(garden, ("time", time));
+            var data = new SerializedObject(garden);
+            SetArray(data.FindProperty("plots"), plots);
+            SetArray(data.FindProperty("crops"), Crop("cenoura", "Carrot", 3), Crop("couve", "Kale", 4));
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static GameObject PlotPrefab()
+        {
+            var dry = ArtImporter.ImportSingle(FarmingArt + "/canteiro_seco.png");
+            var root = new GameObject("Soil Plot");
+            var area = root.AddComponent<BoxCollider2D>();
+            area.isTrigger = true;
+            area.size = new Vector2(30f, 24f) / Ppu;
+
+            var soil = Child(root, "Soil", dry, -80, 0f);
+            var selection = Child(root, "Selection", ArtImporter.ImportSingle(FarmingArt + "/canteiro_selecao.png"), -70, 0f);
+            selection.sharedMaterial = unlit;
+            var plant = Child(root, "Plant", null, 0, -5f);
+            SetReferences(root.AddComponent<SoilPlot>(), ("soil", soil), ("plant", plant), ("selection", selection), ("drySoil", dry),
+                ("wetSoil", ArtImporter.ImportSingle(FarmingArt + "/canteiro_molhado.png")), ("waterIcon", ArtImporter.ImportSingle(FarmingArt + "/icone_gota.png")));
+            return SavePrefab(root, Root + "/Prefabs/Environment/SoilPlot.prefab");
+        }
+
+        static SpriteRenderer Child(GameObject root, string name, Sprite sprite, int order, float y)
+        {
+            var renderer = NewSprite(name, sprite, order);
+            renderer.transform.SetParent(root.transform, false);
+            renderer.transform.localPosition = new Vector3(0f, y) / Ppu;
+            return renderer;
+        }
+
+        // ------------------------------------------------------------ dados
+        static ItemData Item(string id, string displayName, string icon, ItemKind kind, int maxStack = 99)
+        {
+            var item = LoadOrCreate<ItemData>($"{Root}/ScriptableObjects/Items/{id}.asset");
+            var data = new SerializedObject(item);
+            data.FindProperty("id").stringValue = id;
+            data.FindProperty("displayName").stringValue = displayName;
+            data.FindProperty("icon").objectReferenceValue = ArtImporter.ImportSingle($"{FarmingArt}/icone_{icon}.png");
+            data.FindProperty("kind").enumValueIndex = (int)kind;
+            data.FindProperty("maxStack").intValue = maxStack;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(item);
+            return item;
+        }
+
+        static ItemData WateringCan() => Item("watering_can", "Regador", "regador", ItemKind.WateringCan, 1);
+        static ItemData CarrotSeeds() => Item("carrot_seeds", "Sementes de cenoura", "sementes_cenoura", ItemKind.Seed);
+        static ItemData KaleSeeds() => Item("kale_seeds", "Sementes de couve", "sementes_couve", ItemKind.Seed);
+
+        static CropData Crop(string art, string file, int days)
+        {
+            var crop = LoadOrCreate<CropData>($"{Root}/ScriptableObjects/Crops/{file}.asset");
+            var data = new SerializedObject(crop);
+            data.FindProperty("seed").objectReferenceValue = art == "cenoura" ? CarrotSeeds() : KaleSeeds();
+            data.FindProperty("harvest").objectReferenceValue = art == "cenoura"
+                ? Item("carrot", "Cenoura", "cenoura", ItemKind.Material)
+                : Item("kale", "Couve", "couve", ItemKind.Material);
+            data.FindProperty("daysToGrow").intValue = days;
+            SetArray(data.FindProperty("stages"), ArtImporter.ImportSheet($"{FarmingArt}/planta_{art}.png", 16, new Vector2(0.5f, 0f)).ToArray<Object>());
+            data.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(crop);
+            return crop;
+        }
+
+        static void SetStartingItems(PlayerInventory inventory)
+        {
+            var data = new SerializedObject(inventory);
+            var list = data.FindProperty("startingItems");
+            var items = new (ItemData item, int count)[] { (WateringCan(), 1), (CarrotSeeds(), 9), (KaleSeeds(), 6) };
+            list.arraySize = items.Length;
+            for (int i = 0; i < items.Length; i++)
+            {
+                list.GetArrayElementAtIndex(i).FindPropertyRelative("item").objectReferenceValue = items[i].item;
+                list.GetArrayElementAtIndex(i).FindPropertyRelative("count").intValue = items[i].count;
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void SetArray(SerializedProperty array, params Object[] values)
+        {
+            array.arraySize = values.Length;
+            for (int i = 0; i < values.Length; i++) array.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
+        }
+    }
+}
