@@ -129,6 +129,9 @@ Só personagens adultos elegíveis podem ter romance.
 - Visual da protagonista: cabelo ruivo comprido, casaco vinho e cachecol verde-azulado.
 - Falas da Lina e textos da foto do pai e dos desenhos.
 - Interior da casa na mesma cena do vale, em uma área separada. Regiões grandes continuam previstas em cenas próprias.
+- Loja: 30 moedas no início. Sementes: cenoura 4, couve 6, tomate 9, abóbora 15. Venda: cenoura 5, couve 8, tomate 12, abóbora 22.
+- Tomate em 5 dias regados e abóbora em 7. As duas não devolvem semente. Cenoura e couve continuam devolvendo 1.
+- Falas reescritas de todos os personagens, em `Falas.txt`, inclusive as que já estavam aprovadas.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -160,6 +163,8 @@ Só personagens adultos elegíveis podem ter romance.
 - Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
 - Vilarejo depois do portão, com praça, 17 construções por fora, 18 moradores com rotina, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
 - Placas e objetos que podem ser lidos.
+- Loja da Cecília, das 7h30 às 17h, com moedas salvas no jogo.
+- Gestos de trabalho, reações e balões de emoção dos moradores.
 - Árvores e casa ficam transparentes quando o herói passa atrás.
 
 ## 5. Sistemas não implementados

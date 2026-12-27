@@ -71,6 +71,17 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Construção nova: desenhar em `vila_casas.py`, registrar medidas em `DADOS`, posicionar em `vila_mapa.py` e escrever o texto da porta em `VillageText`. Colisão, luz, fumaça e porta saem das medidas.
 - `SpriteLoop` repete quadros (pás, água, fumaça). `Critter` cuida das galinhas.
 
+## Textos
+- Todas as falas ficam em `Editor/ValleyRoad/Falas.txt`. A construção da cena lê o arquivo e regrava os `DialogueData`: mudanças feitas direto neles se perdem.
+
+## Loja
+- `Trade` tem as regras de compra e venda, sem interface. `Wallet` guarda as moedas. `ShopWindow` mostra a banca, e `ShopKeeper` a abre no fim da conversa.
+- Produto novo: criar o item com preço de venda e incluir na lista de `CeciliaShop()`.
+
+## Jeito dos moradores
+- `NpcExpression` observa o `NpcController` e mostra gesto, reação e balão. Não decide para onde o morador vai.
+- Desenho: `figurino.py` separa o quadro em partes, `moradores.py` veste e penteia, `gestos.py` anima.
+
 ## Água e plantas
 - Rio e lago são desenhos de oito quadros gerados por `agua.py`, com caixas sólidas exportadas junto do mapa. Todos usam o mesmo passo.
 - `SpriteLoop.wave` atrasa as plantas conforme a posição, para o vento passar em onda.

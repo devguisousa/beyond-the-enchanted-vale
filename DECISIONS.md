@@ -40,3 +40,6 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 034 | 2026-12-27 | Moradores | Novos moradores podem ser adicionados para preencher o vilarejo, desde que sigam o enredo e o que já foi aprovado | Usar primeiro os da lista do GDD. Falas novas são mostradas na página da etapa. |
 | 035 | 2026-12-27 | Visual detalhado | Aprovados olhos, barbas, vegetação, água, rio com ponte, rotina e os 18 moradores | A etiqueta `arte-v1` guarda o visual anterior. |
 | 036 | 2026-12-27 | Sem cara de IA | Objetos com irregularidade e uso, sem simetria perfeita. Falas naturais, com jeito próprio de cada um, sem frase de efeito em toda linha | Vale para todo texto e desenho novo. Regras em `ART_GUIDELINES.md` e `GDD.md`. |
+| 037 | 2026-12-27 | Figurino | Cada morador tem penteado e roupa próprios, dentro do mesmo estilo | Vale para personagens novos. Nada de formas geométricas em partes que se movem, como cabelo. |
+| 038 | 2026-12-27 | Personalidade | Moradores têm gestos de trabalho, reações e balões de emoção, conforme o jeito de cada um | Tabela em `ValleyRoadBuilder.Expressions.cs`. |
+| 039 | 2026-12-27 | Loja | A banca da Cecília compra e vende, com moedas | Preços, moedas iniciais e plantas novas ainda são proposta. |

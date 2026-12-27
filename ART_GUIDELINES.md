@@ -20,6 +20,7 @@ A referência de estilo do jogo inteiro é o lado de fora da casa (`Arte/pixella
 
 ### Para não parecer feito por máquina
 - Nada perfeitamente simétrico, reto ou igual ao vizinho: madeira torta, peças de tamanhos diferentes, uma lasca, um remendo.
+- Cabelo, tecido e tudo que balança: desenhado em mechas ou recortes irregulares, nunca em círculos ou blocos.
 - O objeto mostra uso: grama pisada, corda gasta, ferramenta largada.
 - Ele se apoia em algo. Um balanço pende de um galho, e um varal cede com o peso.
 
@@ -87,5 +88,6 @@ Ainda não definidos.
 - Aprovados: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.
 - Aprovados: Lina (`lina.py`) e interior da casa (`interior.py`).
 - Aprovados: olhos e barbas (`rosto.py`), vegetação (`vegetacao.py`), água e ponte (`agua.py`) e onze moradores novos. Visual anterior na etiqueta `arte-v1`.
+- Aguardando aprovação: objetos à mão livre (`objetos_vila.py`), figurinos (`figurino.py`, `moradores.py`), gestos e balões (`gestos.py`), tranças da Lina e ícones da loja.
 - Em uso, sem ressalvas até agora: protagonista mulher (`heroina.py`).
 - Aprovados: construções e objetos do vilarejo (`vila.py` e `vila_casas.py`) e os sete primeiros moradores (`moradores.py`). A Lina mede 40 px com o contorno.
