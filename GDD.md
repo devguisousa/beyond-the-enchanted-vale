@@ -121,6 +121,9 @@ Só personagens adultos elegíveis podem ter romance.
 - Visual da protagonista: cabelo ruivo comprido, casaco vinho e cachecol verde-azulado.
 - Falas da Lina e textos da foto do pai e dos desenhos.
 - Interior da casa na mesma cena do vale, em uma área separada. Regiões grandes continuam previstas em cenas próprias.
+- Onze moradores novos no vilarejo: Marina, Orvell, Davi, Vessa, Maelis, Edith, Sebastião, Rowan, Lívia, Nyra e Caio, com visual, falas, casas e horários.
+- As crianças do vilarejo não aparecem na rua, e os adultos dão desculpas. É pista do mistério.
+- Falas de quando escurece e textos noturnos das portas.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -150,9 +153,9 @@ Só personagens adultos elegíveis podem ter romance.
 - NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
 - Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
 - Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
-- Vilarejo depois do portão, com praça, 17 construções por fora, sete moradores que conversam, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
+- Vilarejo depois do portão, com praça, 17 construções por fora, 18 moradores com rotina, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
 - Placas e objetos que podem ser lidos.
 - Árvores e casa ficam transparentes quando o herói passa atrás.
 
 ## 5. Sistemas não implementados
-Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.
+Todos os demais, entre eles: escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.
