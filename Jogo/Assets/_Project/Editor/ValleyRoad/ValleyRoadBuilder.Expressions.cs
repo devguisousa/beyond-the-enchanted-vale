@@ -45,7 +45,7 @@ namespace EnchantedVale.EditorTools
             var bubble = NewSprite("Emotion", Emote(mood.greet), 12);
             bubble.sharedMaterial = unlit;
             bubble.transform.SetParent(npc.transform, false);
-            bubble.transform.localPosition = new Vector3(9f, name is "Lina" ? 40f : 50f) / Ppu;
+            bubble.transform.localPosition = new Vector3(15f, name is "Lina" ? 41f : 52f) / Ppu;
 
             var expression = npc.gameObject.AddComponent<NpcExpression>();
             SetReferences(expression, ("view", npc.GetComponent<CharacterView>()), ("player", hero), ("time", time), ("bubble", bubble),

@@ -29,8 +29,10 @@ Label { margin: 0; padding: 0; }
     right: 8px; top: 34px;
     flex-direction: row;
     align-items: center;
-    padding: 0 7px 1px 4px;
+    padding: 0 9px 1px 5px;
     background-color: rgba(24, 33, 54, 0.88);
+    border-width: 1px;
+    border-color: rgb(195, 162, 115);
 }
 
 .coin { width: 16px; height: 16px; background-image: url("../../Art/Farming/icone_moeda.png"); }

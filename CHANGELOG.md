@@ -4,6 +4,7 @@
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.
+- Correções visuais: cabelos em mechas, praça de pedras irregulares, lago arredondado, telhados sem linhas soltas, copas sem riscos, fumaça e base das plantas.
 - Loja da Cecília: moedas, compra de sementes, venda da colheita, tomate e abóbora.
 - Penteado e roupa próprios para cada morador, gestos de trabalho, reações e balões de emoção.
 - Falas reescritas com jeito próprio, reunidas em `Falas.txt`.

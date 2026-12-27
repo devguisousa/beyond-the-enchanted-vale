@@ -17,7 +17,7 @@ namespace EnchantedVale.EditorTools
         static readonly Dictionary<string, (float x, float y)> RoadPoints = new()
         {
             ["S"] = (42f, 40.7f), ["W"] = (37.4f, 37.2f), ["E"] = (46.6f, 37.2f), ["N"] = (42.1f, 33.4f),
-            ["w1"] = (34f, 35.4f), ["b1"] = (41.4f, 43.4f), ["b2"] = (36.4f, 44.5f), ["balanco"] = (34.4f, 43.2f), ["banco"] = (46.4f, 40.2f), ["loja"] = (30.3f, 35.3f), ["w2"] = (22.2f, 35.4f), ["moradia1"] = (20.4f, 35.2f), ["w3"] = (15f, 35.4f), ["carpintaria"] = (10.6f, 35.2f), ["lago"] = (22.2f, 38.3f), ["lago2"] = (18.3f, 39.2f),
+            ["w1"] = (34f, 35.4f), ["b1"] = (41.4f, 43.4f), ["b2"] = (36.4f, 44.5f), ["balanco"] = (34.4f, 43.2f), ["banco"] = (46.4f, 40.2f), ["loja"] = (30.3f, 35.3f), ["w2"] = (22.2f, 35.4f), ["moradia1"] = (20.4f, 35.2f), ["w3"] = (15f, 35.4f), ["carpintaria"] = (10.6f, 35.2f), ["lago"] = (22.1f, 37.8f), ["lago2"] = (18.3f, 39.2f),
             ["e1"] = (50f, 35.4f), ["ferraria"] = (54.7f, 35.6f), ["e2"] = (60f, 35.8f), ["chale"] = (65.85f, 35.4f), ["e3"] = (72.3f, 35.4f), ["celeiro"] = (74.6f, 35f), ["campo"] = (72.4f, 38.4f), ["campo2"] = (72.4f, 44.4f),
             ["n1"] = (42.1f, 29.4f), ["nw1"] = (37.2f, 28.4f), ["nw2"] = (35.3f, 26.2f), ["sobrado"] = (30.6f, 25.6f), ["cabana"] = (22f, 25.7f), ["casa_pedra"] = (11.4f, 25.5f),
             ["ne1"] = (47f, 28.3f), ["ne2"] = (48.8f, 26.4f), ["estalagem"] = (55.2f, 25.7f), ["casa_l"] = (67f, 25.6f),
@@ -55,12 +55,12 @@ namespace EnchantedVale.EditorTools
             Resident("Marina", 1.1f, Work(7f, (28.2f, 47.6f, 6), (26.4f, 47.7f, 4)), Work(10f, (17.8f, 47.4f, 8)), Work(14f, (46.9f, 36.4f, 6), (48.9f, 35.9f, 4)), Out(17f, (28.2f, 47.6f, 6)), Home(19f, "clinica"));
             Resident("Thorne", 1f, Work(7f, (8.9f, 35.2f, 8), (13.6f, 35.6f, 3)), Out(12.5f, (58.4f, 25.9f, 9)), Work(14.5f, (8.9f, 35.2f, 8), (13.6f, 35.6f, 3)), Home(19f, "carpintaria"));
             Resident("Bento", 1f, Work(6.5f, (72.4f, 43.8f, 6), (72.4f, 38.6f, 4)), Out(12f, (74f, 35.2f, 9)), Work(14f, (72.4f, 43.8f, 6), (72.4f, 38.6f, 4)), Home(18f, "chale"));
-            Resident("Sebastiao", 0.7f, Work(8f, (46.6f, 40f, 12), (45f, 40.2f, 5)), Home(17.5f, "chale"));
-            Resident("Caio", 1.25f, Out(8f, (70.6f, 35.6f, 4), (73f, 36.4f, 5)), Work(11f, (22.4f, 38.2f, 8), (20.4f, 38.8f, 4)), Work(15f, (42.8f, 50.4f, 7), (41.2f, 48.4f, 4)), Home(18.5f, "chale"));
+            Resident("Sebastiao", 0.7f, Work(8f, (46.6f, 39.72f, 14), (45.1f, 40.2f, 5)), Home(17.5f, "chale"));
+            Resident("Caio", 1.25f, Out(8f, (70.6f, 35.6f, 4), (73f, 36.4f, 5)), Work(11f, (20.6f, 37.5f, 8), (22.4f, 37.7f, 4)), Work(15f, (42.8f, 50.4f, 7), (41.2f, 48.4f, 4)), Home(18.5f, "chale"));
             Resident("Eleanor", 1f, Work(8f, (40.4f, 29.2f, 7), (42.9f, 29.6f, 5)), Home(18f, "biblioteca"));
             Resident("Ambrose", 0.65f, Work(9f, (52.6f, 26.2f, 10), (50.6f, 26.4f, 6)), Work(16f, (45.4f, 32.6f, 15)), Home(20.5f, "sobrado"));
             Resident("Edith", 0.7f, Work(8.5f, (31.8f, 25.9f, 9), (33.6f, 26f, 5)), Work(13f, (24.2f, 26f, 9)), Home(17f, "sobrado"));
-            Resident("Orvell", 1f, Work(6.5f, (19.6f, 38.9f, 6), (22.2f, 38.3f, 5)), Work(11f, (20f, 25.9f, 8), (22.6f, 25.9f, 4)), Work(15f, (9.4f, 45.4f, 7), (10.4f, 46.8f, 4)), Home(19f, "cabana"));
+            Resident("Orvell", 1f, Work(6.5f, (23.5f, 37.8f, 7), (21.8f, 37.6f, 4)), Work(11f, (20f, 25.9f, 8), (22.6f, 25.9f, 4)), Work(15f, (9.4f, 45.4f, 7), (10.4f, 46.8f, 4)), Home(19f, "cabana"));
             Resident("Davi", 1.25f, Work(7f, (41.2f, 51.2f, 7), (42.6f, 48.8f, 4)), Out(12f, (54f, 26f, 8)), Work(16f, (43.2f, 32.8f, 9)), Home(19f, "chale_alto"));
             Resident("Vessa", 1.1f, Work(9f, (48.4f, 36f, 6), (46.2f, 36.5f, 5)), Work(13f, (40.6f, 38.6f, 7), (43f, 39f, 5)), Work(17f, (59.8f, 26f, 8), (61.8f, 26f, 6)), Home(22f, "estalagem"));
             Resident("Maelis", 0.7f, Work(8f, (65.4f, 47.6f, 7), (67.2f, 47.6f, 5)), Out(11f, (38.6f, 37.4f, 8)), Work(14f, (65.4f, 47.6f, 7), (67.2f, 47.6f, 5)), Home(18f, "chale2"));
