@@ -41,7 +41,13 @@ namespace EnchantedVale.EditorTools
             public int[] tiles;
             public Placement[] objects;
             public Building[] buildings;
+            public Water[] water;
+            public Box[] waterSolids;
         }
+
+        /// <summary>Canto do alto à esquerda, em pixels do mapa.</summary>
+        [Serializable] class Water { public string art; public float x, y; public int frames; }
+        [Serializable] class Box { public float x, y, width, height; }
 
         /// <summary>Medidas em pixels, relativas ao centro e à base do desenho.</summary>
         [Serializable] class Building { public string name; public float wall, door, window, smokeX, smokeY, height; public bool hasWindow, hasSmoke; }
@@ -62,20 +68,27 @@ namespace EnchantedVale.EditorTools
             public bool WindowGlow;                       // janelas que acendem à noite
             public string Art = EnvironmentArt;
             public int Frames;                            // mais de um desenho: animação contínua
+            public bool Sways;                            // balança com o vento
         }
 
         static readonly ObjectSpec Tree = new() { Shadow = new Vector2(14, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-60, 16, 120, 134) };
         static readonly ObjectSpec Bush = new() { SortLine = 4, Shadow = new Vector2(3, 3), Solids = new[] { new Rect(-14, 0, 28, 9) } };
         static readonly ObjectSpec Stone = new() { SortLine = 4, Shadow = new Vector2(2, 2), Solids = new[] { new Rect(-9, 0, 18, 8) } };
-        static readonly ObjectSpec Flowers = new() { HasShadow = false, Order = -80 };
+        static readonly ObjectSpec Plant = new() { SortLine = 2, HasShadow = false, Frames = 4, Sways = true };
+        static readonly ObjectSpec Pine = new() { Shadow = new Vector2(8, 3), Solids = new[] { new Rect(-13, 0, 26, 12) }, HidesHero = new Rect(-40, 16, 80, 118) };
+        static readonly ObjectSpec LowTree = new() { Shadow = new Vector2(12, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-56, 16, 112, 106) };
+        static readonly ObjectSpec YoungTree = new() { Shadow = new Vector2(6, 2), Solids = new[] { new Rect(-7, 0, 14, 9) }, HidesHero = new Rect(-28, 14, 56, 60) };
 
         static readonly Dictionary<string, ObjectSpec> Specs = new()
         {
             ["casa"] = new ObjectSpec { SortLine = 12, Shadow = new Vector2(8, 8), Solids = new[] { new Rect(-104, 3, 206, 57), new Rect(-25, -3, 50, 13) }, HidesHero = new Rect(-100, 64, 200, 126), Lamp = (new Vector2(-56, 54), 0.55f, 2.0f), WindowGlow = true },
             ["arvore1"] = Tree, ["arvore2"] = Tree,
-            ["arbusto1"] = Bush, ["arbusto2"] = Bush, ["arbusto3"] = Bush,
+            ["arvore3"] = Pine, ["arvore4"] = Pine, ["arvore5"] = LowTree, ["arvore6"] = LowTree, ["arvore7"] = YoungTree, ["arvore8"] = Pine,
+            ["arbusto1"] = Bush, ["arbusto2"] = Bush, ["arbusto3"] = Bush, ["arbusto4"] = Bush, ["arbusto5"] = Bush,
+            ["capim1"] = Plant, ["capim2"] = Plant, ["capim3"] = Plant, ["samambaia"] = Plant, ["taboa"] = Plant,
+            ["cogumelos"] = new ObjectSpec { SortLine = 2, HasShadow = false },
             ["pedra1"] = Stone, ["pedra2"] = Stone, ["pedra3"] = Stone,
-            ["flores1"] = Flowers, ["flores2"] = Flowers, ["flores3"] = Flowers,
+            ["flores1"] = Plant, ["flores2"] = Plant, ["flores3"] = Plant, ["flores4"] = Plant,
             ["muro"] = new ObjectSpec { Solids = new[] { new Rect(-58, 1, 117, 12) } },
             ["cerca"] = new ObjectSpec { Solids = new[] { new Rect(-61, 0, 122, 11) } },
             ["barril"] = new ObjectSpec { Solids = new[] { new Rect(-12, 1, 24, 12) } },
@@ -237,7 +250,7 @@ namespace EnchantedVale.EditorTools
             var spec = Specs[name];
             var frames = Enumerable.Range(0, spec.Frames).Select(i => ArtImporter.ImportSingle($"{spec.Art}/{name}_{i}.png", 0.5f, spec.SortLine)).ToArray();
             var root = NewSprite(name, spec.Frames > 0 ? frames[0] : ArtImporter.ImportSingle($"{spec.Art}/{name}.png", 0.5f, spec.SortLine), spec.Order).gameObject;
-            if (spec.Frames > 0) Animate(root, frames, 4f);
+            if (spec.Frames > 0) Animate(root, frames, spec.Sways ? 3f : 4f, spec.Sways ? 0.35f : 0f);
             if (spec.Art == VillageArt) AddVillageDetails(root, name, spec.SortLine);
             if (spec.HasShadow)
             {

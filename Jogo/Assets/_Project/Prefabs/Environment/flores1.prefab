@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1550733051499155202}
   - component: {fileID: 5370525589517751505}
+  - component: {fileID: 6557810203986194020}
   m_Layer: 0
   m_Name: flores1
   m_TagString: Untagged
@@ -79,15 +80,34 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: -80
+  m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: d12d0d556e926920586cc5e9ad6894c0, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 6970759bfc6aa20499ee8576bf7cf796, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.21875, y: 0.65625}
+  m_Size: {x: 1.0625, y: 0.8125}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &6557810203986194020
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1020080877725226349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf01ff11d8a8dd28cb467334a7f82ce8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.World.SpriteLoop
+  frames:
+  - {fileID: 21300000, guid: 6970759bfc6aa20499ee8576bf7cf796, type: 3}
+  - {fileID: 21300000, guid: 5f6151866e9dc1d7abcd09ddca8974a4, type: 3}
+  - {fileID: 21300000, guid: fad852a84e6ad611fbfd14a432ca5bc3, type: 3}
+  - {fileID: 21300000, guid: fe61b5a96c9dd76e19a5182a6de24c33, type: 3}
+  framesPerSecond: 3
+  wave: 0.35

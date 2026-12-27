@@ -48,8 +48,7 @@ namespace EnchantedVale.EditorTools
             Ground("calcada", -90);
             Ground("plantio1", -85, new Rect(-64, 2, 128, 62));
             Ground("plantio2", -85, new Rect(-64, 2, 128, 62));
-            Ground("lago", -88, new Rect(-80, 28, 160, 48), new Rect(-60, 12, 120, 80));
-            Specs["lago"].Frames = 4;
+            Ground("ponte", -86);
         }
 
         /// <summary>Partes animadas: pás do moinho e fumaça das chaminés.</summary>
@@ -69,11 +68,33 @@ namespace EnchantedVale.EditorTools
             if (building.hasSmoke) Part("fumaca", 8, 5f, new Vector2(building.smokeX + 4f, building.smokeY + 24f), 2);
         }
 
-        static void Animate(GameObject go, Sprite[] frames, float framesPerSecond)
+        /// <summary>Rio e lago: desenhos grandes, todos no mesmo passo, e caixas que impedem de entrar na água.</summary>
+        static void BuildWater()
+        {
+            var parent = new GameObject("Water");
+            foreach (var w in layout.water)
+            {
+                var frames = Enumerable.Range(0, w.frames).Select(i => ArtImporter.ImportSingle($"{VillageArt}/{w.art}_{i}.png")).ToArray();
+                var part = NewSprite(w.art, frames[0], -88);
+                part.transform.SetParent(parent.transform, false);
+                part.transform.position = ToWorld(w.x + frames[0].rect.width / 2f, w.y + frames[0].rect.height / 2f);
+                Animate(part.gameObject, frames, 7f, 0f);
+            }
+            foreach (var b in layout.waterSolids)
+            {
+                var box = parent.AddComponent<BoxCollider2D>();
+                box.size = new Vector2(b.width, b.height) / Ppu;
+                box.offset = ToWorld(b.x + b.width / 2f, b.y + b.height / 2f);
+            }
+        }
+
+        /// <param name="wave">Atraso por unidade na horizontal, como vento. Zero: todos juntos. Negativo: cada um no seu tempo.</param>
+        static void Animate(GameObject go, Sprite[] frames, float framesPerSecond, float wave = -1f)
         {
             var data = new SerializedObject(go.AddComponent<SpriteLoop>());
             SetArray(data.FindProperty("frames"), frames.ToArray<Object>());
             data.FindProperty("framesPerSecond").floatValue = framesPerSecond;
+            data.FindProperty("wave").floatValue = wave;
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -105,6 +126,7 @@ namespace EnchantedVale.EditorTools
             origin = VillageOrigin;
             AddVillageSpecs();
             BuildGround();
+            BuildWater();
             BuildObjects("Village");
             BuildBounds();
 

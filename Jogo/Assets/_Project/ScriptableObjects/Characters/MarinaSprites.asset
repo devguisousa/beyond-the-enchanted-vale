@@ -93,6 +93,12 @@ MonoBehaviour:
   - {fileID: 1517456735, guid: c9a7253eaade74fbe93c61523619063a, type: 3}
   - {fileID: 1477934658, guid: c9a7253eaade74fbe93c61523619063a, type: 3}
   - {fileID: 1714539154, guid: c9a7253eaade74fbe93c61523619063a, type: 3}
+  blink:
+  - {fileID: -405891628, guid: f620e7df5c54b98f7b8c03a97f2406fe, type: 3}
+  - {fileID: 1139867718, guid: f620e7df5c54b98f7b8c03a97f2406fe, type: 3}
+  - {fileID: -745194121, guid: f620e7df5c54b98f7b8c03a97f2406fe, type: 3}
+  - {fileID: -946089163, guid: f620e7df5c54b98f7b8c03a97f2406fe, type: 3}
+  - {fileID: 663372823, guid: f620e7df5c54b98f7b8c03a97f2406fe, type: 3}
   idleFrameSeconds: 0.27
   walkCycleDistance: 1.25
   runCycleDistance: 1.25

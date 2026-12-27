@@ -260,6 +260,31 @@ namespace EnchantedVale.Tests
         }
 
         [UnityTest]
+        public IEnumerator RioBarraEPonteLeva()
+        {
+            yield return PlaceInVillage(24f, 14.4f);
+            Hold(Key.W, Key.LeftShift);
+            yield return new WaitForSeconds(1.5f);
+            Hold();
+            Assert.Less(player.transform.position.y, 156f - 11f, "não pode entrar no rio");
+
+            yield return PlaceInVillage(36f, 15f);
+            yield return WalkUntil(Key.W, () => player.transform.position.y > 156f - 8f);
+            Assert.Greater(player.transform.position.y, 156f - 8f, "a ponte deveria levar ao outro lado");
+        }
+
+        [UnityTest]
+        public IEnumerator HeroiPiscaParado()
+        {
+            var image = player.GetComponent<SpriteRenderer>();
+            Time.timeScale = 3f;
+            float limit = Time.time + 12f;
+            while (!image.sprite.name.Contains("piscar") && Time.time < limit) yield return null;
+            Time.timeScale = 1f;
+            StringAssert.Contains("piscar", image.sprite.name);
+        }
+
+        [UnityTest]
         public IEnumerator PortasEConstrucoesDoVilarejo()
         {
             var doors = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).Where(d => d.name.StartsWith("porta_")).ToArray();
@@ -712,6 +737,8 @@ namespace EnchantedVale.Tests
 
             yield return Place(25.4f, 18.9f);
             yield return Shot(folder, "pedras");
+            yield return Place(41f, 19.4f);
+            yield return Shot(folder, "vale_estrada");
             yield return Place(36.4f, 20.6f);
             yield return Tap(Key.E);
             yield return Tap(Key.E);
@@ -737,7 +764,7 @@ namespace EnchantedVale.Tests
                 string part = hour < 12f ? "_dia" : "_noite";
                 clock.SetHour(hour);
                 foreach (var (name, x, y) in new[] { ("praca", 42f, 38.6f), ("loja", 31f, 36.2f), ("ferraria", 58f, 37.2f), ("biblioteca", 42.6f, 29.6f), ("entrada", 42f, 52f),
-                    ("estalagem", 57f, 26.4f), ("pedra", 12f, 26.4f), ("moinho", 10.6f, 41.4f), ("cabana", 26f, 26.4f), ("carpintaria", 12.6f, 36.2f), ("celeiro", 73f, 37f), ("lago", 24.6f, 37.8f), ("sul", 62f, 47.8f) })
+                    ("estalagem", 57f, 26.4f), ("pedra", 12f, 26.4f), ("moinho", 10.6f, 41.4f), ("cabana", 26f, 26.4f), ("carpintaria", 12.6f, 36.2f), ("celeiro", 73f, 37f), ("lago", 24.6f, 37.8f), ("sul", 62f, 47.8f), ("ponte", 36f, 12f), ("rio", 25f, 14.6f), ("bosque", 37f, 7f) })
                 {
                     yield return PlaceInVillage(x, y);
                     yield return Shot(folder, "vila_" + name + part);

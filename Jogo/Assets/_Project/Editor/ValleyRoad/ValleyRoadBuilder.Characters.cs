@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using EnchantedVale.Characters;
 using EnchantedVale.Dialogue;
 using EnchantedVale.NPCs;
@@ -28,6 +29,8 @@ namespace EnchantedVale.EditorTools
             frames = CharacterSheet($"{art}/{sheet}.png");
             var set = LoadOrCreate<CharacterSpriteSet>($"{Root}/ScriptableObjects/Characters/{setName}.asset");
             set.SetFrames(frames);
+            string blink = $"{art}/{sheet}_piscar.png";
+            if (File.Exists(blink)) set.SetBlink(CharacterSheet(blink));
             var data = new SerializedObject(set);
             data.FindProperty("walkCycleDistance").floatValue = walkCycle;
             data.FindProperty("runCycleDistance").floatValue = runCycle;
