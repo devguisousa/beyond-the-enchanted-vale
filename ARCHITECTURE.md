@@ -27,6 +27,15 @@ Input System -> PlayerController -> MovementModel (velocidade)
 - `Facing` converte um vetor em 8 direções: 5 desenhadas e 3 espelhadas.
 - O quadro avança com a velocidade real, já descontada a colisão. Encostado na parede, o personagem fica parado.
 
+## NPCs e conversa
+```
+PlayerInteractor -> IInteractable (NpcTalker) -> DialogueBox (tela) -> DialogueSession (regra)
+NpcController -> PatrolRoute (regra) -> Rigidbody2D
+```
+- `PlayerInteractor` escolhe o alvo mais próximo. Portas e placas podem usar a mesma `IInteractable`.
+- Durante a conversa, `PlayerController.Lock` trava os controles.
+- As falas ficam em `DialogueData`. Saber se o herói já conheceu o NPC é estado de jogo: hoje fica no `NpcTalker` e vai para o salvamento quando ele existir.
+
 ## Desenho em camadas
 | Ordem | Conteúdo |
 |---|---|

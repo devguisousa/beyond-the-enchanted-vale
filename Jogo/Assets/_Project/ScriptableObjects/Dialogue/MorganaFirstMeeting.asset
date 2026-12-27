@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: MorganaFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  speakerName: Morgana
+  portrait: {fileID: 21300000, guid: 13a37299b76b110f384531fa3de015ad, type: 3}
+  firstMeeting:
+  - "...Voc\xEA est\xE1 parado no meio do meu caminho."
+  - "Ent\xE3o foi voc\xEA quem ficou com a casa velha. Achei que ela fosse cair antes
+    de algu\xE9m aparecer."
+  - "Morgana. N\xE3o precisa decorar. Por aqui, a maioria prefere esquecer."
+  - "Um conselho, de gra\xE7a: conserte o telhado antes da pr\xF3xima chuva."
+  - E as pessoas daqui sorriem bastante. Repare em quando elas param.
+  nextMeetings:
+  - "De novo? Eu disse o telhado. \xC9 aquela coisa em cima da casa, com os buracos."

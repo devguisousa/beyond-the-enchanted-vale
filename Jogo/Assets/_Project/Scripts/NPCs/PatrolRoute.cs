@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace EnchantedVale.NPCs
+{
+    [Serializable]
+    public struct PatrolStop
+    {
+        public Vector2 position;
+        [Tooltip("Segundos parado ao chegar.")] public float wait;
+    }
+
+    /// <summary>Percorre pontos em ciclo, com pausas. Não sabe nada de cena nem de física.</summary>
+    public sealed class PatrolRoute
+    {
+        const float ArriveDistance = 0.03f;
+
+        readonly IReadOnlyList<PatrolStop> stops;
+        readonly float speed;
+        int next;
+        float waiting;
+
+        public PatrolRoute(IReadOnlyList<PatrolStop> stops, float speed)
+        {
+            this.stops = stops;
+            this.speed = speed;
+        }
+
+        public Vector2 NextVelocity(Vector2 position, float deltaTime)
+        {
+            if (stops.Count == 0) return Vector2.zero;
+            if (waiting > 0f)
+            {
+                waiting -= deltaTime;
+                return Vector2.zero;
+            }
+
+            var offset = stops[next].position - position;
+            float distance = offset.magnitude;
+            if (distance <= ArriveDistance)
+            {
+                waiting = stops[next].wait;
+                next = (next + 1) % stops.Count;
+                return Vector2.zero;
+            }
+            // no último passo, vai só até o ponto, sem passar dele
+            return offset / distance * Mathf.Min(speed, distance / deltaTime);
+        }
+    }
+}

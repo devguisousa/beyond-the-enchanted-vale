@@ -17,6 +17,11 @@ namespace EnchantedVale.Player
         MovementModel model;
         Vector2 input;
         bool running;
+        bool locked;
+        int unlockFrame = -1;
+
+        /// <summary>Falso durante conversas, e no quadro em que uma termina.</summary>
+        public bool CanAct => !locked && Time.frameCount > unlockFrame;
 
         void Awake()
         {
@@ -36,10 +41,28 @@ namespace EnchantedVale.Player
             runAction.action.Disable();
         }
 
+        /// <summary>Trava os controles e, se informado, vira o personagem para um ponto.</summary>
+        public void Lock(Vector2? lookAt = null)
+        {
+            locked = true;
+            input = Vector2.zero;
+            running = false;
+            if (lookAt.HasValue) view.Tick(Vector2.zero, lookAt.Value - (Vector2)transform.position, 0f);
+        }
+
+        public void Unlock()
+        {
+            locked = false;
+            unlockFrame = Time.frameCount;
+        }
+
         void Update()
         {
-            input = moveAction.action.ReadValue<Vector2>();
-            running = runAction.action.IsPressed();
+            if (!locked)
+            {
+                input = moveAction.action.ReadValue<Vector2>();
+                running = runAction.action.IsPressed();
+            }
             // depois da física, a velocidade já desconta o que bateu em paredes
             view.Tick(body.linearVelocity, input, Time.deltaTime);
         }

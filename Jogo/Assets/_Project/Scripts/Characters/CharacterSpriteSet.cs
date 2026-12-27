@@ -6,8 +6,8 @@ namespace EnchantedVale.Characters
     public enum Gait { Idle, Walk, Run }
 
     /// <summary>
-    /// Quadros de um personagem, na ordem da folha: parado, andar e correr, cada um
-    /// com 5 vistas de 8 quadros. Só dados: nenhum estado de jogo fica aqui.
+    /// Quadros de um personagem, na ordem da folha: parado, andar e, se houver, correr,
+    /// cada um com 5 vistas de 8 quadros. Só dados: nenhum estado de jogo fica aqui.
     /// </summary>
     [CreateAssetMenu(menuName = "Enchanted Vale/Character Sprite Set")]
     public sealed class CharacterSpriteSet : ScriptableObject
@@ -26,8 +26,13 @@ namespace EnchantedVale.Characters
         public float IdleFrameSeconds => idleFrameSeconds;
         public float CycleDistance(Gait gait) => gait == Gait.Run ? runCycleDistance : walkCycleDistance;
 
-        public Sprite Get(Gait gait, FacingView view, int frame) =>
-            frames[((int)gait * ViewCount + (int)view) * FramesPerCycle + frame % FramesPerCycle];
+        /// <summary>Se o personagem não tem o ritmo pedido, usa o mais rápido que existe.</summary>
+        public Sprite Get(Gait gait, FacingView view, int frame)
+        {
+            int available = frames.Length / (ViewCount * FramesPerCycle);
+            int row = Mathf.Min((int)gait, available - 1) * ViewCount + (int)view;
+            return frames[row * FramesPerCycle + frame % FramesPerCycle];
+        }
 
 #if UNITY_EDITOR
         public void SetFrames(Sprite[] value) => frames = value;
