@@ -103,15 +103,17 @@ namespace EnchantedVale.EditorTools
             BuildCamera(hero.transform);
             var time = BuildTime(hero);
             var fader = BuildHud(hero, time);
-            BuildGarden(time);
-            BuildSleepDoor(time, fader);
+            var garden = BuildGarden(time);
+            BuildPauseMenu(hero);
+            BuildSleepDoor(time, fader, BuildSaves(hero, time, garden));
             ConnectDialogues(BuildDialogueBox());
             BuildBounds();
             BuildAmbientLight(time);
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            BuildMainMenu();
+            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(MenuScenePath, true), new EditorBuildSettingsScene(ScenePath, true) };
             AssetDatabase.SaveAssets();
             Debug.Log("[Vale] Cena construída em " + ScenePath);
         }
@@ -119,6 +121,8 @@ namespace EnchantedVale.EditorTools
         // ------------------------------------------------------------ projeto
         static void ConfigureProject()
         {
+            // define a pasta dos jogos salvos: mudar depois deixa os antigos para trás
+            PlayerSettings.companyName = "EnchantedVale";
             PlayerSettings.productName = "Beyond the Enchanted Vale";
             PlayerSettings.defaultScreenWidth = 1280;
             PlayerSettings.defaultScreenHeight = 720;
@@ -267,6 +271,7 @@ namespace EnchantedVale.EditorTools
 
             var player = root.AddComponent<PlayerController>();
             SetReferences(player, ("view", view), ("moveAction", ActionReference("Player/Move")), ("runAction", ActionReference("Player/Sprint")));
+            SetHeroActions(root.GetComponent<HeroActions>(), view);
             SetReferences(root.AddComponent<PlayerInteractor>(), ("interactAction", ActionReference("Player/Interact")));
             SetStartingItems(root.GetComponent<PlayerInventory>());
 

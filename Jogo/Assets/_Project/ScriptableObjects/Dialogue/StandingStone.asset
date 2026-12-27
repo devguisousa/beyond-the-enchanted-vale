@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
   m_Name: StandingStone
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: StandingStone
   speakerName: Pedra antiga
   portrait: {fileID: 0}
   firstMeeting:

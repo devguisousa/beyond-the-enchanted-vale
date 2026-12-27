@@ -24,3 +24,6 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 018 | 2026-12-27 | Animação de personagens | Componente próprio (`CharacterView` + `CharacterSpriteSet`), sem Animator | O quadro acompanha a distância percorrida. Um arquivo de dados por personagem, em vez de 15 clipes. O Animator continua disponível para cenas especiais. |
 | 019 | 2026-12-27 | Morgana | Aparência, comportamento e primeira conversa aprovados | Vestido escuro, xale verde-musgo, broche de lua, frascos e ervas. |
 | 020 | 2026-12-27 | Mapa inicial | Casa a oeste, vilarejo ao norte, lago ao sul atrás de uma estrada fechada, com os textos das placas e da pedra antiga | A estrada do lago será aberta quando a região existir. |
+| 021 | 2026-12-27 | Tempo e horta | Dia de 16 minutos que vira às 6h, noite acordado sem castigo, planta sem água não cresce nem morre, colheita de 2 unidades e 1 semente | Rever a semente devolvida quando houver loja. |
+| 022 | 2026-12-27 | Salvamento e menu | O jogo salva ao dormir. Menu com Novo jogo, Continuar e nome do protagonista | Sair sem dormir perde o dia. |
+| 023 | 2026-12-27 | Animações de trabalho | Plantar e regar têm animação, que pode ser desligada nas configurações | Feitas por código. Podem ser trocadas por versões do PixelLab. |

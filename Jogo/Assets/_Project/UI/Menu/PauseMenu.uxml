@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Template name="Options" src="Options.uxml" />
+    <Style src="Menu.uss" />
+    <ui:VisualElement name="pause" class="menu-screen">
+        <ui:VisualElement name="pause-panel" class="panel">
+            <ui:Label text="Pausa" class="panel-title" />
+            <ui:Button name="pause-continue" text="Continuar" class="menu-button" />
+            <ui:Button name="pause-settings" text="Configurações" class="menu-button" />
+            <ui:Button name="pause-quit" text="Voltar ao menu inicial" class="menu-button" />
+            <ui:Label name="pause-warning" text="O jogo salva quando você dorme. O que fez hoje se perde se sair agora." />
+        </ui:VisualElement>
+        <ui:Instance template="Options" />
+    </ui:VisualElement>
+</ui:UXML>

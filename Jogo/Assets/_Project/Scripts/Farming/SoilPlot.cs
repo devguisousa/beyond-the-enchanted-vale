@@ -1,6 +1,7 @@
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Settings;
 using EnchantedVale.UI;
 using UnityEngine;
 
@@ -45,12 +46,23 @@ namespace EnchantedVale.Farming
             switch (ActionFor(inventory))
             {
                 case Action.Plant:
-                    State.Plant(garden.CropForSeed(inventory.Selected.Item));
-                    inventory.Items.RemoveAt(inventory.SelectedIndex);
+                    var seed = garden.CropForSeed(inventory.Selected.Item);
+                    int slot = inventory.SelectedIndex;
+                    player.Actions.Play(HeroAction.Plant, Position, () =>
+                    {
+                        State.Plant(seed);
+                        inventory.Items.RemoveAt(slot);
+                        Refresh();
+                    });
                     break;
                 case Action.Water:
-                    State.Water();
-                    FloatingIcon.Show(waterIcon, Position, falls: true);
+                    player.Actions.Play(HeroAction.Water, Position, () =>
+                    {
+                        State.Water();
+                        // com a animação ligada, a água já aparece no desenho
+                        if (!GameSettings.ActionAnimations) FloatingIcon.Show(waterIcon, Position, falls: true);
+                        Refresh();
+                    });
                     break;
                 case Action.Harvest:
                     var crop = State.TakeHarvest();
@@ -59,6 +71,12 @@ namespace EnchantedVale.Farming
                     FloatingIcon.Show(crop.Harvest.Icon, Position);
                     break;
             }
+            Refresh();
+        }
+
+        public void Load(CropData crop, int grownDays, bool watered)
+        {
+            State.Load(crop, grownDays, watered);
             Refresh();
         }
 

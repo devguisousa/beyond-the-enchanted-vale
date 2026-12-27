@@ -137,6 +137,7 @@ namespace EnchantedVale.EditorTools
             bool isNew = AssetDatabase.LoadAssetAtPath<DialogueData>(path) == null;
             var asset = LoadOrCreate<DialogueData>(path);
             var data = new SerializedObject(asset);
+            data.FindProperty("id").stringValue = file;
             data.FindProperty("portrait").objectReferenceValue = portrait;
             if (isNew)
             {

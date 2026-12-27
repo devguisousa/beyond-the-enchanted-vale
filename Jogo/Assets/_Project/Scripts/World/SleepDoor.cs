@@ -1,5 +1,6 @@
 using EnchantedVale.Interaction;
 using EnchantedVale.Player;
+using EnchantedVale.Saving;
 using EnchantedVale.UI;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ namespace EnchantedVale.World
     {
         [SerializeField] GameTime time;
         [SerializeField] ScreenFader fader;
+        [SerializeField] SaveManager saves;
         [SerializeField] SpriteRenderer prompt;
 
         public Vector2 Position => transform.position;
@@ -22,7 +24,12 @@ namespace EnchantedVale.World
         public void Interact(PlayerController player)
         {
             player.Lock();
-            fader.FadeThrough(time.SleepUntilMorning, player.Unlock);
+            fader.FadeThrough(() =>
+            {
+                time.SleepUntilMorning();
+                bool saved = saves.Save();
+                return $"Dia {time.Clock.Day}\n" + (saved ? "Jogo salvo" : "Não foi possível salvar");
+            }, player.Unlock);
         }
     }
 }

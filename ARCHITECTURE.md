@@ -34,7 +34,7 @@ NpcController -> PatrolRoute (regra) -> Rigidbody2D
 ```
 - `PlayerInteractor` escolhe o alvo mais próximo. NPCs, placas e pedras usam o mesmo `DialogueTrigger`.
 - Durante a conversa, `PlayerController.Lock` trava os controles.
-- As falas ficam em `DialogueData`. Saber se o herói já conheceu o NPC é estado de jogo: hoje fica no `DialogueTrigger` e vai para o salvamento quando ele existir.
+- As falas ficam em `DialogueData`. Saber se o herói já conheceu o NPC fica em `StoryFlags`, que é salvo. `{nome}` no texto vira o nome do protagonista.
 
 ## Tempo, itens e horta
 ```
@@ -45,7 +45,24 @@ PlayerInventory -> Inventory (regra) -> Hud
 - `HintFor` de cada `IInteractable` diz o que o botão faz agora. Sem ação possível, o alvo é ignorado.
 - `SoilPlot` decide entre plantar, regar e colher pelo estado do canteiro e pelo item na mão.
 - Itens têm `Id` estável, que será usado no salvamento.
-- `PlotState`, `GameClock` e `Inventory` não dependem de cena e já estão prontos para serem salvos.
+- `PlotState`, `GameClock` e `Inventory` não dependem de cena.
+
+## Menus e salvamento
+```
+MainMenu -> GameSession (nome ou jogo salvo) -> cena ValleyRoad -> SaveManager.Apply
+SleepDoor -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
+```
+- `SaveData` guarda só ids e números. `GameCatalog` encontra o item ou a planta pelo id.
+- `SaveFile` grava em arquivo temporário antes de trocar e mantém a versão anterior. Se o arquivo estiver danificado, usa a cópia.
+- Mudou o formato: aumentar `SaveData.CurrentVersion` e tratar a versão antiga.
+- Canteiros são salvos pela ordem. Novos canteiros entram sempre no fim da lista.
+- Nome da empresa e do produto definem a pasta do salvamento. Não mudar sem migrar.
+- `GameSettings` guarda preferências do jogador fora do jogo salvo.
+- `HeroActions` toca plantar e regar. O efeito acontece no meio do gesto, ou na hora se a animação estiver desligada.
+
+## Testes
+- Usam `SaveFile.FolderOverride` e devolvem as preferências ao fim, para não tocar no jogo de quem testa.
+- O teste de clique do mouse só roda com o editor aberto.
 
 ## Mapa
 ```

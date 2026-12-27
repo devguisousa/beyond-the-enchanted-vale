@@ -78,6 +78,14 @@ Só personagens adultos elegíveis podem ter romance.
 - Herói e cenário aprovados na versão feita no PixelLab (`Arte/pixellab/`), combinada com ajustes por código.
 - Padrão completo em `ART_GUIDELINES.md`.
 
+### Tempo e horta
+- Tempo: 1 hora de jogo a cada 40 segundos (um dia em 16 minutos). O dia vira às 6h. O relógio para em conversas e no inventário.
+- Anoitecer das 17h às 20h15 e amanhecer das 4h30 às 7h15.
+- Cenoura em 3 dias regados e couve em 4. Cada colheita dá 2 unidades e devolve 1 semente. Sem água, a planta não cresce, mas também não morre.
+- Início com regador, 9 sementes de cenoura e 6 de couve.
+- Regador sem limite de água.
+- Passar a noite acordado é permitido e não tem castigo.
+
 ### Mapa inicial
 - Da casa até o portão do vilarejo, ao norte, com clareira de pedras antigas, encruzilhada e estrada do lago ao sul, fechada.
 - Textos das placas e da pedra em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/`.
@@ -93,11 +101,6 @@ Só personagens adultos elegíveis podem ter romance.
 - Usar raridade ou qualidade nos equipamentos, não as duas.
 - Repositório privado `beyond-the-enchanted-vale`.
 
-- Tempo: 1 hora de jogo a cada 40 segundos (um dia em 16 minutos). O dia vira às 6h. O relógio para em conversas e no inventário.
-- Anoitecer das 17h às 20h15 e amanhecer das 4h30 às 7h15.
-- Cenoura em 3 dias regados e couve em 4. Cada colheita dá 2 unidades e devolve 1 semente. Sem água, a planta não cresce, mas também não morre.
-- Início com regador, 9 sementes de cenoura e 6 de couve.
-- Regador sem limite de água.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -110,7 +113,8 @@ Só personagens adultos elegíveis podem ter romance.
 - Detalhes do ritual e dos fragmentos.
 - Conceito dos cinco chefes.
 - Quantidade de regiões principais.
-- O que acontece com quem passa a noite acordado.
+- Quantos jogos salvos ao mesmo tempo. Hoje é um.
+- Nome e aparência da irmã.
 
 ## 4. Sistemas implementados
 - Movimento do herói: 8 direções, andar, correr e colisão.
@@ -118,6 +122,9 @@ Só personagens adultos elegíveis podem ter romance.
 - Relógio com dia, hora e luz automática. Dormir na porta da casa leva à manhã seguinte.
 - Horta: plantar, regar e colher, com crescimento só em dias regados.
 - Inventário com pilhas e barra rápida.
+- Menu inicial, pausa e configurações. O jogador escolhe o nome do protagonista, com até 12 letras.
+- Salvamento ao dormir, com um único jogo salvo.
+- Animações de plantar e regar, opcionais.
 - NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
 - Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
 - Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
@@ -125,4 +132,4 @@ Só personagens adultos elegíveis podem ter romance.
 - Árvores e casa ficam transparentes quando o herói passa atrás.
 
 ## 5. Sistemas não implementados
-Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e salvamento.
+Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e escolha de aparência.

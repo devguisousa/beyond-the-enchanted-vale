@@ -3,6 +3,7 @@ using EnchantedVale.Farming;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Saving;
 using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEditor;
@@ -34,7 +35,7 @@ namespace EnchantedVale.EditorTools
             return go.AddComponent<ScreenFader>();
         }
 
-        static void BuildSleepDoor(GameTime time, ScreenFader fader)
+        static void BuildSleepDoor(GameTime time, ScreenFader fader, SaveManager saves)
         {
             var house = layout.objects.First(o => o.name == "casa");
             var go = new GameObject("House Door");
@@ -42,10 +43,10 @@ namespace EnchantedVale.EditorTools
             var area = go.AddComponent<BoxCollider2D>();
             area.isTrigger = true;
             area.size = new Vector2(34f, 22f) / Ppu;
-            SetReferences(go.AddComponent<SleepDoor>(), ("time", time), ("fader", fader), ("prompt", AddPrompt(go, 74f)));
+            SetReferences(go.AddComponent<SleepDoor>(), ("time", time), ("fader", fader), ("saves", saves), ("prompt", AddPrompt(go, 74f)));
         }
 
-        static void BuildGarden(GameTime time)
+        static Garden BuildGarden(GameTime time)
         {
             var parent = new GameObject("Garden");
             var garden = parent.AddComponent<Garden>();
@@ -61,8 +62,9 @@ namespace EnchantedVale.EditorTools
             SetReferences(garden, ("time", time));
             var data = new SerializedObject(garden);
             SetArray(data.FindProperty("plots"), plots);
-            SetArray(data.FindProperty("crops"), Crop("cenoura", "Carrot", 3), Crop("couve", "Kale", 4));
+            SetArray(data.FindProperty("crops"), Carrots(), Kales());
             data.ApplyModifiedPropertiesWithoutUndo();
+            return garden;
         }
 
         static GameObject PlotPrefab()
@@ -109,14 +111,18 @@ namespace EnchantedVale.EditorTools
         static ItemData CarrotSeeds() => Item("carrot_seeds", "Sementes de cenoura", "sementes_cenoura", ItemKind.Seed);
         static ItemData KaleSeeds() => Item("kale_seeds", "Sementes de couve", "sementes_couve", ItemKind.Seed);
 
+        static ItemData CarrotItem() => Item("carrot", "Cenoura", "cenoura", ItemKind.Material);
+        static ItemData KaleItem() => Item("kale", "Couve", "couve", ItemKind.Material);
+        static CropData Carrots() => Crop("cenoura", "Carrot", 3);
+        static CropData Kales() => Crop("couve", "Kale", 4);
+
         static CropData Crop(string art, string file, int days)
         {
             var crop = LoadOrCreate<CropData>($"{Root}/ScriptableObjects/Crops/{file}.asset");
             var data = new SerializedObject(crop);
+            data.FindProperty("id").stringValue = file.ToLowerInvariant();
             data.FindProperty("seed").objectReferenceValue = art == "cenoura" ? CarrotSeeds() : KaleSeeds();
-            data.FindProperty("harvest").objectReferenceValue = art == "cenoura"
-                ? Item("carrot", "Cenoura", "cenoura", ItemKind.Material)
-                : Item("kale", "Couve", "couve", ItemKind.Material);
+            data.FindProperty("harvest").objectReferenceValue = art == "cenoura" ? CarrotItem() : KaleItem();
             data.FindProperty("daysToGrow").intValue = days;
             SetArray(data.FindProperty("stages"), ArtImporter.ImportSheet($"{FarmingArt}/planta_{art}.png", 16, new Vector2(0.5f, 0f)).ToArray<Object>());
             data.ApplyModifiedPropertiesWithoutUndo();

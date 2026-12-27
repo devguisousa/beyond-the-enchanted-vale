@@ -12,9 +12,6 @@ namespace EnchantedVale.Dialogue
         [SerializeField] SpriteRenderer prompt;
         [SerializeField] DialogueBox box;
 
-        // provisório: passa para o salvamento quando ele existir
-        bool alreadyMet;
-
         public Vector2 Position => transform.position;
         public bool IsOpen { get; private set; }
 
@@ -28,10 +25,10 @@ namespace EnchantedVale.Dialogue
         {
             IsOpen = true;
             player.Lock(Position);
-            box.Open(dialogue, alreadyMet, Position, () =>
+            box.Open(dialogue, player.Story.Has(dialogue.Id), player.HeroName, Position, () =>
             {
                 IsOpen = false;
-                alreadyMet = true;
+                player.Story.Add(dialogue.Id);
                 player.Unlock();
             });
         }

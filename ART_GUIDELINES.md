@@ -71,4 +71,5 @@ Ainda não definidos.
 ## Exemplos
 - Aprovados: herói, Morgana, casa, árvores, objetos e chão em `Arte/pixellab/png/`.
 - Aprovados, feitos por código em `Arte/pixellab/pecas.py`: portão, placa, pedras antigas, arbustos e pedras.
-- Aguardando aprovação: canteiros, plantas e ícones, em `Arte/pixellab/horta.py`.
+- Aprovados: canteiros, plantas e ícones, em `Arte/pixellab/horta.py`.
+- Aguardando aprovação: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.

@@ -12,6 +12,13 @@ namespace EnchantedVale.World
 
         public GameClock(float startHour) => SetHour(startHour);
 
+        /// <summary>Minutos desde as 6h do primeiro dia: basta isto para salvar e carregar.</summary>
+        public double ElapsedMinutes
+        {
+            get => elapsed;
+            set => elapsed = Math.Max(0, value);
+        }
+
         public int Day => (int)Math.Floor(elapsed / MinutesPerDay) + 1;
         public float Hour => (float)((elapsed / 60 + MorningHour) % 24);
 

@@ -27,6 +27,13 @@ namespace EnchantedVale.Items
         public int Capacity => slots.Length;
         public ItemStack this[int index] => slots[index];
 
+        /// <summary>Troca todo o conteúdo de uma vez, ao carregar um jogo.</summary>
+        public void Load(ItemStack[] stacks)
+        {
+            for (int i = 0; i < slots.Length; i++) slots[i] = i < stacks.Length ? stacks[i] : default;
+            Changed?.Invoke();
+        }
+
         public int CountOf(ItemData item)
         {
             int total = 0;

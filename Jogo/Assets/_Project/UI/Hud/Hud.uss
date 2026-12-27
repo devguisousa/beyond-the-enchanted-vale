@@ -79,4 +79,5 @@ Label { margin: 0; padding: 0; }
 #bag-grid .slot { margin: 0 0 1px 0; }
 #bag-help { font-size: 9px; white-space: normal; margin-top: 4px; color: rgb(163, 183, 189); }
 
-#fader { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(10, 12, 24); }
+#fader { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(10, 12, 24); align-items: center; justify-content: center; }
+#fader-message { -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf"); font-size: 22px; -unity-text-align: middle-center; }

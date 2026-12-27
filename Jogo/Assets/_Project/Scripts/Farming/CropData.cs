@@ -7,6 +7,8 @@ namespace EnchantedVale.Farming
     [CreateAssetMenu(menuName = "Enchanted Vale/Crop")]
     public sealed class CropData : ScriptableObject
     {
+        [Tooltip("Estável: é ele que vai para o salvamento.")]
+        [SerializeField] string id;
         [SerializeField] ItemData seed;
         [SerializeField] ItemData harvest;
         [SerializeField, Min(1)] int harvestCount = 2;
@@ -17,6 +19,7 @@ namespace EnchantedVale.Farming
         [Tooltip("Da semente à planta madura.")]
         [SerializeField] Sprite[] stages;
 
+        public string Id => id;
         public ItemData Seed => seed;
         public ItemData Harvest => harvest;
         public int HarvestCount => harvestCount;

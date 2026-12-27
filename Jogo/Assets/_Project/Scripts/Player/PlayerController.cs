@@ -1,12 +1,13 @@
 using EnchantedVale.Characters;
 using EnchantedVale.Items;
+using EnchantedVale.Saving;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace EnchantedVale.Player
 {
     /// <summary>Liga os controles à regra de movimento, à física e à imagem do personagem.</summary>
-    [RequireComponent(typeof(Rigidbody2D), typeof(PlayerInventory))]
+    [RequireComponent(typeof(Rigidbody2D), typeof(PlayerInventory), typeof(HeroActions))]
     public sealed class PlayerController : MonoBehaviour
     {
         [SerializeField] InputActionReference moveAction;
@@ -26,11 +27,15 @@ namespace EnchantedVale.Player
         public bool IsLocked => locked;
         public Vector2 LookDirection => view.Facing.Direction;
         public PlayerInventory Inventory { get; private set; }
+        public HeroActions Actions { get; private set; }
+        public StoryFlags Story { get; } = new();
+        public string HeroName { get; set; } = GameSession.DefaultName;
 
         void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             Inventory = GetComponent<PlayerInventory>();
+            Actions = GetComponent<HeroActions>();
             model = new MovementModel(movement);
         }
 
@@ -59,6 +64,13 @@ namespace EnchantedVale.Player
         {
             locked = false;
             unlockFrame = Time.frameCount;
+        }
+
+        public void Teleport(Vector2 position)
+        {
+            transform.position = position;
+            body.position = position;
+            body.linearVelocity = Vector2.zero;
         }
 
         void Update()
