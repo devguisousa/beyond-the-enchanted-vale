@@ -3,7 +3,6 @@ using EnchantedVale.Farming;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
-using EnchantedVale.Relations;
 using EnchantedVale.Saving;
 using EnchantedVale.Shop;
 using EnchantedVale.UI;
@@ -24,7 +23,6 @@ namespace EnchantedVale.EditorTools
         {
             var time = new GameObject("Game Time").AddComponent<GameTime>();
             SetReferences(time, ("player", hero));
-            SetReferences(time.gameObject.AddComponent<DailyRelations>(), ("time", time), ("player", hero));
             return time;
         }
 

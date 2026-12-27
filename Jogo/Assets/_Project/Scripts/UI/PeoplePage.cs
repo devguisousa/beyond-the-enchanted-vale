@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace EnchantedVale.UI
 {
-    /// <summary>Página do caderno com as pessoas conhecidas: corações, conversa do dia e presentes da semana.</summary>
+    /// <summary>Página do caderno com as pessoas conhecidas: corações, conversa, companhia e presente.</summary>
     public sealed class PeoplePage
     {
         readonly ScrollView list;
@@ -54,20 +54,20 @@ namespace EnchantedVale.UI
 
             var marks = new VisualElement();
             marks.AddToClassList("person-marks");
-            var talked = new VisualElement();
-            talked.AddToClassList("talked");
-            talked.EnableInClassList("done", relations.TalkedOn(person.Id, day));
-            marks.Add(talked);
-            int given = Relationships.GiftsPerWeek - relations.GiftsLeft(person.Id, day);
-            for (int i = 0; i < Relationships.GiftsPerWeek; i++)
-            {
-                var gift = new VisualElement();
-                gift.AddToClassList("gift");
-                gift.EnableInClassList("done", i < given);
-                marks.Add(gift);
-            }
+            marks.Add(Mark("talk", relations.TalkedOn(person.Id, day)));
+            marks.Add(Mark("company", relations.KeptCompanyOn(person.Id, day)));
+            marks.Add(Mark("gift", !relations.CanGift(person.Id, day)));
             entry.Add(marks);
             return entry;
+        }
+
+        static VisualElement Mark(string kind, bool done)
+        {
+            var mark = new VisualElement();
+            mark.AddToClassList("mark");
+            mark.AddToClassList(kind);
+            mark.EnableInClassList("done", done);
+            return mark;
         }
     }
 }

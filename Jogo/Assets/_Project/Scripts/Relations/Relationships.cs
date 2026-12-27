@@ -13,38 +13,43 @@ namespace EnchantedVale.Relations
     public struct RelationRecord
     {
         public string person;
+        /// <summary>Confiança acumulada.</summary>
         public int points;
         public int lastTalkDay;
+        public int lastCompanyDay;
         public int lastGiftDay;
-        public int giftWeek;
-        public int giftsThisWeek;
+        public string lastGift;
+        /// <summary>Gostou de um presente e ainda vai retribuir.</summary>
+        public bool owes;
     }
 
     /// <summary>
-    /// Dez corações por pessoa. Conversar todo dia soma um pouco, e presentes somam mais,
-    /// conforme o gosto. Quem fica sem conversa vai esfriando devagar.
+    /// Confiança das pessoas do vale, em dez corações. Cresce com conversa, companhia e presentes,
+    /// e cada coração pede mais que o anterior. Ninguém perde confiança só porque o herói sumiu.
     /// </summary>
     public sealed class Relationships
     {
-        public const int MaxHearts = 10, PointsPerHeart = 250;
-        public const int TalkPoints = 20, DailyDecay = 2, GiftsPerWeek = 2, DaysPerWeek = 7;
+        public const int MaxHearts = 10;
+        public const int TalkTrust = 2, CompanyTrust = 3, DaysBetweenGifts = 3;
         const int FriendHearts = 4, CloseHearts = 8;
 
         readonly Dictionary<string, RelationRecord> people = new();
 
-        public static int PointsFor(GiftTaste taste) => taste switch
+        /// <summary>Confiança necessária para ter tantos corações: 10, 22, 36, 52... até 190.</summary>
+        public static int TrustFor(int hearts) => hearts * hearts + 9 * hearts;
+
+        public static int TrustFor(GiftTaste taste) => taste switch
         {
-            GiftTaste.Loved => 80,
-            GiftTaste.Liked => 45,
-            GiftTaste.Neutral => 20,
-            _ => -20
+            GiftTaste.Loved => 6,
+            GiftTaste.Liked => 4,
+            GiftTaste.Neutral => 2,
+            _ => 0
         };
 
         public bool Knows(string person) => people.ContainsKey(person);
-        public int Hearts(string person) => people.TryGetValue(person, out var record) ? record.points / PointsPerHeart : 0;
+        public int Hearts(string person) => people.TryGetValue(person, out var record) ? HeartsFor(record.points) : 0;
         public bool TalkedOn(string person, int day) => people.TryGetValue(person, out var record) && record.lastTalkDay == day;
-        public int GiftsLeft(string person, int day) =>
-            GiftsPerWeek - (people.TryGetValue(person, out var record) && record.giftWeek == WeekOf(day) ? record.giftsThisWeek : 0);
+        public bool KeptCompanyOn(string person, int day) => people.TryGetValue(person, out var record) && record.lastCompanyDay == day;
 
         public RelationLevel LevelOf(string person)
         {
@@ -60,32 +65,46 @@ namespace EnchantedVale.Relations
             var record = RecordOf(person);
             if (record.lastTalkDay == day) return false;
             record.lastTalkDay = day;
-            return Change(record, TalkPoints, limit);
+            return Trust(record, TalkTrust, limit);
         }
 
-        /// <summary>Um presente por dia, dois por semana, e só para quem já se conhece.</summary>
-        public bool CanGift(string person, int day) =>
-            people.TryGetValue(person, out var record) && record.lastGiftDay != day && GiftsLeft(person, day) > 0;
-
+        /// <summary>Ficou um tempo por perto. Vale uma vez por dia, com quem já se conhece.</summary>
         /// <returns>Se ganhou um coração.</returns>
-        public bool Gift(string person, int day, GiftTaste taste, RelationLevel limit = RelationLevel.Close)
+        public bool KeepCompany(string person, int day, RelationLevel limit = RelationLevel.Close)
+        {
+            if (!Knows(person) || KeptCompanyOn(person, day)) return false;
+            var record = people[person];
+            record.lastCompanyDay = day;
+            return Trust(record, CompanyTrust, limit);
+        }
+
+        /// <summary>Entre um presente e outro, a pessoa precisa de uns dias para não ficar sem graça.</summary>
+        public bool CanGift(string person, int day) =>
+            people.TryGetValue(person, out var record) && (record.lastGiftDay == 0 || day - record.lastGiftDay >= DaysBetweenGifts);
+
+        /// <summary>Repetir o último presente vale metade.</summary>
+        /// <returns>Se ganhou um coração.</returns>
+        public bool Gift(string person, int day, string item, GiftTaste taste, RelationLevel limit = RelationLevel.Close)
         {
             if (!CanGift(person, day)) return false;
             var record = people[person];
-            record.giftsThisWeek = record.giftWeek == WeekOf(day) ? record.giftsThisWeek + 1 : 1;
-            record.giftWeek = WeekOf(day);
+            int trust = TrustFor(taste);
+            if (record.lastGift == item) trust /= 2;
+            record.lastGift = item;
             record.lastGiftDay = day;
-            return Change(record, PointsFor(taste), limit);
+            record.owes |= taste >= GiftTaste.Liked;
+            return Trust(record, trust, limit);
         }
 
-        /// <summary>No começo do dia, quem não conversou ontem esfria um pouco.</summary>
-        public void StartDay(int day)
+        /// <summary>Quem gostou de um presente retribui em outro dia.</summary>
+        public bool WantsToRepay(string person, int day) =>
+            people.TryGetValue(person, out var record) && record.owes && record.lastGiftDay < day;
+
+        public void Repaid(string person)
         {
-            foreach (var person in people.Keys.ToArray())
-            {
-                var record = people[person];
-                if (record.lastTalkDay < day - 1 && record.points > 0) Change(record, -DailyDecay, RelationLevel.Close);
-            }
+            var record = people[person];
+            record.owes = false;
+            people[person] = record;
         }
 
         /// <summary>Garante um nível mínimo, como o da família.</summary>
@@ -93,8 +112,7 @@ namespace EnchantedVale.Relations
         {
             if (LevelOf(person) >= level) return;
             var record = RecordOf(person);
-            int hearts = level == RelationLevel.Close ? CloseHearts : level == RelationLevel.Friend ? FriendHearts : 0;
-            record.points = Math.Max(record.points, hearts * PointsPerHeart);
+            record.points = Math.Max(record.points, TrustFor(HeartsOf(level)));
             people[person] = record;
         }
 
@@ -106,25 +124,32 @@ namespace EnchantedVale.Relations
             foreach (var record in records) people[record.person] = record;
         }
 
-        /// <summary>Converte a escala antiga, em que 60 pontos eram um amigo e 150 alguém próximo.</summary>
-        public static int PointsFromThreeLevels(int old) =>
-            old >= 150 ? CloseHearts * PointsPerHeart : old >= 60 ? FriendHearts * PointsPerHeart + (old - 60) * 10 : old * 10;
+        /// <summary>Converte a confiança de jogos salvos em versões antigas.</summary>
+        public static int UpgradeTrust(int points, int version) => version switch
+        {
+            1 => TrustFor(points >= 150 ? CloseHearts : points >= 60 ? FriendHearts : 0),
+            2 => TrustFor(Math.Min(MaxHearts, points / 250)),
+            _ => points
+        };
 
-        static int WeekOf(int day) => (day - 1) / DaysPerWeek + 1;
+        static int HeartsOf(RelationLevel level) => level == RelationLevel.Close ? CloseHearts : level == RelationLevel.Friend ? FriendHearts : 0;
+
+        static int HeartsFor(int trust)
+        {
+            int hearts = 0;
+            while (hearts < MaxHearts && trust >= TrustFor(hearts + 1)) hearts++;
+            return hearts;
+        }
+
         RelationRecord RecordOf(string person) => people.TryGetValue(person, out var record) ? record : new RelationRecord { person = person };
 
-        bool Change(RelationRecord record, int amount, RelationLevel limit)
+        bool Trust(RelationRecord record, int amount, RelationLevel limit)
         {
-            int before = record.points / PointsPerHeart;
-            int ceiling = limit switch
-            {
-                RelationLevel.Close => MaxHearts * PointsPerHeart,
-                RelationLevel.Friend => CloseHearts * PointsPerHeart - 1,
-                _ => FriendHearts * PointsPerHeart - 1
-            };
-            record.points = Math.Clamp(record.points + amount, 0, Math.Max(record.points, ceiling));
+            int before = HeartsFor(record.points);
+            int ceiling = limit == RelationLevel.Close ? TrustFor(MaxHearts) : TrustFor(HeartsOf(limit + 1)) - 1;
+            record.points = Math.Min(record.points + amount, Math.Max(record.points, ceiling));
             people[record.person] = record;
-            return record.points / PointsPerHeart > before;
+            return HeartsFor(record.points) > before;
         }
     }
 }

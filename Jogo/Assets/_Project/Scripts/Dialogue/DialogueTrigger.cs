@@ -1,6 +1,7 @@
 using System;
 using EnchantedVale.Interaction;
 using EnchantedVale.Player;
+using EnchantedVale.Relations;
 using UnityEngine;
 
 namespace EnchantedVale.Dialogue
@@ -49,12 +50,19 @@ namespace EnchantedVale.Dialogue
             bool isMeeting = false;
             isMeeting = box.Open(dialogue, player.Story.Has(dialogue.Id), player, Position, () =>
             {
-                IsOpen = false;
                 if (isMeeting) player.Story.Add(dialogue.Id);
                 if (dialogue.IsPerson && player.Story.Has(dialogue.Id) && player.Relations.Talk(dialogue.Id, box.Day, dialogue.RelationLimit)) GotCloser?.Invoke();
+                string thanks = TryGetComponent(out GiftReceiver gifts) ? gifts.Repay(player) : null;
+                if (thanks == null) Close();
+                else box.Show(dialogue, new[] { thanks }, player, Position, Close);
+            });
+
+            void Close()
+            {
+                IsOpen = false;
                 player.Unlock();
                 Finished?.Invoke(player, isMeeting);
-            });
+            }
         }
     }
 }

@@ -1,3 +1,4 @@
+using System.Linq;
 using EnchantedVale.Farming;
 using EnchantedVale.Items;
 using EnchantedVale.Relations;
@@ -111,55 +112,62 @@ namespace EnchantedVale.Tests
         }
 
         [Test]
-        public void ConversaContaUmaVezPorDiaERespeitaOLimite()
+        public void ConfiancaCresceERespeitaOLimite()
         {
             var people = new Relationships();
             Assert.AreEqual(RelationLevel.Stranger, people.LevelOf("a"));
-            Assert.IsFalse(people.Talk("a", 1), "uma conversa não vale um coração");
+            Assert.IsFalse(people.KeepCompany("a", 1), "companhia só conta com quem já se conhece");
             people.Talk("a", 1);
-            Assert.AreEqual(Relationships.TalkPoints, people.ToArray()[0].points);
+            people.Talk("a", 1);
+            people.KeepCompany("a", 1);
+            people.KeepCompany("a", 1);
+            Assert.AreEqual(Relationships.TalkTrust + Relationships.CompanyTrust, Trust("a"), "uma vez por dia cada");
             Assert.AreEqual(RelationLevel.Acquaintance, people.LevelOf("a"));
+
+            people.Talk("a", 90);
+            Assert.AreEqual(7, Trust("a"), "sumir por um tempo não custa nada");
             int gained = 0;
-            for (int day = 2; day <= 200; day++) if (people.Talk("a", day)) gained++;
+            for (int day = 91; day <= 220; day++) if (people.Talk("a", day)) gained++;
             Assert.AreEqual(Relationships.MaxHearts, gained);
-            Assert.AreEqual(Relationships.MaxHearts, people.Hearts("a"), "não passa de dez");
+            Assert.AreEqual(Relationships.TrustFor(Relationships.MaxHearts), Trust("a"), "não passa de dez");
             for (int day = 1; day <= 200; day++) people.Talk("b", day, RelationLevel.Acquaintance);
             Assert.AreEqual(3, people.Hearts("b"), "a história segura antes da amizade");
 
             var loaded = new Relationships();
             loaded.Load(people.ToArray());
             Assert.AreEqual(RelationLevel.Close, loaded.LevelOf("a"));
+
+            int Trust(string who) => people.ToArray().First(r => r.person == who).points;
         }
 
         [Test]
-        public void PresentesTemLimiteEGosto()
+        public void CadaCoracaoPedeMaisQueOAnterior()
+        {
+            for (int h = 2; h <= Relationships.MaxHearts; h++)
+                Assert.Greater(Relationships.TrustFor(h) - Relationships.TrustFor(h - 1), Relationships.TrustFor(h - 1) - Relationships.TrustFor(h - 2));
+        }
+
+        [Test]
+        public void PresenteTemDescansoERetribuicao()
         {
             var people = new Relationships();
             Assert.IsFalse(people.CanGift("a", 1), "primeiro é preciso se conhecer");
             people.Talk("a", 1);
-            people.Gift("a", 1, GiftTaste.Loved);
-            Assert.AreEqual(100, Points());
-            Assert.IsFalse(people.CanGift("a", 1), "um por dia");
-            people.Gift("a", 2, GiftTaste.Disliked);
-            Assert.AreEqual(80, Points());
-            Assert.IsFalse(people.CanGift("a", 7), "dois por semana");
-            Assert.IsTrue(people.CanGift("a", 8), "semana nova");
+            people.Gift("a", 1, "tomato", GiftTaste.Loved);
+            Assert.AreEqual(8, Trust());
+            Assert.IsFalse(people.CanGift("a", 3), "a pessoa precisa de uns dias");
+            Assert.IsFalse(people.WantsToRepay("a", 1), "retribui em outro dia");
+            Assert.IsTrue(people.WantsToRepay("a", 2));
+            people.Repaid("a");
+            Assert.IsFalse(people.WantsToRepay("a", 3));
+            people.Gift("a", 4, "tomato", GiftTaste.Loved);
+            Assert.AreEqual(11, Trust(), "repetir vale metade");
+            people.Repaid("a");
+            people.Gift("a", 7, "kale", GiftTaste.Disliked);
+            Assert.AreEqual(11, Trust(), "errar o presente não ofende");
+            Assert.IsFalse(people.WantsToRepay("a", 8));
 
-            int Points() => people.ToArray()[0].points;
-        }
-
-        [Test]
-        public void QuemFicaSemConversaEsfriaDevagar()
-        {
-            var people = new Relationships();
-            people.Talk("a", 1);
-            people.StartDay(2);
-            Assert.AreEqual(20, people.ToArray()[0].points, "conversou ontem");
-            people.StartDay(3);
-            Assert.AreEqual(18, people.ToArray()[0].points);
-            for (int day = 4; day < 40; day++) people.StartDay(day);
-            Assert.AreEqual(0, people.ToArray()[0].points);
-            Assert.AreEqual(RelationLevel.Acquaintance, people.LevelOf("a"), "não vira estranho de novo");
+            int Trust() => people.ToArray()[0].points;
         }
 
         [Test]

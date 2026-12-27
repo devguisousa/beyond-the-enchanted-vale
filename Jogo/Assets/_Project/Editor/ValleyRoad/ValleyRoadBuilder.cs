@@ -266,7 +266,7 @@ namespace EnchantedVale.EditorTools
             if (spec.HidesHero.HasValue)
             {
                 AddBox(root, spec.HidesHero.Value, spec.SortLine).isTrigger = true;
-                root.AddComponent<OpenAroundHero>();
+                root.AddComponent<FadeWhenCovering>();
             }
             if (spec.Lamp.HasValue)
             {
@@ -300,7 +300,6 @@ namespace EnchantedVale.EditorTools
         static PlayerController BuildHero()
         {
             var root = NewCharacter("Hero", HeroArt, "heroi", "HeroSprites", HeroWalkCycle, HeroRunCycle, out var view);
-            AddCutout(root);
             var body = root.GetComponent<Rigidbody2D>();
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
@@ -318,18 +317,6 @@ namespace EnchantedVale.EditorTools
 
         // distância coberta em um ciclo de passos; acompanha as velocidades de MovementSettings
         const float HeroWalkCycle = 1.6f, HeroRunCycle = 2.6f;
-
-        /// <summary>Recorte que abre árvores e casas em volta do herói quando ele passa atrás delas.</summary>
-        static void AddCutout(GameObject hero)
-        {
-            var go = new GameObject("Cutout");
-            go.transform.SetParent(hero.transform, false);
-            go.transform.localPosition = new Vector3(0f, 24f) / Ppu;
-            go.AddComponent<SpriteMask>().alphaCutoff = 0.5f;
-            var data = new SerializedObject(go.AddComponent<HeroCutout>());
-            SetArray(data.FindProperty("sizes"), Enumerable.Range(0, 4).Select(i => ArtImporter.ImportSingle($"{Root}/Art/UI/Frames/recorte{i}.png")).ToArray<UnityEngine.Object>());
-            data.ApplyModifiedPropertiesWithoutUndo();
-        }
 
         static void BuildBounds()
         {

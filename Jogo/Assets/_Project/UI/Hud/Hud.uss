@@ -204,7 +204,9 @@ Label { margin: 0; padding: 0; }
 #bag-side { position: absolute; left: 298px; top: 52px; width: 136px; height: 160px; }
 
 #notebook { position: absolute; left: 14px; top: 34px; width: 432px; height: 188px; background-image: url("../../Art/UI/Frames/caderno.png"); }
-#people { position: absolute; left: 10px; right: 6px; top: 7px; bottom: 9px; }
+#people-legend { position: absolute; left: 12px; top: 6px; flex-direction: row; align-items: center; }
+#people-legend Label { margin-right: 8px; font-size: 10px; color: rgb(140, 104, 80); }
+#people { position: absolute; left: 10px; right: 6px; top: 24px; bottom: 9px; }
 #people .unity-scroll-view__content-container { flex-direction: row; flex-wrap: wrap; }
 #people .unity-scroller--vertical { width: 8px; border-width: 0; background-color: rgba(0, 0, 0, 0); }
 #people .unity-scroller__low-button, #people .unity-scroller__high-button { display: none; }
@@ -218,10 +220,13 @@ Label { margin: 0; padding: 0; }
 .person-name { font-size: 11px; color: rgb(74, 42, 38); }
 .person-text .hearts { margin: 1px 0 0 0; }
 .person-marks { flex-direction: row; align-items: center; }
-.talked { width: 9px; height: 8px; margin-right: 4px; border-width: 1px; border-color: rgb(150, 120, 92); }
-.talked.done { background-color: rgb(94, 146, 92); border-color: rgb(58, 96, 66); }
-.gift { width: 10px; height: 10px; margin-right: 2px; background-image: url("../../Art/UI/Frames/presente_vazio.png"); }
-.gift.done { background-image: url("../../Art/UI/Frames/presente_cheio.png"); }
+.mark { width: 11px; height: 10px; margin-right: 2px; }
+.mark.talk { background-image: url("../../Art/UI/Frames/marca_conversa_vazia.png"); }
+.mark.talk.done { background-image: url("../../Art/UI/Frames/marca_conversa.png"); }
+.mark.company { background-image: url("../../Art/UI/Frames/marca_companhia_vazia.png"); }
+.mark.company.done { background-image: url("../../Art/UI/Frames/marca_companhia.png"); }
+.mark.gift { background-image: url("../../Art/UI/Frames/marca_presente_vazia.png"); }
+.mark.gift.done { background-image: url("../../Art/UI/Frames/marca_presente.png"); }
 .people-note { width: 400px; margin-top: 4px; font-size: 11px; color: rgb(140, 104, 80); }
 
 .hearts { flex-direction: row; }
@@ -230,3 +235,5 @@ Label { margin: 0; padding: 0; }
 
 #fader { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(10, 12, 24); align-items: center; justify-content: center; }
 #fader-message { -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf"); font-size: 22px; -unity-text-align: middle-center; }
+
+#hotbar .slot:hover { border-color: rgb(240, 208, 128); }

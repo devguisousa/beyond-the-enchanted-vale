@@ -348,7 +348,7 @@ BoxCollider2D:
   m_Offset: {x: -0.1875, y: 0.03125}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.030303031}
+    pivot: {x: 0.4962963, y: 0.030303031}
     oldSize: {x: 4.21875, y: 5.15625}
     newSize: {x: 4.21875, y: 5.15625}
     adaptiveTilingThreshold: 0.5
@@ -394,7 +394,7 @@ BoxCollider2D:
   m_Offset: {x: 0, y: 2.375}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.030303031}
+    pivot: {x: 0.4962963, y: 0.030303031}
     oldSize: {x: 4.21875, y: 5.15625}
     newSize: {x: 4.21875, y: 5.15625}
     adaptiveTilingThreshold: 0.5
@@ -414,7 +414,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f28a01d4a67e3da90d58d62080e86a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.World.OpenAroundHero
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.World.FadeWhenCovering
 --- !u!114 &4417914365854909321
 MonoBehaviour:
   m_ObjectHideFlags: 0

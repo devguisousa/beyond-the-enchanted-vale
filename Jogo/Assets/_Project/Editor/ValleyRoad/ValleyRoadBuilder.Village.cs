@@ -45,7 +45,9 @@ namespace EnchantedVale.EditorTools
             Specs["balanco"].HidesHero = new Rect(-60, 18, 120, 126);
             Specs["balanco"].Shadow = new Vector2(8, 3);
             Thing("quadro", new Rect(-30, 0, 60, 10), 78);
-            Thing("espantalho", new Rect(-6, 0, 12, 8), 72);
+            Thing("espantalho", new Rect(-6, 0, 12, 8), 90);
+            Specs["espantalho"].Frames = 8;
+            Specs["espantalho"].Sways = true;
 
             void Ground(string name, int order, params Rect[] solids) =>
                 Specs[name] = new ObjectSpec { Art = VillageArt, HasShadow = false, Order = order, Solids = solids };
@@ -81,7 +83,7 @@ namespace EnchantedVale.EditorTools
                 var frames = Enumerable.Range(0, w.frames).Select(i => ArtImporter.ImportSingle($"{VillageArt}/{w.art}_{i}.png")).ToArray();
                 var part = NewSprite(w.art, frames[0], -88);
                 part.transform.SetParent(parent.transform, false);
-                part.transform.position = ToWorld(w.x + frames[0].rect.width / 2f, w.y + frames[0].rect.height / 2f);
+                part.transform.position = ToWorld(w.x + frames[0].pivot.x, w.y + frames[0].rect.height - frames[0].pivot.y);
                 Animate(part.gameObject, frames, 7f, 0f);
             }
             foreach (var b in layout.waterSolids)

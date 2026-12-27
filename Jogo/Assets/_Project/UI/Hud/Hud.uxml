@@ -23,16 +23,25 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="bag">
-            <ui:Button name="tab-bag" text="Mochila" class="sign" />
-            <ui:Button name="tab-people" text="Pessoas" class="sign" />
-            <ui:VisualElement name="bag-page">
+            <ui:VisualElement name="bag-page" picking-mode="Ignore">
                 <ui:VisualElement name="bag-grid" />
                 <ui:Label name="bag-help" text="Clique para pegar e clique de novo para soltar. A primeira fileira fica na mão." />
                 <ui:VisualElement name="bag-side" />
             </ui:VisualElement>
             <ui:VisualElement name="notebook">
+                <ui:VisualElement name="people-legend" picking-mode="Ignore">
+                    <ui:Label text="Hoje:" />
+                    <ui:VisualElement class="mark talk done" />
+                    <ui:Label text="conversa" />
+                    <ui:VisualElement class="mark company done" />
+                    <ui:Label text="companhia" />
+                    <ui:VisualElement class="mark gift done" />
+                    <ui:Label text="presente recente" />
+                </ui:VisualElement>
                 <ui:ScrollView name="people" horizontal-scroller-visibility="Hidden" />
             </ui:VisualElement>
+            <ui:Button name="tab-bag" text="Mochila" class="sign" />
+            <ui:Button name="tab-people" text="Pessoas" class="sign" />
         </ui:VisualElement>
         <ui:VisualElement name="bottom" picking-mode="Ignore">
             <ui:VisualElement name="hints" picking-mode="Ignore">

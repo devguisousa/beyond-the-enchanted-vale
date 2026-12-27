@@ -149,20 +149,79 @@ namespace EnchantedVale.Tests
         }
 
         [UnityTest]
-        public IEnumerator ArvoreAbreEmVoltaDoHeroi()
+        public IEnumerator ArvoreFicaTransparenteComOHeroiAtras()
         {
-            var tree = Array.Find(UnityEngine.Object.FindObjectsByType<OpenAroundHero>(FindObjectsSortMode.None), f => f.name.StartsWith("arvore"));
+            var tree = Array.Find(UnityEngine.Object.FindObjectsByType<FadeWhenCovering>(FindObjectsSortMode.None), f => f.name.StartsWith("arvore"));
             var image = tree.GetComponent<SpriteRenderer>();
             yield return Place(tree.transform.position.x, MapHeight - tree.transform.position.y - 2.5f);
             yield return new WaitForSeconds(0.4f);
-            Assert.IsTrue(tree.IsOpen);
-            Assert.IsTrue(player.GetComponentInChildren<SpriteMask>().enabled);
-            Assert.AreEqual(SpriteMaskInteraction.VisibleOutsideMask, image.maskInteraction);
-            Assert.AreEqual(1f, image.color.a, "a árvore continua inteira, só com o recorte");
+            Assert.Less(image.color.a, 0.6f);
             yield return Place(12.4f, 21.1f);
-            yield return new WaitForSeconds(0.6f);
-            Assert.IsFalse(player.GetComponentInChildren<SpriteMask>().enabled);
-            Assert.AreEqual(SpriteMaskInteraction.None, image.maskInteraction);
+            yield return new WaitForSeconds(0.4f);
+            Assert.AreEqual(1f, image.color.a, 0.01f);
+        }
+
+        /// <summary>Em meio pixel, a placa de vídeo troca de coluna conforme a câmera anda: tracinhos correm pelo desenho.</summary>
+        [UnityTest]
+        public IEnumerator CenarioFicaAlinhadoAosPixels()
+        {
+            yield return null;
+            var wrong = UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None)
+                .Where(r => r.sprite != null && r.drawMode == SpriteDrawMode.Simple && r.GetComponentInParent<Rigidbody2D>() == null && r.GetComponent<Critter>() == null)
+                .Where(r => Off(r.transform.position.x * 32f - r.sprite.pivot.x) || Off(r.transform.position.y * 32f - r.sprite.pivot.y))
+                .Select(r => r.name).Distinct().ToArray();
+            Assert.IsEmpty(wrong, string.Join(", ", wrong));
+
+            static bool Off(float pixels) => Mathf.Abs(pixels - Mathf.Round(pixels)) > 0.02f;
+        }
+
+        /// <summary>Confere o que recebe o clique de verdade, e não só se o botão existe.</summary>
+        [UnityTest]
+        public IEnumerator NadaCobreOsBotoes()
+        {
+            var root = UnityEngine.Object.FindFirstObjectByType<Hud>().GetComponent<UIDocument>().rootVisualElement;
+            yield return null;
+            yield return null;
+            var slot = root.Q("hotbar")[2];
+            Reaches(slot);
+            using (var click = PointerDownEvent.GetPooled())
+            {
+                click.target = slot;
+                slot.SendEvent(click);
+            }
+            yield return null;
+            Assert.AreEqual(2, player.Inventory.SelectedIndex, "clicar na barra deveria escolher o item");
+
+            yield return Tap(Key.Tab);
+            yield return null;
+            Reaches(root.Q("tab-people"));
+            Reaches(root.Q("tab-bag"));
+            Reaches(root.Q("bag-grid")[9]);
+            Press(UnityEngine.Object.FindFirstObjectByType<Hud>(), "tab-people");
+            yield return null;
+            yield return null;
+            Assert.AreEqual(DisplayStyle.Flex, root.Q("notebook").resolvedStyle.display);
+            Reaches(root.Q("tab-people"));
+            Reaches(root.Q("tab-bag"));
+            yield return Tap(Key.Tab);
+
+            var shop = UnityEngine.Object.FindFirstObjectByType<ShopWindow>();
+            yield return SetHour(10f);
+            var cecilia = GameObject.Find("Cecilia").transform;
+            yield return Place(cecilia.position.x - 0.9f, MapHeight - cecilia.position.y);
+            yield return Face(Key.D);
+            yield return Tap(Key.E);
+            for (int i = 0; i < 20 && !shop.IsOpen; i++) yield return Tap(Key.E);
+            yield return null;
+            yield return null;
+            foreach (var name in new[] { "tab-buy", "tab-sell", "offer-carrot_seeds", "offer-pumpkin_seeds", "qty-plus", "qty-max", "shop-add", "shop-checkout", "shop-close" }) Reaches(root.Q(name));
+
+            void Reaches(VisualElement wanted)
+            {
+                var hit = wanted.panel.Pick(wanted.worldBound.center);
+                for (var e = hit; e != null; e = e.parent) if (e == wanted) return;
+                Assert.Fail($"{wanted.name}: o clique cai em {hit?.name ?? "nada"}");
+            }
         }
 
         IEnumerator WalkUntil(Key key, Func<bool> done)
@@ -291,9 +350,38 @@ namespace EnchantedVale.Tests
             StringAssert.StartsWith("Tomate!", UnityEngine.Object.FindFirstObjectByType<DialogueBox>().Session.Line);
             yield return FinishTalking();
             Assert.AreEqual(1, bag.Items.CountOf(tomato));
-            Assert.AreEqual(100, player.Relations.ToArray().First(r => r.person == id).points, "conversa mais um presente que adora");
+            Assert.AreEqual(Relationships.TalkTrust + Relationships.TrustFor(GiftTaste.Loved), player.Relations.ToArray().First(r => r.person == id).points);
             yield return null;
-            Assert.IsNull(hint.GiftHint, "só um por dia");
+            Assert.IsNull(hint.GiftHint, "precisa de uns dias até o próximo");
+
+            // no dia seguinte, ele retribui no fim da conversa
+            var clock = UnityEngine.Object.FindFirstObjectByType<GameTime>().Clock;
+            clock.SkipToMorning();
+            yield return SetHour(10f);
+            var seeds = Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "carrot_seeds");
+            int before = bag.Items.CountOf(seeds);
+            yield return Place(garrick.position.x - 0.9f, MapHeight - garrick.position.y);
+            yield return Face(Key.D);
+            yield return Tap(Key.E);
+            yield return FinishTalking();
+            Assert.AreEqual(before + 2, bag.Items.CountOf(seeds));
+        }
+
+        [UnityTest]
+        public IEnumerator FazerCompanhiaConta()
+        {
+            yield return SetHour(10f);
+            var garrick = GameObject.Find("Garrick").transform;
+            string id = garrick.GetComponent<NpcController>().Talker.Dialogue.Id;
+            player.Relations.Ensure(id, RelationLevel.Acquaintance);
+            player.Relations.Talk(id, 0);
+            yield return Place(garrick.position.x - 1.4f, MapHeight - garrick.position.y);
+            Time.timeScale = 6f;
+            int day = UnityEngine.Object.FindFirstObjectByType<GameTime>().Clock.Day;
+            float limit = Time.time + 25f;
+            while (!player.Relations.KeptCompanyOn(id, day) && Time.time < limit) yield return null;
+            Time.timeScale = 1f;
+            Assert.IsTrue(player.Relations.KeptCompanyOn(id, day));
         }
 
         [UnityTest]
@@ -944,7 +1032,7 @@ namespace EnchantedVale.Tests
                 string part = hour < 12f ? "_dia" : "_noite";
                 clock.SetHour(hour);
                 foreach (var (name, x, y) in new[] { ("praca", 42f, 38.6f), ("loja", 31f, 36.2f), ("ferraria", 58f, 37.2f), ("biblioteca", 42.6f, 29.6f), ("entrada", 42f, 52f),
-                    ("estalagem", 57f, 26.4f), ("pedra", 12f, 26.4f), ("moinho", 10.6f, 41.4f), ("cabana", 26f, 26.4f), ("carpintaria", 12.6f, 36.2f), ("celeiro", 73f, 37f), ("lago", 24.6f, 37.8f), ("sul", 62f, 47.8f), ("ponte", 36f, 12f), ("rio", 25f, 14.6f), ("bosque", 37f, 7f) })
+                    ("estalagem", 57f, 26.4f), ("pedra", 12f, 26.4f), ("moinho", 10.6f, 41.4f), ("cabana", 26f, 26.4f), ("carpintaria", 12.6f, 36.2f), ("celeiro", 73f, 37f), ("espantalho", 77.6f, 42.6f), ("lago", 24.6f, 37.8f), ("sul", 62f, 47.8f), ("ponte", 36f, 12f), ("rio", 25f, 14.6f), ("bosque", 37f, 7f) })
                 {
                     yield return PlaceInVillage(x, y);
                     yield return Shot(folder, "vila_" + name + part);

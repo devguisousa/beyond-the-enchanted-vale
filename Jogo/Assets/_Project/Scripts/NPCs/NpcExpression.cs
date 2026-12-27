@@ -53,6 +53,7 @@ namespace EnchantedVale.NPCs
             workPhase = Random.value * 16f;
             npc.Talker.GotCloser += CelebrateSoon;
             if (TryGetComponent(out GiftReceiver gifts)) gifts.Received += ShowTaste;
+            if (TryGetComponent(out Companionship company)) company.Kept += gained => Say(gained ? gotCloser : greetings[(int)RelationLevel.Friend]);
         }
 
         void OnDestroy() => npc.Talker.GotCloser -= CelebrateSoon;

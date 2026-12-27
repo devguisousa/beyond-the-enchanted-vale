@@ -40,10 +40,9 @@ namespace EnchantedVale.Saving
 
         static SaveData Upgrade(SaveData data)
         {
-            // a versão 1 tinha três níveis de relação; a 2 tem dez corações
-            if (data.version == 1)
-                for (int i = 0; i < data.relations.Length; i++)
-                    data.relations[i].points = Relationships.PointsFromThreeLevels(data.relations[i].points);
+            // a contagem das relações mudou nas versões 2 e 3
+            for (int i = 0; i < data.relations.Length; i++)
+                data.relations[i].points = Relationships.UpgradeTrust(data.relations[i].points, data.version);
             data.version = SaveData.CurrentVersion;
             return data;
         }

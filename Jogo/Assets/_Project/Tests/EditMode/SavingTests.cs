@@ -64,6 +64,10 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(RelationLevel.Close, people.LevelOf("a"));
             Assert.AreEqual(RelationLevel.Friend, people.LevelOf("b"));
             Assert.AreEqual(RelationLevel.Acquaintance, people.LevelOf("c"));
+
+            SaveFile.Write(new SaveData { version = 2, relations = new[] { new RelationRecord { person = "d", points = 1300 } } });
+            people.Load(SaveFile.Read().relations);
+            Assert.AreEqual(5, people.Hearts("d"), "quem já tinha corações continua com eles");
         }
 
         [TestCase(false, "Você está parado, Ana.")]

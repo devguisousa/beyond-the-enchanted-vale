@@ -11,9 +11,13 @@ namespace EnchantedVale.Relations
     [RequireComponent(typeof(DialogueTrigger))]
     public sealed class GiftReceiver : MonoBehaviour
     {
+        const int ThanksCount = 2;
+
         [SerializeField] ItemData[] loved;
         [SerializeField] ItemData[] liked;
         [SerializeField] ItemData[] disliked;
+        [Tooltip("O que a pessoa dá em troca, em outro dia.")]
+        [SerializeField] ItemData thanks;
         [SerializeField, TextArea] string[] lovedLines;
         [SerializeField, TextArea] string[] likedLines;
         [SerializeField, TextArea] string[] dislikedLines;
@@ -35,12 +39,23 @@ namespace EnchantedVale.Relations
             return "Dar " + held.Item.DisplayName.ToLower();
         }
 
+        /// <summary>Entrega a retribuição, se houver uma guardada e lugar na mochila. Devolve o aviso, ou nulo.</summary>
+        public string Repay(PlayerController player)
+        {
+            string id = talker.Dialogue.Id;
+            if (!player.Relations.WantsToRepay(id, talker.Day) || !player.Inventory.Items.CanAdd(thanks, ThanksCount)) return null;
+            player.Inventory.Items.Add(thanks, ThanksCount);
+            player.Relations.Repaid(id);
+            return $"{talker.Dialogue.SpeakerName} te deu {ThanksCount} {thanks.DisplayName.ToLower()}.";
+        }
+
         public void Give(PlayerController player)
         {
             if (HintFor(player) == null) return;
-            var taste = TasteFor(player.Inventory.Selected.Item);
+            var item = player.Inventory.Selected.Item;
+            var taste = TasteFor(item);
             player.Inventory.Items.RemoveAt(player.Inventory.SelectedIndex);
-            player.Relations.Gift(talker.Dialogue.Id, talker.Day, taste, talker.Dialogue.RelationLimit);
+            player.Relations.Gift(talker.Dialogue.Id, talker.Day, item.Id, taste, talker.Dialogue.RelationLimit);
             talker.Say(player, taste switch
             {
                 GiftTaste.Loved => lovedLines,

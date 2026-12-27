@@ -56,7 +56,15 @@ namespace EnchantedVale.UI
             (peopleTab = root.Q<Button>("tab-people")).clicked += () => ShowPeople(true);
 
             var bar = root.Q("hotbar");
-            for (int i = 0; i < hotbar.Length; i++) bar.Add(hotbar[i] = new SlotView((i + 1).ToString()));
+            for (int i = 0; i < hotbar.Length; i++)
+            {
+                int index = i;
+                bar.Add(hotbar[i] = new SlotView((i + 1).ToString()));
+                hotbar[i].RegisterCallback<PointerDownEvent>(_ =>
+                {
+                    if (player.CanAct) inventory.Select(index);
+                });
+            }
             root.Q("bag-side").Add(card = new ItemCard { name = "bag-card" });
             var grid = root.Q("bag-grid");
             for (int i = 0; i < bag.Length; i++)

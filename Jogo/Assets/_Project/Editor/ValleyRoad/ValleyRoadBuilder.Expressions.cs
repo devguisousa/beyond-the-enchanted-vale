@@ -74,6 +74,7 @@ namespace EnchantedVale.EditorTools
             SetArray(data.FindProperty("loved"), ItemWith(taste.loved));
             SetArray(data.FindProperty("liked"), taste.liked.Select(ItemWith).ToArray());
             SetArray(data.FindProperty("disliked"), ItemWith(taste.disliked));
+            data.FindProperty("thanks").objectReferenceValue = ItemWith(taste.liked[0] + "_seeds");
             SetLines(data.FindProperty("lovedLines"), text.Loved.ToArray());
             SetLines(data.FindProperty("likedLines"), text.Liked.ToArray());
             SetLines(data.FindProperty("dislikedLines"), text.Disliked.ToArray());
@@ -94,6 +95,7 @@ namespace EnchantedVale.EditorTools
         static void AddExpression(NpcController npc, string name, PlayerController hero, GameTime time)
         {
             AddGifts(npc, name);
+            SetReferences(npc.gameObject.AddComponent<Companionship>(), ("player", hero), ("time", time));
             var mood = Moods[name];
             var bubble = NewSprite("Emotion", Emote(mood.greet[0]), 12);
             bubble.sharedMaterial = unlit;
