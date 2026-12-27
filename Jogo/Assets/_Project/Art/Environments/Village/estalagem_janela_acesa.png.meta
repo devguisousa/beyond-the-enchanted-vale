@@ -1,0 +1,637 @@
+fileFormatVersion: 2
+guid: 6daba8fcaf41f02abb95fcb0ca8f852e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3943632092311870641
+    second: estalagem_janela_acesa_0
+  - first:
+      213: 8188640909263295851
+    second: estalagem_janela_acesa_1
+  - first:
+      213: 7678409576301013173
+    second: estalagem_janela_acesa_2
+  - first:
+      213: 4394411824698078609
+    second: estalagem_janela_acesa_3
+  - first:
+      213: -6086604865446916380
+    second: estalagem_janela_acesa_4
+  - first:
+      213: 1279817531054768104
+    second: estalagem_janela_acesa_5
+  - first:
+      213: 4528198657637366223
+    second: estalagem_janela_acesa_6
+  - first:
+      213: -8184460988948284921
+    second: estalagem_janela_acesa_7
+  - first:
+      213: 1701476286211558479
+    second: estalagem_janela_acesa_8
+  - first:
+      213: 5324851853924488609
+    second: estalagem_janela_acesa_9
+  - first:
+      213: -8684490334467473006
+    second: estalagem_janela_acesa_10
+  - first:
+      213: 4685695910352554166
+    second: estalagem_janela_acesa_11
+  - first:
+      213: 7794449288332157315
+    second: estalagem_janela_acesa_12
+  - first:
+      213: 4852836720693034165
+    second: estalagem_janela_acesa_13
+  - first:
+      213: -154809191487220479
+    second: estalagem_janela_acesa_14
+  - first:
+      213: -7189960619704981875
+    second: estalagem_janela_acesa_15
+  - first:
+      213: -8143858190316798165
+    second: estalagem_janela_acesa_16
+  - first:
+      213: 1141100527379227408
+    second: estalagem_janela_acesa_17
+  - first:
+      213: 4665946243257671923
+    second: estalagem_janela_acesa_18
+  - first:
+      213: -5260819641103506218
+    second: estalagem_janela_acesa_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.04597701}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_0
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 173
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc54136e789ab630800000000000000
+      internalID: 3943632092311870641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_1
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 173
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b65dedd8585e3a170800000000000000
+      internalID: 8188640909263295851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_2
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 173
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b82163e3d03f8a60800000000000000
+      internalID: 7678409576301013173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_3
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 173
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 195b7ef95461cfc30800000000000000
+      internalID: 4394411824698078609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_4
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 111
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ee4fd28f19088ba0800000000000000
+      internalID: -6086604865446916380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_5
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 111
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef36d38343d2c110800000000000000
+      internalID: 1279817531054768104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_6
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 111
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc930ec00b467de30800000000000000
+      internalID: 4528198657637366223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_7
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 111
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70af1bbf714fa6e80800000000000000
+      internalID: -8184460988948284921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_8
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 111
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c0461eaabdc9710800000000000000
+      internalID: 1701476286211558479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_9
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 111
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5dfb28c8ca5e940800000000000000
+      internalID: 5324851853924488609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_10
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 111
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 291c0ce9d0e7a7780800000000000000
+      internalID: -8684490334467473006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_11
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 111
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b88016ca9fe60140800000000000000
+      internalID: 4685695910352554166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_12
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 51
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381a5dab4527b2c60800000000000000
+      internalID: 7794449288332157315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_13
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 51
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc31e9394db85340800000000000000
+      internalID: 4852836720693034165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_14
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 51
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 105507d4cd10addf0800000000000000
+      internalID: -154809191487220479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_15
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 51
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d86ef6119e0283c90800000000000000
+      internalID: -7189960619704981875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_16
+      rect:
+        serializedVersion: 2
+        x: 175
+        y: 51
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ff209bf143bfe80800000000000000
+      internalID: -8143858190316798165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_17
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 51
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 013237342e006df00800000000000000
+      internalID: 1141100527379227408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_18
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 51
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f021721365c0c040800000000000000
+      internalID: 4665946243257671923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: estalagem_janela_acesa_19
+      rect:
+        serializedVersion: 2
+        x: 240
+        y: 51
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d4a0a0d860ddf6b0800000000000000
+      internalID: -5260819641103506218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      estalagem_janela_acesa_0: 3943632092311870641
+      estalagem_janela_acesa_1: 8188640909263295851
+      estalagem_janela_acesa_10: -8684490334467473006
+      estalagem_janela_acesa_11: 4685695910352554166
+      estalagem_janela_acesa_12: 7794449288332157315
+      estalagem_janela_acesa_13: 4852836720693034165
+      estalagem_janela_acesa_14: -154809191487220479
+      estalagem_janela_acesa_15: -7189960619704981875
+      estalagem_janela_acesa_16: -8143858190316798165
+      estalagem_janela_acesa_17: 1141100527379227408
+      estalagem_janela_acesa_18: 4665946243257671923
+      estalagem_janela_acesa_19: -5260819641103506218
+      estalagem_janela_acesa_2: 7678409576301013173
+      estalagem_janela_acesa_3: 4394411824698078609
+      estalagem_janela_acesa_4: -6086604865446916380
+      estalagem_janela_acesa_5: 1279817531054768104
+      estalagem_janela_acesa_6: 4528198657637366223
+      estalagem_janela_acesa_7: -8184460988948284921
+      estalagem_janela_acesa_8: 1701476286211558479
+      estalagem_janela_acesa_9: 5324851853924488609
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

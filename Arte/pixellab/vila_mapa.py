@@ -7,29 +7,38 @@ from PIL import Image
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
 import mapa  # noqa: E402
-import vila  # noqa: E402
+import vila_casas as casas  # noqa: E402
 
-COLUNAS, LINHAS, T = 58, 42, 32
-PRACA = (29.0, 22.4, 6.0, 4.1)              # centro e raios
+COLUNAS, LINHAS, T = 84, 56, 32
+PRACA = (42.0, 36.4, 6.0, 4.1)              # centro e raios
 CAMINHOS = [
-    [(29, 42), (29, 34), (28.6, 30), (29, 24)],                              # entrada, pelo sul
-    [(29, 22), (29.2, 17), (29, 13)],                                        # até a biblioteca
-    [(29, 21.6), (22, 21), (15, 21.4), (8, 21)],                             # rua oeste
-    [(29, 21.6), (36, 21), (43, 21.5), (50.5, 21)],                          # rua leste
-    [(29, 33.4), (22, 33.2), (14, 33.6), (9, 33.2)],                         # rua de baixo, oeste
-    [(29, 33.4), (36, 33.3), (44, 33.6)],                                    # rua de baixo, leste
+    [(42, 56), (42, 48), (41.6, 44), (42, 38)],                              # entrada, pelo sul
+    [(42, 36), (42.2, 31), (42, 28)],                                        # até a biblioteca
+    [(42, 35.6), (35, 35), (28, 35.4), (21, 35), (15, 35.3), (8.5, 35)],     # rua oeste, até a carpintaria
+    [(42, 35.6), (49, 35), (56, 35.5), (64, 35.1), (74, 35.2)],              # rua leste, até o celeiro
+    [(42, 47.4), (35, 47.2), (27, 47.6), (19, 47.2), (12, 47.4)],            # rua de baixo, oeste
+    [(42, 47.4), (49, 47.3), (57, 47.6), (67, 47.3)],                        # rua de baixo, leste
+    [(42, 28.6), (37, 28), (35.4, 26), (31, 25.5), (22, 25.7), (11, 25.4)],  # rua de cima, oeste, até o moinho
+    [(42, 28.6), (47, 28), (48.8, 26), (54, 25.6), (62, 25.7), (67, 25.5)],  # rua de cima, leste
+    [(12, 47.4), (9.6, 46.4), (8.6, 44)],                                    # até o moinho
+    [(21.6, 35.4), (22.2, 38.4)],                                              # até o lago
+    [(72, 35.4), (72.4, 38), (72.4, 45.4)],                                  # entre as plantações
 ]
-LARGURAS = [1.1, 1.0, .95, .95, .8, .8]
-PREDIOS = [("biblioteca", 29, 13.2), ("loja", 17.2, 19.9), ("moradia1", 8.4, 19.7), ("ferraria", 41.6, 19.9), ("clinica", 15.2, 32.1), ("moradia2", 42.8, 32.1)]
-PORTAS = {"moradia1": -26, "moradia2": 28}  # distância da porta ao centro, em px
+LARGURAS = [1.1, 1.0, .95, .95, .8, .8, .8, .8, .7, .6, .6]
+PREDIOS = [("biblioteca", 42, 27.2), ("loja", 30.2, 33.9), ("moradia1", 21.2, 33.7), ("ferraria", 54.6, 33.9), ("clinica", 28.2, 46.1), ("moradia2", 55.8, 46.1),
+           ("estalagem", 55.2, 24.2), ("sobrado", 30.6, 24.2), ("cabana", 21.2, 24.2), ("casa_pedra", 11.4, 24.2), ("moinho", 8.6, 42.6), ("casa_l", 66.4, 24.2), ("chale", 65.0, 33.8),
+           ("carpintaria", 10.6, 33.8), ("celeiro", 74.6, 33.6), ("chale_alto", 17.6, 46.0), ("chale2", 66.6, 46.0)]
+
+
+CHAO = ("calcada", "lago", "plantio1", "plantio2")
 
 
 def porta(n, x):
-    return x + PORTAS.get(n, 0) / T
+    return x + (casas.DADOS[n][1] or 0) / T
 
 
 CAMINHOS += [[(porta(n, x), y - .2), (porta(n, x), y + 1.6)] for n, x, y in PREDIOS if n != "biblioteca"]
-LARGURAS += [.62] * 5
+LARGURAS += [.62] * (len(PREDIOS) - 1)
 
 
 def dist_caminho(p):
@@ -38,10 +47,15 @@ def dist_caminho(p):
     return min(d, (math.hypot((p[0] - x) / rx, (p[1] - y) / ry) - 1) * min(rx, ry))
 
 
+def meia(n):
+    """Meia largura da construção, em tiles."""
+    return casas.DADOS[n][0] / 2 / T + .3
+
+
 def tiles():
     r, n = random.Random(21), m.base.ruido(41, 2.3)
     terra = {(i, j) for i in range(COLUNAS + 1) for j in range(LINHAS + 1) if dist_caminho((i, j)) + (n(i, j) - .5) * .5 < 0
-             and not any(abs(i - x) < 3.2 and y - 4 < j < y - .5 for _, x, y in PREDIOS)}
+             and not any(abs(i - x) < meia(n_) - .3 and y - 4 < j < y - .5 for n_, x, y in PREDIOS)}
     linhas = []
     for j in range(LINHAS):
         linhas.append([])
@@ -54,24 +68,32 @@ def tiles():
 def objetos():
     x, y, _, _ = PRACA
     o = list(PREDIOS) + [
-        ("calcada", x, y + 2.7), ("poco", x, y + .5), ("banca1", x - 5.0, y - 1.6), ("banca2", x + 5.0, y - 1.6), ("banco", x - 4.6, y + 2.9), ("banco", x + 4.6, y + 2.9),
-        ("lampiao", x - 2.4, y - 3.1), ("lampiao", x + 2.4, y - 3.1), ("lampiao", x - 6.4, y + 1.8), ("lampiao", x + 6.4, y + 1.8), ("lampiao", 12.6, 20.2), ("lampiao", 46.4, 20.3),
-        ("lampiao", 27.2, 35.2), ("lampiao", 30.9, 35.2), ("lampiao", 19.6, 32.6), ("lampiao", 38.6, 32.6), ("placa_vila", 31.6, 36.9),
-        ("bigorna", 46.0, 20.9), ("barril", 47.5, 20.0), ("caixote", 37.6, 20.2), ("caixote", 21.1, 20.2), ("caixote", 21.9, 20.6), ("barril", 13.5, 19.6), ("toco", 4.7, 20.2),
-        ("floreira", 26.0, 13.5), ("floreira", 32.0, 13.5), ("floreira", 11.4, 32.5), ("floreira", 45.9, 32.4), ("floreira", 5.4, 19.4 + .9), ("banco", 24.6, 14.6),
-        ("muro", 25.0, 38.6), ("muro", 33.2, 38.6), ("muro", 21.2, 38.8), ("muro", 37.0, 38.8), ("cerca", 51.0, 24.8), ("cerca", 7.2, 24.6), ("cerca", 48.4, 34.9), ("cerca", 9.0, 36.6)]
+        # praça
+        ("calcada", x, y + 2.7), ("poco", x, y + .5), ("banca1", x - 5.0, y - 1.6), ("banca2", x + 5.0, y - 1.6), ("banco", x - 4.6, y + 2.9), ("banco", x + 4.6, y + 2.9), ("quadro", x + 2.9, y - 4.6),
+        ("lampiao", x - 2.4, y - 3.1), ("lampiao", x + 5.2, y - 3.7), ("lampiao", x - 6.4, y + 1.8), ("lampiao", x + 6.4, y + 1.8),
+        ("caixote", 34.1, 34.2), ("caixote", 34.9, 34.6), ("floreira", 38.4, 27.5), ("floreira", 45.6, 27.5), ("banco", 37.0, 29.7),
+        # rua oeste
+        ("lampiao", 25.6, 34.2), ("barril", 26.5, 33.6), ("floreira", 18.2, 34.2), ("lampiao", 15.3, 34.0), ("toras", 5.2, 34.4), ("toras", 4.4, 36.6), ("toco", 5.0, 38.4), ("lago", 22.1, 41.9), ("banco", 18.3, 38.4), ("balanco", 33.6, 42.2),
+        # rua leste
+        ("bigorna", 59.0, 34.9), ("barril", 60.2, 34.0), ("caixote", 50.6, 34.2), ("lampiao", 61.2, 34.3), ("lampiao", 70.0, 34.0), ("feno", 78.6, 33.9), ("feno", 79.6, 34.9), ("carroca", 77.6, 37.0),
+        ("plantio1", 67.8, 39.4), ("plantio2", 77.0, 40.4), ("plantio1", 77.0, 43.2), ("espantalho", 79.9, 42.0), ("cerca", 77.2, 45.4), ("cerca", 73.4 + 7.6, 45.4),
+        # rua de cima
+        ("lampiao", 26.1, 24.6), ("lampiao", 35.0, 24.4), ("lampiao", 49.6, 24.5), ("lampiao", 61.4, 24.5), ("barril", 60.6, 24.1), ("barril", 59.9, 24.4), ("carroca", 15.6, 24.4), ("feno", 6.6, 24.6), ("feno", 5.6, 42.2), ("carroca", 12.2, 41.2), ("floreira", 24.4, 24.4), ("floreira", 69.9, 24.4), ("cerca", 5.4, 27.6),
+        # rua de baixo
+        ("lampiao", 40.2, 49.2), ("lampiao", 43.9, 49.2), ("lampiao", 32.6, 46.6), ("lampiao", 51.6, 46.6), ("lampiao", 61.0, 46.5), ("floreira", 24.4, 46.5), ("floreira", 58.9, 46.4), ("varal", 13.0, 44.8), ("floreira", 20.2, 46.4), ("placa_vila", 44.6, 50.9),
+        ("muro", 38.0, 52.6), ("muro", 46.2, 52.6), ("muro", 34.2, 52.8), ("muro", 50.0, 52.8), ("cerca", 61.4, 49.4), ("cerca", 22.0, 50.6)]
     r = random.Random(8)
-    raio = {"calcada": 0, "cerca": 2.4, "muro": 2.1, "banca1": 1.8, "banca2": 1.8, "poco": 1.4}
+    raio = {"calcada": 0, "cerca": 2.4, "muro": 2.1, "banca1": 1.8, "banca2": 1.8, "poco": 1.4, "lago": 3.4, "plantio1": 2.4, "plantio2": 2.4, "carroca": 1.6, "varal": 1.9}
     ocupado = [(a, b, raio.get(n, 1.1)) for n, a, b in o if n not in dict((p[0], 1) for p in PREDIOS)]
 
     def no_predio(a, b, f=0.0):
-        return any(abs(a - px) < 4.0 + f and py - 6.8 - f < b < py + 1.4 + f for _, px, py in PREDIOS)
+        return any(abs(a - px) < meia(n) + .8 + f and py - 6.8 - f < b < py + 1.4 + f for n, px, py in PREDIOS)
 
     def livre(a, b, q):
         return all(math.hypot(a - i, (b - j) * 1.3) > q + k * .72 for i, j, k in ocupado) and not no_predio(a, b)
 
     def esconde(a, b):                                       # a copa não cobre construções, passagens nem objetos
-        if any(abs(a - px) < 6.0 and 0 < b - py < 5.4 for _, px, py in PREDIOS) or any(abs(a - i) < 2.4 and 0 < b - j < 5.2 for i, j, k in ocupado if k):
+        if any(abs(a - px) < meia(n) + 2.2 and 0 < b - py < 5.4 for n, px, py in PREDIOS) or any(abs(a - i) < 2.4 and 0 < b - j < 5.2 for i, j, k in ocupado if k):
             return True
         return any(dist_caminho((a + dx, b - dy)) < .3 for dx in (-1.9, -.9, 0, .9, 1.9) for dy in (0, 1.2, 2.2, 3.2, 4.2, 5))
 
@@ -85,7 +107,7 @@ def objetos():
             continue
         arvores.append(("arvore2" if m.base.ruido(15, 9)(a, b) > .58 else "arvore1", a, b))
     ocupado += [(a, b, .9) for _, a, b in arvores]
-    for nomes, qtd, q, perto in ((("arbusto1", "arbusto2", "arbusto1", "arbusto3"), 34, 1.0, .8), (("pedra1", "pedra2", "pedra3"), 10, .7, .5), (("flores1", "flores2", "flores3"), 110, .8, .3)):
+    for nomes, qtd, q, perto in ((("arbusto1", "arbusto2", "arbusto1", "arbusto3"), 52, 1.0, .8), (("pedra1", "pedra2", "pedra3"), 16, .7, .5), (("flores1", "flores2", "flores3"), 190, .8, .3)):
         feitos = 0
         for _ in range(9000):
             if feitos >= qtd:
@@ -97,14 +119,18 @@ def objetos():
     return o + arvores
 
 
+MORADORES = {"dalva": (39.4, 40), "cecilia": (37.1, 36.4), "garrick": (57.6, 35.9), "thorne": (13.6, 35.6), "bento": (72.4, 40.6), "eleanor": (43.4, 29.4), "ambrose": (52.6, 26.2), "heroi": (42, 43)}
+
+
 def cena():
     return {"linhas": tiles(), "objetos": sorted(objetos(), key=lambda p: p[2])}
 
 
 def imagem(nome):
     n = "placa" if nome == "placa_vila" else nome
-    pasta = "vila/" if n in vila.PREDIOS or n in vila.OBJETOS else ""
-    return Image.open(f"{m.SAIDA}/{pasta}{n}.png").convert("RGBA")
+    pasta = "vila/" if n in casas.PREDIOS or n in casas.OBJETOS or n in casas.ANIMADOS else ""
+    im = Image.open(f"{m.SAIDA}/{pasta}{n}.png").convert("RGBA")
+    return im.crop((0, 0, casas.ANIMADOS[n][1], im.height)) if n in casas.ANIMADOS else im
 
 
 def previa(c, arq):
@@ -112,9 +138,11 @@ def previa(c, arq):
     for j, l in enumerate(c["linhas"]):
         for i, (k, v) in enumerate(l):
             im.paste(liso if v == "liso" else ts[k].transpose(Image.FLIP_LEFT_RIGHT) if v == "espelhado" else ts[k], (i * T, j * T))
-    for n, x, y in sorted(c["objetos"], key=lambda o: (0 if o[0].startswith("flores") or o[0] == "calcada" else 1, o[2])):
+    for n, x, y in sorted(c["objetos"], key=lambda o: (0 if o[0].startswith("flores") or o[0] in CHAO else 1, o[2])):
         p = imagem(n); im.paste(p, (round(x * T - p.width / 2), round(y * T - p.height)), p)
-    for n, x, y in (("dalva", 25.5, 25.6), ("cecilia", 24.2, 21.9), ("garrick", 44.6, 21.6), ("heroi", 29, 29)):
+        if n == "moinho":
+            q = Image.open(f"{m.SAIDA}/vila/pas.png").crop((144, 0, 288, 144)); im.paste(q, (round(x * T) - 72, round(y * T) - p.height + 66 - 72), q)
+    for n, (x, y) in MORADORES.items():
         p = Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA").crop((0, 0, 80, 80)); im.paste(p, (round(x * T) - 40, round(y * T) - 65), p)
     im.convert("RGB").save(arq)
 

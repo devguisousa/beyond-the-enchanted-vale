@@ -126,6 +126,8 @@ ICONES = {
     "livro": ("............", ".####..####.", "############", "#+++####+++#", "#+++#..#+++#", "#+++#..#+++#", "############", ".####..####.", "............"),
     "bolsa": ("....####....", ".....##.....", "....####....", "..########..", ".####++####.", ".###+##+###.", ".####++####.", ".##########.", "..########.."),
     "folha": (".......####.", ".....######.", "...#######..", "..###+####..", ".###+####...", ".##+####....", ".#+####.....", ".+###.......", "+..........."),
+    "caneca": ("..++++++....", ".++++++++...", ".########.##", ".#+####+#..#", ".#+####+#..#", ".#+####+#.##", ".#+####+##..", ".########...", ".########..."),
+    "serrote": ("............", "##..........", "####........", "#######.....", "##########..", "############", "+#+#+#+#++++", "........++++", "............"),
 }
 
 
@@ -154,6 +156,15 @@ def toldo(w, cor):
     return im
 
 
+def paredes(tipo, w, h, sem):
+    q = {"madeira": madeira, "reboco": reboco, "pedra": lambda *a: limpar(pedra(*a))}
+    if tipo == "misto":                                             # pedra embaixo, caiado em cima
+        o = reboco(w, h, sem); y = h - 66; o.paste(q["pedra"](w, 66, sem), (0, y)); b.ret(o, 0, y - 1, w, 8, LINHA); o.paste(viga(w, True), (0, y)); return o
+    if tipo == "celeiro":                                           # tábuas em pé, pintadas
+        return pintar(madeira(h, w, sem).rotate(90, expand=True), (150, 62, 54), 92, .85)
+    return q[tipo](w, h, sem)
+
+
 def predio(larg, alt_parede, alt_telhado, cor, parede, janelas, porta_x, sem, porta=None, chamine_x=None, placa=None, cor_toldo=None):
     """larg: parede. janelas: (x do centro, altura acima da base). Devolve a imagem e a lista das janelas."""
     rgb, aba = TELHADOS[cor], 9
@@ -161,7 +172,7 @@ def predio(larg, alt_parede, alt_telhado, cor, parede, janelas, porta_x, sem, po
     folga = 26 if chamine_x is not None else 0
     y_par = folga + alt_telhado - 5; base = y_par + alt_parede
     im = tela(w, base + 10)
-    q = {"madeira": madeira, "reboco": reboco, "pedra": lambda *a: limpar(pedra(*a))}[parede](larg, alt_parede, sem)
+    q = paredes(parede, larg, alt_parede, sem)
     b.ret(im, aba - 1, y_par, larg + 2, alt_parede, LINHA); im.paste(q, (aba, y_par))
     for x in (aba, aba + larg - 6):
         b.ret(im, x - 1, y_par, 8, alt_parede, LINHA); im.paste(viga(alt_parede), (x, y_par))
@@ -301,25 +312,9 @@ def acesas(im, vidros):
     return o
 
 
-def exportar(pasta):
+def exportar(pasta, predios=PREDIOS, objetos=OBJETOS):
     os.makedirs(pasta, exist_ok=True)
-    for n, f in PREDIOS.items():
+    for n, f in predios.items():
         im, v = f(); im.save(f"{pasta}/{n}.png"); acesas(im, v).save(f"{pasta}/{n}_janela_acesa.png")
-    for n, f in OBJETOS.items():
+    for n, f in objetos.items():
         f().save(f"{pasta}/{n}.png")
-
-
-if __name__ == "__main__":
-    exportar(f"{m.SAIDA}/vila")
-    if len(sys.argv) > 1:
-        s, x = Image.new("RGBA", (960, 640), (140, 187, 115, 255)), 0
-        for i, n in enumerate(PREDIOS):
-            im = Image.open(f"{m.SAIDA}/vila/{n}.png"); s.alpha_composite(im, (10 + (i % 4) * 236, (236 if i < 4 else 470) - im.height + 4))
-        s.alpha_composite(CASA, (490, 260)); x = 6
-        for n in OBJETOS:
-            im = Image.open(f"{m.SAIDA}/vila/{n}.png")
-            if n != "calcada":
-                s.alpha_composite(im, (x, 590 - im.height)); x += im.width + 10
-        s.alpha_composite(Image.open(f"{m.SAIDA}/vila/calcada.png"), (690, 470))
-        s.alpha_composite(Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA").crop((0, 0, 80, 80)), (780, 500))
-        s.resize((1920, 1280), 0).convert("RGB").save(sys.argv[1])

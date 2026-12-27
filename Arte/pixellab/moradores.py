@@ -133,7 +133,94 @@ def dalva(q, d, i, a):
     return o
 
 
-QUEM = {"garrick": ("heroi", garrick), "cecilia": ("heroi", cecilia), "dalva": ("morgana", dalva)}
+CARPINTEIRO = {"cabelo": [(236, 200, 120), (206, 160, 84), (164, 118, 64), (116, 78, 52), (76, 50, 42)],
+               "casaco": [(120, 146, 168), (88, 112, 140), (62, 82, 112), (44, 58, 86), (30, 38, 60)],
+               "cachecol": [(196, 104, 74), (160, 76, 62), (120, 54, 52), (84, 38, 44), (54, 26, 36)]}
+AGRICULTOR = {"cabelo": [(150, 104, 70), (118, 78, 56), (88, 56, 46), (62, 40, 40), (42, 28, 34)],
+              "casaco": [(214, 176, 112), (180, 140, 84), (138, 102, 66), (98, 70, 54), (64, 46, 44)],
+              "cachecol": [(142, 172, 104), (108, 140, 80), (76, 106, 66), (52, 76, 56), (34, 50, 44)]}
+IDOSO = {"cabelo": [(238, 234, 226), (206, 200, 196), (166, 160, 164), (118, 112, 124), (78, 72, 86)],
+         "casaco": [(128, 122, 122), (98, 92, 98), (70, 66, 76), (50, 46, 60), (34, 30, 44)],
+         "cachecol": [(126, 72, 72), (100, 54, 60), (74, 40, 50), (54, 28, 42), (36, 20, 32)]}
+
+
+def barba(o, tons, topo, cx, larg, alt):
+    for j in range(alt):
+        w = larg - max(0, round((j - alt * .4) * larg / alt))
+        for x in range(cx - w // 2, cx - w // 2 + w):
+            if (j > 0 or abs(x - cx) > 2) and o.getpixel((min(Q - 1, x), topo + 13 + j))[3]:
+                o.putpixel((x, topo + 13 + j), tons[1 if (x + j) % 3 == 0 else 2 if x > cx + 2 else 1 if j < 3 else 2] + (255,))
+
+
+def thorne(q, d, i, a):
+    """Loiro, casaco azul-acinzentado, lápis atrás da orelha e avental claro."""
+    topo, x0, x1 = h.achar_cabeca(q); o = vestir(q, topo, CARPINTEIRO); meio = (x0 + x1 + 1) // 2
+    if d < 2:
+        for y in range(topo + 23, topo + 40):
+            for x in range(meio - 5 + d * 2, meio + 6 + d):
+                p = o.getpixel((x, y))
+                if p[3] and sum(p[:3]) > 90:
+                    k = (206, 184, 144) if abs(x - meio - d) < 3 else (172, 146, 110)
+                    o.putpixel((x, y), ((120, 92, 72) if y == topo + 30 else k) + (255,))
+    if d in (1, 2):
+        for k in range(4):
+            o.putpixel((x0 + 5 + k, topo + 9 - k // 2), ((214, 92, 58) if k else (60, 40, 40)) + (255,))
+    return o
+
+
+def bento(q, d, i, a):
+    """Chapéu de palha de aba larga e bigode."""
+    topo, x0, x1 = h.achar_cabeca(q); o = vestir(q, topo, AGRICULTOR); meio = (x0 + x1 + 1) // 2; P = [(236, 204, 128), (208, 168, 88), (164, 122, 62), (112, 78, 48)]
+    aba = 13 if d in (0, 4) else 12; cy = topo + 6
+    for y in range(-9, 4):
+        for x in range(-aba - 1, aba + 2):
+            copa = (x / 8.4) ** 2 + ((y + 1) / 8.2) ** 2 if y < 0 else 9; ab = (x / (aba + .5)) ** 2 + ((y - .5) / 3) ** 2; e = min(copa, ab)
+            if e < 1.12:
+                k = LINHA[:3] if e > .93 else (74, 104, 74) if y in (-3, -2) and copa < .93 else P[0 if x < -3 and y < -3 else 3 if y > 1 else 2 if x > 4 else 1]
+                if (x + y * 2) % 5 == 0 and k in P[:3]:
+                    k = P[min(3, P.index(k) + 1)]
+                o.putpixel((meio + x, cy + y), k + (255,))
+    if d < 3:
+        cx = meio + (0, 3, 6)[d]
+        for x in range(-3, 4 if d < 2 else 2):
+            o.putpixel((cx + x, topo + 14 + (abs(x) == 3)), AGRICULTOR["cabelo"][2] + (255,))
+    return o
+
+
+def ambrose(q, d, i, a):
+    """Cabelo e barba brancos, casaco cinza."""
+    topo, x0, x1 = h.achar_cabeca(q); o = vestir(q, topo, IDOSO); meio = (x0 + x1 + 1) // 2
+    if d < 3:
+        barba(o, IDOSO["cabelo"], topo, meio + (0, 3, 5)[d], (11, 10, 8)[d], 12)
+    return o
+
+
+LOIRO = [(226, 206, 160), (192, 166, 120), (150, 124, 92), (106, 84, 70), (70, 54, 54)]
+MARINHO = [(112, 128, 168), (82, 96, 138), (58, 68, 106), (42, 48, 80), (28, 32, 56)]
+ROSA = [(204, 112, 120), (170, 80, 96), (128, 56, 78), (90, 40, 62), (58, 28, 48)]
+
+
+def eleanor(q, d, i, a):
+    """Cabelo comprido castanho-claro, casaco azul-marinho, cachecol rosa-escuro."""
+    topo, x0, x1 = h.achar_cabeca(q); o = q.copy(); px = o.load(); fios = {k: LOIRO[n] for n, k in enumerate(h.FIO)}
+    for y in range(Q):
+        for x in range(Q):
+            r, g, b, al = px[x, y]
+            if not al or r + g + b < 60:
+                continue
+            v = (r + g + b) / 3
+            if (r, g, b) in fios:
+                px[x, y] = fios[(r, g, b)] + (255,)
+            elif y < topo + 9 and r > g * 1.2 and r - b > 26 and not (r > 235 and g > 185) or y < topo + 15 and r > g * 1.45 and r - b > 40 and not (r > 215 and g > 140):
+                px[x, y] = rampa(v * 1.05, LOIRO)
+            elif g > r * 1.25 and b > r * 1.2:
+                px[x, y] = rampa(v * 1.1, ROSA)
+            elif y > topo + 14 and r > g * 1.35 and b > g * 1.05:
+                px[x, y] = rampa(v * 1.15, MARINHO)
+    return o
+
+
+QUEM = {"garrick": ("heroi", garrick), "cecilia": ("heroi", cecilia), "dalva": ("morgana", dalva), "thorne": ("heroi", thorne), "bento": ("heroi", bento), "ambrose": ("heroi", ambrose), "eleanor": ("heroina", eleanor)}
 
 
 def folha(nome):
