@@ -56,9 +56,30 @@ def janela_acesa(casa):
     return o
 
 
+LETRAS = {"E": ("######", "##....", "##....", "#####.", "##....", "##....", "######")}
+
+
+def tecla(letra):
+    """Ícone de tecla de 16x16 px (medidas pares: com ímpar, o centro cai no meio de um pixel), mostrado sobre quem pode conversar."""
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    m.base.ret(im, 1, 0, 14, 16, (28, 44, 70, 255)); m.base.ret(im, 0, 1, 16, 14, (28, 44, 70, 255))
+    m.base.ret(im, 1, 1, 14, 12, (244, 234, 210, 255)); m.base.ret(im, 1, 13, 14, 2, (174, 146, 110, 255))
+    for j, l in enumerate(LETRAS[letra]):
+        for i, c in enumerate(l):
+            if c == "#":
+                im.putpixel((5 + i, 3 + j), (28, 44, 70, 255))
+    return im
+
+
 def main():
     shutil.copy(f"{m.SAIDA}/heroi.png", pasta("Characters", "Hero"))
     sombra(20, "heroi").save(f"{pasta('Characters', 'Hero')}/heroi_sombra.png")
+    mor = pasta("Characters", "Morgana")
+    shutil.copy(f"{m.SAIDA}/morgana.png", mor)
+    sombra(18, "morgana").save(f"{mor}/morgana_sombra.png")
+    # rosto provisório para o diálogo: recorte do próprio sprite, até existir um retrato
+    Image.open(f"{m.SAIDA}/morgana.png").convert("RGBA").crop((26, 15, 54, 43)).save(f"{mor}/morgana_rosto.png")
+    tecla("E").save(f"{pasta('UI')}/tecla_e.png")
     amb, chao = pasta("Environments", "FamilyHouse"), pasta("Tilesets", "GrassDirt")
     for n in OBJETOS:
         im = Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA")
