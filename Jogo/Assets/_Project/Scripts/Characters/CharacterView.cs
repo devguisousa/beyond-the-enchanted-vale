@@ -16,6 +16,8 @@ namespace EnchantedVale.Characters
         float nextBlink;
 
         public Gait Gait => cycle.Gait;
+        /// <summary>Qual pé está no chão: muda a cada passo.</summary>
+        public int Foot => cycle.Frame / (CharacterSpriteSet.FramesPerCycle / 2);
         public Facing Facing => facing;
 
         void Awake()

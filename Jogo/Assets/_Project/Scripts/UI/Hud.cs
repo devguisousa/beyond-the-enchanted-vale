@@ -3,6 +3,7 @@ using EnchantedVale.Dialogue;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using EnchantedVale.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -195,6 +196,7 @@ namespace EnchantedVale.UI
 
         void ShowPage(Page page)
         {
+            if (page != Page.Bag) SoundPlayer.Play(Sfx.Page);
             bagPage.style.display = page == Page.Bag ? DisplayStyle.Flex : DisplayStyle.None;
             notebook.style.display = page == Page.People ? DisplayStyle.Flex : DisplayStyle.None;
             heroNotes.style.display = page == Page.Hero ? DisplayStyle.Flex : DisplayStyle.None;
@@ -239,6 +241,7 @@ namespace EnchantedVale.UI
         void SetBagOpen(bool open)
         {
             IsBagOpen = open;
+            SoundPlayer.Play(Sfx.Bag);
             picked = -1;
             window.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             if (open) ShowCard(inventory.SelectedIndex);

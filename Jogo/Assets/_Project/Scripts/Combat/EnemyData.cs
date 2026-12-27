@@ -1,5 +1,6 @@
 using System;
 using EnchantedVale.Items;
+using EnchantedVale.Sound;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -30,6 +31,7 @@ namespace EnchantedVale.Combat
         [SerializeField] float radius = 0.35f;
         [Tooltip("Recuo ao apanhar: menor para as criaturas pesadas.")]
         [SerializeField] float recoil = 5f;
+        [SerializeField] Sfx voice, attack, death;
         [SerializeField] Affinity[] affinities;
         [SerializeField] Drop[] drops;
 
@@ -44,6 +46,9 @@ namespace EnchantedVale.Combat
         public float Territory => territory;
         public float Radius => radius;
         public float Recoil => recoil;
+        public Sfx Voice => voice;
+        public Sfx Attack => attack;
+        public Sfx Death => death;
         public Drop[] Drops => drops;
 
         /// <summary>Quanto do dano passa. Sem nada marcado, passa inteiro.</summary>

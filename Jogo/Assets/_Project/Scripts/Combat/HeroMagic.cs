@@ -3,6 +3,7 @@ using System.Collections;
 using EnchantedVale.Characters;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using EnchantedVale.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -77,6 +78,9 @@ namespace EnchantedVale.Combat
             view.Tick(Vector2.zero, combat.AimDirection(), 0f);
             view.Override(Frame(ChannelMove, (int)(time * ChannelFps) % Frames));
             if (ground == null) ShowEnergy(Clips.gatherGround, Clips.gatherCrystal, loop: false);
+            // o zumbido sobe com a carga e firma quando a orbe está pronta
+            SoundPlayer.StartLoop(Sfx.Charge);
+            SoundPlayer.LoopPitch(ready ? 1.25f : Mathf.Lerp(0.7f, 1.15f, time / ChargeTime));
             if (!ready && time >= ChargeTime)
             {
                 ready = true;
@@ -115,6 +119,7 @@ namespace EnchantedVale.Combat
 
         void StopCharging()
         {
+            if (IsCharging) SoundPlayer.StopLoop();
             chargeStart = -1f;
             ready = false;
             player.Pace = 1f;
@@ -138,12 +143,19 @@ namespace EnchantedVale.Combat
             for (int i = 0; i < Frames; i++)
             {
                 view.Override(Frame(CastMove, i, staff));
-                if (i == ReleaseFrame && Staff == staff) release();
+                if (i == ReleaseFrame && Staff == staff)
+                {
+                    release();
+                    SoundPlayer.Play(CastSound(staff.Element));
+                }
                 yield return new WaitForSeconds(staff.SwingSeconds * CastRhythm[i] / CastWeight);
             }
             view.ClearOverride();
             player.Busy = false;
         }
+
+        static Sfx CastSound(DamageKind kind) => kind switch { DamageKind.Fire => Sfx.CastFire, DamageKind.Water => Sfx.CastWater, _ => Sfx.Cast };
+        public static Sfx ImpactSound(DamageKind kind) => kind switch { DamageKind.Fire => Sfx.ImpactFire, DamageKind.Water => Sfx.ImpactWater, _ => Sfx.Impact };
 
         // ---------------------------------------------------------------- círculo e especiais
         public bool CastCircle(Vector2 point)
@@ -170,6 +182,7 @@ namespace EnchantedVale.Combat
             float damage = combat.Edge;
             player.Busy = true;
             combat.Shelter(2f);
+            SoundPlayer.Play(Sfx.Eclipse);
             view.Tick(Vector2.zero, point - (Vector2)transform.position, 0f);
             ShowEnergy(Clips.readyGround, Clips.readyCrystal, loop: true);
             crystal.transform.position = (Vector2)transform.position + Vector2.up * 2.3f;

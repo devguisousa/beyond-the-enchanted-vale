@@ -1,0 +1,141 @@
+using System;
+using EnchantedVale.Combat;
+using EnchantedVale.Settings;
+using EnchantedVale.World;
+using UnityEngine;
+
+namespace EnchantedVale.Sound
+{
+    [Serializable]
+    public struct Track
+    {
+        public AudioClip clip;
+        [Range(0f, 1f)] public float volume;
+    }
+
+    /// <summary>Um lugar do mapa e o que se ouve nele.</summary>
+    [Serializable]
+    public struct SoundZone
+    {
+        public string name;
+        public Rect area;
+        public Track day, night, ambienceByDay, ambienceByNight;
+        [Tooltip("Piso duro: os passos soam em pedra.")] public bool hardFloor;
+    }
+
+    /// <summary>
+    /// Escolhe a música pelo lugar, pela hora e pelo combate, e troca uma pela outra aos poucos.
+    /// Uma música interrompida pelo combate continua de onde parou.
+    /// </summary>
+    public sealed class MusicDirector : MonoBehaviour
+    {
+        const float NightAbove = 0.6f, FadeSeconds = 2.2f, FightFadeSeconds = 0.6f, FightRange = 10f, CalmSeconds = 6f, StepVolume = 1f;
+
+        static MusicDirector current;
+
+        [Tooltip("Do menor para o maior: vale o primeiro que contém o herói.")]
+        [SerializeField] SoundZone[] zones;
+        [SerializeField] Track fight;
+        [Tooltip("Usada quando não há lugar, como no menu.")]
+        [SerializeField] Track fallback;
+        [SerializeField] HeroCombat hero;
+        [SerializeField] GameTime time;
+
+        /// <summary>Uma fonte por música que já tocou, para poder retomar.</summary>
+        sealed class Voice { public AudioSource Source; public Track Track; public float Level; }
+
+        readonly System.Collections.Generic.List<Voice> voices = new();
+        AudioClip music, ambience;
+        bool fighting;
+
+        /// <summary>O nome da música que deveria estar tocando.</summary>
+        public string NowPlaying => music == null ? string.Empty : music.name;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Clear() => current = null;
+
+        void Awake() => current = this;
+
+        void OnDestroy()
+        {
+            if (current == this) current = null;
+        }
+
+        /// <summary>Um passo do herói, no som do chão em que ele pisa.</summary>
+        public static void Step(Vector2 place, bool running)
+        {
+            bool hard = current != null && current.TryFind(place, out var zone) && zone.hardFloor;
+            SoundPlayer.Play(hard ? Sfx.StepStone : Sfx.StepGrass, running ? StepVolume : StepVolume * 0.6f);
+        }
+
+        bool TryFind(Vector2 place, out SoundZone found)
+        {
+            foreach (var zone in zones)
+                if (zone.area.Contains(place))
+                {
+                    found = zone;
+                    return true;
+                }
+            found = default;
+            return false;
+        }
+
+        void Update()
+        {
+            Track wanted = fallback, around = default;
+            fighting = hero != null && IsFighting();
+            if (hero != null && TryFind(hero.transform.position, out var zone))
+            {
+                bool night = DayLighting.DarknessAt(time.Clock.Hour) > NightAbove;
+                wanted = night && zone.night.clip != null ? zone.night : zone.day;
+                around = night && zone.ambienceByNight.clip != null ? zone.ambienceByNight : zone.ambienceByDay;
+            }
+            if (fighting) wanted = fight;
+            music = wanted.clip;
+            ambience = around.clip;
+            Ensure(wanted);
+            Ensure(around);
+            foreach (var voice in voices) Fade(voice);
+        }
+
+        bool IsFighting()
+        {
+            if (hero.Vitals.IsDown || Time.time - hero.LastFight > CalmSeconds) return false;
+            foreach (var enemy in Enemy.Alive)
+                if (Vector2.Distance(enemy.transform.position, hero.transform.position) < FightRange) return true;
+            return false;
+        }
+
+        void Ensure(Track track)
+        {
+            if (track.clip == null || voices.Exists(v => v.Track.clip == track.clip)) return;
+            var source = gameObject.AddComponent<AudioSource>();
+            source.clip = track.clip;
+            source.loop = true;
+            source.playOnAwake = false;
+            source.volume = 0f;
+            voices.Add(new Voice { Source = source, Track = track });
+        }
+
+        void Fade(Voice voice)
+        {
+            bool isMusic = voice.Track.clip == music, plays = isMusic || voice.Track.clip == ambience;
+            // o combate entra depressa e sai devagar
+            float seconds = fighting ? FightFadeSeconds : FadeSeconds;
+            voice.Level = Mathf.MoveTowards(voice.Level, plays ? 1f : 0f, Time.unscaledDeltaTime / seconds);
+            voice.Source.volume = voice.Level * voice.Track.volume * (isMusic ? GameSettings.MusicVolume : plays || voice.Level > 0f ? VolumeOf(voice) : 0f);
+            if (voice.Level <= 0f)
+            {
+                if (voice.Source.isPlaying) voice.Source.Pause();
+            }
+            else if (!voice.Source.isPlaying)
+            {
+                if (voice.Source.time > 0f) voice.Source.UnPause();
+                if (!voice.Source.isPlaying) voice.Source.Play();
+            }
+        }
+
+        // quem está saindo pode ter sido música ou ambiente
+        float VolumeOf(Voice voice) => Array.Exists(zones, z => z.ambienceByDay.clip == voice.Track.clip || z.ambienceByNight.clip == voice.Track.clip) ? GameSettings.EffectsVolume : GameSettings.MusicVolume;
+    }
+}

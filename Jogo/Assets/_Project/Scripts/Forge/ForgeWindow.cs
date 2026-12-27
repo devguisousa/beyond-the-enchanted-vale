@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using EnchantedVale.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -134,6 +135,7 @@ namespace EnchantedVale.Forge
                 Job.Improve => Smithing.Improve(Bag, Wallet, piece.Index, forge),
                 _ => Smithing.Repair(Bag, Wallet, piece.Index, forge)
             };
+            if (result == ForgeResult.Done) SoundPlayer.Play(job == Job.Smelt ? Sfx.Smelt : Sfx.Forge);
             message.text = result switch
             {
                 ForgeResult.Done => job switch { Job.Smelt => "Pronto. Cuidado que ainda tá quente.", Job.Craft => "Ficou boa. Essa eu assino.", Job.Improve => "Sente o peso. Mudou, né?", _ => "Nova de novo. Quase." },

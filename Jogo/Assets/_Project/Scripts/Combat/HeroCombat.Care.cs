@@ -1,5 +1,6 @@
 using System.Collections;
 using EnchantedVale.Items;
+using EnchantedVale.Sound;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -40,6 +41,7 @@ namespace EnchantedVale.Combat
                 // some em três mordidas
                 int bites = Mathf.Max(0, (i - FirstBite) / 2 + (i >= FirstBite ? 1 : 0));
                 food.enabled = bites < 3;
+                if (i is 3 or 5 or 7) SoundPlayer.Play(Sfx.Eat);
                 if (food.enabled) food.sprite = Bitten(item.Icon, bites);
                 if (i == SwallowFrame && player.Inventory.Items.Remove(item, 1)) Vitals.Heal(item.Healing * player.Growth.FoodPower);
                 yield return new WaitForSeconds(EatFrameSeconds);
@@ -87,7 +89,11 @@ namespace EnchantedVale.Combat
             for (int i = 0; i < DefeatFrames; i++)
             {
                 view.Override(player.Appearance.LifeFrames[DefeatStart + i]);
-                if (i == 6) CameraShake.Kick(4f);
+                if (i == 6)
+                {
+                    CameraShake.Kick(4f);
+                    SoundPlayer.Play(Sfx.HeroFall);
+                }
                 // para um instante de joelhos, antes de cair
                 yield return new WaitForSeconds(i is 4 or 5 ? 0.3f : i < 2 ? 0.09f : 0.12f);
             }

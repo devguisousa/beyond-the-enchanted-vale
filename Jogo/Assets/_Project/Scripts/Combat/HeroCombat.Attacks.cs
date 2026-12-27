@@ -3,6 +3,7 @@ using System.Collections;
 using EnchantedVale.Characters;
 using EnchantedVale.Items;
 using EnchantedVale.Progress;
+using EnchantedVale.Sound;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -51,7 +52,11 @@ namespace EnchantedVale.Combat
                     view.Override(frames[FrameIndex(combo, view.Facing.View, i)]);
                     if (i == move.Hits[0] - 1) player.Drive(direction * move.Lunge, weapon.SwingSeconds * 0.25f);
                     // os golpes de perto riscam o ar um quadro antes de acertar; os de longe, ao disparar
-                    if (i == move.Hits[0] - (WeaponMove.IsRanged(weapon.Style) ? 0 : 1)) PlayFromChest(move.Clip(effects));
+                    if (i == move.Hits[0] - (WeaponMove.IsRanged(weapon.Style) ? 0 : 1))
+                    {
+                        PlayFromChest(move.Clip(effects));
+                        SoundPlayer.Play(SwingSound(weapon.Style, move.Heavy));
+                    }
                     int hit = Array.IndexOf(move.Hits, i);
                     if (hit >= 0 && WeaponMove.IsRanged(weapon.Style))
                     {
@@ -68,6 +73,12 @@ namespace EnchantedVale.Combat
             comboUntil = Time.time + ComboSeconds;
             FinishMove();
         }
+
+        static Sfx SwingSound(WeaponStyle style, bool heavy) => style switch
+        {
+            WeaponStyle.Bow => Sfx.Bow, WeaponStyle.Crossbow => Sfx.Crossbow, WeaponStyle.Knives or WeaponStyle.Daggers => Sfx.Knife,
+            _ => heavy ? Sfx.HeavySwing : Sfx.Swing
+        };
 
         void FinishMove()
         {
@@ -99,6 +110,7 @@ namespace EnchantedVale.Combat
                 if (!Reaches((Vector2)node.transform.position - here, 0.35f)) continue;
                 Effect.Play(effects, effects.hit, node.transform.position + Vector3.up * 0.4f, 21);
                 any = true;
+                SoundPlayer.Play(Sfx.Mine);
                 node.Strike(weapon.Style == WeaponStyle.Hammer ? 2 : 1);
                 CameraShake.Kick(1.5f);
             }
@@ -106,6 +118,7 @@ namespace EnchantedVale.Combat
             {
                 Effect.Play(effects, effects.tremor, here + direction * 1.3f + Vector2.up * 0.5f, -20);
                 CameraShake.Kick(3f);
+                SoundPlayer.Play(Sfx.Slam, 0.6f);
             }
             if (!any) return;
             if (breaksRocks) WearOut(player.Inventory.SelectedIndex);
@@ -149,7 +162,11 @@ namespace EnchantedVale.Combat
                 damage *= HeroGrowth.CriticalPower;
                 AffinityMark.Show(effects, effects.criticalMark, enemy.transform.position + Vector3.up * 1.2f);
                 CameraShake.Kick(4f);
+                SoundPlayer.Play(Sfx.Critical);
             }
+            LastFight = Time.time;
+            // a magia já fez barulho ao estourar
+            if (Weapon != null) SoundPlayer.PlayAt(Weapon.Style == WeaponStyle.Hammer ? Sfx.HeavyHit : Sfx.Hit, enemy.transform.position);
             enemy.TakeHit(damage, push, kind);
             Special.Add(SpecialGauge.PerHit);
         }

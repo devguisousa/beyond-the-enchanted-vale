@@ -85,6 +85,7 @@ namespace EnchantedVale.Combat
                     if (Elapsed < windupSeconds) return;
                     Enter(State.Strike);
                     Slam();
+                    Cry();
                     break;
                 case State.Strike:
                     Show(14 + Mathf.Min(2, (int)(Elapsed * 12f)));

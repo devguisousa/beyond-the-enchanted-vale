@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using EnchantedVale.World;
 using UnityEngine;
 
@@ -64,6 +65,7 @@ namespace EnchantedVale.Combat
             shakeUntil = Time.time + 0.16f;
             if (left > 0) return;
             brokenDay = time.Clock.Day;
+            SoundPlayer.PlayAt(Sfx.RockBreak, place);
             hero.Growth.Gain(experience);
             image.enabled = solid.enabled = false;
             standing.Remove(this);

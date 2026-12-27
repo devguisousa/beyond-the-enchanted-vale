@@ -3,6 +3,7 @@ using EnchantedVale.Items;
 using EnchantedVale.Progress;
 using EnchantedVale.Relations;
 using EnchantedVale.Saving;
+using EnchantedVale.Sound;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -25,6 +26,7 @@ namespace EnchantedVale.Player
         int unlockFrame = -1;
         Vector2 drive;
         float driveUntil;
+        int foot;
 
         /// <summary>Falso durante conversas, e no quadro em que uma termina.</summary>
         public bool CanAct => !locked && !Busy && Time.frameCount > unlockFrame;
@@ -115,6 +117,14 @@ namespace EnchantedVale.Player
             if (Busy) input = Vector2.zero;
             // depois da física, a velocidade já desconta o que bateu em paredes
             view.Tick(body.linearVelocity, input, Time.deltaTime);
+            SoundSteps();
+        }
+
+        void SoundSteps()
+        {
+            if (view.Foot == foot) return;
+            foot = view.Foot;
+            if (view.Gait != Gait.Idle) MusicDirector.Step(transform.position, view.Gait == Gait.Run);
         }
 
         void FixedUpdate() =>

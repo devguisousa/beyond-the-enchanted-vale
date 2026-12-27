@@ -4,6 +4,7 @@ using EnchantedVale.Characters;
 using EnchantedVale.Core;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEngine;
@@ -46,6 +47,8 @@ namespace EnchantedVale.Combat
         public bool IsSafe => Time.time < safeUntil;
         /// <summary>O próximo golpe vale em dobro, depois de um bloqueio no momento certo.</summary>
         public bool CanCounter => Time.time < counterUntil;
+        /// <summary>Quando trocou golpes pela última vez.</summary>
+        public float LastFight { get; private set; } = -99f;
         public bool IsChilled => Time.time < chilledUntil;
         public ItemData Weapon => Held(ItemKind.Weapon);
         public ItemData Held(ItemKind kind) => !player.Inventory.Selected.IsEmpty && player.Inventory.Selected.Item.Kind == kind ? player.Inventory.Selected.Item : null;
@@ -71,6 +74,7 @@ namespace EnchantedVale.Combat
         void Celebrate()
         {
             Vitals.Restore();
+            SoundPlayer.Play(Sfx.LevelUp);
             Effect.Play(effects, effects.levelUp, transform.position, 19);
             player.Inventory.Warn($"Nível {player.Growth.Level}!\nVocê ganhou um ponto de talento.");
         }
@@ -124,6 +128,7 @@ namespace EnchantedVale.Combat
             var direction = player.MoveInput != Vector2.zero ? player.MoveInput.normalized : view.Facing.Direction;
             safeUntil = Mathf.Max(safeUntil, Time.time + DodgeSafeSeconds);
             player.Drive(direction * DodgeSpeed, DodgeSeconds);
+            SoundPlayer.Play(Sfx.Dodge);
             StartCoroutine(Trail());
             return true;
         }
@@ -171,6 +176,8 @@ namespace EnchantedVale.Combat
             }
             // o escudo só gasta quando segura a pancada; no momento certo, desvia
             if (result is GuardResult.Held or GuardResult.Broken) WearOut(player.Inventory.FindUsable(ItemKind.Shield), result == GuardResult.Broken ? 3 : 1);
+            LastFight = Time.time;
+            SoundPlayer.Play(result switch { GuardResult.Precise or GuardResult.Impact => Sfx.PerfectBlock, GuardResult.Held or GuardResult.Broken => Sfx.Block, _ => Sfx.HeroHurt });
             float taken = Guard.DamageAfter(result, damage);
             Vitals.Hurt(taken);
             if (result != GuardResult.None) Guarded?.Invoke(result);

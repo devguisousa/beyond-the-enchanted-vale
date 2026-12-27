@@ -83,6 +83,7 @@ namespace EnchantedVale.Combat
                     hit = false;
                     cloudStart = Time.time;
                     Enter(State.Burst);
+                    Cry();
                     break;
                 case State.Burst:
                     Show(15);

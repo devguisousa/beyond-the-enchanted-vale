@@ -1,5 +1,6 @@
 using System.Collections;
 using EnchantedVale.Items;
+using EnchantedVale.Sound;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -33,6 +34,8 @@ namespace EnchantedVale.Combat
             foreach (var (time, damage) in blows)
             {
                 while (Time.time - start < time) yield return null;
+                // o eclipse traz a própria explosão
+                if (pullUntil <= 0f) SoundPlayer.PlayAt(HeroMagic.ImpactSound(kind), transform.position);
                 caster.HitAround(transform.position, radius, damage, kind);
                 CameraShake.Kick(damage > 40f ? 7f : 3f);
             }

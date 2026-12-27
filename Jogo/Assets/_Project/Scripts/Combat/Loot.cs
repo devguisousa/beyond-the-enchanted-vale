@@ -1,5 +1,6 @@
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -42,6 +43,7 @@ namespace EnchantedVale.Combat
             if (hero.IsLocked || Vector2.Distance(hero.transform.position, to) > PickDistance || !hero.Inventory.Items.CanAdd(item, 1)) return;
             hero.Inventory.Items.Add(item, 1);
             hero.Inventory.Announce(item, 1);
+            SoundPlayer.Play(Sfx.Pick);
             Destroy(gameObject);
         }
     }
