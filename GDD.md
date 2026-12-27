@@ -99,6 +99,12 @@ Só personagens adultos elegíveis podem ter romance.
 - Da casa até o portão do vilarejo, ao norte, com clareira de pedras antigas, encruzilhada e estrada do lago ao sul, fechada.
 - Textos das placas e da pedra em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/`.
 
+### Vilarejo
+- Depois do portão: praça com poço, 17 construções, plantações, lago e moinho. Alegre no começo.
+- Moradores na rua: Garrick, Cecília, Dalva, Thorne, Bento, Eleanor e Ambrose, com as falas aprovadas.
+- Pistas discretas: portas bem trancadas, nomes raspados no poço, nome do lugar coberto na placa, balanço sem uso, vestido pequeno no varal, aviso para fechar as janelas depois das oito.
+- Podem entrar novos moradores, desde que sigam o enredo.
+
 ### Morgana
 - Encontro na estrada desde o começo. Amizade, segredos e magia se abrem no capítulo 4.
 - Aparência e primeira conversa aprovadas. Texto em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/MorganaFirstMeeting.asset`.
@@ -115,9 +121,6 @@ Só personagens adultos elegíveis podem ter romance.
 - Visual da protagonista: cabelo ruivo comprido, casaco vinho e cachecol verde-azulado.
 - Falas da Lina e textos da foto do pai e dos desenhos.
 - Interior da casa na mesma cena do vale, em uma área separada. Regiões grandes continuam previstas em cenas próprias.
-- Vilarejo: disposição, 17 construções de formatos variados, visual e falas de Garrick, Cecília, Dalva, Thorne, Bento, Eleanor e Ambrose, e textos das portas, placas e objetos.
-- Pistas discretas no vilarejo alegre: portas bem trancadas, nomes raspados no poço, nome do lugar coberto na placa, balanço sem uso, vestido pequeno no varal, aviso para fechar as janelas depois das oito.
-- Vilarejo na mesma cena do vale, em uma área separada.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto

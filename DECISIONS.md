@@ -36,3 +36,5 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 030 | 2026-12-27 | Captura | A vítima do capítulo 7 é sempre a irmã | As escolhas mudam como acontece, quem ajuda no resgate e em que estado ela volta. Completa a 008. |
 | 031 | 2026-12-27 | Finais | As cinco habilidades decidem o destino de Borius. As escolhas e relações decidem o destino das pessoas e do vilarejo | Completa a 007. |
 | 032 | 2026-12-27 | Morgana | O encontro na estrada continua no começo. A amizade, os segredos e a magia dela se abrem no capítulo 4 | Mantém a 019. |
+| 033 | 2026-12-27 | Vilarejo | Aprovado, com 17 construções, sete moradores, textos e pistas | Nome do vilarejo continua em aberto. |
+| 034 | 2026-12-27 | Moradores | Novos moradores podem ser adicionados para preencher o vilarejo, desde que sigam o enredo e o que já foi aprovado | Usar primeiro os da lista do GDD. Falas novas são mostradas na página da etapa. |
