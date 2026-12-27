@@ -115,9 +115,24 @@ Só personagens adultos elegíveis podem ter romance.
 - Quem são os pais do Caio e da Nyra?
 - Quem são a mãe do Rowan e do Tomás e o pai da Wren, da Clara e do Miguel?
 - Detalhes do ritual e dos fragmentos.
-- Conceito dos cinco chefes.
+- História e poderes dos cinco chefes. Nomes e traços iniciais estão em `ROTEIRO.md`.
 - Quantidade de regiões principais.
 - Quantos jogos salvos ao mesmo tempo. Hoje é um.
+
+### Roteiro geral e decisões aprovadas
+O roteiro geral enviado pelo diretor está em `ROTEIRO.md`, sem alterações de conteúdo. É a base para o trabalho futuro. Onde ele difere das decisões aprovadas, nada muda até o diretor decidir:
+
+| Tema | Decisão aprovada | Roteiro geral |
+|---|---|---|
+| Despertar do demônio | Há décadas, por Ambrose, Maelis e Edith, ao abrir um baú (004) | No capítulo 2, por adolescentes que encontram um livro |
+| Passado do vilarejo | O pai cresceu sob a ameaça | A tristeza vem da influência de Borius, mas ele só desperta no capítulo 2. O próprio roteiro precisa explicar isso |
+| Objetivo do demônio | Exigir crianças, absorver almas e abrir os portões do inferno | Vingança, domínio do mundo e extermínio. Não cita as crianças |
+| Maldição e morte do pai | Regras definidas | Não cita |
+| Captura | O demônio rapta a irmã (008) | A vítima depende das escolhas |
+| Finais | Dependem das cinco habilidades (007) | Dependem de escolhas, relações e alianças |
+| Entrada da Morgana | Já aparece na estrada no primeiro dia (019) | Capítulo 4 |
+
+O roteiro também preenche lacunas: o nome do demônio (Borius), a civilização antiga (Elfos Superiores) e os cinco chefes (Metrius, Fellen, Dhormyn, Fyxes e Aluzius).
 
 ## 4. Sistemas implementados
 - Movimento do herói: 8 direções, andar, correr e colisão.

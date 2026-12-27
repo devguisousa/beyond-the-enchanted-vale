@@ -35,6 +35,7 @@ O menu **Enchanted Vale** reconstrói o mapa e gera o jogo para Linux. Reconstru
 | Arquivo | Conteúdo |
 |---|---|
 | [GDD.md](GDD.md) | Design do jogo: decisões aprovadas, propostas e questões em aberto. **Contém spoilers.** |
+| [ROTEIRO.md](ROTEIRO.md) | Roteiro geral da história, base para o trabalho futuro |
 | [DECISIONS.md](DECISIONS.md) | Histórico das decisões aprovadas |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Organização do código e da cena |
 | [CHANGELOG.md](CHANGELOG.md) | O que mudou em cada etapa |
