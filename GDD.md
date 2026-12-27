@@ -7,8 +7,8 @@ Histórico e motivos das decisões: `DECISIONS.md`.
 ## 1. Decisões aprovadas
 
 ### Família
-- **Protagonista:** adulto, com nome e aparência escolhidos pelo jogador.
-- **Irmã:** criança, com personalidade e eventos próprios. Em certo momento é raptada pelo demônio, e salvá-la é missão do protagonista.
+- **Protagonista:** adulto. O jogador escolhe o nome e se é homem ou mulher. Os textos se adaptam.
+- **Irmã:** criança, curiosa, falante, valente e teimosa. Quer explorar e, se não for levada, vai sozinha. Em certo momento é raptada pelo demônio, e salvá-la é missão do protagonista.
 - **Pai:** nasceu no vilarejo, cresceu sob a ameaça e foi embora sem contar a verdade à família. Morreu pela maldição, no que pareceu uma causa comum.
 - **Mãe:** apenas mencionada. Seu destino não pode ser definido sem aprovação.
 
@@ -101,6 +101,10 @@ Só personagens adultos elegíveis podem ter romance.
 - Usar raridade ou qualidade nos equipamentos, não as duas.
 - Repositório privado `beyond-the-enchanted-vale`.
 
+- Nome da irmã: Lina. Visual: tranças ruivas, casaco mostarda e cachecol azul.
+- Visual da protagonista: cabelo ruivo comprido, casaco vinho e cachecol verde-azulado.
+- Falas da Lina e textos da foto do pai e dos desenhos.
+- Interior da casa na mesma cena do vale, em uma área separada. Regiões grandes continuam previstas em cenas próprias.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -114,7 +118,6 @@ Só personagens adultos elegíveis podem ter romance.
 - Conceito dos cinco chefes.
 - Quantidade de regiões principais.
 - Quantos jogos salvos ao mesmo tempo. Hoje é um.
-- Nome e aparência da irmã.
 
 ## 4. Sistemas implementados
 - Movimento do herói: 8 direções, andar, correr e colisão.
@@ -125,6 +128,8 @@ Só personagens adultos elegíveis podem ter romance.
 - Menu inicial, pausa e configurações. O jogador escolhe o nome do protagonista, com até 12 letras.
 - Salvamento ao dormir, com um único jogo salvo.
 - Animações de plantar e regar, opcionais.
+- Interior da casa, com cama para dormir, objetos para examinar e a irmã, que passeia e conversa.
+- Escolha entre protagonista homem e mulher, com todas as animações.
 - NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
 - Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
 - Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
@@ -132,4 +137,4 @@ Só personagens adultos elegíveis podem ter romance.
 - Árvores e casa ficam transparentes quando o herói passa atrás.
 
 ## 5. Sistemas não implementados
-Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e escolha de aparência.
+Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.

@@ -20,7 +20,7 @@ Em pré-produção. O estilo visual está definido, e a primeira cena roda na Un
 |---|---|
 | WASD ou setas | Andar |
 | Shift | Correr |
-| E | Agir: conversar, ler, plantar, regar, colher, dormir |
+| E | Agir: conversar, ler, plantar, regar, colher, entrar, dormir |
 | 1 a 8 ou roda do mouse | Escolher o item na mão |
 | Tab ou I | Inventário |
 | Esc | Pausa e configurações |

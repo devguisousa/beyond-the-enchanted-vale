@@ -18,7 +18,7 @@ São referências de linguagem visual. Não copiar personagens, cenários nem el
 | Tile e Pixels Per Unit | 32 px, PPU 32 **(proposta)** |
 | Adulto | 48 px de altura. Os sprites do PixelLab medem 49 a 50 px com o contorno |
 | Proporção do adulto | cerca de 3 cabeças |
-| Criança | 36 px **(proposta)** |
+| Criança | 36 a 39 px **(proposta)** |
 | Quadro de personagem na folha | 80×80 px, pés na linha 65, centro na coluna 40 **(proposta)** |
 | Casa pequena | cerca de 220×210 px, porta com altura maior que a de um adulto |
 
@@ -72,4 +72,5 @@ Ainda não definidos.
 - Aprovados: herói, Morgana, casa, árvores, objetos e chão em `Arte/pixellab/png/`.
 - Aprovados, feitos por código em `Arte/pixellab/pecas.py`: portão, placa, pedras antigas, arbustos e pedras.
 - Aprovados: canteiros, plantas e ícones, em `Arte/pixellab/horta.py`.
-- Aguardando aprovação: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.
+- Aprovados: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.
+- Aguardando aprovação: protagonista mulher (`heroina.py`), Lina (`lina.py`) e interior da casa (`interior.py`). A Lina mede 39 px com o contorno.
