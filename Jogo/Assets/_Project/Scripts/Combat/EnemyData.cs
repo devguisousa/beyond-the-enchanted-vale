@@ -10,6 +10,8 @@ namespace EnchantedVale.Combat
     {
         [Serializable] public struct Drop { public ItemData item; [Range(0f, 1f)] public float chance; }
 
+        [Serializable] public struct Affinity { public DamageKind kind; [Tooltip("Acima de 1, fraqueza; abaixo, resistência.")] public float factor; }
+
         public const float NightPower = 1.35f;
 
         [SerializeField] string displayName;
@@ -25,6 +27,7 @@ namespace EnchantedVale.Combat
         [SerializeField] float radius = 0.35f;
         [Tooltip("Recuo ao apanhar: menor para as criaturas pesadas.")]
         [SerializeField] float recoil = 5f;
+        [SerializeField] Affinity[] affinities;
         [SerializeField] Drop[] drops;
 
         public string DisplayName => displayName;
@@ -37,5 +40,12 @@ namespace EnchantedVale.Combat
         public float Radius => radius;
         public float Recoil => recoil;
         public Drop[] Drops => drops;
+
+        /// <summary>Quanto do dano passa. Sem nada marcado, passa inteiro.</summary>
+        public float FactorFor(DamageKind kind)
+        {
+            foreach (var a in affinities ?? Array.Empty<Affinity>()) if (a.kind == kind) return a.factor;
+            return 1f;
+        }
     }
 }

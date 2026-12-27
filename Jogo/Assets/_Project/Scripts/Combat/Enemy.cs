@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.World;
 using UnityEngine;
@@ -8,13 +9,18 @@ namespace EnchantedVale.Combat
     public enum Presence { Always, Day, Night }
 
     /// <summary>
-    /// O que toda criatura tem: vida, dano, recuo, tontura, morte, itens e retorno no dia seguinte.
+    /// O que toda criatura tem: vida, dano, recuo, tontura, morte, itens, fraquezas e retorno.
+    /// Volta quando o herói sai da gruta, um tempo depois de morta ou no dia seguinte.
     /// O jeito de cada uma fica nas classes que herdam daqui.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer))]
     public abstract class Enemy : MonoBehaviour
     {
         const float DeathFps = 9f, BarSeconds = 3f, WakeUpDistance = 16f;
+        const int PainFrames = 4;
+        const float PainSeconds = 0.26f, PushSeconds = 0.14f, MarkEvery = 0.6f;
+        /// <summary>Morta, volta depois deste tempo, desde que o herói não esteja por perto para ver.</summary>
+        public const float ReturnSeconds = 90f, ReturnDistance = 12f;
         static readonly List<Enemy> alive = new();
         public static IReadOnlyList<Enemy> Alive => alive;
 
@@ -28,14 +34,16 @@ namespace EnchantedVale.Combat
         [SerializeField] protected EffectLibrary effects;
         [Tooltip("Quando aparece. À noite há menos criaturas, porém mais fortes.")]
         [SerializeField] Presence presence;
+        [Tooltip("A gruta onde vive. Quando o herói sai dela, a criatura se refaz.")]
+        [SerializeField] Rect area;
 
         protected Rigidbody2D Body { get; private set; }
         protected HeroCombat Target { get; private set; }
         protected Vector2 Home { get; private set; }
         SpriteRenderer image;
         Collider2D solid;
-        float health, stunnedUntil, recoilUntil, tintUntil, barUntil, deathStart = -1f;
-        bool present;
+        float health, stunnedUntil, recoilUntil, pushUntil, tintUntil, barUntil, painStart = -1f, nextMark, deathStart = -1f;
+        bool present, heroWasHere;
 
         public float Radius => data.Radius;
         public float Health => health;
@@ -80,7 +88,8 @@ namespace EnchantedVale.Combat
             transform.position = Home;
             Body.position = Home;
             Body.linearVelocity = Vector2.zero;
-            stunnedUntil = barUntil = 0f;
+            stunnedUntil = barUntil = recoilUntil = 0f;
+            painStart = -1f;
             SetPresent(BelongsNow);
             OnRevived();
         }
@@ -97,8 +106,21 @@ namespace EnchantedVale.Combat
             else if (!here) alive.Remove(this);
         }
 
+        /// <summary>Refaz a criatura quando o herói deixa a gruta, ou longe dos olhos dele algum tempo depois.</summary>
+        void ReturnWhenUnseen()
+        {
+            bool heroHere = area.Contains((Vector2)hero.transform.position);
+            bool left = heroWasHere && !heroHere;
+            heroWasHere = heroHere;
+            if (left || IsDead && Time.time - deathStart > ReturnSeconds && Vector2.Distance(hero.transform.position, Home) > ReturnDistance) Revive();
+        }
+
+        bool InPain => painStart >= 0f && Time.time - painStart < PainSeconds;
+        void ShowPain() => Show(frames.Length - PainFrames + (int)((Time.time - painStart) / PainSeconds * PainFrames));
+
         void Update()
         {
+            ReturnWhenUnseen();
             ShowBar();
             image.color = Time.time < tintUntil ? new Color(1f, 0.5f, 0.45f) : IsStunned ? new Color(0.78f, 0.8f, 1f) : Color.white;
             if (IsDead)
@@ -117,14 +139,21 @@ namespace EnchantedVale.Combat
                 Body.linearVelocity = Vector2.zero;
                 return;
             }
-            if (Time.time < recoilUntil) return;
+            if (Time.time < recoilUntil)
+            {
+                if (InPain) ShowPain();
+                if (Time.time > pushUntil) Body.linearVelocity = Vector2.zero;
+                return;
+            }
             if (IsStunned)
             {
                 Body.linearVelocity = Vector2.zero;
-                Show(HurtFrame);
+                if (InPain) ShowPain();
+                else Show(HurtFrame);
                 return;
             }
             Think();
+            if (InPain && ShowsPain) ShowPain();
         }
 
         // ---------------------------------------------------------------- para as criaturas
@@ -139,6 +168,8 @@ namespace EnchantedVale.Combat
         protected virtual void OnHurt() { }
         /// <summary>Se um golpe comum a interrompe e empurra.</summary>
         protected virtual bool FlinchesWhenHit => true;
+        /// <summary>Se a dor aparece no corpo agora. No meio de um ataque, o aviso do golpe vem primeiro.</summary>
+        protected virtual bool ShowsPain => true;
 
         protected void SetVisible(bool visible) => image.enabled = shadow.enabled = visible && present;
 
@@ -153,7 +184,7 @@ namespace EnchantedVale.Combat
         {
             if (!CanBeHit) return;
             Body.linearVelocity = velocity * (FlinchesWhenHit ? 1f : 0.5f);
-            recoilUntil = Time.time + 0.06f;
+            recoilUntil = pushUntil = Time.time + 0.06f;
         }
 
         /// <summary>Acerta o herói se ele estiver perto o bastante.</summary>
@@ -171,19 +202,26 @@ namespace EnchantedVale.Combat
             return true;
         }
 
-        public void TakeHit(float damage, Vector2 push)
+        public void TakeHit(float damage, Vector2 push, DamageKind kind = DamageKind.Physical)
         {
             if (!CanBeHit) return;
-            health -= damage;
-            tintUntil = Time.time + 0.12f;
+            float factor = data.FactorFor(kind);
+            health -= damage * factor;
+            if (factor != 1f && Time.time > nextMark)
+            {
+                nextMark = Time.time + MarkEvery;
+                AffinityMark.Show(effects, kind, factor > 1f, bar.transform.position + Vector3.up * 0.3f);
+            }
+            painStart = Time.time;
             barUntil = Time.time + BarSeconds;
             if (FlinchesWhenHit)
             {
-                recoilUntil = Time.time + 0.14f;
+                recoilUntil = Time.time + PainSeconds;
+                pushUntil = Time.time + PushSeconds;
                 Body.linearVelocity = push * data.Recoil;
-                Show(HurtFrame);
                 OnInterrupted();
             }
+            else if (!ShowsPain) tintUntil = Time.time + 0.12f;
             OnHurt();
             if (health <= 0f) Die();
         }

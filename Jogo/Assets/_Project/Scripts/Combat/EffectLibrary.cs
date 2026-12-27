@@ -1,4 +1,5 @@
 using System;
+using EnchantedVale.Items;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -15,28 +16,53 @@ namespace EnchantedVale.Combat
         public float Seconds => frames.Length / fps;
     }
 
+    /// <summary>As magias de um elemento: mesmo desenho, outras cores.</summary>
+    [Serializable]
+    public sealed class MagicClips
+    {
+        public EffectClip bolt, orb, trail, impact, circle;
+        [Tooltip("Juntando energia: uma vez, no chão e no cristal.")] public EffectClip gatherGround, gatherCrystal;
+        [Tooltip("Carregado: repete até soltar.")] public EffectClip readyGround, readyCrystal;
+        public EffectClip hit;
+    }
+
     /// <summary>Todos os efeitos de golpe e magia, feitos na oficina de efeitos do PixelLab.</summary>
     [CreateAssetMenu(menuName = "Enchanted Vale/Effect Library")]
     public sealed class EffectLibrary : ScriptableObject
     {
-        [Header("Espada: uma parte igual para cada uma das cinco vistas")]
+        [Header("Armas de mão: uma parte igual para cada uma das cinco vistas")]
         public EffectClip slash;
         public EffectClip backSlash;
         public EffectClip finisher;
+        public EffectClip dagger;
+        public EffectClip thrust;
+        public EffectClip sweep;
+        public EffectClip smash;
+        public EffectClip shot;
+        [Header("Especial da espada: preparo, giro e queda")]
+        public EffectClip gather;
         public EffectClip swordSpecial;
+        public EffectClip fall;
+        [Header("Projéteis: um quadro para cada um dos dezesseis ângulos")]
+        public EffectClip arrow;
+        public EffectClip quarrel;
+        public EffectClip knife;
         [Header("Magia")]
-        public EffectClip bolt;
-        public EffectClip orb;
-        public EffectClip trail;
-        public EffectClip impact;
-        public EffectClip aura;
-        public EffectClip runeCircle;
+        public MagicClips arcane;
+        public MagicClips ember;
+        public MagicClips tide;
         public EffectClip eclipse;
         [Header("Acertos")]
         public EffectClip hit;
         public EffectClip claw;
         public EffectClip tremor;
+        [Header("Avisos sobre a criatura, na ordem de DamageKind")]
+        public Sprite[] weakMarks;
+        public Sprite[] resistMarks;
 
         public Material material;
+
+        public MagicClips MagicOf(DamageKind kind) => kind switch { DamageKind.Fire => ember, DamageKind.Water => tide, _ => arcane };
+        public EffectClip HitOf(DamageKind kind) => kind == DamageKind.Physical ? hit : MagicOf(kind).hit;
     }
 }

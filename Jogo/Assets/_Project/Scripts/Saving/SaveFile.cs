@@ -39,14 +39,20 @@ namespace EnchantedVale.Saving
         /// <summary>Nulo se não há jogo salvo. Se o arquivo estiver danificado, tenta a cópia anterior.</summary>
         public static SaveData Read() => TryRead(FilePath) ?? TryRead(BackupPath);
 
+        static readonly (int version, string[] items)[] GearByVersion =
+        {
+            (5, new[] { "old_sword", "wooden_shield", "old_staff" }),
+            (6, new[] { "twin_daggers", "hunting_spear", "war_hammer", "yew_bow", "iron_crossbow", "throwing_knives", "ember_grimoire", "tide_grimoire" }),
+        };
+
         static SaveData Upgrade(SaveData data)
         {
             // a contagem das relações mudou nas versões 2 e 3
             for (int i = 0; i < data.relations.Length; i++)
                 data.relations[i].points = Relationships.UpgradeTrust(data.relations[i].points, data.version);
-            // as versões 4 e 5 trouxeram o combate e a magia: quem já jogava recebe o que falta
-            if (data.version < 5)
-                foreach (var id in new[] { "old_sword", "wooden_shield", "old_staff" }.Where(id => data.inventory.All(s => s.item != id)))
+            // as versões 4 a 6 trouxeram o combate, a magia e as outras armas: quem já jogava recebe o que falta
+            foreach (var (version, items) in GearByVersion)
+                foreach (var id in items.Where(id => data.version < version && data.inventory.All(s => s.item != id)))
                 {
                     int free = Array.FindIndex(data.inventory, s => string.IsNullOrEmpty(s.item));
                     if (free >= 0) data.inventory[free] = new SaveData.Slot { item = id, count = 1 };

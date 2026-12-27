@@ -28,6 +28,7 @@ namespace EnchantedVale.Combat
         protected override int DeathFrames => 5;
         // só um bom bloqueio interrompe quem é grande; pancada, não
         protected override bool FlinchesWhenHit => false;
+        protected override bool ShowsPain => state is not (State.Windup or State.Strike);
         float Elapsed => Time.time - since;
 
         protected override void OnRevived() => Enter(disguised ? State.Disguised : State.Idle);

@@ -1,4 +1,5 @@
 using System.Collections;
+using EnchantedVale.Items;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -10,16 +11,18 @@ namespace EnchantedVale.Combat
 
         HeroCombat caster;
         float radius, pullUntil;
+        DamageKind kind;
 
         /// <param name="pulls">Arrasta as criaturas para o centro até o primeiro golpe.</param>
         /// <param name="blows">Quando cada golpe acontece, em segundos, e o dano.</param>
-        public static void Play(HeroCombat caster, EffectLibrary library, EffectClip clip, Vector2 point, float radius, bool pulls, params (float time, float damage)[] blows)
+        public static void Play(HeroCombat caster, EffectLibrary library, EffectClip clip, Vector2 point, float radius, DamageKind kind, bool pulls, params (float time, float damage)[] blows)
         {
             Effect.Play(library, clip, point, 19);
             var spell = new GameObject("Area Spell").AddComponent<AreaSpell>();
             spell.transform.position = point;
             spell.caster = caster;
             spell.radius = radius;
+            spell.kind = kind;
             spell.pullUntil = pulls ? Time.time + blows[0].time : 0f;
             spell.StartCoroutine(spell.Run(blows));
         }
@@ -30,7 +33,7 @@ namespace EnchantedVale.Combat
             foreach (var (time, damage) in blows)
             {
                 while (Time.time - start < time) yield return null;
-                caster.HitAround(transform.position, radius, damage);
+                caster.HitAround(transform.position, radius, damage, kind);
                 CameraShake.Kick(damage > 40f ? 7f : 3f);
             }
             Destroy(gameObject);

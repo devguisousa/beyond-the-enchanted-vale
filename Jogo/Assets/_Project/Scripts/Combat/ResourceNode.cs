@@ -57,9 +57,9 @@ namespace EnchantedVale.Combat
             if (!standing.Contains(this)) standing.Add(this);
         }
 
-        public void Strike()
+        public void Strike(int force = 1)
         {
-            left--;
+            left -= force;
             shakeUntil = Time.time + 0.16f;
             if (left > 0) return;
             brokenDay = time.Clock.Day;

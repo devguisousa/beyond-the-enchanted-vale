@@ -19,6 +19,8 @@ namespace EnchantedVale.Items
         [Tooltip("Vida recuperada ao comer. Zero: não é comida.")]
         [SerializeField, Min(0)] int healing;
         [Header("Só para armas")]
+        [SerializeField] WeaponStyle style;
+        [SerializeField] DamageKind element;
         [SerializeField] float damage;
         [Tooltip("Alcance do golpe, em tiles.")]
         [SerializeField] float reach;
@@ -33,6 +35,8 @@ namespace EnchantedVale.Items
         public int MaxStack => maxStack;
         public int SellPrice => sellPrice;
         public int Healing => healing;
+        public WeaponStyle Style => style;
+        public DamageKind Element => element;
         public float Damage => damage;
         public float Reach => reach;
         public float EnergyCost => energyCost;
