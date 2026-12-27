@@ -16,6 +16,7 @@ using EnchantedVale.Player;
 using EnchantedVale.Relations;
 using EnchantedVale.Saving;
 using EnchantedVale.Shop;
+using EnchantedVale.Sound;
 using EnchantedVale.Settings;
 using EnchantedVale.UI;
 using EnchantedVale.World;
@@ -440,6 +441,37 @@ namespace EnchantedVale.Tests
                     Assert.IsFalse(troll.IsDead, "sair da gruta traz as criaturas de volta");
                 }
             }
+        }
+
+        [UnityTest]
+        public IEnumerator MusicaSegueLugarHoraECombate()
+        {
+            var director = UnityEngine.Object.FindFirstObjectByType<MusicDirector>();
+            yield return SetHour(10f);
+            yield return PlaceInVillage(42f, 38.6f);
+            yield return null;
+            Assert.AreEqual("vila", director.NowPlaying);
+            yield return SetHour(22f);
+            yield return null;
+            Assert.AreEqual("noite", director.NowPlaying);
+            yield return SetHour(10f);
+            yield return EnterCave();
+            yield return null;
+            Assert.AreEqual("caverna", director.NowPlaying);
+            HoldItem("old_sword");
+            var slime = Enemy.Alive.First(e => e is Slime);
+            yield return Approach(slime, 0.9f);
+            yield return Tap(Key.J);
+            yield return new WaitForSeconds(0.6f);
+            Assert.AreEqual("combate", director.NowPlaying);
+        }
+
+        [Test]
+        public void TodoEfeitoTemArquivo()
+        {
+            var library = Resources.FindObjectsOfTypeAll<SoundLibrary>().First();
+            foreach (Sfx id in Enum.GetValues(typeof(Sfx)))
+                if (id != Sfx.None) Assert.IsNotEmpty(library.Of(id), id.ToString());
         }
 
         [UnityTest]
