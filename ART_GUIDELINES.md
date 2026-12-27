@@ -74,7 +74,9 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 - Textos em Pixelify Sans. Números em Jersey 10, porque na primeira o 2 parece 8.
 
 ## Monstros
-Ainda não definidos.
+- Referências do diretor: `jogo referencias/monstros` e `jogo referencias/Boss`, fora do repositório. Orientam clima e tipo de criatura, sem copiar o desenho.
+- Feitos, aguardando aprovação: slime e fungo vivo (`combate.py`).
+- Todo golpe tem um aviso visível antes, como encolher ou inchar.
 
 ## Produção com o PixelLab
 1. Personagem novo: `create_character_pro_flash`, 52×52, `low top-down`, com o herói (sul) como imagem de estilo e **sem** copiar a paleta dele. Custa 6 gerações.

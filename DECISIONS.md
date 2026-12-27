@@ -51,3 +51,5 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 045 | 2026-12-27 | Moradores | Mais moradores, sempre respeitando os parentescos | Entram Naevra, da lista, e cinco parentes que faltavam. Os nomes e papéis dos cinco são proposta. |
 | 046 | 2026-12-27 | Árvores e casas | Ficam transparentes quando o herói passa atrás | O recorte em volta do herói foi testado e descartado. |
 | 047 | 2026-12-27 | Ordem de produção | Construir o resto do jogo primeiro e aprimorar o design só no final | Etapas 14 a 16 encerradas. Durante a construção, corrigir só o que atrapalha jogar. Ordem proposta em `ROADMAP.md`. |
+| 048 | 2026-12-27 | Combate | Começar o combate agora, seguindo as seções 14 a 16 do briefing: movimento livre, sem classes, escudo com três formas de bloqueio e esquiva que gasta energia | Entra antes das missões. Os valores são proposta. |
+| 049 | 2026-12-27 | Monstros | As imagens em `jogo referencias` orientam o visual de monstros e chefes, e outros podem ser criados | Servem de clima e tipo de criatura, sem copiar o desenho. |

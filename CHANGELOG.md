@@ -4,6 +4,10 @@
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.
+- Combate: espada, escudo com três bloqueios, esquiva, vida, energia e desmaio.
+- Gruta depois da ponte, com slimes, fungos vivos, itens caídos e um baú.
+- Comer colheita recupera vida.
+- Correção das mãos duplicadas ao tricotar e mexer a tigela, do coque da Maelis e do aviso E sobre o protagonista.
 - Quatro crianças no vilarejo, do tamanho da Lina, e seis moradores novos que completam as famílias.
 - Relações com dez corações: conversa, companhia, presentes com gosto próprio, retribuição e página de pessoas.
 - Correção dos tracinhos que corriam pelas árvores, pela casa e pelo rio quando a câmera andava.

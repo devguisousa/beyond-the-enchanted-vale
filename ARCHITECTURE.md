@@ -100,6 +100,17 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Ruas, casas, horários e falas ficam em `ValleyRoadBuilder.Residents.cs`. O teste `TrajetosDosMoradoresEstaoLivres` acusa qualquer trajeto que passe por algo sólido.
 - `DialogueData.timed` guarda falas por horário.
 
+## Combate
+```
+HeroCombat -> Vitals e Guard (regras) -> Enemy.TakeHit
+Enemy (vida, recuo, morte, itens) -> Slime, LivingFungus (comportamento) -> HeroCombat.TakeHit
+```
+- Criatura nova: desenhar a folha em `combate.py`, herdar de `Enemy`, criar o `EnemyData` em `ValleyRoadBuilder.Cave.cs` e posicionar em `caverna.py`.
+- `EnemyData` guarda só os números da espécie. O estado de cada criatura fica em `Enemy`.
+- Golpe e guarda são as linhas 10 a 14 da folha de ações do herói. Vale para todas as aparências.
+- `PlayerController.Busy` impede andar e agir sem parar o relógio. `Lock` para tudo.
+- `DayLighting` troca a luz do dia pela da gruta quando o herói está nela.
+
 ## Imagens alinhadas aos pixels
 - `ArtImporter` põe o pivô de toda imagem em um pixel inteiro, e os objetos ficam em posições inteiras. Em meio pixel, a placa de vídeo troca de coluna conforme a câmera anda, e tracinhos correm pelo desenho. O teste `CenarioFicaAlinhadoAosPixels` acusa.
 

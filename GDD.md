@@ -155,6 +155,14 @@ Só personagens adultos elegíveis podem ter romance.
 - Interior da estalagem e da biblioteca, com o Jonas, o almoço de Garrick, Thorne e Davi, e a Eleanor trabalhando com a Wren por perto.
 - Falas e respostas a presentes dos moradores novos, e respostas a presentes de todos, em `Falas.txt`.
 - Falas de amigo e de próximo para os 18 moradores, em `Falas.txt`.
+- Combate: vida 100 e energia 100. A energia volta depois de 0,6 s sem gastar.
+- Espada velha: dano 12, gasta 11 de energia. Ataca para onde o mouse aponta.
+- Escudo: segurar reduz 75% do dano e gasta energia. Erguer até 0,2 s antes do golpe anula o dano, abre o inimigo e faz o próximo golpe valer o dobro. Contra golpe forte, desequilibra por mais tempo.
+- Esquiva: 22 de energia, com um instante sem levar dano.
+- Comer colheita ou cogumelo recupera vida.
+- Sem vida, o protagonista desmaia e acorda em casa no dia seguinte. Só perde o dia.
+- Gruta depois da ponte: slimes, que caçam aos pulos, e fungos vivos, que fingem ser cogumelos e defendem o canto deles. À noite há menos, mais fortes e com mais itens. Um baú com 40 moedas e 5 cogumelos.
+- Jogos antigos recebem a espada e o escudo ao carregar.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -189,6 +197,7 @@ Só personagens adultos elegíveis podem ter romance.
 - Loja da Cecília, das 7h30 às 17h, com moedas salvas no jogo.
 - Dez corações por pessoa, salvos no jogo, com conversa, companhia, presentes, retribuição e página de pessoas na mochila.
 - Reação, distância e falas próprias conforme os corações.
+- Combate com espada, escudo e esquiva, vida e energia, em uma gruta com duas criaturas, itens caídos e um baú.
 - Clique na barra rápida para escolher o item, além dos números e da roda do mouse.
 - Loja com prateleira, cartão do produto, quantidade e cesta. Mochila com cartão do item.
 - Gestos de trabalho, reações e balões de emoção dos moradores.
@@ -196,4 +205,4 @@ Só personagens adultos elegíveis podem ter romance.
 - Interior da estalagem e da biblioteca, com horário de funcionamento.
 
 ## 5. Sistemas não implementados
-Todos os demais, entre eles: escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.
+Todos os demais, entre eles: escolhas de diálogo, troca de regiões, especiais e outras armas, durabilidade, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.

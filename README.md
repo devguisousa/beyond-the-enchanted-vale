@@ -22,6 +22,10 @@ Em pré-produção. O estilo visual está definido, e a primeira cena roda na Un
 | Shift | Correr |
 | E | Agir: conversar, ler, plantar, regar, colher, entrar, dormir |
 | 1 a 8, roda do mouse ou clique na barra | Escolher o item na mão |
+| Clique esquerdo ou J | Golpear, com a espada na mão |
+| Clique direito ou K | Defender, com o escudo na mochila |
+| Espaço | Esquivar |
+| F | Comer o item da mão |
 | G | Dar o item da mão de presente |
 | Tab ou I | Mochila e página de pessoas |
 | Esc | Pausa e configurações |
