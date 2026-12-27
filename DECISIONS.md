@@ -50,3 +50,4 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 044 | 2026-12-27 | Movimento | O herói anda e corre mais rápido | Andar de 1,8 para 2,7 e correr de 3,8 para 5 tiles por segundo. |
 | 045 | 2026-12-27 | Moradores | Mais moradores, sempre respeitando os parentescos | Entram Naevra, da lista, e cinco parentes que faltavam. Os nomes e papéis dos cinco são proposta. |
 | 046 | 2026-12-27 | Árvores e casas | Ficam transparentes quando o herói passa atrás | O recorte em volta do herói foi testado e descartado. |
+| 047 | 2026-12-27 | Ordem de produção | Construir o resto do jogo primeiro e aprimorar o design só no final | Etapas 14 a 16 encerradas. Durante a construção, corrigir só o que atrapalha jogar. Ordem proposta em `ROADMAP.md`. |
