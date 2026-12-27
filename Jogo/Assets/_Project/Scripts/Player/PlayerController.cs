@@ -30,6 +30,7 @@ namespace EnchantedVale.Player
         public HeroActions Actions { get; private set; }
         public StoryFlags Story { get; } = new();
         public string HeroName { get; set; } = GameSession.DefaultName;
+        public HeroAppearance Appearance { get; private set; }
 
         void Awake()
         {
@@ -66,8 +67,17 @@ namespace EnchantedVale.Player
             unlockFrame = Time.frameCount;
         }
 
-        public void Teleport(Vector2 position)
+        public void SetAppearance(HeroAppearance appearance)
         {
+            Appearance = appearance;
+            view.SetSpriteSet(appearance.SpriteSet);
+            Actions.SetFrames(appearance.ActionFrames);
+        }
+
+        /// <param name="look">Para onde olhar ao chegar; zero mantém a direção.</param>
+        public void Teleport(Vector2 position, Vector2 look = default)
+        {
+            view.Tick(Vector2.zero, look, 0f);
             transform.position = position;
             body.position = position;
             body.linearVelocity = Vector2.zero;

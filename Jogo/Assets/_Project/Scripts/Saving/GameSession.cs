@@ -11,8 +11,11 @@ namespace EnchantedVale.Saving
         public static SaveData Loaded { get; private set; }
         public static string HeroName { get; private set; } = DefaultName;
 
-        public static void StartNew(string heroName)
+        public static string AppearanceId { get; private set; }
+
+        public static void StartNew(string heroName, string appearanceId = null)
         {
+            AppearanceId = appearanceId;
             Loaded = null;
             HeroName = CleanName(heroName);
         }
@@ -20,6 +23,7 @@ namespace EnchantedVale.Saving
         public static void Continue(SaveData data)
         {
             Loaded = data;
+            AppearanceId = data.appearance;
             HeroName = CleanName(data.heroName);
         }
 
@@ -37,6 +41,7 @@ namespace EnchantedVale.Saving
         {
             Loaded = null;
             HeroName = DefaultName;
+            AppearanceId = null;
         }
     }
 }

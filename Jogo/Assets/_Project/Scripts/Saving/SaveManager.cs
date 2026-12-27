@@ -19,6 +19,7 @@ namespace EnchantedVale.Saving
         void Start()
         {
             player.HeroName = GameSession.HeroName;
+            player.SetAppearance(catalog.Appearance(GameSession.AppearanceId));
             if (GameSession.Loaded != null) Apply(GameSession.Loaded);
         }
 
@@ -30,6 +31,7 @@ namespace EnchantedVale.Saving
             return new SaveData
             {
                 heroName = player.HeroName,
+                appearance = player.Appearance.Id,
                 elapsedMinutes = time.Clock.ElapsedMinutes,
                 day = time.Clock.Day,
                 heroPosition = player.transform.position,

@@ -17,6 +17,7 @@ namespace EnchantedVale.Saving
 
         public int version = CurrentVersion;
         public string heroName;
+        public string appearance;
         public double elapsedMinutes;
         public int day;
         public Vector2 heroPosition;

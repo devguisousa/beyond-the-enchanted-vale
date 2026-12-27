@@ -7,7 +7,8 @@ namespace EnchantedVale.World
     public sealed class CameraFollow : MonoBehaviour
     {
         [SerializeField] Transform target;
-        [SerializeField] Rect mapArea;
+        [Tooltip("Áreas separadas da cena, como o vale e o interior da casa. Vale a que contém o alvo.")]
+        [SerializeField] Rect[] areas;
         [Tooltip("Mira no corpo, e não nos pés.")]
         [SerializeField] Vector2 offset = new(0f, 0.75f);
         [Tooltip("Metade da área visível, em unidades.")]
@@ -15,8 +16,14 @@ namespace EnchantedVale.World
 
         void LateUpdate()
         {
-            Vector2 center = CenterFor((Vector2)target.position + offset, mapArea, halfView);
+            Vector2 center = CenterFor((Vector2)target.position + offset, AreaOf(target.position), halfView);
             transform.position = new Vector3(center.x, center.y, transform.position.z);
+        }
+
+        Rect AreaOf(Vector2 point)
+        {
+            foreach (var area in areas) if (area.Contains(point)) return area;
+            return areas[0];
         }
 
         public static Vector2 CenterFor(Vector2 focus, Rect area, Vector2 halfView) => new(
