@@ -124,6 +124,8 @@ Só personagens adultos elegíveis podem ter romance.
 - Onze moradores novos no vilarejo: Marina, Orvell, Davi, Vessa, Maelis, Edith, Sebastião, Rowan, Lívia, Nyra e Caio, com visual, falas, casas e horários.
 - As crianças do vilarejo não aparecem na rua, e os adultos dão desculpas. É pista do mistério.
 - Falas de quando escurece e textos noturnos das portas.
+- Detalhes de arte: olhos com íris e piscada, barbas novas, vegetação variada que balança e água redesenhada. A etiqueta `arte-v1` no git guarda o visual anterior.
+- Rio ao norte do vilarejo, com ponte e uma clareira com pedras antigas do outro lado.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto

@@ -4,6 +4,9 @@
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.
+- Olhos com íris, cílios e piscada, e barbas refeitas.
+- Seis árvores novas, moitas, flores, capim e plantas de água que balançam com o vento.
+- Água refeita, com barranco, espuma e reflexos. Rio com ponte ao norte do vilarejo.
 - Rotina dos moradores: cada um tem casa, horários e caminho pelas ruas. À noite, o vilarejo fica deserto.
 - Onze moradores novos e falas que mudam ao escurecer.
 - Vilarejo depois do portão: praça com poço, 17 construções de formatos variados, luzes à noite e sete moradores para conversar.

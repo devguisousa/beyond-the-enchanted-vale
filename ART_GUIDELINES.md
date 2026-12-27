@@ -36,7 +36,7 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 - Animar sul, sudeste, leste, nordeste e norte. As direções do lado oeste são espelhadas.
 - Andar e correr com 8 quadros. A velocidade do quadro acompanha a distância percorrida, para o pé não deslizar.
 - Contorno de 1 px, escuro.
-- Olhos pequenos, de 1 a 2 px de largura.
+- Olhos pequenos, de 2 px de largura: cílio, pupila, íris com cor própria e branco suave. Parado, o personagem pisca.
 - Uma paleta única por personagem, com até 56 cores.
 - **Morgana:** cabelos roxos e olhos azuis, sempre.
 - **Roxo vivo** reservado para Morgana e para a magia **(proposta)**.
@@ -81,5 +81,6 @@ Ainda não definidos.
 - Aprovados: canteiros, plantas e ícones, em `Arte/pixellab/horta.py`.
 - Aprovados: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.
 - Aprovados: Lina (`lina.py`) e interior da casa (`interior.py`).
+- Aguardando aprovação: olhos e barbas (`rosto.py`), vegetação (`vegetacao.py`), água e ponte (`agua.py`) e onze moradores novos. Visual anterior na etiqueta `arte-v1`.
 - Em uso, sem ressalvas até agora: protagonista mulher (`heroina.py`).
 - Aprovados: construções e objetos do vilarejo (`vila.py` e `vila_casas.py`) e os sete primeiros moradores (`moradores.py`). A Lina mede 40 px com o contorno.
