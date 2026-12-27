@@ -49,6 +49,8 @@ namespace EnchantedVale.Combat
         public bool IsChilled => Time.time < chilledUntil;
         public ItemData Weapon => Held(ItemKind.Weapon);
         public ItemData Held(ItemKind kind) => !player.Inventory.Selected.IsEmpty && player.Inventory.Selected.Item.Kind == kind ? player.Inventory.Selected.Item : null;
+        /// <summary>O dano da arma na mão, já com a qualidade.</summary>
+        public float Edge => player.Inventory.Selected.Damage;
         public static int FrameIndex(int group, FacingView view, int frame) => (group * Views + (int)view) * Frames + frame;
         public event Action<GuardResult> Guarded;
 
@@ -83,7 +85,7 @@ namespace EnchantedVale.Combat
         // ---------------------------------------------------------------- defesa
         void ReadGuard(bool wanted)
         {
-            wanted &= player.CanAct && !swinging && !player.IsDriven && Vitals.Energy > 0f && player.Inventory.Has(ItemKind.Shield);
+            wanted &= player.CanAct && !swinging && !player.IsDriven && Vitals.Energy > 0f && player.Inventory.FindUsable(ItemKind.Shield) >= 0;
             if (wanted) Raise();
             else if (IsGuarding) Lower();
         }
@@ -154,6 +156,8 @@ namespace EnchantedVale.Combat
                     Lower();
                     break;
             }
+            // o escudo só gasta quando segura a pancada; no momento certo, desvia
+            if (result is GuardResult.Held or GuardResult.Broken) WearOut(player.Inventory.FindUsable(ItemKind.Shield), result == GuardResult.Broken ? 3 : 1);
             float taken = Guard.DamageAfter(result, damage);
             Vitals.Hurt(taken);
             if (result != GuardResult.None) Guarded?.Invoke(result);

@@ -38,7 +38,7 @@ namespace EnchantedVale.Saving
                 heroPosition = player.transform.position,
                 selectedSlot = player.Inventory.SelectedIndex,
                 coins = player.Inventory.Wallet.Coins,
-                inventory = Enumerable.Range(0, bag.Capacity).Select(i => bag[i].IsEmpty ? default : new SaveData.Slot { item = bag[i].Item.Id, count = bag[i].Count }).ToArray(),
+                inventory = Enumerable.Range(0, bag.Capacity).Select(i => bag[i].IsEmpty ? default : new SaveData.Slot { item = bag[i].Item.Id, count = bag[i].Count, wear = bag[i].Wear, level = bag[i].Level }).ToArray(),
                 garden = garden.Plots.Select(p => new SaveData.Plot { crop = p.State.Crop != null ? p.State.Crop.Id : null, grownDays = p.State.GrownDays, watered = p.State.Watered }).ToArray(),
                 story = player.Story.ToArray(),
                 relations = player.Relations.ToArray()
@@ -50,7 +50,7 @@ namespace EnchantedVale.Saving
             time.Clock.ElapsedMinutes = data.elapsedMinutes;
             player.Teleport(data.heroPosition);
             // item que não existe mais no jogo vira espaço vazio, em vez de impedir o carregamento
-            player.Inventory.Items.Load(data.inventory.Select(s => new ItemStack(catalog.Item(s.item), s.count)).ToArray());
+            player.Inventory.Items.Load(data.inventory.Select(s => new ItemStack(catalog.Item(s.item), s.count, s.wear, s.level)).ToArray());
             player.Inventory.Select(data.selectedSlot);
             player.Inventory.Wallet.Load(data.coins);
             for (int i = 0; i < garden.Plots.Count && i < data.garden.Length; i++)

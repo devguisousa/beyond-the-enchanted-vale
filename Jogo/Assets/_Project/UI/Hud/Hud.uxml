@@ -41,6 +41,19 @@
                 <ui:Button name="shop-close" text="Sair" class="wood-button" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="forge">
+            <ui:Button name="forge-tab-0" text="Derreter" class="sign" />
+            <ui:Button name="forge-tab-1" text="Fabricar" class="sign" />
+            <ui:Button name="forge-tab-2" text="Melhorar" class="sign" />
+            <ui:Button name="forge-tab-3" text="Consertar" class="sign" />
+            <ui:VisualElement name="forge-wall" />
+            <ui:VisualElement name="forge-side" />
+            <ui:VisualElement name="forge-counter">
+                <ui:VisualElement name="forge-keeper" />
+                <ui:Label name="forge-message" />
+                <ui:Button name="forge-close" text="Sair" class="wood-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="bag">
             <ui:VisualElement name="bag-page" picking-mode="Ignore">
                 <ui:VisualElement name="bag-grid" />

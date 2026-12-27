@@ -123,7 +123,7 @@ namespace EnchantedVale.Combat
         void Shoot(EffectClip clip, float speed, float power, float radius, float splash)
         {
             Vector2 way = lastDirection == Vector2.zero ? view.Facing.Direction : lastDirection;
-            var shot = new Shot { Clip = clip, Trail = Clips.trail, Impact = Clips.impact, Speed = speed, Damage = Staff.Damage * power, Radius = radius, Splash = splash, Seconds = 1.6f, Kind = Staff.Element };
+            var shot = new Shot { Clip = clip, Trail = Clips.trail, Impact = Clips.impact, Speed = speed, Damage = combat.Edge * power, Radius = radius, Splash = splash, Seconds = 1.6f, Kind = Staff.Element };
             Projectile.Launch(combat, effects, shot, (Vector2)transform.position + way.normalized * 0.7f, way);
         }
 
@@ -153,7 +153,7 @@ namespace EnchantedVale.Combat
 
         void Circle(Vector2 point, float power)
         {
-            float damage = Staff.Damage * power;
+            float damage = combat.Edge * power;
             AreaSpell.Play(combat, effects, Clips.circle, point, CircleRadius, Staff.Element, false, (0.52f, damage * 1.6f), (0.64f, damage * 0.8f), (0.76f, damage * 0.8f));
         }
 
@@ -165,7 +165,7 @@ namespace EnchantedVale.Combat
         {
             const float blowAt = 1.22f, holdUntil = 1.45f;
             var staff = Staff;
-            float damage = staff.Damage;
+            float damage = combat.Edge;
             player.Busy = true;
             combat.Shelter(2f);
             view.Tick(Vector2.zero, point - (Vector2)transform.position, 0f);

@@ -20,19 +20,23 @@ namespace EnchantedVale.Items
         public event Action SelectionChanged;
         /// <summary>Algo entrou na mochila durante o jogo: item, quantidade e moedas.</summary>
         public event Action<ItemData, int, int> Received;
+        /// <summary>Um recado curto para o jogador.</summary>
+        public event Action<string> Warned;
 
         void Awake()
         {
             foreach (var s in startingItems) Items.Add(s.item, s.count);
         }
 
+        public void Warn(string message) => Warned?.Invoke(message);
         public void Announce(ItemData item, int count, int coins = 0) => Received?.Invoke(item, count, coins);
 
-        public bool Has(ItemKind kind)
+        /// <summary>O primeiro item de um tipo que ainda serve, ou -1.</summary>
+        public int FindUsable(ItemKind kind)
         {
             for (int i = 0; i < Items.Capacity; i++)
-                if (!Items[i].IsEmpty && Items[i].Item.Kind == kind) return true;
-            return false;
+                if (!Items[i].IsEmpty && Items[i].Item.Kind == kind && !Items[i].IsBroken) return i;
+            return -1;
         }
 
         public void Select(int index)

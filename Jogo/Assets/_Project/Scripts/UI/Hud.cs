@@ -67,6 +67,7 @@ namespace EnchantedVale.UI
             eatRow = root.Q("eat-row");
             eatRow.style.display = DisplayStyle.None;
             inventory.Received += ShowNotice;
+            inventory.Warned += ShowWarning;
             clock = root.Q<Label>("clock");
             hint = root.Q<Label>("hint");
             hintRow = root.Q("hint-row");
@@ -118,6 +119,7 @@ namespace EnchantedVale.UI
             inventory.SelectionChanged -= RefreshItems;
             inventory.Wallet.Changed -= RefreshCoins;
             inventory.Received -= ShowNotice;
+            inventory.Warned -= ShowWarning;
         }
 
         /// <summary>As barras aparecem com a espada na mão ou quando falta vida ou energia.</summary>
@@ -146,6 +148,12 @@ namespace EnchantedVale.UI
         {
             notice.text = $"+{count} {item.DisplayName}" + (coins > 0 ? $"\n+{coins} moedas" : string.Empty);
             noticeUntil = Time.time + 2f;
+        }
+
+        void ShowWarning(string message)
+        {
+            notice.text = message;
+            noticeUntil = Time.time + 3f;
         }
 
         void Update()
@@ -226,7 +234,8 @@ namespace EnchantedVale.UI
         {
             var stack = inventory.Items[index];
             if (stack.IsEmpty) return;
-            card.Show(stack.Item, stack.Item.Damage > 0f ? $"Dano {stack.Item.Damage:0}" : stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
+            string wear = stack.Endurance > 0 ? $"Resistência {stack.Endurance - stack.Wear}/{stack.Endurance}" : string.Empty;
+            card.Show(stack.Item, stack.Name, stack.Item.Description, stack.Item.Damage > 0f ? $"Dano {stack.Damage:0}   {wear}" : wear.Length > 0 ? wear : stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
         }
 
         // primeiro clique pega, segundo solta
@@ -248,13 +257,14 @@ namespace EnchantedVale.UI
             for (int i = 0; i < hotbar.Length; i++) hotbar[i].Show(inventory.Items[i], i == inventory.SelectedIndex);
             for (int i = 0; i < bag.Length; i++) bag[i].Show(inventory.Items[i], i == picked);
             var shown = IsBagOpen && picked >= 0 ? inventory.Items[picked] : inventory.Selected;
-            itemName.text = shown.IsEmpty ? string.Empty : shown.Item.DisplayName;
+            itemName.text = shown.Name;
         }
 
         sealed class SlotView : VisualElement
         {
             readonly VisualElement icon = new();
             readonly Label count = new();
+            readonly QualityMarks marks = new();
 
             public SlotView(string key)
             {
@@ -264,6 +274,7 @@ namespace EnchantedVale.UI
                 icon.pickingMode = count.pickingMode = PickingMode.Ignore;
                 Add(icon);
                 Add(count);
+                Add(marks);
                 if (key == null) return;
                 var label = new Label(key);
                 label.AddToClassList("slot-key");
@@ -274,6 +285,8 @@ namespace EnchantedVale.UI
             {
                 EnableInClassList("selected", selected);
                 icon.style.backgroundImage = stack.IsEmpty ? new StyleBackground(StyleKeyword.None) : new StyleBackground(stack.Item.Icon);
+                marks.Show(stack);
+                icon.style.opacity = stack.IsBroken ? 0.4f : 1f;
                 count.text = stack.IsEmpty || stack.Item.MaxStack == 1 ? string.Empty : stack.Count.ToString();
             }
         }

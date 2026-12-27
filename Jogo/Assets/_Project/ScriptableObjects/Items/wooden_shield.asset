@@ -25,4 +25,5 @@ MonoBehaviour:
   damage: 0
   reach: 0
   energyCost: 0
-  swingSeconds: 0.36
+  swingSeconds: 0
+  endurance: 60

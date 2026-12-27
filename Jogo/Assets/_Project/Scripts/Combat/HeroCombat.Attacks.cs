@@ -18,6 +18,11 @@ namespace EnchantedVale.Combat
         {
             var weapon = Weapon;
             if (weapon == null || !IsFree || IsGuarding) return false;
+            if (player.Inventory.Selected.IsBroken)
+            {
+                player.Inventory.Warn($"{weapon.DisplayName}: gasta demais.\nLeve ao Garrick.");
+                return false;
+            }
             // com a barra cheia, o contra-ataque vira especial
             if (CanCounter && UseSpecial()) return true;
             if (!Vitals.Spend(weapon.EnergyCost)) return false;
@@ -47,14 +52,18 @@ namespace EnchantedVale.Combat
                     // os golpes de perto riscam o ar um quadro antes de acertar; os de longe, ao disparar
                     if (i == move.Hits[0] - (WeaponMove.IsRanged(weapon.Style) ? 0 : 1)) PlayFromChest(move.Clip(effects));
                     int hit = Array.IndexOf(move.Hits, i);
-                    if (hit >= 0 && WeaponMove.IsRanged(weapon.Style)) Fire(weapon, aim);
+                    if (hit >= 0 && WeaponMove.IsRanged(weapon.Style))
+                    {
+                        Fire(weapon, aim);
+                        WearOut(player.Inventory.SelectedIndex);
+                    }
                     else if (hit >= 0) Strike(weapon, move, direction, breaksRocks: hit == 0);
                     if (i >= 6 && queued) break;
                     yield return new WaitForSeconds(move.SecondsOf(i, weapon.SwingSeconds));
                 }
                 combo = (combo + 1) % moves.Length;
             }
-            while (queued && combo != 0 && Vitals.Spend(weapon.EnergyCost));
+            while (queued && combo != 0 && !player.Inventory.Selected.IsBroken && Vitals.Spend(weapon.EnergyCost));
             comboUntil = Time.time + ComboSeconds;
             FinishMove();
         }
@@ -80,7 +89,7 @@ namespace EnchantedVale.Combat
                 var enemy = Enemy.Alive[i];
                 Vector2 offset = (Vector2)enemy.transform.position - here;
                 if (!enemy.CanBeHit || !Reaches(offset, enemy.Radius)) continue;
-                Hit(enemy, weapon.Damage * power, offset == Vector2.zero ? direction : offset.normalized, weapon.Element);
+                Hit(enemy, Edge * power, offset == Vector2.zero ? direction : offset.normalized, weapon.Element);
                 any = true;
             }
             for (int i = ResourceNode.Standing.Count - 1; breaksRocks && i >= 0; i--)
@@ -88,6 +97,7 @@ namespace EnchantedVale.Combat
                 var node = ResourceNode.Standing[i];
                 if (!Reaches((Vector2)node.transform.position - here, 0.35f)) continue;
                 Effect.Play(effects, effects.hit, node.transform.position + Vector3.up * 0.4f, 21);
+                any = true;
                 node.Strike(weapon.Style == WeaponStyle.Hammer ? 2 : 1);
                 CameraShake.Kick(1.5f);
             }
@@ -97,11 +107,18 @@ namespace EnchantedVale.Combat
                 CameraShake.Kick(3f);
             }
             if (!any) return;
+            if (breaksRocks) WearOut(player.Inventory.SelectedIndex);
             counterUntil = 0f;
             CameraShake.Kick(move.Heavy ? 4f : 1.5f);
 
             bool Reaches(Vector2 offset, float radius) =>
                 offset.magnitude <= reach + radius && (offset.magnitude < 0.6f || Vector2.Angle(direction, offset) <= move.Arc);
+        }
+
+        void WearOut(int index, int amount = 1)
+        {
+            if (index < 0 || !player.Inventory.Items.WearOut(index, amount)) return;
+            player.Inventory.Warn($"{player.Inventory.Items[index].Item.DisplayName}: chegou ao fim.\nO Garrick conserta.");
         }
 
         /// <summary>Solta o projétil da arma de longe.</summary>
@@ -112,7 +129,7 @@ namespace EnchantedVale.Combat
                 power *= CounterPower;
                 counterUntil = 0f;
             }
-            var shot = new Shot { Angles = 16, Damage = weapon.Damage * power, Kind = weapon.Element, Radius = 0.2f, Impact = effects.hit };
+            var shot = new Shot { Angles = 16, Damage = Edge * power, Kind = weapon.Element, Radius = 0.2f, Impact = effects.hit };
             (shot.Clip, shot.Speed, shot.Seconds, shot.Pierce) = weapon.Style switch
             {
                 WeaponStyle.Crossbow => (effects.quarrel, 18f, 0.7f, 1),

@@ -6,14 +6,27 @@ namespace EnchantedVale.Items
     {
         public readonly ItemData Item;
         public readonly int Count;
+        /// <summary>Quanto já gastou, em golpes ou bloqueios.</summary>
+        public readonly int Wear;
+        /// <summary>Qualidade dada na ferraria, de 0 a Quality.Max.</summary>
+        public readonly int Level;
 
-        public ItemStack(ItemData item, int count)
+        public ItemStack(ItemData item, int count, int wear = 0, int level = 0)
         {
             Item = item;
             Count = count;
+            Wear = wear;
+            Level = level;
         }
 
         public bool IsEmpty => Item == null || Count <= 0;
+        public int Endurance => IsEmpty ? 0 : Quality.Endurance(Item.Endurance, Level);
+        public float Damage => IsEmpty ? 0f : Item.Damage * Quality.Damage(Level);
+        /// <summary>Gasta até o fim: continua na mochila, mas não serve até ser consertada.</summary>
+        public bool IsBroken => Endurance > 0 && Wear >= Endurance;
+        /// <summary>De 1, nova, a 0, sem uso.</summary>
+        public float Condition => Endurance == 0 ? 1f : Math.Max(0f, 1f - Wear / (float)Endurance);
+        public string Name => IsEmpty ? string.Empty : Level > 0 ? $"{Item.DisplayName} +{Level}" : Item.DisplayName;
     }
 
     /// <summary>Espaços com itens empilhados. Regra pura, sem interface.</summary>
@@ -86,6 +99,23 @@ namespace EnchantedVale.Items
             slots[index] = s.Count == count ? default : new ItemStack(s.Item, s.Count - count);
             Changed?.Invoke();
             return true;
+        }
+
+        /// <summary>Troca a pilha de um espaço por outra: gastar, consertar e melhorar.</summary>
+        public void Replace(int index, ItemStack stack)
+        {
+            slots[index] = stack;
+            Changed?.Invoke();
+        }
+
+        /// <summary>Gasta uma arma ou um escudo. Devolve verdadeiro no golpe em que ela chega ao fim.</summary>
+        public bool WearOut(int index, int amount = 1)
+        {
+            var s = slots[index];
+            if (s.Endurance == 0 || s.IsBroken) return false;
+            var worn = new ItemStack(s.Item, s.Count, Math.Min(s.Endurance, s.Wear + amount), s.Level);
+            Replace(index, worn);
+            return worn.IsBroken;
         }
 
         /// <summary>Move de um espaço para outro: junta se for o mesmo item, troca se não for.</summary>

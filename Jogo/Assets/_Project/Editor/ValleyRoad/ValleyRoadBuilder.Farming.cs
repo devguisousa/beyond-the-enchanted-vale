@@ -1,5 +1,6 @@
 using System.Linq;
 using EnchantedVale.Farming;
+using EnchantedVale.Forge;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
@@ -37,6 +38,7 @@ namespace EnchantedVale.EditorTools
             document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(Root + "/UI/Hud/Hud.uxml");
             SetReferences(go.AddComponent<Hud>(), ("player", hero), ("interactor", hero.GetComponent<PlayerInteractor>()), ("time", time));
             go.AddComponent<ShopWindow>();
+            go.AddComponent<ForgeWindow>();
             return go.AddComponent<ScreenFader>();
         }
 
@@ -114,7 +116,7 @@ namespace EnchantedVale.EditorTools
         static ItemData TomatoItem() => Food(Item("tomato", "Tomate", "tomate", ItemKind.Material, "Bem vermelho. Cuidado para não amassar.", sellPrice: 12), 18);
         static ItemData PumpkinItem() => Food(Item("pumpkin", "Abóbora", "abobora", ItemKind.Material, "Pesada. A Maelis faria um doce com isso.", sellPrice: 22), 32);
 
-        static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).ToArray();
+        static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
 
         static Object[] AllCrops() => new Object[]
         {

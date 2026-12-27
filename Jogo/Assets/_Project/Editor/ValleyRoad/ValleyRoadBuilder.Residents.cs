@@ -43,6 +43,7 @@ namespace EnchantedVale.EditorTools
                 SetReferences(npc, ("roads", roads), ("time", time));
                 SetRoutine(npc, blocks);
                 AddExpression(npc, name, hero, time);
+                if (name == "Garrick") AddForge(npc.gameObject);
                 if (name == "Cecilia") SetReferences(npc.gameObject.AddComponent<ShopKeeper>(), ("shop", CeciliaShop()), ("window", UnityEngine.Object.FindFirstObjectByType<ShopWindow>()));
             }
             // dentro de uma sala: coluna e linha em pixels da sala

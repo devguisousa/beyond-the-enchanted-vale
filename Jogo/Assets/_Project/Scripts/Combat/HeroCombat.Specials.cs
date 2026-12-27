@@ -14,7 +14,7 @@ namespace EnchantedVale.Combat
         public bool UseSpecial()
         {
             var weapon = Weapon;
-            if (!IsFree || weapon == null && magic.Staff == null || !Special.Use()) return false;
+            if (!IsFree || weapon == null && magic.Staff == null || player.Inventory.Selected.IsBroken || !Special.Use()) return false;
             if (IsGuarding) Lower();
             counterUntil = 0f;
             if (weapon == null)
@@ -65,14 +65,14 @@ namespace EnchantedVale.Combat
                 {
                     if (i == 4)
                     {
-                        HitAround(feet, SwordRadius * 0.8f, weapon.Damage * 1.2f, DamageKind.Fire);
+                        HitAround(feet, SwordRadius * 0.8f, Edge * 1.2f, DamageKind.Fire);
                         CameraShake.Kick(4f);
                     }
                     yield return Pose(i, 0.055f);
                 }
             for (int i = 7; i < 11; i++) yield return Pose(i, i == 9 ? 0.14f : 0.07f);
             Effect.Play(effects, effects.fall, feet, 19);
-            HitAround(feet, SwordRadius, weapon.Damage * 3.4f, DamageKind.Fire);
+            HitAround(feet, SwordRadius, Edge * 3.4f, DamageKind.Fire);
             CameraShake.Kick(10f);
             yield return Pose(11, 0.06f);
             yield return Pose(12, 0.22f);
@@ -104,7 +104,7 @@ namespace EnchantedVale.Combat
                     if (i is 3 or 5)
                     {
                         PlayFromChest(effects.dagger);
-                        HitAround(transform.position, 1.7f, weapon.Damage * 1.5f, weapon.Element);
+                        HitAround(transform.position, 1.7f, Edge * 1.5f, weapon.Element);
                         CameraShake.Kick(3f);
                     }
                     yield return new WaitForSeconds(0.036f);
@@ -133,7 +133,7 @@ namespace EnchantedVale.Combat
                     var enemy = Enemy.Alive[i];
                     Vector2 offset = enemy.transform.position - transform.position;
                     if (!enemy.CanBeHit || offset.magnitude > weapon.Reach + enemy.Radius || Vector2.Angle(aim, offset) > 60f && offset.magnitude > 0.8f || !struck.Add(enemy)) continue;
-                    Hit(enemy, weapon.Damage * 4f, aim, weapon.Element);
+                    Hit(enemy, Edge * 4f, aim, weapon.Element);
                     CameraShake.Kick(6f);
                 }
                 yield return new WaitForSeconds(0.04f);
@@ -165,7 +165,7 @@ namespace EnchantedVale.Combat
                     Vector2 place = center + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle) * 0.65f) * (wave * 1.5f);
                     Effect.Play(effects, effects.tremor, place + Vector2.up * 0.5f, -20);
                 }
-                HitAround(center, 1.4f + wave * 1.3f, weapon.Damage * (1.8f - wave * 0.4f), weapon.Element);
+                HitAround(center, 1.4f + wave * 1.3f, Edge * (1.8f - wave * 0.4f), weapon.Element);
                 CameraShake.Kick(9f - wave * 2f);
                 yield return new WaitForSeconds(0.17f);
             }
@@ -201,7 +201,7 @@ namespace EnchantedVale.Combat
                 {
                     PlayFromChest(effects.shot);
                     player.Drive(-aim * 7f, 0.12f);
-                    var shot = new Shot { Clip = effects.quarrel, Angles = 16, Trail = effects.ember.trail, Impact = effects.ember.impact, Speed = 21f, Damage = weapon.Damage * 3.2f, Radius = 0.55f, Seconds = 0.8f, Pierce = 99, Kind = DamageKind.Fire };
+                    var shot = new Shot { Clip = effects.quarrel, Angles = 16, Trail = effects.ember.trail, Impact = effects.ember.impact, Speed = 21f, Damage = Edge * 3.2f, Radius = 0.55f, Seconds = 0.8f, Pierce = 99, Kind = DamageKind.Fire };
                     Projectile.Launch(this, effects, shot, (Vector2)transform.position + aim * 0.5f, aim);
                     CameraShake.Kick(8f);
                 }

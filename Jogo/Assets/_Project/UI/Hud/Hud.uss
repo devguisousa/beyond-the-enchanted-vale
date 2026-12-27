@@ -10,7 +10,7 @@
 Label { margin: 0; padding: 0; }
 
 /* números: na Pixelify Sans, o 2 se confunde com o 8 */
-#clock, #coins, .hint-key, #qty, .number, .slot-count, .slot-key, .slot-key, .offer-price, .card-note {    -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf");
+#clock, #coins, .hint-key, #qty, .number, .slot-count, .slot-key, .slot-key, .offer-price, .card-note, .part-count, #forge-side .card-description {    -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf");
 }
 
 #clock {
@@ -135,6 +135,48 @@ Label { margin: 0; padding: 0; }
 .card-description { flex-shrink: 0; height: 38px; margin-top: 5px; font-size: 10px; color: rgb(104, 76, 62); white-space: normal; }
 .card-note { flex-shrink: 0; height: 15px; font-size: 13px; color: rgb(150, 72, 46); }
 .card-footer { flex-shrink: 0; margin-top: 3px; }
+
+/* qualidade e desgaste, por cima do desenho da peça */
+.quality { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.studs { position: absolute; right: 1px; top: 1px; flex-direction: row; }
+.stud { width: 7px; height: 7px; margin-left: -1px; background-image: url("../../Art/UI/Frames/qualidade.png"); }
+.wear { position: absolute; left: 3px; right: 3px; bottom: 2px; height: 3px; padding: 1px; background-color: rgb(26, 18, 32); }
+.wear-fill { height: 1px; }
+
+/* ---------------------------------------------------------------- ferraria: tudo se pendura na parede desenhada */
+#forge { position: absolute; left: 46px; top: 26px; width: 500px; height: 298px; background-image: url("../../Art/UI/Frames/janela_ferraria.png"); }
+#forge .sign { top: 30px; width: 74px; }
+#forge-tab-0 { left: 20px; }
+#forge-tab-1 { left: 96px; }
+#forge-tab-2 { left: 172px; }
+#forge-tab-3 { left: 248px; }
+#forge-wall { position: absolute; left: 24px; top: 77px; width: 292px; height: 156px; }
+
+.piece { position: absolute; width: 48px; height: 46px; margin: 0; padding: 0; border-width: 0; align-items: center; background-color: rgba(0, 0, 0, 0); background-image: url("../../Art/UI/Frames/gancho.png"); -unity-background-scale-mode: scale-to-fit; }
+.piece:hover, .piece:focus { background-color: rgba(255, 190, 110, 0.14); }
+.piece-icon { width: 32px; height: 32px; margin-top: 10px; }
+.piece.lacking .piece-icon { opacity: 0.55; }
+.piece.chosen .piece-icon { opacity: 1; }
+.piece.chosen { background-color: rgba(255, 170, 80, 0.28); }
+.piece .studs { right: 6px; top: 10px; }
+.piece .wear { left: 9px; right: 9px; bottom: 3px; }
+
+#forge-side { position: absolute; left: 338px; top: 55px; width: 136px; height: 166px; }
+#forge-side .card-description { height: 50px; font-size: 13px; }
+#forge-side .card-note { display: none; }
+#forge-parts { flex-direction: row; height: 21px; margin-bottom: 4px; }
+.part { flex-direction: row; align-items: center; margin-right: 6px; }
+.part-icon { width: 16px; height: 16px; }
+.part-count { margin-left: 2px; font-size: 14px; color: rgb(74, 42, 38); }
+.part.lacking .part-count { color: rgb(184, 72, 47); }
+#forge-action { flex-direction: row; align-items: center; justify-content: center; padding-left: 4px; padding-right: 4px; }
+#forge-action .coin { margin-left: 6px; }
+#forge-action .number { margin-left: 2px; }
+
+#forge-counter { position: absolute; left: 72px; right: 14px; top: 257px; height: 32px; flex-direction: row; align-items: center; }
+#forge-keeper { width: 28px; height: 28px; flex-shrink: 0; }
+#forge-message { flex-grow: 1; height: 27px; margin-left: 2px; margin-right: 8px; padding: 0 6px 2px 12px; font-size: 11px; white-space: normal; -unity-text-align: middle-left; color: rgb(74, 42, 38); background-image: url("../../Art/UI/Frames/balao_fala.png"); -unity-slice-left: 10; -unity-slice-right: 6; -unity-slice-top: 14; -unity-slice-bottom: 7; }
+#forge-close { width: 50px; flex-shrink: 0; }
 
 /* ---------------------------------------------------------------- loja: tudo se apoia no desenho da banca */
 #shop { position: absolute; left: 46px; top: 26px; width: 500px; height: 298px; background-image: url("../../Art/UI/Frames/janela_loja.png"); }

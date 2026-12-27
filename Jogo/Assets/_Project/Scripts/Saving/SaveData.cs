@@ -14,7 +14,7 @@ namespace EnchantedVale.Saving
     {
         public const int CurrentVersion = 6;
 
-        [Serializable] public struct Slot { public string item; public int count; }
+        [Serializable] public struct Slot { public string item; public int count, wear, level; }
         [Serializable] public struct Plot { public string crop; public int grownDays; public bool watered; }
 
         public int version = CurrentVersion;
