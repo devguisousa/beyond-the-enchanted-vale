@@ -10,22 +10,26 @@ namespace EnchantedVale.UI
     public sealed class ScreenFader : MonoBehaviour
     {
         [SerializeField] float seconds = 0.6f;
-        [SerializeField] float darkSeconds = 0.5f;
+        [SerializeField] float darkSeconds = 1.3f;
 
         VisualElement cover;
+        Label message;
 
         void OnEnable()
         {
             cover = GetComponent<UIDocument>().rootVisualElement.Q("fader");
+            message = cover.Q<Label>("fader-message");
             cover.style.opacity = 0f;
         }
 
-        public void FadeThrough(Action whileDark, Action done) => StartCoroutine(Run(whileDark, done));
+        /// <param name="whileDark">Roda com a tela escura e devolve o texto a mostrar.</param>
+        public void FadeThrough(Func<string> whileDark, Action done) => StartCoroutine(Run(whileDark, done));
 
-        IEnumerator Run(Action whileDark, Action done)
+        IEnumerator Run(Func<string> whileDark, Action done)
         {
+            message.text = string.Empty;
             yield return FadeTo(1f);
-            whileDark?.Invoke();
+            message.text = whileDark();
             yield return new WaitForSeconds(darkSeconds);
             yield return FadeTo(0f);
             done?.Invoke();

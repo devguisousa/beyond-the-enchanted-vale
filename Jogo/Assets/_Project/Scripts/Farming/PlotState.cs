@@ -37,6 +37,13 @@ namespace EnchantedVale.Farming
             return crop;
         }
 
+        public void Load(CropData crop, int grownDays, bool watered)
+        {
+            Crop = crop;
+            GrownDays = crop == null ? 0 : grownDays;
+            Watered = crop != null && watered;
+        }
+
         public void StartNewDay()
         {
             if (!IsEmpty && !IsMature && Watered) GrownDays++;

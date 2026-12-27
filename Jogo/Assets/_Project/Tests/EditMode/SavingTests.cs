@@ -1,0 +1,64 @@
+using System;
+using System.IO;
+using EnchantedVale.Saving;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace EnchantedVale.Tests
+{
+    public sealed class SavingTests
+    {
+        string folder;
+
+        [SetUp]
+        public void SetUp()
+        {
+            folder = Path.Combine(Path.GetTempPath(), "vale-test-" + Guid.NewGuid().ToString("N"));
+            SaveFile.FolderOverride = folder;
+        }
+
+        [TearDown]
+        public void TearDown() => SaveFile.FolderOverride = null;
+
+        [Test]
+        public void SemArquivoNaoHaJogoSalvo() => Assert.IsNull(SaveFile.Read());
+
+        [Test]
+        public void GravaELeDeVolta()
+        {
+            var data = new SaveData
+            {
+                heroName = "João", elapsedMinutes = 1440.5, day = 2, heroPosition = new Vector2(12f, 13.5f), selectedSlot = 1,
+                inventory = new[] { new SaveData.Slot { item = "carrot", count = 7 }, default },
+                garden = new[] { new SaveData.Plot { crop = "kale", grownDays = 2, watered = true } },
+                story = new[] { "MorganaFirstMeeting" }
+            };
+            Assert.IsTrue(SaveFile.Write(data));
+            var read = SaveFile.Read();
+            Assert.AreEqual("João", read.heroName);
+            Assert.AreEqual(1440.5, read.elapsedMinutes);
+            Assert.AreEqual(data.heroPosition, read.heroPosition);
+            Assert.AreEqual(7, read.inventory[0].count);
+            Assert.AreEqual("kale", read.garden[0].crop);
+            CollectionAssert.AreEqual(data.story, read.story);
+        }
+
+        [Test]
+        public void ArquivoDanificadoUsaACopiaAnterior()
+        {
+            SaveFile.Write(new SaveData { heroName = "Antigo" });
+            SaveFile.Write(new SaveData { heroName = "Novo" });
+            Assert.AreEqual("Novo", SaveFile.Read().heroName);
+            File.WriteAllText(Path.Combine(folder, "save.json"), "{ quebrado");
+            UnityEngine.TestTools.LogAssert.Expect(LogType.Warning, new System.Text.RegularExpressions.Regex("ilegível"));
+            Assert.AreEqual("Antigo", SaveFile.Read().heroName);
+        }
+
+        [TestCase("  Ana  ", "Ana")]
+        [TestCase("", GameSession.DefaultName)]
+        [TestCase(null, GameSession.DefaultName)]
+        [TestCase("<b>Zé</b>", "bZé/b")]
+        [TestCase("NomeCompridoDemais", "NomeComprido")]
+        public void NomeELimpo(string typed, string expected) => Assert.AreEqual(expected, GameSession.CleanName(typed));
+    }
+}

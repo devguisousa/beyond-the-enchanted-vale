@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using EnchantedVale.Items;
 using EnchantedVale.World;
@@ -15,6 +16,7 @@ namespace EnchantedVale.Farming
         void OnEnable() => time.DayStarted += StartNewDay;
         void OnDisable() => time.DayStarted -= StartNewDay;
 
+        public IReadOnlyList<SoilPlot> Plots => plots;
         public CropData CropForSeed(ItemData seed) => crops.FirstOrDefault(c => c.Seed == seed);
 
         void StartNewDay(int day)

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -33,9 +34,11 @@ namespace EnchantedVale.Dialogue
         }
 
         /// <param name="speakerPosition">Onde está quem fala, para a caixa não cobrir a cena.</param>
-        public void Open(DialogueData data, bool alreadyMet, Vector2 speakerPosition, Action onClosed)
+        public void Open(DialogueData data, bool alreadyMet, string heroName, Vector2 speakerPosition, Action onClosed)
         {
-            session = new DialogueSession(data.LinesFor(alreadyMet), lettersPerSecond);
+            // {nome} no texto vira o nome escolhido pelo jogador
+            var lines = data.LinesFor(alreadyMet).Select(l => l.Replace("{nome}", heroName)).ToArray();
+            session = new DialogueSession(lines, lettersPerSecond);
             closed = onClosed;
             openedFrame = Time.frameCount;
             speaker.text = data.SpeakerName;
