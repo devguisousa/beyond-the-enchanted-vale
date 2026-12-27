@@ -8,7 +8,7 @@ Mapa, casa, vilarejo, tempo, horta, loja, salvamento, 29 moradores com rotina, r
 ## A construir
 | Ordem | Parte | O que entra |
 |---|---|---|
-| 1 | Combate e primeira caverna | **Em andamento.** Prontos: espada, escudo, esquiva, especial, magia de teste, seis criaturas, minérios e desmaio. Faltam: outras armas, equipamentos, durabilidade, ferreiro e as demais criaturas |
+| 1 | Combate e primeira caverna | **Em andamento.** Prontos: dez armas com golpes e especiais próprios, escudo, esquiva, magia de teste em três elementos, seis criaturas com fraquezas, minérios e derrota. Faltam: equipamentos, durabilidade, ferreiro e as demais criaturas |
 | 2 | Missões e escolhas | Diário, missões, respostas nos diálogos e escolhas que o jogo lembra. Capítulo 1 jogável |
 | 3 | Habilidades e atividades | Sobrevivência, Exploração, Construção, Conhecimento e Magia. Pesca, mineração e fabricação |
 | 4 | Capítulos 2 a 4 | O despertar, sussurros na escuridão, Morgana e o começo da magia |

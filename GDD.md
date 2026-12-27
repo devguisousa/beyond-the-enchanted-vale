@@ -156,20 +156,47 @@ Só personagens adultos elegíveis podem ter romance.
 - Falas e respostas a presentes dos moradores novos, e respostas a presentes de todos, em `Falas.txt`.
 - Falas de amigo e de próximo para os 18 moradores, em `Falas.txt`.
 - Combate: vida 100 e energia 100. A energia volta depois de 0,6 s sem gastar.
-- Espada velha: dano 12, gasta 11 de energia por golpe. Sequência de corte, volta e batida final, que vale 1,8 vez.
-- Barra de especial: enche ao acertar (7), bloquear bem (24) e apanhar (5). Com ela cheia, R solta o giro em brasa ou o eclipse. Um contra-ataque com a barra cheia vira especial.
-- Cajado torto, para teste: dardo (9 de energia), orbe carregada (28), círculo de runas (36) e eclipse, o especial.
+- Dez armas, uma de cada tipo, todas na mochila desde o começo por enquanto, para teste. Cada uma tem movimentos, ritmo e especial próprios:
+
+| Arma | Dano | Energia | Jeito | Especial |
+|---|---|---|---|---|
+| Espada velha | 12 | 11 | Corte, volta e batida com salto | Junta fogo, gira duas vezes, salta e racha o chão em brasa (fogo) |
+| Adagas gêmeas | 9 | 7 | Muito rápidas, de perto, com giro no fim | Três avanços, cada um atrás da criatura mais próxima |
+| Lança de caça | 13 | 13 | Alcance longo e estreito, varrida e salto | Investida que atravessa todos |
+| Marreta de guerra | 27 | 22 | Lenta e forte. Quebra pedra em dobro | Salto e três ondas de tremor |
+| Arco de teixo | 14 | 10 | Longe, uma flecha por vez | Três leques de cinco flechas |
+| Besta de ferro | 25 | 16 | Tiro forte que atravessa uma criatura, e recarga demorada | Virote em brasa que atravessa todos (fogo) |
+| Facas de arremesso | 8 | 6 | Curta distância, uma atrás da outra | Giro com facas para todos os lados |
+| Cajado torto | 11 | por magia | Magia arcana | Eclipse |
+| Grimório das brasas | 11 | por magia | Magia de fogo | Três círculos de runas |
+| Grimório das marés | 11 | por magia | Magia de água | Três círculos de runas |
+
+- Flechas, virotes e facas não acabam: gastam só energia. Munição ainda não foi decidida.
+- Quatro tipos de dano: físico, magia, fogo e água. Cada criatura tem uma fraqueza e uma resistência, e um sinal sobe dela quando o golpe pega em uma das duas:
+
+| Criatura | Fraqueza | Resistência |
+|---|---|---|
+| Slime | Água (1,7) | Físico (0,75) |
+| Fungo vivo | Fogo (1,8) | Água (0,4) |
+| Troll | Magia (1,4) | Físico (0,65) |
+| Enraizado | Fogo (2) | Água (0,3) |
+| Lobisomem | Fogo (1,6) | Magia (0,5) |
+| Mulher fantasma | Magia (1,6) | Físico (0,4) |
+
+- As criaturas voltam quando o protagonista sai da gruta e entra de novo, 90 segundos depois de mortas, se ele estiver longe, e a cada novo dia.
+- Barra de especial: enche ao acertar (7), bloquear bem (24) e apanhar (5). Com ela cheia, R solta o especial da arma na mão. Um contra-ataque com a barra cheia vira especial.
+- Magias do cajado e dos grimórios: dardo (9 de energia), orbe carregada (28) e círculo de runas (36).
 - Escudo: segurar reduz 75% do dano e gasta energia. Erguer até 0,2 s antes do golpe anula o dano, abre o inimigo e faz o próximo golpe valer o dobro. Contra golpe forte, desequilibra por mais tempo.
 - Esquiva: 22 de energia, com um instante sem levar dano.
-- Comer colheita ou cogumelo recupera vida.
-- Sem vida, o protagonista desmaia e acorda em casa no dia seguinte. Só perde o dia.
+- Comer colheita ou cogumelo recupera vida. Leva cerca de um segundo, e apanhar interrompe sem gastar a comida.
+- Sem vida, o protagonista cambaleia, cai de joelhos, tomba e acorda em casa no dia seguinte. Só perde o dia.
 - Gruta depois da ponte, para aprender e colher: slimes, que caçam aos pulos, fungos vivos, que fingem ser cogumelos, e veios de pedra, cobre e ferro, que voltam em 3 dias. À noite há menos criaturas, mais fortes e com mais itens. Um baú com 40 moedas e 5 cogumelos.
 - Ruína abaixo dela, só para teste, com as quatro criaturas novas:
   - Troll: lento, golpe em área com aviso longo.
   - Enraizado: finge ser uma árvore seca e defende o canto dele.
   - Lobisomem: ronda e salta, às vezes duas vezes. No jogo final, caça à noite.
   - Mulher fantasma: atravessa paredes, some, aparece nas costas e o toque dela deixa o protagonista lento.
-- Jogos antigos recebem a espada, o escudo e o cajado ao carregar.
+- Jogos antigos recebem as armas e o escudo ao carregar.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -204,7 +231,7 @@ Só personagens adultos elegíveis podem ter romance.
 - Loja da Cecília, das 7h30 às 17h, com moedas salvas no jogo.
 - Dez corações por pessoa, salvos no jogo, com conversa, companhia, presentes, retribuição e página de pessoas na mochila.
 - Reação, distância e falas próprias conforme os corações.
-- Combate com espada, escudo, esquiva, especial e magia, contra seis criaturas, com itens caídos, minérios e um baú.
+- Combate com dez armas, escudo, esquiva, especiais e magia de três elementos, contra seis criaturas com fraquezas, com itens caídos, minérios e um baú.
 - Clique na barra rápida para escolher o item, além dos números e da roda do mouse.
 - Loja com prateleira, cartão do produto, quantidade e cesta. Mochila com cartão do item.
 - Gestos de trabalho, reações e balões de emoção dos moradores.

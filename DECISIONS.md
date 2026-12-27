@@ -60,3 +60,6 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 054 | 2026-12-27 | Clima das grutas | Ruína antiga: estátuas encapuzadas, colunas, feixes de luz dourada e sombra azul-escura | Referência do diretor. Combina com a civilização extinta que selou Borius. |
 | 055 | 2026-12-27 | Golpes e magia | Rastros incandescentes, clarões, brasas e explosões, como nas duas referências enviadas. Desenhos feitos pelo PixelLab sempre que der | Efeitos feitos na oficina do PixelLab, que é gratuita. Personagens por IA dependem de saldo. |
 | 056 | 2026-12-27 | Magia no combate | Entra agora para teste, com um cajado | Na história, ela continua vindo com a Morgana no capítulo 4. |
+| 057 | 2026-12-27 | Armas | Cada arma tem a própria animação de combate, e o corpo do protagonista acompanha o golpe, com pose e movimento | Pedido do diretor. Números e nomes das armas são proposta, para ajustar jogando. |
+| 058 | 2026-12-27 | Fraquezas | Criaturas têm fraqueza e resistência a fogo, água, magia ou dano físico | Pedido do diretor. Quem é fraco a quê é proposta. |
+| 059 | 2026-12-27 | Retorno das criaturas | Voltam ao sair e entrar de novo na gruta, e também com o tempo | Pedido do diretor. O tempo de 90 segundos é proposta. |

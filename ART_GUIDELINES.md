@@ -78,6 +78,7 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 - Sombrios desde o início, com corpo torto, olhos acesos e poucas cores. Adulto até o dobro da altura do protagonista.
 - Feitos, aguardando aprovação: slime e fungo (`combate.py`), troll, enraizado, fantasma e lobisomem (`criaturas.py`).
 - Todo golpe tem um aviso visível antes, como encolher ou inchar.
+- Ao apanhar, o corpo clareia, recua e volta, em quatro quadros.
 
 ## Grutas
 - Ruína de calcário dourado sobre sombra azul-escura. A luz entra em feixes e bate no chão, e o resto quase some.
@@ -85,7 +86,8 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 
 ## Golpes e magia
 - Feitos na oficina de efeitos do PixelLab, que é gratuita. Originais em `Arte/pixellab/original/efeitos/`, recorte em `efeitos.py`.
-- Espada: brasa, do vinho ao branco, com borda magenta. Magia: roxo vivo, com toques de rosa e laranja.
+- Espada: brasa, do vinho ao branco, com borda magenta. Magia: roxo vivo, com toques de rosa e laranja. Fogo e água usam os mesmos desenhos, com a escala de cores trocada em `efeitos.py`.
+- O corpo acompanha o golpe: recolhe, gira o tronco, avança com as pernas abertas e volta. Cada arma tem os próprios movimentos, em `golpes.py`.
 - Todo golpe forte tem clarão, fagulhas que ficam no ar e um tremor curto da câmera.
 
 ## Produção com o PixelLab

@@ -4,6 +4,14 @@
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.
+- Dez armas com animação, ritmo, efeito e especial próprios: espada, adagas, lança, marreta, arco, besta, facas, cajado e dois grimórios.
+- O corpo do protagonista acompanha todos os golpes e magias.
+- Especial da espada refeito: preparo, dois giros, salto e queda com pilares de fogo. Eclipse mais longo, com o protagonista flutuando.
+- Energia do cajado redesenhada, em duas fases: juntando e carregada.
+- Magia de fogo e de água.
+- Animação de comer e de derrota.
+- Criaturas com animação de dano, fraquezas e resistências, e retorno ao sair da gruta ou com o tempo.
+- Correção do Otávio, que pescava na grama.
 - Combate: sequência de três golpes, escudo com três bloqueios, esquiva, especial, vida, energia e desmaio.
 - Magia com cajado: dardo, orbe carregada, círculo de runas e eclipse.
 - Efeitos de golpe e magia feitos no PixelLab, com luz e tremor de câmera.

@@ -22,9 +22,9 @@ Em pré-produção. O estilo visual está definido, e a primeira cena roda na Un
 | Shift | Correr |
 | E | Agir: conversar, ler, plantar, regar, colher, entrar, dormir |
 | 1 a 8, roda do mouse ou clique na barra | Escolher o item na mão |
-| Clique esquerdo ou J | Golpear com a espada. Com o cajado, toque lança um dardo e segurar carrega a orbe |
-| Q | Círculo de runas, com o cajado na mão |
-| R | Especial, com a barra cheia |
+| Clique esquerdo ou J | Atacar com a arma da mão. Com cajado ou grimório, toque lança um dardo e segurar carrega a orbe |
+| Q | Círculo de runas, com cajado ou grimório na mão |
+| R | Especial da arma, com a barra cheia |
 | Clique direito ou K | Defender, com o escudo na mochila |
 | Espaço | Esquivar |
 | F | Comer o item da mão |

@@ -102,14 +102,19 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 
 ## Combate
 ```
-HeroCombat (golpes, guarda, esquiva, especial) -> Vitals, Guard e SpecialGauge (regras)
+HeroCombat (estado e defesa; .Attacks, .Specials e .Care) -> Vitals, Guard, SpecialGauge e WeaponMove (regras)
 HeroMagic (dardo, orbe, círculo, eclipse) -> Projectile e AreaSpell
         \-> HeroCombat.Hit -> Enemy.TakeHit
 Enemy (vida, recuo, tontura, morte, itens) -> Slime, LivingFungus, Brute, Werewolf, Ghost -> HeroCombat.TakeHit
 ```
 - Criatura nova: desenhar a folha em `criaturas.py`, herdar de `Enemy`, registrar tamanho e números em `ValleyRoadBuilder.Cave.cs` e posicionar em `caverna.py`.
 - `EnemyData` guarda só os números da espécie. O estado de cada criatura fica em `Enemy`.
-- Folha de ações do herói: seis grupos de cinco vistas com oito quadros. Na ordem: regar, plantar, corte, volta, batida final e guarda com conjuro.
+- Folha de ações do herói: três grupos de cinco vistas com oito quadros, em células de 80 px: regar, plantar e guarda.
+- Folhas de luta, em células de 128 px, com os pés na linha 99: uma por arma, uma do especial da espada e uma com comer e derrota. Saem de `golpes.py`, para as duas aparências.
+- Arma nova: desenhar os movimentos em `golpes.py`, criar o tipo em `WeaponStyle`, a sequência em `WeaponMove`, o especial em `HeroCombat.Specials.cs`, e registrar folha e item no construtor.
+- `ItemData.Element` e `EnemyData.FactorFor` decidem quanto do dano passa.
+- Toda folha de criatura termina com quatro quadros de dano: clarão, recuo, tranco e volta. Criaturas grandes sentem a dor, mas não param o próprio golpe.
+- `Enemy.area` é a gruta onde a criatura vive. Quando o herói sai dela, a criatura se refaz.
 - `EffectLibrary` reúne os efeitos. `Effect.Play` toca um deles, com luz própria.
 - `PlayerController.Busy` impede andar e agir sem parar o relógio. `Lock` para tudo.
 - Gruta nova: acrescentar em `MAPAS`, de `caverna.py`, e em `CavePlaces`. Paredes, colisão e luz saem do desenho.
