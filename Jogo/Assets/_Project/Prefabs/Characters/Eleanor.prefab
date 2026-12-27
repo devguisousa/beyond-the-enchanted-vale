@@ -389,5 +389,8 @@ MonoBehaviour:
   talker: {fileID: 8486492185033873258}
   player: {fileID: 0}
   stops: []
-  speed: 0.9
+  speed: 1
   noticeDistance: 1.8
+  routine: []
+  roads: {fileID: 0}
+  time: {fileID: 0}

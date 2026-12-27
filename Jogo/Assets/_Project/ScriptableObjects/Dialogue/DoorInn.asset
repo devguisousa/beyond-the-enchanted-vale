@@ -19,3 +19,9 @@ MonoBehaviour:
   - "Pela janela, d\xE1 para ver oito mesas postas e nenhum h\xF3spede."
   nextMeetings:
   - As oito mesas continuam postas.
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "Uma estalagem trancada \xE0 noite, com todas as luzes acesas."

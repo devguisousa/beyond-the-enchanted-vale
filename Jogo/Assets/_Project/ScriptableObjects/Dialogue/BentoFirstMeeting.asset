@@ -23,3 +23,9 @@ MonoBehaviour:
     Deve ser fase."
   nextMeetings:
   - "Regue de manh\xE3. A terra agradece, e as costas tamb\xE9m."
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "As galinhas j\xE1 entraram. Elas sabem das coisas."

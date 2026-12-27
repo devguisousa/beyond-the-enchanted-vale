@@ -24,3 +24,10 @@ MonoBehaviour:
   nextMeetings:
   - "Fiquei olhando a estrada pela janela. Passa gente grande, mas crian\xE7a nenhuma.
     Estranho, n\xE9?"
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "J\xE1 fechei a janela. Voc\xEA tamb\xE9m achou que a rua fica quieta demais
+      quando escurece?"

@@ -19,3 +19,9 @@ MonoBehaviour:
   - "Voc\xEA bate. Os passos l\xE1 dentro param."
   nextMeetings:
   - "Ningu\xE9m atende."
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "Voc\xEA bate. Do outro lado, algu\xE9m apaga a luz."

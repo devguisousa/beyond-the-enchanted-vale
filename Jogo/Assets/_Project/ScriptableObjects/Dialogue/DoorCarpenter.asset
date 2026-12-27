@@ -19,3 +19,9 @@ MonoBehaviour:
   - "A oficina fica aberta ao lado. O Thorne n\xE3o deve estar longe."
   nextMeetings:
   - A oficina fica aberta ao lado.
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "\"Volte de manh\xE3\", diz uma voz, bem baixo. \"Por favor.\""

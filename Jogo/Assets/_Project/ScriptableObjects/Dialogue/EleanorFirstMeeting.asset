@@ -23,3 +23,9 @@ MonoBehaviour:
   nextMeetings:
   - "A biblioteca abre quando eu achar a chave. Ela est\xE1 sempre no mesmo lugar.
     Eu \xE9 que n\xE3o."
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "A biblioteca fechou. Os livros tamb\xE9m precisam descansar. Eu, principalmente."

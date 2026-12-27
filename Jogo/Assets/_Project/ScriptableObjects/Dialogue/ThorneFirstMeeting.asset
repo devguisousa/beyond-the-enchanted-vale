@@ -22,3 +22,10 @@ MonoBehaviour:
     mais ainda.
   nextMeetings:
   - "Me\xE7a duas vezes, corte uma, reclame quantas quiser."
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "J\xE1 guardei o serrote. Depois das oito, n\xE3o abro nem para madeira de
+      gra\xE7a."

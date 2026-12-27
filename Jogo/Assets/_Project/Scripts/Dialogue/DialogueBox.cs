@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using EnchantedVale.Player;
+using EnchantedVale.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -12,6 +13,7 @@ namespace EnchantedVale.Dialogue
     public sealed class DialogueBox : MonoBehaviour
     {
         [SerializeField] InputActionReference advanceAction;
+        [SerializeField] GameTime time;
         [SerializeField] float lettersPerSecond = 45f;
 
         VisualElement root, portrait, arrow;
@@ -35,10 +37,11 @@ namespace EnchantedVale.Dialogue
         }
 
         /// <param name="speakerPosition">Onde está quem fala, para a caixa não cobrir a cena.</param>
-        public void Open(DialogueData data, bool alreadyMet, PlayerController player, Vector2 speakerPosition, Action onClosed)
+        /// <returns>Se a conversa conta como encontro.</returns>
+        public bool Open(DialogueData data, bool alreadyMet, PlayerController player, Vector2 speakerPosition, Action onClosed)
         {
             bool feminine = player.Appearance != null && player.Appearance.Feminine;
-            var lines = data.LinesFor(alreadyMet).Select(l => TextTokens.Fill(l, player.HeroName, feminine)).ToArray();
+            var lines = data.LinesFor(alreadyMet, time.Clock.Hour, out bool isMeeting).Select(l => TextTokens.Fill(l, player.HeroName, feminine)).ToArray();
             session = new DialogueSession(lines, lettersPerSecond);
             closed = onClosed;
             openedFrame = Time.frameCount;
@@ -48,6 +51,7 @@ namespace EnchantedVale.Dialogue
             root.EnableInClassList("on-top", Camera.main.WorldToViewportPoint(speakerPosition).y < 0.5f);
             root.style.display = DisplayStyle.Flex;
             Refresh();
+            return isMeeting;
         }
 
         void Update()

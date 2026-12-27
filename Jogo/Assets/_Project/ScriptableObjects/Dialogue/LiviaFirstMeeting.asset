@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: LiviaFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: LiviaFirstMeeting
+  speakerName: "L\xEDvia"
+  portrait: {fileID: 21300000, guid: 54a39a1451575f1eb920ccac1dd5d47c, type: 3}
+  firstMeeting:
+  - "Oi. Precisa de ajuda? Eu ajudo todo mundo. \xC9 mais f\xE1cil do que ficar parada."
+  - "L\xEDvia. Moro com a minha av\xF3, a Dalva. Meus pais morreram quando eu era
+    pequena."
+  - "Minha av\xF3 diz que foi um acidente. Ela sempre come\xE7a a arrumar a cozinha
+    quando diz isso."
+  nextMeetings:
+  - "Se vir a minha av\xF3 carregando peso, me chame? Ela n\xE3o pede."
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "Tenho que entrar. Se eu atraso, ela fica na janela at\xE9 eu chegar."

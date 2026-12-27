@@ -207,8 +207,11 @@ MonoBehaviour:
   talker: {fileID: 6151171074681506095}
   player: {fileID: 0}
   stops: []
-  speed: 0.5
+  speed: 0.7
   noticeDistance: 1.8
+  routine: []
+  roads: {fileID: 0}
+  time: {fileID: 0}
 --- !u!1 &4452647776737577192
 GameObject:
   m_ObjectHideFlags: 0

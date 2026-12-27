@@ -116,8 +116,8 @@ namespace EnchantedVale.EditorTools
             BuildPauseMenu(hero);
             BuildInterior(hero, time, fader, BuildSaves(hero, time, garden));
             BuildBounds();
-            BuildVillage(hero, fader);
-            ConnectDialogues(BuildDialogueBox());
+            BuildVillage(hero, time, fader);
+            ConnectDialogues(BuildDialogueBox(time));
             BuildAmbientLight(time);
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));

@@ -19,3 +19,9 @@ MonoBehaviour:
   - "Tr\xEAs cadeados na porta. \xC9 muito cadeado para guardar feno."
   nextMeetings:
   - "Os tr\xEAs cadeados continuam fechados."
+  timed:
+  - fromHour: 20
+    toHour: 6
+    beforeMeeting: 1
+    lines:
+    - "Os cadeados est\xE3o gelados. L\xE1 dentro, o feno faz barulho com o vento."

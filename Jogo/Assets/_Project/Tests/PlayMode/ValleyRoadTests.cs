@@ -64,6 +64,7 @@ namespace EnchantedVale.Tests
             InputSystem.RemoveDevice(keyboard);
             GameSettings.ActionAnimations = originalAnimations;
             SaveFile.FolderOverride = null;
+            Time.timeScale = 1f;
         }
 
         [UnityTest]
@@ -170,8 +171,9 @@ namespace EnchantedVale.Tests
         IEnumerator PlaceInVillage(float x, float yFromTop) => Place(x, MapHeight - (156f - yFromTop));
 
         [UnityTest]
-        public IEnumerator MoradoresDoVilarejoConversam([Values("Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose")] string who)
+        public IEnumerator MoradoresDoVilarejoConversam([Values("Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose", "Marina", "Orvell", "Davi", "Vessa", "Maelis", "Edith", "Sebastiao", "Rowan", "Livia", "Nyra", "Caio")] string who)
         {
+            yield return SetHour(10f);
             var villager = GameObject.Find(who).transform;
             yield return Place(villager.position.x - 0.9f, MapHeight - villager.position.y);
             yield return Face(Key.D);
@@ -182,6 +184,79 @@ namespace EnchantedVale.Tests
             StringAssert.DoesNotContain("{", box.Session.Line);
             for (int i = 0; i < 20 && !player.CanAct; i++) yield return Tap(Key.E);
             Assert.IsTrue(player.CanAct);
+        }
+
+        IEnumerator SetHour(float hour)
+        {
+            UnityEngine.Object.FindFirstObjectByType<GameTime>().Clock.SetHour(hour);
+            yield return null;
+            yield return new WaitForFixedUpdate();
+        }
+
+        static NpcController[] Residents() =>
+            UnityEngine.Object.FindObjectsByType<NpcController>(FindObjectsSortMode.None).Where(n => n.transform.position.y > 100f).ToArray();
+
+        [UnityTest]
+        public IEnumerator RuasEsvaziamANoite()
+        {
+            yield return SetHour(10f);
+            Assert.AreEqual(18, Residents().Count(n => !n.IsInside));
+            yield return SetHour(20f);
+            CollectionAssert.AreEquivalent(new[] { "Ambrose", "Vessa" }, Residents().Where(n => !n.IsInside).Select(n => n.name));
+            yield return SetHour(23f);
+            Assert.AreEqual(0, Residents().Count(n => !n.IsInside));
+        }
+
+        [UnityTest]
+        public IEnumerator MoradorVaiParaCasaAPe()
+        {
+            yield return SetHour(18.97f);
+            var cecilia = GameObject.Find("Cecilia").GetComponent<NpcController>();
+            Assert.IsFalse(cecilia.IsInside);
+            Time.timeScale = 5f;
+            float limit = Time.time + 6f;
+            while (!cecilia.IsTravelling && Time.time < limit) yield return null;
+            Assert.IsTrue(cecilia.IsTravelling, "às 19h, ela deveria ir para casa");
+            limit = Time.time + 40f;
+            while (!cecilia.IsInside && Time.time < limit) yield return null;
+            Time.timeScale = 1f;
+            Assert.IsTrue(cecilia.IsInside, "deveria ter entrado em casa");
+        }
+
+        /// <summary>Anda por todos os trajetos de todos os moradores e confere se há algo sólido no meio.</summary>
+        [UnityTest]
+        public IEnumerator TrajetosDosMoradoresEstaoLivres()
+        {
+            yield return null;
+            var graph = UnityEngine.Object.FindFirstObjectByType<RoadMap>().Graph;
+            var hits = new System.Collections.Generic.List<Collider2D>();
+            var problems = new System.Collections.Generic.HashSet<string>();
+            foreach (var resident in Residents())
+            {
+                var routine = (RoutineBlock[])typeof(NpcController).GetField("routine", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).GetValue(resident);
+                for (int i = 0; i < routine.Length; i++)
+                {
+                    var stops = routine[i].stops.Select(x => x.position).ToArray();
+                    foreach (var from in stops)
+                    {
+                        Check(resident.name, new[] { from }.Concat(graph.FindPath(from, routine[(i + 1) % routine.Length].stops[0].position)).ToArray());
+                        Check(resident.name, stops);
+                    }
+                }
+            }
+            Assert.IsEmpty(problems, string.Join("\n", problems));
+
+            void Check(string who, Vector2[] path)
+            {
+                for (int i = 1; i < path.Length; i++)
+                    for (float k = 0f; k <= 1f; k += 0.15f / Mathf.Max(0.15f, Vector2.Distance(path[i - 1], path[i])))
+                    {
+                        var point = Vector2.Lerp(path[i - 1], path[i], k);
+                        Physics2D.OverlapCircle(point, 0.12f, ContactFilter2D.noFilter, hits);
+                        foreach (var hit in hits)
+                            if (!hit.isTrigger && hit.attachedRigidbody == null) problems.Add($"{who}: {hit.name} em {point.x:0.0}, {156f - point.y:0.0}");
+                    }
+            }
         }
 
         [UnityTest]
@@ -668,8 +743,13 @@ namespace EnchantedVale.Tests
                     yield return Shot(folder, "vila_" + name + part);
                 }
             }
-            clock.SetHour(10f);
-            foreach (var who in new[] { "Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose" })
+            yield return SetHour(17.2f);
+            yield return PlaceInVillage(42f, 41.6f);
+            yield return Shot(folder, "vila_entardecer");
+            yield return SetHour(10f);
+            yield return PlaceInVillage(42f, 38.6f);
+            yield return Shot(folder, "vila_manha");
+            foreach (var who in new[] { "Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose", "Marina", "Orvell", "Davi", "Vessa", "Maelis", "Edith", "Sebastiao", "Rowan", "Livia", "Nyra", "Caio" })
             {
                 var villager = GameObject.Find(who).transform;
                 yield return Place(villager.position.x - 0.9f, MapHeight - villager.position.y);

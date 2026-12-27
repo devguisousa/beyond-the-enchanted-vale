@@ -22,3 +22,9 @@ MonoBehaviour:
     bom saber."
   nextMeetings:
   - "Ainda aqui? ...\xC9. Eu tamb\xE9m."
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "Ainda na rua? Eu tamb\xE9m. Mas eu j\xE1 sou velho."

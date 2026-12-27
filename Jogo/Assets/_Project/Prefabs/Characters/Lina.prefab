@@ -300,6 +300,9 @@ MonoBehaviour:
   stops: []
   speed: 0.95
   noticeDistance: 1.8
+  routine: []
+  roads: {fileID: 0}
+  time: {fileID: 0}
 --- !u!1 &6173001992278155242
 GameObject:
   m_ObjectHideFlags: 0

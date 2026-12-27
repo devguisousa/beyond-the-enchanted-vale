@@ -3,6 +3,7 @@ using EnchantedVale.Characters;
 using EnchantedVale.Dialogue;
 using EnchantedVale.NPCs;
 using EnchantedVale.Player;
+using EnchantedVale.World;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -63,7 +64,7 @@ namespace EnchantedVale.EditorTools
                 ToWorld(700, 706), ToWorld(860, 684), ToWorld(1010, 690, 1.8f), ToWorld(860, 684), ToWorld(700, 706, 1.8f));
 
         /// <summary>A rota começa no primeiro ponto. O z de cada ponto é a pausa, em segundos.</summary>
-        static void BuildNpc(string name, string art, string sheet, float speed, float walkCycle, float promptHeight, DialogueData dialogue, PlayerController player, params Vector3[] route)
+        static NpcController BuildNpc(string name, string art, string sheet, float speed, float walkCycle, float promptHeight, DialogueData dialogue, PlayerController player, params Vector3[] route)
         {
             var root = NewCharacter(name, art, sheet, name + "Sprites", walkCycle, walkCycle, out var view);
             var body = root.GetComponent<Rigidbody2D>();
@@ -92,6 +93,7 @@ namespace EnchantedVale.EditorTools
                 stop.FindPropertyRelative("wait").floatValue = route[i].z;
             }
             data.ApplyModifiedPropertiesWithoutUndo();
+            return controller;
         }
 
         /// <summary>Permite ler ou conversar; a tecla aparece à altura dada, em pixels acima do pivô.</summary>
@@ -119,20 +121,6 @@ namespace EnchantedVale.EditorTools
         {
             foreach (var trigger in UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None))
                 SetReferences(trigger, ("box", box));
-        }
-
-        static void SetRoute(NpcController npc, params (float x, float y, float wait)[] route)
-        {
-            var data = new SerializedObject(npc);
-            var stops = data.FindProperty("stops");
-            stops.arraySize = route.Length;
-            for (int i = 0; i < route.Length; i++)
-            {
-                var stop = stops.GetArrayElementAtIndex(i);
-                stop.FindPropertyRelative("position").vector2Value = ToWorld(route[i].x, route[i].y);
-                stop.FindPropertyRelative("wait").floatValue = route[i].wait;
-            }
-            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static DialogueData MorganaDialogue() => Text("MorganaFirstMeeting", "Morgana", ArtImporter.ImportSingle(MorganaArt + "/morgana_rosto.png"),
@@ -171,12 +159,14 @@ namespace EnchantedVale.EditorTools
                     "E tem umas pedras com desenhos perto da estrada! Você me leva lá? Se não levar, eu vou sozinha.",
                     "É brincadeira. Mais ou menos."
                 },
-                new[] { "Fiquei olhando a estrada pela janela. Passa gente grande, mas criança nenhuma. Estranho, né?" }),
+                new[] { "Fiquei olhando a estrada pela janela. Passa gente grande, mas criança nenhuma. Estranho, né?" },
+                "Já fechei a janela. Você também achou que a rua fica quieta demais quando escurece?"),
             _ => VillageText(objectName) ?? throw new ArgumentException("Sem texto para " + objectName)
         };
 
         /// <summary>Cria o arquivo de texto uma única vez; depois, ele é editado no próprio arquivo.</summary>
-        static DialogueData Text(string file, string speaker, Sprite portrait, string[] first, string[] next)
+        /// <param name="late">Fala de quando escurece, das 17h às 6h. Em portas e objetos, das 20h às 6h, mesmo na primeira vez.</param>
+        static DialogueData Text(string file, string speaker, Sprite portrait, string[] first, string[] next, params string[] late)
         {
             var path = $"{Root}/ScriptableObjects/Dialogue/{file}.asset";
             bool isNew = AssetDatabase.LoadAssetAtPath<DialogueData>(path) == null;
@@ -190,6 +180,16 @@ namespace EnchantedVale.EditorTools
                 SetLines(data.FindProperty("firstMeeting"), first);
                 SetLines(data.FindProperty("nextMeetings"), next);
             }
+            var timed = data.FindProperty("timed");
+            if (late.Length > 0 && timed.arraySize == 0)
+            {
+                timed.arraySize = 1;
+                var option = timed.GetArrayElementAtIndex(0);
+                option.FindPropertyRelative("fromHour").floatValue = portrait != null ? 17f : 20f;
+                option.FindPropertyRelative("toHour").floatValue = 6f;
+                option.FindPropertyRelative("beforeMeeting").boolValue = portrait == null;
+                SetLines(option.FindPropertyRelative("lines"), late);
+            }
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(asset);
             return asset;
@@ -201,7 +201,7 @@ namespace EnchantedVale.EditorTools
             for (int i = 0; i < lines.Length; i++) array.GetArrayElementAtIndex(i).stringValue = lines[i];
         }
 
-        static DialogueBox BuildDialogueBox()
+        static DialogueBox BuildDialogueBox(GameTime time)
         {
             var go = new GameObject("Dialogue Box");
             var document = go.AddComponent<UIDocument>();
@@ -209,7 +209,7 @@ namespace EnchantedVale.EditorTools
             document.sortingOrder = 10;
             document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DialogueUi + "/DialogueBox.uxml");
             var box = go.AddComponent<DialogueBox>();
-            SetReferences(box, ("advanceAction", ActionReference("Player/Interact")));
+            SetReferences(box, ("advanceAction", ActionReference("Player/Interact")), ("time", time));
             return box;
         }
 
