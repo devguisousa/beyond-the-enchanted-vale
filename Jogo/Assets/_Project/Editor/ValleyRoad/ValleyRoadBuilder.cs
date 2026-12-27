@@ -40,7 +40,11 @@ namespace EnchantedVale.EditorTools
             public int width, height, tile, columns, rows, fullGrass;
             public int[] tiles;
             public Placement[] objects;
+            public Building[] buildings;
         }
+
+        /// <summary>Medidas em pixels, relativas ao centro e à base do desenho.</summary>
+        [Serializable] class Building { public string name; public float wall, door, window, smokeX, smokeY, height; public bool hasWindow, hasSmoke; }
 
         [Serializable] class Placement { public string name; public float x, baseY; }
 
@@ -57,6 +61,7 @@ namespace EnchantedVale.EditorTools
             public float? PromptHeight;                   // tem texto para ler
             public bool WindowGlow;                       // janelas que acendem à noite
             public string Art = EnvironmentArt;
+            public int Frames;                            // mais de um desenho: animação contínua
         }
 
         static readonly ObjectSpec Tree = new() { Shadow = new Vector2(14, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-60, 16, 120, 134) };
@@ -230,7 +235,10 @@ namespace EnchantedVale.EditorTools
         static GameObject ObjectPrefab(string name)
         {
             var spec = Specs[name];
-            var root = NewSprite(name, ArtImporter.ImportSingle($"{spec.Art}/{name}.png", 0.5f, spec.SortLine), spec.Order).gameObject;
+            var frames = Enumerable.Range(0, spec.Frames).Select(i => ArtImporter.ImportSingle($"{spec.Art}/{name}_{i}.png", 0.5f, spec.SortLine)).ToArray();
+            var root = NewSprite(name, spec.Frames > 0 ? frames[0] : ArtImporter.ImportSingle($"{spec.Art}/{name}.png", 0.5f, spec.SortLine), spec.Order).gameObject;
+            if (spec.Frames > 0) Animate(root, frames, 4f);
+            if (spec.Art == VillageArt) AddVillageDetails(root, name, spec.SortLine);
             if (spec.HasShadow)
             {
                 var shadow = NewSprite("Shadow", ArtImporter.ImportSingle($"{spec.Art}/{name}_sombra.png"), -50);
@@ -260,7 +268,7 @@ namespace EnchantedVale.EditorTools
                 glow.transform.SetParent(root.transform, false);
                 SetReferences(glow.gameObject.AddComponent<NightGlow>(), ("sprite", glow));
             }
-            if (spec.PromptHeight.HasValue) AddDialogue(root, spec.PromptHeight.Value - spec.SortLine, name == "placa" ? "Ler" : "Examinar");
+            if (spec.PromptHeight.HasValue) AddDialogue(root, spec.PromptHeight.Value - spec.SortLine, name is "placa" or "quadro" ? "Ler" : "Examinar");
             return SavePrefab(root, Root + "/Prefabs/Environment/" + name + ".prefab");
         }
 

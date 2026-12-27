@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using System.IO;
 using EnchantedVale.Characters;
 using EnchantedVale.Core;
@@ -166,10 +167,10 @@ namespace EnchantedVale.Tests
         }
 
         /// <summary>Ponto do vilarejo, em tiles a partir do alto.</summary>
-        IEnumerator PlaceInVillage(float x, float yFromTop) => Place(x, MapHeight - (142f - yFromTop));
+        IEnumerator PlaceInVillage(float x, float yFromTop) => Place(x, MapHeight - (156f - yFromTop));
 
         [UnityTest]
-        public IEnumerator MoradoresDoVilarejoConversam([Values("Garrick", "Cecilia", "Dalva")] string who)
+        public IEnumerator MoradoresDoVilarejoConversam([Values("Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose")] string who)
         {
             var villager = GameObject.Find(who).transform;
             yield return Place(villager.position.x - 0.9f, MapHeight - villager.position.y);
@@ -186,16 +187,33 @@ namespace EnchantedVale.Tests
         [UnityTest]
         public IEnumerator PortasEConstrucoesDoVilarejo()
         {
-            foreach (var (x, y) in new[] { (29f, 13.2f), (17.3f, 19.9f), (7.6f, 19.7f), (41.7f, 19.9f), (15.2f, 32.1f), (43.7f, 32.1f) })
+            var doors = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).Where(d => d.name.StartsWith("porta_")).ToArray();
+            Assert.AreEqual(17, doors.Length);
+            foreach (var door in doors)
             {
-                yield return PlaceInVillage(x, y + 0.9f);
+                Vector2 at = door.transform.position;
+                yield return Place(at.x, MapHeight - (at.y - 1f));
                 Hold(Key.W);
-                yield return new WaitForSeconds(0.8f);
+                yield return new WaitForSeconds(0.7f);
                 Hold();
                 yield return null;
-                Assert.Less(player.transform.position.y, 142f - y + 0.3f, $"não pode atravessar a parede em {x}, {y}");
-                Assert.AreEqual("Bater", player.GetComponent<PlayerInteractor>().Hint, $"porta em {x}, {y}");
+                Assert.Less(player.transform.position.y, at.y + 0.4f, $"não pode atravessar {door.name}");
+                Assert.That(player.GetComponent<PlayerInteractor>().Hint, Is.EqualTo("Bater").Or.EqualTo("Examinar"), door.name);
             }
+        }
+
+        [UnityTest]
+        public IEnumerator MoinhoGiraEGalinhaFoge()
+        {
+            var blades = GameObject.Find("pas").GetComponent<SpriteRenderer>();
+            var first = blades.sprite;
+            yield return new WaitForSeconds(0.4f);
+            Assert.AreNotEqual(first, blades.sprite);
+
+            var chicken = GameObject.Find("Chicken").transform;
+            yield return Place(chicken.position.x - 0.5f, MapHeight - chicken.position.y);
+            yield return new WaitForSeconds(1f);
+            Assert.Greater(Vector2.Distance(chicken.position, player.transform.position), 0.9f, "a galinha deveria se afastar");
         }
 
         /// <summary>Ponto do interior da casa, em pixels da sala.</summary>
@@ -643,19 +661,15 @@ namespace EnchantedVale.Tests
             {
                 string part = hour < 12f ? "_dia" : "_noite";
                 clock.SetHour(hour);
-                yield return PlaceInVillage(29f, 27f);
-                yield return Shot(folder, "vila_praca" + part);
-                yield return PlaceInVillage(18f, 22.2f);
-                yield return Shot(folder, "vila_oeste" + part);
-                yield return PlaceInVillage(42.4f, 23.2f);
-                yield return Shot(folder, "vila_leste" + part);
-                yield return PlaceInVillage(29f, 15.4f);
-                yield return Shot(folder, "vila_biblioteca" + part);
-                yield return PlaceInVillage(29f, 38f);
-                yield return Shot(folder, "vila_entrada" + part);
+                foreach (var (name, x, y) in new[] { ("praca", 42f, 38.6f), ("loja", 31f, 36.2f), ("ferraria", 58f, 37.2f), ("biblioteca", 42.6f, 29.6f), ("entrada", 42f, 52f),
+                    ("estalagem", 57f, 26.4f), ("pedra", 12f, 26.4f), ("moinho", 10.6f, 41.4f), ("cabana", 26f, 26.4f), ("carpintaria", 12.6f, 36.2f), ("celeiro", 73f, 37f), ("lago", 24.6f, 37.8f), ("sul", 62f, 47.8f) })
+                {
+                    yield return PlaceInVillage(x, y);
+                    yield return Shot(folder, "vila_" + name + part);
+                }
             }
             clock.SetHour(10f);
-            foreach (var who in new[] { "Garrick", "Cecilia", "Dalva" })
+            foreach (var who in new[] { "Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose" })
             {
                 var villager = GameObject.Find(who).transform;
                 yield return Place(villager.position.x - 0.9f, MapHeight - villager.position.y);

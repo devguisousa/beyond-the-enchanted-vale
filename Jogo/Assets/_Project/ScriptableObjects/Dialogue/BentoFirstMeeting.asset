@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: BentoFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: BentoFirstMeeting
+  speakerName: Bento
+  portrait: {fileID: 21300000, guid: c45f8e3e16f6c0d269812c20e18fab36, type: 3}
+  firstMeeting:
+  - "Opa! Pise s\xF3 no caminho, que a couve \xE9 sens\xEDvel."
+  - "Bento. Se a sua cenoura nascer torta, \xE9 normal. Se nascer olhando para voc\xEA,
+    me chame."
+  - "Meu menino cuidava das galinhas. Agora prefere ficar dentro de casa. \xC9 fase.
+    Deve ser fase."
+  nextMeetings:
+  - "Regue de manh\xE3. A terra agradece, e as costas tamb\xE9m."
