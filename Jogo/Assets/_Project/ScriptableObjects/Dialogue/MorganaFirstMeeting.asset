@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
   m_Name: MorganaFirstMeeting
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: MorganaFirstMeeting
   speakerName: Morgana
   portrait: {fileID: 21300000, guid: 13a37299b76b110f384531fa3de015ad, type: 3}
   firstMeeting:

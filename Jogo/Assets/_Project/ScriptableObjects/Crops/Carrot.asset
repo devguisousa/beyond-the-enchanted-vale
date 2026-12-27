@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c798cb5832775fd22ada03b52a81515d, type: 3}
   m_Name: Carrot
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Farming.CropData
+  id: carrot
   seed: {fileID: 11400000, guid: 020f3d5416f523d65bb838b49be41b2f, type: 2}
   harvest: {fileID: 11400000, guid: 1ae3d57720c34e6a49df38c41e3285af, type: 2}
   harvestCount: 2

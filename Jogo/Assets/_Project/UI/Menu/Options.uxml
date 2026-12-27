@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="Menu.uss" />
+    <ui:VisualElement name="options" class="panel">
+        <ui:Label text="Configurações" class="panel-title" />
+        <ui:Button name="option-animations" class="menu-button" />
+        <ui:Button name="option-fullscreen" class="menu-button" />
+        <ui:Button name="option-back" text="Voltar" class="menu-button" />
+    </ui:VisualElement>
+</ui:UXML>

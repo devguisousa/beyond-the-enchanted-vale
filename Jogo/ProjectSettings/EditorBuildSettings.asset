@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/MainMenu.unity
+    guid: cf7d358d89ef227bf9b1b6a2585a4176
+  - enabled: 1
     path: Assets/_Project/Scenes/ValleyRoad.unity
     guid: 9a4c0964c94289c74b87a9ce5ab342ea
   m_configObjects:

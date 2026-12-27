@@ -1,0 +1,21 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Template name="Options" src="Options.uxml" />
+    <Style src="Menu.uss" />
+    <ui:VisualElement name="menu" class="menu-screen">
+        <ui:Label name="title" text="Beyond the&#10;Enchanted Vale" />
+        <ui:VisualElement name="home" class="panel plain">
+            <ui:Button name="continue" class="menu-button" />
+            <ui:Button name="new-game" text="Novo jogo" class="menu-button" />
+            <ui:Button name="settings" text="Configurações" class="menu-button" />
+            <ui:Button name="quit" text="Sair" class="menu-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="naming" class="panel">
+            <ui:Label text="Como você se chama?" class="panel-title" />
+            <ui:TextField name="hero-name" />
+            <ui:Label name="overwrite-warning" text="Seu jogo salvo só será substituído quando você dormir no jogo novo." />
+            <ui:Button name="start" text="Começar" class="menu-button" />
+            <ui:Button name="naming-back" text="Voltar" class="menu-button" />
+        </ui:VisualElement>
+        <ui:Instance template="Options" />
+    </ui:VisualElement>
+</ui:UXML>

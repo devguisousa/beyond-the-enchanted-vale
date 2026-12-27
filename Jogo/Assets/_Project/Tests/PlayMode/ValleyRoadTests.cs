@@ -7,7 +7,10 @@ using EnchantedVale.Dialogue;
 using EnchantedVale.Farming;
 using EnchantedVale.Interaction;
 using EnchantedVale.NPCs;
+using EnchantedVale.Menu;
 using EnchantedVale.Player;
+using EnchantedVale.Saving;
+using EnchantedVale.Settings;
 using EnchantedVale.UI;
 using EnchantedVale.World;
 using NUnit.Framework;
@@ -28,15 +31,26 @@ namespace EnchantedVale.Tests
         Keyboard keyboard;
         PlayerController player;
         CharacterView view;
+        bool originalAnimations;
 
         [UnitySetUp]
         public IEnumerator SetUp()
         {
+            // nada de tocar no jogo salvo nem nas preferências de quem está testando
+            SaveFile.FolderOverride = Path.Combine(Path.GetTempPath(), "vale-test-" + Guid.NewGuid().ToString("N"));
+            originalAnimations = GameSettings.ActionAnimations;
+            GameSettings.ActionAnimations = false;
+            GameSession.StartNew("Teste");
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
 #if UNITY_EDITOR
             InputSystem.settings.editorInputBehaviorInPlayMode = InputSettings.EditorInputBehaviorInPlayMode.AllDeviceInputAlwaysGoesToGameView;
 #endif
             keyboard = InputSystem.AddDevice<Keyboard>("TestKeyboard");
+            yield return LoadValley();
+        }
+
+        IEnumerator LoadValley()
+        {
             yield return SceneManager.LoadSceneAsync("ValleyRoad");
             player = UnityEngine.Object.FindFirstObjectByType<PlayerController>();
             view = player.GetComponent<CharacterView>();
@@ -44,7 +58,12 @@ namespace EnchantedVale.Tests
         }
 
         [TearDown]
-        public void TearDown() => InputSystem.RemoveDevice(keyboard);
+        public void TearDown()
+        {
+            InputSystem.RemoveDevice(keyboard);
+            GameSettings.ActionAnimations = originalAnimations;
+            SaveFile.FolderOverride = null;
+        }
 
         [UnityTest]
         public IEnumerator AndaCorreEPara()
@@ -230,6 +249,133 @@ namespace EnchantedVale.Tests
         }
 
         [UnityTest]
+        public IEnumerator DormirSalvaEContinuarDevolveTudo()
+        {
+            yield return PlantAndWater(1);
+            player.Story.Add("MorganaFirstMeeting");
+            yield return SleepAtTheDoor();
+            var saved = SaveFile.Read();
+            Assert.IsNotNull(saved, "dormir deveria salvar");
+
+            GameSession.Continue(saved);
+            yield return LoadValley();
+            var plot = UnityEngine.Object.FindFirstObjectByType<Garden>().Plots[0].State;
+            Assert.AreEqual("Teste", player.HeroName);
+            Assert.AreEqual(2, UnityEngine.Object.FindFirstObjectByType<GameTime>().Clock.Day);
+            Assert.AreEqual("carrot", plot.Crop.Id);
+            Assert.AreEqual(1, plot.GrownDays);
+            Assert.AreEqual(8, player.Inventory.Items[1].Count);
+            Assert.IsTrue(player.Story.Has("MorganaFirstMeeting"));
+            Assert.AreEqual(12f, player.transform.position.x, 0.1f);
+        }
+
+        [UnityTest]
+        public IEnumerator AnimacaoDePlantarTravaETermina()
+        {
+            GameSettings.ActionAnimations = true;
+            yield return StandAtFirstPlot();
+            yield return Tap(Key.Digit2);
+            yield return Tap(Key.E);
+            var plot = UnityEngine.Object.FindFirstObjectByType<Garden>().Plots[0].State;
+            Assert.IsTrue(player.IsLocked);
+            Assert.IsTrue(plot.IsEmpty, "a semente só cai no meio do gesto");
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsFalse(plot.IsEmpty);
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsTrue(player.CanAct);
+            StringAssert.StartsWith("heroi_0", player.GetComponent<SpriteRenderer>().sprite.name, "deveria voltar à animação normal");
+        }
+
+        [UnityTest]
+        public IEnumerator PausaCongelaEContinua()
+        {
+            var pause = UnityEngine.Object.FindFirstObjectByType<PauseMenu>();
+            yield return Tap(Key.Escape);
+            Assert.IsTrue(pause.IsOpen);
+            Assert.AreEqual(0f, Time.timeScale);
+            Press(pause, "pause-continue");
+            yield return null;
+            Assert.IsFalse(pause.IsOpen);
+            Assert.AreEqual(1f, Time.timeScale);
+        }
+
+        [UnityTest]
+        public IEnumerator MenuComecaJogoNovoComONome()
+        {
+            yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
+            var root = menu.GetComponent<UIDocument>().rootVisualElement;
+            Assert.IsFalse(root.Q<Button>("continue").enabledSelf, "sem jogo salvo, não há o que continuar");
+            Press(menu, "new-game");
+            root.Q<TextField>("hero-name").value = "Ana";
+            Press(menu, "start");
+            yield return null;
+            yield return null;
+            Assert.AreEqual("Ana", UnityEngine.Object.FindFirstObjectByType<PlayerController>().HeroName);
+        }
+
+        [UnityTest]
+        public IEnumerator ConfiguracaoDesligaAsAnimacoes()
+        {
+            GameSettings.ActionAnimations = true;
+            yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
+            Press(menu, "settings");
+            Press(menu, "option-animations");
+            Assert.IsFalse(GameSettings.ActionAnimations);
+            StringAssert.EndsWith("não", menu.GetComponent<UIDocument>().rootVisualElement.Q<Button>("option-animations").text);
+        }
+
+        [UnityTest]
+        public IEnumerator CliqueDoMouseFuncionaNoMenuENoInventario()
+        {
+            if (Application.isBatchMode) Assert.Ignore("Sem janela, a Unity não entrega o mouse à interface. Rode pelo editor.");
+            var mouse = InputSystem.AddDevice<Mouse>("TestMouse");
+            try
+            {
+                yield return Tap(Key.Tab);
+                var slots = UnityEngine.Object.FindFirstObjectByType<Hud>().GetComponent<UIDocument>().rootVisualElement.Q("bag-grid");
+                yield return Click(mouse, slots[0]);
+                yield return Click(mouse, slots[9]);
+                Assert.IsTrue(player.Inventory.Items[0].IsEmpty, "o regador deveria ter saído do primeiro espaço");
+                Assert.AreEqual("watering_can", player.Inventory.Items[9].Item.Id);
+
+                yield return SceneManager.LoadSceneAsync("MainMenu");
+                yield return null;
+                var root = UnityEngine.Object.FindFirstObjectByType<MainMenu>().GetComponent<UIDocument>().rootVisualElement;
+                yield return Click(mouse, root.Q("new-game"));
+                Assert.AreEqual(DisplayStyle.Flex, root.Q("naming").resolvedStyle.display);
+            }
+            finally { InputSystem.RemoveDevice(mouse); }
+        }
+
+        static IEnumerator Click(Mouse mouse, VisualElement element)
+        {
+            yield return null;
+            var panel = element.panel.visualTree.worldBound;
+            var center = element.worldBound.center;
+            var position = new Vector2(center.x / panel.width * Screen.width, Screen.height - center.y / panel.height * Screen.height);
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
+            yield return null;
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = position }.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left));
+            yield return null;
+            yield return null;
+            InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
+            yield return null;
+            yield return null;
+        }
+
+        static void Press(Component owner, string buttonName)
+        {
+            var button = owner.GetComponent<UIDocument>().rootVisualElement.Q<Button>(buttonName);
+            using var submit = NavigationSubmitEvent.GetPooled();
+            submit.target = button;
+            button.SendEvent(submit);
+        }
+
+        [UnityTest]
         public IEnumerator InventarioAbreEPausaOTempo()
         {
             var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
@@ -298,9 +444,22 @@ namespace EnchantedVale.Tests
             var clock = UnityEngine.Object.FindFirstObjectByType<GameTime>().Clock;
 
             yield return Shot(folder, "casa");
-            yield return PlantAndWater(3);
-            yield return Shot(folder, "horta");
-            yield return new WaitForSeconds(1f);
+            GameSettings.ActionAnimations = true;
+            for (int i = 0; i < 2; i++)
+            {
+                yield return StandAtFirstPlot(i);
+                yield return Tap(Key.Digit2);
+                yield return Tap(Key.E);
+                yield return new WaitForSeconds(0.40f);
+                if (i == 1) yield return Shot(folder, "plantando");
+                yield return new WaitForSeconds(0.6f);
+                yield return Tap(Key.Digit1);
+                yield return Tap(Key.E);
+                yield return new WaitForSeconds(0.40f);
+                if (i == 1) yield return Shot(folder, "regando");
+                yield return new WaitForSeconds(0.6f);
+            }
+            GameSettings.ActionAnimations = false;
             for (int i = 0; i < 2; i++)
             {
                 UnityEngine.Object.FindFirstObjectByType<GameTime>().SleepUntilMorning();
@@ -349,6 +508,21 @@ namespace EnchantedVale.Tests
             clock.SetHour(22f);
             yield return null;
             yield return Shot(folder, "portao_noite");
+            yield return Tap(Key.Escape);
+            yield return Shot(folder, "pausa");
+            Press(UnityEngine.Object.FindFirstObjectByType<PauseMenu>(), "pause-continue");
+
+            UnityEngine.Object.FindFirstObjectByType<SaveManager>().Save();
+            yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
+            yield return Shot(folder, "menu");
+            Press(menu, "new-game");
+            menu.GetComponent<UIDocument>().rootVisualElement.Q<TextField>("hero-name").value = "Ana";
+            yield return Shot(folder, "nome");
+            Press(menu, "naming-back");
+            Press(menu, "settings");
+            yield return Shot(folder, "configuracoes");
         }
 
         void Hold(params Key[] keys) => InputSystem.QueueStateEvent(keyboard, new KeyboardState(keys));

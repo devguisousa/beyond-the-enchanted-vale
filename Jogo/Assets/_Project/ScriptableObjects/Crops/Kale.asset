@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c798cb5832775fd22ada03b52a81515d, type: 3}
   m_Name: Kale
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Farming.CropData
+  id: kale
   seed: {fileID: 11400000, guid: 27018f27e96b90ecc9ff9b1288e02171, type: 2}
   harvest: {fileID: 11400000, guid: 2e9ca8c04eb8841ceb72a3c30313449c, type: 2}
   harvestCount: 2
