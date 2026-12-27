@@ -23,6 +23,7 @@ import mapa  # noqa: E402
 import moradores  # noqa: E402
 import pecas  # noqa: E402
 import rosto  # noqa: E402
+import salas  # noqa: E402
 import vegetacao  # noqa: E402
 import vila_casas as vila  # noqa: E402
 import vila_mapa  # noqa: E402
@@ -141,7 +142,7 @@ def main():
     Image.open(f"{m.SAIDA}/morgana.png").convert("RGBA").crop((26, 15, 54, 43)).save(f"{mor}/morgana_rosto.png")
     tecla("E").save(f"{pasta('UI')}/tecla_e.png")
     for n in moradores.QUEM:
-        x, y = 26, {"cecilia": 11, "bento": 12, "sebastiao": 13, "rowan": 19, "livia": 19, "nyra": 19, "caio": 19}.get(n, 15)
+        x, y = 26, {"cecilia": 11, "bento": 12, "sebastiao": 13, "rowan": 20, "livia": 21, "nyra": 20, "caio": 21, "clara": 24, "miguel": 22, "wren": 24, "tomas": 25}.get(n, 15)
         f, d = moradores.folha(n), pasta("Characters", n.capitalize())
         f.save(f"{m.SAIDA}/{n}.png"); f.save(f"{d}/{n}.png"); f.crop((x, y, x + 28, y + 28)).save(f"{d}/{n}_rosto.png")
         sombra(20, n).save(f"{d}/{n}_sombra.png")
@@ -203,6 +204,8 @@ def main():
     aldeia_mapa["objects"] = [o for o in aldeia_mapa["objects"] if o["name"] != "lago"]
     aldeia_mapa["water"] = [{"art": n, "x": x, "y": y, "frames": len(q)} for n, q, x, y in aguas]
     aldeia_mapa["waterSolids"] = [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in caixas]
+    salas.exportar(pasta("Environments", "Rooms"))
+    json.dump({"rooms": [{"name": n, "width": w, "height": h, "furniture": [{"name": p, "x": x, "baseY": y, "width": a, "depth": d} for p, x, y, a, d in mob]} for n, (w, h, mob) in salas.MOBILIA.items()]}, open(f"{ed}/rooms_layout.json", "w"))
     json.dump(aldeia_mapa, open(f"{ed}/village_layout.json", "w"))
     fundo_menu(mapa_vale).save(f"{pasta('UI')}/fundo_menu.png")
     print("exportado:", sum(len(f) for _, _, f in os.walk(ART)), "imagens")

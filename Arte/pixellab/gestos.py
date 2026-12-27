@@ -28,6 +28,8 @@ PROPS = {
     "ramo": ("..v.v", ".vVvv", "..Vv.", ".vV..", "..V..", "..V.."),
     "bola": (".ppk.", "ppkkp", "pkppp", "kkppP", ".pPP."),
     "la": (".rrr.", "rrRrr", "rRrRr", "rrRrr", ".RRR."),
+    "caneca": ("ppppp.", "nnmMMn", "nnmM.n", "FFFFFn", "nnmM..", "nnmM.."),
+    "pano": ("pPp.", "ppPp", ".pPp", "..P."),
     "chapeu_mao": ("..mmm..", ".mmmMM.", "mmmMMMM", "kkkkkkk"),
 }
 # balões de emoção: desenho pequeno, com o pontudo voltado para quem fala
@@ -86,11 +88,11 @@ class Corpo:
             seg, topo, x0, x1 = f.partes(q, 0); self.meio = (x0 + x1 + 1) / 2; seg_ = {}
             for (x, y), k in seg.items():
                 if self.jovem:
-                    if y in mo.JOVEM:
+                    if y in mo.fileiras(nome):
                         continue
                     if y > 35:
                         x += 1 if x < self.meio - 5 else -1 if x > self.meio + 4 else 0
-                    y += sum(1 for t in mo.JOVEM if t > y)
+                    y += sum(1 for t in mo.fileiras(nome) if t > y)
                 seg_[x, y] = k
             self.seg, self.topo = seg_, topo + self.jovem
             r = mo.RECEITAS[nome].__closure__; roupa = next(v.cell_contents for v in r if isinstance(v.cell_contents, dict) and "manga" in v.cell_contents); self.manga = roupa["manga"]; self.pele = roupa.get("pele", mo.PELE); self.curta = roupa.get("curta")
@@ -233,6 +235,34 @@ def arrumar(b, i):
     b.braco(o, -1, (-11, 26), (-7 + a, 29 - abs(a) * .5)); b.braco(o, 1, (11, 26), (7 + a, 29 + abs(a) * .3)); ponto(o, b.meio + 7 + a, b.topo + 26, "o"); ponto(o, b.meio + 8 + a, b.topo + 26, "o"); ponto(o, b.meio + 7 + a, b.topo + 25, "v"); return o
 
 
+def pular_corda(b, i):
+    """Pula corda no lugar."""
+    a = float(i) / 8 * 2 * math.pi; sobe = max(0, math.sin(a)) * 6; o = pular(b.base.copy(), sobe); o2 = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); x, y = b.meio, b.topo + 26 - sobe
+    for k in range(41):                                                # a corda passa por trás e pela frente
+        u = k / 40; cx_ = x - 13 + 26 * u; arco = math.sin(u * math.pi); ponto(o2, cx_, y + arco * 24 * -math.cos(a + math.pi), "y"); ponto(o2, cx_, y + 1 + arco * 24 * -math.cos(a + math.pi), "Y")
+    r = Image.new("RGBA", (Q, Q), (0, 0, 0, 0))
+    for im in ((o2, o) if math.cos(a) < 0 else (o, o2)):
+        r.alpha_composite(im)
+    return r
+
+
+def pescar(b, i):
+    """Vara na mão, linha na água, e um puxão de vez em quando."""
+    o = b.base.copy(); b.sem_braco(o, 1); a = L((0, 0, 1, 0, 0, -3, -5, -2), i); x, y = b.meio, b.topo; v = Image.new("RGBA", (Q, Q), (0, 0, 0, 0))
+    for t in range(60):
+        u = t / 59; ponto(v, x + 8 + 15 * u, y + 28 - (26 - a * 2) * u ** .8, "n"); ponto(v, x + 8 + 15 * u, y + 29 - (26 - a * 2) * u ** .8, "M")
+    for t in range(0, 29 - round(a * 2)):                              # a linha cai na água, atrás dele
+        ponto(v, x + 23, y + 3 + a * 2 + t, "f")
+    for k, c_ in enumerate("rr"):                                      # boia
+        ponto(v, x + 23, y + 32 + k + (1 if a < -1 else 0), c_)
+    b.braco(o, 1, (12, 27), (9, 27 + a * .4)); o.alpha_composite(v); return o
+
+
+def polir(b, i):
+    """Seca uma caneca com o pano."""
+    o = mover_cabeca(b.base.copy(), b.topo, 0, 1); b.sem_braco(o, 1); b.sem_braco(o, -1); a = L((0, 1, 2, 1, 0, -1, -2, -1), i); b.braco(o, -1, (-10, 27), (-4, 28)); prop(o, "caneca", b.meio - 3, b.topo + 23); b.braco(o, 1, (11, 26), (4 + a * .6, 27 + a)); prop(o, "pano", b.meio + 2 + a * .6, b.topo + 27 + a); return o
+
+
 def comer(b, i):
     o = b.base.copy(); b.sem_braco(o, 1); y = L((26, 21, 16, 16, 16, 20, 25, 27), i); b.braco(o, 1, (12, 26), (5 if i in (2, 3, 4) else 7, y)); prop(o, "pao", b.meio + (2 if i in (2, 3, 4) else 5), b.topo + y - 4)
     if i in (3, 4):
@@ -360,7 +390,9 @@ def festejar(b, i):
 
 # trabalho e, ao ver o herói: desconhecido, conhecido, amigo e próximo
 GESTOS = {
-    "garrick": (martelar, cruzar, assentir, acenar, abracar), "cecilia": (arrumar, acenar, acenar, festejar, abracar), "thorne": (serrar, olhar, assentir, acenar, festejar), "bento": (capinar, assentir, tirar_chapeu, acenar, abracar),
+    "hazel": (tricotar, assentir, acenar, acenar, abracar), "rosa": (varrer, acenar, acenar, festejar, abracar), "otavio": (pescar, olhar, assentir, acenar, abracar), "teresa": (arrumar, assentir, acenar, acenar, abracar), "ysla": (varrer, assentir, acenar, festejar, abracar), "naevra": (anotar, olhar, assentir, acenar, abracar),
+    "clara": (colher, assustar, acenar, festejar, abracar), "miguel": (pular_corda, acenar, festejar, festejar, abracar), "wren": (ler, recuar, olhar, acenar, abracar), "tomas": (comer, recuar, olhar, acenar, festejar),
+        "jonas": (polir, acenar, acenar, festejar, abracar), "garrick": (martelar, cruzar, assentir, acenar, abracar), "cecilia": (arrumar, acenar, acenar, festejar, abracar), "thorne": (serrar, olhar, assentir, acenar, festejar), "bento": (capinar, assentir, tirar_chapeu, acenar, abracar),
     "ambrose": (barba_, negar, cruzar, assentir, acenar), "eleanor": (ler, assustar, assentir, acenar, festejar), "marina": (anotar, assentir, acenar, acenar, abracar), "orvell": (colher, olhar, assentir, acenar, abracar),
     "davi": (mapa, assentir, acenar, festejar, abracar), "vessa": (comer, acenar, acenar, festejar, abracar), "sebastiao": (cochilar, assentir, tirar_chapeu, acenar, abracar), "rowan": (pedrinha, cruzar, dar_de_ombros, assentir, acenar),
     "livia": (varrer, assentir, acenar, festejar, abracar), "nyra": (espiar, assustar, acenar, festejar, abracar), "caio": (embaixadinha, acenar, festejar, festejar, abracar), "dalva": (tricotar, olhar, assentir, acenar, abracar),

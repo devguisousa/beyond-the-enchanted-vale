@@ -19,7 +19,8 @@ import rosto  # noqa: E402
 Q, LINHA = m.Q, h.LINHA
 
 
-JOVEM = (38, 44, 50, 56)                                             # fileiras retiradas: 45 px de altura
+JOVEM = (37, 41, 45, 50, 54, 58, 61)                                # fileiras retiradas nos adolescentes: 42 px de altura
+CRIANCA = lina.FILEIRAS                                              # crianças: 40 px, como a Lina
 
 
 def vestida(q, cabelo, xale, vestido, iris=(108, 76, 60)):
@@ -150,6 +151,21 @@ def chapeu(o, d, topo, meio):
     f.colar(o, {(int(meio) - 12 + i, topo - 2 + j): P[int(k)] for j, l in enumerate(des) for i, k in enumerate(l[::-1] if d in (3, 4) else l) if k != "."})
 
 
+def afinar(o, topo):
+    """Deixa o contorno da cabeça com um pixel só: tira o preto que não encosta em nenhuma cor."""
+    for _ in range(2):
+        sobra = []
+        for y in range(max(1, topo - 4), topo + 16):
+            for x in range(1, Q - 1):
+                p = o.getpixel((x, y))
+                if p[3] and sum(p[:3]) < 50:
+                    viz = [o.getpixel((x + i, y + j)) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+                    if any(not v[3] for v in viz) and not any(v[3] and sum(v[:3]) >= 50 for v in viz):
+                        sobra.append((x, y))
+        for p in sobra:
+            o.putpixel(p, (0, 0, 0, 0))
+
+
 def pessoa(cabelo, roupa, penteado=None, depois=None, barba=None, jovem=False, fitas=None):
     """Receita de um morador: cores do cabelo, roupa, penteado e acabamentos."""
     def montar(q, d, i, a):
@@ -165,7 +181,8 @@ def pessoa(cabelo, roupa, penteado=None, depois=None, barba=None, jovem=False, f
             rosto.barba(o, q, d, barba[1], barba[0])
         if depois:
             depois(o, seg, d, topo, x0, x1, meio)
-        return lina.encurtar(o, round(meio), JOVEM) if jovem else o
+        afinar(o, topo)
+        return lina.encurtar(o, round(meio), jovem) if jovem else o
     return montar
 
 
@@ -203,10 +220,12 @@ def careca(o, q, seg, d, s, v, topo, x0, x1):
                 if k == "pele" and y > topo + 8 or k in ("rosto", "camisa") and sum(o.getpixel((x, y))[:3]) > 660:
                     continue
                 if dentro:
-                    if y < topo + 9 or k in (None, "cabelo", "rosto"):
+                    if y < topo + 9 or k in (None, "cabelo", "rosto") or k == "linha" and x > cx + rx - 3:
                         o.putpixel((x, y), pele_(x, y))
                 elif k is not None or o.getpixel((x, y))[3]:
                     o.putpixel((x, y), (0, 0, 0, 0))
+            elif k == "linha" and d == 2 and y <= topo + 10 and x > cx + rx - 3.5 and seg.get((x + 1, y)):
+                o.putpixel((x, y), pele_(x, y))
             elif k in ("cabelo", "rosto") and sum(o.getpixel((x, y))[:3]) < 660 and d < 3 and (abs(x - cx) < rx - 2.6 if d == 0 else x > cx - 1.5):
                 o.putpixel((x, y), pele_(x, y))
     atras = {1: -2.5, 2: -1.0}.get(d)
@@ -240,6 +259,10 @@ def puffs(o, q, seg, d, s, v, topo, x0, x1):
 
 def _marina(o, seg, topo, meio, d):
     avental(o, seg, topo, meio, d, LINHO, 21, 41, 5)
+
+
+def _jonas(o, seg, topo, meio, d):
+    avental(o, seg, topo, meio, d, LINHO, 27, 41, 5.6, False)
 
 
 def _nyra(o, seg, topo, meio, d):
@@ -328,6 +351,8 @@ RECEITAS = {
     "marina": pessoa(CHOCOLATE, {"decote": True, "manga": C((132, 184, 172)), "tronco": "manga", "barra": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((104, 72, 62)), "pele": MORENA, "vestido": True, "sobre": _marina}, lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 15, 7, 6, (206, 92, 84))),
     # túnica comprida com cordão de ervas e cabelo grisalho preso
     "orvell": pessoa(GRISALHO, {"manga": C((130, 150, 96)), "tronco": "manga", "barra": "manga", "gola": C((206, 178, 120)), "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "barra", "bota": C((112, 86, 62)), "pele": PELE, "vestido": True, "sobre": _orvell}, lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 14, 5, 11, (120, 90, 60)), barba=("curta", [(196, 186, 180), (160, 150, 150), (122, 112, 118), (84, 76, 88)])),
+    # estalajadeiro: camisa arregaçada, colete vinho, pano de prato no avental e bigode
+    "jonas": pessoa(CHOCOLATE, {"decote": True, "manga": C((236, 226, 202)), "curta": 24, "tronco": C((136, 66, 74)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((104, 92, 88)), "calca": "barra", "bota": C((86, 62, 58)), "pele": MORENA, "calca_na_barra": True, "sobre": _jonas}, lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), lambda o, seg, d, topo, x0, x1, meio: bigode(o, d, topo, meio, CHOCOLATE[1:])),
     # colete de couro, camisa dobrada e cabelo crespo
     "davi": pessoa(PRETO, {"decote": True, "manga": C((236, 224, 196)), "curta": 26, "tronco": C((168, 116, 74)), "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "barra": C((96, 112, 100)), "calca": "barra", "bota": C((120, 82, 58)), "pele": NEGRA, "calca_na_barra": True, "sobre": _davi}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 3, 1), barba=("curta", [(84, 60, 64), (62, 44, 52), (46, 32, 44), (32, 22, 36)])),
     # poncho de viagem e trança única
@@ -335,14 +360,57 @@ RECEITAS = {
     # camisa branca, suspensório e boina
     "sebastiao": pessoa(BRANCO, {"decote": True, "manga": C((232, 226, 212)), "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((132, 108, 88)), "calca": "barra", "bota": C((92, 66, 58)), "pele": MORENA, "calca_na_barra": True, "sobre": _sebastiao}, lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), lambda o, seg, d, topo, x0, x1, meio: (bigode(o, d, topo, meio, BRANCO), boina(o, d, topo, meio))),
     # colete escuro sem manga e cabelo espetado
-    "rowan": pessoa(PRETO, {"decote": True, "manga": C((190, 72, 64)), "curta": 22, "tronco": C((92, 84, 102)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((88, 78, 82)), "calca": "barra", "bota": C((70, 54, 60)), "pele": PELE, "calca_na_barra": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.espetado(o, topo, x0, x1, d), jovem=True),
+    "rowan": pessoa(PRETO, {"decote": True, "manga": C((190, 72, 64)), "curta": 22, "tronco": C((92, 84, 102)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((88, 78, 82)), "calca": "barra", "bota": C((70, 54, 60)), "pele": PELE, "calca_na_barra": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.espetado(o, topo, x0, x1, d), jovem=JOVEM),
     # vestido oliva, avental curto e chanel com fita
-    "livia": pessoa(CHOCOLATE, {"decote": True, "manga": C((160, 164, 108)), "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((118, 78, 62)), "pele": PELE, "vestido": True, "sobre": _livia}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s * .5, v * .4, topo, x0, x1, 10), faixa((228, 128, 82)), jovem=True),
+    "livia": pessoa(CHOCOLATE, {"decote": True, "manga": C((160, 164, 108)), "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((118, 78, 62)), "pele": PELE, "vestido": True, "sobre": _livia}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s * .5, v * .4, topo, x0, x1, 10), faixa((228, 128, 82)), jovem=JOVEM),
     # túnica laranja com faixa e dois pompons
-    "nyra": pessoa(PRETO, {"decote": True, "manga": C((230, 154, 74)), "curta": 25, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": "manga", "calca": C((112, 76, 66)), "bota": C((104, 70, 58)), "pele": NEGRA, "sobre": _nyra}, puffs, jovem=True),
+    "nyra": pessoa(PRETO, {"decote": True, "manga": C((230, 154, 74)), "curta": 25, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": "manga", "calca": C((112, 76, 66)), "bota": C((104, 70, 58)), "pele": NEGRA, "sobre": _nyra}, puffs, jovem=JOVEM),
     # camisa listrada, suspensório e cabelo cacheado
-    "caio": pessoa(CASTANHO, {"decote": True, "manga": C((226, 220, 200)), "curta": 24, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 126, 98)), "calca": "barra", "bota": C((122, 82, 58)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}, "sobre": _caio}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 4, 1), jovem=True),
+    "caio": pessoa(CASTANHO, {"decote": True, "manga": C((226, 220, 200)), "curta": 24, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 126, 98)), "calca": "barra", "bota": C((122, 82, 58)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}, "sobre": _caio}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 4, 1), jovem=JOVEM),
 }
+
+
+def lacos(o, q, seg, d, s, v, topo, x0, x1):
+    """Marias-chiquinhas curtas, presas com laço."""
+    M = (".12.", "0113", "0123", "1123", ".123", ".12.", "..2.")
+    for lado in {0: (-1, 1), 1: (-1,), 2: (-1,), 3: (-1, 1), 4: (-1, 1)}[d]:
+        x = (x0 - 3 if lado < 0 else x1 - 1) + (1 if d in (1, 2) else 0); r = {}
+        for j, l in enumerate(M):
+            for i, k in enumerate(l[::-1] if lado > 0 else l):
+                if k != ".":
+                    r[(x + i + round((s * 1.2 + v) * (j / 6) ** 1.5), topo + 8 + j)] = h.FIO[int(k)]
+        f.colar(o, r)
+        for i, j in ((0, 0), (1, 0), (2, 0), (1, 1)):
+            o.putpixel((x + (0 if lado > 0 else 1) + i, topo + 7 + j), lina.FITA[0 if j == 0 else 1] + (255,))
+
+
+# crianças: do tamanho da Lina
+RECEITAS.update({
+    # filha da Marina: marias-chiquinhas e vestido amarelo
+    "clara": pessoa(CHOCOLATE, {"decote": True, "manga": C((244, 232, 200)), "tronco": C((232, 184, 92)), "barra": "tronco", "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((150, 86, 72)), "pele": MORENA, "vestido": True, "estampa": {"tronco": f.pontos}}, lacos, jovem=CRIANCA, fitas=((214, 92, 84), (158, 60, 66))),
+    # filho da Marina: camiseta listrada e cabelo arrepiado
+    "miguel": pessoa(CHOCOLATE, {"decote": True, "manga": C((112, 164, 176)), "curta": 23, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((156, 120, 88)), "calca": "barra", "bota": C((128, 84, 62)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}}, lambda o, q, seg, d, s, v, topo, x0, x1: f.espetado(o, topo, x0, x1, d), jovem=CRIANCA),
+    # filha da Eleanor: cabelo comprido e vestido azul com gola
+    "wren": pessoa(CLARO, {"decote": True, "manga": C((104, 118, 164)), "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((92, 66, 64)), "pele": PELE, "vestido": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s * .7, v * .6, topo, x0, x1, 15), faixa((206, 92, 96)), jovem=CRIANCA),
+    # filho do Bento: macacão igual ao do pai
+    "tomas": pessoa(CASTANHO, {"decote": True, "manga": C((206, 108, 76)), "curta": 25, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 134, 164)), "calca": "barra", "bota": C((118, 86, 64)), "pele": PELE, "calca_na_barra": True, "sobre": _bento}, lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), jovem=CRIANCA),
+})
+
+
+RECEITAS.update({
+    # esposa do Garrick, mãe do Rowan: tecelã, trança preta e vestido vinho
+    "hazel": pessoa(PRETO, {"decote": True, "manga": C((224, 206, 178)), "tronco": C((150, 72, 84)), "barra": "tronco", "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((92, 64, 60)), "pele": PELE, "vestido": True}, trancado, fitas=((214, 176, 108), (160, 120, 74))),
+    # esposa do Bento, mãe do Tomás: coque, vestido coral e avental de cozinha
+    "rosa": pessoa(CHOCOLATE, {"decote": True, "manga": C((228, 138, 108)), "curta": 26, "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((120, 80, 62)), "pele": PELE, "vestido": True, "sobre": _marina}, coque, fitas=((206, 92, 84), (150, 60, 64))),
+    # marido da Marina, pai da Clara e do Miguel: pescador
+    "otavio": pessoa(PRETO, {"decote": True, "manga": C((226, 222, 204)), "curta": 25, "tronco": C((92, 122, 128)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((112, 104, 84)), "calca": "barra", "bota": C((78, 84, 88)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}, "sobre": _davi}, lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), barba=("curta", [(96, 74, 72), (70, 52, 56), (50, 36, 46), (34, 24, 36)])),
+    # filha do Sebastião, irmã do Bento, mãe do Caio: costureira, cabelo na altura do ombro
+    "teresa": pessoa(CASTANHO, {"decote": True, "manga": C((112, 158, 152)), "tronco": "manga", "barra": C((86, 92, 122)), "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "barra", "bota": C((110, 74, 62)), "pele": MORENA, "vestido": True, "sobre": _livia}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s * .7, v * .6, topo, x0, x1, 13)),
+    # filha da Maelis, mãe da Nyra: moleira, cachos presos por um lenço
+    "ysla": pessoa(PRETO, {"decote": True, "manga": C((236, 226, 204)), "curta": 26, "tronco": C((142, 128, 176)), "barra": "tronco", "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((116, 82, 66)), "pele": NEGRA, "vestido": True, "sobre": _cecilia}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 5, 1, 9), faixa((224, 160, 92))),
+    # antiga guardiã dos registros: túnica escura e cabelo branco preso
+    "naevra": pessoa(BRANCO, {"manga": C((92, 116, 108)), "tronco": "manga", "barra": "manga", "gola": C((206, 190, 158)), "ponta": "gola", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((74, 60, 62)), "pele": MORENA, "vestido": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 17, 5, 11, (150, 60, 72))),
+})
 
 
 def preso(o, q, d, topo, cabelo, xale, vestido, atras):
@@ -449,13 +517,17 @@ def eleanor(q, d, i, a):
 
 
 QUEM = {**{n: ("heroi", r) for n, r in RECEITAS.items()}, "dalva": ("morgana", dalva), "maelis": ("morgana", maelis), "edith": ("morgana", edith)}
-IRIS = {"garrick": (122, 82, 50), "cecilia": (92, 132, 74), "thorne": (74, 124, 170), "bento": (120, 84, 48), "ambrose": (104, 132, 156), "eleanor": (84, 118, 160), "marina": (96, 60, 40),
+IRIS = {"hazel": (96, 120, 92), "rosa": (112, 74, 46), "otavio": (92, 58, 40), "teresa": (110, 122, 62), "ysla": (104, 66, 40), "naevra": (128, 138, 150), "clara": (96, 60, 40), "miguel": (96, 60, 40), "wren": (84, 118, 160), "tomas": (120, 84, 48), "jonas": (104, 78, 46), "garrick": (122, 82, 50), "cecilia": (92, 132, 74), "thorne": (74, 124, 170), "bento": (120, 84, 48), "ambrose": (104, 132, 156), "eleanor": (84, 118, 160), "marina": (96, 60, 40),
         "orvell": (104, 128, 72), "davi": (92, 56, 38), "vessa": (74, 146, 128), "sebastiao": (108, 72, 48), "rowan": (112, 108, 132), "livia": (128, 88, 48), "nyra": (98, 60, 38), "caio": (110, 122, 62)}
 
 
+def fileiras(nome):
+    """Linhas do corpo retiradas em quem é mais baixo."""
+    return JOVEM if nome in ("rowan", "livia", "nyra", "caio") else CRIANCA if nome in ("clara", "miguel", "wren", "tomas") else ()
+
+
 def altura(nome):
-    """Quanto a cabeça desce nos adolescentes."""
-    return len(JOVEM) if nome in ("rowan", "livia", "nyra", "caio") else 0
+    return len(fileiras(nome))
 
 
 def folha(nome):

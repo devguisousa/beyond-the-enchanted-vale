@@ -28,8 +28,18 @@ def encaixe(cab, q):
     return melhor[1:]
 
 
+def fechar_franja(im):
+    """De perfil, uma tira de testa clara aparecia na frente do cabelo. Vira franja, em todos os quadros parados."""
+    for i in range(8):
+        c = (i * Q, 2 * Q); q = im.crop((*c, c[0] + Q, c[1] + Q)); seg, topo, _, _ = f.partes(q, 2)
+        for (x, y), k in seg.items():
+            if k == "pele" and y < topo + 10:
+                v = next((q.getpixel((x - g, y)) for g in (1, 2, 3) if seg.get((x - g, y)) == "cabelo"), (128, 66, 44, 255)); im.putpixel((c[0] + x, c[1] + y), v)
+    return im
+
+
 def folha(im):
-    o = im.copy()
+    im = fechar_franja(im.copy()); o = im.copy()
     for d in range(5):
         base = im.crop((0, d * Q, Q, d * Q + Q)); seg, topo, _, _ = f.partes(base, d); cab = {p: base.getpixel(p) for p, k in seg.items() if k in CABECA and p[1] < topo + 14}
         for a in range(1, im.height // Q // 5):

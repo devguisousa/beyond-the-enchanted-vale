@@ -235,7 +235,7 @@ def pe(o, x0, x1, y, sem, escuro=0):
     for x in range(x0, x1):
         u = abs(x - (x0 + x1) / 2) / ((x1 - x0) / 2); h_ = r.randrange(1, 4) if u < .7 else r.randrange(0, 2)
         for j in range(h_):
-            o.putpixel((x, min(o.height - 1, y - j + (1 if r.random() < .3 and u < .6 else 0))), VERDE[escuro + (1 if j else 0)])
+            o.putpixel((x, min(o.height - 1, y - j + (1 if r.random() < .3 and u < .6 else 0))), VERDE[min(3, escuro + 1 + (1 if j else 0))])
 
 
 def lamina(o, x, base, alt, curva, tons, vento, larg=2):
