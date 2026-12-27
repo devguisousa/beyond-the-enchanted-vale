@@ -79,7 +79,6 @@ Só personagens adultos elegíveis podem ter romance.
 - Padrão completo em `ART_GUIDELINES.md`.
 
 ## 2. Propostas aguardando aprovação
-- Unity 6.3 LTS com URP 2D.
 - Aparência da Morgana em `Arte/pixellab/png/morgana.png`: vestido escuro, xale verde-musgo, broche de lua, frascos e ervas.
 - Restante do padrão visual: base de 640×360, tile de 32 px, contorno colorido de 1 px, três direções desenhadas. Altura das crianças a definir.
 - Roxo saturado reservado para Morgana e para a magia.
@@ -101,7 +100,10 @@ Só personagens adultos elegíveis podem ter romance.
 - Ciclo de dia e noite.
 
 ## 4. Sistemas implementados
-Nenhum.
+- Movimento do herói: 8 direções, andar, correr e colisão.
+- Animação de personagens: parado, andar e correr.
+- Iluminação de dia, entardecer e noite, só como teste (tecla N).
+- Cena de teste do terreno da casa.
 
 ## 5. Sistemas não implementados
-Todos. O desenvolvimento ainda não começou.
+Todos os demais, entre eles: NPCs, diálogos, câmera que segue o herói, regiões, inventário, combate, agricultura, pesca, construção, magia, relacionamentos, missões, ciclo de tempo e salvamento.

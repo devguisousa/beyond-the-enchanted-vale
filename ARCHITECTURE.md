@@ -1,0 +1,45 @@
+# Arquitetura
+
+## Princípios
+- Regra de jogo em C# puro, testável sem cena. Componentes da Unity só ligam controles, física e imagem à regra.
+- Dados em ScriptableObjects. Nenhum estado do jogador fica neles.
+- Composição de componentes pequenos, sem hierarquias de herança.
+- Interface ou evento só quando houver mais de um uso real.
+
+## Pastas em `Jogo/Assets/_Project`
+| Pasta | Conteúdo |
+|---|---|
+| `Art/` | Imagens exportadas de `Arte/pixellab`. Não editar aqui |
+| `Scripts/` | Código do jogo, no namespace `EnchantedVale` |
+| `ScriptableObjects/` | Dados |
+| `Prefabs/`, `Scenes/` | Peças e cenas |
+| `Editor/` | Importação de arte, construção da cena de teste e geração do jogo |
+| `Tests/` | `EditMode` testa regras; `PlayMode` joga a cena com teclado simulado |
+
+## Movimento e animação
+```
+Input System -> PlayerController -> MovementModel (velocidade)
+                      |                   |
+                      |              Rigidbody2D (colisão)
+                      v
+                CharacterView -> GaitCycle (ritmo e quadro) -> CharacterSpriteSet (sprites)
+```
+- `Facing` converte um vetor em 8 direções: 5 desenhadas e 3 espelhadas.
+- O quadro avança com a velocidade real, já descontada a colisão. Encostado na parede, o personagem fica parado.
+
+## Desenho em camadas
+| Ordem | Conteúdo |
+|---|---|
+| -100 | Chão (Tilemap) |
+| -90 | Decoração do chão |
+| -50 e -40 | Sombras |
+| 0 | Objetos e personagens, ordenados pela posição vertical do pivô |
+| 1 | Brilhos sem iluminação, como a janela acesa |
+
+## Escala e câmera
+- 32 px = 1 unidade. Resolução base de 640×360, com Pixel Perfect Camera.
+- Cor da luz ambiente convertida para espaço linear, para bater com a paleta do guia de arte.
+
+## Ramos do Git
+- `main`: só etapas aprovadas.
+- Trabalho novo em um ramo por funcionalidade.

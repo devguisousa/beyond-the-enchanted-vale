@@ -19,3 +19,6 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 013 | 2026-12-26 | Estilo visual | O estilo do teste (casa, cenário, paleta e luz) está aprovado como base, com ajustes no personagem | O personagem redesenhado aguarda a conferência final. |
 | 014 | 2026-12-26 | Produção de arte | O PixelLab gera personagens, construções e objetos principais. O código cuida de cores, montagem, variações e ajustes | Complementa a 003. Exige plano pago para seguir. Conferir os termos de uso comercial antes de assinar. |
 | 015 | 2026-12-26 | Herói e cenário | As versões feitas no PixelLab estão aprovadas | Encerra a pendência da 013. Padrão registrado em `ART_GUIDELINES.md`. |
+| 016 | 2026-12-27 | Unity | Unity 6.3 LTS (6000.3.31f1) com URP 2D | Migrar para a 6.7 LTS só em um marco planejado. A 6.3 tem suporte até dezembro de 2027. |
+| 017 | 2026-12-27 | Pastas | Projeto da Unity em `Jogo/`, separado de `Arte/` e dos documentos | A arte original fica fora da Unity e entra por `exportar_unity.py`. |
+| 018 | 2026-12-27 | Animação de personagens | Componente próprio (`CharacterView` + `CharacterSpriteSet`), sem Animator | O quadro acompanha a distância percorrida. Um arquivo de dados por personagem, em vez de 15 clipes. O Animator continua disponível para cenas especiais. |

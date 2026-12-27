@@ -8,7 +8,21 @@ RPG 2D top-down em pixel art, feito em Unity e C#. Uma família se muda para a c
 
 ## Situação
 
-Em pré-produção. O estilo visual está definido e testado no navegador. O projeto da Unity ainda não foi criado.
+Em pré-produção. O estilo visual está definido, e a primeira cena roda na Unity: o herói anda e corre pelo terreno da casa, de dia e à noite.
+
+## Abrir o projeto
+
+1. Instale a **Unity 6.3 LTS** (6000.3.31f1).
+2. Abra a pasta `Jogo/`.
+3. Abra a cena `Assets/_Project/Scenes/FamilyHouseTest` e aperte Play.
+
+| Tecla | Ação |
+|---|---|
+| WASD ou setas | Andar |
+| Shift | Correr |
+| N | Alternar dia e noite (só na cena de teste) |
+
+O menu **Enchanted Vale** reconstrói a cena de teste e gera o jogo para Linux.
 
 ## Documentação
 
@@ -16,12 +30,15 @@ Em pré-produção. O estilo visual está definido e testado no navegador. O pro
 |---|---|
 | [GDD.md](GDD.md) | Design do jogo: decisões aprovadas, propostas e questões em aberto. **Contém spoilers.** |
 | [DECISIONS.md](DECISIONS.md) | Histórico das decisões aprovadas |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Organização do código e da cena |
+| [CHANGELOG.md](CHANGELOG.md) | O que mudou em cada etapa |
 | [ART_GUIDELINES.md](ART_GUIDELINES.md) | Escala, cores, luz, animação e produção de arte |
 
 ## Pastas
 
 | Pasta | Conteúdo |
 |---|---|
+| `Jogo/` | Projeto da Unity |
 | `Arte/pixellab/original/` | Imagens como saíram do PixelLab |
 | `Arte/pixellab/png/` | Versão ajustada, usada na cena de teste |
 | `Arte/teste-visual/` | Primeira versão, desenhada só por código |
@@ -32,7 +49,8 @@ Precisa de Python 3 e Pillow.
 
 ```bash
 cd Arte/pixellab
-python3 montar.py
+python3 montar.py           # ajusta e monta a arte
+python3 exportar_unity.py   # leva para o projeto da Unity
 ```
 
 ## Direitos
