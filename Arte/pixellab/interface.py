@@ -263,14 +263,57 @@ def balao_fala():
     im.alpha_composite(b.contornar(t, c("#4a3230"))); return im
 
 
-def energia():
-    """Folha verde que marca a energia. 9x8."""
-    im = tela(9, 8); cor = {"k": "#2a4030", "g": "#b0d67a", "G": "#76a858", "v": "#4e7c46"}
-    for j, l in enumerate((".....kkk.", "...kkggk.", "..kggGgk.", ".kggGgGk.", ".kgGgGk..", ".kGgGkk..", ".kvkk....", "kk.......")):
-        for i, k in enumerate(l):
-            if k != ".":
-                im.putpixel((i, j), c(cor[k]))
+# ------------------------------------------------------------------ vida, energia e especial
+FERRO = [c(x) for x in ("#b8b2a2", "#7c7a80", "#4c4c5c", "#2e2e40", "#1a1a2a")]
+CALC = [c(x) for x in ("#e4c88c", "#b59768", "#806c56", "#544a4c")]
+VAOS = ((44, 9, 112, 10), (44, 24, 96, 7), (44, 36, 80, 6))             # vida, energia e especial, dentro da moldura
+
+
+def moldura_vitais():
+    """Placa de ferro presa em pedra antiga, com um medalhão de coração. 168x50."""
+    im = tela(168, 50); n, n2 = b.ruido(121, 4), b.ruido(122, 9); t = tela(168, 50)
+    for x0, y0, w, h in VAOS:                                          # trilhos de pedra lascada
+        for y in range(y0 - 4, y0 + h + 4):
+            for x in range(x0 - 12, x0 + w + 5 + int(3 * n(3, y))):
+                if n(x * 1.3, y * 1.3) > .10 or x < x0 + w:
+                    k = .7 + (y - y0 + 4) / (h + 8) * 2.0 + (n(x, y) - .5) * 1.3 + (n2(x, y) - .5); t.putpixel((x, y), CALC[max(0, min(3, int(k)))])
+    im.alpha_composite(b.contornar(t, LINHA)); t = tela(168, 50)
+    for x0, y0, w, h in VAOS:                                          # caneleta escura, com friso de ferro
+        b.ret(t, x0 - 2, y0 - 2, w + 4, h + 4, FERRO[1]); b.ret(t, x0 - 2, y0 - 2, w + 4, 1, FERRO[0]); b.ret(t, x0 - 2, y0 + h + 1, w + 4, 1, FERRO[3]); b.ret(t, x0 - 1, y0 - 1, w + 2, h + 2, LINHA); b.ret(t, x0, y0, w, h, c("#1c1626")); b.ret(t, x0, y0, w, 1, c("#100c18"))
+        for k in range(1, 4):
+            b.ret(t, x0 + w * k // 4, y0 - 2, 1, 2, FERRO[3]); b.ret(t, x0 + w * k // 4, y0 + h + 1, 1, 1, LINHA)
+        for x in (x0 - 2, x0 + w + 1):
+            b.ret(t, x, y0 + h // 2 - 1, 1, 2, CALC[0])
+    im.alpha_composite(t); t = tela(168, 50)
+    for y in range(50):                                                # medalhão
+        for x in range(46):
+            d = math.hypot(x - 22, (y - 24.5) * 1.02) + (n(x, y) - .5) * 1.4
+            if d < 21.5:
+                a = (x - 22 + y - 24) / 30; t.putpixel((x, y), CALC[max(0, min(3, int(1.2 + a * 1.6 + (n(x * 1.5, y) - .5))))] if d > 17 else FERRO[max(0, min(4, int(1.6 - a * 1.3)))] if d > 14 else c("#1c1626") if d > 13 else c("#2a1a2a"))
+    im.alpha_composite(b.contornar(t, LINHA))
+    for k in range(8):                                                 # cravos
+        a = k * math.pi / 4 + .39; b.ret(im, int(22 + math.cos(a) * 19), int(24.5 + math.sin(a) * 18.6), 2, 2, FERRO[0]); b.ponto(im, int(23 + math.cos(a) * 19), int(25.5 + math.sin(a) * 18.6), FERRO[3])
+    V = [c(x) for x in ("#ffd0b8", "#f0705a", "#c83a40", "#8a2234", "#4e1428")]
+    for y in range(-10, 12):                                           # coração lapidado
+        for x in range(-11, 12):
+            u, v = x / 9.4, -(y - 1) / 9.0
+            if (u * u + v * v - 1) ** 3 - u * u * v ** 3 < 0:
+                k = 2 + (x + y * 1.2) / 10 + (.9 if abs(x) < 1 else 0) - (1.2 if x < -3 and y < -3 else 0) + (.7 if (x + y) % 7 == 0 else 0); im.putpixel((22 + x, 24 + y), V[max(0, min(4, int(k)))])
+    b.ret(im, 16, 18, 3, 2, V[0]); b.ponto(im, 16, 20, V[0]); r = random.Random(6)
+    for x, y0, q in ((150, 20, 9), (158, 20, 5), (34, 44, 4), (143, 32, 7)):         # raiz seca que pende
+        for k in range(q):
+            b.ponto(im, x + (k > 4), y0 + k, c("#7d8a4c") if k % 3 else c("#a9a85e"))
     return im
+
+
+def recheio(qual):
+    """Interior de cada barra, com brilho em cima e veios que correm."""
+    _, _, w, h = VAOS[("vida", "energia", "especial").index(qual)]; T_ = {"vida": ("#ffb49a", "#ee5f4c", "#cc3a3e", "#96263a", "#621a30"), "energia": ("#e6f0a0", "#a8cc62", "#76a44e", "#4a7a46", "#30543c"), "especial": ("#fff0c0", "#ffb654", "#f0683c", "#b0329c", "#5a1a86")}[qual]
+    im = tela(w, h); n = b.ruido(130 + h, 7); T_ = [c(x) for x in T_]
+    for y in range(h):
+        for x in range(w):
+            k = .4 + y / h * 3.2 + (n(x * .8 + y * 1.6, y) - .5) * 1.5 + (3 * x / w - 1.4 if qual == "especial" else 0) * .5; im.putpixel((x, y), T_[max(0, min(4, int(k)))])
+    b.ret(im, 0, 0, w, 1, T_[0] if qual != "vida" else T_[1]); return im
 
 
 def coracaozinho(cheio):
@@ -300,7 +343,7 @@ def marca(nome, feita):
     return im
 
 
-PECAS = {"janela_loja": janela_loja, "janela_mochila": janela_mochila, "caderno": caderno, "placa": lambda: placa(False), "placa_ativa": lambda: placa(True), "etiqueta": etiqueta, "cestinho": cestinho, "foco": foco, "balao_fala": balao_fala, "energia": energia, "coracao_cheio": lambda: coracaozinho(True), "coracao_vazio": lambda: coracaozinho(False),
+PECAS = {"janela_loja": janela_loja, "janela_mochila": janela_mochila, "caderno": caderno, "placa": lambda: placa(False), "placa_ativa": lambda: placa(True), "etiqueta": etiqueta, "cestinho": cestinho, "foco": foco, "balao_fala": balao_fala, "vitais": moldura_vitais, "vida_cheia": lambda: recheio("vida"), "energia_cheia": lambda: recheio("energia"), "especial_cheia": lambda: recheio("especial"), "coracao_cheio": lambda: coracaozinho(True), "coracao_vazio": lambda: coracaozinho(False),
          **{f"marca_{n}{f}": (lambda n=n, f=f: marca(n, not f)) for n in MARCAS for f in ("", "_vazia")}, "painel": painel, "papel": papel, "espaco": espaco, "espaco_escolhido": lambda: espaco(True), **{f"oferta_{e}": (lambda e=e: oferta(e)) for e in ("normal", "sobre", "escolhida")},
          **{f"botao_{e}": (lambda e=e: botao(e)) for e in ("normal", "sobre", "apertado", "apagado")}, "aba_ativa": lambda: aba(True), "aba": lambda: aba(False), "cesta": cesta, "prateleira": prateleira}
 

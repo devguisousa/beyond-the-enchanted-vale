@@ -1,0 +1,235 @@
+{
+ "frames": [
+  {
+   "filename": "vale-dardo-e-orbe 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.6730769230769231,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "vale-dardo-e-orbe 1.png",
+   "frame": {
+    "x": 208,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.6730769230769231,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "vale-dardo-e-orbe 2.png",
+   "frame": {
+    "x": 416,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.6730769230769231,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "vale-dardo-e-orbe 3.png",
+   "frame": {
+    "x": 0,
+    "y": 112,
+    "w": 208,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.6730769230769231,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "vale-dardo-e-orbe 4.png",
+   "frame": {
+    "x": 208,
+    "y": 112,
+    "w": 208,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.6730769230769231,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "vale-dardo-e-orbe 5.png",
+   "frame": {
+    "x": 416,
+    "y": 112,
+    "w": 208,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.6730769230769231,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "vale-dardo-e-orbe 6.png",
+   "frame": {
+    "x": 0,
+    "y": 224,
+    "w": 208,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.6730769230769231,
+    "y": 0.5
+   },
+   "duration": 63
+  },
+  {
+   "filename": "vale-dardo-e-orbe 7.png",
+   "frame": {
+    "x": 208,
+    "y": 224,
+    "w": 208,
+    "h": 112
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 208,
+    "h": 112
+   },
+   "sourceSize": {
+    "w": 208,
+    "h": 112
+   },
+   "pivot": {
+    "x": 0.6730769230769231,
+    "y": 0.5
+   },
+   "duration": 63
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "vale-dardo-e-orbe.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 624,
+   "h": 336
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 140,
+   "y": 56
+  },
+  "frameTags": [
+   {
+    "name": "vale-dardo-e-orbe",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ]
+ }
+}

@@ -1,0 +1,443 @@
+{
+ "frames": [
+  {
+   "filename": "vale-especial-da-espada 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 1.png",
+   "frame": {
+    "x": 256,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 2.png",
+   "frame": {
+    "x": 512,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 3.png",
+   "frame": {
+    "x": 768,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 4.png",
+   "frame": {
+    "x": 0,
+    "y": 240,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 5.png",
+   "frame": {
+    "x": 256,
+    "y": 240,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 6.png",
+   "frame": {
+    "x": 512,
+    "y": 240,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 7.png",
+   "frame": {
+    "x": 768,
+    "y": 240,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 8.png",
+   "frame": {
+    "x": 0,
+    "y": 480,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 9.png",
+   "frame": {
+    "x": 256,
+    "y": 480,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 10.png",
+   "frame": {
+    "x": 512,
+    "y": 480,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 11.png",
+   "frame": {
+    "x": 768,
+    "y": 480,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 12.png",
+   "frame": {
+    "x": 0,
+    "y": 720,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 13.png",
+   "frame": {
+    "x": 256,
+    "y": 720,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 14.png",
+   "frame": {
+    "x": 512,
+    "y": 720,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-especial-da-espada 15.png",
+   "frame": {
+    "x": 768,
+    "y": 720,
+    "w": 256,
+    "h": 240
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 256,
+    "h": 240
+   },
+   "sourceSize": {
+    "w": 256,
+    "h": 240
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.55
+   },
+   "duration": 56
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "vale-especial-da-espada.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1024,
+   "h": 960
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 128,
+   "y": 132
+  },
+  "frameTags": [
+   {
+    "name": "vale-especial-da-espada",
+    "from": 0,
+    "to": 15,
+    "direction": "forward"
+   }
+  ]
+ }
+}

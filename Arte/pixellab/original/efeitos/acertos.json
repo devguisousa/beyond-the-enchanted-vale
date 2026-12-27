@@ -1,0 +1,235 @@
+{
+ "frames": [
+  {
+   "filename": "vale-acertos-e-garras 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 144
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-acertos-e-garras 1.png",
+   "frame": {
+    "x": 400,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 144
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-acertos-e-garras 2.png",
+   "frame": {
+    "x": 800,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 144
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-acertos-e-garras 3.png",
+   "frame": {
+    "x": 0,
+    "y": 144,
+    "w": 400,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 144
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-acertos-e-garras 4.png",
+   "frame": {
+    "x": 400,
+    "y": 144,
+    "w": 400,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 144
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-acertos-e-garras 5.png",
+   "frame": {
+    "x": 800,
+    "y": 144,
+    "w": 400,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 144
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-acertos-e-garras 6.png",
+   "frame": {
+    "x": 0,
+    "y": 288,
+    "w": 400,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 144
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-acertos-e-garras 7.png",
+   "frame": {
+    "x": 400,
+    "y": 288,
+    "w": 400,
+    "h": 144
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 400,
+    "h": 144
+   },
+   "sourceSize": {
+    "w": 400,
+    "h": 144
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "vale-acertos-e-garras.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1200,
+   "h": 432
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 200,
+   "y": 72
+  },
+  "frameTags": [
+   {
+    "name": "vale-acertos-e-garras",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ]
+ }
+}

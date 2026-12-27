@@ -165,11 +165,23 @@ def folha():
     return o
 
 
-def folha_acoes():
-    parada = lambda nome: quadro(acoes.rot_heroi(nome), m.DIRECOES.index(nome), 0, .3)
-    return acoes.folha(parada, MANGA)
+def com_olhos(q, nome, iris):
+    """Olhos pintados no corpo parado: depois de entrar a arma, já não daria para achar a cabeça."""
+    import rosto
+    guia = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); guia.alpha_composite(acoes.rot_heroi(nome), (14, 14)); r = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); r.alpha_composite(q, (14, 14)); d = m.DIRECOES.index(nome)
+    return rosto.pintar_olhos(r, rosto.achar_olhos(guia, d), guia, iris).crop((14, 14, 66, 66))
+
+
+def folha_acoes_heroi(iris):
+    """Ações do protagonista homem, com o cabelo e os olhos tratados antes."""
+    def parada(nome):
+        q = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); q.alpha_composite(acoes.rot_heroi(nome), (14, 14)); return com_olhos(pentear(q.copy(), q, m.DIRECOES.index(nome)).crop((14, 14, 66, 66)), nome, iris)
+    return acoes.folha(parada)
+
+
+def folha_acoes(iris):
+    return acoes.folha(lambda nome: com_olhos(quadro(acoes.rot_heroi(nome), m.DIRECOES.index(nome), 0, .3), nome, iris), MANGA, "heroina")
 
 
 if __name__ == "__main__":
     folha().save(f"{m.SAIDA}/heroina.png")
-    folha_acoes().save(f"{m.SAIDA}/heroina_acoes.png")

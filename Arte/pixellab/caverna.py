@@ -1,4 +1,7 @@
-"""Primeira gruta: salões ligados por passagens, com pedra irregular. Também a entrada, vista de fora."""
+"""Grutas e ruínas: salões de uma civilização extinta, tomados pela pedra, com estátuas sem rosto.
+
+Cada mapa é um conjunto de salões e passagens. A luz entra em feixes, quente, e o resto fica no azul-escuro.
+"""
 import json
 import math
 import os
@@ -11,29 +14,50 @@ import montar as m  # noqa: E402
 import objetos_vila as ov  # noqa: E402
 
 b, c = m.base, m.base.c
-LINHA, L, A, FACE, CEL = c("#0d0f1c"), 1088, 800, 46, 16
-CHAO = [c(x) for x in ("#7f8a86", "#6e7a7a", "#5e6a70", "#4e5963", "#3f4856")]
-ROCHA = [c(x) for x in ("#a3a79e", "#848b8a", "#666f77", "#4b5465", "#343a50", "#22263a")]
-MUSGO = [c(x) for x in ("#8fae62", "#6a8f54", "#48704e")]
-AGUA = [c(x) for x in ("#5fa0ac", "#3f7a90", "#2c5a76", "#21455f")]
-CRISTAL = [c(x) for x in ("#eafcf6", "#a6e6dc", "#62b8c0", "#3a7f98", "#27546e")]
+LINHA, VAZIO, CEL = c("#0b0c16"), c("#07070f"), 16
+LAJE = [c(x) for x in ("#c2a26a", "#927a58", "#675a50", "#494350", "#32303f", "#23222f")]
+TERRA = [c(x) for x in ("#6a5642", "#4d4038", "#383034", "#26222b")]
+ROCHA = [c(x) for x in ("#9b8a72", "#6f655c", "#4e4a50", "#363643", "#242532", "#161722")]
+CALCARIO = [c(x) for x in ("#e4c88c", "#b59768", "#806c56", "#544a4c", "#35313d", "#211f2b")]
+PALHA = [c(x) for x in ("#e8c46c", "#b8924a", "#7f6440", "#4f4238")]
+MUSGO = [c(x) for x in ("#77804a", "#565f42", "#3a4238")]
+AGUA = [c(x) for x in ("#4a6a78", "#2f4a5e", "#1f3348", "#152438")]
 
-# salões (centro, raios) e passagens (pontos, meia largura), em pixels
-SALOES = [(544, 706, 104, 46), (544, 486, 210, 116), (548, 560, 130, 80), (214, 420, 150, 104), (150, 480, 90, 70), (876, 430, 150, 112), (930, 360, 90, 80), (548, 190, 190, 82), (430, 160, 90, 56)]
-PASSAGENS = [([(544, 700), (540, 600)], 32), ([(400, 470), (330, 452), (250, 440)], 30), ([(690, 480), (760, 470), (830, 440)], 30), ([(546, 400), (560, 330), (548, 230)], 30)]
-POCA = (928, 404, 58, 26)
+MAPAS = {
+    # perto do vilarejo: aprender a lutar e colher recursos
+    "gruta": {
+        "tam": (1088, 800), "sem": 0, "saida": (544, 712), "face": 58,
+        "saloes": [(544, 706, 104, 46), (544, 486, 210, 116), (548, 560, 130, 80), (214, 420, 150, 104), (150, 480, 90, 70), (876, 430, 150, 112), (930, 360, 90, 80), (548, 190, 190, 82), (430, 160, 90, 56)],
+        "passagens": [([(544, 700), (540, 600)], 32), ([(400, 470), (330, 452), (250, 440)], 30), ([(690, 480), (760, 470), (830, 440)], 30), ([(546, 400), (560, 330), (548, 230)], 30)],
+        "poca": (928, 404, 58, 26), "feixes": [(560, 500, 120), (210, 440, 90), (548, 196, 110), (880, 350, 70)],
+        "parede": [("coluna1", 452, 480), ("estatua1", 500, 480), ("estatua2", 636, 480), ("coluna2", 678, 480), ("coluna1", 150, 440), ("estatua3", 206, 440), ("coluna3", 262, 440), ("coluna1", 446, 200), ("estatua4", 492, 200), ("estatua1", 606, 200), ("coluna2", 652, 200), ("coluna3", 826, 430), ("estatua2", 884, 430)],
+        "objetos": [("velas", 520, 420), ("velas", 616, 424), ("velas", 188, 366), ("velas", 230, 372), ("velas", 516, 156), ("velas", 582, 158), ("velas", 866, 372), ("estalagmite1", 372, 452), ("estalagmite2", 640, 578), ("estalagmite1", 440, 566), ("estalagmite2", 962, 494), ("coluna_caida", 460, 520), ("coluna_caida", 120, 500), ("bau", 548, 150),
+                    ("minerio_pedra", 790, 500), ("minerio_cobre", 980, 470), ("minerio_cobre", 836, 520), ("minerio_pedra", 96, 440), ("minerio_cobre", 300, 480), ("minerio_pedra", 690, 190), ("minerio_ferro", 400, 190), ("escada", 700, 226)],
+        "monstros": [("slime", 470, 540), ("slime", 626, 500), ("slime", 836, 470), ("slime", 900, 474), ("fungo", 180, 430), ("fungo", 262, 420), ("fungo", 150, 500), ("fungo", 420, 180), ("slime", 640, 220)],
+    },
+    # abaixo dela, por enquanto só para testar as criaturas grandes e a magia
+    "ruina": {
+        "tam": (1280, 928), "sem": 40, "saida": (640, 838), "face": 66,
+        "saloes": [(640, 820, 130, 60), (640, 520, 330, 170), (240, 470, 170, 130), (1040, 470, 170, 130), (640, 200, 250, 100)],
+        "passagens": [([(640, 820), (640, 640)], 40), ([(400, 500), (300, 480)], 44), ([(880, 500), (980, 480)], 44), ([(640, 400), (640, 250)], 44)],
+        "poca": None, "feixes": [(640, 540, 170), (640, 220, 130), (230, 480, 100), (1050, 480, 100)],
+        "parede": [("coluna1", 440, 520), ("estatua1", 490, 520), ("coluna2", 540, 520), ("coluna1", 740, 520), ("estatua3", 790, 520), ("coluna3", 840, 520), ("coluna1", 470, 200), ("estatua2", 520, 200), ("coluna2", 570, 200), ("estatua4", 640, 200), ("coluna1", 710, 200), ("estatua1", 760, 200), ("coluna3", 812, 200), ("coluna2", 160, 470), ("estatua3", 214, 470), ("coluna1", 268, 470), ("coluna1", 1010, 470), ("estatua2", 1064, 470), ("coluna3", 1118, 470)],
+        "objetos": [("velas", 506, 404), ("velas", 774, 404), ("velas", 624, 152), ("velas", 660, 156), ("velas", 230, 390), ("velas", 1048, 390), ("coluna_caida", 480, 600), ("coluna_caida", 820, 470), ("estalagmite1", 380, 560), ("estalagmite2", 900, 580), ("minerio_ferro", 130, 520), ("minerio_ferro", 1160, 520), ("minerio_cobre", 1130, 560)],
+        "monstros": [("troll", 640, 230), ("enraizado", 1050, 500), ("fantasma", 230, 500), ("lobisomem", 640, 520), ("slime", 500, 640), ("fungo", 830, 620)],
+    },
+}
 
 
 def tela(w, h):
     return Image.new("RGBA", (w, h), (0, 0, 0, 0))
 
 
-def _dist(x, y):
+def _dist(mp, x, y):
     """Negativo dentro da gruta, em pixels aproximados."""
     d = 1e9
-    for cx, cy, rx, ry in SALOES:
+    for cx, cy, rx, ry in mp["saloes"]:
         d = min(d, (math.hypot((x - cx) / rx, (y - cy) / ry) - 1) * min(rx, ry))
-    for pts, w in PASSAGENS:
+    for pts, w in mp["passagens"]:
         for (ax, ay), (bx, by) in zip(pts, pts[1:]):
             t = max(0, min(1, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / ((bx - ax) ** 2 + (by - ay) ** 2)))
             d = min(d, math.hypot(x - ax - (bx - ax) * t, y - ay - (by - ay) * t) - w)
@@ -55,68 +79,108 @@ def pedras(sem, lx, ly):
     return em
 
 
-def fundo():
-    n1, n2, n3 = b.ruido(101, 26), b.ruido(102, 9), b.ruido(103, 3); im = Image.new("RGBA", (L, A), c("#0b0c18")); dentro = bytearray(L * A)
+def fiadas(sem):
+    """Lajes assentadas em fiadas desencontradas, de larguras diferentes: (tom, junta, luz da quina)."""
+    linhas = {}
+
+    def em(x, y):
+        y += 1.5 * math.sin(x / 37 + sem); j = int(y // 15); r0 = random.Random(j * 31 + sem)
+        if j not in linhas:
+            xs, p = [], -40 - r0.uniform(0, 30)
+            while p < 1500:
+                xs.append(p); p += r0.uniform(20, 46)
+            linhas[j] = xs
+        xs = linhas[j]; i = max(k for k, v in enumerate(xs) if v <= x); fx, fy = x - xs[i], y - j * 15; lar = xs[i + 1] - xs[i]
+        return random.Random(i * 977 + j * 131 + sem).random(), min(fx, lar - fx, fy, 15 - fy), (.35 if fy < 2.4 or fx < 2 else -.35 if fy > 13 or lar - fx < 2 else 0)
+    return em
+
+
+def luz_em(mp, x, y):
+    """Quanto o feixe ilumina o chão, de 0 a 1."""
+    return max([0] + [1 - math.hypot((x - fx) / r, (y - fy) / (r * .55)) for fx, fy, r in mp["feixes"]])
+
+
+def fundo(mp):
+    L, A = mp["tam"]; z = mp["sem"]; n1, n2, n3 = b.ruido(101 + z, 26), b.ruido(102 + z, 9), b.ruido(103 + z, 3); im = Image.new("RGBA", (L, A), VAZIO); dentro = bytearray(L * A); FACE = mp["face"]
     for y in range(A):
         for x in range(L):
-            if _dist(x, y) + (n1(x, y) - .5) * 26 + (n2(x, y) - .5) * 11 < 0:
+            if _dist(mp, x, y) + (n1(x, y) - .5) * 24 + (n2(x, y) - .5) * 10 < 0:
                 dentro[y * L + x] = 1
-    em, px = pedras(5, 21, 15), im.load(); topo = {}
+    em, px, topo = pedras(5 + z, 25, 17), im.load(), {}
     for x in range(L):
         for y in range(1, A):
-            if dentro[y * L + x] and not dentro[(y - 1) * L + x] and all(y + k < A and dentro[(y + k) * L + x] for k in range(20)):
+            if dentro[y * L + x] and not dentro[(y - 1) * L + x] and all(y + k < A and dentro[(y + k) * L + x] for k in range(24)):
                 topo.setdefault(x, []).append(y)
-    for x, ys in topo.items():                                         # paredão ao fundo de cada salão
+    bloco = fiadas(77 + z)
+    for x, ys in topo.items():
         for y0 in ys:
-            h = FACE + int(6 * (n2(x, y0) - .5)); alto = y0 - h
+            h = FACE + int(7 * (n2(x, y0) - .5)); alto = y0 - h; lz = luz_em(mp, x, y0 + 30)
             for y in range(max(0, alto), y0):
                 if dentro[y * L + x]:
                     continue
-                t, junta, dx, dy = em(x, y); f = (y - alto) / h; k = 1.1 + t * 1.3 + f * .9 + (dx + dy * 1.4) / 26 + (n3(x, y) - .5) * .9
-                px[x, y] = ROCHA[5] if junta < 1.5 else ROCHA[max(0, min(5, int(k)))]
-            for y in range(max(0, alto - 3), alto):
-                if not dentro[y * L + x]:
-                    px[x, y] = ROCHA[0 if n3(x, 5) > .4 else 1] if y == alto - 1 else LINHA
-            if n1(x * 1.7, y0 + 60) > .60:                             # musgo que escorre do alto
-                for y in range(alto, alto + int(4 + 12 * n2(x * 2, 3))):
+                f = (y - alto) / h; lavrada = f > .30 + .34 * n1(x * 1.4 + 9, y0 * .2)                   # em cima rocha, embaixo parede lavrada
+                if lavrada:
+                    t, junta, q = bloco(x, y); k = 2.5 + (t - .5) * 1.1 + f * .5 - q * 1.3 + (n3(x, y) - .5) * .8 - lz * 1.7 * f; px[x, y] = CALCARIO[5] if junta < .9 else CALCARIO[max(0, min(5, int(k)))]
+                else:
+                    t, junta, dx, dy = em(x, y); k = 2.7 + t * 1.2 - f * .5 + (dx + dy * 1.4) / 26 + (n3(x, y) - .5) * .9 - lz * .8; px[x, y] = ROCHA[5] if junta < 1.5 else ROCHA[max(1, min(5, int(k)))]
+            if alto > 0 and not dentro[(alto - 1) * L + x]:
+                px[x, alto - 1] = ROCHA[3]
+            if n1(x * 1.7, y0 + 60) > .56:                             # raízes e musgo seco escorrendo do alto
+                for y in range(max(0, alto), alto + int(6 + 26 * n2(x * 2, 3) ** 2)):
                     if 0 <= y < y0 and not dentro[y * L + x]:
-                        px[x, y] = MUSGO[0 if y < alto + 2 else 1 if n3(x, y) > .45 else 2]
-    lajes = pedras(9, 44, 30)
+                        px[x, y] = MUSGO[1 if y < alto + 3 else 2]
+    laje = fiadas(9 + z)
     for y in range(A):
         for x in range(L):
             if not dentro[y * L + x]:
                 continue
-            acima = next((k for k in range(1, 9) if y - k < 0 or not dentro[(y - k) * L + x]), 9); t, junta, dx, dy = lajes(x, y)
-            k = 1.3 + (n1(x, y) - .5) * 2.4 + (n2(x, y) - .5) * 1.1 + (t - .5) * .7 + (1.4 if acima < 5 else .7 if acima < 9 else 0); px[x, y] = CHAO[max(0, min(4, int(k)))]
-            if junta < 1.2 and n2(x + 40, y) > .5:
-                px[x, y] = CHAO[4 if acima < 9 or n3(x, y) > .3 else 3]
-            u = ((x - POCA[0]) / POCA[2]) ** 2 + ((y - POCA[1]) / POCA[3]) ** 2 + (n2(x, y) - .5) * .5
-            if u < 1.12:
-                px[x, y] = CHAO[4] if u > 1 else AGUA[3 if y < POCA[1] - POCA[3] * .5 else 2 if n2(x * .6, y * 2) < .55 else 1]
-                if u < .9 and n3(x * .35, y * 2.2) > .82:
-                    px[x, y] = AGUA[0]
-    r = random.Random(4)
-    for _ in range(420):                                               # pedrinhas e lascas
-        x, y = r.randrange(8, L - 8), r.randrange(8, A - 8)
-        if all(dentro[(y + j) * L + x + i] for i in (-6, 0, 6) for j in (-6, 0, 4)) and px[x, y] not in AGUA:
-            w = r.randrange(2, 6)
+            acima = next((k for k in range(1, 15) if y - k < 0 or not dentro[(y - k) * L + x]), 15); lz = luz_em(mp, x, y); sombra = 1.7 if acima < 7 else .8 if acima < 15 else 0
+            t, junta, q = laje(x, y); falta = n1(x + 70, y * 1.6) > .60 or t > .965
+            if falta:                                                  # chão de terra onde a laje se foi
+                k = 1.6 + (n2(x, y) - .5) * 1.6 + (n3(x, y) - .5) * .9 + sombra * .7 - lz * 1.3; px[x, y] = TERRA[max(0, min(3, int(k)))]
+            else:
+                k = 3.0 + (t - .5) * 1.0 + (n1(x, y) - .5) * 1.5 + (n3(x, y) - .5) * .7 - q + sombra - lz * 2.9; racha = abs(n1(x * 1.6 + 200, y * 1.6) - .5) < .010
+                px[x, y] = LAJE[5] if junta < .9 and n2(x + 9, y) > .26 or racha else LAJE[max(0, min(5, int(k)))]
+            if mp["poca"]:
+                a, e, rx, ry = mp["poca"]; u = ((x - a) / rx) ** 2 + ((y - e) / ry) ** 2 + (n2(x, y) - .5) * .5
+                if u < 1.12:
+                    px[x, y] = LAJE[5] if u > 1 else AGUA[3 if y < e - ry * .5 else 2 if n2(x * .6, y * 2) < .55 else 1]
+                    if u < .9 and n3(x * .35, y * 2.2) > .84:
+                        px[x, y] = AGUA[0]
+    r = random.Random(4 + z)
+    livre = lambda x, y, k=6: 8 < x < L - 8 and 12 < y < A - 8 and all(dentro[(y + j) * L + x + i] for i in (-k, 0, k) for j in (-k, 0, 4)) and px[x, y] not in AGUA
+    for _ in range(L * A // 2600):                                     # entulho
+        x, y = r.randrange(9, L - 9), r.randrange(13, A - 9)
+        if livre(x, y):
+            w = r.randrange(2, 7); lz = luz_em(mp, x, y); tom = CALCARIO[(0 if lz > .55 else 1 if lz > .2 else 2):]
             for i in range(w):
-                px[x + i, y] = ROCHA[1 if i < w / 2 else 2]; px[x + i, y + 1] = CHAO[4]
-            if w > 3:
-                px[x + 1, y - 1] = ROCHA[0]; px[x + 2, y - 1] = ROCHA[1]
+                px[x + i, y] = tom[0 if i < w / 2 else 1]; px[x + i, y + 1] = LAJE[5]
+                if w > 3 and 0 < i < w - 1:
+                    px[x + i, y - 1] = tom[0]
+    for _ in range(L * A // 1500):                                     # capim seco, mais onde bate luz
+        x, y = r.randrange(9, L - 9), r.randrange(13, A - 9)
+        if not livre(x, y, 4) or r.random() > .16 + luz_em(mp, x, y) * 1.1 and px[x, y] not in TERRA:
+            continue
+        lz = luz_em(mp, x, y); d = 0 if lz > .45 else 1 if lz > .1 else 2
+        for i in range(r.randrange(4, 9)):
+            dx = i - 4 + r.uniform(-.5, .5); h = r.randrange(4, 11)
+            for k in range(h):
+                xx, yy = int(x + dx + dx * k * .07), y - k
+                if 0 <= xx < L and yy > 0 and dentro[yy * L + xx]:
+                    px[xx, yy] = PALHA[min(3, d + (0 if k > h * .55 else 1))]
     for y in range(1, A - 1):                                          # beirada de baixo e dos lados
         for x in range(1, L - 1):
-            if not dentro[y * L + x] and (dentro[(y - 1) * L + x] or dentro[y * L + x - 1] or dentro[y * L + x + 1]) and px[x, y] == c("#0b0c18"):
-                px[x, y] = ROCHA[3]
+            if not dentro[y * L + x] and (dentro[(y - 1) * L + x] or dentro[y * L + x - 1] or dentro[y * L + x + 1]) and px[x, y] == VAZIO:
+                px[x, y] = ROCHA[4]
                 for k in range(1, 4):
-                    if y + k < A and px[x, y + k] == c("#0b0c18"):
-                        px[x, y + k] = ROCHA[4 if k < 3 else 5]
+                    if y + k < A and px[x, y + k] == VAZIO:
+                        px[x, y + k] = ROCHA[5]
     return im, dentro
 
 
-def solidos(dentro):
+def solidos(mp, dentro):
     """Caixas que fecham tudo o que não é chão, juntas por linha."""
-    o = []
+    o = []; L, A = mp["tam"]
     for j in range(A // CEL):
         ini = None
         for i in range(L // CEL + 1):
@@ -148,22 +212,158 @@ def estalagmite(sem, h):
     return b.contornar(t, LINHA)
 
 
-def cristal():
-    t = tela(34, 40); r = random.Random(6)
-    for x0, y0, ang, comp, w in ((12, 35, -112, 17, 3), (23, 36, -62, 15, 3), (17, 36, -88, 30, 4), (27, 37, -40, 9, 2)):
-        a = math.radians(ang); dx, dy = math.cos(a), math.sin(a)
-        for i in range(comp * 2):
-            k = i / 2; la = w if k < comp - 6 else w * (comp - k) / 6
-            for j in range(int(-la * 2), int(la * 2) + 1):
-                u = j / 2; b.ponto(t, x0 + dx * k - dy * u, y0 + dy * k + dx * u, CRISTAL[(0 if u < -la * .5 else 1 if u < 0 else 2 if u < la * .55 else 3)])
-    t = b.contornar(t, c("#173040")); rocha(t, 16, 37, 13, 3, 41); return b.contornar(t, LINHA)
+# ------------------------------------------------------------------ ruína
+def coluna(tipo):
+    """Coluna canelada, com capitel e base. O tipo 2 está rachado e o 3, quebrado no meio. 34x104."""
+    t = tela(34, 104); n, n2 = b.ruido(21 + tipo, 4), b.ruido(31 + tipo, 9); alto = 46 if tipo == 3 else 14
+    for y in range(alto - 6, 92):
+        for x in range(8, 26):
+            if tipo == 3 and y < alto + 9 * n2(x * 2.2, 3) - 3:
+                continue
+            u = (x - 16.5) / 8.6; k = 1.6 + u * 1.5 + (.8 if x % 3 == 0 else 0) + (n(x, y * .6) - .5) * 1.1 + (.9 if y < alto + 5 and tipo != 3 else 0) + (.5 if y > 84 else 0)
+            if abs(u) <= 1:
+                t.putpixel((x, y), CALCARIO[max(0, min(5, int(k)))])
+    faixas = [(90, 98, 12), (97, 102, 14)] + ([] if tipo == 3 else [(3, 8, 14), (8, 13, 11), (13, 15, 9)])
+    for y0, y1, w in faixas:
+        for y in range(y0, y1):
+            for x in range(17 - w, 17 + w):
+                if n(x * 1.3, y) > .06:
+                    k = 1.3 + (x - 17) / w * 1.4 + (y - y0) / (y1 - y0) * 1.2 + (n(x, y) - .5); t.putpixel((x, y), CALCARIO[max(0, min(5, int(k)))])
+    if tipo == 2:
+        x = 13
+        for y in range(24, 74):
+            x += (n(3, y * 2) > .5) - (n(9, y * 2) > .52); b.ponto(t, max(9, min(24, x)), y, CALCARIO[5]); b.ponto(t, max(9, min(24, x)) + 1, y, CALCARIO[1])
+        for y in range(52, 66):
+            for x in range(20, 27):
+                if (x - 27) ** 2 + (y - 59) ** 2 < 34:
+                    t.putpixel((x, y), (0, 0, 0, 0))
+    r = random.Random(tipo)
+    for k in range(3):                                                 # trepadeira seca
+        x = r.randrange(9, 25)
+        for y in range(98, 98 - r.randrange(18, 54), -1):
+            x += r.choice((-1, 0, 0, 1)); x = max(8, min(25, x))
+            if t.getpixel((x, y))[3]:
+                b.ponto(t, x, y, PALHA[1 if y % 4 else 0]); b.ponto(t, x + 1, y - 1, PALHA[2]) if y % 5 == 0 else None
+    return b.contornar(t, LINHA)
 
 
-def cogumelos_luz():
-    t = tela(30, 24)
-    for x, y, w, h in ((8, 13, 6, 9), (19, 8, 7.5, 14), (25, 16, 4, 6)):
-        b.ret(t, x - 1, y, 3, h, c("#d8e4cc")); b.ret(t, x + 1, y, 1, h, c("#9fb4a4")); ov.elipse(t, x, y, w, w * .62, lambda i, j, e: None if j > y + 1 else (c("#e8fbd8") if i + j < x + y - 4 else c("#a4dfb0") if i + j < x + y + 2 else c("#5ca893")))
-    return b.contornar(t, c("#16323a"))
+def coluna_caida():
+    t = tela(76, 30); n = b.ruido(44, 4)
+    for x0, x1, dy in ((4, 38, 0), (43, 70, 2)):
+        for y in range(7, 25):
+            for x in range(x0, x1):
+                if (x0 + 4 * n(y, 3) < x < x1 - 4 * n(y, 8)):
+                    u = (y - 15.5) / 8.8; k = 1.5 + u * 1.6 + (.8 if y % 3 == 0 else 0) + (n(x * .6, y) - .5); t.putpixel((x, y + dy), CALCARIO[max(0, min(5, int(k)))])
+    return b.contornar(t, LINHA)
+
+
+def estatua(tipo):
+    """Figura encapuzada, sem rosto, sobre um pedestal gasto. 46x96. 1 reza, 2 estende a mão, 3 perdeu a cabeça, 4 guarda uma espada."""
+    t = tela(46, 96); n, n2 = b.ruido(50 + tipo, 4), b.ruido(60 + tipo, 2.6); cx = 22 + (tipo == 2) * 1
+
+    def massa(f, y0, y1, extra=0.0, sem=0):
+        q = tela(46, 96)
+        for y in range(y0, y1):
+            v = (y - y0) / (y1 - y0); a, w = f(v)
+            for x in range(int(a - w), int(a + w + 1)):
+                u = (x - a) / (w + .1); dobra = math.sin((x - a) * 1.15 + sem + 2.2 * n(3, y * .5) + v * 1.5) * .75 * min(1, v * 3); k = 1.5 + u * 1.35 + dobra + (n2(x, y) - .5) * .8 + extra; q.putpixel((max(0, min(45, x)), y), CALCARIO[max(0, min(5, int(k)))])
+        t.alpha_composite(b.contornar(q, LINHA))
+    for y0, y1, w in ((84, 94, 17), (79, 85, 14)):                       # pedestal
+        q = tela(46, 96)
+        for y in range(y0, y1):
+            for x in range(22 - w, 23 + w):
+                if n(x * 1.4, y * 1.2) > .07:
+                    q.putpixel((x, y), CALCARIO[max(0, min(5, int(1.4 + (x - 22) / w * 1.3 + (y - y0) / (y1 - y0) + (n(x, y) - .5))))])
+        t.alpha_composite(b.contornar(q, LINHA))
+    massa(lambda v: (cx + math.sin(v * 3) * .6 - 1.5 * v * v, 9 + 5.6 * v + .8 * math.sin(v * 9)), 26, 81, 0, tipo)
+    if tipo == 4:                                                      # espada de pedra, ponta para baixo
+        q = tela(46, 96); b.ret(q, cx - 1, 40, 4, 40, CALCARIO[1]); b.ret(q, cx + 1, 40, 2, 40, CALCARIO[3]); b.ret(q, cx - 7, 38, 16, 3, CALCARIO[1]); b.ret(q, cx - 7, 40, 16, 1, CALCARIO[3]); b.ret(q, cx, 30, 2, 8, CALCARIO[2]); t.alpha_composite(b.contornar(q, LINHA))
+    massa(lambda v: (cx, 8.6 + 5.0 * math.sin(min(1, v * 1.15) * 2.2)), 26, 50, .15, tipo + 2)   # manto dos ombros
+    if tipo == 1:
+        massa(lambda v: (cx, 6 - 2 * v), 42, 52, .5, 1); b.ret(t, cx - 2, 38, 4, 6, CALCARIO[0]); b.ret(t, cx + 1, 38, 1, 6, CALCARIO[2])
+    elif tipo == 2:
+        q = tela(46, 96)
+        for i in range(17):
+            y = 36 - i * .25 + (i / 16) ** 2 * 3
+            for j in range(int(-4 + i * .12), int(5 + 5 * math.sin(i / 16 * 2.4))):
+                b.ponto(q, cx + 6 + i, y + j, CALCARIO[max(0, min(5, int(1.4 + j * .28 + (n2(i, j) - .5))))])
+        t.alpha_composite(b.contornar(q, LINHA))
+        for k in range(3):
+            b.ret(t, cx + 22, 33 + k * 2, 2, 1, CALCARIO[0])
+    if tipo != 3:                                                      # capuz com escuro dentro
+        massa(lambda v: (cx + 1.6 - v * 2.0, 4.0 + 7.4 * min(1, v * 2.2) ** .55 + 1.6 * max(0, v - .5)), 7, 35, .1, 5)
+        for y in range(12, 29):
+            for x in range(cx - 7, cx + 9):
+                u, v = (x - cx - 1.4) / (4.1 - .10 * abs(y - 21)), (y - 21.5) / 6.4
+                if u * u + v * v < 1.5 and v < .95:
+                    t.putpixel((x, y), c("#08070d") if u * u + v * v < 1 else CALCARIO[4 if u > 0 else 3])
+        for k in range(6):                                             # dobra do pano na testa
+            b.ponto(t, cx - 2 + k, 11 - (k in (2, 3)), CALCARIO[0]); b.ponto(t, cx - 5 - (k > 3), 14 + k * 2, CALCARIO[0])
+    else:
+        for x in range(cx - 5, cx + 6):
+            for y in range(23 + int(3 * n(x * 3, 2)), 28):
+                t.putpixel((x, y), CALCARIO[0 if x < cx else 2])
+    r = random.Random(tipo * 3)
+    for _ in range(5):                                                 # rachaduras e lascas
+        x, y = r.randrange(cx - 8, cx + 9), r.randrange(30, 76)
+        for k in range(r.randrange(4, 11)):
+            if 0 <= x < 46 and y + k < 96 and t.getpixel((x, y + k))[3]:
+                t.putpixel((x, y + k), CALCARIO[5]); x += r.choice((-1, 0, 1))
+    for x in range(8, 38):                                             # capim aos pés
+        if n(x * 2, 1) > .46:
+            for k in range(int(3 + 7 * n(x, 5))):
+                b.ponto(t, x + k * .15, 94 - k, PALHA[2 if k < 2 else 1 if x % 2 else 0])
+    return t
+
+
+def velas(i=0):
+    """Velas derretidas, de alturas diferentes. Quatro quadros de chama."""
+    t = tela(26, 24); CERA = [c(x) for x in ("#efe0b8", "#c6ad7e", "#86714f")]
+    for x, h in ((4, 6), (9, 11), (14, 8), (19, 5)):
+        b.ret(t, x, 22 - h, 3, h, CERA[1]); b.ret(t, x, 22 - h, 1, h, CERA[0]); b.ret(t, x + 2, 23 - h, 1, h, CERA[2]); b.ret(t, x - 1, 21, 5, 2, CERA[1 if x % 2 else 2])
+    t = b.contornar(t, LINHA)
+    for x, h in ((4, 6), (9, 11), (14, 8), (19, 5)):
+        d = ((i + x) % 4 in (1, 2)); y = 20 - h; b.ret(t, x + 1, y - 3 - d, 1, 4 + d, c("#ffb648")); b.ponto(t, x + 1, y - 1, c("#fff2c0")); b.ponto(t, x + (0 if (i + x) % 2 else 2), y - 1, c("#e2762c"))
+    return t
+
+
+def minerio(tipo):
+    """Bloco com veios que se quebra com pancadas. 34x30."""
+    t = tela(34, 30); V = {"pedra": None, "cobre": [c("#f0a066"), c("#c06a3c")], "ferro": [c("#dfe3e2"), c("#8f9aa4")]}[tipo]; q = {"pedra": 3, "cobre": 5, "ferro": 9}[tipo]
+    for x, y, rx, ry in ((12, 17, 9, 9), (22, 19, 9, 8), (17, 23, 13, 5)):
+        p = tela(34, 30); rocha(p, x, y, rx, ry, q * 7 + x); t.alpha_composite(b.contornar(p, LINHA))
+    r = random.Random(q)
+    for _ in range(9 if V else 0):
+        x, y = r.randrange(6, 28), r.randrange(11, 25)
+        if t.getpixel((x, y))[3] and sum(t.getpixel((x, y))[:3]) > 80:
+            b.ret(t, x, y, 3, 2, V[1]); b.ret(t, x, y, 2, 1, V[0]); b.ponto(t, x + 1, y - 1, V[0])
+    return t
+
+
+def escada():
+    """Degraus que descem para o escuro. 60x44."""
+    t = tela(60, 44); n = b.ruido(15, 4)
+    for y in range(2, 42):
+        for x in range(4, 56):
+            borda = min(x - 4, 55 - x, y - 2, 41 - y); d = (y - 8) // 6
+            if borda < 5:
+                k = 1.8 + (x - 30) / 40 + (y - 20) / 40 + (n(x, y) - .5) * 1.4; t.putpixel((x, y), CALCARIO[max(0, min(5, int(k)))])
+            else:
+                k = 5 - d * .75 + (0 if (y - 8) % 6 < 2 else .9) + (n(x, y) - .5) * .7; t.putpixel((x, y), CALCARIO[max(1, min(5, int(k)))] if d > 0 else VAZIO)
+    return b.contornar(t, LINHA)
+
+
+def feixe():
+    """Luz que desce em diagonal por uma fresta do teto. 190x230, transparente."""
+    t = tela(190, 230); n = b.ruido(90, 30); ouro = c("#f0c878")
+    for y in range(230):
+        f = y / 230
+        for a, w, forca in ((118, 26, 46), (84, 12, 34), (152, 9, 26)):
+            x0 = a - y * .36; lar = w * (.75 + .55 * f)
+            for x in range(int(x0 - lar), int(x0 + lar) + 1):
+                if 0 <= x < 190:
+                    e = abs(x - x0) / lar; k = int(forca * (1 if e < .7 else .55) * (1 - f ** 2.2) * min(1, f * 3.2) * (.7 + .6 * n(x, y))) // 7 * 7; p = t.getpixel((x, y))[3]; t.putpixel((x, y), ouro[:3] + (min(90, p + k),))
+    return t
 
 
 def bau(aberto):
@@ -203,25 +403,35 @@ def entrada():
     return t
 
 
-# (nome, x, y da base) e onde ficam os monstros
-OBJETOS = [("estalagmite1", 372, 452), ("estalagmite2", 706, 430), ("estalagmite1", 640, 578), ("estalagmite2", 440, 566), ("estalagmite2", 118, 384), ("estalagmite1", 300, 366), ("estalagmite1", 800, 352), ("estalagmite2", 962, 494), ("estalagmite1", 398, 208), ("estalagmite2", 690, 176),
-           ("cristal", 876, 340), ("cristal", 996, 440), ("cristal", 486, 142), ("cristal", 640, 416), ("cogumelos_luz", 110, 452), ("cogumelos_luz", 236, 344), ("cogumelos_luz", 176, 520), ("cogumelos_luz", 466, 420), ("cogumelos_luz", 470, 716), ("bau", 548, 146)]
-MONSTROS = [("slime", 470, 500), ("slime", 616, 470), ("slime", 836, 470), ("slime", 900, 474), ("slime", 806, 410), ("fungo", 180, 420), ("fungo", 262, 420), ("fungo", 150, 500), ("fungo", 420, 180), ("slime", 640, 220), ("slime", 500, 240)]
+PECAS = {"estalagmite1": lambda: estalagmite(3, 34), "estalagmite2": lambda: estalagmite(8, 26), "bau": lambda: bau(False), "bau_aberto": lambda: bau(True), "coluna1": lambda: coluna(1), "coluna2": lambda: coluna(2), "coluna3": lambda: coluna(3), "coluna_caida": coluna_caida, "feixe": feixe, "escada": escada,
+         **{f"estatua{k}": (lambda k=k: estatua(k)) for k in (1, 2, 3, 4)}, **{f"velas_{k}": (lambda k=k: velas(k)) for k in range(4)}, **{f"minerio_{k}": (lambda k=k: minerio(k)) for k in ("pedra", "cobre", "ferro")}}
 
 
 def exportar(pasta, dados):
-    os.makedirs(pasta, exist_ok=True); im, dentro = fundo(); im.save(f"{pasta}/gruta_fundo.png")
-    for n, q in {"estalagmite1": estalagmite(3, 34), "estalagmite2": estalagmite(8, 26), "cristal": cristal(), "cogumelos_luz": cogumelos_luz(), "bau": bau(False), "bau_aberto": bau(True)}.items():
-        q.save(f"{pasta}/{n}.png")
-    livre = lambda x, y: dentro[int(y) * L + int(x)]
-    assert all(livre(x, y) for _, x, y in OBJETOS + MONSTROS), [o for o in OBJETOS + MONSTROS if not livre(o[1], o[2])]
-    caixas = solidos(dentro) + [(POCA[0] - 46, POCA[1] - 16, 92, 30)]
-    json.dump({"width": L, "height": A, "solids": [dict(zip(("x", "y", "width", "height"), k)) for k in caixas], "objects": [{"name": n, "x": x, "baseY": y} for n, x, y in OBJETOS], "monsters": [{"name": n, "x": x, "baseY": y} for n, x, y in MONSTROS]}, open(dados, "w"))
-    return im
+    os.makedirs(pasta, exist_ok=True); saida = []
+    for n, f in PECAS.items():
+        f().save(f"{pasta}/{n}.png")
+    for nome, mp in MAPAS.items():
+        im, dentro = fundo(mp); im.save(f"{pasta}/{nome}_fundo.png"); L, A = mp["tam"]; livre = lambda x, y: dentro[int(y) * L + int(x)]
+        objs = list(mp["objetos"])
+        for n, x, y in mp["parede"]:                                   # encosta na parede do fundo
+            while livre(x, y - 1):
+                y -= 1
+            objs.append((n, x, y + 7))
+        ruins = [o for o in objs + mp["monstros"] if not livre(o[1], o[2])]; assert not ruins, (nome, ruins)
+        caixas = solidos(mp, dentro) + ([(mp["poca"][0] - 46, mp["poca"][1] - 16, 92, 30)] if mp["poca"] else [])
+        lista = lambda q: [{"name": n, "x": x, "baseY": y} for n, x, y in q]
+        saida.append({"name": nome, "width": L, "height": A, "exitX": mp["saida"][0], "exitY": mp["saida"][1], "solids": [dict(zip(("x", "y", "width", "height"), k)) for k in caixas], "objects": lista(objs), "monsters": lista(mp["monstros"]), "beams": [{"name": "feixe", "x": x, "baseY": y} for x, y, _ in mp["feixes"]]})
+    json.dump({"caves": saida}, open(dados, "w")); return saida
 
 
 if __name__ == "__main__":
-    d = sys.argv[1]; im = exportar(d + "/gruta", d + "/gruta.json")
-    for n, x, y in sorted(OBJETOS, key=lambda o: o[2]):
-        q = Image.open(f"{d}/gruta/{n}.png"); im.alpha_composite(q, (x - q.width // 2, y - q.height + 4))
-    s = Image.new("RGBA", (L + 260, A), (140, 187, 115, 255)); s.paste(im, (0, 0)); s.alpha_composite(entrada().resize((248, 184), 0), (L + 6, 20)); s.alpha_composite(bau(True).resize((102, 90), 0), (L + 20, 240)); s.convert("RGB").save(d + "/gruta.png")
+    d = sys.argv[1]
+    for mp in exportar(d + "/gruta", d + "/gruta.json"):
+        im = Image.open(f"{d}/gruta/{mp['name']}_fundo.png").convert("RGBA")
+        for o in sorted(mp["objects"], key=lambda o: o["baseY"]):
+            q = Image.open(f"{d}/gruta/{o['name'] + ('_0' if o['name'] == 'velas' else '')}.png"); im.alpha_composite(q, (o["x"] - q.width // 2, max(0, o["baseY"] - q.height + 4)))
+        q = Image.open(f"{d}/gruta/feixe.png")
+        for o in mp["beams"]:
+            im.alpha_composite(q, (max(0, o["x"] - 60), max(0, o["baseY"] - 215)))
+        im.convert("RGB").save(f"{d}/{mp['name']}.png")

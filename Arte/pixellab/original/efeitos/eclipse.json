@@ -1,0 +1,755 @@
+{
+ "frames": [
+  {
+   "filename": "vale-eclipse 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 1.png",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 2.png",
+   "frame": {
+    "x": 576,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 3.png",
+   "frame": {
+    "x": 864,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 4.png",
+   "frame": {
+    "x": 1152,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 5.png",
+   "frame": {
+    "x": 1440,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 6.png",
+   "frame": {
+    "x": 0,
+    "y": 272,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 7.png",
+   "frame": {
+    "x": 288,
+    "y": 272,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 8.png",
+   "frame": {
+    "x": 576,
+    "y": 272,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 9.png",
+   "frame": {
+    "x": 864,
+    "y": 272,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 10.png",
+   "frame": {
+    "x": 1152,
+    "y": 272,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 11.png",
+   "frame": {
+    "x": 1440,
+    "y": 272,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 12.png",
+   "frame": {
+    "x": 0,
+    "y": 544,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 13.png",
+   "frame": {
+    "x": 288,
+    "y": 544,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 14.png",
+   "frame": {
+    "x": 576,
+    "y": 544,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 15.png",
+   "frame": {
+    "x": 864,
+    "y": 544,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 16.png",
+   "frame": {
+    "x": 1152,
+    "y": 544,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 17.png",
+   "frame": {
+    "x": 1440,
+    "y": 544,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 18.png",
+   "frame": {
+    "x": 0,
+    "y": 816,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 19.png",
+   "frame": {
+    "x": 288,
+    "y": 816,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 20.png",
+   "frame": {
+    "x": 576,
+    "y": 816,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 21.png",
+   "frame": {
+    "x": 864,
+    "y": 816,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 22.png",
+   "frame": {
+    "x": 1152,
+    "y": 816,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 23.png",
+   "frame": {
+    "x": 1440,
+    "y": 816,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 24.png",
+   "frame": {
+    "x": 0,
+    "y": 1088,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 25.png",
+   "frame": {
+    "x": 288,
+    "y": 1088,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 26.png",
+   "frame": {
+    "x": 576,
+    "y": 1088,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  },
+  {
+   "filename": "vale-eclipse 27.png",
+   "frame": {
+    "x": 864,
+    "y": 1088,
+    "w": 288,
+    "h": 272
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 272
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 272
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5
+   },
+   "duration": 56
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "vale-eclipse.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 1728,
+   "h": 1360
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 144,
+   "y": 136
+  },
+  "frameTags": [
+   {
+    "name": "vale-eclipse",
+    "from": 0,
+    "to": 27,
+    "direction": "forward"
+   }
+  ]
+ }
+}

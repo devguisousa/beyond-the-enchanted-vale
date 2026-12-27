@@ -11,16 +11,18 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
-import acoes  # noqa: E402
 import agua  # noqa: E402
 import caverna  # noqa: E402
 import combate  # noqa: E402
+import criaturas  # noqa: E402
+import efeitos  # noqa: E402
 import gestos  # noqa: E402
 import heroina  # noqa: E402
 import horta  # noqa: E402
 import interface  # noqa: E402
 import interior  # noqa: E402
 import lina  # noqa: E402
+import magia  # noqa: E402
 import mapa  # noqa: E402
 import moradores  # noqa: E402
 import pecas  # noqa: E402
@@ -115,18 +117,16 @@ def fundo_menu(mapa_vale):
 
 
 def main():
-    acoes.folha().save(f"{m.SAIDA}/heroi_acoes.png")
     heroina.folha().save(f"{m.SAIDA}/heroina.png")
-    heroina.folha_acoes().save(f"{m.SAIDA}/heroina_acoes.png")
     # os arquivos em png/ guardam os olhos originais, que servem de guia; os do jogo saem pintados
-    guia, guia_acoes = (Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA") for n in ("heroi", "heroi_acoes"))
+    guia = Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA")
     for n, iris in (("heroi", (70, 118, 150)), ("heroina", (74, 140, 110))):
         base = Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA")
         if n == "heroi":
             base = heroina.pentear_folha(base)
         olhos = rosto.folha_olhos(base, guia, iris); d = pasta("Characters", "Hero")
         olhos.save(f"{d}/{n}.png"); rosto.piscar(olhos, guia).save(f"{d}/{n}_piscar.png")
-        rosto.folha_olhos(heroina.pentear_folha(guia_acoes) if n == "heroi" else Image.open(f"{m.SAIDA}/{n}_acoes.png").convert("RGBA"), guia_acoes, iris).save(f"{d}/{n}_acoes.png")
+        (heroina.folha_acoes_heroi(iris) if n == "heroi" else heroina.folha_acoes(iris)).save(f"{d}/{n}_acoes.png")
     for n, folha in (("homem", "heroi"), ("mulher", "heroina")):
         Image.open(f"{pasta('Characters', 'Hero')}/{folha}.png").crop((18, 13, 62, 67)).save(f"{pasta('UI')}/escolha_{n}.png")
     lina.folha().save(f"{m.SAIDA}/lina.png")
@@ -157,7 +157,10 @@ def main():
     for n in gestos.BALOES:
         gestos.balao(n).save(f"{pasta('UI', 'Emotes')}/{n}.png")
     combate.exportar(pasta("Characters", "Monsters"), pasta("Farming"))
-    for n, w in (("slime", 24), ("fungo", 22)):
+    for n, f in criaturas.FOLHAS.items():
+        criaturas.grade(f()).save(f"{pasta('Characters', 'Monsters')}/{n}.png")
+    efeitos.exportar(pasta("Effects")); magia.exportar(pasta("Effects"))
+    for n, w in (("slime", 24), ("fungo", 22), ("troll", 62), ("enraizado", 54), ("fantasma", 26), ("lobisomem", 48)):
         sombra(w, n).save(f"{pasta('Characters', 'Monsters')}/{n}_sombra.png")
     aldeia = pasta("Environments", "Village")
     caverna.entrada().save(f"{aldeia}/gruta.png"); sombra(124, "casa").save(f"{aldeia}/gruta_sombra.png")
