@@ -114,7 +114,7 @@ namespace EnchantedVale.EditorTools
         static ItemData TomatoItem() => Food(Item("tomato", "Tomate", "tomate", ItemKind.Material, "Bem vermelho. Cuidado para não amassar.", sellPrice: 12), 18);
         static ItemData PumpkinItem() => Food(Item("pumpkin", "Abóbora", "abobora", ItemKind.Material, "Pesada. A Maelis faria um doce com isso.", sellPrice: 22), 32);
 
-        static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() };
+        static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).ToArray();
 
         static Object[] AllCrops() => new Object[]
         {
@@ -161,6 +161,8 @@ namespace EnchantedVale.EditorTools
             var data = new SerializedObject(inventory);
             var list = data.FindProperty("startingItems");
             var items = new (ItemData item, int count)[] { (WateringCan(), 1), (CarrotSeeds(), 9), (KaleSeeds(), 6), (OldSword(), 1), (WoodenShield(), 1), (OldStaff(), 1) };
+            // por enquanto, todas as armas já vêm na mochila, para testar
+            items = items.Concat(MoreWeapons().Select(w => (w, 1))).ToArray();
             list.arraySize = items.Length;
             for (int i = 0; i < items.Length; i++)
             {

@@ -85,7 +85,7 @@ namespace EnchantedVale.EditorTools
             Add("Teresa", 1.05f, Work(8.5f, (62.2f, 36.2f, 9), (60.4f, 36.4f, 3)), home(13f, "chale"), Work(15f, (43.8f, 38.6f, 8), (41.8f, 41.6f, 4)), home(18f, "chale"));
             Add("Tomas", 1.2f, Work(8.5f, (71.2f, 36.6f, 8), (73.6f, 36.6f, 4)), home(12f, "chale"), Work(14.5f, (73.6f, 36.6f, 6), (71.2f, 36.6f, 6)), home(17f, "chale"));
             // família da Marina
-            Add("Otavio", 1f, Work(7f, (33f, 13.1f, 16)), Out(17f, (30.4f, 47.7f, 8)), home(18.5f, "clinica"));
+            Add("Otavio", 1f, Work(7f, (33f, 12.35f, 16)), Out(17f, (30.4f, 47.7f, 8)), home(18.5f, "clinica"));
             Add("Clara", 1.3f, Work(8.5f, (25.2f, 47.6f, 7), (23.6f, 47.5f, 4)), home(12f, "clinica"), Work(14f, (45f, 36.7f, 6), (45.2f, 38.2f, 5)), home(17f, "clinica"));
             Add("Miguel", 1.4f, Work(8.5f, (30.2f, 47.6f, 9), (31.8f, 47.6f, 3)), home(12f, "clinica"), Work(14f, (43.6f, 40.9f, 8), (45f, 38.8f, 3)), home(17f, "clinica"));
             // família da Eleanor

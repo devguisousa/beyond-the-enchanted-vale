@@ -20,7 +20,9 @@ MonoBehaviour:
   maxStack: 1
   sellPrice: 0
   healing: 0
+  style: 8
+  element: 1
   damage: 11
   reach: 0
   energyCost: 0
-  swingSeconds: 0.3
+  swingSeconds: 0.42

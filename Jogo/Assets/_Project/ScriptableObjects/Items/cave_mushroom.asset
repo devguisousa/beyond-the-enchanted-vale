@@ -20,6 +20,8 @@ MonoBehaviour:
   maxStack: 99
   sellPrice: 7
   healing: 15
+  style: 0
+  element: 0
   damage: 0
   reach: 0
   energyCost: 0

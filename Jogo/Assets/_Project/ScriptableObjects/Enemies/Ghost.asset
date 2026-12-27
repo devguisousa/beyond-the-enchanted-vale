@@ -21,4 +21,9 @@ MonoBehaviour:
   territory: 11
   radius: 0.4
   recoil: 1.6
+  affinities:
+  - kind: 1
+    factor: 1.6
+  - kind: 0
+    factor: 0.4
   drops: []

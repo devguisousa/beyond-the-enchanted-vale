@@ -1,6 +1,7 @@
 using System.Linq;
 using EnchantedVale.Characters;
 using EnchantedVale.Farming;
+using EnchantedVale.Items;
 using EnchantedVale.Menu;
 using EnchantedVale.Player;
 using EnchantedVale.Saving;
@@ -18,6 +19,19 @@ namespace EnchantedVale.EditorTools
         const string MenuUi = Root + "/UI/Menu";
         const string MenuScenePath = Root + "/Scenes/MainMenu.unity";
 
+        static readonly (WeaponStyle style, string art)[] WeaponSheets =
+        {
+            (WeaponStyle.Sword, "espada"), (WeaponStyle.Daggers, "adagas"), (WeaponStyle.Spear, "lanca"), (WeaponStyle.Hammer, "martelo"), (WeaponStyle.Bow, "arco"),
+            (WeaponStyle.Crossbow, "besta"), (WeaponStyle.Knives, "facas"), (WeaponStyle.Staff, "cajado"), (WeaponStyle.EmberGrimoire, "grimorio"), (WeaponStyle.TideGrimoire, "grimorio_agua"),
+        };
+
+        /// <summary>As folhas de luta usam quadros de 128 px, com espaço para a arma, e os pés na linha 99.</summary>
+        static Object[] FightSheet(string path)
+        {
+            const int cell = 128, feetFromTop = 99;
+            return ArtImporter.ImportSheet(path, cell, new Vector2(0.5f, (cell - feetFromTop) / (float)cell)).ToArray<Object>();
+        }
+
         static HeroAppearance Appearance(string id, string displayName, bool feminine, string picture, string sheet, string setName)
         {
             var asset = LoadOrCreate<HeroAppearance>($"{Root}/ScriptableObjects/Characters/Appearances/{id}.asset");
@@ -28,6 +42,16 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("picture").objectReferenceValue = ArtImporter.ImportSingle($"{Root}/Art/UI/escolha_{picture}.png");
             data.FindProperty("spriteSet").objectReferenceValue = SpriteSet(HeroArt, sheet, setName, HeroWalkCycle, HeroRunCycle, out _);
             SetArray(data.FindProperty("actionFrames"), CharacterSheet($"{HeroArt}/{sheet}_acoes.png").ToArray<Object>());
+            SetArray(data.FindProperty("specialFrames"), FightSheet($"{HeroArt}/{sheet}_especial.png"));
+            SetArray(data.FindProperty("lifeFrames"), FightSheet($"{HeroArt}/{sheet}_vida.png"));
+            var weapons = data.FindProperty("weapons");
+            weapons.arraySize = WeaponSheets.Length;
+            for (int i = 0; i < WeaponSheets.Length; i++)
+            {
+                var (style, art) = WeaponSheets[i];
+                weapons.GetArrayElementAtIndex(i).FindPropertyRelative("style").enumValueIndex = (int)style;
+                SetArray(weapons.GetArrayElementAtIndex(i).FindPropertyRelative("frames"), FightSheet($"{HeroArt}/{sheet}_{art}.png"));
+            }
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(asset);
             return asset;

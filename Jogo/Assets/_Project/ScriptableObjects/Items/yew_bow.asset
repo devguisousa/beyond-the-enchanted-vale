@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d51a25afed811c21ba9136c73aaecb7, type: 3}
+  m_Name: yew_bow
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Items.ItemData
+  id: yew_bow
+  displayName: Arco de teixo
+  description: "A corda \xE9 nova. O resto, nem tanto."
+  icon: {fileID: 21300000, guid: ef43f26bf0bc761ceaf77b1f7e67597a, type: 3}
+  kind: 3
+  maxStack: 1
+  sellPrice: 0
+  healing: 0
+  style: 5
+  element: 0
+  damage: 14
+  reach: 0
+  energyCost: 10
+  swingSeconds: 0.6

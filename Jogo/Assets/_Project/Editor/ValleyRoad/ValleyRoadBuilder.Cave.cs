@@ -27,7 +27,8 @@ namespace EnchantedVale.EditorTools
         [Serializable] class CaveSpot { public string name; public float x, baseY; }
 
         static CaveLayout[] LoadCaves() => JsonUtility.FromJson<CaveList>(File.ReadAllText(CaveLayoutPath)).caves;
-        static Rect[] CaveAreas() => LoadCaves().Select(c => new Rect(CavePlaces[c.name], new Vector2(c.width, c.height) / Ppu)).ToArray();
+        static Rect[] CaveAreas() => LoadCaves().Select(AreaOf).ToArray();
+        static Rect AreaOf(CaveLayout cave) => new(CavePlaces[cave.name], new Vector2(cave.width, cave.height) / Ppu);
 
         static Vector3 PointIn(CaveLayout cave, float x, float y)
         {
@@ -45,7 +46,7 @@ namespace EnchantedVale.EditorTools
                 BuildCaveShell(root, cave);
                 foreach (var o in cave.objects) BuildCaveObject(root, o.name, PointIn(cave, o.x, o.baseY), hero, time);
                 foreach (var b in cave.beams) BuildBeam(root, PointIn(cave, b.x, b.baseY));
-                for (int i = 0; i < cave.monsters.Length; i++) BuildMonster(root, cave.monsters[i].name, PointIn(cave, cave.monsters[i].x, cave.monsters[i].baseY), hero, time, library, i);
+                for (int i = 0; i < cave.monsters.Length; i++) BuildMonster(root, cave.monsters[i].name, PointIn(cave, cave.monsters[i].x, cave.monsters[i].baseY), AreaOf(cave), hero, time, library, i);
             }
 
             var mouth = layout.objects.First(o => o.name == "gruta");
@@ -150,7 +151,7 @@ namespace EnchantedVale.EditorTools
             ["fantasma"] = ("Ghost", 104, 96, 6f, 88f, 20f), ["lobisomem"] = ("Werewolf", 96, 96, 7f, 82f, 28f),
         };
 
-        static void BuildMonster(Transform root, string name, Vector3 position, PlayerController hero, GameTime time, EffectLibrary library, int index)
+        static void BuildMonster(Transform root, string name, Vector3 position, Rect area, PlayerController hero, GameTime time, EffectLibrary library, int index)
         {
             var shape = Shapes[name];
             var frames = ArtImporter.ImportSheet($"{MonsterArt}/{name}.png", shape.width, new Vector2(0.5f, shape.feet / shape.height), shape.height);
@@ -192,6 +193,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(enemy, ("data", KindOf(name)), ("hero", hero), ("time", time), ("shadow", shadow), ("bar", bar), ("barFill", fill), ("effects", library));
             var data = new SerializedObject(enemy);
             SetArray(data.FindProperty("frames"), frames);
+            data.FindProperty("area").rectValue = area;
             // um em cada três pequenos some à noite
             data.FindProperty("presence").enumValueIndex = (int)(name is "slime" or "fungo" && index % 3 == 2 ? Presence.Day : Presence.Always);
             if (name == "enraizado") data.FindProperty("disguised").boolValue = true;
@@ -222,15 +224,22 @@ namespace EnchantedVale.EditorTools
 
         static EnemyData KindOf(string name) => name switch
         {
-            "slime" => EnemyKind("Slime", "Slime", 32f, 10f, false, 2.1f, 4.2f, 7f, 0.35f, 5.5f, (SlimeGoo(), 0.8f), (SlimeGoo(), 0.25f)),
-            "fungo" => EnemyKind("LivingFungus", "Fungo vivo", 46f, 16f, true, 1f, 3.2f, 3.6f, 0.35f, 2.4f, (MushroomItem(), 0.9f), (MushroomItem(), 0.35f)),
-            "troll" => EnemyKind("Troll", "Troll", 220f, 34f, true, 1.25f, 6f, 9f, 0.75f, 0f, (IronOre(), 1f), (IronOre(), 0.6f)),
-            "enraizado" => EnemyKind("Rooted", "Enraizado", 150f, 24f, true, 1.05f, 5f, 7f, 0.6f, 0f, (StoneItem(), 0.7f)),
-            "fantasma" => EnemyKind("Ghost", "Mulher fantasma", 80f, 12f, false, 1.3f, 7f, 11f, 0.4f, 1.6f),
-            _ => EnemyKind("Werewolf", "Lobisomem", 120f, 18f, false, 4.4f, 7.5f, 13f, 0.5f, 3f),
+            // lodo: a lâmina atravessa sem machucar muito, a água dilui
+            "slime" => EnemyKind("Slime", "Slime", 32f, 10f, false, 2.1f, 4.2f, 7f, 0.35f, 5.5f, Feels((DamageKind.Water, 1.7f), (DamageKind.Physical, 0.75f)), (SlimeGoo(), 0.8f), (SlimeGoo(), 0.25f)),
+            // carne de cogumelo: queima fácil e bebe a água
+            "fungo" => EnemyKind("LivingFungus", "Fungo vivo", 46f, 16f, true, 1f, 3.2f, 3.6f, 0.35f, 2.4f, Feels((DamageKind.Fire, 1.8f), (DamageKind.Water, 0.4f)), (MushroomItem(), 0.9f), (MushroomItem(), 0.35f)),
+            // couro de pedra: a magia passa, a pancada nem tanto
+            "troll" => EnemyKind("Troll", "Troll", 220f, 34f, true, 1.25f, 6f, 9f, 0.75f, 0f, Feels((DamageKind.Magic, 1.4f), (DamageKind.Physical, 0.65f)), (IronOre(), 1f), (IronOre(), 0.6f)),
+            "enraizado" => EnemyKind("Rooted", "Enraizado", 150f, 24f, true, 1.05f, 5f, 7f, 0.6f, 0f, Feels((DamageKind.Fire, 2f), (DamageKind.Water, 0.3f)), (StoneItem(), 0.7f)),
+            // quase não tem corpo para acertar
+            "fantasma" => EnemyKind("Ghost", "Mulher fantasma", 80f, 12f, false, 1.3f, 7f, 11f, 0.4f, 1.6f, Feels((DamageKind.Magic, 1.6f), (DamageKind.Physical, 0.4f))),
+            // o pelo pega fogo; a maldição que carrega já é magia
+            _ => EnemyKind("Werewolf", "Lobisomem", 120f, 18f, false, 4.4f, 7.5f, 13f, 0.5f, 3f, Feels((DamageKind.Fire, 1.6f), (DamageKind.Magic, 0.5f))),
         };
 
-        static EnemyData EnemyKind(string file, string displayName, float health, float damage, bool heavy, float speed, float sight, float territory, float radius, float recoil, params (ItemData item, float chance)[] drops)
+        static (DamageKind kind, float factor)[] Feels(params (DamageKind kind, float factor)[] affinities) => affinities;
+
+        static EnemyData EnemyKind(string file, string displayName, float health, float damage, bool heavy, float speed, float sight, float territory, float radius, float recoil, (DamageKind kind, float factor)[] affinities, params (ItemData item, float chance)[] drops)
         {
             var asset = LoadOrCreate<EnemyData>($"{Root}/ScriptableObjects/Enemies/{file}.asset");
             var data = new SerializedObject(asset);
@@ -243,6 +252,13 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("territory").floatValue = territory;
             data.FindProperty("radius").floatValue = radius;
             data.FindProperty("recoil").floatValue = recoil;
+            var feels = data.FindProperty("affinities");
+            feels.arraySize = affinities.Length;
+            for (int i = 0; i < affinities.Length; i++)
+            {
+                feels.GetArrayElementAtIndex(i).FindPropertyRelative("kind").enumValueIndex = (int)affinities[i].kind;
+                feels.GetArrayElementAtIndex(i).FindPropertyRelative("factor").floatValue = affinities[i].factor;
+            }
             var list = data.FindProperty("drops");
             list.arraySize = drops.Length;
             for (int i = 0; i < drops.Length; i++)
@@ -267,12 +283,23 @@ namespace EnchantedVale.EditorTools
             Clip("backSlash", "volta", 26f, fire, 3.6f);
             Clip("finisher", "final", 22f, fire, 4.4f);
             Clip("swordSpecial", "especial_espada", 17f, fire, 7f);
-            Clip("bolt", "dardo", 16f, violet, 2.8f);
-            Clip("orb", "orbe", 16f, violet, 4.6f);
-            Clip("trail", "rastro", 16f, Color.black, 0f);
-            Clip("impact", "impacto", 22f, violet, 4.6f);
-            Clip("aura", "aura", 12f, violet, 3.4f);
-            Clip("runeCircle", "circulo", 18f, violet, 6f);
+            var steel = new Color(1f, 0.82f, 0.5f);
+            Clip("dagger", "adaga", 30f, new Color(0.4f, 0.9f, 0.86f), 2.6f);
+            Clip("thrust", "lanca", 24f, steel, 3.2f);
+            Clip("sweep", "varrida", 24f, steel, 3.8f);
+            Clip("smash", "marreta", 20f, fire, 4.4f);
+            Clip("shot", "disparo", 26f, Color.black, 0f);
+            Clip("gather", "preparo", 18f, fire, 4.5f);
+            Clip("fall", "queda", 18f, fire, 9f);
+            Clip("arrow", "flecha", 1f, Color.black, 0f, HeroArt);
+            Clip("quarrel", "virote", 1f, Color.black, 0f, HeroArt);
+            Clip("knife", "faca", 1f, Color.black, 0f, HeroArt);
+            Magic("arcane", "", violet, "acerto_magia");
+            Magic("ember", "_fogo", fire, "acerto");
+            Magic("tide", "_agua", new Color(0.36f, 0.76f, 1f), "acerto_agua");
+            var kinds = new[] { "fisico", "magia", "fogo", "agua" }; // na ordem de DamageKind
+            SetArray(data.FindProperty("weakMarks"), kinds.Select(k => ArtImporter.ImportSingle($"{MonsterArt}/sinal_{k}_fraco.png")).ToArray<UnityEngine.Object>());
+            SetArray(data.FindProperty("resistMarks"), kinds.Select(k => ArtImporter.ImportSingle($"{MonsterArt}/sinal_{k}_resiste.png")).ToArray<UnityEngine.Object>());
             Clip("eclipse", "eclipse", 18f, new Color(1f, 0.52f, 0.62f), 9f);
             Clip("hit", "acerto", 24f, fire, 2f);
             Clip("claw", "garra", 24f, Color.black, 0f);
@@ -281,12 +308,26 @@ namespace EnchantedVale.EditorTools
             EditorUtility.SetDirty(library);
             return library;
 
-            void Clip(string field, string art, float fps, Color light, float radius)
+            void Magic(string set, string tint, Color light, string hit)
             {
-                var files = Directory.GetFiles(EffectArt, art + "_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal);
+                Clip(set + ".bolt", "dardo" + tint, 16f, light, 2.8f);
+                Clip(set + ".orb", "orbe" + tint, 16f, light, 4.6f);
+                Clip(set + ".trail", "rastro" + tint, 16f, Color.black, 0f);
+                Clip(set + ".impact", "impacto" + tint, 22f, light, 4.6f);
+                Clip(set + ".circle", "circulo" + tint, 18f, light, 6f);
+                Clip(set + ".gatherGround", "junta_chao" + tint, 24f, light, 3f);
+                Clip(set + ".gatherCrystal", "junta_cristal" + tint, 24f, light, 2.4f);
+                Clip(set + ".readyGround", "carga_chao" + tint, 16f, light, 4.6f);
+                Clip(set + ".readyCrystal", "carga_cristal" + tint, 16f, light, 3.2f);
+                Clip(set + ".hit", hit, 24f, light, 2f);
+            }
+
+            void Clip(string field, string art, float fps, Color light, float radius, string folder = EffectArt)
+            {
+                var files = Directory.GetFiles(folder, art + "_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal);
                 var clip = data.FindProperty(field);
-                // o círculo tem o chão perto da base do desenho, e a aura, os pés
-                float? pivot = art == "circulo" ? 68f : art == "aura" ? 12f : art == "especial_espada" ? 108f : null;
+                // altura do chão no desenho, para os efeitos que nascem dele
+                float? pivot = art.StartsWith("circulo") ? 68f : art.Contains("_chao") ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
                 SetArray(clip.FindPropertyRelative("frames"), files.Select(f => ArtImporter.ImportSingle(f, 0.5f, pivot)).ToArray<UnityEngine.Object>());
                 clip.FindPropertyRelative("fps").floatValue = fps;
                 clip.FindPropertyRelative("light").colorValue = light;
@@ -295,8 +336,21 @@ namespace EnchantedVale.EditorTools
         }
 
         // ---------------------------------------------------------------- itens
-        static ItemData OldSword() => Weapon(Item("old_sword", "Espada velha", "espada", ItemKind.Weapon, "A lâmina tem uns dentes, mas ainda corta.", 1), 12f, 1.35f, 11f, 0.34f);
-        static ItemData OldStaff() => Weapon(Item("old_staff", "Cajado torto", "cajado", ItemKind.Staff, "Um galho com um cristal preso. Às vezes, ele esquenta sozinho.", 1), 11f, 0f, 0f, 0.3f);
+        static ItemData OldSword() => Weapon(Item("old_sword", "Espada velha", "espada", ItemKind.Weapon, "A lâmina tem uns dentes, mas ainda corta.", 1), WeaponStyle.Sword, DamageKind.Physical, 12f, 1.35f, 11f, 0.42f);
+        static ItemData OldStaff() => Weapon(Item("old_staff", "Cajado torto", "cajado", ItemKind.Staff, "Um galho com um cristal preso. Às vezes, ele esquenta sozinho.", 1), WeaponStyle.Staff, DamageKind.Magic, 11f, 0f, 0f, 0.42f);
+
+        /// <summary>As outras armas: uma de cada tipo, todas simples. As melhores virão da forja.</summary>
+        static ItemData[] MoreWeapons() => new[]
+        {
+            Weapon(Item("twin_daggers", "Adagas gêmeas", "adagas", ItemKind.Weapon, "Leves e rápidas. É preciso chegar bem perto.", 1), WeaponStyle.Daggers, DamageKind.Physical, 9f, 1.05f, 7f, 0.3f),
+            Weapon(Item("hunting_spear", "Lança de caça", "lanca", ItemKind.Weapon, "Alcança longe, mas só o que está bem na frente.", 1), WeaponStyle.Spear, DamageKind.Physical, 13f, 2.1f, 13f, 0.5f),
+            Weapon(Item("war_hammer", "Marreta de guerra", "martelo", ItemKind.Weapon, "Demora a subir. Quando desce, não tem conversa.", 1), WeaponStyle.Hammer, DamageKind.Physical, 27f, 1.55f, 22f, 0.82f),
+            Weapon(Item("yew_bow", "Arco de teixo", "arco", ItemKind.Weapon, "A corda é nova. O resto, nem tanto.", 1), WeaponStyle.Bow, DamageKind.Physical, 14f, 0f, 10f, 0.6f),
+            Weapon(Item("iron_crossbow", "Besta de ferro", "besta", ItemKind.Weapon, "Um tiro forte, que atravessa. Depois, é recarregar.", 1), WeaponStyle.Crossbow, DamageKind.Physical, 25f, 0f, 16f, 1f),
+            Weapon(Item("throwing_knives", "Facas de arremesso", "facas", ItemKind.Weapon, "Voam pouco, mas saem uma atrás da outra.", 1), WeaponStyle.Knives, DamageKind.Physical, 8f, 0f, 6f, 0.34f),
+            Weapon(Item("ember_grimoire", "Grimório das brasas", "grimorio", ItemKind.Staff, "As páginas são quentes. Magia de fogo.", 1), WeaponStyle.EmberGrimoire, DamageKind.Fire, 11f, 0f, 0f, 0.48f),
+            Weapon(Item("tide_grimoire", "Grimório das marés", "grimorio_agua", ItemKind.Staff, "Nunca seca por completo. Magia de água.", 1), WeaponStyle.TideGrimoire, DamageKind.Water, 11f, 0f, 0f, 0.48f),
+        };
         static ItemData StoneItem() => Item("stone", "Pedra", "pedra", ItemKind.Material, "Pesada e sem graça. O Thorne sempre quer mais.", sellPrice: 2);
         static ItemData CopperOre() => Item("copper_ore", "Minério de cobre", "cobre", ItemKind.Material, "Brilha um pouco no escuro. O Garrick sabe o que fazer.", sellPrice: 6);
         static ItemData IronOre() => Item("iron_ore", "Minério de ferro", "ferro", ItemKind.Material, "Duro de tirar da parede. Vale o esforço.", sellPrice: 11);
@@ -304,9 +358,11 @@ namespace EnchantedVale.EditorTools
         static ItemData SlimeGoo() => Item("slime_goo", "Gosma", "gosma", ItemKind.Material, "Gruda em tudo. O Orvell diz que serve para alguma coisa.", sellPrice: 4);
         static ItemData MushroomItem() => Food(Item("cave_mushroom", "Cogumelo da gruta", "cogumelo", ItemKind.Material, "Este não estava vivo. Provavelmente.", sellPrice: 7), 15);
 
-        static ItemData Weapon(ItemData item, float damage, float reach, float energy, float seconds)
+        static ItemData Weapon(ItemData item, WeaponStyle style, DamageKind element, float damage, float reach, float energy, float seconds)
         {
             var data = new SerializedObject(item);
+            data.FindProperty("style").enumValueIndex = (int)style;
+            data.FindProperty("element").enumValueIndex = (int)element;
             data.FindProperty("damage").floatValue = damage;
             data.FindProperty("reach").floatValue = reach;
             data.FindProperty("energyCost").floatValue = energy;

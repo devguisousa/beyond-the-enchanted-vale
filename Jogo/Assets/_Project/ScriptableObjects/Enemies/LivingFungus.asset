@@ -21,6 +21,11 @@ MonoBehaviour:
   territory: 3.6
   radius: 0.35
   recoil: 2.4
+  affinities:
+  - kind: 2
+    factor: 1.8
+  - kind: 3
+    factor: 0.4
   drops:
   - item: {fileID: 11400000, guid: afeb1f01ee619e0be98520bf25d248f5, type: 2}
     chance: 0.9
