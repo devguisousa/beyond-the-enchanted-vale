@@ -14,7 +14,7 @@ namespace EnchantedVale.NPCs
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class NpcController : MonoBehaviour
     {
-        const float ArriveDistance = 0.05f;
+        const float ArriveDistance = 0.05f, Acceleration = 5f;
         const double JumpMinutes = 30; // dormir, carregar ou adiantar a hora
 
         [SerializeField] CharacterView view;
@@ -23,6 +23,7 @@ namespace EnchantedVale.NPCs
         [SerializeField] PatrolStop[] stops;
         [SerializeField] float speed = 1.06f;
         [SerializeField] float noticeDistance = 1.8f;
+        [SerializeField] float stepCloser = 1.2f;
         [Header("Rotina, opcional")]
         [SerializeField] RoutineBlock[] routine;
         [SerializeField] RoadMap roads;
@@ -34,9 +35,17 @@ namespace EnchantedVale.NPCs
         DailyRoutine day;
         int block = -1;
         double lastMinutes;
+        Vector2 post, meetingPoint;
+        bool approaching, returning;
 
         public bool IsInside { get; private set; }
+        /// <summary>De quão longe percebe o herói; quem gosta dele nota antes.</summary>
+        public float NoticeDistance { get => noticeDistance; set => noticeDistance = value; }
+        public DialogueTrigger Talker => talker;
         public bool IsTravelling => path.Count > 0;
+        public bool IsTalking => talker.IsOpen;
+        /// <summary>Parado no lugar de trabalho, sem ninguém por perto.</summary>
+        public bool IsWorking => day != null && !IsInside && !IsTravelling && routine[block].works && route.WaitingAt == 0 && !NoticesPlayer && !returning;
 
         void Awake()
         {
@@ -48,7 +57,7 @@ namespace EnchantedVale.NPCs
         Vector2 ToPlayer => player.transform.position - transform.position;
 
         /// <summary>A caminho de algum lugar, só para se o jogador estiver bem na frente.</summary>
-        bool NoticesPlayer
+        public bool NoticesPlayer
         {
             get
             {
@@ -60,14 +69,45 @@ namespace EnchantedVale.NPCs
         void Update()
         {
             if (day != null) FollowRoutine();
-            if (!IsInside) view.Tick(body.linearVelocity, NoticesPlayer ? ToPlayer : body.linearVelocity, Time.deltaTime);
+            if (!IsInside) view.Tick(body.linearVelocity, NoticesPlayer && !approaching ? ToPlayer : body.linearVelocity, Time.deltaTime);
         }
 
         void FixedUpdate()
         {
-            if (IsInside || NoticesPlayer) body.linearVelocity = Vector2.zero;
-            else if (IsTravelling) body.linearVelocity = Travel();
-            else body.linearVelocity = route.NextVelocity(body.position, Time.fixedDeltaTime);
+            Vector2 wanted;
+            if (IsInside || talker.IsOpen) wanted = Vector2.zero;
+            else if (approaching) wanted = StepTo(meetingPoint, ref approaching);
+            else if (NoticesPlayer) wanted = Vector2.zero;
+            else if (returning) wanted = StepTo(post, ref returning);
+            else if (IsTravelling) wanted = Travel();
+            else wanted = route.NextVelocity(body.position, Time.fixedDeltaTime);
+            // arranca aos poucos; para frear, a rota já reduz a velocidade perto do destino
+            bool speedingUp = wanted.sqrMagnitude > body.linearVelocity.sqrMagnitude;
+            body.linearVelocity = speedingUp ? Vector2.MoveTowards(body.linearVelocity, wanted, Acceleration * Time.fixedDeltaTime) : wanted;
+        }
+
+        /// <summary>Dá uns passos na direção do herói, se o caminho estiver livre. Depois volta para onde estava.</summary>
+        public void Approach()
+        {
+            if (IsTravelling || IsInside || approaching || returning) return;
+            float distance = ToPlayer.magnitude;
+            float walk = Mathf.Min(stepCloser, distance - 1.1f);
+            if (walk < 0.3f) return;
+            var direction = ToPlayer / distance;
+            foreach (var hit in Physics2D.CircleCastAll(body.position, 0.2f, direction, walk))
+                if (!hit.collider.isTrigger && hit.rigidbody != body && hit.transform != player.transform) return;
+            post = body.position;
+            meetingPoint = post + direction * walk;
+            approaching = returning = true;
+        }
+
+        Vector2 StepTo(Vector2 point, ref bool walking)
+        {
+            var offset = point - body.position;
+            float distance = offset.magnitude;
+            if (distance > ArriveDistance) return offset / distance * Mathf.Min(speed, distance / Time.fixedDeltaTime);
+            walking = false;
+            return Vector2.zero;
         }
 
         void FollowRoutine()
@@ -79,20 +119,22 @@ namespace EnchantedVale.NPCs
 
             int now = day.IndexAt(time.Clock.Hour);
             if (now == block && !jumped) return;
+            int before = block;
             block = now;
             var current = routine[block];
             route = new PatrolRoute(current.stops, speed);
             path.Clear();
+            approaching = returning = false;
             var destination = current.stops[0].position;
             if (jumped)
             {
-                body.position = destination;
-                transform.position = destination;
+                MoveTo(destination);
                 SetInside(current.indoors);
                 return;
             }
             SetInside(false);
-            foreach (var point in roads.Graph.FindPath(body.position, destination)) path.Enqueue(point);
+            if (routine[before].throughDoor) MoveTo(routine[before].door);
+            foreach (var point in roads.Graph.FindPath(body.position, current.StreetEnd)) path.Enqueue(point);
         }
 
         Vector2 Travel()
@@ -101,8 +143,16 @@ namespace EnchantedVale.NPCs
             float distance = offset.magnitude;
             if (distance > ArriveDistance) return offset / distance * Mathf.Min(speed, distance / Time.fixedDeltaTime);
             path.Dequeue();
-            if (path.Count == 0 && routine[block].indoors) SetInside(true);
+            if (path.Count > 0) return Vector2.zero;
+            if (routine[block].indoors) SetInside(true);
+            if (routine[block].throughDoor) MoveTo(routine[block].stops[0].position);
             return Vector2.zero;
+        }
+
+        void MoveTo(Vector2 point)
+        {
+            body.position = point;
+            transform.position = point;
         }
 
         void SetInside(bool inside)

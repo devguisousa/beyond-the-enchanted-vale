@@ -34,6 +34,13 @@ namespace EnchantedVale.Items
             Changed?.Invoke();
         }
 
+        public Inventory Copy()
+        {
+            var copy = new Inventory(slots.Length);
+            copy.Load(slots);
+            return copy;
+        }
+
         public int CountOf(ItemData item)
         {
             int total = 0;
@@ -55,6 +62,21 @@ namespace EnchantedVale.Items
             left = Fill(item, left, onlyExisting: false);
             if (left != count) Changed?.Invoke();
             return left;
+        }
+
+        /// <summary>Tira de várias pilhas, se preciso. Sem o suficiente, não tira nada.</summary>
+        public bool Remove(ItemData item, int count)
+        {
+            if (CountOf(item) < count) return false;
+            for (int i = slots.Length - 1; i >= 0 && count > 0; i--)
+            {
+                if (slots[i].IsEmpty || slots[i].Item != item) continue;
+                int taken = Math.Min(count, slots[i].Count);
+                slots[i] = slots[i].Count == taken ? default : new ItemStack(item, slots[i].Count - taken);
+                count -= taken;
+            }
+            Changed?.Invoke();
+            return true;
         }
 
         public bool RemoveAt(int index, int count = 1)

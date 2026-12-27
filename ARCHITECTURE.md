@@ -71,6 +71,25 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Construção nova: desenhar em `vila_casas.py`, registrar medidas em `DADOS`, posicionar em `vila_mapa.py` e escrever o texto da porta em `VillageText`. Colisão, luz, fumaça e porta saem das medidas.
 - `SpriteLoop` repete quadros (pás, água, fumaça). `Critter` cuida das galinhas.
 
+## Textos
+- Todas as falas ficam em `Editor/ValleyRoad/Falas.txt`. A construção da cena lê o arquivo e regrava os `DialogueData`: mudanças feitas direto neles se perdem.
+
+## Loja
+- `Basket` junta o que foi escolhido, e `Trade` fecha negócio: troca a cesta inteira ou nada. `Wallet` guarda as moedas. `ShopWindow` mostra a banca, e `ShopKeeper` a abre no fim da conversa.
+- Produto novo: criar o item com preço de venda e incluir na lista de `CeciliaShop()`.
+
+## Jeito dos moradores
+- `Relationships` guarda os pontos e calcula corações e faixa de reação. `DialogueTrigger` soma uma conversa por dia, `Companionship` conta o tempo por perto, e `GiftReceiver` recebe presentes e retribui. `NpcExpression` escolhe a reação da faixa.
+- `RelationLimit` do `DialogueData` segura a relação até certo ponto da história.
+- Jogos salvos em versões antigas têm a confiança convertida em `SaveFile.Upgrade`.
+- `NpcExpression` observa o `NpcController` e mostra gesto, reação e balão. Não decide para onde o morador vai.
+- Desenho: `figurino.py` separa o quadro em partes, `moradores.py` veste e penteia, `gestos.py` anima.
+
+## Interface
+- As molduras são imagens de nove partes, geradas por `interface.py`. O painel usa 32 pixels por unidade para elas saírem no tamanho do mundo.
+- A loja, a mochila e o caderno são desenhos inteiros (`janela_loja`, `janela_mochila`, `caderno`). As posições em `Hud.uss` seguem o desenho: ao mudar um, conferir o outro.
+- `ItemCard` é o cartão de item da loja e da mochila. `HeartRow` é a fileira de corações, e `PeoplePage`, a página de pessoas.
+
 ## Água e plantas
 - Rio e lago são desenhos de oito quadros gerados por `agua.py`, com caixas sólidas exportadas junto do mapa. Todos usam o mesmo passo.
 - `SpriteLoop.wave` atrasa as plantas conforme a posição, para o vento passar em onda.
@@ -81,13 +100,20 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Ruas, casas, horários e falas ficam em `ValleyRoadBuilder.Residents.cs`. O teste `TrajetosDosMoradoresEstaoLivres` acusa qualquer trajeto que passe por algo sólido.
 - `DialogueData.timed` guarda falas por horário.
 
+## Imagens alinhadas aos pixels
+- `ArtImporter` põe o pivô de toda imagem em um pixel inteiro, e os objetos ficam em posições inteiras. Em meio pixel, a placa de vídeo troca de coluna conforme a câmera anda, e tracinhos correm pelo desenho. O teste `CenarioFicaAlinhadoAosPixels` acusa.
+
+## Interiores do vilarejo
+- Estalagem em x = 140 e biblioteca em x = 180, em `ValleyRoadBuilder.Rooms.cs`. O desenho vem de `salas.py`.
+- `RoutineBlock.throughDoor` faz o morador entrar pela porta e aparecer lá dentro.
+
 ## Interior da casa
 - Fica na mesma cena do vale, em x = 100. Horta, relógio e NPCs continuam ativos lá fora.
 - `Doorway` leva o herói de um ponto a outro. `CameraFollow` usa a área que contém o herói.
 
 ## Testes
 - Usam `SaveFile.FolderOverride` e devolvem as preferências ao fim, para não tocar no jogo de quem testa.
-- O teste de clique do mouse só roda com o editor aberto.
+- O teste de clique do mouse só roda com o editor aberto. `NadaCobreOsBotoes` confere, sem janela, o que recebe cada clique.
 - Em máquina sem placa de vídeo (llvmpipe), as luzes pontuais mostram falhas pretas. É do desenho por software, não do jogo.
 
 ## Mapa

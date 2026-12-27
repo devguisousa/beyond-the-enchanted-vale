@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 2261337773684313981}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2.34375, z: 0}
+  m_LocalPosition: {x: 0, y: 1.78125, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -117,7 +117,7 @@ Transform:
   m_GameObject: {fileID: 7017567127114409339}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.125, y: -0.09375, z: 0}
+  m_LocalPosition: {x: 0.25, y: -0.0625, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -177,7 +177,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 2.3125, y: 0.5625}
+  m_Size: {x: 2.875, y: 1.125}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -192,7 +192,10 @@ GameObject:
   m_Component:
   - component: {fileID: 1118772953125049176}
   - component: {fileID: 7389900835161181166}
+  - component: {fileID: 7275549653358927750}
   - component: {fileID: 5181915179768322128}
+  - component: {fileID: 7940201150956811835}
+  - component: {fileID: 7840705426663664379}
   - component: {fileID: 4417914365854909321}
   m_Layer: 0
   m_Name: balanco
@@ -267,16 +270,47 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 27b5655e0d6fd178590ff901d9f4a045, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1962ed35a15086a03a058f9d6fdf2131, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.875, y: 2.25}
+  m_Size: {x: 4.21875, y: 5.15625}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &7275549653358927750
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8406736263395468444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf01ff11d8a8dd28cb467334a7f82ce8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.World.SpriteLoop
+  frames:
+  - {fileID: 21300000, guid: 1962ed35a15086a03a058f9d6fdf2131, type: 3}
+  - {fileID: 21300000, guid: babba51bf48305bfe801430e33cbd446, type: 3}
+  - {fileID: 21300000, guid: 2f4dea008e6064a7e89d6ba3f0653133, type: 3}
+  - {fileID: 21300000, guid: bdd1c6548d2275f0596f7a3808b6daa2, type: 3}
+  - {fileID: 21300000, guid: bc92a0f001b8df9b4a3d05505e940e44, type: 3}
+  - {fileID: 21300000, guid: 3c47afa1789da0f41bee44ccd393daa8, type: 3}
+  - {fileID: 21300000, guid: 7c8183346c737ea5d8f6931b60cceb25, type: 3}
+  - {fileID: 21300000, guid: 6b813c1df4c59f2ba9a04c8c8313ebc6, type: 3}
+  - {fileID: 21300000, guid: 162a7c3b6749c99d99b3a0321ca2d10f, type: 3}
+  - {fileID: 21300000, guid: 90a474e739e5543419173e13e0e11b82, type: 3}
+  - {fileID: 21300000, guid: 9594e44779742ded38ea67dcd4a28841, type: 3}
+  - {fileID: 21300000, guid: 40daa821d3eb82e5d87045628cb9bd37, type: 3}
+  - {fileID: 21300000, guid: a3afe743ed37cbf2b857659a27ebcf60, type: 3}
+  - {fileID: 21300000, guid: dbb3095c2528e790b92589314317470f, type: 3}
+  - {fileID: 21300000, guid: 451fd74bb999ce947b2153894dd2b9bc, type: 3}
+  - {fileID: 21300000, guid: 2a297309e71ea3db488fead88a1994f9, type: 3}
+  framesPerSecond: 8
+  wave: 0
 --- !u!61 &5181915179768322128
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -311,18 +345,76 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.03125}
+  m_Offset: {x: -0.1875, y: 0.03125}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.06944445}
-    oldSize: {x: 1.875, y: 2.25}
-    newSize: {x: 1.875, y: 2.25}
+    pivot: {x: 0.4962963, y: 0.030303031}
+    oldSize: {x: 4.21875, y: 5.15625}
+    newSize: {x: 4.21875, y: 5.15625}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 1.8125, y: 0.25}
+  m_Size: {x: 0.9375, y: 0.375}
   m_EdgeRadius: 0
+--- !u!61 &7940201150956811835
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8406736263395468444}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 2.375}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.4962963, y: 0.030303031}
+    oldSize: {x: 4.21875, y: 5.15625}
+    newSize: {x: 4.21875, y: 5.15625}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 3.75, y: 3.9375}
+  m_EdgeRadius: 0
+--- !u!114 &7840705426663664379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8406736263395468444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f28a01d4a67e3da90d58d62080e86a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.World.FadeWhenCovering
 --- !u!114 &4417914365854909321
 MonoBehaviour:
   m_ObjectHideFlags: 0

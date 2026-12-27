@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using EnchantedVale.Relations;
 using UnityEngine;
 
 namespace EnchantedVale.Saving
@@ -37,13 +38,22 @@ namespace EnchantedVale.Saving
         /// <summary>Nulo se não há jogo salvo. Se o arquivo estiver danificado, tenta a cópia anterior.</summary>
         public static SaveData Read() => TryRead(FilePath) ?? TryRead(BackupPath);
 
+        static SaveData Upgrade(SaveData data)
+        {
+            // a contagem das relações mudou nas versões 2 e 3
+            for (int i = 0; i < data.relations.Length; i++)
+                data.relations[i].points = Relationships.UpgradeTrust(data.relations[i].points, data.version);
+            data.version = SaveData.CurrentVersion;
+            return data;
+        }
+
         static SaveData TryRead(string path)
         {
             try
             {
                 if (!File.Exists(path)) return null;
                 var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
-                return data != null && data.version is > 0 and <= SaveData.CurrentVersion ? data : null;
+                return data != null && data.version is > 0 and <= SaveData.CurrentVersion ? Upgrade(data) : null;
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
             {

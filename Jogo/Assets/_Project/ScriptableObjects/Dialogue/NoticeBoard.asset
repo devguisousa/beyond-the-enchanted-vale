@@ -16,9 +16,14 @@ MonoBehaviour:
   speakerName: Quadro de avisos
   portrait: {fileID: 0}
   firstMeeting:
-  - "\"Festa da colheita na pra\xE7a. Traga p\xE3o e cadeira.\""
-  - '"Perdeu-se um gato cinza. Atende por Sopa."'
-  - "O terceiro aviso n\xE3o tem assinatura: \"Janelas fechadas depois das oito.\""
+  - "\"Festa da colheita na pra\xE7a. Quem puder, traz cadeira.\""
+  - '"SUMIU gato cinza, manso, chama Sopa. Falar com a Nyra."'
+  - "Tem outro papel, sem nome: \"Fechar as janelas \xE0s 8.\""
   nextMeetings:
-  - "Os avisos s\xE3o os mesmos. O do gato ganhou um la\xE7o."
+  - "Nada de novo. Ningu\xE9m achou o gato."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

@@ -2,15 +2,57 @@
     <Style src="Hud.uss" />
     <ui:VisualElement name="screen" picking-mode="Ignore">
         <ui:Label name="clock" picking-mode="Ignore" />
+        <ui:VisualElement name="purse" picking-mode="Ignore">
+            <ui:VisualElement class="coin" picking-mode="Ignore" />
+            <ui:Label name="coins" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="shop">
+            <ui:Button name="tab-buy" text="Comprar" class="sign" />
+            <ui:Button name="tab-sell" text="Vender" class="sign" />
+            <ui:Label name="shop-title" />
+            <ui:VisualElement name="shop-keeper" />
+            <ui:Label name="shop-message" />
+            <ui:VisualElement name="shop-shelf" />
+            <ui:VisualElement name="shop-side" />
+            <ui:VisualElement name="shop-counter">
+                <ui:VisualElement name="shop-basket" />
+                <ui:VisualElement class="coin" />
+                <ui:Label name="shop-total" class="number" />
+                <ui:Button name="shop-checkout" class="wood-button" />
+                <ui:Button name="shop-close" text="Sair" class="wood-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="bag">
-            <ui:Label name="bag-title" text="Inventário" />
-            <ui:VisualElement name="bag-grid" />
-            <ui:Label name="bag-help" text="Clique em um item e depois no espaço de destino. Tab fecha." />
+            <ui:VisualElement name="bag-page" picking-mode="Ignore">
+                <ui:VisualElement name="bag-grid" />
+                <ui:Label name="bag-help" text="Clique para pegar e clique de novo para soltar. A primeira fileira fica na mão." />
+                <ui:VisualElement name="bag-side" />
+            </ui:VisualElement>
+            <ui:VisualElement name="notebook">
+                <ui:VisualElement name="people-legend" picking-mode="Ignore">
+                    <ui:Label text="Hoje:" />
+                    <ui:VisualElement class="mark talk done" />
+                    <ui:Label text="conversa" />
+                    <ui:VisualElement class="mark company done" />
+                    <ui:Label text="companhia" />
+                    <ui:VisualElement class="mark gift done" />
+                    <ui:Label text="presente recente" />
+                </ui:VisualElement>
+                <ui:ScrollView name="people" horizontal-scroller-visibility="Hidden" />
+            </ui:VisualElement>
+            <ui:Button name="tab-bag" text="Mochila" class="sign" />
+            <ui:Button name="tab-people" text="Pessoas" class="sign" />
         </ui:VisualElement>
         <ui:VisualElement name="bottom" picking-mode="Ignore">
-            <ui:VisualElement name="hint-row" picking-mode="Ignore">
-                <ui:Label name="hint-key" text="E" />
-                <ui:Label name="hint" />
+            <ui:VisualElement name="hints" picking-mode="Ignore">
+                <ui:VisualElement name="hint-row" class="hint-row" picking-mode="Ignore">
+                    <ui:Label name="hint-key" class="hint-key" text="E" />
+                    <ui:Label name="hint" />
+                </ui:VisualElement>
+                <ui:VisualElement name="gift-row" class="hint-row" picking-mode="Ignore">
+                    <ui:Label class="hint-key" text="G" />
+                    <ui:Label name="gift-hint" />
+                </ui:VisualElement>
             </ui:VisualElement>
             <ui:Label name="item-name" picking-mode="Ignore" />
             <ui:VisualElement name="hotbar" picking-mode="Ignore" />

@@ -16,13 +16,17 @@ MonoBehaviour:
   speakerName: Biblioteca
   portrait: {fileID: 0}
   firstMeeting:
-  - "H\xE1 um bilhete na porta: \"Volto j\xE1. N\xE3o force a fechadura de novo.
-    Eleanor.\""
+  - "\"Abro \xE0s nove. Eleanor.\""
   nextMeetings:
-  - O bilhete continua na porta.
+  - "Ainda est\xE1 fechada."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "Voc\xEA bate. Do outro lado, algu\xE9m apaga a luz."
+    - Trancada. Tem uma vela acesa no andar de cima.

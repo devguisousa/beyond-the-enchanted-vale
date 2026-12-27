@@ -16,12 +16,17 @@ MonoBehaviour:
   speakerName: Moinho
   portrait: {fileID: 0}
   firstMeeting:
-  - O moinho range em um ritmo sempre igual. Quase sempre.
+  - "O moinho range bastante. Deve faltar \xF3leo."
   nextMeetings:
-  - O moinho range.
+  - Range, range, range.
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "\xC0 noite, o moinho range mais alto."
+    - De noite parece que range mais alto.

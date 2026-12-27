@@ -16,15 +16,23 @@ MonoBehaviour:
   speakerName: Ambrose
   portrait: {fileID: 21300000, guid: c2a4c43607ebe7a8d9e3a49f840457d8, type: 3}
   firstMeeting:
-  - "N\xE3o me olhe assim. Eu n\xE3o mordo. S\xF3 n\xE3o gosto de conversa."
-  - "Ambrose. J\xE1 era velho quando plantaram essas \xE1rvores."
-  - "Voc\xEA veio pela estrada, n\xE3o veio? Ent\xE3o sabe o caminho de volta. \xC9
-    bom saber."
+  - O que foi?
+  - "Ambrose. Pronto, j\xE1 sabe meu nome. Mais alguma coisa?"
+  - "Voc\xEA veio pela estrada, n\xE9? E trouxe crian\xE7a. ...Hum."
   nextMeetings:
-  - "Ainda aqui? ...\xC9. Eu tamb\xE9m."
+  - "Voc\xEA de novo."
+  friendLines:
+  - "Hum. \xC9 voc\xEA. Tudo bem."
+  - "A Edith disse que voc\xEA \xE9 boa gente. Ela erra pouco."
+  closeLines:
+  - "Senta. N\xE3o precisa falar nada."
+  - "...Voc\xEA me lembra um amigo. Ele tamb\xE9m fazia pergunta demais."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Ainda na rua? Eu tamb\xE9m. Mas eu j\xE1 sou velho."
+    - "Vai dormir. Eu tamb\xE9m j\xE1 vou."

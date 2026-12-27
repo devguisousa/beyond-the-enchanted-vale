@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: HazelFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: HazelFirstMeeting
+  speakerName: Hazel
+  portrait: {fileID: 21300000, guid: 0890bbb85822423b9a35c51b09bf68af, type: 3}
+  firstMeeting:
+  - "Oi. Voc\xEA deve ser {nome}. O Garrick chegou em casa falando de voc\xEA."
+  - "Eu sou a Hazel. Ele bate ferro, eu te\xE7o. A casa vive barulhenta."
+  - "O Rowan \xE9 nosso. Se ele responder torto, n\xE3o liga. Comigo \xE9 igual."
+  nextMeetings:
+  - "T\xF4 terminando uma manta. Falta s\xF3 a barra. Faz tr\xEAs dias que falta
+    s\xF3 a barra."
+  friendLines:
+  - '{nome}, segura esse novelo pra mim? Isso, assim mesmo.'
+  closeLines:
+  - "Entra, senta. O Garrick n\xE3o dorme direito, sabia? Fica ouvindo se a tranca
+    t\xE1 no lugar."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "J\xE1 vou entrar. O Garrick fica contando a gente na porta."

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 804510084267161504}
   - component: {fileID: 7566090011241540399}
+  - component: {fileID: 5323879234778194161}
   - component: {fileID: 1752803654493260478}
   - component: {fileID: 8921032752427408320}
   m_Layer: 0
@@ -85,16 +86,39 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 8fb90b10ba3f7c3ccb2ae020d1fd03f2, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 1b29175a479b21dd69ae86532ba22c8a, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 3, y: 1.8125}
+  m_Size: {x: 3.5, y: 2.0625}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &5323879234778194161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4115682711361633565}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf01ff11d8a8dd28cb467334a7f82ce8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.World.SpriteLoop
+  frames:
+  - {fileID: 21300000, guid: 1b29175a479b21dd69ae86532ba22c8a, type: 3}
+  - {fileID: 21300000, guid: 101cf018d411e99c2bc62dbb0865cf20, type: 3}
+  - {fileID: 21300000, guid: 718940df38ae924c88bb4bce848bc1c0, type: 3}
+  - {fileID: 21300000, guid: cfd5105dd28c7fe508452d71a4075eef, type: 3}
+  - {fileID: 21300000, guid: f76d37817af32a751901d8e79d10c51d, type: 3}
+  - {fileID: 21300000, guid: 3a5fa1750e7a30119863e170a7dad763, type: 3}
+  - {fileID: 21300000, guid: bf1fa46b57c7a7abd8fb62c4e4ddbe79, type: 3}
+  - {fileID: 21300000, guid: 1632fc679106f3f14ac6e9664dcc65fa, type: 3}
+  framesPerSecond: 6
+  wave: 0.7
 --- !u!61 &1752803654493260478
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -132,14 +156,14 @@ BoxCollider2D:
   m_Offset: {x: 0, y: -0.03125}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.0862069}
-    oldSize: {x: 3, y: 1.8125}
-    newSize: {x: 3, y: 1.8125}
+    pivot: {x: 0.5, y: 0.07575758}
+    oldSize: {x: 3.5, y: 2.0625}
+    newSize: {x: 3.5, y: 2.0625}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.9375, y: 0.25}
+  m_Size: {x: 3.25, y: 0.25}
   m_EdgeRadius: 0
 --- !u!114 &8921032752427408320
 MonoBehaviour:
@@ -243,7 +267,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 3.4375, y: 0.5625}
+  m_Size: {x: 3.9375, y: 0.5625}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -274,7 +298,7 @@ Transform:
   m_GameObject: {fileID: 8456013979552592387}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.90625, z: 0}
+  m_LocalPosition: {x: 0, y: 2.15625, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

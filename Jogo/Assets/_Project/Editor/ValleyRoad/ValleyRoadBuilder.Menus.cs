@@ -26,7 +26,7 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("displayName").stringValue = displayName;
             data.FindProperty("feminine").boolValue = feminine;
             data.FindProperty("picture").objectReferenceValue = ArtImporter.ImportSingle($"{Root}/Art/UI/escolha_{picture}.png");
-            data.FindProperty("spriteSet").objectReferenceValue = SpriteSet(HeroArt, sheet, setName, 1.25f, 2.05f, out _);
+            data.FindProperty("spriteSet").objectReferenceValue = SpriteSet(HeroArt, sheet, setName, HeroWalkCycle, HeroRunCycle, out _);
             SetArray(data.FindProperty("actionFrames"), CharacterSheet($"{HeroArt}/{sheet}_acoes.png").ToArray<Object>());
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(asset);
@@ -46,8 +46,8 @@ namespace EnchantedVale.EditorTools
         {
             var catalog = LoadOrCreate<GameCatalog>(Root + "/ScriptableObjects/GameCatalog.asset");
             var data = new SerializedObject(catalog);
-            SetArray(data.FindProperty("items"), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem());
-            SetArray(data.FindProperty("crops"), Carrots(), Kales());
+            SetArray(data.FindProperty("items"), AllItems());
+            SetArray(data.FindProperty("crops"), AllCrops());
             SetArray(data.FindProperty("appearances"), Appearance("man", "Homem", false, "homem", "heroi", "HeroSprites"), Appearance("woman", "Mulher", true, "mulher", "heroina", "HeroineSprites"));
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(catalog);

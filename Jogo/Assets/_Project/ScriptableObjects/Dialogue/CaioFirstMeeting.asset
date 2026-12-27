@@ -16,16 +16,26 @@ MonoBehaviour:
   speakerName: Caio
   portrait: {fileID: 21300000, guid: 459d5829396d12154b7400a9783cabde, type: 3}
   firstMeeting:
-  - "E a\xED! Voc\xEA pesca? Joga bola? Conta hist\xF3ria? Alguma coisa a gente arruma."
-  - "Caio. Neto do Sebasti\xE3o. Se ele disse que o banco \xE9 dele h\xE1 quarenta
-    anos, s\xE3o vinte."
-  - "Eu, o Rowan e a Nyra vamos explorar a mata qualquer dia. S\xF3 falta o Rowan
-    criar coragem."
+  - "E a\xED! Voc\xEA joga bola? Fala que sim."
+  - "Eu sou o Caio. S\xF3 tem eu, o Rowan e a Nyra, nunca d\xE1 pra fazer dois times."
+  - Qualquer dia a gente vai na mata do outro lado do rio. O Rowan fica enrolando.
+    Vai com a gente?
   nextMeetings:
-  - "O Rowan disse que est\xE1 sem tempo. Faz tr\xEAs meses."
+  - "Hoje eu tenho que ajudar na horta. Amanh\xE3 tamb\xE9m. Mas depois a gente vai,
+    t\xE1 combinado."
+  friendLines:
+  - "E a\xED, {nome}! Olha isso, vou fazer dez seguidas. ...Quase."
+  - "Voc\xEA viu, n\xE9? Foi quase."
+  closeLines:
+  - '{nome}!! Bora jogar!'
+  - "O Tom\xE1s era bom de bola, sabia? Agora ele fica olhando de longe. Eu chuto
+    pra l\xE1 \xE0s vezes, pra ver se ele vem."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Se eu passar das oito, meu av\xF4 vem me buscar. E ele vem bravo. At\xE9 amanh\xE3!"
+    - "Vou nessa! Se eu chegar depois das oito, meu av\xF4 me mata."

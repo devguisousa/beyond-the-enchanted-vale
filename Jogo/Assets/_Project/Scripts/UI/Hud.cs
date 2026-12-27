@@ -1,3 +1,4 @@
+using EnchantedVale.Dialogue;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
@@ -15,12 +16,18 @@ namespace EnchantedVale.UI
         [SerializeField] PlayerController player;
         [SerializeField] PlayerInteractor interactor;
         [SerializeField] GameTime time;
+        [Tooltip("Todas as pessoas do jogo, para a página de relações.")]
+        [SerializeField] DialogueData[] people;
 
         readonly SlotView[] hotbar = new SlotView[PlayerInventory.HotbarSize];
         readonly SlotView[] bag = new SlotView[PlayerInventory.Capacity];
-        VisualElement hintRow, window;
-        Label clock, hint, itemName;
+        VisualElement hintRow, giftRow, window, bagPage, notebook;
+        Button bagTab, peopleTab;
+        PeoplePage peoplePage;
+        Label gift;
+        Label clock, hint, itemName, coins;
         PlayerInventory inventory;
+        ItemCard card;
         int shownClock = -1;
         string shownHint;
         int picked = -1;
@@ -36,22 +43,43 @@ namespace EnchantedVale.UI
             hintRow = root.Q("hint-row");
             window = root.Q("bag");
             itemName = root.Q<Label>("item-name");
+            coins = root.Q<Label>("coins");
             window.style.display = DisplayStyle.None;
             hintRow.style.visibility = Visibility.Hidden;
+            gift = root.Q<Label>("gift-hint");
+            giftRow = root.Q("gift-row");
+            giftRow.style.display = DisplayStyle.None;
+            bagPage = root.Q("bag-page");
+            notebook = root.Q("notebook");
+            peoplePage = new PeoplePage(root.Q<ScrollView>("people"), people);
+            (bagTab = root.Q<Button>("tab-bag")).clicked += () => ShowPeople(false);
+            (peopleTab = root.Q<Button>("tab-people")).clicked += () => ShowPeople(true);
 
             var bar = root.Q("hotbar");
-            for (int i = 0; i < hotbar.Length; i++) bar.Add(hotbar[i] = new SlotView((i + 1).ToString()));
+            for (int i = 0; i < hotbar.Length; i++)
+            {
+                int index = i;
+                bar.Add(hotbar[i] = new SlotView((i + 1).ToString()));
+                hotbar[i].RegisterCallback<PointerDownEvent>(_ =>
+                {
+                    if (player.CanAct) inventory.Select(index);
+                });
+            }
+            root.Q("bag-side").Add(card = new ItemCard { name = "bag-card" });
             var grid = root.Q("bag-grid");
             for (int i = 0; i < bag.Length; i++)
             {
                 int index = i;
                 grid.Add(bag[i] = new SlotView(null));
                 bag[i].RegisterCallback<PointerDownEvent>(_ => ClickSlot(index));
+                bag[i].RegisterCallback<PointerEnterEvent>(_ => ShowCard(index));
             }
 
             inventory.Items.Changed += RefreshItems;
             inventory.SelectionChanged += RefreshItems;
+            inventory.Wallet.Changed += RefreshCoins;
             RefreshItems();
+            RefreshCoins();
         }
 
         void OnDestroy()
@@ -59,11 +87,13 @@ namespace EnchantedVale.UI
             if (inventory == null) return;
             inventory.Items.Changed -= RefreshItems;
             inventory.SelectionChanged -= RefreshItems;
+            inventory.Wallet.Changed -= RefreshCoins;
         }
 
         void Update()
         {
             ReadInput();
+            RefreshGiftHint();
 
             // o relógio muda de 10 em 10 minutos
             int now = time.Clock.Day * 144 + (int)(time.Clock.Hour * 6f);
@@ -79,6 +109,24 @@ namespace EnchantedVale.UI
                 hint.text = shownHint;
                 hintRow.style.visibility = shownHint == null ? Visibility.Hidden : Visibility.Visible;
             }
+        }
+
+        void ShowPeople(bool show)
+        {
+            bagPage.style.display = show ? DisplayStyle.None : DisplayStyle.Flex;
+            notebook.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
+            bagTab.EnableInClassList("active", !show);
+            peopleTab.EnableInClassList("active", show);
+            if (show) peoplePage.Refresh(player, time.Clock.Day);
+        }
+
+        void RefreshCoins() => coins.text = inventory.Wallet.Coins.ToString();
+
+        void RefreshGiftHint()
+        {
+            if (interactor.GiftHint == gift.text) return;
+            gift.text = interactor.GiftHint;
+            giftRow.style.display = string.IsNullOrEmpty(gift.text) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         void ReadInput()
@@ -108,9 +156,18 @@ namespace EnchantedVale.UI
             IsBagOpen = open;
             picked = -1;
             window.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
+            if (open) ShowCard(inventory.SelectedIndex);
+            if (open) ShowPeople(false);
             if (open) player.Lock();
             else player.Unlock();
             RefreshItems();
+        }
+
+        void ShowCard(int index)
+        {
+            var stack = inventory.Items[index];
+            if (stack.IsEmpty) return;
+            card.Show(stack.Item, stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
         }
 
         // primeiro clique pega, segundo solta
@@ -123,6 +180,7 @@ namespace EnchantedVale.UI
                 picked = -1;
                 inventory.Items.Move(from, index);
             }
+            ShowCard(index);
             RefreshItems();
         }
 

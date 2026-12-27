@@ -16,15 +16,26 @@ MonoBehaviour:
   speakerName: Davi
   portrait: {fileID: 21300000, guid: 3ffd05ad167b564258b1dab6105e6130, type: 3}
   firstMeeting:
-  - "Ei! Mais algu\xE9m que gosta de andar. Achei que eu fosse o \xFAltimo."
-  - "Davi. Fa\xE7o mapas. J\xE1 desenhei este vale doze vezes, e ele nunca sai igual."
-  - 'Um conselho de quem anda: marque o caminho da volta antes de precisar dele.'
+  - "E a\xED! Foi voc\xEA que veio de fora? Como t\xE1 a estrada?"
+  - "Eu sou o Davi. Eu fa\xE7o mapa. Quer dizer, tento. O rio muda de lugar e eu
+    tenho que come\xE7ar tudo de novo."
+  - "Queria chegar no lago grande, mas fecharam o caminho. J\xE1 perguntei por qu\xEA.
+    Cada um me fala uma coisa."
   nextMeetings:
-  - "Falta um peda\xE7o no meu mapa, depois do lago. A estrada fechou antes de eu
-    chegar l\xE1."
+  - "Achou alguma coisa legal andando por a\xED? Me conta, que eu ponho no mapa."
+  friendLines:
+  - "{nome}! Olha, refiz essa parte aqui. Agora o rio t\xE1 certo."
+  - "Quer dizer, t\xE1 certo hoje."
+  closeLines:
+  - "At\xE9 que enfim! Tenho uma coisa pra te mostrar."
+  - "No mapa velho do meu av\xF4 tem uma gruta marcada. No meu, eu nunca achei. Um
+    dia a gente procura, n\xF3s dois."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Andar \xE0 noite? N\xE3o. Eu j\xE1 tive essa ideia uma vez."
+    - "Eu n\xE3o ando de noite, n\xE3o. Nem me chama."

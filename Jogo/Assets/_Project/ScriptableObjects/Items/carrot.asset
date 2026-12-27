@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Items.ItemData
   id: carrot
   displayName: Cenoura
+  description: "Ainda com terra. \xC9 s\xF3 passar uma \xE1gua."
   icon: {fileID: 21300000, guid: 8aabe3a1dfafacd5aad6f029f8c5a5d9, type: 3}
   kind: 0
   maxStack: 99
+  sellPrice: 5

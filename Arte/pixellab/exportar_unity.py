@@ -13,14 +13,17 @@ sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
 import acoes  # noqa: E402
 import agua  # noqa: E402
+import gestos  # noqa: E402
 import heroina  # noqa: E402
 import horta  # noqa: E402
+import interface  # noqa: E402
 import interior  # noqa: E402
 import lina  # noqa: E402
 import mapa  # noqa: E402
 import moradores  # noqa: E402
 import pecas  # noqa: E402
 import rosto  # noqa: E402
+import salas  # noqa: E402
 import vegetacao  # noqa: E402
 import vila_casas as vila  # noqa: E402
 import vila_mapa  # noqa: E402
@@ -116,9 +119,12 @@ def main():
     # os arquivos em png/ guardam os olhos originais, que servem de guia; os do jogo saem pintados
     guia, guia_acoes = (Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA") for n in ("heroi", "heroi_acoes"))
     for n, iris in (("heroi", (70, 118, 150)), ("heroina", (74, 140, 110))):
-        olhos = rosto.folha_olhos(Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA"), guia, iris); d = pasta("Characters", "Hero")
+        base = Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA")
+        if n == "heroi":
+            base = heroina.pentear_folha(base)
+        olhos = rosto.folha_olhos(base, guia, iris); d = pasta("Characters", "Hero")
         olhos.save(f"{d}/{n}.png"); rosto.piscar(olhos, guia).save(f"{d}/{n}_piscar.png")
-        rosto.folha_olhos(Image.open(f"{m.SAIDA}/{n}_acoes.png").convert("RGBA"), guia_acoes, iris).save(f"{d}/{n}_acoes.png")
+        rosto.folha_olhos(heroina.pentear_folha(guia_acoes) if n == "heroi" else Image.open(f"{m.SAIDA}/{n}_acoes.png").convert("RGBA"), guia_acoes, iris).save(f"{d}/{n}_acoes.png")
     for n, folha in (("homem", "heroi"), ("mulher", "heroina")):
         Image.open(f"{pasta('Characters', 'Hero')}/{folha}.png").crop((18, 13, 62, 67)).save(f"{pasta('UI')}/escolha_{n}.png")
     lina.folha().save(f"{m.SAIDA}/lina.png")
@@ -136,16 +142,22 @@ def main():
     Image.open(f"{m.SAIDA}/morgana.png").convert("RGBA").crop((26, 15, 54, 43)).save(f"{mor}/morgana_rosto.png")
     tecla("E").save(f"{pasta('UI')}/tecla_e.png")
     for n in moradores.QUEM:
-        x, y = 26, {"cecilia": 11, "bento": 12, "sebastiao": 13, "rowan": 19, "livia": 19, "nyra": 19, "caio": 19}.get(n, 15)
+        x, y = 26, {"cecilia": 11, "bento": 12, "sebastiao": 13, "rowan": 20, "livia": 21, "nyra": 20, "caio": 21, "clara": 24, "miguel": 22, "wren": 24, "tomas": 25}.get(n, 15)
         f, d = moradores.folha(n), pasta("Characters", n.capitalize())
         f.save(f"{m.SAIDA}/{n}.png"); f.save(f"{d}/{n}.png"); f.crop((x, y, x + 28, y + 28)).save(f"{d}/{n}_rosto.png")
         sombra(20, n).save(f"{d}/{n}_sombra.png")
+        gestos.folha(n).save(f"{d}/{n}_gestos.png")
         if n in moradores.IRIS:
             moradores.piscar(n).save(f"{d}/{n}_piscar.png")
+    interface.exportar(pasta("UI", "Frames"))
+    for cheio in (True, False):
+        gestos.coracao(cheio).save(f"{pasta('UI')}/coracao_{'cheio' if cheio else 'vazio'}.png")
+    for n in gestos.BALOES:
+        gestos.balao(n).save(f"{pasta('UI', 'Emotes')}/{n}.png")
     aldeia = pasta("Environments", "Village")
     vila.exportar(f"{m.SAIDA}/vila"); vila.exportar(aldeia)
     for n in list(vila.PREDIOS) + [k for k in vila.OBJETOS if k not in vila_mapa.CHAO]:
-        sombra(Image.open(f"{aldeia}/{n}.png").width, n).save(f"{aldeia}/{n}_sombra.png")
+        sombra(100 if n == "balanco" else Image.open(f"{aldeia}/{n}.png").width, "arvore" if n == "balanco" else n).save(f"{aldeia}/{n}_sombra.png")
     amb, chao = pasta("Environments", "Valley"), pasta("Tilesets", "GrassDirt")
     pecas.main()
     horta.exportar(f"{m.SAIDA}/horta")
@@ -192,6 +204,8 @@ def main():
     aldeia_mapa["objects"] = [o for o in aldeia_mapa["objects"] if o["name"] != "lago"]
     aldeia_mapa["water"] = [{"art": n, "x": x, "y": y, "frames": len(q)} for n, q, x, y in aguas]
     aldeia_mapa["waterSolids"] = [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in caixas]
+    salas.exportar(pasta("Environments", "Rooms"))
+    json.dump({"rooms": [{"name": n, "width": w, "height": h, "furniture": [{"name": p, "x": x, "baseY": y, "width": a, "depth": d} for p, x, y, a, d in mob]} for n, (w, h, mob) in salas.MOBILIA.items()]}, open(f"{ed}/rooms_layout.json", "w"))
     json.dump(aldeia_mapa, open(f"{ed}/village_layout.json", "w"))
     fundo_menu(mapa_vale).save(f"{pasta('UI')}/fundo_menu.png")
     print("exportado:", sum(len(f) for _, _, f in os.walk(ART)), "imagens")

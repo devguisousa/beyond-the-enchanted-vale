@@ -40,3 +40,14 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 034 | 2026-12-27 | Moradores | Novos moradores podem ser adicionados para preencher o vilarejo, desde que sigam o enredo e o que já foi aprovado | Usar primeiro os da lista do GDD. Falas novas são mostradas na página da etapa. |
 | 035 | 2026-12-27 | Visual detalhado | Aprovados olhos, barbas, vegetação, água, rio com ponte, rotina e os 18 moradores | A etiqueta `arte-v1` guarda o visual anterior. |
 | 036 | 2026-12-27 | Sem cara de IA | Objetos com irregularidade e uso, sem simetria perfeita. Falas naturais, com jeito próprio de cada um, sem frase de efeito em toda linha | Vale para todo texto e desenho novo. Regras em `ART_GUIDELINES.md` e `GDD.md`. |
+| 037 | 2026-12-27 | Figurino | Cada morador tem penteado e roupa próprios, dentro do mesmo estilo | Vale para personagens novos. Nada de formas geométricas em partes que se movem, como cabelo. |
+| 038 | 2026-12-27 | Personalidade | Moradores têm gestos de trabalho, reações e balões de emoção, conforme o jeito de cada um | Tabela em `ValleyRoadBuilder.Expressions.cs`. |
+| 039 | 2026-12-27 | Loja | A banca da Cecília compra e vende, com moedas | Preços, moedas iniciais e plantas novas ainda são proposta. |
+| 040 | 2026-12-27 | Relações | Cada morador reage ao herói conforme o nível de relação | Quatro níveis: desconhecido, conhecido, amigo e próximo. Pontos e ritmo ainda são proposta. |
+| 041 | 2026-12-27 | Loja | Escolher o produto, a quantidade e juntar na cesta antes de fechar negócio | A mochila usa o mesmo cartão de item. |
+| 042 | 2026-12-27 | Crianças | Clara, Miguel, Wren e Tomás aparecem no vilarejo, do tamanho da irmã (40 px) | Substitui a regra de que elas não saíam de casa. A pista continua: só saem de dia, com um parente por perto, e não usam o balanço. Adolescentes têm 42 px, altura ainda proposta. |
+| 043 | 2026-12-27 | Relações | Dez corações por pessoa. Outros jogos servem de inspiração, mas as regras precisam ser próprias | Substitui os quatro níveis da 040 na tela. As reações continuam em quatro faixas: 0 a 3, 4 a 7 e 8 a 10 corações, além de desconhecido. Valores são proposta. |
+| 044 | 2026-12-27 | Movimento | O herói anda e corre mais rápido | Andar de 1,8 para 2,7 e correr de 3,8 para 5 tiles por segundo. |
+| 045 | 2026-12-27 | Moradores | Mais moradores, sempre respeitando os parentescos | Entram Naevra, da lista, e cinco parentes que faltavam. Os nomes e papéis dos cinco são proposta. |
+| 046 | 2026-12-27 | Árvores e casas | Ficam transparentes quando o herói passa atrás | O recorte em volta do herói foi testado e descartado. |
+| 047 | 2026-12-27 | Ordem de produção | Construir o resto do jogo primeiro e aprimorar o design só no final | Etapas 14 a 16 encerradas. Durante a construção, corrigir só o que atrapalha jogar. Ordem proposta em `ROADMAP.md`. |

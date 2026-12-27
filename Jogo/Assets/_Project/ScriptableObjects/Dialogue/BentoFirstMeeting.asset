@@ -16,16 +16,26 @@ MonoBehaviour:
   speakerName: Bento
   portrait: {fileID: 21300000, guid: c45f8e3e16f6c0d269812c20e18fab36, type: 3}
   firstMeeting:
-  - "Opa! Pise s\xF3 no caminho, que a couve \xE9 sens\xEDvel."
-  - "Bento. Se a sua cenoura nascer torta, \xE9 normal. Se nascer olhando para voc\xEA,
-    me chame."
-  - "Meu menino cuidava das galinhas. Agora prefere ficar dentro de casa. \xC9 fase.
-    Deve ser fase."
+  - Cuidado com a couve! Isso, por ali. Obrigado.
+  - "Eu sou o Bento. Se for plantar l\xE1 na sua casa, come\xE7a com cenoura. Eu
+    errei muita couve antes de acertar uma."
+  - "Quem cuidava das galinhas era o Tom\xE1s, meu menino. Agora ele s\xF3 sai se
+    eu tiver junto. Sei l\xE1. Deve ser a idade."
   nextMeetings:
-  - "Regue de manh\xE3. A terra agradece, e as costas tamb\xE9m."
+  - "T\xE1 regando direitinho? De manh\xE3 \xE9 melhor."
+  friendLines:
+  - "Opa, {nome}! Viu que tamanho t\xE1 essa couve?"
+  - "O Tom\xE1s perguntou de voc\xEA. Ele \xE9 t\xEDmido, mas gostou."
+  closeLines:
+  - "Chegou na hora boa, ia parar pra um caf\xE9."
+  - "Eu queria que o Tom\xE1s sa\xEDsse mais. A\xED chega a hora e eu mesmo falo
+    pra ele ficar perto. Vai entender."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "As galinhas j\xE1 entraram. Elas sabem das coisas."
+    - "J\xE1 t\xF4 indo. Nem as galinhas ficam aqui at\xE9 essa hora."

@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: ClaraFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: ClaraFirstMeeting
+  speakerName: Clara
+  portrait: {fileID: 21300000, guid: 345a8fc09b2bbfc8f8d82885599eed8a, type: 3}
+  firstMeeting:
+  - "Oi! Voc\xEA \xE9 grande. A menina do cabelo laranja \xE9 sua irm\xE3?"
+  - "Eu sou a Clara. Aquele ali pulando \xE9 o Miguel, meu irm\xE3o. Ele n\xE3o para."
+  - "A gente n\xE3o pode ir no balan\xE7o. Minha m\xE3e n\xE3o fala por qu\xEA."
+  nextMeetings:
+  - "Olha, achei uma flor com seis p\xE9talas! As outras t\xEAm cinco."
+  friendLines:
+  - "{nome}! Fiz um desenho pra Lina. Tem ela, eu e um cachorro que a gente n\xE3o
+    tem."
+  closeLines:
+  - "Posso te contar um segredo? Eu sei contar at\xE9 cem. E eu contei as crian\xE7as.
+    D\xE1 quatro. Com a Lina, cinco."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - Tenho que entrar. Tchau!

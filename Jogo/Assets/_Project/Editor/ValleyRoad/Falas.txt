@@ -1,0 +1,593 @@
+# Todas as falas e textos do jogo. Este é o lugar para mudar: ao reconstruir a cena, o jogo lê daqui.
+#
+# [chave] NomeDoArquivo | Quem fala
+# -  primeira conversa          ~  próximas conversas
+# +  quando já é amigo          ++ quando é bem próximo
+# >> presente que adora         >  presente que gosta        <  presente que não gosta
+# *  quando escurece (pessoas: das 17h às 6h, só depois de conhecer; portas e objetos: das 20h às 6h)
+#
+# {nome} vira o nome do protagonista. {o|a} escolhe a forma masculina ou feminina.
+# Não mude NomeDoArquivo: é ele que o jogo salvo usa para lembrar quem você já conheceu.
+
+[morgana] MorganaFirstMeeting | Morgana
+- ...Você tá parad{o|a} bem no meio do caminho.
+- Ah. É você que ficou com a casa velha. Achei que iam deixar cair.
+- Morgana. Moro pra lá. E não, não precisa ir visitar.
+- Olha o telhado antes de chover, sério. Da última vez entrou água até na chaminé.
+~ O telhado. Você olhou o telhado?
+* Tá tarde pra ficar andando por aqui. ...Não que eu me importe.
+>> ...Abóbora. Como você sabia? Esquece. Obrigada.
+> Hum. Pode deixar aí.
+< Tomate. Que... vermelho.
+
+[lina] LinaFirstMeeting | Lina
+- {nome}! Até que enfim! Eu já olhei a casa inteira.
+- Tem buraco no telhado. Quatro! Dá pra ver o céu deitada na cama, é muito legal.
+- A cama amarela é minha, tá? Já botei minhas coisas.
+- E tem umas pedras com desenho lá perto da estrada. A gente vai lá? Vamos hoje? Senão eu vou sozinha, hein!
+~ Fiquei um tempão na janela. Vi uma menina de maria-chiquinha! Mas a mãe dela chamou rapidinho.
+++ {nome}! Olha, eu desenhei a gente de novo. Você tá maior porque você é grande.
+++ Quando a gente vai ver as pedras?
+* Tá muito quieto lá fora, né? Deixa uma luz acesa?
+>> Tomate! Posso comer agora? Já comi!
+> Oba! Pra mim?
+< Couve? Eu fiz alguma coisa errada?
+
+[garrick] GarrickFirstMeeting | Garrick
+- Opa. Você é que é {nome}, né? Já me falaram.
+- Eu sou o Garrick, da ferraria. Enxada, panela furada, dobradiça, traz que eu vejo.
+- Essa semana foi só tranca. Fiz nove. Nem sei onde essa gente põe tanta tranca.
+~ Cuidado aí que tá quente. Precisando de alguma coisa, fala.
++ Ô, {nome}! Chega aí, tá sossegado hoje.
++ O Rowan não quer nem ouvir falar de ferraria. Eu era igual com meu pai, acredita?
+++ Olha quem veio! Já ia mandar te chamar.
+++ Quer saber? Aquelas trancas... Eu não gosto de fazer. Mas quando me pedem eu não consigo dizer não.
+* Já fechei. Amanhã cedo eu tô aqui.
+>> Tomate! Com sal, é a melhor coisa do mundo. Valeu mesmo.
+> Opa, obrigado. Vai pra sopa.
+< Couve... Tá. A Hazel vai gostar.
+
+[cecilia] CeciliaFirstMeeting | Cecília
+- Oi, oi! Chega mais, pode mexer. Só não aperta o pão.
+- Você é da casa velha! Eu sou a Cecília. Vendo semente e compro o que sair da sua horta, pago na hora.
+- E a menina que veio com você, é sua irmã? Que gracinha. Traz ela aqui um dia. ...De manhã, que é melhor.
+~ Voltou! Vai levar o quê hoje?
++ {nome}! Guardei um pão pra você, tá meio torto mas é bom.
++ Hoje já vendi dois metros de pano pra Maelis. Não me pergunte pra quê.
+++ Ai, que bom que é você! Fica aqui um pouco, me ajuda a fingir que tem movimento.
+++ Sua irmã tá bem? Tá mesmo? Tá. Desculpa, eu pergunto demais.
+* Ih, já guardei tudo. Volta amanhã?
+>> Abóbora! Que linda! Essa eu não vendo, essa é minha.
+> Ai, que gentil! Obrigada!
+< Ah... tomate me dá coceira. Mas obrigada, viu?
+
+[dalva] DalvaFirstMeeting | Dalva
+- Vem cá, deixa eu te ver. Nossa. É o jeito do seu pai mesmo.
+- Ele vivia correndo nessa praça. Uma vez derrubou uma banca inteira de ovo. Foi um escândalo.
+- Eu sou a Dalva. Moro ali embaixo, na casa do telhado vinho. Passa lá pra tomar um chá.
+- E cuida da sua irmã, viu? Não deixa ela na rua depois que escurece.
+~ Senta um pouquinho. Eu tô só esperando a Lívia.
++ Oi, meu bem. Senta. Tô acabando essa manga, depois eu faço a outra.
++ Seu pai também não parava quieto na cadeira.
+++ Vem cá me dar um abraço.
+++ Eu sonhei com seu pai essa noite. Ele ria. Fazia tempo que eu não lembrava da risada dele.
+* Já tá tarde, meu bem. Vai pra casa, vai.
+>> Couve fresquinha! Você lembrou do meu caldo.
+> Que delicadeza, meu bem.
+< Abóbora é pesada pra eu descascar. Mas eu agradeço.
+
+[thorne] ThorneFirstMeeting | Thorne
+- Opa, espera, não encosta aí que tá solto.
+- Pronto. Thorne, eu que mexo com madeira por aqui. Você é da casa velha, né? Vi o telhado outro dia. Tá feio.
+- Arruma umas tábuas que eu te mostro como faz. Não é difícil, só dá trabalho.
+~ E aquele telhado?
++ Fala, {nome}. Segura essa ponta pra mim? Só um segundo.
++ Aí, valeu. Você leva jeito.
+++ Ó, separei umas tábuas boas pra sua casa. Tão ali atrás, ninguém mexe.
+++ Não precisa agradecer. Quer dizer, pode, se quiser.
+* Tô guardando as ferramentas. Se precisar, só amanhã.
+>> Cenoura! Eu como crua, enquanto trabalho. Boa!
+> Valeu. Deixa ali na bancada.
+< Hum. Couve. Tá bom, obrigado.
+
+[bento] BentoFirstMeeting | Bento
+- Cuidado com a couve! Isso, por ali. Obrigado.
+- Eu sou o Bento. Se for plantar lá na sua casa, começa com cenoura. Eu errei muita couve antes de acertar uma.
+- Quem cuidava das galinhas era o Tomás, meu menino. Agora ele só sai se eu tiver junto. Sei lá. Deve ser a idade.
+~ Tá regando direitinho? De manhã é melhor.
++ Opa, {nome}! Viu que tamanho tá essa couve?
++ O Tomás perguntou de você. Ele é tímido, mas gostou.
+++ Chegou na hora boa, ia parar pra um café.
+++ Eu queria que o Tomás saísse mais. Aí chega a hora e eu mesmo falo pra ele ficar perto. Vai entender.
+* Já tô indo. Nem as galinhas ficam aqui até essa hora.
+>> Olha que tomate! Você tá melhor que eu na horta, hein?
+> Bonita! Regou direitinho, dá pra ver.
+< Abóbora eu tenho até embaixo da cama. Mas valeu.
+
+[eleanor] EleanorFirstMeeting | Eleanor
+- Ah, oi. Desculpa, eu tava contando uma coisa e perdi a conta.
+- Eu sou a Eleanor, da biblioteca. Pode pegar o que quiser, só põe de volta no lugar. Ninguém põe.
+- Tem bastante livro sobre o vilarejo, se você gosta disso. Só que faltam uns. De uma época inteira, na verdade. Já procurei em tudo.
+~ Se achar livro fora do lugar, me dá. Eu perdi a conta de quantos são.
++ Ah, oi, {nome}! Você viu minha caneta? ...Tá na minha mão. Deixa.
++ Lembrei de você ontem. Tem um livro de viagem que você ia gostar.
+++ Que bom que você veio. Tava falando sozinha há uma hora.
+++ Sabe os livros que faltam? Não parece que se perderam. As fichas também sumiram. Isso alguém fez.
+* Amanhã eu abro. Eu acho.
+>> Tomate! Eu ia esquecer de almoçar de novo. Obrigada.
+> Ah, obrigada! Vou pôr longe dos livros.
+< Couve... Não posso perto das páginas, solta água. Mas obrigada!
+
+[ambrose] AmbroseFirstMeeting | Ambrose
+- O que foi?
+- Ambrose. Pronto, já sabe meu nome. Mais alguma coisa?
+- Você veio pela estrada, né? E trouxe criança. ...Hum.
+~ Você de novo.
++ Hum. É você. Tudo bem.
++ A Edith disse que você é boa gente. Ela erra pouco.
+++ Senta. Não precisa falar nada.
+++ ...Você me lembra um amigo. Ele também fazia pergunta demais.
+* Vai dormir. Eu também já vou.
+>> ...Abóbora. A Edith fazia doce disso. Obrigado.
+> Hum. Obrigado.
+< Não como isso.
+
+[marina] MarinaFirstMeeting | Marina
+- Oi! Espera, deixa eu ver seu olho. Tá, tá tudo certo. Desculpa, é mania.
+- Eu sou a Marina, a médica. Fico na casa do telhado verde. Se cortar, se cair, se der febre, me chama.
+- Eu tenho dois, a Clara e o Miguel. Eles iam adorar conhecer sua irmã. Um dia a gente combina, lá em casa.
+~ Dormiu bem? Tá com cara de quem não dormiu.
++ Oi, {nome}! Deixa eu ver essa mão. Tá, sarou bem.
++ A Clara fez um desenho pra Lina. Eu esqueci em casa, lógico.
+++ Ei, que bom te ver. Eu precisava de alguém que não tá doente.
+++ Às vezes eu queria pegar os dois e ir embora, sabia? Aí passa.
+* É urgente? Se não for, amanhã eu te vejo, tá?
+>> Cenoura! Faz bem pra vista. Você prestou atenção no que eu falei!
+> Obrigada! Isso sim é remédio.
+< Ah, abóbora. O Miguel não come nem amarrado.
+
+[orvell] OrvellFirstMeeting | Orvell
+- Oi. Só não pisa aí, por favor. Isso. É arnica.
+- Eu sou o Orvell. Mexo com erva, chá, pomada, essas coisas.
+- Você já deve ter visto a Morgana na estrada. Ela é assim com todo mundo no começo. Depois passa.
+~ Se tiver dormindo mal, eu tenho hortelã. Quase todo mundo aqui leva.
++ Oi, {nome}. Cheira isso aqui. É bom, né?
++ Alecrim. Leva um galho.
+++ Eu tava te esperando. Fiz chá pra dois.
+++ A Morgana perguntou de você. Do jeito dela. Perguntou se você já tinha caído em algum buraco.
+* Tá esfriando. Vou entrar.
+>> Couve, e sem veneno nenhum. Dá pra sentir. Obrigado.
+> Que bom. Obrigado.
+< Tomate me dá azia. Mas a intenção valeu.
+
+[davi] DaviFirstMeeting | Davi
+- E aí! Foi você que veio de fora? Como tá a estrada?
+- Eu sou o Davi. Eu faço mapa. Quer dizer, tento. O rio muda de lugar e eu tenho que começar tudo de novo.
+- Queria chegar no lago grande, mas fecharam o caminho. Já perguntei por quê. Cada um me fala uma coisa.
+~ Achou alguma coisa legal andando por aí? Me conta, que eu ponho no mapa.
++ {nome}! Olha, refiz essa parte aqui. Agora o rio tá certo.
++ Quer dizer, tá certo hoje.
+++ Até que enfim! Tenho uma coisa pra te mostrar.
+++ No mapa velho do meu avô tem uma gruta marcada. No meu, eu nunca achei. Um dia a gente procura, nós dois.
+* Eu não ando de noite, não. Nem me chama.
+>> Cenoura! Cabe no bolso, dá pra levar na caminhada. Perfeito!
+> Opa, valeu!
+< Abóbora? E eu carrego isso como?
+
+[vessa] VessaFirstMeeting | Vessa
+- Você também não é daqui, né? Ai, que bom.
+- Eu sou a Vessa. Ia ficar dois dias, já faz uma semana. A comida é muito boa, não me julga.
+- Só acho esquisito a estalagem ser enorme e só ter eu. Mas o pessoal é um amor.
+~ Você sabe como chama esse lugar? Eu perguntei e ficaram me enrolando.
++ Oi! Senta comigo, tô cansada de comer sozinha.
++ Ia embora hoje. Aí fizeram torta.
+++ Que bom, uma cara conhecida!
+++ Posso te falar uma coisa? De noite, eu ponho a cadeira na porta. Não sei por quê. Ninguém me fez nada.
+* Ué, cadê todo mundo? Agora há pouco a praça tava cheia.
+>> Abóbora! Vou pedir pro Jonas fazer torta!
+> Você é um amor, sabia?
+< Couve. Tá, eu finjo que gosto.
+
+[maelis] MaelisFirstMeeting | Maelis
+- Oi, meu bem! Que magreza é essa? Já almoçou?
+- Eu sou a Maelis, avó da Nyra. Quer bolo de fubá? Fiz demais, como sempre.
+- Leva um pedaço pra sua irmã. Criança nessa idade come que é uma beleza. ...Leva dois.
+~ E aí, ela gostou do bolo?
++ Meu bem! Vem provar isso, vê se falta açúcar.
++ Falta, né? Eu sabia.
+++ Dá cá um beijo. Você tá comendo direito?
+++ A Nyra só fala em ir embora. Eu devia ficar triste. Mas tem dia que eu acho que ela tá certa.
+* Vai pra casa, meu bem, que já escureceu. Amanhã a gente conversa.
+>> Abóbora! Isso vira doce hoje mesmo. Volta mais tarde!
+> Que coisa boa, meu bem!
+< Tomate mancha meu avental, menin{o|a}. Mas dá cá.
+
+[edith] EdithFirstMeeting | Edith
+- Oi. Você ouviu isso? Não? Então deixa.
+- Eu sou a Edith. Moro com o Ambrose, meu irmão. Ele já deve ter sido grosso com você.
+- Ele não era assim, não. A gente ria muito, ele, eu e a Maelis.
+~ Vai pra mata? Vai com cuidado, tá? Eu ia muito, quando era nova.
++ Ah, é você. Que alívio.
++ Fica um pouquinho comigo? Só até aquela nuvem passar.
+++ Oi, querid{o|a}. Com você aqui eu fico mais calma.
+++ Se um dia eu te contar uma coisa, você promete que não conta pro Ambrose? ...Hoje não. Outro dia.
+* Se aparecer alguém que você não conhece puxando conversa, não para. Dá boa-noite e continua andando.
+>> Cenoura... Minha mãe plantava. Obrigada, querid{o|a}.
+> Que gentileza.
+< Abóbora tem cara, né? Não gosto delas me olhando.
+
+[sebastiao] SebastiaoFirstMeeting | Sebastião
+- Senta aí, cabe. O banco é duro, mas a gente acostuma.
+- Eu sou o Sebastião. O Bento da horta é meu filho. E o Caio, que vive correndo por aí, é meu neto.
+- Antes, uma hora dessas, tinha menino pra tudo que é lado aqui. Quebraram minha janela duas vezes com bola.
+~ Tá calor hoje, né? Ou sou eu.
++ Ó, guardei seu lugar.
++ Tava aqui lembrando de quando o Bento caiu no poço. Tinha sete anos. Saiu rindo, o danado.
+++ Senta aqui, {nome}, que eu já tava sentindo falta.
+++ Quer saber de uma? Quarenta anos nesse banco, e eu ainda conto as crianças que passam. Costume bobo.
+* Vou indo, que o joelho reclama quando esfria.
+>> Couve! Com angu, então... Deus te pague.
+> Opa! Isso é bom demais.
+< Cenoura é dura pro meu dente. Mas eu cozinho.
+
+[rowan] RowanFirstMeeting | Rowan
+- Fala. Então é você.
+- Rowan. Meu pai é o ferreiro. Ele já te falou das trancas? Ele fala das trancas pra todo mundo.
+- Não tem nada pra fazer aqui, já vou avisando.
+~ E aí, já tá entediad{o|a}? Eu falei.
++ E aí. Beleza?
++ Tô vendo se acerto aquela pedra ali. Já errei onze.
+++ Ah, finalmente alguém. Tava um saco.
+++ O Caio acha que eu enrolo pra ir na mata porque tenho medo. E tenho mesmo. Não fala pra ele.
+* Tenho que ir, senão meu pai vem atrás de mim.
+>> Tomate? Dá pra tacar? Brincadeira. Valeu, eu gosto.
+> Ah. Valeu.
+< Couve. Sério?
+
+[livia] LiviaFirstMeeting | Lívia
+- Oi! Tá perdid{o|a}? A loja é ali, e a biblioteca é aquela grande de telhado azul.
+- Eu sou a Lívia. Moro com a minha avó, a Dalva. Meus pais morreram quando eu era pequena.
+- Tá tudo bem, faz tempo. É que ela não gosta de falar disso, então eu nem pergunto mais.
+~ Se você vir minha avó carregando lenha, me grita? Ela não pode e faz mesmo assim.
++ Oi, {nome}! Já terminei tudo, posso conversar.
++ Quer dizer, falta varrer ali. Mas pode falar.
+++ Oi! Eu tava torcendo pra você passar.
+++ Achei uma manta de bebê no armário da minha avó. Eu perguntei se era minha. Ela disse que sim, mas demorou.
+* Ai, já é essa hora? Ela deve tá na janela. Tchau!
+>> Abóbora! Minha avó vai ficar tão feliz. E eu também!
+> Obrigada! Não precisava.
+< Ah, tomate. Eu dou pra minha avó, tá?
+
+[nyra] NyraFirstMeeting | Nyra
+- Você veio de fora mesmo? Sério? Como é lá?
+- Eu sou a Nyra. Nunca saí daqui. Quer dizer, já fui até depois da ponte. Duas vezes.
+- Na segunda, minha avó quase teve um troço.
+~ Me conta mais de lá. Qualquer coisa serve.
++ {nome}! Conta outra coisa de lá!
++ É verdade que tem cidade com mais de cem casas?
+++ Aí está você! Sobe aqui, dá pra ver a estrada.
+++ Quando eu for, você me ensina o caminho? Não precisa ir junto. Só me ensina.
+* Eu não tô com medo, não. Só tá frio.
+>> Cenoura! Essa eu guardo na mochila. Dura bastante.
+> Legal! Obrigada!
+< Abóbora não cabe na mochila.
+
+[caio] CaioFirstMeeting | Caio
+- E aí! Você joga bola? Fala que sim.
+- Eu sou o Caio. Só tem eu, o Rowan e a Nyra, nunca dá pra fazer dois times.
+- Qualquer dia a gente vai na mata do outro lado do rio. O Rowan fica enrolando. Vai com a gente?
+~ Hoje eu tenho que ajudar na horta. Amanhã também. Mas depois a gente vai, tá combinado.
++ E aí, {nome}! Olha isso, vou fazer dez seguidas. ...Quase.
++ Você viu, né? Foi quase.
+++ {nome}!! Bora jogar!
+++ O Tomás era bom de bola, sabia? Agora ele fica olhando de longe. Eu chuto pra lá às vezes, pra ver se ele vem.
+* Vou nessa! Se eu chegar depois das oito, meu avô me mata.
+>> Tomate! Eu como igual maçã!
+> Valeu, {nome}!
+< Couve? Ah não, já basta lá em casa.
+
+[hazel] HazelFirstMeeting | Hazel
+- Oi. Você deve ser {nome}. O Garrick chegou em casa falando de você.
+- Eu sou a Hazel. Ele bate ferro, eu teço. A casa vive barulhenta.
+- O Rowan é nosso. Se ele responder torto, não liga. Comigo é igual.
+~ Tô terminando uma manta. Falta só a barra. Faz três dias que falta só a barra.
++ {nome}, segura esse novelo pra mim? Isso, assim mesmo.
+++ Entra, senta. O Garrick não dorme direito, sabia? Fica ouvindo se a tranca tá no lugar.
+* Já vou entrar. O Garrick fica contando a gente na porta.
+>> Couve! Hoje tem caldo, e o Garrick que lute.
+> Obrigada, que capricho.
+< Tomate, não. O Garrick deixa pingar em tudo.
+
+[rosa] RosaFirstMeeting | Rosa
+- Oi! Cuidado que eu acabei de varrer. Brincadeira, pode pisar.
+- Eu sou a Rosa, mulher do Bento. Ele planta, eu cozinho, e o Tomás come. Funciona bem.
+- Passa em casa qualquer hora. De dia, que de noite a gente tranca cedo.
+~ Já varri isso aqui duas vezes hoje. O vento não ajuda.
++ {nome}! O Tomás fez um boneco de milho e falou que é você. Ficou parecido!
+++ Às vezes eu acordo de madrugada só pra ver se ele tá na cama. Toda mãe faz isso, né?
+* Tomás! Pra dentro! ...Desculpa, {nome}. Até amanhã.
+>> Tomate maduro! Vou fazer molho agora.
+> Que beleza! Obrigada!
+< Mais abóbora? O Bento já me enche a casa de abóbora.
+
+[otavio] OtavioFirstMeeting | Otávio
+- Shhh. ...Pronto, foi embora. Tudo bem, ele era pequeno.
+- Eu sou o Otávio. Pesco aqui no rio. Sou casado com a Marina, a médica. Pai da Clara e do Miguel.
+- Antes eu ia até o lago grande. Lá sim tinha peixe. Agora o caminho tá fechado.
+~ Hoje não tá pra peixe. Ontem também não tava.
++ Fala, {nome}. Senta aí. Pescar em dois é melhor, dá pra reclamar com alguém.
+++ Vou te falar uma coisa. Quando fecharam a estrada do lago, ninguém me avisou. E minha rede sumiu de lá.
+* O rio de noite eu não gosto. Fica com um barulho diferente.
+>> Cenoura! Com peixe assado, fica demais.
+> Opa, obrigado.
+< Abóbora espanta peixe. Não ri, é verdade.
+
+[teresa] TeresaFirstMeeting | Teresa
+- Oi! Fica paradinh{o|a} um segundo. ...Ombro largo. Bom saber, se um dia precisar de casaco.
+- Eu sou a Teresa, costureira. Filha do Sebastião, irmã do Bento e mãe do Caio. Aqui todo mundo é parente de todo mundo.
+~ O Caio rasgou outra calça. É a terceira do mês.
++ {nome}, seu cachecol tá desfiando na ponta. Traz que eu arrumo, não custa nada.
+++ Meu pai fica naquele banco contando as crianças. Ele acha que ninguém percebe. Eu conto junto, da janela.
+* Viu o Caio por aí? Já era pra ele ter voltado.
+>> Abóbora! Essa cor eu queria num tecido.
+> Obrigada, viu?
+< Tomate mancha. Deixa longe da mesa de costura!
+
+[ysla] YslaFirstMeeting | Ysla
+- Oi! Não repara a farinha, eu tô sempre assim.
+- Eu sou a Ysla, cuido do moinho. A Nyra é minha filha, e a Maelis é minha mãe. É, a do bolo. A farinha é daqui.
+~ O moinho tá rangendo de novo. Já passei óleo, já xinguei, nada.
++ {nome}! Leva um saquinho de farinha pra sua casa. Pega, é resto.
+++ A Nyra puxou a mim. Eu também tinha uma mochila pronta, quando era da idade dela. Minha mãe chorou uma semana. Aí eu fiquei.
+* Vou parar as pás. Quer dizer, vou tentar. De noite elas giram sozinhas.
+>> Cenoura! Vou fazer bolo com a minha mãe.
+> Que bom, obrigada!
+< Couve com farinha vira cola. Aprendi do pior jeito.
+
+[naevra] NaevraFirstMeeting | Naevra
+- Bom dia. Você eu não tinha anotado ainda.
+- Naevra. Eu cuidava dos registros antes da Eleanor. Trinta e um anos. Hoje eu só anoto por costume.
+~ Dia de sol, vento fraco, três nuvens. Pronto, anotado.
++ {nome}. Escrevi seu nome com tinta boa, da que não apaga.
+++ A Eleanor me perguntou dos anos que faltam. Eu disse que não lembrava. Eu lembro o que comi no dia do meu casamento, {nome}. É claro que eu lembro.
+* Não se escreve à noite. A vela engana a vista.
+>> Couve. Do jeito que faziam em casa. Vou anotar o dia.
+> Obrigada. Anotado.
+< Abóbora não me cai bem.
+
+[clara] ClaraFirstMeeting | Clara
+- Oi! Você é grande. A menina do cabelo laranja é sua irmã?
+- Eu sou a Clara. Aquele ali pulando é o Miguel, meu irmão. Ele não para.
+- A gente não pode ir no balanço. Minha mãe não fala por quê.
+~ Olha, achei uma flor com seis pétalas! As outras têm cinco.
++ {nome}! Fiz um desenho pra Lina. Tem ela, eu e um cachorro que a gente não tem.
+++ Posso te contar um segredo? Eu sei contar até cem. E eu contei as crianças. Dá quatro. Com a Lina, cinco.
+* Tenho que entrar. Tchau!
+>> Abóbora! Dá pra fazer uma carinha!
+> Pra mim? Obrigada!
+< Eca. Quer dizer, obrigada.
+
+[miguel] MiguelFirstMeeting | Miguel
+- Quarenta e um, quarenta e dois... Ah não, perdi! Foi você que me distraiu!
+- Eu sou o Miguel. Meu recorde é sessenta. Quer dizer, cinquenta e oito.
+~ Conta pra mim? Começa do um. Já!
++ {nome}! Hoje eu cheguei em setenta! A Clara viu! Clara, fala que você viu!
+++ Quando eu crescer eu vou pescar no lago grande com meu pai. Ele falou que um dia abre de novo.
+* Só mais uma vez! ...Tá bom, mãe, já vou!
+>> Cenoura! Igual coelho! Vou pular mais alto!
+> Oba!
+< Couve não é presente.
+
+[wren] WrenFirstMeeting | Wren
+- Oi. Espera, falta só esse parágrafo.
+- Pronto. Eu sou a Wren. Minha mãe é a Eleanor, a da biblioteca.
+~ Esse livro é bom. Mas arrancaram o final.
++ Oi, {nome}. Guardei um livro pra você. Tem figura.
+++ Eu li todos os livros de registro. Os que tem. Sabia que antes o vilarejo tinha uma escola?
+* Minha mãe não gosta que eu leia no escuro. Tchau.
+>> Tomate. É uma fruta, sabia? Obrigada.
+> Obrigada. Que legal.
+< Abóbora é pesada. Eu já carrego livro.
+
+[tomas] TomasFirstMeeting | Tomás
+- ...Oi.
+- Tomás. ...Aquela galinha chama Pipoca.
+~ A Pipoca botou um ovo hoje.
++ Oi, {nome}. Quer segurar a Pipoca? Ela não bica. Quase nunca.
+++ O Caio me chama pra jogar bola. Eu queria ir. Mas da minha janela dá pra ver a mata, e às vezes tem alguém parado lá.
+* Meu pai tá chamando.
+>> Cenoura! A Pipoca adora. ...Eu também.
+> Obrigado.
+< ...A Pipoca não come isso.
+
+[jonas] JonasFirstMeeting | Jonas
+- Bom dia! Mesa pra quantos? Ah, é só você. Senta onde quiser, tá tudo livre.
+- Eu sou o Jonas. A estalagem era do meu pai, agora é minha. A sopa também era dele. A receita, quer dizer.
+- Hóspede mesmo só tem a Vessa. Mas eu arrumo os quartos todo dia. Vai que chega alguém, né?
+~ Hoje tem sopa de mandioca. Ontem também tinha.
++ {nome}! Sua mesa tá ali, limpei agora.
++ O Garrick come três pratos e reclama do sal. Três!
+++ Chega mais! Já ia pôr seu prato.
+++ Antigamente faltava quarto, acredita? Eu era menino e dormia na cozinha pra dar minha cama pros viajantes. Não sei quando foi que pararam de vir.
+* Vou trancar às dez, tá? Se for ficar, fica. Se for sair, sai logo.
+>> Abóbora! Hoje a sopa vai mudar! Ninguém vai acreditar!
+> Oba, vai pra panela!
+< Couve de novo não, por favor.
+
+# ---------------------------------------------------------------- vale e casa
+
+[placa] SignCrossroads | Placa
+- Para a esquerda, a casa velha. Para a direita, o vilarejo.
+- Tinha outra tábua em cima. Só sobraram os pregos.
+~ Para a esquerda, a casa velha. Para a direita, o vilarejo.
+
+[placa_fechado] SignClosedRoad | Placa
+- Caminho do lago fechado.
+- A placa parece nova.
+~ Caminho do lago fechado.
+
+[marco1] StandingStone | Pedra antiga
+- Tem uns sinais gravados, meio cobertos de musgo. Não dá para entender nada.
+~ Os mesmos sinais. Engraçado, a pedra está morna.
+
+[foto] FatherPhoto | Foto
+- É o seu pai, bem novo, na frente desta casa.
+- Ele quase não falava daqui.
+~ É o seu pai, bem novo, na frente desta casa.
+
+[desenhos] LinaDrawings | Desenhos da Lina
+- Ela já pendurou os desenhos. Uma árvore, a casa e vocês {dois|duas}.
+~ Um deles está de cabeça para baixo.
+
+# ---------------------------------------------------------------- vilarejo
+
+[placa_vila] SignVillage | Placa
+- Bem-vindos!
+- Embaixo estava o nome do lugar, mas passaram tinta por cima.
+~ Bem-vindos!
+
+[quadro] NoticeBoard | Quadro de avisos
+- "Festa da colheita na praça. Quem puder, traz cadeira."
+- "SUMIU gato cinza, manso, chama Sopa. Falar com a Nyra."
+- Tem outro papel, sem nome: "Fechar as janelas às 8."
+~ Nada de novo. Ninguém achou o gato.
+
+[poco] VillageWell | Poço
+- Água limpa e bem gelada.
+- Riscaram uns nomes na pedra. Alguns foram raspados depois.
+~ Dá vontade de jogar uma moeda.
+* Está escuro lá embaixo. Dá para ouvir a água.
+
+[balanco] EmptySwing | Balanço
+- Trocaram a corda faz pouco tempo. Mas o mato embaixo está alto, ninguém pisa aqui.
+~ Range um pouquinho.
+* Está balançando. Não tem vento nenhum.
+
+[varal] Clothesline | Varal
+- Roupa secando. No meio, um vestidinho de criança.
+~ Ainda está úmido.
+
+[espantalho] Scarecrow | Espantalho
+- Repintaram a cara dele. A tinta ainda gruda no dedo.
+~ De perto, é meio feio.
+
+# ---------------------------------------------------------------- portas
+
+[porta_biblioteca] DoorLibrary | Biblioteca
+- "Abro às nove. Eleanor."
+~ Ainda está fechada.
+* Trancada. Tem uma vela acesa no andar de cima.
+
+[porta_loja] DoorShop | Loja
+- Fechada. A Cecília está na banca, ali na praça.
+~ Fechada. A Cecília está na banca, ali na praça.
+* "Volta amanhã!", diz ela, sem abrir.
+
+[porta_ferraria] DoorSmithy | Ferraria
+- Não tem ninguém aqui dentro. O Garrick trabalha ali do lado.
+~ O Garrick está ali do lado.
+* Você bate. Alguém passa mais uma tranca.
+
+[porta_clinica] DoorClinic | Clínica
+- "Fui atender. Se for urgente, grita que eu escuto. Marina."
+~ Ninguém.
+* "É urgente?", pergunta a Marina, lá de dentro. Não é.
+
+[porta_moradia1] DoorHouseWest | Porta
+- Você bate. Alguém estava andando lá dentro e parou.
+~ Nada.
+* Você bate. A luz apaga.
+
+[porta_moradia2] DoorHouseEast | Porta
+- Você bate. "Já vai!", grita alguém. Não vem ninguém.
+~ Nada ainda.
+* "Dalva, não abre", diz alguém, baixinho.
+
+[porta_estalagem] DoorInn | Estalagem
+- Ainda está fechada. Tem alguém arrastando cadeira lá dentro.
+~ Ainda está fechada.
+* Trancada, com as luzes todas acesas.
+
+[porta_sobrado] DoorTallHouse | Porta
+- Você bate. Alguém mexe na cortina lá em cima.
+~ Nada.
+* Você bate. Arrastam um móvel lá dentro.
+
+[porta_cabana] DoorHerbalist | Cabana
+- Um cheiro forte de hortelã. O bilhete diz: "Fui colher. Orvell."
+~ Ele ainda não voltou.
+* Você bate. Ninguém responde, mas tem alguém ali. Dá para ouvir a respiração.
+
+[porta_moinho] DoorMill | Moinho
+- O moinho range bastante. Deve faltar óleo.
+~ Range, range, range.
+* De noite parece que range mais alto.
+
+[porta_casa_l] DoorBlueHouse | Porta
+- "A gente tá jantando!"
+- Que horas são?
+~ "Ainda tá jantando!"
+* Silêncio. Agora, sim, devia ser hora do jantar.
+
+[porta_casa_pedra] DoorStoneHouse | Porta
+- Tem quatro nomes entalhados no batente. Um deles foi lixado.
+~ Ninguém atende. Parece vazia.
+* Parece vazia. A maçaneta está quente.
+
+[porta_chale] DoorCottage | Porta
+- O capacho diz "Volte sempre". Ninguém atende.
+~ Ninguém.
+* "Pai, tem gente na porta", diz um menino. "Fica quieto, Tomás."
+
+[porta_chale2] DoorWideCottage | Porta
+- Cheiro de bolo. Alguém canta lá dentro, bem desafinado.
+~ Errou a letra de novo.
+* A cantoria para assim que você chega perto.
+
+[porta_chale_alto] DoorNarrowCottage | Porta
+- Penduraram um galho de arruda em cima da porta.
+~ A arruda é fresca.
+* Tem um galho novo no lugar do outro.
+
+[porta_carpintaria] DoorCarpenter | Carpintaria
+- A oficina é aberta, ali do lado. O Thorne não deve estar longe.
+~ A oficina é ali do lado.
+* Trancada. Até a oficina ele fechou com tábua.
+
+[porta_celeiro] DoorBarn | Celeiro
+- Três cadeados. Para guardar feno.
+~ Fechado.
+* O vento mexe em alguma coisa lá dentro.
+
+# ---------------------------------------------------------------- estalagem e biblioteca
+
+[livro_hospedes] InnGuestBook | Livro de hóspedes
+- "Vessa. Duas noites." O "duas" foi riscado e trocado por "sete".
+- Antes dela, a última assinatura é de quatro anos atrás.
+~ Só a Vessa, por enquanto.
+
+[escada_quartos] InnStairs | Escada
+- Os quartos ficam lá em cima. Melhor não incomodar a Vessa.
+~ O terceiro degrau range.
+
+[chaves] InnKeys | Quadro de chaves
+- Oito ganchos e sete chaves.
+~ Falta só a do quarto três. Deve ser o da Vessa.
+
+[mapa_vale] LibraryMap | Mapa antigo
+- É o vale, desenhado à mão. O rio passava em outro lugar.
+- No ponto vermelho não tem nada escrito.
+~ O ponto vermelho fica depois da mata. Longe.
+
+[estante_falha] LibraryGap | Estante de registros
+- São os livros de registro do vilarejo, um por ano.
+- Faltam onze seguidos. Não tem nem poeira no lugar.
+~ Onze anos. Os de antes e os de depois estão aqui.
+
+[fichario] LibraryCards | Fichário
+- Uma gaveta ficou aberta. As fichas estão em ordem, até que pulam.
+~ Alguém tirou um maço inteiro.
+
+[livro_aberto] LibraryOpenBook | Livro aberto
+- É sobre passarinhos. A Eleanor marcou a página com uma folha de couve.
+~ Ainda na mesma página.

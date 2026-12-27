@@ -16,12 +16,17 @@ MonoBehaviour:
   speakerName: Porta
   portrait: {fileID: 0}
   firstMeeting:
-  - "O capacho diz \"Volte sempre\". Embaixo, algu\xE9m completou: \"de dia\"."
+  - "O capacho diz \"Volte sempre\". Ningu\xE9m atende."
   nextMeetings:
-  - "Ningu\xE9m atende."
+  - "Ningu\xE9m."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "Voc\xEA bate. Algu\xE9m arrasta um m\xF3vel para perto da porta."
+    - "\"Pai, tem gente na porta\", diz um menino. \"Fica quieto, Tom\xE1s.\""

@@ -9,7 +9,7 @@ namespace EnchantedVale.Characters
     public sealed class GaitCycle
     {
         const float IdleSpeed = 0.28f;
-        const float RunSpeed = 2.55f;
+        const float RunSpeed = 3.6f;
 
         float frame;
 

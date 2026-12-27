@@ -16,13 +16,15 @@ namespace EnchantedVale.EditorTools
         public static Sprite ImportSingle(string path, float pivotX = 0.5f, float? pivotPixelsFromBottom = null)
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
-            importer.GetSourceTextureWidthAndHeight(out _, out int height);
+            importer.GetSourceTextureWidthAndHeight(out int width, out int height);
             ApplyPixelArt(importer, SpriteImportMode.Single);
 
             var settings = new TextureImporterSettings();
             importer.ReadTextureSettings(settings);
             settings.spriteAlignment = (int)SpriteAlignment.Custom;
-            settings.spritePivot = new Vector2(pivotX, pivotPixelsFromBottom.HasValue ? pivotPixelsFromBottom.Value / height : 0.5f);
+            // o pivô cai sempre em um pixel inteiro: em meio pixel, a placa de vídeo troca de coluna
+            // conforme a câmera anda, e aparecem tracinhos correndo pelo desenho
+            settings.spritePivot = new Vector2(Mathf.Floor(width * pivotX) / width, (pivotPixelsFromBottom ?? Mathf.Floor(height / 2f)) / height);
             settings.spriteMeshType = SpriteMeshType.FullRect;
             importer.SetTextureSettings(settings);
             importer.SaveAndReimport();

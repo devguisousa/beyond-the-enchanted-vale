@@ -13,6 +13,14 @@ namespace EnchantedVale.NPCs
         public PatrolStop[] stops;
         [Tooltip("O destino é uma porta: ele entra e some até o próximo horário.")]
         public bool indoors;
+        [Tooltip("Faz o seu gesto de trabalho enquanto espera no primeiro ponto.")]
+        public bool works;
+        [Tooltip("O lugar é dentro de uma construção: entra e sai por esta porta.")]
+        public bool throughDoor;
+        public Vector2 door;
+
+        /// <summary>Onde o trajeto pelas ruas termina.</summary>
+        public readonly Vector2 StreetEnd => throughDoor ? door : stops[0].position;
     }
 
     /// <summary>Diz qual parte do dia vale em cada hora. Os horários ficam em ordem crescente.</summary>

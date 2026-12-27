@@ -16,7 +16,12 @@ MonoBehaviour:
   speakerName: Espantalho
   portrait: {fileID: 0}
   firstMeeting:
-  - "Algu\xE9m pintou um sorriso novo no espantalho. A tinta ainda est\xE1 fresca."
+  - Repintaram a cara dele. A tinta ainda gruda no dedo.
   nextMeetings:
-  - Ele continua sorrindo.
+  - "De perto, \xE9 meio feio."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

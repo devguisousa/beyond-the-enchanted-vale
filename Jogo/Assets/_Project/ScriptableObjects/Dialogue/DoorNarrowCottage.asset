@@ -16,12 +16,17 @@ MonoBehaviour:
   speakerName: Porta
   portrait: {fileID: 0}
   firstMeeting:
-  - "H\xE1 um ramo de ervas pregado sobre a porta. Algu\xE9m o troca todo dia."
+  - Penduraram um galho de arruda em cima da porta.
   nextMeetings:
-  - "Ningu\xE9m atende."
+  - "A arruda \xE9 fresca."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "Voc\xEA bate. Do outro lado, algu\xE9m apaga a luz."
+    - Tem um galho novo no lugar do outro.

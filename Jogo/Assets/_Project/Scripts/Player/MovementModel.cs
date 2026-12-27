@@ -14,7 +14,7 @@ namespace EnchantedVale.Player
 
         public static MovementSettings Default => new()
         {
-            walkSpeed = 1.8f, runSpeed = 3.8f, verticalScale = 0.86f, accelerationTime = 0.07f, brakingTime = 0.045f
+            walkSpeed = 2.7f, runSpeed = 5f, verticalScale = 0.86f, accelerationTime = 0.07f, brakingTime = 0.045f
         };
     }
 

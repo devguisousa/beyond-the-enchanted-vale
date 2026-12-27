@@ -74,7 +74,7 @@ namespace EnchantedVale.EditorTools
         static readonly ObjectSpec Tree = new() { Shadow = new Vector2(14, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-60, 16, 120, 134) };
         static readonly ObjectSpec Bush = new() { SortLine = 4, Shadow = new Vector2(3, 3), Solids = new[] { new Rect(-14, 0, 28, 9) } };
         static readonly ObjectSpec Stone = new() { SortLine = 4, Shadow = new Vector2(2, 2), Solids = new[] { new Rect(-9, 0, 18, 8) } };
-        static readonly ObjectSpec Plant = new() { SortLine = 2, HasShadow = false, Frames = 4, Sways = true };
+        static readonly ObjectSpec Plant = new() { SortLine = 2, HasShadow = false, Frames = 8, Sways = true };
         static readonly ObjectSpec Pine = new() { Shadow = new Vector2(8, 3), Solids = new[] { new Rect(-13, 0, 26, 12) }, HidesHero = new Rect(-40, 16, 80, 118) };
         static readonly ObjectSpec LowTree = new() { Shadow = new Vector2(12, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-56, 16, 112, 106) };
         static readonly ObjectSpec YoungTree = new() { Shadow = new Vector2(6, 2), Solids = new[] { new Rect(-7, 0, 14, 9) }, HidesHero = new Rect(-28, 14, 56, 60) };
@@ -112,6 +112,7 @@ namespace EnchantedVale.EditorTools
         public static void Build()
         {
             layout = LoadLayout(LayoutPath);
+            texts = null; // relê Falas.txt a cada construção
             lit = AssetDatabase.LoadAssetAtPath<Material>(Materials + "Sprite-Lit-Default.mat");
             unlit = AssetDatabase.LoadAssetAtPath<Material>(Materials + "Sprite-Unlit-Default.mat");
 
@@ -121,9 +122,9 @@ namespace EnchantedVale.EditorTools
             BuildGround();
             BuildObjects("Environment");
             var hero = BuildHero();
-            BuildMorgana(hero);
             BuildCamera(hero.transform);
             var time = BuildTime(hero);
+            AddExpression(BuildMorgana(hero), "Morgana", hero, time);
             var fader = BuildHud(hero, time);
             var garden = BuildGarden(time);
             BuildPauseMenu(hero);
@@ -131,6 +132,7 @@ namespace EnchantedVale.EditorTools
             BuildBounds();
             BuildVillage(hero, time, fader);
             ConnectDialogues(BuildDialogueBox(time));
+            ListPeople();
             BuildAmbientLight(time);
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));
@@ -192,7 +194,9 @@ namespace EnchantedVale.EditorTools
             var data = new SerializedObject(follow);
             data.FindProperty("target").objectReferenceValue = hero;
             var areas = data.FindProperty("areas");
-            areas.arraySize = 3;
+            var rooms = LoadRooms();
+            areas.arraySize = 3 + rooms.Length;
+            for (int i = 0; i < rooms.Length; i++) areas.GetArrayElementAtIndex(3 + i).rectValue = new Rect(RoomPlaces[rooms[i].name], new Vector2(rooms[i].width, rooms[i].height) / Ppu);
             areas.GetArrayElementAtIndex(0).rectValue = new Rect(0f, 0f, layout.width / Ppu, layout.height / Ppu);
             areas.GetArrayElementAtIndex(1).rectValue = new Rect(RoomOrigin, RoomSize / Ppu);
             var village = LoadLayout(VillageLayoutPath);
@@ -250,7 +254,7 @@ namespace EnchantedVale.EditorTools
             var spec = Specs[name];
             var frames = Enumerable.Range(0, spec.Frames).Select(i => ArtImporter.ImportSingle($"{spec.Art}/{name}_{i}.png", 0.5f, spec.SortLine)).ToArray();
             var root = NewSprite(name, spec.Frames > 0 ? frames[0] : ArtImporter.ImportSingle($"{spec.Art}/{name}.png", 0.5f, spec.SortLine), spec.Order).gameObject;
-            if (spec.Frames > 0) Animate(root, frames, spec.Sways ? 3f : 4f, spec.Sways ? 0.35f : 0f);
+            if (spec.Frames > 0) Animate(root, frames, spec.Sways ? 6f : 8f, spec.Sways ? 0.7f : 0f);
             if (spec.Art == VillageArt) AddVillageDetails(root, name, spec.SortLine);
             if (spec.HasShadow)
             {
@@ -295,7 +299,7 @@ namespace EnchantedVale.EditorTools
 
         static PlayerController BuildHero()
         {
-            var root = NewCharacter("Hero", HeroArt, "heroi", "HeroSprites", 1.25f, 2.05f, out var view);
+            var root = NewCharacter("Hero", HeroArt, "heroi", "HeroSprites", HeroWalkCycle, HeroRunCycle, out var view);
             var body = root.GetComponent<Rigidbody2D>();
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
@@ -310,6 +314,9 @@ namespace EnchantedVale.EditorTools
             instance.transform.position = ToWorld(396, 676);
             return instance.GetComponent<PlayerController>();
         }
+
+        // distância coberta em um ciclo de passos; acompanha as velocidades de MovementSettings
+        const float HeroWalkCycle = 1.6f, HeroRunCycle = 2.6f;
 
         static void BuildBounds()
         {

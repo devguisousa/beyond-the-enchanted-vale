@@ -16,15 +16,25 @@ MonoBehaviour:
   speakerName: Orvell
   portrait: {fileID: 21300000, guid: eff4723098fbc3d91ad5a06bc4ecd0db, type: 3}
   firstMeeting:
-  - "Cuidado onde pisa. Isso a\xED \xE9 rem\xE9dio."
-  - Orvell. Colho, seco e misturo. Quase sempre acerto.
-  - "Se cruzar com a Morgana na estrada, n\xE3o leve a mal. Ela gosta de gente. S\xF3
-    n\xE3o gosta de admitir."
+  - "Oi. S\xF3 n\xE3o pisa a\xED, por favor. Isso. \xC9 arnica."
+  - "Eu sou o Orvell. Mexo com erva, ch\xE1, pomada, essas coisas."
+  - "Voc\xEA j\xE1 deve ter visto a Morgana na estrada. Ela \xE9 assim com todo mundo
+    no come\xE7o. Depois passa."
   nextMeetings:
-  - "Hortel\xE3 para dormir, alecrim para lembrar. Por aqui, quase todos levam hortel\xE3."
+  - "Se tiver dormindo mal, eu tenho hortel\xE3. Quase todo mundo aqui leva."
+  friendLines:
+  - "Oi, {nome}. Cheira isso aqui. \xC9 bom, n\xE9?"
+  - Alecrim. Leva um galho.
+  closeLines:
+  - "Eu tava te esperando. Fiz ch\xE1 pra dois."
+  - "A Morgana perguntou de voc\xEA. Do jeito dela. Perguntou se voc\xEA j\xE1 tinha
+    ca\xEDdo em algum buraco."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Erva que s\xF3 abre \xE0 noite eu deixo no p\xE9. Nenhum ch\xE1 vale o passeio."
+    - "T\xE1 esfriando. Vou entrar."

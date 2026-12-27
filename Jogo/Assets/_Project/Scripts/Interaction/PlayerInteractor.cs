@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using EnchantedVale.Player;
+using EnchantedVale.Relations;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -20,6 +21,8 @@ namespace EnchantedVale.Interaction
 
         /// <summary>Texto da ação disponível, ou nulo.</summary>
         public string Hint { get; private set; }
+        /// <summary>Texto para presentear quem está à frente com o item da mão, ou nulo.</summary>
+        public string GiftHint { get; private set; }
 
         void Awake() => player = GetComponent<PlayerController>();
         void OnEnable() => interactAction.action.Enable();
@@ -29,6 +32,14 @@ namespace EnchantedVale.Interaction
         {
             ChangeTarget(player.CanAct ? FindNearest() : null);
             Hint = target?.HintFor(player);
+            var receiver = target is Component person ? person.GetComponent<GiftReceiver>() : null;
+            GiftHint = receiver != null ? receiver.HintFor(player) : null;
+            if (GiftHint != null && Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame)
+            {
+                ChangeTarget(null);
+                receiver.Give(player);
+                return;
+            }
             if (target != null && interactAction.action.WasPressedThisFrame())
             {
                 var chosen = target;

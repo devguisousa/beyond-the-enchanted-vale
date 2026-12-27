@@ -1,3 +1,4 @@
+using EnchantedVale.Dialogue;
 using EnchantedVale.Interaction;
 using EnchantedVale.Player;
 using EnchantedVale.UI;
@@ -14,16 +15,29 @@ namespace EnchantedVale.World
         [SerializeField] Vector2 arrivalLook = Vector2.up;
         [SerializeField] ScreenFader fader;
         [SerializeField] SpriteRenderer prompt;
+        [Header("Horário, opcional")]
+        [SerializeField] GameTime time;
+        [SerializeField] float opensAt;
+        [SerializeField] float closesAt = 24f;
+        [Tooltip("O que se lê quando está fechada.")]
+        [SerializeField] DialogueTrigger closedText;
+
+        bool IsOpen => time == null || (time.Clock.Hour >= opensAt && time.Clock.Hour < closesAt);
 
         public Vector2 Position => transform.position;
 
         void Awake() => prompt.enabled = false;
 
-        public string HintFor(PlayerController player) => hint;
+        public string HintFor(PlayerController player) => IsOpen ? hint : closedText.HintFor(player);
         public void SetHighlighted(bool highlighted) => prompt.enabled = highlighted;
 
         public void Interact(PlayerController player)
         {
+            if (!IsOpen)
+            {
+                closedText.Interact(player);
+                return;
+            }
             player.Lock();
             fader.FadeThrough(() =>
             {

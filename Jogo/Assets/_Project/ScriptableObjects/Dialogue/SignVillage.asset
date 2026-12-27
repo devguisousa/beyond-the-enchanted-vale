@@ -16,8 +16,13 @@ MonoBehaviour:
   speakerName: Placa
   portrait: {fileID: 0}
   firstMeeting:
-  - Sejam todos bem-vindos.
-  - "O nome do vilarejo est\xE1 coberto por uma camada nova de tinta."
+  - Bem-vindos!
+  - Embaixo estava o nome do lugar, mas passaram tinta por cima.
   nextMeetings:
-  - Sejam todos bem-vindos.
+  - Bem-vindos!
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

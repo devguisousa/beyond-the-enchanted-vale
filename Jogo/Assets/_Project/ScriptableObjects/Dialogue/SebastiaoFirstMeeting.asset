@@ -16,15 +16,27 @@ MonoBehaviour:
   speakerName: "Sebasti\xE3o"
   portrait: {fileID: 21300000, guid: a1dfe64b4d5a0cfda995a5cca7a0a6b9, type: 3}
   firstMeeting:
-  - "Sente aqui. Este banco \xE9 meu h\xE1 quarenta anos, mas eu divido."
-  - "Sebasti\xE3o. Pai do Bento, av\xF4 do Caio e do Tom\xE1s. De couve eu entendo.
-    Do resto, eu finjo."
-  - "Antigamente, esta pra\xE7a vivia cheia de menino correndo. Fazia um barulho..."
+  - "Senta a\xED, cabe. O banco \xE9 duro, mas a gente acostuma."
+  - "Eu sou o Sebasti\xE3o. O Bento da horta \xE9 meu filho. E o Caio, que vive correndo
+    por a\xED, \xE9 meu neto."
+  - "Antes, uma hora dessas, tinha menino pra tudo que \xE9 lado aqui. Quebraram
+    minha janela duas vezes com bola."
   nextMeetings:
-  - "Escute s\xF3 que sil\xEAncio. Tem gente que chama isso de sossego."
+  - "T\xE1 calor hoje, n\xE9? Ou sou eu."
+  friendLines:
+  - "\xD3, guardei seu lugar."
+  - "Tava aqui lembrando de quando o Bento caiu no po\xE7o. Tinha sete anos. Saiu
+    rindo, o danado."
+  closeLines:
+  - "Senta aqui, {nome}, que eu j\xE1 tava sentindo falta."
+  - "Quer saber de uma? Quarenta anos nesse banco, e eu ainda conto as crian\xE7as
+    que passam. Costume bobo."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "O sol baixou, eu levanto. Faz muitos anos que \xE9 assim."
+    - Vou indo, que o joelho reclama quando esfria.

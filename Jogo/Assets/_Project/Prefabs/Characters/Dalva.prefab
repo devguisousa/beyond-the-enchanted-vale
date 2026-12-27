@@ -209,6 +209,7 @@ MonoBehaviour:
   stops: []
   speed: 0.7
   noticeDistance: 1.8
+  stepCloser: 1.2
   routine: []
   roads: {fileID: 0}
   time: {fileID: 0}

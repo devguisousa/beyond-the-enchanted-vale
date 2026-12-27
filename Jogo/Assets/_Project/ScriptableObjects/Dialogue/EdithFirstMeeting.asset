@@ -16,16 +16,26 @@ MonoBehaviour:
   speakerName: Edith
   portrait: {fileID: 21300000, guid: 3a88f103086df548eba6ac0e1a780a74, type: 3}
   firstMeeting:
-  - Shh. Escute. ...Nada. Que bom.
-  - "Edith. O Ambrose \xE9 meu irm\xE3o. Se ele foi grosso, foi carinho."
-  - "\xC9ramos tr\xEAs amigos insepar\xE1veis. Hoje, a gente se cumprimenta com a
-    cabe\xE7a."
+  - "Oi. Voc\xEA ouviu isso? N\xE3o? Ent\xE3o deixa."
+  - "Eu sou a Edith. Moro com o Ambrose, meu irm\xE3o. Ele j\xE1 deve ter sido grosso
+    com voc\xEA."
+  - "Ele n\xE3o era assim, n\xE3o. A gente ria muito, ele, eu e a Maelis."
   nextMeetings:
-  - Eu gostava de explorar, sabia? Gostava.
+  - "Vai pra mata? Vai com cuidado, t\xE1? Eu ia muito, quando era nova."
+  friendLines:
+  - "Ah, \xE9 voc\xEA. Que al\xEDvio."
+  - "Fica um pouquinho comigo? S\xF3 at\xE9 aquela nuvem passar."
+  closeLines:
+  - "Oi, querid{o|a}. Com voc\xEA aqui eu fico mais calma."
+  - "Se um dia eu te contar uma coisa, voc\xEA promete que n\xE3o conta pro Ambrose?
+    ...Hoje n\xE3o. Outro dia."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Se algu\xE9m que voc\xEA n\xE3o conhece puxar conversa \xE0 noite, seja educad{o|a}.
-      E n\xE3o pare de andar."
+    - "Se aparecer algu\xE9m que voc\xEA n\xE3o conhece puxando conversa, n\xE3o
+      para. D\xE1 boa-noite e continua andando."

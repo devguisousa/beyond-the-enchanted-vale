@@ -16,16 +16,26 @@ MonoBehaviour:
   speakerName: Eleanor
   portrait: {fileID: 21300000, guid: 3702a5672636af615a07b26ae94bc7da, type: 3}
   firstMeeting:
-  - "Sil\xEAncio, por favor. Ah. Estamos na rua. Desculpe, \xE9 costume."
-  - Eleanor. Cuido da biblioteca e de quem esquece de devolver livro.
-  - "Se quiser saber do vilarejo, h\xE1 muita coisa escrita. S\xF3 faltam os anos
-    que todo mundo procura."
+  - Ah, oi. Desculpa, eu tava contando uma coisa e perdi a conta.
+  - "Eu sou a Eleanor, da biblioteca. Pode pegar o que quiser, s\xF3 p\xF5e de volta
+    no lugar. Ningu\xE9m p\xF5e."
+  - "Tem bastante livro sobre o vilarejo, se voc\xEA gosta disso. S\xF3 que faltam
+    uns. De uma \xE9poca inteira, na verdade. J\xE1 procurei em tudo."
   nextMeetings:
-  - "A biblioteca abre quando eu achar a chave. Ela est\xE1 sempre no mesmo lugar.
-    Eu \xE9 que n\xE3o."
+  - "Se achar livro fora do lugar, me d\xE1. Eu perdi a conta de quantos s\xE3o."
+  friendLines:
+  - "Ah, oi, {nome}! Voc\xEA viu minha caneta? ...T\xE1 na minha m\xE3o. Deixa."
+  - "Lembrei de voc\xEA ontem. Tem um livro de viagem que voc\xEA ia gostar."
+  closeLines:
+  - "Que bom que voc\xEA veio. Tava falando sozinha h\xE1 uma hora."
+  - "Sabe os livros que faltam? N\xE3o parece que se perderam. As fichas tamb\xE9m
+    sumiram. Isso algu\xE9m fez."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "A biblioteca fechou. Os livros tamb\xE9m precisam descansar. Eu, principalmente."
+    - "Amanh\xE3 eu abro. Eu acho."

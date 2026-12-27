@@ -16,8 +16,12 @@ MonoBehaviour:
   speakerName: Varal
   portrait: {fileID: 0}
   firstMeeting:
-  - "Len\xE7\xF3is, uma camisa e um vestido pequeno demais para qualquer pessoa que
-    voc\xEA viu por aqui."
+  - "Roupa secando. No meio, um vestidinho de crian\xE7a."
   nextMeetings:
-  - "J\xE1 est\xE1 tudo seco. Ningu\xE9m veio recolher."
+  - "Ainda est\xE1 \xFAmido."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed: []

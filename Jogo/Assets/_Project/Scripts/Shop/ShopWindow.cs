@@ -1,0 +1,259 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using EnchantedVale.Items;
+using EnchantedVale.Player;
+using EnchantedVale.UI;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace EnchantedVale.Shop
+{
+    /// <summary>
+    /// Janela da banca. À esquerda, os produtos; à direita, o cartão do escolhido, com a
+    /// quantidade; embaixo, a cesta. Só fecha negócio quando o jogador confirma.
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class ShopWindow : MonoBehaviour
+    {
+        // medidas da banca desenhada em janela_loja.png
+        const int PerShelf = 4, MaxOffers = 8;
+        const float OfferWidth = 74f, ShelfHeight = 82f;
+
+        VisualElement root, shelf, basketRow, addCoin;
+        Label title, message, amount, total, addText, addPrice;
+        Button buyTab, sellTab, minus, plus, max, add, checkout;
+        ItemCard card;
+        ShopData shop;
+        PlayerController player;
+        readonly Basket buying = new(), selling = new();
+        ItemData chosen;
+        bool isSelling;
+        int count = 1, openedFrame;
+
+        public bool IsOpen => shop != null;
+        Basket Current => isSelling ? selling : buying;
+        Inventory Bag => player.Inventory.Items;
+        Wallet Wallet => player.Inventory.Wallet;
+
+        void Start()
+        {
+            root = GetComponent<UIDocument>().rootVisualElement.Q("shop");
+            title = root.Q<Label>("shop-title");
+            message = root.Q<Label>("shop-message");
+            total = root.Q<Label>("shop-total");
+            shelf = root.Q("shop-shelf");
+            basketRow = root.Q("shop-basket");
+            (buyTab = root.Q<Button>("tab-buy")).clicked += () => ShowTab(false);
+            (sellTab = root.Q<Button>("tab-sell")).clicked += () => ShowTab(true);
+            (checkout = root.Q<Button>("shop-checkout")).clicked += CloseDeal;
+            root.Q<Button>("shop-close").clicked += Close;
+
+            card = new ItemCard { name = "shop-card" };
+            root.Q("shop-side").Add(card);
+            var quantity = new VisualElement { name = "shop-quantity" };
+            quantity.Add(minus = SmallButton("qty-minus", "-", () => SetCount(count - 1)));
+            quantity.Add(amount = new Label { name = "qty" });
+            quantity.Add(plus = SmallButton("qty-plus", "+", () => SetCount(count + 1)));
+            quantity.Add(max = SmallButton("qty-max", "Máx", () => SetCount(Available())));
+            card.Footer.Add(quantity);
+            card.Footer.Add(add = SmallButton("shop-add", string.Empty, PutInBasket));
+            add.Add(addText = Text(string.Empty, "add-text"));
+            add.Add(addCoin = Coin());
+            add.Add(addPrice = Text(string.Empty, "number"));
+            root.style.display = DisplayStyle.None;
+        }
+
+        public void Open(ShopData data, PlayerController customer)
+        {
+            shop = data;
+            player = customer;
+            player.Lock();
+            openedFrame = Time.frameCount;
+            buying.Clear();
+            selling.Clear();
+            title.text = data.DisplayName;
+            root.Q("shop-keeper").style.backgroundImage = new StyleBackground(data.Keeper);
+            root.style.display = DisplayStyle.Flex;
+            ShowTab(false);
+            message.text = "O que vai ser hoje?";
+        }
+
+        void Update()
+        {
+            if (!IsOpen || Time.frameCount == openedFrame || Keyboard.current == null) return;
+            if (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.tabKey.wasPressedThisFrame) Close();
+        }
+
+        void Close()
+        {
+            shop = null;
+            root.style.display = DisplayStyle.None;
+            player.Unlock();
+        }
+
+        void ShowTab(bool sell)
+        {
+            isSelling = sell;
+            chosen = null;
+            message.text = sell ? "Mostra aí o que você trouxe." : "O que vai ser hoje?";
+            Choose(Products().Select(p => p.item).FirstOrDefault());
+        }
+
+        IEnumerable<(ItemData item, int price)> Products()
+        {
+            if (!isSelling) return shop.Offers.Select(o => (o.item, o.price));
+            return Enumerable.Range(0, Bag.Capacity).Select(i => Bag[i]).Where(s => !s.IsEmpty && s.Item.SellPrice > 0).Select(s => (s.Item, s.Item.SellPrice)).Distinct();
+        }
+
+        int PriceOf(ItemData item) => Products().First(p => p.item == item).price;
+
+        /// <summary>Quantos ainda dá para pôr na cesta.</summary>
+        int Available()
+        {
+            if (chosen == null) return 0;
+            if (isSelling) return Bag.CountOf(chosen) - selling.CountOf(chosen);
+            return Mathf.Min(99, (Wallet.Coins - buying.Total) / PriceOf(chosen));
+        }
+
+        void Choose(ItemData item)
+        {
+            chosen = item;
+            count = 1;
+            Refresh();
+            root.Q<Button>(item == null ? "shop-close" : "offer-" + item.Id)?.Focus();
+        }
+
+        void SetCount(int value)
+        {
+            count = Mathf.Clamp(value, 1, Mathf.Max(1, Available()));
+            RefreshCard();
+        }
+
+        void PutInBasket()
+        {
+            if (Available() < count) return;
+            Current.Add(chosen, PriceOf(chosen), count);
+            message.text = isSelling ? "Hum, bonito isso aqui." : "Separei pra você.";
+            count = 1;
+            Refresh();
+        }
+
+        void CloseDeal()
+        {
+            var result = isSelling ? Trade.Sell(Bag, Wallet, selling) : Trade.Buy(Bag, Wallet, buying);
+            message.text = result switch
+            {
+                TradeResult.Done => isSelling ? "Fechado! Tá aqui o dinheiro." : "Obrigada! Volta sempre, tá?",
+                TradeResult.NoCoins => "Ih, faltou moeda.",
+                TradeResult.NoRoom => "Não vai caber tudo na sua mochila.",
+                _ => "A cesta tá vazia."
+            };
+            if (isSelling && chosen != null && Bag.CountOf(chosen) == 0) chosen = Products().Select(p => p.item).FirstOrDefault();
+            count = 1;
+            Refresh();
+        }
+
+        void Refresh()
+        {
+            buyTab.EnableInClassList("active", !isSelling);
+            sellTab.EnableInClassList("active", isSelling);
+
+            shelf.Clear();
+            var products = Products().ToArray();
+            for (int i = 0; i < products.Length && i < MaxOffers; i++)
+            {
+                var offer = Offer(products[i].item, products[i].price);
+                offer.style.left = i % PerShelf * OfferWidth;
+                offer.style.top = i / PerShelf * ShelfHeight;
+                shelf.Add(offer);
+            }
+            if (products.Length == 0) shelf.Add(Text("Nada da horta por enquanto. Volte depois da colheita!", "shop-empty"));
+
+            basketRow.Clear();
+            foreach (var line in Current.Lines) basketRow.Add(InBasket(line));
+            if (Current.IsEmpty) basketRow.Add(Text("A cesta está vazia.", "shop-empty"));
+            total.text = Current.Total.ToString();
+            checkout.text = isSelling ? "Vender" : "Comprar";
+            checkout.SetEnabled(!Current.IsEmpty);
+            RefreshCard();
+        }
+
+        void RefreshCard()
+        {
+            int available = Available();
+            string extra = chosen == null ? string.Empty : isSelling ? $"Você tem {Bag.CountOf(chosen)}." : Bag.CountOf(chosen) > 0 ? $"Você já tem {Bag.CountOf(chosen)}." : string.Empty;
+            card.Show(chosen, extra);
+            card.Footer.style.display = chosen == null ? DisplayStyle.None : DisplayStyle.Flex;
+            if (chosen == null) return;
+            amount.text = count.ToString();
+            minus.SetEnabled(count > 1);
+            plus.SetEnabled(count < available);
+            max.SetEnabled(count < available);
+            add.SetEnabled(available >= count);
+            bool enough = available >= count;
+            addText.text = enough ? "Pôr na cesta" : isSelling ? "Já está na cesta" : "Faltam moedas";
+            addPrice.text = (count * PriceOf(chosen)).ToString();
+            addCoin.style.display = addPrice.style.display = enough ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        Button Offer(ItemData item, int price)
+        {
+            var offer = new Button(() => Choose(item)) { name = "offer-" + item.Id };
+            offer.AddToClassList("offer");
+            offer.EnableInClassList("chosen", item == chosen);
+            var icon = new VisualElement { pickingMode = PickingMode.Ignore };
+            icon.AddToClassList("offer-icon");
+            icon.style.backgroundImage = new StyleBackground(item.Icon);
+            offer.Add(icon);
+            var basket = new VisualElement { pickingMode = PickingMode.Ignore };
+            basket.AddToClassList("offer-basket");
+            offer.Add(basket);
+            var tag = new VisualElement { pickingMode = PickingMode.Ignore };
+            tag.AddToClassList("offer-tag");
+            tag.Add(Coin());
+            tag.Add(Text(price.ToString(), "offer-price"));
+            offer.Add(tag);
+            return offer;
+        }
+
+        Button InBasket(BasketLine line)
+        {
+            var chip = new Button(() =>
+            {
+                Current.Remove(line.Item);
+                message.text = "Tirei da cesta.";
+                Refresh();
+            }) { name = "basket-" + line.Item.Id, tooltip = "Tirar da cesta" };
+            chip.AddToClassList("slot");
+            var icon = new VisualElement { pickingMode = PickingMode.Ignore };
+            icon.AddToClassList("slot-icon");
+            icon.style.backgroundImage = new StyleBackground(line.Item.Icon);
+            chip.Add(icon);
+            chip.Add(Text(line.Count.ToString(), "slot-count"));
+            return chip;
+        }
+
+        static Button SmallButton(string name, string text, Action onClick)
+        {
+            var button = new Button(onClick) { name = name, text = text };
+            button.AddToClassList("wood-button");
+            return button;
+        }
+
+        static VisualElement Coin()
+        {
+            var coin = new VisualElement { pickingMode = PickingMode.Ignore };
+            coin.AddToClassList("coin");
+            return coin;
+        }
+
+        static Label Text(string content, string style)
+        {
+            var label = new Label(content) { pickingMode = PickingMode.Ignore };
+            label.AddToClassList(style);
+            return label;
+        }
+    }
+}

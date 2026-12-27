@@ -4,7 +4,9 @@
         <ui:VisualElement name="frame">
             <ui:VisualElement name="portrait" />
             <ui:VisualElement name="content">
-                <ui:Label name="speaker" />
+                <ui:VisualElement name="heading">
+                    <ui:Label name="speaker" />
+                </ui:VisualElement>
                 <ui:Label name="text" enable-rich-text="true" />
             </ui:VisualElement>
             <ui:VisualElement name="arrow" />

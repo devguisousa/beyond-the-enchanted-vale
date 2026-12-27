@@ -34,11 +34,13 @@ namespace EnchantedVale.Characters
         }
 
         /// <summary>Mostra um quadro de ação por cima da animação normal, até ClearOverride.</summary>
-        public void Override(Sprite sprite)
+        public void Override(Sprite sprite) => Override(sprite, facing.Mirrored);
+
+        public void Override(Sprite sprite, bool mirrored)
         {
             overridden = true;
             spriteRenderer.sprite = sprite;
-            spriteRenderer.flipX = facing.Mirrored;
+            spriteRenderer.flipX = mirrored;
         }
 
         public void ClearOverride() => overridden = false;

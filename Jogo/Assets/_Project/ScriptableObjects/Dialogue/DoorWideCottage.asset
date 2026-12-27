@@ -16,12 +16,17 @@ MonoBehaviour:
   speakerName: Porta
   portrait: {fileID: 0}
   firstMeeting:
-  - "Cheiro de bolo no forno. Algu\xE9m cantarola, erra a letra e recome\xE7a."
+  - "Cheiro de bolo. Algu\xE9m canta l\xE1 dentro, bem desafinado."
   nextMeetings:
-  - "A mesma m\xFAsica, desde o come\xE7o."
+  - Errou a letra de novo.
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "Ningu\xE9m responde, mas h\xE1 uma respira\xE7\xE3o do outro lado da madeira."
+    - "A cantoria para assim que voc\xEA chega perto."

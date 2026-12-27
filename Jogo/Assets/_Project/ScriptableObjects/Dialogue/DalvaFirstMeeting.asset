@@ -16,16 +16,27 @@ MonoBehaviour:
   speakerName: Dalva
   portrait: {fileID: 21300000, guid: eb0c0b74365fc0757b570451919240b7, type: 3}
   firstMeeting:
-  - "Chegue mais perto. Isso. Voc\xEA tem o jeito do seu pai."
-  - "Ele corria por esta pra\xE7a sem olhar para a frente. Derrubou a mesma banca
-    tr\xEAs vezes."
-  - "Eu sou a Dalva. Precisando de ch\xE1 ou de sil\xEAncio, tenho os dois em casa."
-  - "E a sua irm\xE3... n\xE3o deixe a menina na estrada depois que escurece, sim?"
+  - "Vem c\xE1, deixa eu te ver. Nossa. \xC9 o jeito do seu pai mesmo."
+  - "Ele vivia correndo nessa pra\xE7a. Uma vez derrubou uma banca inteira de ovo.
+    Foi um esc\xE2ndalo."
+  - "Eu sou a Dalva. Moro ali embaixo, na casa do telhado vinho. Passa l\xE1 pra
+    tomar um ch\xE1."
+  - "E cuida da sua irm\xE3, viu? N\xE3o deixa ela na rua depois que escurece."
   nextMeetings:
-  - "Sente um pouco. O po\xE7o n\xE3o sai do lugar, e eu tamb\xE9m n\xE3o."
+  - "Senta um pouquinho. Eu t\xF4 s\xF3 esperando a L\xEDvia."
+  friendLines:
+  - "Oi, meu bem. Senta. T\xF4 acabando essa manga, depois eu fa\xE7o a outra."
+  - "Seu pai tamb\xE9m n\xE3o parava quieto na cadeira."
+  closeLines:
+  - "Vem c\xE1 me dar um abra\xE7o."
+  - "Eu sonhei com seu pai essa noite. Ele ria. Fazia tempo que eu n\xE3o lembrava
+    da risada dele."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Olhe a luz, como j\xE1 baixou. V\xE1 ficar perto da sua irm\xE3."
+    - "J\xE1 t\xE1 tarde, meu bem. Vai pra casa, vai."

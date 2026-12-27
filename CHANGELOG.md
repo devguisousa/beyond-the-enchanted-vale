@@ -4,6 +4,24 @@
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.
+- Quatro crianças no vilarejo, do tamanho da Lina, e seis moradores novos que completam as famílias.
+- Relações com dez corações: conversa, companhia, presentes com gosto próprio, retribuição e página de pessoas.
+- Correção dos tracinhos que corriam pelas árvores, pela casa e pelo rio quando a câmera andava.
+- Correção do clique na aba Pessoas, e clique na barra rápida para escolher o item.
+- Rosto do Ambrose refeito de lado. Espantalho redesenhado, com um corvo.
+- Loja e mochila redesenhadas como banca de madeira e bolsa de couro, sem textos sobrepostos.
+- Interior da estalagem e da biblioteca, com horário, e Jonas, o dono da estalagem.
+- Herói mais rápido ao andar e correr.
+- Correção do cabelo e do rosto dos personagens de lado.
+- Relações com os moradores em quatro níveis, com reações e falas próprias.
+- Loja e mochila refeitas, com cartão do item, quantidade e cesta.
+- Movimentos mais fluidos: cabeça estável ao andar, o dobro de quadros nos gestos e no ambiente, passos que aceleram e freiam.
+- Árvores, balanço, careca do Ambrose e lenço da Edith refeitos.
+- Correções visuais: cabelos em mechas, praça de pedras irregulares, lago arredondado, telhados sem linhas soltas, copas sem riscos, fumaça e base das plantas.
+- Loja da Cecília: moedas, compra de sementes, venda da colheita, tomate e abóbora.
+- Penteado e roupa próprios para cada morador, gestos de trabalho, reações e balões de emoção.
+- Falas reescritas com jeito próprio, reunidas em `Falas.txt`.
+- Balanço, poço, bancas, varal e outros objetos redesenhados. Tranças da Lina refeitas.
 - Olhos com íris, cílios e piscada, e barbas refeitas.
 - Seis árvores novas, moitas, flores, capim e plantas de água que balançam com o vento.
 - Água refeita, com barranco, espuma e reflexos. Rio com ponte ao norte do vilarejo.

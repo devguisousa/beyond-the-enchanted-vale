@@ -16,12 +16,17 @@ MonoBehaviour:
   speakerName: Loja
   portrait: {fileID: 0}
   firstMeeting:
-  - "Fechada. A Cec\xEDlia est\xE1 atendendo na banca da pra\xE7a."
+  - "Fechada. A Cec\xEDlia est\xE1 na banca, ali na pra\xE7a."
   nextMeetings:
-  - "Fechada. A Cec\xEDlia est\xE1 atendendo na banca da pra\xE7a."
+  - "Fechada. A Cec\xEDlia est\xE1 na banca, ali na pra\xE7a."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "\"Volte de manh\xE3\", diz uma voz, bem baixo. \"Por favor.\""
+    - "\"Volta amanh\xE3!\", diz ela, sem abrir."

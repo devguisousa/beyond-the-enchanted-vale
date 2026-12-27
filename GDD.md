@@ -77,6 +77,17 @@ Histórico e motivos das decisões: `DECISIONS.md`.
 | Idoso | Dalva | | Mãe da Marina, avó de Lívia, Clara e Miguel |
 | Idoso | Naevra | Nair | Antiga responsável pelos registros do vilarejo |
 
+Moradores inventados para completar as famílias **(proposta)**:
+
+| Faixa | Nome | Papel e relações |
+|---|---|---|
+| Adulto | Hazel | Tecelã. Esposa do Garrick, mãe do Rowan |
+| Adulto | Rosa | Esposa do Bento, mãe do Tomás |
+| Adulto | Otávio | Pescador. Marido da Marina, pai da Clara e do Miguel, genro da Dalva |
+| Adulto | Teresa | Costureira. Filha do Sebastião, irmã do Bento, mãe do Caio |
+| Adulto | Ysla | Moleira. Filha da Maelis, mãe da Nyra |
+| Adulto | Jonas | Dono da estalagem |
+
 Só personagens adultos elegíveis podem ter romance.
 
 ### Direção visual
@@ -104,7 +115,9 @@ Só personagens adultos elegíveis podem ter romance.
 - Moradores na rua: Garrick, Cecília, Dalva, Thorne, Bento, Eleanor e Ambrose, com as falas aprovadas.
 - Pistas discretas: portas bem trancadas, nomes raspados no poço, nome do lugar coberto na placa, balanço sem uso, vestido pequeno no varal, aviso para fechar as janelas depois das oito.
 - Mais onze moradores: Marina, Orvell, Davi, Vessa, Maelis, Edith, Sebastião, Rowan, Lívia, Nyra e Caio. Todos têm casa e horários.
-- As crianças do vilarejo não aparecem na rua, e os adultos dão desculpas. À noite, as ruas ficam desertas.
+- As crianças só saem de dia, com alguém da família por perto, e não brincam no balanço. À noite, as ruas ficam desertas.
+- Naevra, as quatro crianças e os parentes que faltavam também têm casa e horários.
+- Estalagem aberta das 7h às 22h e biblioteca das 9h às 17h, as duas com interior.
 - Rio ao norte, com ponte e uma clareira com pedras antigas.
 - Podem entrar novos moradores, desde que sigam o enredo.
 
@@ -118,7 +131,7 @@ Só personagens adultos elegíveis podem ter romance.
 - Aparência e primeira conversa aprovadas. Texto em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/MorganaFirstMeeting.asset`.
 
 ## 2. Propostas aguardando aprovação
-- Restante do padrão visual: base de 640×360, tile de 32 px, contorno colorido de 1 px, três direções desenhadas. Altura das crianças a definir.
+- Restante do padrão visual: base de 640×360, tile de 32 px, contorno colorido de 1 px, três direções desenhadas.
 - Roxo saturado reservado para Morgana e para a magia.
 - Personalização por camadas, com muitas cores e poucas formas.
 - Primeira versão jogável: casa, trecho do vilarejo, uma caverna, 3 NPCs, 2 monstros e 1 arma.
@@ -129,6 +142,19 @@ Só personagens adultos elegíveis podem ter romance.
 - Visual da protagonista: cabelo ruivo comprido, casaco vinho e cachecol verde-azulado.
 - Falas da Lina e textos da foto do pai e dos desenhos.
 - Interior da casa na mesma cena do vale, em uma área separada. Regiões grandes continuam previstas em cenas próprias.
+- Loja: 30 moedas no início. Sementes: cenoura 4, couve 6, tomate 9, abóbora 15. Venda: cenoura 5, couve 8, tomate 12, abóbora 22.
+- Tomate em 5 dias regados e abóbora em 7. As duas não devolvem semente. Cenoura e couve continuam devolvendo 1.
+- Falas reescritas de todos os personagens, em `Falas.txt`, inclusive as que já estavam aprovadas.
+- Relações por confiança. O primeiro coração pede 10, e cada um pede 2 a mais que o anterior: 190 para os dez.
+- Conversar vale 2 e fazer companhia vale 3, uma vez por dia cada. Companhia é ficar perto da pessoa por 20 minutos do jogo, mesmo sem falar.
+- Presentes: 3 dias de descanso entre um e outro. Adora 6, gosta 4, indiferente 2, não gosta 0. Repetir o último vale metade. Cada um tem o seu gosto, em `ValleyRoadBuilder.Expressions.cs`.
+- Quem gosta do presente retribui em outro dia, com 2 sementes.
+- Ninguém perde confiança por ausência nem por presente errado.
+- A Lina começa com 8 corações. A Morgana para em 3 até o capítulo 4.
+- Ainda não feitos: aniversários, cenas ao chegar a certos corações e romance.
+- Interior da estalagem e da biblioteca, com o Jonas, o almoço de Garrick, Thorne e Davi, e a Eleanor trabalhando com a Wren por perto.
+- Falas e respostas a presentes dos moradores novos, e respostas a presentes de todos, em `Falas.txt`.
+- Falas de amigo e de próximo para os 18 moradores, em `Falas.txt`.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -137,8 +163,8 @@ Só personagens adultos elegíveis podem ter romance.
 - O que há no livro do capítulo 2, agora que Borius já está solto?
 - Como morreram os pais da Lívia, e o que houve com a criança escolhida?
 - Por qual lado da família o Davi é tio da Lívia?
-- Quem são os pais do Caio e da Nyra?
-- Quem são a mãe do Rowan e do Tomás e o pai da Wren, da Clara e do Miguel?
+- Quem são os pais do Caio e da Nyra? As mães, Teresa e Ysla, estão como proposta.
+- Quem é o pai da Wren?
 - Detalhes do ritual e dos fragmentos.
 - História e poderes dos cinco chefes. Nomes e traços iniciais estão em `ROTEIRO.md`.
 - Quantidade de regiões principais.
@@ -158,9 +184,16 @@ Só personagens adultos elegíveis podem ter romance.
 - NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
 - Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
 - Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
-- Vilarejo depois do portão, com praça, 17 construções por fora, 18 moradores com rotina, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
+- Vilarejo depois do portão, com praça, 17 construções por fora, 29 moradores com rotina, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
 - Placas e objetos que podem ser lidos.
-- Árvores e casa ficam transparentes quando o herói passa atrás.
+- Loja da Cecília, das 7h30 às 17h, com moedas salvas no jogo.
+- Dez corações por pessoa, salvos no jogo, com conversa, companhia, presentes, retribuição e página de pessoas na mochila.
+- Reação, distância e falas próprias conforme os corações.
+- Clique na barra rápida para escolher o item, além dos números e da roda do mouse.
+- Loja com prateleira, cartão do produto, quantidade e cesta. Mochila com cartão do item.
+- Gestos de trabalho, reações e balões de emoção dos moradores.
+- Árvores e casas ficam transparentes quando o herói passa atrás.
+- Interior da estalagem e da biblioteca, com horário de funcionamento.
 
 ## 5. Sistemas não implementados
 Todos os demais, entre eles: escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.

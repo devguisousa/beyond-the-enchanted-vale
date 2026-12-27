@@ -2,7 +2,7 @@
 
 O corpo é encurtado retirando fileiras e colunas inteiras, sempre as mesmas em todos os
 quadros. Nada é redimensionado, então o traço e o passo continuam os do original.
-Depois vêm as cores dela e as duas tranças. Pode ser trocada por uma versão do PixelLab
+Depois vêm as cores dela e as duas tranças, desenhadas à mão. Pode ser trocada por uma versão do PixelLab
 quando houver saldo.
 """
 import math
@@ -56,43 +56,48 @@ def encurtar(q, meio, fileiras=FILEIRAS):
     return o
 
 
-def tranca(o, x, y, alt, sway, luz=0):
-    """Trança em gomos, com fita na ponta."""
-    px = {}
-    for j in range(alt):
-        f = j / (alt - 1); cx = x + sway * f ** 1.4; g = j % 4
-        w = 4 if g in (1, 2) else 3
-        if j >= alt - 3:
-            w = 3 if j < alt - 1 else 2
-        for i in range(w):
-            k = 1 if g == 1 and i == luz else 0 if g == 1 and i == luz + 1 else 3 if g == 0 or i == w - 1 else 2 if g == 3 else 1
-            cor = FITA[0 if i == 0 else 1] if j == alt - 4 else h.FIO[k]
-            px[(round(cx - w / 2) + i, y + j)] = cor
-    for (a, b) in px:
+# Desenhos à mão: 0 claro a 4 escuro, f e F fita, . vazio. Cada linha se desloca com o balanço.
+TRANCA = ("..12..", ".0113.", ".10123", ".11234", "..2123", ".21013", "201124", ".11234", "..3123", ".21013", ".1123.", ".1234.", "..fF..", "..FF..", "..12..", ".0113.", ".112..", "..12..", "..2...")
+TRANCA_FINA = (".12.", ".013", "1124", ".123", "2013", "1124", ".123", ".213", ".12.", ".fF.", ".12.", "012.", ".12.", ".2..")
+MECHA = ("12.", "012", "013", ".12", ".13", ".12", "..2")            # fios soltos ao lado do rosto
+
+
+def cabelo(o, des, x, y, balanco=0.0, inclina=0.0, espelho=False):
+    """Mecha desenhada, presa em cima e solta embaixo. Contorno preto só contra o fundo; sobre a roupa, uma sombra."""
+    px, h_ = {}, len(des)
+    for j, lin in enumerate(des):
+        f = j / (h_ - 1); d = round(balanco * f ** 1.6 + inclina * f)
+        for i, k in enumerate(lin[::-1] if espelho else lin):
+            if k != ".":
+                cor = FITA[0] if k == "f" else FITA[1] if k == "F" else h.FIO[min(4, int(k) + (1 if espelho and j % 4 == 0 else 0))]
+                px[(x + i + d, y + j)] = cor
+    for a, b in px:
         for i, j in ((1, 0), (-1, 0), (0, 1)):
             p = (a + i, b + j)
-            if p not in px:
-                o.putpixel(p, LINHA)
+            if p in px or not (0 <= p[0] < Q and 0 <= p[1] < Q) or b == y and j == 0:
+                continue
+            q = o.getpixel(p)
+            o.putpixel(p, LINHA if not q[3] else q if sum(q[:3]) < 120 else tuple(int(v * .62) for v in q[:3]) + (255,))
     for p, cor in px.items():
-        o.putpixel(p, cor + (255,))
+        if 0 <= p[0] < Q and 0 <= p[1] < Q:
+            o.putpixel(p, cor + (255,))
 
 
 def quadro(q, d, i, forca):
-    topo, x0, x1 = h.achar_cabeca(q)
-    q = encurtar(cores(q, topo), round((x0 + x1 + 1) / 2))
-    topo += len(FILEIRAS); s = forca * math.sin(i / 8 * 4 * math.pi - .8); v = -forca * 1.5 if d in (1, 2, 3) else 0
-    tras, frente = Image.new("RGBA", q.size, (0, 0, 0, 0)), Image.new("RGBA", q.size, (0, 0, 0, 0))
+    topo, x0, x1 = h.achar_cabeca(q); meio = round((x0 + x1 + 1) / 2)
+    o = encurtar(h.pentear(cores(q, topo), q, d), meio); topo += len(FILEIRAS)
+    s = forca * 1.5 * math.sin(i / 8 * 4 * math.pi - 1.1); v = -forca * 1.6
     if d == 0:
-        tranca(frente, x0 - .5, topo + 11, 14, s); tranca(frente, x1 + 2, topo + 11, 14, s)
+        cabelo(o, TRANCA, x0 - 2, topo + 12, s, -.6); cabelo(o, TRANCA, x1 - 2, topo + 12, s, .6, True)
     elif d == 1:
-        tranca(tras, x1 + 1, topo + 11, 11, s + v * .5); tranca(frente, x0 + 1, topo + 11, 14, s + v)
+        cabelo(o, TRANCA, x0 + 1, topo + 11, s + v, -.5); cabelo(o, MECHA, x0 + 3, topo + 8)
     elif d == 2:
-        tranca(frente, x0 + 3, topo + 11, 14, s + v * 1.3)
+        cabelo(o, TRANCA, x0 + 2, topo + 11, s + v * 1.4, -.8); cabelo(o, MECHA, x0 + 5, topo + 8)
     elif d == 3:
-        tranca(tras, x1 + 1, topo + 11, 10, s + v * .5); tranca(frente, x0 + 3, topo + 12, 14, s + v)
+        tras = Image.new("RGBA", o.size, (0, 0, 0, 0)); cabelo(tras, TRANCA_FINA, x1 - 4, topo + 11, s + v * .4); tras.alpha_composite(o); o = tras
+        cabelo(o, TRANCA, x0 + 2, topo + 12, s + v, -.4)
     else:
-        tranca(frente, x0 + 2, topo + 12, 14, s); tranca(frente, x1, topo + 12, 14, s)
-    o = Image.new("RGBA", q.size, (0, 0, 0, 0)); o.alpha_composite(tras); o.alpha_composite(q); o.alpha_composite(frente)
+        cabelo(o, TRANCA, x0 + 1, topo + 12, s, -.6); cabelo(o, TRANCA, x1 - 5, topo + 12, s, .6, True)
     return o
 
 

@@ -16,13 +16,17 @@ MonoBehaviour:
   speakerName: Porta
   portrait: {fileID: 0}
   firstMeeting:
-  - "Voc\xEA bate. Uma voz pergunta: \"J\xE1 escureceu?\""
-  - "Voc\xEA responde que n\xE3o. Ningu\xE9m diz mais nada."
+  - "Voc\xEA bate. \"J\xE1 vai!\", grita algu\xE9m. N\xE3o vem ningu\xE9m."
   nextMeetings:
-  - "Ningu\xE9m atende."
+  - Nada ainda.
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "\"Volte de manh\xE3\", diz uma voz, bem baixo. \"Por favor.\""
+    - "\"Dalva, n\xE3o abre\", diz algu\xE9m, baixinho."

@@ -108,7 +108,8 @@ def cena():
     fixos = [(x, y, {"casa": 3.6, "portao": 2.6, "canteiro": .8, "cerca": 2.0, "muro": 1.9}.get(n, .7)) for n, x, y in o if not n.startswith(("arvore", "arbusto", "flores", "pedra"))]
 
     def pode(x, y):
-        return dist_caminho((x, y)) > .22 and all(abs(x - a) > c + .2 or not -.5 < b - y + .4 < (6.8 if c > 3 else 1.1) for a, b, c in fixos)
+        return dist_caminho((x, y)) > .75 and all(abs(x - a) > c + .2 or not -.5 < b - y + .4 < (6.8 if c > 3 else 1.1) for a, b, c in fixos)
+    o = [q for q in o if not q[0].startswith("flores") or pode(q[1], q[2])]
     o += vegetacao.semear(230, COLUNAS, LINHAS, pode, 12)
     return {"linhas": tiles(), "objetos": sorted(o, key=lambda p: p[2])}
 

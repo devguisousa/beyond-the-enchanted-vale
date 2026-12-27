@@ -16,16 +16,25 @@ MonoBehaviour:
   speakerName: Marina
   portrait: {fileID: 21300000, guid: 9099693dc641c3356a321a0c8d95de76, type: 3}
   firstMeeting:
-  - "Voc\xEA \xE9 da casa velha, n\xE3o \xE9? Respire fundo. De novo. \xD3timo, est\xE1
-    viv{o|a}."
-  - "Marina, a m\xE9dica. Corte, febre e tosse eu resolvo. O resto, eu escuto."
-  - "Tenho dois em casa que n\xE3o param quietos. Dentro de casa, claro. Aqui fora
-    faz... frio."
+  - "Oi! Espera, deixa eu ver seu olho. T\xE1, t\xE1 tudo certo. Desculpa, \xE9 mania."
+  - "Eu sou a Marina, a m\xE9dica. Fico na casa do telhado verde. Se cortar, se cair,
+    se der febre, me chama."
+  - "Eu tenho dois, a Clara e o Miguel. Eles iam adorar conhecer sua irm\xE3. Um
+    dia a gente combina, l\xE1 em casa."
   nextMeetings:
-  - "Dormir bem, comer bem, voltar cedo. \xC9 a receita mais barata que eu tenho."
+  - "Dormiu bem? T\xE1 com cara de quem n\xE3o dormiu."
+  friendLines:
+  - "Oi, {nome}! Deixa eu ver essa m\xE3o. T\xE1, sarou bem."
+  - "A Clara fez um desenho pra Lina. Eu esqueci em casa, l\xF3gico."
+  closeLines:
+  - "Ei, que bom te ver. Eu precisava de algu\xE9m que n\xE3o t\xE1 doente."
+  - "\xC0s vezes eu queria pegar os dois e ir embora, sabia? A\xED passa."
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 17
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "Se for febre, eu atendo. Se for curiosidade, s\xF3 amanh\xE3."
+    - "\xC9 urgente? Se n\xE3o for, amanh\xE3 eu te vejo, t\xE1?"

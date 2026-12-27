@@ -16,12 +16,17 @@ MonoBehaviour:
   speakerName: Carpintaria
   portrait: {fileID: 0}
   firstMeeting:
-  - "A oficina fica aberta ao lado. O Thorne n\xE3o deve estar longe."
+  - "A oficina \xE9 aberta, ali do lado. O Thorne n\xE3o deve estar longe."
   nextMeetings:
-  - A oficina fica aberta ao lado.
+  - "A oficina \xE9 ali do lado."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "\"Volte de manh\xE3\", diz uma voz, bem baixo. \"Por favor.\""
+    - "Trancada. At\xE9 a oficina ele fechou com t\xE1bua."

@@ -16,12 +16,21 @@ MonoBehaviour:
   speakerName: Morgana
   portrait: {fileID: 21300000, guid: 13a37299b76b110f384531fa3de015ad, type: 3}
   firstMeeting:
-  - "...Voc\xEA est\xE1 parad{o|a} no meio do meu caminho."
-  - "Ent\xE3o foi voc\xEA quem ficou com a casa velha. Achei que ela fosse cair antes
-    de algu\xE9m aparecer."
-  - "Morgana. N\xE3o precisa decorar. Por aqui, a maioria prefere esquecer."
-  - "Um conselho, de gra\xE7a: conserte o telhado antes da pr\xF3xima chuva."
-  - E as pessoas daqui sorriem bastante. Repare em quando elas param.
+  - "...Voc\xEA t\xE1 parad{o|a} bem no meio do caminho."
+  - "Ah. \xC9 voc\xEA que ficou com a casa velha. Achei que iam deixar cair."
+  - "Morgana. Moro pra l\xE1. E n\xE3o, n\xE3o precisa ir visitar."
+  - "Olha o telhado antes de chover, s\xE9rio. Da \xFAltima vez entrou \xE1gua at\xE9
+    na chamin\xE9."
   nextMeetings:
-  - "De novo? Eu disse o telhado. \xC9 aquela coisa em cima da casa, com os buracos."
-  timed: []
+  - "O telhado. Voc\xEA olhou o telhado?"
+  friendLines: []
+  closeLines: []
+  isPerson: 1
+  startingRelation: 0
+  relationLimit: 1
+  timed:
+  - fromHour: 17
+    toHour: 6
+    beforeMeeting: 0
+    lines:
+    - "T\xE1 tarde pra ficar andando por aqui. ...N\xE3o que eu me importe."

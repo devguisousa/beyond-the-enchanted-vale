@@ -2,6 +2,7 @@ using System.Linq;
 using EnchantedVale.Farming;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Relations;
 using EnchantedVale.World;
 using UnityEngine;
 
@@ -36,9 +37,11 @@ namespace EnchantedVale.Saving
                 day = time.Clock.Day,
                 heroPosition = player.transform.position,
                 selectedSlot = player.Inventory.SelectedIndex,
+                coins = player.Inventory.Wallet.Coins,
                 inventory = Enumerable.Range(0, bag.Capacity).Select(i => bag[i].IsEmpty ? default : new SaveData.Slot { item = bag[i].Item.Id, count = bag[i].Count }).ToArray(),
                 garden = garden.Plots.Select(p => new SaveData.Plot { crop = p.State.Crop != null ? p.State.Crop.Id : null, grownDays = p.State.GrownDays, watered = p.State.Watered }).ToArray(),
-                story = player.Story.ToArray()
+                story = player.Story.ToArray(),
+                relations = player.Relations.ToArray()
             };
         }
 
@@ -49,9 +52,13 @@ namespace EnchantedVale.Saving
             // item que não existe mais no jogo vira espaço vazio, em vez de impedir o carregamento
             player.Inventory.Items.Load(data.inventory.Select(s => new ItemStack(catalog.Item(s.item), s.count)).ToArray());
             player.Inventory.Select(data.selectedSlot);
+            player.Inventory.Wallet.Load(data.coins);
             for (int i = 0; i < garden.Plots.Count && i < data.garden.Length; i++)
                 garden.Plots[i].Load(catalog.Crop(data.garden[i].crop), data.garden[i].grownDays, data.garden[i].watered);
             player.Story.Load(data.story);
+            player.Relations.Load(data.relations);
+            // jogos salvos antes das relações: quem já conversou vira conhecido
+            foreach (var id in data.story.Where(s => s.EndsWith("FirstMeeting"))) player.Relations.Ensure(id, RelationLevel.Acquaintance);
         }
     }
 }

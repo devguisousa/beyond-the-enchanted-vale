@@ -1,4 +1,6 @@
 using System;
+using EnchantedVale.Items;
+using EnchantedVale.Relations;
 using UnityEngine;
 
 namespace EnchantedVale.Saving
@@ -10,7 +12,7 @@ namespace EnchantedVale.Saving
     [Serializable]
     public sealed class SaveData
     {
-        public const int CurrentVersion = 1;
+        public const int CurrentVersion = 3;
 
         [Serializable] public struct Slot { public string item; public int count; }
         [Serializable] public struct Plot { public string crop; public int grownDays; public bool watered; }
@@ -22,8 +24,11 @@ namespace EnchantedVale.Saving
         public int day;
         public Vector2 heroPosition;
         public int selectedSlot;
+        /// <summary>Jogos salvos antes da loja começam com o valor inicial.</summary>
+        public int coins = Wallet.StartingCoins;
         public Slot[] inventory = Array.Empty<Slot>();
         public Plot[] garden = Array.Empty<Plot>();
         public string[] story = Array.Empty<string>();
+        public RelationRecord[] relations = Array.Empty<RelationRecord>();
     }
 }

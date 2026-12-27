@@ -16,12 +16,18 @@ MonoBehaviour:
   speakerName: Cabana
   portrait: {fileID: 0}
   firstMeeting:
-  - "Cheira a hortel\xE3 e a terra molhada. Um bilhete diz: \"Fui colher. Orvell.\""
+  - "Um cheiro forte de hortel\xE3. O bilhete diz: \"Fui colher. Orvell.\""
   nextMeetings:
-  - O bilhete continua na porta.
+  - "Ele ainda n\xE3o voltou."
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "Ningu\xE9m responde, mas h\xE1 uma respira\xE7\xE3o do outro lado da madeira."
+    - "Voc\xEA bate. Ningu\xE9m responde, mas tem algu\xE9m ali. D\xE1 para ouvir
+      a respira\xE7\xE3o."

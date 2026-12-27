@@ -6,6 +6,7 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
+import objetos_vila  # noqa: E402
 import vila as v  # noqa: E402
 from vila import CASA, LINHA, MAD, PEDRA, PEDRAS, TELHADOS, b, c, chamine, entrada, fileira, janela, limpar, paredes, pedra, madeira, pintar, predio, reboco, tabuleta, tela, telhado, tom, viga  # noqa: E402
 
@@ -36,7 +37,7 @@ def empena(larg, alt_parede, oitao, cor, parede, sem, quebra=None):
     Devolve a imagem e a altura da base.
     """
     aba = 11; w = larg + 2 * aba; base = oitao + alt_parede; im = tela(w, base + 10); meio = w / 2
-    q = paredes(parede, larg, base, sem); telhas = telhado(w, w, oitao + 14, TELHADOS[cor], sem)
+    q = paredes(parede, larg, base, sem); telhas = telhado(w + 24, w + 24, oitao + 34, TELHADOS[cor], sem).crop((12, 9, 12 + w, oitao + 34))
 
     def metade(y):                                                  # meia largura do telhado em cada altura
         f = y / (oitao + 8)
@@ -55,7 +56,7 @@ def empena(larg, alt_parede, oitao, cor, parede, sem, quebra=None):
                 if borda or 14 <= d < 16:
                     im.putpixel((x, y), LINHA)
                 elif faixa:
-                    p = telhas.getpixel((x, min(telhas.height - 1, y + 9))); im.putpixel((x, y), p if p[3] else LINHA)
+                    p = telhas.getpixel((x, y)); im.putpixel((x, y), p if p[3] else LINHA)
                 elif 16 <= d < 20:
                     im.putpixel((x, y), MAD[4 if d < 17 else 3 if d < 19 else 1])
                 elif aba <= x < aba + larg:
@@ -233,12 +234,12 @@ def moinho():
 
 
 def pas():
-    """Seis quadros das pás, em um giro de 90 graus. 144x144 cada."""
-    o = tela(144 * 6, 144)
-    for k in range(6):
+    """Doze quadros das pás, em um giro de 90 graus. 144x144 cada."""
+    o = tela(144 * 12, 144)
+    for k in range(12):
         im = tela(144, 144); px = {}
         for a in range(4):
-            t = math.radians(a * 90 + k * 15); dx, dy = math.cos(t), math.sin(t); nx, ny = -dy, dx
+            t = math.radians(a * 90 + k * 7.5); dx, dy = math.cos(t), math.sin(t); nx, ny = -dy, dx
             for i in range(0, 260):
                 s = i / 4
                 for j in range(-6, 60):
@@ -280,131 +281,26 @@ def carpintaria():
 
 
 # ------------------------------------------------------------------ objetos
-def toras():
-    im = tela(64, 40)
-    for y, xs in ((26, (0, 16, 32, 48)), (13, (8, 24, 40)), (0, (16, 32))):
-        for x in xs:
-            for j in range(14):
-                for i in range(16):
-                    d = math.hypot(i - 7.5, j - 6.5)
-                    if d < 7.6:
-                        im.putpixel((x + i, y + j), LINHA if d > 6.4 else MAD[1] if d > 5.2 else PALHA[3] if int(d) % 2 else PALHA[2])
-            b.ponto(im, x + 7, y + 6, MAD[2])
-    return im
-
-
-def feno():
-    im = tela(44, 36); r = random.Random(81)
-    for y in range(36):
-        for x in range(44):
-            d = ((x - 21.5) / 21.5) ** 2 + ((y - 20) / 17) ** 2 if y < 20 else ((x - 21.5) / 21.5) ** 2 + max(0, (y - 32) / 4) ** 2
-            if d < 1:
-                im.putpixel((x, y), PALHA[max(1, min(4, 3 + (x < 16) - (y > 26) - (x > 34) + r.choice((-1, 0, 0, 0))))])
-    for _ in range(46):
-        x, y = r.randrange(4, 38), r.randrange(6, 32)
-        for i in range(r.randrange(3, 7)):
-            if im.getpixel((min(43, x + i // 2), min(35, y + i)))[3]:
-                im.putpixel((min(43, x + i // 2), min(35, y + i)), PALHA[r.choice((1, 2, 4))])
-    return b.contornar(im, LINHA)
-
-
-def carroca():
-    im = tela(76, 46); b.ret(im, 2, 12, 56, 18, LINHA); im.paste(tom(madeira(54, 16, 82), 1.05), (3, 13)); f = feno().crop((2, 0, 42, 16)); im.alpha_composite(f, (10, 0))
-    im.paste(tom(viga(54, True), 1.1).crop((0, 0, 54, 4)), (3, 13)); b.ret(im, 57, 23, 19, 5, LINHA); b.ret(im, 57, 24, 18, 3, MAD[4])
-    for y in range(25):
-        for x in range(25):
-            d = math.hypot(x - 12, y - 12)
-            if d < 12.4:
-                raio = min(abs(x - 12), abs(y - 12), abs(abs(x - 12) - abs(y - 12))) < 1.2
-                if d > 8 or raio or d < 3:
-                    im.putpixel((16 + x, 20 + y), LINHA if d > 11.3 or 8 < d < 8.9 else MAD[4] if x + y < 22 else MAD[3])
-    return im
-
-
-def varal():
-    im = tela(96, 58)
-    for x in (2, 88):
-        b.ret(im, x - 1, 2, 8, 56, LINHA); im.paste(viga(54), (x, 3))
-    for x in range(8, 88):
-        b.ponto(im, x, round(8 + 4 * math.sin((x - 8) / 80 * math.pi)), c("#d9cba9"))
-    for x, w, h, k in ((12, 22, 30, ("#efe3c2", "#d9cba9", "#a8967a")), (37, 14, 20, ("#4f8296", "#33586c", "#24405a")), (54, 10, 15, ("#d98a8a", "#b0604a", "#8a4338")), (67, 18, 26, ("#efe3c2", "#d9cba9", "#a8967a"))):
-        y = 10; b.ret(im, x - 1, y, w + 2, h + 1, LINHA); b.ret(im, x, y, w, h, c(k[1]))
-        for i in range(w):
-            q = (i * 5 // 3) % 7; b.ret(im, x + i, y, 1, h, c(k[0] if q < 2 else k[2] if q == 5 else k[1]))
-        b.ret(im, x, y + h - 2, w, 2, c(k[2]))
-        if w == 10:                                                 # vestidinho: cintura fina
-            for j in range(4, 8):
-                for i in (0, 1, 8, 9):
-                    im.putpixel((x + i, y + j), LINHA if i in (1, 8) else (0, 0, 0, 0))
-                im.putpixel((x - 1, y + j), (0, 0, 0, 0)); im.putpixel((x + 10, y + j), (0, 0, 0, 0))
-        b.ret(im, x + 2, y - 2, 2, 4, MAD[5]); b.ret(im, x + w - 4, y - 2, 2, 4, MAD[5])
-    return im
-
-
-def balanco():
-    im = tela(60, 72)
-    for x in (3, 51):
-        b.ret(im, x - 1, 4, 8, 68, LINHA); im.paste(viga(66), (x, 5))
-    b.ret(im, 0, 2, 60, 8, LINHA); im.paste(viga(58, True), (1, 3))
-    for x in (21, 37):
-        b.ret(im, x, 9, 2, 42, c("#a8967a")); b.ret(im, x, 9, 1, 42, c("#d9cba9"))
-    b.ret(im, 17, 50, 26, 6, LINHA); im.paste(tom(viga(24, True), 1.1).crop((0, 0, 24, 4)), (18, 51))
-    return im
-
-
-def quadro():
-    im = tela(60, 62)
-    for x in (4, 50):
-        b.ret(im, x - 1, 12, 8, 50, LINHA); im.paste(viga(48), (x, 13))
-    b.ret(im, 1, 14, 58, 32, LINHA); im.paste(tom(madeira(56, 30, 83), 1.08, .7), (2, 15)); t = telhado(60, 50, 14, TELHADOS["terracota"], 84); im.alpha_composite(t, (0, 0)); b.ret(im, 1, 13, 58, 2, LINHA)
-    for x, y, w, h in ((6, 18, 14, 17), (23, 20, 12, 13), (39, 18, 14, 20)):
-        b.ret(im, x - 1, y - 1, w + 2, h + 2, LINHA); b.ret(im, x, y, w, h, c("#d9cba9")); b.ret(im, x, y + h - 2, w, 2, c("#a8967a")); b.ret(im, x + w // 2 - 1, y, 2, 2, c("#b8482f"))
-        for j in range(4, h - 3, 3):
-            b.ret(im, x + 2, y + j, w - 4 - (j * 5) % 4, 1, c("#7d6a68"))
-    return im
-
-
-def espantalho():
-    im = tela(48, 64); b.ret(im, 21, 22, 6, 42, LINHA); b.ret(im, 22, 22, 4, 41, MAD[3]); b.ret(im, 3, 27, 42, 6, LINHA); b.ret(im, 4, 28, 40, 4, MAD[4])
-    b.ret(im, 11, 24, 26, 22, LINHA); v.b.ret(im, 12, 25, 24, 20, c("#8a4338"))
-    for i in range(24):
-        q = (i * 5) % 7; b.ret(im, 12 + i, 25, 1, 20 - (i * 3 % 4), c("#b0604a" if q < 2 else "#5e2f33" if q == 4 else "#8a4338"))
-    for x in (4, 7, 38, 41, 14, 20, 28, 33):
-        b.ret(im, x, 30 if x < 10 or x > 36 else 43, 2, 6, PALHA[3 + x % 2])
-    for y in range(8, 24):
-        for x in range(15, 33):
-            d = math.hypot((x - 23.5) / 8, (y - 15.5) / 8)
-            if d < 1.05:
-                im.putpixel((x, y), LINHA if d > .92 else PALHA[4 if x < 21 else 3 if x < 28 else 2])
-    b.ret(im, 19, 14, 2, 3, LINHA); b.ret(im, 26, 14, 2, 3, LINHA)
-    for x, y in ((18, 18), (19, 19), (20, 20), (21, 20), (22, 20), (23, 20), (24, 20), (25, 20), (26, 20), (27, 19), (28, 18)):
-        b.ponto(im, x, y, c("#b8482f"))
-    b.ret(im, 11, 8, 26, 4, LINHA); b.ret(im, 12, 9, 24, 2, PALHA[2]); b.ret(im, 16, 1, 16, 8, LINHA); b.ret(im, 17, 2, 14, 7, PALHA[3]); b.ret(im, 17, 2, 5, 7, PALHA[4]); b.ret(im, 17, 7, 14, 2, c("#33586c"))
-    return im
-
-
-def plantio(planta, sem):
-    """Três leiras cheias de plantas maduras. 128x66."""
-    im = tela(128, 72); solo = Image.open(f"{m.SAIDA}/horta/canteiro_molhado.png").convert("RGBA"); pl = Image.open(f"{m.SAIDA}/horta/{planta}.png").convert("RGBA"); q = pl.width // 4; r = random.Random(sem)
-    for j in range(3):
-        for i in range(4):
-            im.alpha_composite(solo, (i * 32, 8 + j * 21))
-        for i in range(8):
-            k = 3 if r.random() < .75 else 2; im.alpha_composite(pl.crop((k * q, 0, k * q + q, pl.height)), (i * 16, max(0, 8 + j * 21 + solo.height // 2 + 2 - pl.height)))
-    return im
+NUVEM = (  # fumaça desenhada em bolos desiguais: 0 claro a 2 escuro
+    (".00.", "0011", "0112", ".12."),
+    ("..00..", ".00010", "000112", "001122", ".1122.", "..2..."),
+    ("...000..", ".0000010", "00000112", "00001112", "00111122", ".0111222", "..1222..", "...22..."),
+    ("....00....", "..000000..", ".0000001100", "00000011112", "0000111122", ".001112222", "..1112222.", "....222..."),
+)
 
 
 def fumaca():
-    """Oito quadros de fumaça de chaminé, em bolas de borda dura. 32x56 cada."""
-    o = tela(32 * 8, 56); cores = [(226, 222, 214), (198, 196, 196), (168, 168, 176)]
-    for k in range(8):
+    """Dezesseis quadros de fumaça que sobe, cresce e se desfaz. 32x56 cada."""
+    o = tela(32 * 16, 56); cores = [(236, 232, 224), (206, 204, 204), (172, 172, 182)]
+    for k in range(16):
         im = tela(32, 56)
         for p in range(4):
-            f = ((k / 8) + p / 4) % 1; y = 52 - f * 46; x = 12 + 5 * math.sin(f * 4 + 1) + f * 8; raio = 2.2 + f * 4.4; alfa = int(200 * (1 - f) ** .8)
-            for j in range(-8, 9):
-                for i in range(-8, 9):
-                    if i * i + j * j < raio * raio and 0 <= x + i < 32 and 0 <= y + j < 56:
-                        im.putpixel((int(x + i), int(y + j)), cores[0 if i + j < -raio * .4 else 1 if i + j < raio * .7 else 2] + (alfa,))
+            f = ((k / 16) + p) / 4; m_ = NUVEM[p]; y = 48 - f * 48; x = 12 + 3.2 * math.sin(f * 5 + 1) + f * 6 - len(m_[0]) / 2; alfa = int(225 * (1 - f) ** .7)
+            for j, l in enumerate(m_):
+                for i, q in enumerate(l):
+                    xx, yy = int(x + i), int(y + j)
+                    if q != "." and 0 <= xx < 32 and 0 <= yy < 56 and not (f > .72 and (i * 3 + j * 5 + p) % 4 == 0):
+                        im.putpixel((xx, yy), cores[int(q)] + (alfa,))
         o.paste(im, (k * 32, 0))
     return o
 
@@ -430,8 +326,9 @@ def galinhas():
 
 
 PREDIOS = {**v.PREDIOS, "estalagem": estalagem, "sobrado": sobrado, "casa_pedra": casa_pedra, "chale": chale, "chale2": chale2, "chale_alto": chale_alto, "casa_l": casa_l, "cabana": cabana, "celeiro": celeiro, "moinho": moinho, "carpintaria": carpintaria}
-OBJETOS = {**v.OBJETOS, "toras": toras, "feno": feno, "carroca": carroca, "varal": varal, "balanco": balanco, "quadro": quadro, "espantalho": espantalho,
-           "plantio1": lambda: plantio("planta_cenoura", 1), "plantio2": lambda: plantio("planta_couve", 2)}
+OBJETOS = v.OBJETOS
+OBJETOS.update(objetos_vila.OBJETOS)                               # versões à mão livre, no lugar das retas
+OBJETOS.update({n: (lambda g=g: g(0)) for n, (g, _) in objetos_vila.VIVOS.items()})
 ANIMADOS = {"pas": (pas, 144), "fumaca": (fumaca, 32), "galinhas": (galinhas, 16)}
 # largura da parede, porta e janela (distância ao centro; sem porta = None) e boca da chaminé (centro, altura acima da base da imagem)
 DADOS = {"biblioteca": (214, 0, -71, None), "loja": (182, 3, -55, None), "ferraria": (188, 4, -56, (55, 199)), "clinica": (186, 1, -57, (-63, 197)), "moradia1": (168, -26, 50, (45, 189)), "moradia2": (164, 28, -50, (-58, 191)),
@@ -447,6 +344,9 @@ def exportar(pasta):
             for k in range(im.width // w):
                 im.crop((k * w, l * alt, k * w + w, l * alt + alt)).save(f"{pasta}/{n}{'_' + str(l) if n == 'galinhas' else ''}_{k}.png")
         im.save(f"{m.SAIDA}/vila/{n}.png")
+    for n, (g, qtd) in objetos_vila.VIVOS.items():
+        for k in range(qtd):
+            g(k).save(f"{pasta}/{n}_{k}.png")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,121 @@
+using System.Collections.Generic;
+using System.Linq;
+using EnchantedVale.Characters;
+using EnchantedVale.Items;
+using EnchantedVale.NPCs;
+using EnchantedVale.Player;
+using EnchantedVale.Relations;
+using EnchantedVale.World;
+using UnityEditor;
+using UnityEngine;
+
+namespace EnchantedVale.EditorTools
+{
+    /// <summary>Personalidade de cada um: como cumprimenta, no que pensa e como reage a um empurrão.</summary>
+    public static partial class ValleyRoadBuilder
+    {
+        // ao ver você como desconhecido, conhecido, amigo e próximo; à noite; ao ser empurrado; e no que pensa enquanto trabalha
+        static readonly Dictionary<string, (string[] greet, string late, string bump, string[] thoughts)> Moods = new()
+        {
+            ["Hazel"] = (new[] { "pergunta", "nota", "nota", "coracao" }, "exclama", "gota", new[] { "nota", "reticencias" }),
+            ["Rosa"] = (new[] { "nota", "nota", "brilho", "coracao" }, "exclama", "gota", new[] { "nota", "gota" }),
+            ["Otavio"] = (new[] { "reticencias", "nota", "nota", "brilho" }, "gota", "raiva", new[] { "reticencias", "sono", "pergunta" }),
+            ["Teresa"] = (new[] { "pergunta", "nota", "brilho", "coracao" }, "exclama", "gota", new[] { "nota", "pergunta" }),
+            ["Ysla"] = (new[] { "nota", "nota", "brilho", "coracao" }, "gota", "gota", new[] { "gota", "nota" }),
+            ["Naevra"] = (new[] { "pergunta", "reticencias", "nota", "coracao" }, "reticencias", "reticencias", new[] { "reticencias", "folha" }),
+            ["Clara"] = (new[] { "exclama", "nota", "brilho", "coracao" }, "gota", "exclama", new[] { "folha", "brilho" }),
+            ["Miguel"] = (new[] { "exclama", "nota", "brilho", "coracao" }, "gota", "raiva", new[] { "nota", "brilho" }),
+            ["Wren"] = (new[] { "reticencias", "nota", "nota", "coracao" }, "gota", "reticencias", new[] { "pergunta", "brilho" }),
+            ["Tomas"] = (new[] { "gota", "reticencias", "nota", "coracao" }, "exclama", "gota", new[] { "nota", "reticencias" }),
+            ["Jonas"] = (new[] { "nota", "nota", "brilho", "coracao" }, "sono", "gota", new[] { "nota", "brilho" }),
+            ["Garrick"] = (new[] { "pergunta", "exclama", "nota", "brilho" }, "sono", "raiva", new[] { "martelo", "gota" }),
+            ["Cecilia"] = (new[] { "nota", "nota", "brilho", "coracao" }, "gota", "gota", new[] { "nota", "brilho" }),
+            ["Dalva"] = (new[] { "exclama", "nota", "coracao", "coracao" }, "exclama", "gota", new[] { "nota", "reticencias" }),
+            ["Thorne"] = (new[] { "reticencias", "martelo", "nota", "brilho" }, "sono", "raiva", new[] { "martelo", "gota", "nota" }),
+            ["Bento"] = (new[] { "exclama", "folha", "nota", "coracao" }, "gota", "exclama", new[] { "folha", "nota" }),
+            ["Eleanor"] = (new[] { "exclama", "gota", "nota", "brilho" }, "sono", "exclama", new[] { "pergunta", "reticencias" }),
+            ["Ambrose"] = (new[] { "raiva", "reticencias", "reticencias", "nota" }, "reticencias", "raiva", new[] { "reticencias", "raiva" }),
+            ["Marina"] = (new[] { "pergunta", "nota", "nota", "coracao" }, "sono", "pergunta", new[] { "coracao", "pergunta" }),
+            ["Orvell"] = (new[] { "reticencias", "folha", "folha", "coracao" }, "gota", "gota", new[] { "folha" }),
+            ["Davi"] = (new[] { "exclama", "nota", "brilho", "brilho" }, "gota", "gota", new[] { "pergunta", "brilho" }),
+            ["Vessa"] = (new[] { "brilho", "nota", "nota", "coracao" }, "pergunta", "pergunta", new[] { "coracao", "nota" }),
+            ["Maelis"] = (new[] { "nota", "coracao", "coracao", "coracao" }, "exclama", "coracao", new[] { "coracao", "nota" }),
+            ["Edith"] = (new[] { "exclama", "pergunta", "nota", "coracao" }, "exclama", "exclama", new[] { "pergunta", "reticencias" }),
+            ["Sebastiao"] = (new[] { "pergunta", "nota", "nota", "coracao" }, "sono", "gota", new[] { "sono" }),
+            ["Rowan"] = (new[] { "raiva", "reticencias", "nota", "brilho" }, "gota", "raiva", new[] { "reticencias", "raiva" }),
+            ["Livia"] = (new[] { "nota", "nota", "brilho", "coracao" }, "gota", "gota", new[] { "nota" }),
+            ["Nyra"] = (new[] { "exclama", "pergunta", "brilho", "coracao" }, "gota", "exclama", new[] { "brilho", "pergunta" }),
+            ["Caio"] = (new[] { "nota", "nota", "brilho", "brilho" }, "exclama", "nota", new[] { "nota", "brilho" }),
+            ["Lina"] = (new[] { "coracao", "coracao", "coracao", "coracao" }, "sono", "raiva", new string[0]),
+            ["Morgana"] = (new[] { "raiva", "reticencias", "nota", "coracao" }, "reticencias", "raiva", new string[0]),
+        };
+
+        // o que cada um adora, o que gosta e o que não gosta de ganhar
+        static readonly Dictionary<string, (string loved, string[] liked, string disliked)> Tastes = new()
+        {
+            ["Garrick"] = ("tomato", new[] { "carrot" }, "kale"), ["Cecilia"] = ("pumpkin", new[] { "kale" }, "tomato"), ["Dalva"] = ("kale", new[] { "carrot" }, "pumpkin"),
+            ["Thorne"] = ("carrot", new[] { "tomato" }, "kale"), ["Bento"] = ("tomato", new[] { "carrot" }, "pumpkin"), ["Eleanor"] = ("tomato", new[] { "pumpkin" }, "kale"),
+            ["Ambrose"] = ("pumpkin", new[] { "kale" }, "tomato"), ["Marina"] = ("carrot", new[] { "kale", "tomato" }, "pumpkin"), ["Orvell"] = ("kale", new[] { "carrot" }, "tomato"),
+            ["Davi"] = ("carrot", new[] { "tomato" }, "pumpkin"), ["Vessa"] = ("pumpkin", new[] { "tomato" }, "kale"), ["Maelis"] = ("pumpkin", new[] { "carrot" }, "tomato"),
+            ["Edith"] = ("carrot", new[] { "kale" }, "pumpkin"), ["Sebastiao"] = ("kale", new[] { "pumpkin" }, "carrot"), ["Rowan"] = ("tomato", new[] { "carrot" }, "kale"),
+            ["Livia"] = ("pumpkin", new[] { "carrot" }, "tomato"), ["Nyra"] = ("carrot", new[] { "tomato" }, "pumpkin"), ["Caio"] = ("tomato", new[] { "pumpkin" }, "kale"),
+            ["Hazel"] = ("kale", new[] { "carrot" }, "tomato"), ["Rosa"] = ("tomato", new[] { "kale" }, "pumpkin"), ["Otavio"] = ("carrot", new[] { "tomato" }, "pumpkin"),
+            ["Teresa"] = ("pumpkin", new[] { "carrot" }, "tomato"), ["Ysla"] = ("carrot", new[] { "pumpkin" }, "kale"), ["Naevra"] = ("kale", new[] { "carrot" }, "pumpkin"),
+            ["Clara"] = ("pumpkin", new[] { "carrot" }, "kale"), ["Miguel"] = ("carrot", new[] { "tomato" }, "kale"), ["Wren"] = ("tomato", new[] { "carrot" }, "pumpkin"),
+            ["Tomas"] = ("carrot", new[] { "kale" }, "pumpkin"), ["Jonas"] = ("pumpkin", new[] { "carrot" }, "kale"), ["Lina"] = ("tomato", new[] { "carrot" }, "kale"), ["Morgana"] = ("pumpkin", new[] { "kale" }, "tomato"),
+        };
+
+        static void AddGifts(NpcController npc, string name)
+        {
+            var taste = Tastes[name];
+            var text = texts[name.ToLowerInvariant()];
+            var data = new SerializedObject(npc.gameObject.AddComponent<GiftReceiver>());
+            Object ItemWith(string id) => AllItems().First(i => ((ItemData)i).Id == id);
+            SetArray(data.FindProperty("loved"), ItemWith(taste.loved));
+            SetArray(data.FindProperty("liked"), taste.liked.Select(ItemWith).ToArray());
+            SetArray(data.FindProperty("disliked"), ItemWith(taste.disliked));
+            data.FindProperty("thanks").objectReferenceValue = ItemWith(taste.liked[0] + "_seeds");
+            SetLines(data.FindProperty("lovedLines"), text.Loved.ToArray());
+            SetLines(data.FindProperty("likedLines"), text.Liked.ToArray());
+            SetLines(data.FindProperty("dislikedLines"), text.Disliked.ToArray());
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Todas as pessoas da cena, para a página de relações.</summary>
+        static void ListPeople()
+        {
+            var people = Object.FindObjectsByType<NpcController>(FindObjectsSortMode.None).Select(n => n.Talker.Dialogue).OrderBy(d => d.SpeakerName).ToArray<Object>();
+            var data = new SerializedObject(Object.FindFirstObjectByType<EnchantedVale.UI.Hud>());
+            SetArray(data.FindProperty("people"), people);
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static Sprite Emote(string name) => ArtImporter.ImportSingle($"{Root}/Art/UI/Emotes/{name}.png", 0.25f, 0f);
+
+        static void AddExpression(NpcController npc, string name, PlayerController hero, GameTime time)
+        {
+            AddGifts(npc, name);
+            SetReferences(npc.gameObject.AddComponent<Companionship>(), ("player", hero), ("time", time));
+            var mood = Moods[name];
+            var bubble = NewSprite("Emotion", Emote(mood.greet[0]), 12);
+            bubble.sharedMaterial = unlit;
+            bubble.transform.SetParent(npc.transform, false);
+            bubble.transform.localPosition = new Vector3(15f, name is "Lina" or "Clara" or "Miguel" or "Wren" or "Tomas" ? 42f : name is "Rowan" or "Livia" or "Nyra" or "Caio" ? 45f : 52f) / Ppu;
+
+            var expression = npc.gameObject.AddComponent<NpcExpression>();
+            SetReferences(expression, ("view", npc.GetComponent<CharacterView>()), ("player", hero), ("time", time), ("bubble", bubble),
+                ("lateGreeting", Emote(mood.late)), ("bumped", Emote(mood.bump)), ("gotCloser", Emote("coracao")));
+            var data = new SerializedObject(expression);
+            SetArray(data.FindProperty("greetings"), mood.greet.Select(Emote).ToArray<Object>());
+            SetArray(data.FindProperty("thoughts"), mood.thoughts.Select(Emote).ToArray<Object>());
+            string sheet = $"{Root}/Art/Characters/{name}/{name.ToLowerInvariant()}_gestos.png";
+            if (System.IO.File.Exists(sheet))
+            {
+                var frames = CharacterSheet(sheet);
+                SetArray(data.FindProperty("work"), frames.Take(16).ToArray<Object>());
+                SetArray(data.FindProperty("reactions"), frames.Skip(16).ToArray<Object>());
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+    }
+}

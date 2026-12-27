@@ -16,12 +16,18 @@ MonoBehaviour:
   speakerName: "Balan\xE7o"
   portrait: {fileID: 0}
   firstMeeting:
-  - "As cordas s\xE3o novas. O assento n\xE3o tem nenhuma marca de uso."
+  - "Trocaram a corda faz pouco tempo. Mas o mato embaixo est\xE1 alto, ningu\xE9m
+    pisa aqui."
   nextMeetings:
-  - "O balan\xE7o se mexe um pouco, com o vento."
+  - Range um pouquinho.
+  friendLines: []
+  closeLines: []
+  isPerson: 0
+  startingRelation: 0
+  relationLimit: 3
   timed:
   - fromHour: 20
     toHour: 6
     beforeMeeting: 1
     lines:
-    - "O balan\xE7o se mexe. N\xE3o h\xE1 vento."
+    - "Est\xE1 balan\xE7ando. N\xE3o tem vento nenhum."

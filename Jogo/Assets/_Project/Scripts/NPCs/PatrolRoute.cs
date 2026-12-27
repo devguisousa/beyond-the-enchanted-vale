@@ -20,12 +20,16 @@ namespace EnchantedVale.NPCs
         readonly float speed;
         int next;
         float waiting;
+        int arrivedAt = -1;
 
         public PatrolRoute(IReadOnlyList<PatrolStop> stops, float speed)
         {
             this.stops = stops;
             this.speed = speed;
         }
+
+        /// <summary>Ponto em que está parado, ou -1 se está andando.</summary>
+        public int WaitingAt => waiting > 0f ? arrivedAt : -1;
 
         public Vector2 NextVelocity(Vector2 position, float deltaTime)
         {
@@ -41,11 +45,14 @@ namespace EnchantedVale.NPCs
             if (distance <= ArriveDistance)
             {
                 waiting = stops[next].wait;
+                arrivedAt = next;
                 next = (next + 1) % stops.Count;
                 return Vector2.zero;
             }
             // no último passo, vai só até o ponto, sem passar dele
-            return offset / distance * Mathf.Min(speed, distance / deltaTime);
+            // antes de uma pausa, desacelera em vez de travar
+            float pace = stops[next].wait > 0f ? speed * Mathf.Clamp(distance / 0.25f, 0.35f, 1f) : speed;
+            return offset / distance * Mathf.Min(pace, distance / deltaTime);
         }
     }
 }
