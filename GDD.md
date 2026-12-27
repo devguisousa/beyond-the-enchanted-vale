@@ -115,6 +115,9 @@ Só personagens adultos elegíveis podem ter romance.
 - Visual da protagonista: cabelo ruivo comprido, casaco vinho e cachecol verde-azulado.
 - Falas da Lina e textos da foto do pai e dos desenhos.
 - Interior da casa na mesma cena do vale, em uma área separada. Regiões grandes continuam previstas em cenas próprias.
+- Vilarejo: disposição, seis construções (biblioteca, loja, ferraria, clínica e duas moradias), visual e falas de Garrick, Cecília e Dalva, textos das portas, do poço e da placa.
+- Pistas discretas no vilarejo alegre: portas bem trancadas, nomes raspados no poço, nome do lugar coberto na placa.
+- Vilarejo na mesma cena do vale, em uma área separada.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -144,6 +147,7 @@ Só personagens adultos elegíveis podem ter romance.
 - NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
 - Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
 - Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
+- Vilarejo depois do portão, com praça, seis construções por fora e três moradores que conversam.
 - Placas e objetos que podem ser lidos.
 - Árvores e casa ficam transparentes quando o herói passa atrás.
 
