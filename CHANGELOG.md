@@ -4,6 +4,9 @@
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.
+- Vilarejo depois do portão: praça com poço, 17 construções de formatos variados, luzes à noite e sete moradores para conversar.
+- Moinho que gira, água, fumaça nas chaminés, galinhas, plantações e objetos para examinar.
+- Roteiro alinhado às decisões aprovadas (028 a 032).
 - Roteiro geral guardado em `ROTEIRO.md`, com as diferenças em relação às decisões aprovadas listadas no `GDD.md`.
 - Interior da casa e Lina refeitos no mesmo estilo do lado de fora.
 - Interior da casa, com camas, fogão a lenha e lembranças da família. Dormir passa a ser na cama.

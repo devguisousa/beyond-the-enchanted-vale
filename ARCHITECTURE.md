@@ -65,6 +65,12 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Nova aparência: criar o arquivo e incluir no `GameCatalog`. O menu mostra sozinho.
 - `TextTokens`: `{nome}` vira o nome, e `{o|a}` escolhe a forma masculina ou feminina.
 
+## Vilarejo
+- Fica na mesma cena, em y = 100. O mapa vem de `Arte/pixellab/vila_mapa.py` e a montagem está em `ValleyRoadBuilder.Village.cs`.
+- `MapPassage` leva o herói de uma área a outra quando ele anda até ela. `Doorway` faz o mesmo, mas com a tecla.
+- Construção nova: desenhar em `vila_casas.py`, registrar medidas em `DADOS`, posicionar em `vila_mapa.py` e escrever o texto da porta em `VillageText`. Colisão, luz, fumaça e porta saem das medidas.
+- `SpriteLoop` repete quadros (pás, água, fumaça). `Critter` cuida das galinhas.
+
 ## Interior da casa
 - Fica na mesma cena do vale, em x = 100. Horta, relógio e NPCs continuam ativos lá fora.
 - `Doorway` leva o herói de um ponto a outro. `CameraFollow` usa a área que contém o herói.

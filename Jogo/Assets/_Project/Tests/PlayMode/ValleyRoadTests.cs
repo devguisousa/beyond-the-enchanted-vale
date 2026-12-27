@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Linq;
 using System.IO;
 using EnchantedVale.Characters;
 using EnchantedVale.Core;
@@ -132,9 +133,15 @@ namespace EnchantedVale.Tests
         public IEnumerator PortaoDaPassagemParaOVilarejo()
         {
             yield return Place(47f, 10f);
-            Hold(Key.W, Key.LeftShift);
-            yield return new WaitForSeconds(1.8f);
-            Assert.Greater(player.transform.position.y, MapHeight - 6f);
+            yield return WalkUntil(Key.W, () => player.transform.position.y > 100f);
+            Assert.Greater(player.transform.position.y, 100f, "passar pelo portão deveria levar ao vilarejo");
+            Assert.Greater(Camera.main.transform.position.y, 100f);
+
+            yield return WaitUntilFree();
+            yield return WalkUntil(Key.S, () => player.transform.position.y < 50f);
+            Assert.AreEqual(47f, player.transform.position.x, 0.2f, "deveria voltar para a frente do portão");
+            yield return WaitUntilFree();
+            Assert.AreEqual(FacingView.South, view.Facing.View);
         }
 
         [UnityTest]
@@ -148,6 +155,65 @@ namespace EnchantedVale.Tests
             yield return Place(12.4f, 21.1f);
             yield return new WaitForSeconds(0.4f);
             Assert.AreEqual(1f, image.color.a, 0.01f);
+        }
+
+        IEnumerator WalkUntil(Key key, Func<bool> done)
+        {
+            Hold(key);
+            float limit = Time.time + 6f;
+            while (!done() && Time.time < limit) yield return null;
+            Hold();
+            yield return null;
+        }
+
+        /// <summary>Ponto do vilarejo, em tiles a partir do alto.</summary>
+        IEnumerator PlaceInVillage(float x, float yFromTop) => Place(x, MapHeight - (156f - yFromTop));
+
+        [UnityTest]
+        public IEnumerator MoradoresDoVilarejoConversam([Values("Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose")] string who)
+        {
+            var villager = GameObject.Find(who).transform;
+            yield return Place(villager.position.x - 0.9f, MapHeight - villager.position.y);
+            yield return Face(Key.D);
+            Assert.AreEqual("Conversar", player.GetComponent<PlayerInteractor>().Hint);
+            yield return Tap(Key.E);
+            var box = UnityEngine.Object.FindFirstObjectByType<DialogueBox>();
+            Assert.IsTrue(box.IsOpen);
+            StringAssert.DoesNotContain("{", box.Session.Line);
+            for (int i = 0; i < 20 && !player.CanAct; i++) yield return Tap(Key.E);
+            Assert.IsTrue(player.CanAct);
+        }
+
+        [UnityTest]
+        public IEnumerator PortasEConstrucoesDoVilarejo()
+        {
+            var doors = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).Where(d => d.name.StartsWith("porta_")).ToArray();
+            Assert.AreEqual(17, doors.Length);
+            foreach (var door in doors)
+            {
+                Vector2 at = door.transform.position;
+                yield return Place(at.x, MapHeight - (at.y - 1f));
+                Hold(Key.W);
+                yield return new WaitForSeconds(0.7f);
+                Hold();
+                yield return null;
+                Assert.Less(player.transform.position.y, at.y + 0.4f, $"não pode atravessar {door.name}");
+                Assert.That(player.GetComponent<PlayerInteractor>().Hint, Is.EqualTo("Bater").Or.EqualTo("Examinar"), door.name);
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator MoinhoGiraEGalinhaFoge()
+        {
+            var blades = GameObject.Find("pas").GetComponent<SpriteRenderer>();
+            var first = blades.sprite;
+            yield return new WaitForSeconds(0.4f);
+            Assert.AreNotEqual(first, blades.sprite);
+
+            var chicken = GameObject.Find("Chicken").transform;
+            yield return Place(chicken.position.x - 0.5f, MapHeight - chicken.position.y);
+            yield return new WaitForSeconds(1f);
+            Assert.Greater(Vector2.Distance(chicken.position, player.transform.position), 0.9f, "a galinha deveria se afastar");
         }
 
         /// <summary>Ponto do interior da casa, em pixels da sala.</summary>
@@ -591,6 +657,28 @@ namespace EnchantedVale.Tests
             clock.SetHour(22f);
             yield return null;
             yield return Shot(folder, "portao_noite");
+            foreach (float hour in new[] { 10f, 20.5f })
+            {
+                string part = hour < 12f ? "_dia" : "_noite";
+                clock.SetHour(hour);
+                foreach (var (name, x, y) in new[] { ("praca", 42f, 38.6f), ("loja", 31f, 36.2f), ("ferraria", 58f, 37.2f), ("biblioteca", 42.6f, 29.6f), ("entrada", 42f, 52f),
+                    ("estalagem", 57f, 26.4f), ("pedra", 12f, 26.4f), ("moinho", 10.6f, 41.4f), ("cabana", 26f, 26.4f), ("carpintaria", 12.6f, 36.2f), ("celeiro", 73f, 37f), ("lago", 24.6f, 37.8f), ("sul", 62f, 47.8f) })
+                {
+                    yield return PlaceInVillage(x, y);
+                    yield return Shot(folder, "vila_" + name + part);
+                }
+            }
+            clock.SetHour(10f);
+            foreach (var who in new[] { "Garrick", "Cecilia", "Dalva", "Thorne", "Bento", "Eleanor", "Ambrose" })
+            {
+                var villager = GameObject.Find(who).transform;
+                yield return Place(villager.position.x - 0.9f, MapHeight - villager.position.y);
+                yield return Face(Key.D);
+                yield return Tap(Key.E);
+                yield return Tap(Key.E);
+                yield return Shot(folder, "vila_" + who.ToLowerInvariant());
+                for (int i = 0; i < 20 && !player.CanAct; i++) yield return Tap(Key.E);
+            }
             yield return Tap(Key.Escape);
             yield return Shot(folder, "pausa");
             Press(UnityEngine.Object.FindFirstObjectByType<PauseMenu>(), "pause-continue");

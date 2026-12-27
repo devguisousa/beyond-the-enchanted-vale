@@ -6,16 +6,22 @@ Histórico e motivos das decisões: `DECISIONS.md`.
 
 ## 1. Decisões aprovadas
 
+### Roteiro
+- `ROTEIRO.md` é a base geral da história. Onde ele difere das decisões de `DECISIONS.md`, valem as decisões (028 a 032).
+- O que o roteiro deixa como proposta ou pendência continua aberto.
+
 ### Família
 - **Protagonista:** adulto. O jogador escolhe o nome e se é homem ou mulher. Os textos se adaptam.
-- **Irmã:** criança, curiosa, falante, valente e teimosa. Quer explorar e, se não for levada, vai sozinha. Em certo momento é raptada pelo demônio, e salvá-la é missão do protagonista.
+- **Irmã:** criança, curiosa, falante, valente e teimosa. Quer explorar e, se não for levada, vai sozinha. No capítulo 7 é sempre ela quem Borius rapta, e salvá-la é missão do protagonista. As escolhas mudam como acontece e quem ajuda.
 - **Pai:** nasceu no vilarejo, cresceu sob a ameaça e foi embora sem contar a verdade à família. Morreu pela maldição, no que pareceu uma causa comum.
 - **Mãe:** apenas mencionada. Seu destino não pode ser definido sem aprovação.
 
-### O demônio
+### Borius, o demônio
 - Foi selado por uma civilização antiga, hoje extinta.
 - Foi libertado há décadas, quando os adolescentes Ambrose, Maelis e Edith exploraram uma gruta, encontraram um baú e realizaram uma ação que desfez o selo.
-- Exige crianças do vilarejo e recupera poder ao absorver suas almas. Quer abrir os portões do inferno.
+- Motivo: vingança, domínio do mundo e extermínio das raças que considera indignas.
+- Exige crianças do vilarejo e recupera poder ao absorver suas almas, para abrir os portões do inferno.
+- No capítulo 2, os moradores e o protagonista descobrem que ele está solto.
 - Não é onisciente. Pode imitar pessoas ou criaturas desconhecidas, mas não pessoas conhecidas.
 
 ### A maldição
@@ -35,6 +41,7 @@ Histórico e motivos das decisões: `DECISIONS.md`.
 | Habilidades desenvolvidas, mas alguma abaixo de 100% | Vitória aparente. O pós-créditos revela que o demônio vive |
 | Habilidades muito baixas | O demônio vence |
 
+- As habilidades decidem o destino de Borius. As escolhas e relações decidem o destino das pessoas e do vilarejo.
 - Habilidades: Sobrevivência, Exploração, Construção, Conhecimento e Magia.
 - Os últimos pontos de cada uma vêm de marcos únicos.
 - O combate não influencia os finais.
@@ -92,7 +99,14 @@ Só personagens adultos elegíveis podem ter romance.
 - Da casa até o portão do vilarejo, ao norte, com clareira de pedras antigas, encruzilhada e estrada do lago ao sul, fechada.
 - Textos das placas e da pedra em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/`.
 
+### Vilarejo
+- Depois do portão: praça com poço, 17 construções, plantações, lago e moinho. Alegre no começo.
+- Moradores na rua: Garrick, Cecília, Dalva, Thorne, Bento, Eleanor e Ambrose, com as falas aprovadas.
+- Pistas discretas: portas bem trancadas, nomes raspados no poço, nome do lugar coberto na placa, balanço sem uso, vestido pequeno no varal, aviso para fechar as janelas depois das oito.
+- Podem entrar novos moradores, desde que sigam o enredo.
+
 ### Morgana
+- Encontro na estrada desde o começo. Amizade, segredos e magia se abrem no capítulo 4.
 - Aparência e primeira conversa aprovadas. Texto em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/MorganaFirstMeeting.asset`.
 
 ## 2. Propostas aguardando aprovação
@@ -111,7 +125,8 @@ Só personagens adultos elegíveis podem ter romance.
 
 ## 3. Questões em aberto
 - Com que frequência o demônio exige uma criança?
-- Por que e quando o demônio rapta a irmã?
+- Por que Borius escolhe a irmã?
+- O que há no livro do capítulo 2, agora que Borius já está solto?
 - Como morreram os pais da Lívia, e o que houve com a criança escolhida?
 - Por qual lado da família o Davi é tio da Lívia?
 - Quem são os pais do Caio e da Nyra?
@@ -120,21 +135,6 @@ Só personagens adultos elegíveis podem ter romance.
 - História e poderes dos cinco chefes. Nomes e traços iniciais estão em `ROTEIRO.md`.
 - Quantidade de regiões principais.
 - Quantos jogos salvos ao mesmo tempo. Hoje é um.
-
-### Roteiro geral e decisões aprovadas
-O roteiro geral enviado pelo diretor está em `ROTEIRO.md`, sem alterações de conteúdo. É a base para o trabalho futuro. Onde ele difere das decisões aprovadas, nada muda até o diretor decidir:
-
-| Tema | Decisão aprovada | Roteiro geral |
-|---|---|---|
-| Despertar do demônio | Há décadas, por Ambrose, Maelis e Edith, ao abrir um baú (004) | No capítulo 2, por adolescentes que encontram um livro |
-| Passado do vilarejo | O pai cresceu sob a ameaça | A tristeza vem da influência de Borius, mas ele só desperta no capítulo 2. O próprio roteiro precisa explicar isso |
-| Objetivo do demônio | Exigir crianças, absorver almas e abrir os portões do inferno | Vingança, domínio do mundo e extermínio. Não cita as crianças |
-| Maldição e morte do pai | Regras definidas | Não cita |
-| Captura | O demônio rapta a irmã (008) | A vítima depende das escolhas |
-| Finais | Dependem das cinco habilidades (007) | Dependem de escolhas, relações e alianças |
-| Entrada da Morgana | Já aparece na estrada no primeiro dia (019) | Capítulo 4 |
-
-O roteiro também preenche lacunas: o nome do demônio (Borius), a civilização antiga (Elfos Superiores) e os cinco chefes (Metrius, Fellen, Dhormyn, Fyxes e Aluzius).
 
 ## 4. Sistemas implementados
 - Movimento do herói: 8 direções, andar, correr e colisão.
@@ -150,6 +150,7 @@ O roteiro também preenche lacunas: o nome do demônio (Borius), a civilização
 - NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
 - Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
 - Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
+- Vilarejo depois do portão, com praça, 17 construções por fora, sete moradores que conversam, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
 - Placas e objetos que podem ser lidos.
 - Árvores e casa ficam transparentes quando o herói passa atrás.
 

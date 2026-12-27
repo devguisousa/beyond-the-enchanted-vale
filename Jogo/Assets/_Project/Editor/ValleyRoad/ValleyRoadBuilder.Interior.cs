@@ -91,10 +91,10 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        static void Examine(Transform room, string text, Vector3 position, float width, float promptHeight)
+        static void Examine(Transform room, string text, Vector3 position, float width, float promptHeight, string hint = "Examinar")
         {
             var spot = Spot(room, text, position, new Vector2(width, 14f));
-            SetReferences(AddDialogue(spot, promptHeight, "Examinar"), ("dialogue", TextFor(text)));
+            SetReferences(AddDialogue(spot, promptHeight, hint), ("dialogue", TextFor(text)));
         }
 
         static GameObject Spot(Transform parent, string name, Vector3 position, Vector2 pixels)

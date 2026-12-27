@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: ThorneFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: ThorneFirstMeeting
+  speakerName: Thorne
+  portrait: {fileID: 21300000, guid: d34caa85a79355f21b1d0eac2c9c0728, type: 3}
+  firstMeeting:
+  - "Cuidado com a serragem. Ela entra em tudo, at\xE9 no p\xE3o."
+  - "Thorne. Fa\xE7o porta, janela e telhado. Soube que o seu tem quatro buracos."
+  - Quando tiver madeira, me procure. Casa vazia apodrece depressa. Casa com medo,
+    mais ainda.
+  nextMeetings:
+  - "Me\xE7a duas vezes, corte uma, reclame quantas quiser."

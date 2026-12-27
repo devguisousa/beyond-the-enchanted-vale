@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 63aa2dcb81eee15bd8c4422dc4e65d0f, type: 3}
+  m_Name: EleanorFirstMeeting
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueData
+  id: EleanorFirstMeeting
+  speakerName: Eleanor
+  portrait: {fileID: 21300000, guid: 3702a5672636af615a07b26ae94bc7da, type: 3}
+  firstMeeting:
+  - "Sil\xEAncio, por favor. Ah. Estamos na rua. Desculpe, \xE9 costume."
+  - Eleanor. Cuido da biblioteca e de quem esquece de devolver livro.
+  - "Se quiser saber do vilarejo, h\xE1 muita coisa escrita. S\xF3 faltam os anos
+    que todo mundo procura."
+  nextMeetings:
+  - "A biblioteca abre quando eu achar a chave. Ela est\xE1 sempre no mesmo lugar.
+    Eu \xE9 que n\xE3o."
