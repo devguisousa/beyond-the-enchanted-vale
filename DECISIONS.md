@@ -45,3 +45,7 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 039 | 2026-12-27 | Loja | A banca da Cecília compra e vende, com moedas | Preços, moedas iniciais e plantas novas ainda são proposta. |
 | 040 | 2026-12-27 | Relações | Cada morador reage ao herói conforme o nível de relação | Quatro níveis: desconhecido, conhecido, amigo e próximo. Pontos e ritmo ainda são proposta. |
 | 041 | 2026-12-27 | Loja | Escolher o produto, a quantidade e juntar na cesta antes de fechar negócio | A mochila usa o mesmo cartão de item. |
+| 042 | 2026-12-27 | Crianças | Clara, Miguel, Wren e Tomás aparecem no vilarejo, do tamanho da irmã (40 px) | Substitui a regra de que elas não saíam de casa. A pista continua: só saem de dia, com um parente por perto, e não usam o balanço. Adolescentes têm 42 px, altura ainda proposta. |
+| 043 | 2026-12-27 | Relações | Dez corações por pessoa, com mecânica parecida com a de Stardew Valley | Substitui os quatro níveis da 040 na tela. As reações continuam em quatro faixas: 0 a 3, 4 a 7 e 8 a 10 corações, além de desconhecido. Valores são proposta. |
+| 044 | 2026-12-27 | Movimento | O herói anda e corre mais rápido | Andar de 1,8 para 2,7 e correr de 3,8 para 5 tiles por segundo. |
+| 045 | 2026-12-27 | Moradores | Mais moradores, sempre respeitando os parentescos | Entram Naevra, da lista, e cinco parentes que faltavam. Os nomes e papéis dos cinco são proposta. |

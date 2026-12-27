@@ -79,13 +79,16 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Produto novo: criar o item com preço de venda e incluir na lista de `CeciliaShop()`.
 
 ## Jeito dos moradores
-- `Relationships` guarda pontos e níveis. `DialogueTrigger` soma uma conversa por dia, e `NpcExpression` escolhe a reação do nível.
+- `Relationships` guarda os pontos e calcula corações e faixa de reação. `DialogueTrigger` soma uma conversa por dia, `GiftReceiver` recebe presentes, e `DailyRelations` aplica a queda na virada do dia. `NpcExpression` escolhe a reação da faixa.
+- `RelationLimit` do `DialogueData` segura a relação até certo ponto da história.
+- Jogos salvos na versão 1 têm os pontos convertidos em `SaveFile.Upgrade`.
 - `NpcExpression` observa o `NpcController` e mostra gesto, reação e balão. Não decide para onde o morador vai.
 - Desenho: `figurino.py` separa o quadro em partes, `moradores.py` veste e penteia, `gestos.py` anima.
 
 ## Interface
 - As molduras são imagens de nove partes, geradas por `interface.py`. O painel usa 32 pixels por unidade para elas saírem no tamanho do mundo.
-- `ItemCard` é o cartão de item da loja e da mochila.
+- A loja, a mochila e o caderno são desenhos inteiros (`janela_loja`, `janela_mochila`, `caderno`). As posições em `Hud.uss` seguem o desenho: ao mudar um, conferir o outro.
+- `ItemCard` é o cartão de item da loja e da mochila. `HeartRow` é a fileira de corações, e `PeoplePage`, a página de pessoas.
 
 ## Água e plantas
 - Rio e lago são desenhos de oito quadros gerados por `agua.py`, com caixas sólidas exportadas junto do mapa. Todos usam o mesmo passo.
@@ -96,6 +99,13 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - `NpcController` lê os horários (`RoutineBlock`), pede o caminho ao `RoadGraph` e entra em casa. Em saltos de tempo (dormir, carregar), já aparece no lugar certo.
 - Ruas, casas, horários e falas ficam em `ValleyRoadBuilder.Residents.cs`. O teste `TrajetosDosMoradoresEstaoLivres` acusa qualquer trajeto que passe por algo sólido.
 - `DialogueData.timed` guarda falas por horário.
+
+## Recorte em volta do herói
+- `OpenAroundHero` fica em árvores e casas e avisa o `HeroCutout`, que abre uma máscara de folhas em volta do herói. O objeto nunca fica transparente, porque dois deles sobrepostos mostravam emendas.
+
+## Interiores do vilarejo
+- Estalagem em x = 140 e biblioteca em x = 180, em `ValleyRoadBuilder.Rooms.cs`. O desenho vem de `salas.py`.
+- `RoutineBlock.throughDoor` faz o morador entrar pela porta e aparecer lá dentro.
 
 ## Interior da casa
 - Fica na mesma cena do vale, em x = 100. Horta, relógio e NPCs continuam ativos lá fora.

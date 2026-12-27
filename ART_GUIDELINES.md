@@ -43,6 +43,7 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 - Animar sul, sudeste, leste, nordeste e norte. As direções do lado oeste são espelhadas.
 - Andar e correr com 8 quadros. A velocidade do quadro acompanha a distância percorrida, para o pé não deslizar.
 - Contorno de 1 px, escuro.
+- Alturas com contorno: adulto 48 px, adolescente 42 px **(proposta)**, criança 40 px, como a Lina.
 - Olhos pequenos, de 2 px de largura: cílio, pupila, íris com cor própria e branco suave. Parado, o personagem pisca.
 - Uma paleta única por personagem, com até 56 cores.
 - **Morgana:** cabelos roxos e olhos azuis, sempre.
@@ -69,6 +70,7 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 
 ## Interface
 - Caixas em azul escuro (`#182136`) com borda `#c3a273`. Ícones de 16×16 px, na mesma escala do mundo.
+- Loja, mochila e caderno são objetos do mundo: banca de madeira com toldo, couro costurado e papel. Texto claro sobre madeira e couro, escuro sobre papel.
 - Textos em Pixelify Sans. Números em Jersey 10, porque na primeira o 2 parece 8.
 
 ## Monstros
@@ -90,5 +92,6 @@ Ainda não definidos.
 - Aprovados: Lina (`lina.py`) e interior da casa (`interior.py`).
 - Aprovados: olhos e barbas (`rosto.py`), vegetação (`vegetacao.py`), água e ponte (`agua.py`) e onze moradores novos. Visual anterior na etiqueta `arte-v1`.
 - Aguardando aprovação: objetos à mão livre (`objetos_vila.py`), figurinos (`figurino.py`, `moradores.py`), gestos e balões (`gestos.py`), tranças da Lina e ícones da loja.
+- Aguardando aprovação: crianças e parentes novos (`moradores.py`), interiores do vilarejo (`salas.py`) e janelas da loja, mochila e caderno (`interface.py`).
 - Em uso, sem ressalvas até agora: protagonista mulher (`heroina.py`).
 - Aprovados: construções e objetos do vilarejo (`vila.py` e `vila_casas.py`) e os sete primeiros moradores (`moradores.py`). A Lina mede 40 px com o contorno.

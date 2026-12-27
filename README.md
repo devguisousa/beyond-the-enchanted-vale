@@ -22,7 +22,8 @@ Em pré-produção. O estilo visual está definido, e a primeira cena roda na Un
 | Shift | Correr |
 | E | Agir: conversar, ler, plantar, regar, colher, entrar, dormir |
 | 1 a 8 ou roda do mouse | Escolher o item na mão |
-| Tab ou I | Inventário |
+| G | Dar o item da mão de presente |
+| Tab ou I | Mochila e página de pessoas |
 | Esc | Pausa e configurações |
 | N | Adiantar uma hora (provisório, para testes) |
 
