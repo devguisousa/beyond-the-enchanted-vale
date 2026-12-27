@@ -39,23 +39,39 @@ def folhas(fonte, x, y):
     return p if p[3] else fonte.getpixel((60, 40))
 
 
-def copa(o, fonte, bolas, escala=(1, 1), sem=1, franja=3):
-    """Copa em massas redondas, cada uma com luz em cima e sombra embaixo, e borda de folhas."""
-    n = b.ruido(sem * 17, 3.1); px = {}
+def sem_soltos(im, minimo=14, diagonal=True):
+    """Apaga grupos pequenos de pixels separados do desenho."""
+    falta = {(x, y) for y in range(im.height) for x in range(im.width) if im.getpixel((x, y))[3]}
+    while falta:
+        fila, grupo = [falta.pop()], []
+        while fila:
+            x, y = fila.pop(); grupo.append((x, y))
+            for i in (-1, 0, 1):
+                for j in (-1, 0, 1):
+                    if (x + i, y + j) in falta and (diagonal or not i or not j):
+                        falta.discard((x + i, y + j)); fila.append((x + i, y + j))
+        if len(grupo) < minimo:
+            for p in grupo:
+                im.putpixel(p, (0, 0, 0, 0))
+    return im
+
+
+def copa(o, fonte, bolas, sem=1):
+    """Copa em massas, com luz em cima e sombra embaixo. A borda é lisa, com pontas de folha espaçadas."""
+    n, g = b.ruido(sem * 17, 7), b.ruido(sem * 29, 5); px = {}
     x0, x1 = min(q[0] - q[2] for q in bolas), max(q[0] + q[2] for q in bolas); y0, y1 = min(q[1] - q[3] for q in bolas), max(q[1] + q[3] for q in bolas)
-    for (cx, cy, rx, ry) in bolas:
-        for y in range(int(cy - ry - 3), int(cy + ry + 4)):
-            for x in range(int(cx - rx - 3), int(cx + rx + 4)):
-                if not (0 <= x < o.width and 0 <= y < o.height):
-                    continue
-                e = ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 + (n(x, y) - .5) * .42 + (.10 if (x * 7 + y * 3) % 5 < 2 else 0)
-                if e < 1:
-                    u, v = (x - x0) / (x1 - x0), (y - y0) / (y1 - y0)
+    for cx, cy, rx, ry in bolas:
+        uc, vc = (cx - x0) / (x1 - x0), (cy - y0) / (y1 - y0)
+        for y in range(max(0, int(cy - ry - 3)), min(o.height, int(cy + ry + 4))):
+            for x in range(max(0, int(cx - rx - 3)), min(o.width, int(cx + rx + 4))):
+                a = math.atan2((y - cy) / ry, (x - cx) / rx); ponta = .05 * abs(math.sin(a * (rx + ry) / 5.2 + sem))
+                if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < .93 + ponta * 2 + (n(x, y) - .5) * .22:
                     # cada massa copia um pedaço da copa original em tamanho real, sem esticar
-                    uc, vc = (cx - x0) / (x1 - x0), (cy - y0) / (y1 - y0)
-                    p = folhas(fonte, int(10 + uc * (fonte.width - 20) + x - cx), int(9 + vc * 78 + y - cy)); d = (x - cx) / rx * .55 + (y - cy) / ry + (n(x * 1.7 + 50, y * 1.7) - .5) * .85
-                    k = 1.10 if d < -.72 else 1 if d < .34 else .82 if d < .74 else .64
-                    px[(x, y)] = tuple(min(255, int(a * k)) for a in p[:3]) + (255,)
+                    p = folhas(fonte, int(10 + uc * (fonte.width - 20) + x - cx), int(9 + vc * 78 + y - cy)); d = (x - cx) / rx * .5 + (y - cy) / ry + (g(x, y) - .5) * .3
+                    k = 1.08 if d < -.75 else 1 if d < .42 else .84 if d < .82 else .68
+                    px[(x, y)] = tuple(min(255, int(v * k)) for v in p[:3]) + (255,)
+    for q in [q for q in px if sum((q[0] + i, q[1] + j) in px for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))) < 2]:
+        del px[q]
     for (x, y) in px:
         for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             if (x + i, y + j) not in px and 0 <= x + i < o.width and 0 <= y + j < o.height:
@@ -90,8 +106,9 @@ def pinheiro(sem, alto=158):
             v = max(0, (y - cima) / (fundo - cima)); w = 1 + meia * v ** .86
             for x in range(int(48 - w - 4), int(48 + w + 5)):
                 dente = 3.4 * abs(((x + k * 5) % 9) / 9 - .5) * 2 * v
-                if abs(x - 47.5) < w - dente * .5 + (n(x, y) - .5) * 2.4 and y < fundo - 5 * (abs(x - 47.5) / (w + .1)) ** 2 * -.2 - dente * 1.6:
-                    u = (x - 48) / (meia + 1); p = folhas(fonte, int(66 + u * 52), int(16 + v * 34 + k * 5)); q = 1.14 if v < .5 and u < .1 else .92 if v < .72 else .62
+                pe_ = fundo + (abs(x - 47.5) / (w + .1)) ** 2 - dente * 1.6      # barra recortada da camada
+                if abs(x - 47.5) < w - dente * .4 + (n(x, 3) - .5) * 1.2 and y < pe_:
+                    u = (x - 48) / (meia + 1); p = folhas(fonte, int(66 + u * 52), int(16 + v * 34 + k * 5)); falta = pe_ - y; q = .60 if falta < 3.5 else .78 if falta < 7 + 2 * n(x * 2, k) else 1.14 if u < .05 and v < .62 else .96
                     if v > .16 or k == 0:
                         px[(x, y)] = tuple(min(255, int(a * q)) for a in p[:3]) + (255,)
                     elif (x, y) in px:
@@ -130,25 +147,45 @@ def betula():
     return o
 
 
+def menor(im, colunas, linhas):
+    """Encolhe sem redimensionar: retira colunas e linhas inteiras, espalhadas."""
+    o = tela(im.width - len(colunas), im.height - len(linhas)); xs, ys = [x for x in range(im.width) if x not in colunas], [y for y in range(im.height) if y not in linhas]
+    for j, y in enumerate(ys):
+        for i, x in enumerate(xs):
+            o.putpixel((i, j), im.getpixel((x, y)))
+    return o
+
+
+ROSA = [c(x) for x in ("#3d1f3a", "#6b3354", "#a04f70", "#cf7a90", "#eda6ae", "#ffd3cf")]
+
+
 def frutifera(tipo):
-    """Macieira ou cerejeira: copa larga e baixa."""
-    o = tela(128, 132); tronco(o, 64, 131, 84)
-    fonte = A1 if tipo == "maca" else cor(A1, lambda R, G, B: (R * .34 + 158, G * .36 + 82, B * .46 + 104) if R + G + B > 300 else (R * .9 + 96, G * .42 + 34, B * .40 + 48))
-    px = copa(o, fonte, [(28, 60, 25, 21), (100, 58, 25, 22), (64, 70, 32, 20), (42, 36, 28, 24), (86, 34, 28, 23), (64, 24, 26, 20)], sem=5 if tipo == "maca" else 6); r = random.Random(4); feitas = []
+    """Macieira ou cerejeira, a partir da árvore aprovada, mais baixa e com tronco curto."""
+    o = menor(A1, {9, 22, 35, 49, 70, 84, 98, 111, 124}, {14, 29, 43, 57, 71, *range(108, 130)}); r = random.Random(4); px = set()
+    for y in range(o.height):
+        for x in range(o.width):
+            p = o.getpixel((x, y))
+            if p[3] and y < 96 and p[1] >= p[0] - 2 and sum(p[:3]) > 90:
+                px.add((x, y))
+                if tipo != "maca":
+                    v = p[0] * .3 + p[1] * .6 + p[2] * .1; o.putpixel((x, y), ROSA[0 if v < 52 else 1 if v < 80 else 2 if v < 112 else 3 if v < 150 else 4 if v < 188 else 5])
+    cheio = lambda x, y, m_: all((x + i, y + j) in px for i in range(-1, m_) for j in range(-1, m_)); feitas = []
     if tipo == "maca":
-        while len(feitas) < 15:
-            x, y = r.randrange(12, 116), r.randrange(22, 86)
-            if all((x + i, y + j) in px for i in range(-1, 6) for j in range(-1, 6)) and all(math.hypot(x - i, y - j) > 14 for i, j in feitas):
+        for _ in range(4000):
+            x, y = r.randrange(6, o.width - 8), r.randrange(10, 86)
+            if len(feitas) < 14 and cheio(x, y, 6) and all(math.hypot(x - i, y - j) > 13 for i, j in feitas):
                 feitas.append((x, y))
-                for j, l in enumerate((".kk.", "krrk", "rhrd", "rrrd", ".dd.")):
+                for j, l in enumerate(("..v..", ".kvk.", "krhrk", "krrrk", "kdrdk", ".kkk.")):
                     for i, k in enumerate(l):
                         if k != ".":
-                            o.putpixel((x + i, y + j), {"k": c("#1f4a44"), "r": c("#c8382f"), "h": c("#ff9a7a"), "d": c("#8a2430")}[k])
+                            o.putpixel((x + i, y + j), {"k": c("#4a1c2a"), "v": c("#6f9a48"), "r": c("#c8382f"), "h": c("#ff9a7a"), "d": c("#96283a")}[k])
     else:
-        for _ in range(150):                                         # flores claras e pétalas
-            x, y = r.randrange(6, 122), r.randrange(8, 88)
-            if (x, y) in px and (x + 1, y + 1) in px:
-                b.ret(o, x, y, 2, 1, c("#ffe3e6")); o.putpixel((x, y + 1), c("#f4b8c4"))
+        for _ in range(3000):                                       # cachos de flor, em grupos de três
+            x, y = r.randrange(4, o.width - 6), r.randrange(4, 90)
+            if len(feitas) < 34 and cheio(x, y, 4) and all(math.hypot(x - i, y - j) > 8 for i, j in feitas):
+                feitas.append((x, y))
+                for i, j in ((0, 0), (1, 0), (0, 1), (2, 1), (1, 2)):
+                    o.putpixel((x + i, y + j), c("#fff0ea") if i + j < 2 else c("#f7bfc4"))
     return o
 
 
@@ -189,7 +226,7 @@ def moita(var):
 
 
 # --------------------------------------------------------------- plantas que balançam: quatro quadros
-VENTO = (0, .6, 1, .4)
+VENTO = [.5 - .5 * math.cos(k / 8 * 2 * math.pi) for k in range(8)]
 
 
 def pe(o, x0, x1, y, sem, escuro=0):
@@ -327,7 +364,7 @@ def semear(qtd, largura, altura, pode, sem):
 def exportar(pasta):
     os.makedirs(pasta, exist_ok=True)
     for n, f in FIXAS.items():
-        f().save(f"{pasta}/{n}.png")
+        im = f(); (sem_soltos(im) if n in ARVORES else im).save(f"{pasta}/{n}.png")
     for n, f in VIVAS.items():
         for k, v in enumerate(VENTO):
             f(v).save(f"{pasta}/{n}_{k}.png")

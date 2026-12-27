@@ -61,13 +61,21 @@ def folha_plantas(nome):
     return o
 
 
-def sementes(cor1, cor2, planta):
-    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    b.ret(im, 3, 2, 10, 13, ESCURO); b.ret(im, 4, 3, 8, 11, c(CORES["T"])); b.ret(im, 10, 4, 2, 10, c(CORES["S"])); b.ret(im, 4, 3, 8, 2, c(CORES["S"])); b.ret(im, 4, 5, 8, 1, c(CORES["s"]))
-    p = desenho(planta)
-    im.alpha_composite(p, (4 + (8 - p.width) // 2, 7))
-    b.ret(im, 6, 12, 1, 1, c(cor1)); b.ret(im, 8, 11, 1, 1, c(cor2)); b.ret(im, 9, 13, 1, 1, c(cor1))
-    return im
+FIGURAS = {  # desenho no saquinho de sementes
+    "cenoura": ("..G.G.", "...G..", "..YO..", ".YOOo.", ".OOo..", ".Oo..."), "couve": (".GLLG.", "GLwwLG", "LwwwLg", "GLwLGg", ".GgGg."),
+    "tomate": ("..Gg..", ".RVRr.", "RqRRRr", "RRRRRr", ".RRRr."), "abobora": ("...V..", ".YOOo.", "YOoOOo", "YOoOOo", ".OoOo."),
+}
+
+
+def sementes(nome, faixa):
+    """Saquinho de papel amassado, amarrado em cima, com a planta desenhada."""
+    im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); des = ("...kkk.kkk......", "..kTTSkTTSk.....", "...kTTSTSk......", "...kSffsSk......", "..kTSffSSSk.....", ".kTTTTTTTSSk....", ".kTPPPPPPPSk....", "kTTPPPPPPPSSk...", "kTTPPPPPPPSSk...", "kTTPPPPPPPSSk...", "kTTPPPPPPPSSk...", "kTTPPPPPPPSsk...", ".kTTTTTTTSsk....", ".kSSSSSSssk.....", "..kkkkkkkk......")
+    cor = {"k": ESCURO, "T": c("#e6d2a6"), "S": c("#c4a273"), "s": c("#94704c"), "P": c("#f6ecd0"), "f": c(faixa)}
+    for j, l in enumerate(des):
+        for i, k in enumerate(l):
+            if k != ".":
+                im.putpixel((i + 1, j), cor[k])
+    im.alpha_composite(desenho(FIGURAS[nome]), (5, 6)); return im
 
 
 def canteiro(molhado):
@@ -106,10 +114,8 @@ def exportar(pasta):
     canteiro(False).save(f"{pasta}/canteiro_seco.png"); canteiro(True).save(f"{pasta}/canteiro_molhado.png"); selecao().save(f"{pasta}/canteiro_selecao.png")
     for n, l in ICONES.items():
         im = Image.new("RGBA", (16, 16), (0, 0, 0, 0)); im.alpha_composite(desenho(l), (0, 0)); im.save(f"{pasta}/icone_{n}.png")
-    sementes("#d9703a", "#f0a868", PLANTAS["cenoura"][0]).save(f"{pasta}/icone_sementes_cenoura.png")
-    sementes("#c8382f", "#f0907a", PLANTAS["tomate"][0]).save(f"{pasta}/icone_sementes_tomate.png")
-    sementes("#d8a03c", "#f6d878", PLANTAS["abobora"][0]).save(f"{pasta}/icone_sementes_abobora.png")
-    sementes("#447f52", "#93c272", PLANTAS["couve"][0]).save(f"{pasta}/icone_sementes_couve.png")
+    for n, faixa in (("cenoura", "#c4562e"), ("couve", "#447f52"), ("tomate", "#c8382f"), ("abobora", "#d08a34")):
+        sementes(n, faixa).save(f"{pasta}/icone_sementes_{n}.png")
 
 
 if __name__ == "__main__":

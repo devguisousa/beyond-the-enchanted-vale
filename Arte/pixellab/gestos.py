@@ -46,6 +46,23 @@ BALOES = {
 }
 
 
+QUADROS = 16                                                            # o dobro do desenho original, com posições no meio
+
+
+class Tempo(float):
+    """Momento do gesto, de 0 a 8. Comparado com inteiros, vale o quadro em que está."""
+
+    def __eq__(self, outro):
+        return int(self) == outro
+
+    __hash__ = float.__hash__
+
+
+def L(valores, i):
+    """Valor entre dois quadros, com partida e chegada suaves. O último volta ao primeiro."""
+    i = float(i) % len(valores); a = int(i); f_ = i - a; f_ = f_ * f_ * (3 - 2 * f_); return valores[a] + (valores[(a + 1) % len(valores)] - valores[a]) * f_
+
+
 def prop(o, nome, x, y, espelho=False, giro=0):
     d = PROPS[nome]; im = Image.new("RGBA", (max(len(l) for l in d) + 8, len(d) + 8), (0, 0, 0, 0))
     for j, l in enumerate(d):
@@ -97,6 +114,8 @@ class Corpo:
             solto = [(x, y) for y in range(self.topo + 22, self.topo + 40) for x in range(2, Q - 2) if (x - self.meio) * lado > 7 and o.getpixel((x, y))[3] and sum(1 for i in (-1, 0, 1) for j in (-1, 0, 1) if o.getpixel((x + i, y + j))[3]) < 5]
             for p in solto:
                 o.putpixel(p, (0, 0, 0, 0))
+        import vegetacao
+        vegetacao.sem_soltos(o, 24, False)
         for x, y in fora:
             if any((x + i, y) not in fora and self.seg.get((x + i, y)) not in (None, "linha") for i in (-1, 1)):
                 o.putpixel((x, y), LINHA)
@@ -120,6 +139,7 @@ class Corpo:
 
 def mover_cabeca(o, topo, dx=0, dy=0, altura=16):
     """Inclina ou baixa a cabeça sem mexer no corpo."""
+    dx, dy, topo = round(dx), round(dy), round(topo)
     cab = o.crop((0, 0, Q, topo + altura)); r = o.copy(); r.paste((0, 0, 0, 0), (0, 0, Q, topo + altura)); base = Image.new("RGBA", (Q, Q), (0, 0, 0, 0))
     for y in range(topo + altura):
         d = round(dx * (1 - (y - topo) / altura * .7)) if y > topo else dx
@@ -130,11 +150,13 @@ def mover_cabeca(o, topo, dx=0, dy=0, altura=16):
 
 
 def pular(o, k):
+    k = round(k)
     r = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); r.alpha_composite(o, (0, 0)) if k == 0 else r.alpha_composite(o.crop((0, k, Q, Q)), (0, 0)); return r
 
 
 def agachar(o, topo, k):
     """Dobra os joelhos: o corpo desce sobre as pernas."""
+    k = round(k)
     r = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); corte = topo + 40; r.alpha_composite(o.crop((0, corte + k, Q, Q)), (0, corte + k)); r.alpha_composite(o.crop((0, 0, Q, corte + 2)), (0, k)); return r
 
 
@@ -145,7 +167,7 @@ def ponto(o, x, y, k):
 
 # -------------------------------------------------------------- trabalho: (corpo, quadro) -> imagem
 def martelar(b, i):
-    o = b.base.copy(); b.sem_braco(o, 1); y = (4, -4, -8, -8, 2, 15, 15, 11)[i]; x = (15, 15, 13, 13, 17, 16, 16, 16)[i]
+    o = b.base.copy(); b.sem_braco(o, 1); y = L((4, -4, -8, -8, 2, 15, 15, 11), i); x = L((15, 15, 13, 13, 17, 16, 16, 16), i)
     if i in (5, 6):
         o = mover_cabeca(o, b.topo, 0, 1)
     b.braco(o, 1, (12, 20 if i < 4 else 24), (x, y + 10)); prop(o, "martelo", b.meio + x - 3, b.topo + y + (1 if i < 4 else 4), giro=0 if i < 4 else 270)
@@ -156,7 +178,7 @@ def martelar(b, i):
 
 
 def serrar(b, i):
-    o = mover_cabeca(b.base.copy(), b.topo, 0, 1); b.sem_braco(o, 1); b.sem_braco(o, -1); d = (0, 2, 4, 6, 6, 4, 2, 0)[i]
+    o = mover_cabeca(b.base.copy(), b.topo, 0, 1); b.sem_braco(o, 1); b.sem_braco(o, -1); d = L((0, 2, 4, 6, 6, 4, 2, 0), i)
     prop(o, "serra", b.meio - 9 + d, b.topo + 29); b.braco(o, -1, (-11, 26), (-7 + d, 31)); b.braco(o, 1, (11, 27), (7, 34))
     for k in range(3):
         ponto(o, b.meio + 2 + (k * 5 + i * 3) % 9, b.topo + 35 + (k * 3 + i * 2) % 8, "n")
@@ -164,7 +186,7 @@ def serrar(b, i):
 
 
 def capinar(b, i):
-    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); k = (0, -7, -12, -12, -4, 5, 7, 4)[i]
+    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); k = L((0, -7, -12, -12, -4, 5, 7, 4), i)
     if i in (5, 6):
         o = agachar(o, b.topo, 1)
     x, y = b.meio, b.topo; cabo = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); xa, ya, xb, yb = x - 8, y + 33 + k * .3, x + 16, y + 26 + k * 1.6 + (6 if i > 4 else 0)
@@ -188,17 +210,17 @@ def ler(b, i, qual="livro"):
 def mapa(b, i):
     olha = i in (3, 4, 5); o = b.base.copy() if olha else mover_cabeca(b.base.copy(), b.topo, 0, 1)
     if olha:
-        o = mover_cabeca(o, b.topo, (0, 1, 1)[i - 3], 0)
+        o = mover_cabeca(o, b.topo, L((0, 1, 1, 1), i - 3), 0)
     b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, -1, (-12, 27), (-9, 25)); b.braco(o, 1, (12, 27), (9, 25)); prop(o, "mapa", b.meio - 8, b.topo + 22 + (i == 7)); return o
 
 
 def anotar(b, i):
     o = mover_cabeca(b.base.copy(), b.topo, 0, 1); b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, -1, (-10, 27), (-4, 29)); prop(o, "prancheta", b.meio - 5, b.topo + 22)
-    dx = (0, 1, 2, 3, 1, 2, 3, 4)[i]; dy = 0 if i < 4 else 2; b.braco(o, 1, (11, 28), (3 + dx, 27 + dy)); ponto(o, b.meio + 1 + dx, b.topo + 24 + dy, "k"); ponto(o, b.meio + 2 + dx, b.topo + 23 + dy, "y"); return o
+    dx = L((0, 1, 2, 3, 1, 2, 3, 4), i); dy = 0 if i < 4 else 2; b.braco(o, 1, (11, 28), (3 + dx, 27 + dy)); ponto(o, b.meio + 1 + dx, b.topo + 24 + dy, "k"); ponto(o, b.meio + 2 + dx, b.topo + 23 + dy, "y"); return o
 
 
 def colher(b, i):
-    k = (1, 3, 5, 6, 6, 5, 2, 0)[i]; o = b.base.copy(); b.sem_braco(o, 1); b.braco(o, 1, (11, 28), (7, 36) if i < 5 else ((8, 28) if i == 5 else (6, 24))); o = agachar(o, b.topo, k)
+    k = L((1, 3, 5, 6, 6, 5, 2, 0), i); o = b.base.copy(); b.sem_braco(o, 1); b.braco(o, 1, (11, 28), (7, 36) if i < 5 else ((8, 28) if i == 5 else (6, 24))); o = agachar(o, b.topo, k)
     if i >= 4:
         prop(o, "ramo", b.meio + (5 if i < 6 else 4), b.topo + (36 if i == 4 else 26 if i == 5 else 17) + k)
     if i >= 6:
@@ -207,26 +229,26 @@ def colher(b, i):
 
 
 def arrumar(b, i):
-    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); a = (0, 2, 3, 2, 0, -2, -3, -2)[i]; o = mover_cabeca(o, b.topo, (0, 0, 1, 1, 0, 0, -1, -1)[i], 0)
+    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); a = L((0, 2, 3, 2, 0, -2, -3, -2), i); o = mover_cabeca(o, b.topo, L((0, 0, 1, 1, 0, 0, -1, -1), i), 0)
     b.braco(o, -1, (-11, 26), (-7 + a, 29 - abs(a) * .5)); b.braco(o, 1, (11, 26), (7 + a, 29 + abs(a) * .3)); ponto(o, b.meio + 7 + a, b.topo + 26, "o"); ponto(o, b.meio + 8 + a, b.topo + 26, "o"); ponto(o, b.meio + 7 + a, b.topo + 25, "v"); return o
 
 
 def comer(b, i):
-    o = b.base.copy(); b.sem_braco(o, 1); y = (26, 21, 16, 16, 16, 20, 25, 27)[i]; b.braco(o, 1, (12, 26), (5 if i in (2, 3, 4) else 7, y)); prop(o, "pao", b.meio + (2 if i in (2, 3, 4) else 5), b.topo + y - 4)
+    o = b.base.copy(); b.sem_braco(o, 1); y = L((26, 21, 16, 16, 16, 20, 25, 27), i); b.braco(o, 1, (12, 26), (5 if i in (2, 3, 4) else 7, y)); prop(o, "pao", b.meio + (2 if i in (2, 3, 4) else 5), b.topo + y - 4)
     if i in (3, 4):
         ponto(o, b.meio - 1, b.topo + 18, "n"); ponto(o, b.meio + 4, b.topo + 19 + i, "n")
     return mover_cabeca(o, b.topo, 0, 0)
 
 
 def pedrinha(b, i):
-    o = b.base.copy(); b.sem_braco(o, 1); h_ = (0, 8, 14, 17, 17, 14, 8, 0)[i]; o = mover_cabeca(o, b.topo, 1 if 1 < i < 6 else 0, 0); b.braco(o, 1, (12, 27), (13, 24 if i in (0, 7) else 25)); x, y = b.meio + 13, b.topo + 20 - h_
+    o = b.base.copy(); b.sem_braco(o, 1); h_ = L((0, 8, 14, 17, 17, 14, 8, 0), i); o = mover_cabeca(o, b.topo, 1 if 1 < i < 6 else 0, 0); b.braco(o, 1, (12, 27), (13, 24 if i in (0, 7) else 25)); x, y = b.meio + 13, b.topo + 20 - h_
     for dx, dy, k in ((0, 0, "f"), (1, 0, "F"), (0, 1, "F"), (1, 1, "g")):
         ponto(o, x + dx, y + dy, k)
     return o
 
 
 def varrer(b, i):
-    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); a = (-6, -3, 1, 5, 8, 5, 1, -3)[i]; x, y = b.meio, b.topo; v = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); xa, ya, xb, yb = x - a * .4 + 2, y + 18, x + a, y + 42
+    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); a = L((-6, -3, 1, 5, 8, 5, 1, -3), i); x, y = b.meio, b.topo; v = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); xa, ya, xb, yb = x - a * .4 + 2, y + 18, x + a, y + 42
     for t in range(60):
         u = t / 59; ponto(v, xa + (xb - xa) * u, ya + (yb - ya) * u, "n"); ponto(v, xa + (xb - xa) * u + 1, ya + (yb - ya) * u, "M")
     for j in range(6):
@@ -239,27 +261,27 @@ def varrer(b, i):
 
 
 def espiar(b, i):
-    d = (0, -1, -2, -2, -1, 0, 1, 2)[i]; o = mover_cabeca(b.base.copy(), b.topo, d, 0); b.sem_braco(o, 1); b.braco(o, 1, (13, 18), (6 + d, 9)); return o
+    d = L((0, -1, -2, -2, -1, 0, 1, 2), i); o = mover_cabeca(b.base.copy(), b.topo, d, 0); b.sem_braco(o, 1); b.braco(o, 1, (13, 18), (6 + d, 9)); return o
 
 
 def embaixadinha(b, i):
-    h_ = (0, 9, 16, 20, 20, 16, 9, 0)[i]; o = b.base.copy(); o = mover_cabeca(o, b.topo, 0, 1 if i in (0, 7) else 0)
+    h_ = L((0, 9, 16, 20, 20, 16, 9, 0), i); o = b.base.copy(); o = mover_cabeca(o, b.topo, 0, 1 if i in (0, 7) else 0)
     if i in (0, 7):
         r = o.copy(); pe = o.crop((int(b.meio), b.topo + 40, Q, Q)); r.paste((0, 0, 0, 0), (int(b.meio) + 1, b.topo + 41, Q, Q)); r.alpha_composite(pe.crop((1, 3, pe.width, pe.height)), (int(b.meio) + 2, b.topo + 40)); o = r
     prop(o, "bola", b.meio + 6, b.topo + 34 - h_, espelho=i % 4 > 1); return o
 
 
 def barba_(b, i):
-    o = b.base.copy(); b.sem_braco(o, 1); y = (18, 20, 22, 24, 26, 24, 21, 18)[i]; b.braco(o, 1, (12, 27), (3, y)); return mover_cabeca(o, b.topo, -1 if i in (3, 4, 5) else 0, 0) if False else o
+    o = b.base.copy(); b.sem_braco(o, 1); y = L((18, 20, 22, 24, 26, 24, 21, 18), i); b.braco(o, 1, (12, 27), (3, y)); return mover_cabeca(o, b.topo, -1 if i in (3, 4, 5) else 0, 0) if False else o
 
 
 def cochilar(b, i):
     """Sentado no banco: o corpo desce e a cabeça vai caindo."""
-    return agachar(mover_cabeca(b.base.copy(), b.topo, (0, 0, 0, 1, 1, 1, 0, 0)[i], (0, 1, 2, 2, 3, 3, 2, 0)[i]), b.topo, 7)
+    return agachar(mover_cabeca(b.base.copy(), b.topo, L((0, 0, 0, 1, 1, 1, 0, 0), i), L((0, 1, 2, 2, 3, 3, 2, 0), i)), b.topo, 7)
 
 
 def tricotar(b, i):
-    o = mover_cabeca(b.base.copy(), b.topo, 0, 1); a = (0, 1, 2, 1, 0, -1, -2, -1)[i]; x, y = b.meio, b.topo + 27
+    o = mover_cabeca(b.base.copy(), b.topo, 0, 1); a = L((0, 1, 2, 1, 0, -1, -2, -1), i); x, y = b.meio, b.topo + 27
     b.braco(o, -1, (-10, 26), (-4, 28)); b.braco(o, 1, (10, 26), (4, 28)); prop(o, "la", x - 3, y - 1)
     for t in range(7):
         ponto(o, x - 5 + t + a * .4, y - 4 + t * .5, "f"); ponto(o, x + 5 - t - a * .4, y - 4 + t * .5, "f")
@@ -274,13 +296,13 @@ def mexer(b, i):
 
 
 def vigiar(b, i):
-    return mover_cabeca(b.base.copy(), b.topo, (0, -2, -2, -1, 0, 2, 2, 1)[i], 0)
+    return mover_cabeca(b.base.copy(), b.topo, L((0, -2, -2, -1, 0, 2, 2, 1), i), 0)
 
 
 # -------------------------------------------------------------- reações
 def acenar(b, i, forte=False):
-    o = b.base.copy(); b.sem_braco(o, 1); x = (11, 14, 17, 14, 11, 14, 17, 12)[i]; y = 10 if 0 < i < 7 else 17; b.braco(o, 1, (13, 19), (x, y))
-    return pular(o, (0, 2, 4, 2, 0, 2, 3, 0)[i]) if forte else mover_cabeca(o, b.topo, 1 if i in (2, 6) else 0, 0)
+    o = b.base.copy(); b.sem_braco(o, 1); x = L((11, 14, 17, 14, 11, 14, 17, 12), i); y = 10 if 0 < i < 7 else 17; b.braco(o, 1, (13, 19), (x, y))
+    return pular(o, L((0, 2, 4, 2, 0, 2, 3, 0), i)) if forte else mover_cabeca(o, b.topo, 1 if i in (2, 6) else 0, 0)
 
 
 def assustar(b, i):
@@ -289,15 +311,15 @@ def assustar(b, i):
         b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, -1, (-12, 22), (-8, 16)); b.braco(o, 1, (12, 22), (8, 16))
     elif i < 6:
         b.braco(o, 1, (11, 24), (3, 19)); b.braco(o, -1, (-11, 24), (-3, 19))
-    return pular(o, (2, 5, 6, 4, 1, 0, 0, 0)[i])
+    return pular(o, L((2, 5, 6, 4, 1, 0, 0, 0), i))
 
 
 def negar(b, i):
-    return mover_cabeca(b.base.copy(), b.topo, (0, -1, -2, 0, 2, 0, -1, 0)[i], 1 if i in (0, 7) else 0)
+    return mover_cabeca(b.base.copy(), b.topo, L((0, -1, -2, 0, 2, 0, -1, 0), i), 1 if i in (0, 7) else 0)
 
 
 def assentir(b, i):
-    return mover_cabeca(b.base.copy(), b.topo, 0, (0, 1, 2, 2, 0, 1, 2, 0)[i])
+    return mover_cabeca(b.base.copy(), b.topo, 0, L((0, 1, 2, 2, 0, 1, 2, 0), i))
 
 
 def dar_de_ombros(b, i):
@@ -306,21 +328,65 @@ def dar_de_ombros(b, i):
 
 def tirar_chapeu(b, i):
     """Bento e Sebastião levam a mão ao chapéu."""
-    o = b.base.copy(); b.sem_braco(o, 1); s = 1 < i < 7; b.braco(o, 1, (14, 17) if s else (12, 25), (8, 4) if s else (12, 20)); return mover_cabeca(o, b.topo, 0, (0, 0, 1, 2, 2, 1, 0, 0)[i])
+    o = b.base.copy(); b.sem_braco(o, 1); s = 1 < i < 7; b.braco(o, 1, (14, 17) if s else (12, 25), (8, 4) if s else (12, 20)); return mover_cabeca(o, b.topo, 0, L((0, 0, 1, 2, 2, 1, 0, 0), i))
 
 
+def cruzar(b, i):
+    """Braços cruzados, medindo de cima a baixo."""
+    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); d = 0 if 0 < i < 7 else 1
+    b.braco(o, -1, (-10, 27 + d), (4, 25 + d)); b.braco(o, 1, (10, 27 + d), (-4, 27 + d)); return mover_cabeca(o, b.topo, L((0, 0, -1, -1, 0, 1, 0, 0), i), 0)
+
+
+def recuar(b, i):
+    """Encolhe os ombros e recua um passo."""
+    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, -1, (-10, 25), (-3, 22)); b.braco(o, 1, (10, 25), (3, 22)); r = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); d = L((0, 1, 2, 3, 3, 3, 2, 1), i)
+    r.alpha_composite(o, (round(d), 0)); return mover_cabeca(r, b.topo, 0, 1)
+
+
+def abracar(b, i):
+    """Abre os braços para receber quem chega."""
+    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); a = L((12, 15, 17, 18, 18, 17, 15, 12), i); y = L((28, 24, 21, 20, 20, 21, 24, 28), i)
+    b.braco(o, -1, (-12, 23), (-a, y)); b.braco(o, 1, (12, 23), (a, y)); return pular(o, L((0, 1, 2, 1, 0, 1, 0, 0), i))
+
+
+def olhar(b, i):
+    """Só olha, e desvia."""
+    return mover_cabeca(b.base.copy(), b.topo, L((0, 0, 0, -1, -2, -2, -1, 0), i), 0)
+
+
+def festejar(b, i):
+    return acenar(b, i, True)
+
+
+# trabalho e, ao ver o herói: desconhecido, conhecido, amigo e próximo
 GESTOS = {
-    "garrick": (martelar, assentir), "cecilia": (arrumar, acenar), "thorne": (serrar, assentir), "bento": (capinar, tirar_chapeu), "ambrose": (barba_, negar), "eleanor": (ler, assustar), "marina": (anotar, acenar), "orvell": (colher, assentir), "davi": (mapa, acenar),
-    "vessa": (comer, acenar), "sebastiao": (cochilar, tirar_chapeu), "rowan": (pedrinha, dar_de_ombros), "livia": (varrer, acenar), "nyra": (espiar, assustar), "caio": (embaixadinha, lambda b, i: acenar(b, i, True)), "dalva": (tricotar, assentir), "maelis": (mexer, acenar), "edith": (vigiar, assustar),
+    "garrick": (martelar, cruzar, assentir, acenar, abracar), "cecilia": (arrumar, acenar, acenar, festejar, abracar), "thorne": (serrar, olhar, assentir, acenar, festejar), "bento": (capinar, assentir, tirar_chapeu, acenar, abracar),
+    "ambrose": (barba_, negar, cruzar, assentir, acenar), "eleanor": (ler, assustar, assentir, acenar, festejar), "marina": (anotar, assentir, acenar, acenar, abracar), "orvell": (colher, olhar, assentir, acenar, abracar),
+    "davi": (mapa, assentir, acenar, festejar, abracar), "vessa": (comer, acenar, acenar, festejar, abracar), "sebastiao": (cochilar, assentir, tirar_chapeu, acenar, abracar), "rowan": (pedrinha, cruzar, dar_de_ombros, assentir, acenar),
+    "livia": (varrer, assentir, acenar, festejar, abracar), "nyra": (espiar, assustar, acenar, festejar, abracar), "caio": (embaixadinha, acenar, festejar, festejar, abracar), "dalva": (tricotar, olhar, assentir, acenar, abracar),
+    "maelis": (mexer, acenar, acenar, abracar, abracar), "edith": (vigiar, assustar, recuar, acenar, abracar),
 }
 
 
 def folha(nome):
-    b = Corpo(nome); o = Image.new("RGBA", (Q * 8, Q * 2), (0, 0, 0, 0))
+    """Uma linha por gesto. Reações são únicas: começam e terminam na pose parada."""
+    b = Corpo(nome); o = Image.new("RGBA", (Q * QUADROS, Q * len(GESTOS[nome])), (0, 0, 0, 0))
     for l, g in enumerate(GESTOS[nome]):
-        for i in range(8):
-            o.paste(g(b, i), (i * Q, l * Q))
+        for k in range(QUADROS):
+            o.paste(g(b, Tempo(k * 8 / QUADROS if l == 0 else min(7.99, k * 8 / QUADROS))), (k * Q, l * Q))
     return o
+
+
+def coracao(cheio):
+    """Coração de 10x10 da caixa de diálogo."""
+    im = Image.new("RGBA", (10, 10), (0, 0, 0, 0)); des = (".kk...kk..", "krrk.krrk.", "krwrkrrrk.", "krrrrrrRk.", "krrrrrrRk.", ".krrrrRk..", "..krrRk...", "...kRk....", "....k.....")
+    for j, l in enumerate(des):
+        for i, k in enumerate(l):
+            if k == "k":
+                im.putpixel((i, j), P["R"] if cheio else P["g"])
+            elif k != "." and cheio:
+                im.putpixel((i, j), P[k])
+    return im
 
 
 def balao(nome):
@@ -339,12 +405,10 @@ def balao(nome):
 
 
 if __name__ == "__main__":
-    s = Image.new("RGBA", (16 * 50, 9 * 62 + 24), (140, 187, 115, 255))
+    s = Image.new("RGBA", (16 * 50, 9 * 66), (140, 187, 115, 255))
     for n, nome in enumerate(GESTOS):
         g = folha(nome)
-        for l in range(2):
-            for k, i in enumerate((1, 3, 5, 6) if l == 0 else (1, 2, 4, 5)):
-                s.alpha_composite(g.crop((i * 80 + 12, l * 80 + 4, i * 80 + 66, l * 80 + 68)), ((n % 2) * 400 + (l * 4 + k) * 50, n // 2 * 62))
-    for k, n in enumerate(BALOES):
-        s.alpha_composite(balao(n), (6 + k * 26, 9 * 62 + 2))
-    s.resize((2400, 1746), 0).convert("RGB").save(sys.argv[1])
+        for l in range(4):
+            for k, i in enumerate((4, 9)):
+                s.alpha_composite(g.crop((i * 80 + 12, (l + 1) * 80 + 2, i * 80 + 66, (l + 1) * 80 + 68)), ((n % 2) * 400 + (l * 2 + k) * 50, n // 2 * 66))
+    s.resize((2400, 1782), 0).convert("RGB").save(sys.argv[1])

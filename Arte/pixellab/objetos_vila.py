@@ -68,25 +68,18 @@ def elipse(im, cx, cy, rx, ry, f):
 
 # ------------------------------------------------------------------ balanço
 def balanco(k):
-    """Balanço amarrado no galho de uma árvore. Oito quadros de um vaivém lento."""
-    im = tela(150, 166); vai = 3.2 * math.sin(k / 8 * 2 * math.pi)
-    elipse(im, 44 + vai * .5, 158, 17, 4, lambda x, y, e: SOMBRA)
-    veg.tronco(im, 98, 165, 98); g = tela(150, 166)
-    pau(g, 96, 104, 20, 84, 8, PAU, 5, 5, .5); pau(g, 44, 88, 30, 72, 4, PAU, 6, 1, .5); pau(g, 101, 106, 124, 76, 7, PAU, 8, -2, .4); pau(g, 97, 108, 94, 70, 11, PAU, 9, 1, .3)
-    im.alpha_composite(contorno(g)); s = tela(150, 166)
-    for x, y, fim, d in ((33, 89, 138, 0), (57, 95, 141, 1)):                      # cordas: uma foi emendada
+    """Balanço pendurado na árvore aprovada: as cordas saem de dentro da copa. Dezesseis quadros de um vaivém lento."""
+    arv = veg.A1; im = tela(arv.width, arv.height + 3); vai = 3.2 * math.sin(k / 16 * 2 * math.pi)
+    elipse(im, 24 + vai * .5, 157, 14, 3.4, lambda x, y, e: SOMBRA if e < .92 else None); s = tela(im.width, im.height)
+    for x, y, fim, d in ((15, 72, 139, 0), (34, 76, 141, 1)):              # cordas: uma foi emendada
         for j in range(fim - y):
-            f = j / (fim - y); xx = x + vai * f ** 1.4 + .7 * math.sin(j / 9 + d); pt(s, xx, y + j, CORDA[0 if (j + d) % 4 < 2 else 1]); pt(s, xx + 1, y + j, CORDA[1 if (j + d) % 4 < 2 else 2])
-        for j in range(5):                                             # voltas no galho
-            b.ret(s, x - 1 - (j % 2), y - 7 + j * 2, 4, 1, CORDA[j % 2]); b.ret(s, x - 1, y - 6 + j * 2, 4, 1, CORDA[2])
+            f = j / (fim - y); xx = x + vai * f ** 1.4 + .6 * math.sin(j / 11 + d); pt(s, xx, y + j, CORDA[0 if (j + d) % 4 < 2 else 1]); pt(s, xx + 1, y + j, CORDA[1 if (j + d) % 4 < 2 else 2])
         if d:
-            b.ret(s, int(x + vai * .4) - 1, y + 21, 4, 3, CORDA[0]); b.ret(s, int(x + vai * .4) - 1, y + 23, 4, 1, CORDA[2]); pt(s, x + vai * .4 + 3, y + 24, CORDA[1])
-    pau(s, 28 + vai, 139, 64 + vai, 142, 5, CLARO, 9)
-    for x, y in ((33, 141), (58, 144)):
+            q = int(x + vai * .5); b.ret(s, q - 1, y + 38, 4, 3, CORDA[0]); b.ret(s, q - 1, y + 40, 4, 1, CORDA[2]); pt(s, q + 3, y + 41, CORDA[1])
+    pau(s, 10 + vai, 139, 41 + vai, 142, 5, CLARO, 9)
+    for x, y in ((15, 141), (35, 143)):
         b.ret(s, int(x + vai), y, 2, 3, CORDA[1])
-    im.alpha_composite(contorno(s))
-    veg.copa(im, veg.A1, [(28, 66, 23, 16), (122, 66, 24, 20), (96, 74, 28, 19), (62, 68, 28, 17), (48, 42, 30, 25), (102, 40, 31, 26), (75, 25, 30, 21)], sem=14)
-    return im
+    im.alpha_composite(contorno(s)); im.alpha_composite(arv, (0, 3)); return im
 
 
 # ------------------------------------------------------------------ varal
@@ -101,7 +94,7 @@ def pano(im, perfil, x, corda, tons, vento, sem):
 
 
 def varal(k):
-    v = (0, .7, 1, .3)[k]; im = tela(112, 66); r = random.Random(3)
+    v = .5 - .5 * math.cos(k / 8 * 2 * math.pi); im = tela(112, 66); r = random.Random(3)
     pau(im, 9, 64, 6, 10, 5, PAU, 21, 1.5); pau(im, 6, 14, 1, 4, 3, PAU, 22); pau(im, 6, 14, 12, 3, 3, PAU, 23); pau(im, 103, 65, 106, 13, 5, PAU, 24, -1); pau(im, 106, 16, 101, 7, 3, PAU, 25); pau(im, 60, 65, 57, 22, 3, CLARO, 26, 1)
     im = contorno(im); ro = tela(112, 66); alt = lambda x: 10 + (12 * math.sin((x - 7) / 50 * math.pi) if x < 57 else 9 * math.sin((x - 57) / 48 * math.pi) + 6 * (106 - x) / 49) + (6 * (x - 7) / 50 if x < 57 else 0)
     creme, azul, rosa, mos = [c(x) for x in ("#f2e8cf", "#dccdad", "#ab9b80")], [c(x) for x in ("#6b93a4", "#4b7488", "#33526a")], [c(x) for x in ("#e2a19a", "#c4766f", "#93504f")], [c(x) for x in ("#d8b060", "#b88a42", "#86602f")]
@@ -439,7 +432,7 @@ OBJETOS = {"calcada": calcada, "carroca": carroca, "quadro": quadro, "banco": ba
            "banca1": lambda: banca("#b8482f", ((20, 20, cenouras), (43, 21, fruta(("#a6d06a", "#74b061", "#2f6b52"), 3.4)), (64, 18, fruta(("#f08a6a", "#c03a34", "#7a2632"), 2.6, "#4c8c58")), (82, 14, paes)), 141, frente1),
            "banca2": lambda: banca("#3f6a80", ((22, 24, tecidos), (47, 21, potes), (72, 24, paes)), 153, frente2),
            "plantio1": lambda: plantio("planta_cenoura", 5), "plantio2": lambda: plantio("planta_couve", 8)}
-VIVOS = {"balanco": (balanco, 8), "varal": (varal, 4)}
+VIVOS = {"balanco": (balanco, 16), "varal": (varal, 8)}
 
 
 if __name__ == "__main__":

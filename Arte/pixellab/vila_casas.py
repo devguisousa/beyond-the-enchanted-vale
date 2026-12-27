@@ -234,12 +234,12 @@ def moinho():
 
 
 def pas():
-    """Seis quadros das pás, em um giro de 90 graus. 144x144 cada."""
-    o = tela(144 * 6, 144)
-    for k in range(6):
+    """Doze quadros das pás, em um giro de 90 graus. 144x144 cada."""
+    o = tela(144 * 12, 144)
+    for k in range(12):
         im = tela(144, 144); px = {}
         for a in range(4):
-            t = math.radians(a * 90 + k * 15); dx, dy = math.cos(t), math.sin(t); nx, ny = -dy, dx
+            t = math.radians(a * 90 + k * 7.5); dx, dy = math.cos(t), math.sin(t); nx, ny = -dy, dx
             for i in range(0, 260):
                 s = i / 4
                 for j in range(-6, 60):
@@ -309,12 +309,12 @@ NUVEM = (  # fumaça desenhada em bolos desiguais: 0 claro a 2 escuro
 
 
 def fumaca():
-    """Oito quadros de fumaça que sobe, cresce e se desfaz. 32x56 cada."""
-    o = tela(32 * 8, 56); cores = [(236, 232, 224), (206, 204, 204), (172, 172, 182)]
-    for k in range(8):
+    """Dezesseis quadros de fumaça que sobe, cresce e se desfaz. 32x56 cada."""
+    o = tela(32 * 16, 56); cores = [(236, 232, 224), (206, 204, 204), (172, 172, 182)]
+    for k in range(16):
         im = tela(32, 56)
         for p in range(4):
-            f = ((k / 8) + p) / 4; m_ = NUVEM[p]; y = 48 - f * 48; x = 12 + 3.2 * math.sin(f * 5 + 1) + f * 6 - len(m_[0]) / 2; alfa = int(225 * (1 - f) ** .7)
+            f = ((k / 16) + p) / 4; m_ = NUVEM[p]; y = 48 - f * 48; x = 12 + 3.2 * math.sin(f * 5 + 1) + f * 6 - len(m_[0]) / 2; alfa = int(225 * (1 - f) ** .7)
             for j, l in enumerate(m_):
                 for i, q in enumerate(l):
                     xx, yy = int(x + i), int(y + j)

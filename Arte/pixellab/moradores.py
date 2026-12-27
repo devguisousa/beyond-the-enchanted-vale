@@ -179,12 +179,50 @@ def coque(o, q, seg, d, s, v, topo, x0, x1):
     f.colar(o, {p: c for p, c in px.items() if d > 1 or not o.getpixel(p)[3] or sum(o.getpixel(p)[:3]) < 60})
 
 
+def contornar_cabeca(o, topo, ate):
+    """Refaz o contorno da cabeça depois de mudar a silhueta."""
+    novo = [(x, y) for y in range(max(0, topo - 2), topo + ate) for x in range(1, Q - 1) if not o.getpixel((x, y))[3] and any(o.getpixel((x + i, y + j))[3] and o.getpixel((x + i, y + j))[:3] != LINHA[:3] for i, j in ((1, 0), (-1, 0), (0, 1)) if 0 <= y + j < Q)]
+    for p in novo:
+        o.putpixel(p, LINHA)
+
+
+TUFO = ("..00.", ".0011", "00112", "01122", ".1122", ".123.", "..2..")
+
+
 def careca(o, q, seg, d, s, v, topo, x0, x1):
-    """Sem cabelo no alto; sobra dos lados e atrás."""
-    for (x, y), k in seg.items():
-        lim = 8 if d in (0, 1) else 6 if d == 2 else 7
-        if k == "cabelo" and y - topo < lim - (2 if abs(x - (x0 + x1) / 2) > 6 else 0):
-            u = (x - x0) / (x1 - x0); o.putpixel((x, y), PELE[0 if u < .45 and y - topo > 2 else 1 if u < .75 else 2] + (255,))
+    """Crânio redondo à mostra, com cabelo ralo só dos lados e atrás."""
+    cx = (x0 + x1) / 2 + (0, .5, .5, 0, 0)[d]; rx, cy, ry = (x1 - x0) / 2 + .4, topo + 9.6, 7.8
+
+    def pele_(x, y):
+        a, e = (x - cx) / rx, (y - cy) / ry; luz = -(a * .62 + e * .55) + .30 * (1 - a * a - e * e)
+        return PELE[0 if luz > .42 else 1 if luz > -.12 else 2] + (255,)
+    for y in range(topo - 2, topo + 14):
+        for x in range(int(cx - rx - 5), int(cx + rx + 6)):
+            k = seg.get((x, y)); dentro = ((x - cx) / rx) ** 2 + ((min(y, cy) - cy) / ry) ** 2 <= 1
+            if y < cy:
+                if k == "pele" and y > topo + 8 or k in ("rosto", "camisa") and sum(o.getpixel((x, y))[:3]) > 660:
+                    continue
+                if dentro:
+                    if y < topo + 9 or k in (None, "cabelo", "rosto"):
+                        o.putpixel((x, y), pele_(x, y))
+                elif k is not None or o.getpixel((x, y))[3]:
+                    o.putpixel((x, y), (0, 0, 0, 0))
+            elif k in ("cabelo", "rosto") and sum(o.getpixel((x, y))[:3]) < 660 and d < 3 and (abs(x - cx) < rx - 2.6 if d == 0 else x > cx - 1.5):
+                o.putpixel((x, y), pele_(x, y))
+    atras = {1: -2.5, 2: -1.0}.get(d)
+    for y in range(topo + 6, topo + 15):                               # faixa de cabelo ralo
+        for x in range(int(cx - rx - 1), int(cx + rx + 2)):
+            franja = topo + 8.2 + 1.1 * math.sin(x * 1.3) - (1.4 if d in (1, 2) and x < cx - 4 else 0)
+            if y >= franja and abs(x - cx) <= rx + (.6 if y < topo + 12 else -.6) and (d > 2 or atras is not None and x < cx + atras - (y - topo - 8) * .15) and seg.get((x, y)) != "gola":
+                n = 1 + (x - cx) / rx * .9 + (1 if (x * 2 + y // 3) % 5 == 0 else 0) + (1 if y > topo + 12 else 0); o.putpixel((x, y), h.FIO[max(0, min(3, int(n)))] + (255,))
+    if d == 0:
+        f.mascara(o, TUFO, int(cx - rx - 2), topo + 7); f.mascara(o, TUFO, int(cx + rx - 2), topo + 7, True)
+        for x in (-5, -4, -3, 3, 4, 5):                                # sobrancelhas grossas
+            o.putpixel((int(cx + x), topo + 9 + (abs(x) == 5)), h.FIO[0] + (255,))
+    elif d < 3:
+        for x in ((1, 2, 5, 6) if d == 1 else (4, 5, 6)):
+            o.putpixel((int(cx + x), topo + 9), h.FIO[0] + (255,))
+    contornar_cabeca(o, topo, 15)
 
 
 def trancado(o, q, seg, d, s, v, topo, x0, x1):
@@ -362,21 +400,47 @@ def maelis(q, d, i, a):
 
 
 def edith(q, d, i, a):
-    """Lenço vinho na cabeça, vestido marrom-oliva e xale escuro."""
-    xale = [(116, 94, 84), (90, 72, 70), (64, 50, 56), (42, 32, 42)]; vest = [(140, 130, 96), (110, 100, 78), (80, 72, 62), (52, 46, 46)]; len_ = [(176, 78, 80), (142, 56, 66), (104, 40, 54), (70, 28, 44)]
+    """Lenço de pano amarrado embaixo do queixo, vestido marrom-oliva e xale escuro."""
+    xale = [(116, 94, 84), (90, 72, 70), (64, 50, 56), (42, 32, 42)]; vest = [(140, 130, 96), (110, 100, 78), (80, 72, 62), (52, 46, 46)]; P = [(206, 104, 96), (172, 74, 76), (134, 52, 64), (96, 36, 52), (66, 26, 42)]
     topo = q.getbbox()[1]
 
     def atras(r, d, topo, meio):
-        for y in range(topo, topo + 15):
-            for x in range(Q):
-                p = r.getpixel((x, y)); k = y - topo
-                if p[3] and p[:3] in GRISALHO and (k < 8 or d > 2 or d == 2 and x < meio + 1 or abs(x - meio) > 6.5):
-                    r.putpixel((x, y), len_[GRISALHO.index(p[:3]) if GRISALHO.index(p[:3]) < 4 else 3] + (255,))
-        if d in (3, 4):                                                # pontas do nó
-            for j in range(8):
-                for k in (-2, -1, 1, 2):
-                    if j > 1 or abs(k) == 1:
-                        r.putpixel((int(meio) + k + (j // 3 if k > 0 else -(j // 3)), topo + 14 + j), len_[1 + (abs(k) == 2) + (j > 5)] + (255,))
+        linha = [x for y in range(topo + 4, topo + 8) for x in range(Q) if r.getpixel((x, y))[3]]; cx = (min(linha) + max(linha)) / 2; rx, cy, ry = 9.2, topo + 8.6, 8.4
+        fim = 15 if d < 3 else 16; fx, fr = {0: (cx, 5.9), 1: (cx + 2.4, 5.6), 2: (cx + 6, 5.4)}.get(d, (0, 0))
+
+        def na_cara(x, y):                                             # o rosto original fica intacto
+            return d < 3 and ((x - fx) / fr) ** 2 + ((y - topo - 11.3) / 5.0) ** 2 < 1 or d in (1, 2) and x > fx and y > topo + 7
+        for y in range(topo - 1, topo + 22):
+            for x in range(int(cx - 15), int(cx + 16)):
+                k = y - topo; u = (x - cx) / rx; p = r.getpixel((x, y))
+                if d == 1 and k <= 14 and x > fx + fr + .5:
+                    r.putpixel((x, y), (0, 0, 0, 0)); continue
+                if na_cara(x, y):
+                    continue
+                if k <= 8.6:
+                    dentro = u * u + ((y - cy) / ry) ** 2 <= 1
+                elif d > 2:                                            # atrás, o pano desce em ponta
+                    dentro = abs(x - cx) < 9 - max(0, k - 11) * (1.15 if k > 13 else .35)
+                else:                                                  # dos lados do rosto, até o queixo
+                    dentro = k <= fim and (abs(x - cx) < 8.8 - max(0, k - 10) * .75 if d == 0 else cx - 8.8 + max(0, k - 11) * .6 < x < fx)
+                if dentro:
+                    n = 1.1 + u * 1.0 + (k / 15) * .7; dobra = (math.atan2(k - 15, x - cx + (4 if d in (1, 2) else 0)) * 5 if d < 3 else (x - cx) * .55 + k * .12) % 2; n += .8 if dobra < .4 else -.3 if .9 < dobra < 1.4 else 0
+                    if d < 3 and any(na_cara(x + g, y + e) for g in (-1, 0, 1) for e in (0, 1)):   # barra em volta do rosto
+                        n = .2 if u < .3 else 1
+                    elif 2 < k < 12 and (x * 3 + y * 5) % 17 == 0:
+                        n = 0                                          # pintinhas claras
+                    r.putpixel((x, y), P[max(0, min(4, int(n)))] + (255,))
+                elif p[3] and (k <= 13 or k <= 16 and p[:3] in GRISALHO):
+                    r.putpixel((x, y), (0, 0, 0, 0))
+                elif d > 2 and k > 12 and abs(x - cx) < 10 - max(0, k - 12) * 1.15 and p[3]:
+                    r.putpixel((x, y), P[4] + (255,))                    # sombra da ponta sobre o xale
+        if d < 3:
+            qx = int(cx) + (0, 3, 5)[d]                                    # nó e duas pontas
+            for i_, l in enumerate(("..11..", ".0112.", ".1123.", "11.123", "12..23", "2...3.")):
+                for g, k in enumerate(l):
+                    if k != ".":
+                        r.putpixel((qx - 3 + g, topo + 15 + i_), P[int(k)] + (255,))
+        contornar_cabeca(r, topo, fim)
     return preso(vestida(q, GRISALHO, xale, vest), q, d, topo, GRISALHO, xale, vest, atras)
 
 

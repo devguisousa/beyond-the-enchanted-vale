@@ -16,6 +16,7 @@ import agua  # noqa: E402
 import gestos  # noqa: E402
 import heroina  # noqa: E402
 import horta  # noqa: E402
+import interface  # noqa: E402
 import interior  # noqa: E402
 import lina  # noqa: E402
 import mapa  # noqa: E402
@@ -147,6 +148,9 @@ def main():
         gestos.folha(n).save(f"{d}/{n}_gestos.png")
         if n in moradores.IRIS:
             moradores.piscar(n).save(f"{d}/{n}_piscar.png")
+    interface.exportar(pasta("UI", "Frames"))
+    for cheio in (True, False):
+        gestos.coracao(cheio).save(f"{pasta('UI')}/coracao_{'cheio' if cheio else 'vazio'}.png")
     for n in gestos.BALOES:
         gestos.balao(n).save(f"{pasta('UI', 'Emotes')}/{n}.png")
     aldeia = pasta("Environments", "Village")

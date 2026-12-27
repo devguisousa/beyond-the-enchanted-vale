@@ -205,7 +205,8 @@ POSICOES = [("arvore1", 462, 70), ("arvore1", 34, 112), ("arvore2", 128, 122), (
 
 def main():
     os.makedirs(SAIDA, exist_ok=True)
-    personagem("heroi", ("andar", "correr")).save(f"{SAIDA}/heroi.png")
+    import estavel
+    estavel.folha(personagem("heroi", ("andar", "correr"))).save(f"{SAIDA}/heroi.png")
     personagem("morgana", ("andar",), ajuste=realcar_roxo).save(f"{SAIDA}/morgana.png")
     ch = chao()
     ob = {n: objeto(n) for n in ("casa", "arvore1", "arvore2", "muro", "cerca", "barril", "toco", "lampiao")}
