@@ -8,6 +8,7 @@ namespace EnchantedVale.Dialogue
     public sealed class DialogueTrigger : MonoBehaviour, IInteractable
     {
         [SerializeField] DialogueData dialogue;
+        [SerializeField] string hint = "Conversar";
         [SerializeField] SpriteRenderer prompt;
         [SerializeField] DialogueBox box;
 
@@ -18,6 +19,8 @@ namespace EnchantedVale.Dialogue
         public bool IsOpen { get; private set; }
 
         void Awake() => prompt.enabled = false;
+
+        public string HintFor(PlayerController player) => hint;
 
         public void SetHighlighted(bool highlighted) => prompt.enabled = highlighted;
 

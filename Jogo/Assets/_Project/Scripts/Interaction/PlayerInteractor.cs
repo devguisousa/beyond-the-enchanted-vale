@@ -5,16 +5,21 @@ using UnityEngine.InputSystem;
 
 namespace EnchantedVale.Interaction
 {
-    /// <summary>Acha o alvo mais próximo, destaca e interage quando o botão é apertado.</summary>
+    /// <summary>Acha o alvo mais próximo à frente, destaca e interage quando o botão é apertado.</summary>
     [RequireComponent(typeof(PlayerController))]
     public sealed class PlayerInteractor : MonoBehaviour
     {
         [SerializeField] InputActionReference interactAction;
         [SerializeField] float reach = 1.25f;
+        [Tooltip("O alvo é medido a partir de um ponto à frente do herói.")]
+        [SerializeField] float lookAhead = 0.5f;
 
         readonly List<Collider2D> hits = new();
         PlayerController player;
         IInteractable target;
+
+        /// <summary>Texto da ação disponível, ou nulo.</summary>
+        public string Hint { get; private set; }
 
         void Awake() => player = GetComponent<PlayerController>();
         void OnEnable() => interactAction.action.Enable();
@@ -23,6 +28,7 @@ namespace EnchantedVale.Interaction
         void Update()
         {
             ChangeTarget(player.CanAct ? FindNearest() : null);
+            Hint = target?.HintFor(player);
             if (target != null && interactAction.action.WasPressedThisFrame())
             {
                 var chosen = target;
@@ -35,12 +41,13 @@ namespace EnchantedVale.Interaction
         {
             Vector2 origin = transform.position;
             Physics2D.OverlapCircle(origin, reach, ContactFilter2D.noFilter, hits);
+            Vector2 focus = origin + player.LookDirection * lookAhead;
             IInteractable nearest = null;
             float best = float.MaxValue;
             foreach (var hit in hits)
             {
-                if (!hit.TryGetComponent(out IInteractable candidate)) continue;
-                float distance = (candidate.Position - origin).sqrMagnitude;
+                if (!hit.TryGetComponent(out IInteractable candidate) || candidate.HintFor(player) == null) continue;
+                float distance = (candidate.Position - focus).sqrMagnitude;
                 if (distance >= best) continue;
                 best = distance;
                 nearest = candidate;

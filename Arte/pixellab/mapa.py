@@ -52,14 +52,15 @@ def objetos():
     """Lista de (nome, x, base y) em tiles."""
     cx, cy = CASA
     o = [("casa", cx, cy), ("barril", cx - 3.9, cy + .2), ("toco", cx + 5.0, cy + .1), ("lampiao", cx + 1.9, cy + .85),
-         ("cerca", cx - 6.3, cy + 1.4), ("horta", cx - 6.2, cy + 3.1), ("muro", cx + 8.6, cy + .9),
+         ("cerca", cx - 6.3, cy + 1.4), ("muro", cx + 8.6, cy + .9),
          ("placa", 36.7, 19.7), ("lampiao", 33.3, 19.7), ("cerca", 34.6, 25.6), ("cerca", 30.75, 25.6), ("cerca", 39.6, 25.7), ("placa_fechado", 36.9, 25.9),
          ("marco1", 25.4, 17.6), ("marco2", 23.4, 18.3), ("marco3", 27.3, 18.5), ("pedra1", 24.4, 19.1), ("pedra3", 28.4, 17.6),
          ("portao", *PORTAO), ("lampiao", 44.2, 8.1), ("lampiao", 49.8, 8.1), ("muro", 42.0, 7.2), ("muro", 52.0, 7.2), ("muro", 38.3, 7.2), ("muro", 55.7, 7.2),
          ("arbusto1", 40.2, 8.3), ("arbusto3", 53.7, 8.4), ("arbusto2", 21.4, 17.9)]
+    o += [("canteiro", 3.7 + i, 21.65 + j * .9) for j in range(3) for i in range(5)]
     r = random.Random(4)
-    ocupado = [(x, y, {"casa": 4.6, "portao": 3.6, "horta": 2.4, "cerca": 2.4, "muro": 2.1}.get(n, 1.2)) for n, x, y in o]
-    clareiras = [(cx, cy + 1, 8.2, 5.4), (25.4, 18.4, 3.6, 2.6), (47, 9, 5.5, 4.5), (cx - 2, cy + 7.5, 4.2, 2.6)]
+    ocupado = [(x, y, {"casa": 4.6, "portao": 3.6, "canteiro": .9, "cerca": 2.4, "muro": 2.1}.get(n, 1.2)) for n, x, y in o]
+    clareiras = [(cx, cy + 1, 8.2, 5.4), (25.4, 18.4, 3.6, 2.6), (47, 9, 5.5, 4.5), (cx - 2, cy + 7.5, 4.2, 2.6), (5.7, 22.4, 4.4, 3.2)]
 
     def livre(x, y, raio):
         return all(math.hypot(x - a, (y - b) * 1.3) > raio + c * .72 for a, b, c in ocupado)
@@ -67,7 +68,7 @@ def objetos():
     def cobre_caminho(x, y):                                 # a copa não pode esconder a passagem
         return any(dist_caminho((x + dx, y - dy)) < .35 for dx in (-1.9, -.9, 0, .9, 1.9) for dy in (0, 1.2, 2.2, 3.2, 4.2, 5))
 
-    marcos = [(x, y) for n, x, y in o if n in ("casa", "horta", "cerca", "muro", "portao", "placa", "placa_fechado", "lampiao", "marco1", "marco2", "marco3", "barril", "toco")]
+    marcos = [(x, y) for n, x, y in o if n in ("casa", "canteiro", "cerca", "muro", "portao", "placa", "placa_fechado", "lampiao", "marco1", "marco2", "marco3", "barril", "toco")]
 
     def esconde_marco(x, y):                                 # nem os pontos de interesse
         return any(abs(x - a) < 4.0 and 0 < y - c < 6.2 for a, c in marcos)
@@ -116,8 +117,8 @@ def previa(c, arq):
     for y in range(0, im.height, man.height):
         for x in range(0, im.width, man.width):
             t = Image.new("RGBA", im.size, (0, 0, 0, 0)); t.paste(man, (x, y)); im = Image.alpha_composite(im, t)
-    for n, x, y in sorted(c["objetos"], key=lambda o: (0 if o[0].startswith("flores") or o[0] == "horta" else 1, o[2])):
-        p = Image.open(f"{m.SAIDA}/{n.replace('_fechado', '')}.png").convert("RGBA")
+    for n, x, y in sorted(c["objetos"], key=lambda o: (0 if o[0].startswith("flores") or o[0] == "canteiro" else 1, o[2])):
+        p = Image.open(f"{m.SAIDA}/{'horta/canteiro_seco' if n == 'canteiro' else n.replace('_fechado', '')}.png").convert("RGBA")
         im.paste(p, (round(x * T - p.width / 2), round(y * T - p.height)), p)
     im.convert("RGB").save(arq)
 

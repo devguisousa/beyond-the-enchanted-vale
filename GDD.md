@@ -78,6 +78,10 @@ Só personagens adultos elegíveis podem ter romance.
 - Herói e cenário aprovados na versão feita no PixelLab (`Arte/pixellab/`), combinada com ajustes por código.
 - Padrão completo em `ART_GUIDELINES.md`.
 
+### Mapa inicial
+- Da casa até o portão do vilarejo, ao norte, com clareira de pedras antigas, encruzilhada e estrada do lago ao sul, fechada.
+- Textos das placas e da pedra em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/`.
+
 ### Morgana
 - Aparência e primeira conversa aprovadas. Texto em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/MorganaFirstMeeting.asset`.
 
@@ -89,8 +93,11 @@ Só personagens adultos elegíveis podem ter romance.
 - Usar raridade ou qualidade nos equipamentos, não as duas.
 - Repositório privado `beyond-the-enchanted-vale`.
 
-- Traçado do mapa da casa até o vilarejo: clareira com pedras antigas, encruzilhada, estrada do lago ao sul (fechada) e portão ao norte.
-- Textos das placas e da pedra antiga, em `Jogo/Assets/_Project/ScriptableObjects/Dialogue/`.
+- Tempo: 1 hora de jogo a cada 40 segundos (um dia em 16 minutos). O dia vira às 6h. O relógio para em conversas e no inventário.
+- Anoitecer das 17h às 20h15 e amanhecer das 4h30 às 7h15.
+- Cenoura em 3 dias regados e couve em 4. Cada colheita dá 2 unidades e devolve 1 semente. Sem água, a planta não cresce, mas também não morre.
+- Início com regador, 9 sementes de cenoura e 6 de couve.
+- Regador sem limite de água.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto
@@ -103,12 +110,14 @@ Só personagens adultos elegíveis podem ter romance.
 - Detalhes do ritual e dos fragmentos.
 - Conceito dos cinco chefes.
 - Quantidade de regiões principais.
-- Ciclo de dia e noite.
+- O que acontece com quem passa a noite acordado.
 
 ## 4. Sistemas implementados
 - Movimento do herói: 8 direções, andar, correr e colisão.
 - Animação de personagens: parado, andar e correr.
-- Iluminação de dia, entardecer e noite, ainda provisória (tecla N).
+- Relógio com dia, hora e luz automática. Dormir na porta da casa leva à manhã seguinte.
+- Horta: plantar, regar e colher, com crescimento só em dias regados.
+- Inventário com pilhas e barra rápida.
 - NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
 - Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
 - Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
@@ -116,4 +125,4 @@ Só personagens adultos elegíveis podem ter romance.
 - Árvores e casa ficam transparentes quando o herói passa atrás.
 
 ## 5. Sistemas não implementados
-Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, troca de regiões, inventário, combate, agricultura, pesca, construção, magia, relacionamentos, missões, ciclo de tempo e salvamento.
+Todos os demais, entre eles: rotina de NPCs, escolhas de diálogo, troca de regiões, combate, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e salvamento.

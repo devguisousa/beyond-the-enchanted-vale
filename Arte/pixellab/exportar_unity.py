@@ -11,13 +11,14 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
+import horta  # noqa: E402
 import mapa  # noqa: E402
 import pecas  # noqa: E402
 
 PROJ = os.path.join(m.AQUI, "..", "..", "Jogo", "Assets", "_Project")
 ART = os.path.join(PROJ, "Art")
 OBJETOS = ("casa", "arvore1", "arvore2", "muro", "cerca", "barril", "toco", "lampiao")
-SEM_SOMBRA = ("horta", "flores1", "flores2", "flores3")
+SEM_SOMBRA = ("flores1", "flores2", "flores3")
 JANELA = (38, 136, 72, 156)          # vidros da casa, acima das flores (no recorte da casa)
 
 
@@ -84,6 +85,8 @@ def main():
     tecla("E").save(f"{pasta('UI')}/tecla_e.png")
     amb, chao = pasta("Environments", "Valley"), pasta("Tilesets", "GrassDirt")
     pecas.main()
+    horta.exportar(f"{m.SAIDA}/horta")
+    horta.exportar(pasta("Farming"))
     for n in OBJETOS + tuple(pecas.PECAS):
         im = Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA")
         im.save(f"{amb}/{n}.png")

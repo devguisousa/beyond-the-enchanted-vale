@@ -336,5 +336,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Dialogue.DialogueTrigger
   dialogue: {fileID: 0}
+  hint: Examinar
   prompt: {fileID: 5826651306112092983}
   box: {fileID: 0}

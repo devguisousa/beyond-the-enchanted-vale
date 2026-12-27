@@ -36,6 +36,17 @@ NpcController -> PatrolRoute (regra) -> Rigidbody2D
 - Durante a conversa, `PlayerController.Lock` trava os controles.
 - As falas ficam em `DialogueData`. Saber se o herói já conheceu o NPC é estado de jogo: hoje fica no `DialogueTrigger` e vai para o salvamento quando ele existir.
 
+## Tempo, itens e horta
+```
+GameTime -> GameClock (regra) -> DayStarted -> Garden -> SoilPlot -> PlotState (regra)
+        \-> DayLighting -> luz ambiente e NightGlow
+PlayerInventory -> Inventory (regra) -> Hud
+```
+- `HintFor` de cada `IInteractable` diz o que o botão faz agora. Sem ação possível, o alvo é ignorado.
+- `SoilPlot` decide entre plantar, regar e colher pelo estado do canteiro e pelo item na mão.
+- Itens têm `Id` estável, que será usado no salvamento.
+- `PlotState`, `GameClock` e `Inventory` não dependem de cena e já estão prontos para serem salvos.
+
 ## Mapa
 ```
 Arte/pixellab/mapa.py -> valley_road_layout.json -> ValleyRoadBuilder -> ValleyRoad.unity
@@ -50,10 +61,11 @@ Arte/pixellab/mapa.py -> valley_road_layout.json -> ValleyRoadBuilder -> ValleyR
 | Ordem | Conteúdo |
 |---|---|
 | -100 | Chão (Tilemap) |
-| -95 e -80 | Manchas de tom, flores e horta |
+| -95 e -80 | Manchas de tom, flores e canteiros |
 | -50 e -40 | Sombras |
 | 0 | Objetos e personagens, ordenados pela posição vertical do pivô |
 | 1 | Brilhos sem iluminação, como a janela acesa |
+| 10 e 20 | Tecla de ação e ícones de resposta |
 
 ## Escala e câmera
 - 32 px = 1 unidade. Resolução base de 640×360, com Pixel Perfect Camera.

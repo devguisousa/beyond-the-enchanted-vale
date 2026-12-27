@@ -161,22 +161,6 @@ def flores(cor, sem):
     return im
 
 
-def horta():
-    im, n3 = Image.new("RGBA", (106, 50), (0, 0, 0, 0)), b.ruido(3, 5)
-    c = b.c
-    for i in range(3):
-        y = 2 + i * 17
-        for x in range(1, 105):
-            t = 11 + int(1.6 * n3(x, y * 3))
-            b.ret(im, x, y, 1, t, c("#5d4035")); b.ret(im, x, y, 1, 3, c("#7b5642")); b.ret(im, x, y + t - 2, 1, 2, c("#3f2a2a"))
-        for x in range(8, 103, 13):
-            for dx, dy in ((0, 0), (-1, -1), (1, -1), (-2, -2), (2, -2), (-3, -2), (3, -2), (0, -1), (0, -2), (-1, -3), (1, -4), (0, -3)):
-                b.ponto(im, x + dx, y + 4 + dy, b.FOLHA[5 if dy < -1 and dx < 1 else 4 if dx < 1 else 3])
-            if i == 1:
-                b.ret(im, x, y + 3, 3, 3, c("#cf6a3c")); b.ponto(im, x, y + 3, c("#f0a868"))
-    return im
-
-
 def manchas(lado=768):
     """Manchas de tom do gramado: textura que se repete sem emenda."""
     def camada(sem, esc):
@@ -206,7 +190,7 @@ def manchas(lado=768):
 
 PECAS = {"arbusto1": lambda: arbusto(1), "arbusto2": lambda: arbusto(2), "arbusto3": lambda: arbusto(3), "pedra1": lambda: pedra(1), "pedra2": lambda: pedra(2),
          "pedra3": lambda: pedra(3), "placa": placa, "portao": portao, "marco1": lambda: marco(1), "marco2": lambda: marco(2), "marco3": lambda: marco(3),
-         "flores1": lambda: flores("#f4ead2", 1), "flores2": lambda: flores("#e8b04e", 2), "flores3": lambda: flores("#d9798a", 3), "horta": horta}
+         "flores1": lambda: flores("#f4ead2", 1), "flores2": lambda: flores("#e8b04e", 2), "flores3": lambda: flores("#d9798a", 3)}
 
 
 def main():

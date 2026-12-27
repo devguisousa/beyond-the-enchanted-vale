@@ -54,7 +54,7 @@ namespace EnchantedVale.EditorTools
             body.bodyType = RigidbodyType2D.Kinematic;
             body.interpolation = RigidbodyInterpolation2D.Interpolate;
 
-            var talker = AddDialogue(root, 60f);
+            var talker = AddDialogue(root, 60f, "Conversar");
             SetReferences(talker, ("dialogue", MorganaDialogue()));
             SetReferences(root.AddComponent<NpcController>(), ("view", view), ("talker", talker));
 
@@ -65,15 +65,24 @@ namespace EnchantedVale.EditorTools
         }
 
         /// <summary>Permite ler ou conversar; a tecla aparece à altura dada, em pixels acima do pivô.</summary>
-        static DialogueTrigger AddDialogue(GameObject root, float promptHeight)
+        static DialogueTrigger AddDialogue(GameObject root, float promptHeight, string hint)
+        {
+            var prompt = AddPrompt(root, promptHeight);
+            var trigger = root.AddComponent<DialogueTrigger>();
+            SetReferences(trigger, ("prompt", prompt));
+            var data = new SerializedObject(trigger);
+            data.FindProperty("hint").stringValue = hint;
+            data.ApplyModifiedPropertiesWithoutUndo();
+            return trigger;
+        }
+
+        static SpriteRenderer AddPrompt(GameObject root, float height)
         {
             var prompt = NewSprite("Prompt", ArtImporter.ImportSingle(Root + "/Art/UI/tecla_e.png"), 10);
             prompt.sharedMaterial = unlit;
             prompt.transform.SetParent(root.transform, false);
-            prompt.transform.localPosition = new Vector3(0f, promptHeight) / Ppu;
-            var trigger = root.AddComponent<DialogueTrigger>();
-            SetReferences(trigger, ("prompt", prompt));
-            return trigger;
+            prompt.transform.localPosition = new Vector3(0f, height) / Ppu;
+            return prompt;
         }
 
         static void ConnectDialogues(DialogueBox box)
@@ -148,6 +157,18 @@ namespace EnchantedVale.EditorTools
 
         static DialogueBox BuildDialogueBox()
         {
+            var go = new GameObject("Dialogue Box");
+            var document = go.AddComponent<UIDocument>();
+            document.panelSettings = GamePanel();
+            document.sortingOrder = 10;
+            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DialogueUi + "/DialogueBox.uxml");
+            var box = go.AddComponent<DialogueBox>();
+            SetReferences(box, ("advanceAction", ActionReference("Player/Interact")));
+            return box;
+        }
+
+        static PanelSettings GamePanel()
+        {
             var panel = LoadOrCreate<PanelSettings>(Root + "/UI/GamePanel.asset");
             panel.themeStyleSheet = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(Root + "/UI/VisualTheme.tss");
             panel.scaleMode = PanelScaleMode.ScaleWithScreenSize;
@@ -155,14 +176,7 @@ namespace EnchantedVale.EditorTools
             panel.screenMatchMode = PanelScreenMatchMode.MatchWidthOrHeight;
             panel.match = 1f;
             EditorUtility.SetDirty(panel);
-
-            var go = new GameObject("Dialogue Box");
-            var document = go.AddComponent<UIDocument>();
-            document.panelSettings = panel;
-            document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DialogueUi + "/DialogueBox.uxml");
-            var box = go.AddComponent<DialogueBox>();
-            SetReferences(box, ("advanceAction", ActionReference("Player/Interact")));
-            return box;
+            return panel;
         }
     }
 }

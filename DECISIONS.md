@@ -23,3 +23,4 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 017 | 2026-12-27 | Pastas | Projeto da Unity em `Jogo/`, separado de `Arte/` e dos documentos | A arte original fica fora da Unity e entra por `exportar_unity.py`. |
 | 018 | 2026-12-27 | Animação de personagens | Componente próprio (`CharacterView` + `CharacterSpriteSet`), sem Animator | O quadro acompanha a distância percorrida. Um arquivo de dados por personagem, em vez de 15 clipes. O Animator continua disponível para cenas especiais. |
 | 019 | 2026-12-27 | Morgana | Aparência, comportamento e primeira conversa aprovados | Vestido escuro, xale verde-musgo, broche de lua, frascos e ervas. |
+| 020 | 2026-12-27 | Mapa inicial | Casa a oeste, vilarejo ao norte, lago ao sul atrás de uma estrada fechada, com os textos das placas e da pedra antiga | A estrada do lago será aberta quando a região existir. |
