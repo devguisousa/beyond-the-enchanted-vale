@@ -53,7 +53,11 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 - **Árvores:** copa em massas grandes de folhas, tronco com casca e raízes aparentes.
 - **Construções:** fachada visível, telhado grande, materiais irregulares. A deterioração aparece em musgo, buracos e remendos, que somem com as reformas.
 
-## Monstros e interface
+## Interface
+- Caixas em azul escuro (`#182136`) com borda `#c3a273`. Ícones de 16×16 px, na mesma escala do mundo.
+- Textos em Pixelify Sans. Números em Jersey 10, porque na primeira o 2 parece 8.
+
+## Monstros
 Ainda não definidos.
 
 ## Produção com o PixelLab
@@ -66,4 +70,5 @@ Ainda não definidos.
 
 ## Exemplos
 - Aprovados: herói, Morgana, casa, árvores, objetos e chão em `Arte/pixellab/png/`.
-- Aguardando aprovação: portão, placa, pedras antigas, arbustos e pedras, feitos por código em `Arte/pixellab/pecas.py` com texturas já aprovadas.
+- Aprovados, feitos por código em `Arte/pixellab/pecas.py`: portão, placa, pedras antigas, arbustos e pedras.
+- Aguardando aprovação: canteiros, plantas e ícones, em `Arte/pixellab/horta.py`.
