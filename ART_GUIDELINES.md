@@ -18,6 +18,11 @@ A referência de estilo do jogo inteiro é o lado de fora da casa (`Arte/pixella
 - **Evitar:** superfícies lisas, linhas retas perfeitas, degradê suave e objetos sem desgaste.
 - **Conferir** ao lado da casa e do herói antes de mostrar.
 
+### Para não parecer feito por máquina
+- Nada perfeitamente simétrico, reto ou igual ao vizinho: madeira torta, peças de tamanhos diferentes, uma lasca, um remendo.
+- O objeto mostra uso: grama pisada, corda gasta, ferramenta largada.
+- Ele se apoia em algo. Um balanço pende de um galho, e um varal cede com o peso.
+
 ## Escala
 | Item | Valor |
 |---|---|
@@ -81,6 +86,6 @@ Ainda não definidos.
 - Aprovados: canteiros, plantas e ícones, em `Arte/pixellab/horta.py`.
 - Aprovados: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.
 - Aprovados: Lina (`lina.py`) e interior da casa (`interior.py`).
-- Aguardando aprovação: olhos e barbas (`rosto.py`), vegetação (`vegetacao.py`), água e ponte (`agua.py`) e onze moradores novos. Visual anterior na etiqueta `arte-v1`.
+- Aprovados: olhos e barbas (`rosto.py`), vegetação (`vegetacao.py`), água e ponte (`agua.py`) e onze moradores novos. Visual anterior na etiqueta `arte-v1`.
 - Em uso, sem ressalvas até agora: protagonista mulher (`heroina.py`).
 - Aprovados: construções e objetos do vilarejo (`vila.py` e `vila_casas.py`) e os sete primeiros moradores (`moradores.py`). A Lina mede 40 px com o contorno.

@@ -103,7 +103,15 @@ Só personagens adultos elegíveis podem ter romance.
 - Depois do portão: praça com poço, 17 construções, plantações, lago e moinho. Alegre no começo.
 - Moradores na rua: Garrick, Cecília, Dalva, Thorne, Bento, Eleanor e Ambrose, com as falas aprovadas.
 - Pistas discretas: portas bem trancadas, nomes raspados no poço, nome do lugar coberto na placa, balanço sem uso, vestido pequeno no varal, aviso para fechar as janelas depois das oito.
+- Mais onze moradores: Marina, Orvell, Davi, Vessa, Maelis, Edith, Sebastião, Rowan, Lívia, Nyra e Caio. Todos têm casa e horários.
+- As crianças do vilarejo não aparecem na rua, e os adultos dão desculpas. À noite, as ruas ficam desertas.
+- Rio ao norte, com ponte e uma clareira com pedras antigas.
 - Podem entrar novos moradores, desde que sigam o enredo.
+
+### Como as pessoas falam
+- Português falado: "tá", "pra", "né", frases que começam e param no meio.
+- Cada um tem o seu jeito e fala do que está fazendo. Nem toda conversa traz pista.
+- Evitar: frase de efeito no fim, trocadilho em sequência, três frases curtas seguidas, "não é X, é Y" e apresentação do tipo "Nome. Profissão.".
 
 ### Morgana
 - Encontro na estrada desde o começo. Amizade, segredos e magia se abrem no capítulo 4.
@@ -121,11 +129,6 @@ Só personagens adultos elegíveis podem ter romance.
 - Visual da protagonista: cabelo ruivo comprido, casaco vinho e cachecol verde-azulado.
 - Falas da Lina e textos da foto do pai e dos desenhos.
 - Interior da casa na mesma cena do vale, em uma área separada. Regiões grandes continuam previstas em cenas próprias.
-- Onze moradores novos no vilarejo: Marina, Orvell, Davi, Vessa, Maelis, Edith, Sebastião, Rowan, Lívia, Nyra e Caio, com visual, falas, casas e horários.
-- As crianças do vilarejo não aparecem na rua, e os adultos dão desculpas. É pista do mistério.
-- Falas de quando escurece e textos noturnos das portas.
-- Detalhes de arte: olhos com íris e piscada, barbas novas, vegetação variada que balança e água redesenhada. A etiqueta `arte-v1` no git guarda o visual anterior.
-- Rio ao norte do vilarejo, com ponte e uma clareira com pedras antigas do outro lado.
 - Fonte Pixelify Sans na interface (licença livre OFL).
 
 ## 3. Questões em aberto

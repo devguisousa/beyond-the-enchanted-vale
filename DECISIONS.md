@@ -38,3 +38,5 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 032 | 2026-12-27 | Morgana | O encontro na estrada continua no começo. A amizade, os segredos e a magia dela se abrem no capítulo 4 | Mantém a 019. |
 | 033 | 2026-12-27 | Vilarejo | Aprovado, com 17 construções, sete moradores, textos e pistas | Nome do vilarejo continua em aberto. |
 | 034 | 2026-12-27 | Moradores | Novos moradores podem ser adicionados para preencher o vilarejo, desde que sigam o enredo e o que já foi aprovado | Usar primeiro os da lista do GDD. Falas novas são mostradas na página da etapa. |
+| 035 | 2026-12-27 | Visual detalhado | Aprovados olhos, barbas, vegetação, água, rio com ponte, rotina e os 18 moradores | A etiqueta `arte-v1` guarda o visual anterior. |
+| 036 | 2026-12-27 | Sem cara de IA | Objetos com irregularidade e uso, sem simetria perfeita. Falas naturais, com jeito próprio de cada um, sem frase de efeito em toda linha | Vale para todo texto e desenho novo. Regras em `ART_GUIDELINES.md` e `GDD.md`. |
