@@ -212,3 +212,36 @@ Textos escritos sem aprovação. Saíram do jogo em 28/12/2026 e só voltam se o
 | `serra_tenda` | Serra Alta, barraca no pinheiral | "A letra das legendas é a do seu pai." | O pai esteve na serra e procurava uma casa que muda de lugar | "Alguém corrigiu as legendas com outra tinta. Mais de uma vez." |
 | `bosque_bonecas` | Bosque Dourado, árvore das bonecas | "Uma delas é nova. O nome ainda não foi terminado: começa com L." | A Lina já estaria marcada | "Uma delas é nova. O nome ainda não foi terminado, e a agulha ficou presa no pano." |
 | `mata_lapides` | Mata Calada, cemitério da capela | "Dá pra contar dezenove. A última não tem data de morte." e "A data de nascimento é a sua." | O protagonista teria um túmulo pronto | "Dá pra contar dezenove. A última não tem nome, e a terra em volta foi varrida." |
+
+## 9. Levantamento dos textos das regiões (28/12/2026)
+**Conteúdo de teste, não definitivo.** As cinco regiões só abrem no modo Teste, e nenhum destes textos aparece no Novo jogo. Aparecem quando o jogador examina o lugar; 22 têm outra versão das 20h às 6h. Nada foi apagado.
+
+Intensidade: 0 calmo, 1 melancólico ou histórico, 2 misterioso, 3 perturbador.
+
+| Região | Textos | 0 | 1 | 2 | 3 | Perturbadores |
+|---|---|---|---|---|---|---|
+| Bosque Dourado | 15 | 1 | 2 | 6 | 6 | `bosque_casa`, `bosque_bonecas`, `bosque_cova`, `bosque_gaiola`, `bosque_plateia`, `bosque_carruagem` |
+| Colinas do Vento | 18 | 1 | 1 | 11 | 5 | `colinas_queimada`, `colinas_plateia`, `colinas_casa`, `colinas_mesa`, `colinas_anjo` |
+| Mata Calada | 16 | 1 | 1 | 10 | 4 | `mata_bonecas`, `mata_cova`, `mata_gaiola`, `mata_carruagem` |
+| Campo Raso | 25 | 1 | 9 | 7 | 8 | `campo_portao`, `campo_forca`, `campo_gaiola`, `campo_covas`, `campo_tapada`, `campo_cripta`, `campo_anjo`, `campo_cova` |
+| Serra Alta | 23 | 4 | 4 | 10 | 5 | `serra_casa2`, `serra_casa3`, `serra_poco`, `serra_pegadas`, `serra_mina` |
+| **Total** | **97** | **8** | **17** | **44** | **28** | |
+
+**Não respeitam a regra de um detalhe estranho por dia.** Quem atravessa uma região lê de 10 a 20 em poucos minutos. Não há humor nem amizade, e quase nada é tranquilo.
+
+**Repetições:** cada uma destas peças aparece em quatro ou cinco regiões, o que enfraquece todas.
+
+| Peça | Regiões |
+|---|---|
+| Porta sem casa, árvore de bonecas, gaiola e cova | 5 de 5 |
+| Bonecos sentados, estátua de anjo e carruagem | 4 de 5 |
+| Altar e mesa posta | 3 de 5 |
+
+**Também esperam decisão do diretor**, por falarem do protagonista ou criarem fato novo: `colinas_queimada` (sua altura riscada na parede), `colinas_mesa` (seu nome no cartão), `campo_anjo` (estátua do seu tamanho), `colinas_casa` (uma voz que chama você pelo nome), a guerra citada em `campo_acampamento` e `campo_plateia`, e a forma do quarto boneco, que usa o cachecol do protagonista.
+
+### Proposta para quando cada região entrar na história
+1. Cada peça estranha existe em um lugar só: a porta na Mata, as bonecas no Bosque, os bonecos sentados nas Colinas, o anjo no Campo, a mesa na Serra.
+2. Por região: metade dos textos calmos ou com humor, um terço históricos, e no máximo três estranhos.
+3. O jogo conta os detalhes estranhos do dia. Depois do primeiro, os outros lugares mostram uma versão calma do texto.
+4. O tom sobe por capítulo: Bosque e Colinas acolhedores, Mata misteriosa, Serra melancólica, Campo pesado.
+

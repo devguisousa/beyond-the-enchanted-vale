@@ -2141,15 +2141,16 @@ namespace EnchantedVale.Tests
         [UnityTest]
         public IEnumerator CliqueDoMouseFuncionaNoMenuENoInventario()
         {
-            if (Application.isBatchMode) Assert.Ignore("Sem janela, a Unity não entrega o mouse à interface. Rode pelo editor.");
+            if (Application.isBatchMode) Assert.Ignore("Sem janela, a Unity não entrega o mouse à interface. Rode ./testar.sh --mouse.");
             var mouse = InputSystem.AddDevice<Mouse>("TestMouse");
             try
             {
                 yield return Tap(Key.Tab);
                 var slots = UnityEngine.Object.FindFirstObjectByType<Hud>().GetComponent<UIDocument>().rootVisualElement.Q("bag-grid");
+                var other = player.Inventory.Items[9].Item;
                 yield return Click(mouse, slots[0]);
                 yield return Click(mouse, slots[9]);
-                Assert.IsTrue(player.Inventory.Items[0].IsEmpty, "o regador deveria ter saído do primeiro espaço");
+                Assert.AreSame(other, player.Inventory.Items[0].Item, "os dois espaços trocam de conteúdo");
                 Assert.AreEqual("watering_can", player.Inventory.Items[9].Item.Id);
 
                 yield return SceneManager.LoadSceneAsync("MainMenu");

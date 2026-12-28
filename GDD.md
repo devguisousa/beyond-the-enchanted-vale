@@ -245,10 +245,59 @@ Conferido no código em 28/12/2026.
 ## 5. Problemas conhecidos
 | Problema | Detalhe | Tratado na fase |
 |---|---|---|
-| Nível 200 sem conteúdo | As regiões vão até o nível 27, 0,3% da experiência total. No 200, criaturas ficam 25 vezes mais fortes e a força do herói, 7 vezes, sem armas e talentos | 4 |
-| Terror cedo demais | Mais de 60 textos sombrios nas regiões, contra a regra de um detalhe por dia. Rever quando cada região entrar na história | 3 e 6 |
+| Progressão até o 200 | As regiões vão até o nível 27. Chegar ao 200 pede cerca de 15 mil lutas, e o protagonista passa de 11 para 2,7 pancadas aguentadas. Proposta na seção 6 | 4 |
+| Terror cedo demais | Dos 97 textos das regiões, 72 são misteriosos ou perturbadores, contra a regra de um detalhe por dia. Levantamento e proposta em `HISTORIA.md`, seção 9 | 3 e 6 |
 | Construções sem interior | Não se entra em nenhuma construção das regiões | 6 |
 | Retratos | São recortes do boneco, sem expressão | A definir |
-| Desempenho não medido | Cada região tem cerca de 2.500 imagens. Falta medir quadros por segundo | 4 |
+| Memória cresce a cada região visitada | De 808 MB no vale a 986 MB depois das cinco, dentro do editor. Causa provável: ao sair, a região é fechada, mas as imagens dela não são liberadas. Voltar ao menu libera | 4 |
 | Sons não conferidos | O agente não ouve. Falta o diretor aprovar as vozes e os efeitos | A definir |
 | Unity trava ao abrir | Acontece às vezes nos testes. Encerrar o processo e repetir | |
+
+## 6. Proposta de progressão até o nível 200
+**Aguarda aprovação. Nada disto está no jogo.** Contas feitas contra um lobisomem do mesmo nível, com um jogador comum: um terço dos pontos em dano, um terço em vida, e as armas que o jogo já oferece.
+
+| Nível | Golpes para vencer | Pancadas aguentadas, hoje | Com a proposta | Lutas por nível, hoje | Com a proposta |
+|---|---|---|---|---|---|
+| 10 | 6 | 4,9 | 5,3 | 10 | 4 |
+| 27 | 6 | 4,1 | 5,4 | 22 | 5 |
+| 50 | 6 | 3,9 | 5,3 | 39 | 7 |
+| 100 | 7 | 3,2 | 4,6 | 76 | 10 |
+| 150 | 7 | 2,9 | 4,2 | 113 | 13 |
+| 200 | 8 | 2,7 | 3,9 | 150 | 16 |
+| **Lutas somadas até o 200** | | | | **15.181** | **1.955** |
+
+A força do protagonista **já acompanha** a vida das criaturas quando se contam talentos e armas. O que falha é a resistência e a experiência. Por isso só dois números mudam:
+1. **Dano das criaturas:** cresce 8% por nível, e não 12%. A vida delas continua em 12%.
+2. **Experiência pedida:** `50 + 30n + 0,5n²`, e não `6n²`. Cada nível continua pedindo mais que o anterior.
+
+Quem ignora armas e talentos continua em apuros: 48 golpes para vencer no nível 200.
+
+**Conteúdo:** hoje não há nada acima do nível 27, então o 200 só se justifica com o jogo inteiro. Faixas propostas:
+
+| Parte do jogo | Níveis |
+|---|---|
+| Capítulo 1 e primeira gruta | 1 a 10 |
+| Capítulos 2 a 5 | 10 a 50 |
+| Capítulos 6 a 9 | 50 a 90 |
+| Capítulos 10 a 12 e Borius | 90 a 120 |
+| Cavernas fundas, segredos e missões secundárias | até 150 |
+| Novo Jogo+ | 150 a 200 |
+
+## 7. Auditorias de 28/12/2026
+**Desempenho.** Medido no editor, a 1280x720, com placa integrada AMD e 7 GB de memória. O jogo pronto não foi medido. Para repetir: `./testar.sh PerformanceProbe`.
+
+| Situação | Quadros por segundo | Pior 1% |
+|---|---|---|
+| Vale, de dia | 270 | 5,0 ms |
+| Vilarejo, com 6 moradores por perto | 403 | 5,0 ms |
+| Regiões | 306 a 331 | até 6,3 ms |
+| Lutas, com 4 a 6 criaturas | 299 a 324 | até 8,4 ms |
+| Cena da chegada | 390 | 5,4 ms |
+
+A tabela é da primeira rodada. Na segunda, no mesmo dia, as mesmas situações ficaram entre 180 e 230 quadros por segundo, e a memória repetiu os valores. Conta como referência, não como número exato.
+
+Abrir o jogo leva 3,3 s, e passar de uma região a outra, de 0,7 a 1,1 s. Houve um engasgo de 0,3 s, logo depois de carregar. Não há motivo para otimizar além da memória.
+
+**Código.** Três trechos repetidos, todos pequenos: a troca de estado em `Brute` e `Werewolf`, a entrada no gatilho em `RegionGate` e `MapPassage`, e uma preparação de teste. Dois casos parecem sobreposição, mas têm papéis diferentes: `MapPassage` liga lugares da mesma cena, e `RegionGate`, cenas diferentes; `Cinema` apresenta lugares, e `SceneDirector` toca a história. Sem uso no jogo: `Spellbook` e `SpellInfo`, à espera da roda de feitiços, e o som `Claw`. Nada foi removido.
+
+**Áudio.** 240 efeitos em WAV, mono, 44,1 kHz, e 9 músicas em OGG, 54 MB no total. Nenhum dos 100 sons declarados está sem arquivo, e nenhum efeito estoura. Trocas de música em 2,2 s, e em 0,6 s ao entrar em luta. As cinco regiões reaproveitam músicas de outros lugares, e as cenas têm quatro sons e nenhuma música própria. **A qualidade não foi validada:** o agente não ouve.

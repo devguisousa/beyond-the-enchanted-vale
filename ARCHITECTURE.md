@@ -98,6 +98,10 @@ HeroEditor (menu) -> HeroLook -> GameSession / SaveData -> GameCatalog.Dressed -
 - `Tailor` gera folhas novas em memória; as originais não mudam. Cada folha é vestida quando alguém precisa, e `DressAll` adianta o resto. Quem pede uma aparência vestida chama `Discard` no fim.
 - O que não tem cor do corpo está na frente dele, como arma e escudo, e o carimbo não passa por cima.
 
+## Testes fora da bateria
+- `./testar.sh --mouse`: o clique na interface, que só funciona com janela. A bateria comum pula esse teste.
+- `./testar.sh PerformanceProbe`: mede quadros e memória e grava `Logs/testes/desempenho.csv`.
+
 ## Vida do cenário
 - `ValleyRoadBuilder.Life.cs` monta tudo o que se mexe sozinho ou reage. Os desenhos saem de `vida_vale.py` e `vida_gruta.py`, e os lugares das grutas, da lista `vida` em `caverna.py`.
 - `Skittish` foge e volta (pássaros e morcegos), `Undergrowth` mexe as plantas por onde o herói passa, `NearGlow` acende de perto, `AmbientLife` mantém poucos bichos em volta da câmera.
