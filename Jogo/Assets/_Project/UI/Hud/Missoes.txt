@@ -6,6 +6,9 @@
 # - objetivo | marca, marca         um passo. Acaba quando todas as marcas existem. Fora de ordem também vale
 #   texto                           o que o protagonista escreve no diário quando chega a esse passo
 #
+# > resposta | nome                 depois do texto de um passo: o diário pergunta, e o jogador escolhe ali mesmo. O passo
+#                                 acaba, e a escolha fica guardada como Escolha:marca=nome, com a marca em minúsculas
+#
 # no objetivo: {feitos} conta quantas marcas do passo já existem; {item:stone/6} mostra quantas pedras há na mochila
 #
 # Marcas que o jogo põe sozinho: inicio, Lugar:vila ao chegar em uma região, Plantou, Regou, Colheu,
@@ -75,6 +78,19 @@ comeca Cena:roda
   No fundo tinha um cavalinho de madeira, no meio de umas velas. O nome foi raspado. As velas estavam acesas.
 fim A roda vai ficar boa. O Garrick nem perguntou onde eu achei o cavalinho.
 
+[nome] O nome no brinquedo
+comeca Cena:nome_comeco
+- Perguntar pelo vilarejo de quem era o cavalinho ({feitos}/3): à Dalva, ao Sebastião e ao Ambrose | Cena:nome_dalva, Cena:nome_sebastiao, Cena:nome_ambrose
+  A Lina quer saber o nome do cavalinho. Prometi perguntar. Até lá, ele chama Fubá.
+- Escrever aqui em quem eu acredito | Acredita
+  A Dalva disse que era do pai. O Sebastião ouvia as rodinhas todo dia, e esqueceu de quem no meio da frase. O Ambrose nunca viu, e soube disso sem olhar. Pelo menos um deles está mentindo.
+  > Na Dalva. Era do pai, e pronto. | dalva
+  > No Sebastião. Outra criança brincava com ele. | sebastiao
+  > No Ambrose, do jeito dele. Quem não quer olhar já viu. | ambrose
+- Conversar com a Lina, em casa, sobre o destino do Fubá | Cena:nome_fim
+  Escrevi. Parece mais certo no papel do que na minha cabeça.
+fim O nome continua raspado. A Lina disse que, enquanto ninguém lembrar o certo, Fubá está valendo.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -102,3 +118,9 @@ fim A roda vai ficar boa. O Garrick nem perguntou onde eu achei o cavalinho.
 @perto g:540,470 3 0-24 > cantiga | Cena:gruta_dentro
 @fala ToyHorse > brinquedo | Cena:gruta_dentro
 @fala GarrickFirstMeeting > roda_pronta | Cena:brinquedo | copper_ore 4
+@amanhece dia_do_nome | Cena:roda_pronta
+@perto c:80,180 5 5-12 > nome_comeco | dia_do_nome
+@fala DalvaFirstMeeting > nome_dalva | Cena:nome_comeco
+@fala SebastiaoFirstMeeting > nome_sebastiao | Cena:nome_comeco
+@fala AmbroseFirstMeeting > nome_ambrose | Cena:nome_comeco
+@fala LinaFirstMeeting > nome_fim | Acredita

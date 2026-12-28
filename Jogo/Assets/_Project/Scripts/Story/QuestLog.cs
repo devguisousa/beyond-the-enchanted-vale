@@ -148,6 +148,22 @@ namespace EnchantedVale.Story
             return now < quest.Steps.Count ? QuestBook.Fill(quest.Steps[now], Has, CountOf) : null;
         }
 
+        /// <summary>O que o jogador respondeu em um passo do diário, ou nulo.</summary>
+        public string AnswerOf(QuestStep step) => step.Options.Where(o => Has(step.AnswerMark(o.id))).Select(o => o.text).FirstOrDefault();
+
+        /// <summary>O passo de agora, se ele espera uma resposta no diário.</summary>
+        public QuestStep Asking(Quest quest)
+        {
+            int now = quest.HasStarted(Has) ? quest.StepNow(Has) : quest.Steps.Count;
+            return now < quest.Steps.Count && quest.Steps[now].Options.Count > 0 ? quest.Steps[now] : null;
+        }
+
+        public void Answer(QuestStep step, string id)
+        {
+            player.Story.Add(step.AnswerMark(id));
+            player.Story.Add(step.Marks[0]);
+        }
+
         /// <summary>O que está escrito no diário: missões em andamento primeiro, as mais novas no alto.</summary>
         public IEnumerable<(Quest quest, string goal, string[] notes)> Pages() =>
             from entry in book.Quests.Select((quest, order) => (quest, order))
@@ -155,6 +171,6 @@ namespace EnchantedVale.Story
             let now = entry.quest.StepNow(Has)
             let isOver = now >= entry.quest.Steps.Count
             orderby isOver, -entry.order
-            select (entry.quest, GoalOf(entry.quest), entry.quest.Steps.Take(now + 1).Select(s => s.Note).Concat(isOver ? new[] { entry.quest.Ending } : Array.Empty<string>()).ToArray());
+            select (entry.quest, GoalOf(entry.quest), entry.quest.Steps.Take(now + 1).SelectMany(s => AnswerOf(s) is { } said ? new[] { s.Note, "Eu acredito: " + char.ToLowerInvariant(said[0]) + said[1..] } : new[] { s.Note }).Concat(isOver ? new[] { entry.quest.Ending } : Array.Empty<string>()).ToArray());
     }
 }

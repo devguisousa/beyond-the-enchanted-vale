@@ -39,6 +39,15 @@ namespace EnchantedVale.Tests
         }
 
         [Test]
+        public void DiarioOfereceRespostas()
+        {
+            var step = QuestBook.Parse("[a] Uma\ncomeca x\n- Escolher | Acredita\n  Nota\n  > Em um. | um\n  > Em outro. | outro\nfim F").Quests[0].Steps[0];
+            Assert.AreEqual("Nota", step.Note);
+            CollectionAssert.AreEqual(new[] { ("Em um.", "um"), ("Em outro.", "outro") }, step.Options);
+            Assert.AreEqual("Escolha:acredita=outro", step.AnswerMark("outro"));
+        }
+
+        [Test]
         public void EncontroPodeEsperarUmaMarcaEProibirOutra()
         {
             var meeting = QuestBook.Parse("[encontros]\n@quando Plantou > semente | dia, !Colheu\n@perto a:36,15.5 2 6-17 > ponte").Meetings[0];

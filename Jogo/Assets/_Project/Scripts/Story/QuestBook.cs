@@ -10,6 +10,10 @@ namespace EnchantedVale.Story
     {
         public string Goal, Note;
         public string[] Marks;
+        /// <summary>Respostas que o próprio diário oferece. Vazio na maioria dos passos.</summary>
+        public readonly List<(string text, string id)> Options = new();
+        /// <summary>Onde a resposta fica guardada, no mesmo formato das perguntas das cenas.</summary>
+        public string AnswerMark(string id) => $"Escolha:{Marks[0].ToLowerInvariant()}={id}";
     }
 
     public sealed class Quest
@@ -92,6 +96,13 @@ namespace EnchantedVale.Story
                 {
                     if (quest.Steps.Count == 0) throw Wrong(number, "o texto do diário vem depois de um passo");
                     var step = quest.Steps[^1];
+                    if (line[0] == '>')
+                    {
+                        var option = line[1..].Split('|');
+                        if (option.Length != 2) throw Wrong(number, "uma resposta é > texto | nome");
+                        step.Options.Add((option[0].Trim(), option[1].Trim()));
+                        continue;
+                    }
                     step.Note = step.Note.Length == 0 ? line : step.Note + " " + line;
                 }
             }

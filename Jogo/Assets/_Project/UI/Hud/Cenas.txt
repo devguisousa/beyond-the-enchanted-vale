@@ -716,3 +716,166 @@ heroi: A gente tá na rua.
 @espera 1.4
 @som Forge
 @espera 0.7
+
+[nome_comeco]
+@segue heroi
+@poe lina c:206,186 sul
+@vira heroi lina
+@espera 0.7
+lina: Vrrrrum. Vrrrrum.
+heroi: Lina, isso não é carroça. É cavalo.
+lina: É cavalo de RODA. Faz os dois barulhos.
+@anda heroi c:168,188 1.5
+@vira heroi lina
+@vira lina heroi
+lina: Como ele chama?
+heroi: Não sei. O nome tá raspado.
+@espera 1
+lina: Quem raspa o nome de um cavalo?
+@espera 1.4
+heroi: ...Também não sei.
+lina: Então a gente pergunta. Alguém tem que lembrar. Nome não some.
+@espera 0.8
+lina: Até lá, ele chama Fubá.
+heroi: Por que Fubá?
+lina: Olha a cor dele.
+@emocao lina coracao
+@espera 0.7
+
+[nome_dalva]
+@segue heroi
+@vira dalva heroi
+@vira heroi dalva
+heroi: Dona Dalva, a senhora conhece isso?
+@emocao dalva reticencias
+@espera 1.4
+@conversa
+dalva: Ah. ...Ah, meu bem. Onde é que isso tava?
+heroi: Na gruta. Lá no fundo.
+dalva: Era do seu pai. Ele puxava isso pela praça inteira. Fazia uma barulheira.
+heroi: E o nome?
+dalva: Que nome?
+heroi: Na barriga. Tá raspado.
+@baloes
+@espera 1.6
+@conversa
+dalva: Menino estraga tudo, né?
+dalva: Se pesar na mochila, deixa comigo. Eu guardo.
+@baloes
+@vira dalva sul
+@espera 0.6
+
+[nome_sebastiao]
+@segue heroi
+@vira sebastiao heroi
+@vira heroi sebastiao
+sebastiao: Senta aí. ...Opa. O que é isso na sua mão?
+heroi: O senhor sabe de quem era?
+@espera 1
+sebastiao: Rodinha de pau. Rapaz. Eu escutava isso daqui todo dia, antes do almoço. Tec, tec, tec.
+sebastiao: Dava a volta no poço rindo alto, e caía sempre no mesmo lugar. Ali, ó.
+@vira sebastiao noroeste
+@vira heroi noroeste
+@camera a:42,38.6 1.8
+@espera 1.8
+@segue heroi
+@vira heroi sebastiao
+heroi: Quem?
+@espera 1.8
+@vira sebastiao heroi
+sebastiao: Quem o quê?
+heroi: Quem caía.
+@espera 1.2
+sebastiao: ...Tá calor hoje, né?
+@emocao heroi reticencias
+@espera 0.8
+
+[nome_ambrose]
+@segue heroi
+@vira ambrose heroi
+@vira heroi ambrose
+ambrose: O que foi?
+heroi: O senhor sabe de quem...
+ambrose: Nunca vi.
+@espera 1.2
+heroi: O senhor nem olhou.
+@espera 1.5
+@vira ambrose sul
+ambrose: Não preciso olhar pra saber que nunca vi.
+@espera 0.8
+heroi: É só um brinquedo.
+@espera 1.7
+ambrose: Então para de andar com ele por aí.
+@espera 0.7
+
+[nome_fim]
+@segue heroi
+@vira lina heroi
+@vira heroi lina
+lina: E aí? Alguém lembrou?
+heroi: Cada um lembrou de um jeito.
+@espera 0.9
+lina: Isso não é lembrar. Isso é inventar.
+@espera 1.2
+lina: E o Fubá? Pra onde ele vai agora?
+@pergunta cavalinho
+> Pra casa da Dalva. Ela disse que era do pai. | dalva
+> Pra lugar nenhum. Ele fica com a gente. | guarda
+> De volta pra gruta. Alguém acende vela pra ele. | gruta
+:dalva
+lina: Tá. Mas quem dá tchau sou eu.
+@escuro
+@poe dalva a:39.4,40.2 sul
+@poe heroi a:39,41.8 norte
+@poe lina a:40.1,41.8 norte
+@claro
+@espera 0.5
+lina: O nome dele é Fubá. É provisório.
+@tira wooden_horse 1
+@conversa
+dalva: ...Fubá. É um nome bom.
+dalva: Obrigada por trazer.
+@baloes
+@vira dalva norte
+@espera 1.3
+@vira lina heroi
+lina: {nome}. Ela tá passando o dedo no lugar do nome.
+@espera 1.8
+@escuro
+@poe lina c:190,176 sul
+@poe heroi c:168,200 norte
+@claro
+@vai fim
+:guarda
+@emocao lina exclama
+lina: Eu SABIA!
+lina: Ele dorme na janela. Cavalo gosta de janela.
+@anda lina c:96,120 2.2
+@vira lina norte
+@espera 0.8
+lina: Virado pra dentro. Que aí ele vê a gente.
+@vai fim
+:gruta
+lina: Sozinho?
+heroi: Ele não tava sozinho. Tinha vela.
+@espera 1
+lina: ...Então leva um pedaço de bolo também.
+@escuro
+@poe heroi g:209,406 norte
+@claro
+@espera 0.9
+@som Pick
+@tira wooden_horse 1
+@quadro cavalinho
+@espera 2.8
+@baloes
+@vira heroi leste
+@anda heroi g:300,430 1.2
+@som FarCreak
+@espera 2
+@escuro
+@poe heroi c:168,200 norte
+@claro
+@vai fim
+:fim
+@espera 0.5

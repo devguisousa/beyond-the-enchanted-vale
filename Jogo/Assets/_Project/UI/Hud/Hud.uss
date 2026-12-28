@@ -240,11 +240,11 @@ Label { margin: 0; padding: 0; }
 #people-legend Label { margin-right: 8px; font-size: 13px; color: rgb(140, 104, 80); }
 #people { position: absolute; left: 10px; right: 6px; top: 24px; bottom: 9px; }
 #people .unity-scroll-view__content-container { flex-direction: row; flex-wrap: wrap; }
-#people .unity-scroller--vertical { width: 8px; border-width: 0; background-color: rgba(0, 0, 0, 0); }
-#people .unity-scroller__low-button, #people .unity-scroller__high-button { display: none; }
-#people .unity-base-slider__tracker { border-width: 0; background-color: rgba(122, 90, 68, 0.25); }
-#people .unity-base-slider__dragger { left: 1px; width: 6px; border-width: 0; border-radius: 0; background-color: rgb(150, 98, 62); }
-#people .unity-slider { margin: 0; padding: 0; }
+#people .unity-scroller--vertical, #diary .unity-scroller--vertical { width: 8px; border-width: 0; background-color: rgba(0, 0, 0, 0); }
+#people .unity-scroller__low-button, #people .unity-scroller__high-button, #diary .unity-scroller__low-button, #diary .unity-scroller__high-button { display: none; }
+#people .unity-base-slider__tracker, #diary .unity-base-slider__tracker { border-width: 0; background-color: rgba(122, 90, 68, 0.25); }
+#people .unity-base-slider__dragger, #diary .unity-base-slider__dragger { left: 1px; width: 6px; border-width: 0; border-radius: 0; background-color: rgb(150, 98, 62); }
+#people .unity-slider, #diary .unity-slider { margin: 0; padding: 0; }
 
 .person { width: 200px; height: 32px; margin: 0 3px 3px 0; flex-direction: row; align-items: center; }
 .person-face { width: 28px; height: 28px; margin-right: 6px; flex-shrink: 0; background-color: rgb(94, 122, 120); border-width: 1px; border-color: rgb(110, 76, 60); }
@@ -355,5 +355,7 @@ Label { margin: 0; padding: 0; }
 .quest-goal { font-size: 14px; white-space: normal; color: rgb(74, 42, 38); margin: 1px 0 3px 0; }
 .quest-note { font-size: 13px; white-space: normal; color: rgb(110, 78, 62); margin-bottom: 3px; }
 .quest.over { opacity: 0.62; }
+.quest-answer { font-size: 14px; white-space: normal; -unity-text-align: middle-left; margin: 1px 6px 2px 4px; padding: 2px 8px 3px 8px; border-width: 1px; border-color: rgba(120, 82, 60, 0.55); border-radius: 0; background-color: rgba(214, 186, 138, 0.35); color: rgb(96, 46, 40); }
+.quest-answer:hover, .quest-answer:focus { background-color: rgba(200, 150, 92, 0.6); color: rgb(60, 26, 28); }
 #goal { position: absolute; left: 10px; top: 58px; max-width: 250px; padding: 3px 9px 4px 9px; font-size: 13px; white-space: normal; color: rgb(250, 236, 204); opacity: 0; translate: -14px 0; transition-property: opacity, translate; transition-duration: 0.4s; }
 #goal.showing { opacity: 1; translate: 0 0; }

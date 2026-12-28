@@ -7,7 +7,7 @@ Uma fase por vez (decisão 117). Cada uma é detalhada e aprovada antes de come�
 | 0 | Fechar o que está aberto | | Baixa | Essencial | Testes passam, tudo enviado e jogo gerado | Em andamento |
 | 1 | Missões, diário e escolhas, por pessoas, cartas e mural (113) | 0 | Alta | Essencial | Uma missão vai do começo ao fim e continua após salvar | Sistema, diário, objetivo e quatro missões prontos. Faltam cartas e mural |
 | 2 | As cinco habilidades que decidem os finais (007, 031) | 1 | Média | Essencial | Cada uma sobe por ações e aparece na tela | Não começou |
-| 3 | Capítulo 1: onze missões, colcha de memórias (107), gestos (108) e festa | 1 e 2 | Alta | Essencial | De 3 a 4 horas de jogo sem o modo Teste | Missões 1 a 5 de 11 prontas |
+| 3 | Capítulo 1: onze missões, colcha de memórias (107), gestos (108) e festa | 1 e 2 | Alta | Essencial | De 3 a 4 horas de jogo sem o modo Teste | Missões 1 a 6 de 11 prontas |
 | 4 | Equilíbrio de níveis e economia | 3 | Média | Essencial | A curva acompanha o conteúdo real | Não começou |
 | 5 | Capítulos 2 a 5, primeira caverna e Metrius | 3 e 4 | Muito alta | Essencial | Caverna e chefe completos servem de modelo | Não começou |
 | 6 | Clima, eventos, interiores e moradores de fora | 3 | Média | Importante | Cada região tem atividade própria | Não começou |

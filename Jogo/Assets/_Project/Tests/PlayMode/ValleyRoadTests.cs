@@ -1291,6 +1291,42 @@ namespace EnchantedVale.Tests
             Assert.IsNull(GoalNow("ponte"));
         }
 
+        [UnityTest, Timeout(300000)]
+        public IEnumerator ONomeNoBrinquedoDoComecoAoFim()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:goteira", "Cena:chave", "Cena:bau", "Cena:roda", "Cena:roda_garrick", "Cena:ponte", "Cena:gruta_dentro", "Cena:cantiga", "Cena:brinquedo", "Cavalinho", "Cena:roda_pronta" }) player.Story.Add(mark);
+            UnityEngine.Object.FindFirstObjectByType<SaveManager>().Deliver("wooden_horse", 1);
+            player.Teleport(GameObject.Find("House Inside Arrival").transform.position, Vector2.up);
+            yield return SleepAtHome();
+            stageDirector.TryPoint("c:80,180", out var bed);
+            player.Teleport(bed, Vector2.right);
+            yield return Scene("a Lina brinca com o cavalinho", "nome_lina", "Olha a cor dele");
+            StringAssert.Contains("(0/3)", GoalNow("nome"));
+
+            yield return SetHour(10f);
+            yield return Use("Ambrose", "nome_ambrose", "Não preciso olhar");
+            yield return Use("Dalva", "nome_dalva", "Era do seu pai");
+            yield return Use("Sebastiao", "nome_sebastiao", "Quem o quê");
+            StringAssert.Contains("Escrever", GoalNow("nome"));
+            yield return Tap(Key.Tab);
+            var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
+            Press(hud, "tab-diary");
+            yield return new WaitForSeconds(0.3f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "nome_diario");
+            Press(hud, "believe-2");
+            yield return null;
+            Assert.IsTrue(player.Story.Has("Escolha:acredita=sebastiao"));
+            Assert.IsNull(hud.GetComponent<UIDocument>().rootVisualElement.Q("believe-1"), "respondeu uma vez só");
+            yield return Tap(Key.Tab);
+            StringAssert.Contains("Lina", GoalNow("nome"));
+            yield return Use("Lina", "nome_fim", "Pra onde ele vai");
+            Assert.AreEqual("dalva", stageDirector.AnswerTo("cavalinho"));
+            Assert.AreEqual(0, Owned("wooden_horse"));
+            Assert.IsNull(GoalNow("nome"));
+        }
+
         [UnityTest, Timeout(200000)]
         public IEnumerator MissaoContinuaDepoisDeCarregar()
         {
