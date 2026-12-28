@@ -15,6 +15,8 @@ namespace EnchantedVale.NPCs
     public sealed class NpcController : MonoBehaviour
     {
         const float ArriveDistance = 0.05f, Acceleration = 5f, MakeRoomSpeed = 2.2f, LongestErrand = 32f;
+        // forçando a passagem por este tempo, o herói atravessa, e só volta a esbarrar depois de se afastar
+        const float PushSeconds = 0.3f, PushAngle = 65f, PastDistance = 0.9f;
         const double JumpMinutes = 30; // dormir, carregar ou adiantar a hora
 
         [SerializeField] CharacterView view;
@@ -41,6 +43,8 @@ namespace EnchantedVale.NPCs
         float errandEnd, nextErrand, nextGlance;
         Vector2 glance;
         Rigidbody2D body;
+        float pushed;
+        bool letsThrough;
         PatrolRoute route;
         DailyRoutine day;
         int block = -1;
@@ -152,8 +156,25 @@ namespace EnchantedVale.NPCs
         /// <summary>Fica bastante no lugar principal e só às vezes dá uma volta por perto. Nunca o mesmo tempo duas vezes.</summary>
         PatrolRoute Wander(PatrolStop[] places) => new(places, speed, i => places[i].wait * (i == 0 ? Random.Range(3f, 6f) : Random.Range(1.2f, 2.6f)));
 
+        /// <summary>Ninguém prende o herói em uma porta ou rua estreita.</summary>
+        void OnCollisionStay2D(Collision2D touch)
+        {
+            if (touch.transform != player.transform) return;
+            bool pushing = player.MoveInput.sqrMagnitude > 0.1f && Vector2.Angle(player.MoveInput, -ToPlayer) < PushAngle;
+            pushed = pushing ? pushed + Time.fixedDeltaTime : 0f;
+            if (pushed >= PushSeconds) LetThrough(true);
+        }
+
+        void LetThrough(bool open)
+        {
+            pushed = 0f;
+            letsThrough = open;
+            Physics2D.IgnoreCollision(GetComponent<Collider2D>(), player.GetComponent<Collider2D>(), open);
+        }
+
         void FixedUpdate()
         {
+            if (letsThrough && ToPlayer.sqrMagnitude > PastDistance * PastDistance) LetThrough(false);
             if (IsPuppet) return;
             Vector2 wanted;
             if (IsInside || talker.IsOpen || Partner != null) wanted = Vector2.zero;

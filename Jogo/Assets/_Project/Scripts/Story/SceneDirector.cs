@@ -244,6 +244,7 @@ namespace EnchantedVale.Story
             {
                 actor = new Actor { Name = player.HeroName, Body = player.transform, Physics = player.GetComponent<Rigidbody2D>(), View = player.GetComponent<CharacterView>(), Voice = player.Appearance.Feminine ? 1.16f : 0.92f, Head = 1.75f };
                 player.IsPuppet = true;
+                Loosen(actor, false);
             }
             else
             {
@@ -258,11 +259,19 @@ namespace EnchantedVale.Story
             return actors[name] = actor;
         }
 
+        /// <summary>Em cena, o herói é fixo como os moradores: quem estiver no caminho não o empurra. Fora dela, volta a esbarrar.</summary>
+        static void Loosen(Actor hero, bool loose)
+        {
+            hero.Physics.linearVelocity = Vector2.zero;
+            hero.Physics.bodyType = loose ? RigidbodyType2D.Dynamic : RigidbodyType2D.Kinematic;
+        }
+
         void Free(Actor actor)
         {
             if (actor.Npc == null)
             {
                 player.IsPuppet = false;
+                Loosen(actor, true);
                 return;
             }
             actor.Npc.IsPuppet = false;
@@ -354,10 +363,13 @@ namespace EnchantedVale.Story
         {
             moving++;
             actor.IsWalking = true;
-            while (!skipping && ((Vector2)actor.Body.position - goal).sqrMagnitude > 0.0004f)
+            // conta o caminho por conta própria: se algo empurrar o corpo, ele ainda chega
+            Vector2 here = actor.Body.position;
+            while (!skipping && (here - goal).sqrMagnitude > 0.0004f)
             {
-                Vector2 here = actor.Body.position, way = goal - here;
+                var way = goal - here;
                 var next = Vector2.MoveTowards(here, goal, speed * Time.deltaTime);
+                here = next;
                 actor.Look = way;
                 Put(actor, next);
                 actor.View.Tick(way.normalized * speed, way, Time.deltaTime);
@@ -461,6 +473,7 @@ namespace EnchantedVale.Story
             followed = null;
             view.Focus = null;
             player.IsPuppet = false;
+            Loosen(hero, true);
             player.Unlock();
             yield return new ChaseGame(ring, runner.Body.position, hero.Body.position).Play(() => runner.Body.position, () => hero.Body.position, () => player.IsLocked, (place, pace) =>
             {
@@ -476,6 +489,7 @@ namespace EnchantedVale.Story
             });
             player.Lock();
             player.IsPuppet = true;
+            Loosen(hero, false);
             chasing = hero.IsWalking = runner.IsWalking = false;
             hero.Physics.linearVelocity = Vector2.zero;
             followed = before;

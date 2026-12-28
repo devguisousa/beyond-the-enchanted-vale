@@ -1,6 +1,7 @@
 # Mudanças
 
 ## 2026-12-28
+- Corrigido: um morador parado na frente impedia de chegar aonde a cena começa. Agora ele deixa passar quando empurrado, e a porta ou pessoa que a missão espera tem preferência no E.
 - Criaturas vencidas e minérios voltam pelo relógio do jogo: 8 horas para criaturas, 20 para minérios, galhos e pedras. Sair da gruta e entrar de novo não traz mais ninguém de volta.
 - Corrigido: minérios quebrados em um jogo faltavam ao começar outro.
 - Hierarquia das armas: cada uma tem uma força, e subir de força sempre rende mais dano. A espada velha e o escudo de madeira não quebram mais. O escudo de ferro defende melhor que o de madeira.

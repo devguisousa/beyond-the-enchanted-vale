@@ -1845,6 +1845,66 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(player.Story.Has("Cena:colcha_pedido"));
         }
 
+        /// <summary>Com um morador parado bem na marca, o herói chega do mesmo jeito.</summary>
+        [UnityTest, Timeout(200000)]
+        public IEnumerator MoradorNaMarcaNaoTravaACena()
+        {
+            yield return BeginStory();
+            stageDirector.TryPoint("a:35.6,43.4", out var mark);
+            stageDirector.TryPoint("a:37.4,43.8", out var start);
+            var garrick = GameObject.Find("Garrick").GetComponent<NpcController>();
+            garrick.StepOut();
+            garrick.IsPuppet = true; // não abre espaço: o pior caso
+            garrick.transform.position = garrick.GetComponent<Rigidbody2D>().position = mark;
+            player.Teleport(start, Vector2.left);
+            yield return new WaitForSeconds(0.2f);
+            stageDirector.Play("balanco_lina");
+            for (float limit = Time.time + 8f; !stageDirector.Line.StartsWith("Lina") && Time.time < limit;) yield return null;
+            StringAssert.StartsWith("Lina", stageDirector.Line, "a cena passou da caminhada");
+            Assert.Less(Vector2.Distance(player.transform.position, mark), 0.05f);
+            yield return Finish();
+            Assert.IsTrue(player.CanAct);
+            Assert.AreEqual(RigidbodyType2D.Dynamic, player.GetComponent<Rigidbody2D>().bodyType, "fora de cena, volta a esbarrar nas coisas");
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator MoradorNaPortaNaoEscondeAMissao()
+        {
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "MarinaFirstMeeting" }) player.Story.Add(mark);
+            var door = GameObject.Find("porta_clinica").GetComponent<DialogueTrigger>();
+            var place = (Vector2)door.transform.position;
+            var marina = GameObject.Find("Marina").GetComponent<NpcController>();
+            marina.StepOut();
+            marina.IsPuppet = true;
+            marina.transform.position = marina.GetComponent<Rigidbody2D>().position = place + new Vector2(0.25f, -0.35f);
+            player.Teleport(place + Vector2.down * 1.05f, Vector2.up);
+            yield return new WaitForSeconds(0.2f);
+            Assert.AreEqual(door.Position, player.GetComponent<PlayerInteractor>().TargetPosition, "a porta da missão vem antes de quem está ao lado");
+            player.Story.Add("Cena:pao_marina");
+            yield return null; yield return null;
+            Assert.AreNotEqual(door.Position, player.GetComponent<PlayerInteractor>().TargetPosition, "sem missão, vale quem está mais perto");
+        }
+
+        [UnityTest, Timeout(60000)]
+        public IEnumerator MoradorNoCaminhoDeixaPassar()
+        {
+            yield return BeginStory();
+            stageDirector.TryPoint("a:42,48", out var place);
+            var garrick = GameObject.Find("Garrick").GetComponent<NpcController>();
+            garrick.StepOut();
+            garrick.IsPuppet = true;
+            garrick.transform.position = garrick.GetComponent<Rigidbody2D>().position = place;
+            player.Teleport(place + Vector2.down * 1f, Vector2.up);
+            yield return null;
+            float limit = Time.time + 4f;
+            yield return WalkUntil(Key.W, () => player.transform.position.y > place.y + 1.2f || Time.time > limit);
+            Assert.Greater(player.transform.position.y, place.y + 1.1f, "forçando, atravessa");
+            Assert.Less(Mathf.Abs(player.transform.position.x - place.x), 0.3f, "em linha reta, sem contornar");
+            yield return new WaitForSeconds(0.2f);
+            Assert.IsFalse(Physics2D.GetIgnoreCollision(garrick.GetComponent<Collider2D>(), player.GetComponent<Collider2D>()), "depois, volta a esbarrar");
+        }
+
         [UnityTest, Timeout(200000)]
         public IEnumerator QuemNaoEDaCenaAbreEspaco()
         {

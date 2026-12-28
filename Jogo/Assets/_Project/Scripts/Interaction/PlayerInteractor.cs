@@ -1,3 +1,4 @@
+using EnchantedVale.Dialogue;
 using System.Collections.Generic;
 using EnchantedVale.Player;
 using EnchantedVale.Relations;
@@ -16,6 +17,7 @@ namespace EnchantedVale.Interaction
         [Tooltip("O alvo é medido a partir de um ponto à frente do herói.")]
         [SerializeField] float lookAhead = 0.5f;
 
+        const float Awaited = 100f;
         readonly List<Collider2D> hits = new();
         PlayerController player;
         IInteractable target;
@@ -72,6 +74,8 @@ namespace EnchantedVale.Interaction
             {
                 if (!hit.TryGetComponent(out IInteractable candidate) || candidate.HintFor(player) == null) continue;
                 float distance = (candidate.Position - focus).sqrMagnitude;
+                // um morador ao lado da porta não pode esconder a porta que a missão pede
+                if (candidate is DialogueTrigger talk && DialogueTrigger.Awaited?.Invoke(talk) == true) distance -= Awaited;
                 if (distance >= best) continue;
                 best = distance;
                 nearest = candidate;

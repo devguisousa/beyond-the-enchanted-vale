@@ -49,6 +49,7 @@ namespace EnchantedVale.Story
             player.Story.Add(Beginning);
             if (time.Clock.Day > 1) player.Story.Add(FirstDawn);
             DialogueTrigger.Interceptor = TryMeet;
+            DialogueTrigger.Awaited = IsAwaited;
             time.DayStarted += Dawn;
             player.Story.Changed += Touch;
             player.Inventory.Items.Changed += Touch;
@@ -57,6 +58,7 @@ namespace EnchantedVale.Story
         void OnDestroy()
         {
             if (DialogueTrigger.Interceptor == TryMeet) DialogueTrigger.Interceptor = null;
+            if (DialogueTrigger.Awaited == IsAwaited) DialogueTrigger.Awaited = null;
             time.DayStarted -= Dawn;
             if (player == null) return;
             player.Story.Changed -= Touch;
@@ -70,6 +72,8 @@ namespace EnchantedVale.Story
         {
             foreach (var meeting in book.Meetings.Where(m => m.Kind == MeetingKind.Dawn && m.Allows(Has)).ToArray()) player.Story.Add(meeting.Target);
         }
+
+        bool IsAwaited(DialogueTrigger trigger) => book.Meetings.Any(m => m.Kind == MeetingKind.Talk && m.Target == trigger.Dialogue.Id && IsReady(m));
 
         bool TryMeet(DialogueTrigger trigger, PlayerController hero)
         {

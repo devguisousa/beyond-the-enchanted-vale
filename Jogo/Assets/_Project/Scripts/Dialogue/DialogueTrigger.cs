@@ -24,9 +24,11 @@ namespace EnchantedVale.Dialogue
 
         /// <summary>A história pode responder no lugar do texto de sempre. Verdadeiro quando ela assumiu.</summary>
         public static Func<DialogueTrigger, PlayerController, bool> Interceptor;
+        /// <summary>A história espera por esta conversa agora? Quem interage dá preferência a ela.</summary>
+        public static Func<DialogueTrigger, bool> Awaited { get; set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Clear() => Interceptor = null;
+        static void Clear() => (Interceptor, Awaited) = (null, null);
 
         const float PromptOverHero = 2.35f;
 
