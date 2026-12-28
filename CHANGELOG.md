@@ -1,6 +1,11 @@
 # Mudanças
 
 ## 2026-12-28
+- Missão secundária Pega-pega: quatro crianças escondidas na praça, risadinhas que entregam quem está perto, e o Miguel, que só vale se for pego na corrida.
+- Página Pessoas no lugar da colcha: rosto, uma palavra para a relação, gostos descobertos e lembranças.
+- Moradores saem para resolver coisas e voltam, em vez de andar entre dois pontos.
+- Cenas: quem fala vem até o herói, os outros abrem espaço, e nenhuma começa sem os participantes.
+- Corrigidos o tremor da câmera nas cenas, a fumaça da tela inicial, que saía dos tijolos, e o xale da Maelis, que parecia cabelo loiro.
 - Missões secundárias Pai e filho, com escolhas que mudam a conversa dos dois, e Encomenda perdida.
 - Gestos: acenar, elogiar e abraçar, com respostas próprias de 31 pessoas.
 - Missão secundária Colcha para o frio, com oito cenas.

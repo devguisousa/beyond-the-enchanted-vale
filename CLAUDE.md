@@ -27,7 +27,7 @@ RPG 2D em pixel art, com identidade própria, mundo vivo, exploração que recom
 - Criança nunca participa de romance. Casamento só no Novo Jogo+, depois da história principal.
 - Morgana e a irmã jamais traem, manipulam ou trabalham em segredo contra o protagonista.
 - Terror progressivo: começa acolhedor. No máximo um detalhe estranho por dia, sem comentário.
-- Relações evoluem pelo que foi vivido, sem barra de afinidade (colcha de memórias, decisão 107).
+- Relações evoluem pelo que foi vivido, sem número nem barra de afinidade (ficha de pessoas, decisão 144).
 
 ## Referências, só para estudar soluções
 Sea of Stars (cenas e pixel art), OMORI (terror psicológico), Undertale (diálogos e consequências), Octopath Traveler II (luz), To the Moon (memórias), Stardew Valley (rotinas), Terraria (cavernas), Darkest Dungeon (tensão), Baldur's Gate 3 (escolhas), Moonlighter (progressão). Não copiar personagem, história, arte nem mapa.

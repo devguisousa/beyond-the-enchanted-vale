@@ -51,6 +51,7 @@ namespace EnchantedVale.Tests
             GameSettings.Scenes = false;
             // os testes antigos medem um golpe de cada vez
             Enemy.OnlyFirst = true;
+            NpcController.StaysPut = true;
             GameSession.StartNew("Teste");
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
 #if UNITY_EDITOR
@@ -73,6 +74,7 @@ namespace EnchantedVale.Tests
         {
             InputSystem.RemoveDevice(keyboard);
             Enemy.OnlyFirst = false;
+            NpcController.StaysPut = false;
             GameSettings.Detach(false);
             SaveFile.FolderOverride = null;
             Time.timeScale = 1f;
@@ -1473,7 +1475,7 @@ namespace EnchantedVale.Tests
         }
 
         [UnityTest]
-        public IEnumerator AColchaGuardaOQueFoiVivido()
+        public IEnumerator AFichaMostraOQueFoiVivido()
         {
             var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
             yield return BeginStory();
@@ -1487,20 +1489,19 @@ namespace EnchantedVale.Tests
             foreach (var mark in new[] { "FatherPhoto", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_fim", "Cena:roda_garrick", "Cena:roda", "Cena:cura", "Corda:bom", "Cena:pao_maelis", "Cena:festa_torta", "Cena:telhado_pago", "Cena:chave", "Cena:nome_dalva", "Cena:nome_sebastiao", "Cena:encontro", "Cena:nome_comeco" }) player.Story.Add(mark);
             yield return null;
             yield return null;
-            Assert.IsTrue(root.Q("tab-people").ClassListContains("news"), "bordado novo avisa na aba");
+            Assert.IsTrue(root.Q("tab-people").ClassListContains("news"), "lembrança nova avisa na aba");
             yield return Tap(Key.Tab);
             Press(hud, "tab-people");
             yield return null;
             Press(hud, "person-DalvaFirstMeeting");
             yield return new WaitForSeconds(0.3f);
-            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "colcha");
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "ficha");
             Assert.AreEqual(2, root.Query(className: "memory").ToList().Count);
-            StringAssert.Contains("firme", root.Q("quilt-card").Q<Label>(className: "quilt-seam").text);
+            Assert.AreEqual("Amizade", root.Q("person-DalvaFirstMeeting").Q<Label>(className: "person-level").text);
             Assert.AreEqual(0, root.Query(className: "heart").ToList().Count, "sem corações");
-            Assert.Less(root.Q("quilt").Children().Max(c => c.worldBound.yMax), root.Q("quilt").worldBound.yMax + 0.5f, "a colcha inteira cabe na página");
-            Press(hud, "person-BentoFirstMeeting");
-            yield return null;
-            Assert.AreEqual("Dalva", root.Q("quilt-card").Q<Label>(className: "quilt-title").text, "quem não se conhece é só um risco de giz");
+            Assert.AreEqual("Dalva", root.Q("person-card").Q<Label>(className: "person-card-title").text);
+            Assert.IsNull(root.Q("person-BentoFirstMeeting"), "quem não se conhece não aparece");
+            StringAssert.Contains("não sei", root.Q("person-card").Q<Label>(className: "person-card-seam").text);
         }
 
         [UnityTest, Timeout(300000)]
@@ -1687,6 +1688,182 @@ namespace EnchantedVale.Tests
             yield return Scene("os dois na bigorna", "recado_fim", "Olha daqui");
             Assert.IsNull(GoalNow("recado"));
             Assert.AreEqual(1, Owned("iron_bar"));
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator PegaPegaNaPraca()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim" }) player.Story.Add(mark);
+            Vector2 At(string place) => stageDirector.TryPoint(place, out var point) ? point : throw new ArgumentException(place);
+            yield return SetHour(15f);
+            player.Teleport(At("a:42.4,42.4"), Vector2.up);
+            yield return Scene("o Miguel chama para brincar", "pega_pedido", "Lá não vale");
+            StringAssert.Contains("(0/4)", GoalNow("esconde"));
+            yield return new WaitForSeconds(0.3f);
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            Assert.IsTrue(time.IsHeld, "a brincadeira não acaba por causa da hora");
+            foreach (var child in new[] { "Clara", "Miguel", "Wren", "Tomas" })
+                Assert.Greater(Vector2.Distance(GameObject.Find(child).transform.position, At("a:34.4,42.3")), 9f, child + " não se esconde perto do balanço");
+            foreach (var (shot, place) in new[] { ("pega_esconde_norte", "a:44.6,38"), ("pega_esconde_sul", "a:45,46.6") })
+            {
+                player.Teleport(At(place), Vector2.up);
+                yield return new WaitForSeconds(3.4f);
+                if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, shot);
+                Assert.IsTrue(player.CanAct, "de longe, ninguém foi achado");
+            }
+            yield return Use("Rowan", "pega_rowan", "Aqui ninguém");
+
+            IEnumerator Find(string place, string scene, string shot, string line)
+            {
+                player.Teleport(At(place), Vector2.up);
+                yield return Scene(scene, shot, line);
+                Assert.IsTrue(player.Story.Has("Cena:" + scene));
+            }
+            yield return Find("a:45,33.2", "esconde_wren", "pega_wren", "Ninguém olha");
+            yield return Find("a:47.6,45.1", "esconde_tomas", "pega_tomas", "ido embora");
+            yield return new WaitForSeconds(0.3f);
+            Assert.Less(Vector2.Distance(GameObject.Find("Tomas").transform.position, At("a:44.2,41.7")), 0.2f, "quem foi achado espera na praça");
+            StringAssert.Contains("(2/4)", GoalNow("esconde"));
+
+            // o Miguel foge de verdade, e o jogador tem os controles de volta
+            var miguel = GameObject.Find("Miguel").transform;
+            player.Teleport(At("a:43.4,35.4"), Vector2.left);
+            for (float limit = Time.time + 6f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+            for (float limit = Time.time + 40f; !player.CanAct && Time.time < limit;) yield return Tap(Key.E);
+            Assert.IsTrue(player.CanAct && stageDirector.IsPlaying, "a perseguição começou");
+            Vector2 from = miguel.position;
+            yield return new WaitForSeconds(0.9f);
+            Assert.Greater(Vector2.Distance(from, miguel.position), 2f, "ele corre");
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "pega_corrida");
+            yield return Tap(Key.Escape);
+            Assert.IsTrue(UnityEngine.Object.FindFirstObjectByType<PauseMenu>().IsOpen, "Esc abre a pausa, e não pula a corrida");
+            from = miguel.position;
+            for (int i = 0; i < 10; i++) yield return null;
+            Assert.AreEqual(0f, Vector2.Distance(from, miguel.position), 0.001f, "na pausa, ninguém corre");
+            yield return Tap(Key.Escape);
+            yield return null;
+            Assert.IsFalse(player.Story.Has("MiguelPego"));
+            for (int i = 0; i <= ChaseGame.Slips; i++)
+            {
+                Assert.IsFalse(player.Story.Has("MiguelPego"), "ele escapa por um triz antes");
+                player.Teleport(miguel.position, Vector2.up);
+                yield return new WaitForSeconds(1f);
+            }
+            Assert.IsTrue(player.Story.Has("MiguelPego"));
+            yield return Finish("pega_pego", "não tem cadarço");
+
+            yield return Find("a:48.4,33.6", "esconde_clara", "pega_clara", "duas vezes");
+            yield return Scene("acabou a brincadeira", "pega_fim", "Ainda tá");
+            Assert.IsNull(GoalNow("esconde"));
+            Assert.AreEqual(2, Owned("carrot"));
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsFalse(time.IsHeld, "o relógio volta a andar");
+            Assert.IsTrue(player.CanAct);
+        }
+
+        /// <summary>A câmera segue o herói sem ele pular de pixel, a 60 quadros por segundo, como em uma tela comum.</summary>
+        [UnityTest, Timeout(200000)]
+        public IEnumerator ACameraDaCenaNaoTreme()
+        {
+            yield return BeginStory();
+            StageScene("[andar]\n@poe heroi v:27,21 oeste\n@segue heroi\n@anda heroi v:20,21.6 1.5\n");
+            var probe = new GameObject("Probe").AddComponent<ShakeProbe>();
+            probe.Subject = player.transform;
+            Time.captureFramerate = 60;
+            stageDirector.Play("andar");
+            for (float limit = Time.time + 8f; stageDirector.IsPlaying && Time.time < limit;) yield return null;
+            Time.captureFramerate = 0;
+            Debug.Log($"[Tremor] {probe.Shakes} em {probe.Frames} quadros");
+            Assert.Greater(probe.Frames, 100, "a câmera andou com o herói");
+            Assert.LessOrEqual(probe.Shakes, 2, $"tremores em {probe.Frames} quadros");
+        }
+
+        /// <summary>Troca o roteiro por um de teste.</summary>
+        void StageScene(string script) => typeof(SceneDirector).GetField("scenes", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(stageDirector, SceneScript.Parse(script));
+
+        [UnityTest, Timeout(200000)]
+        public IEnumerator QuemFalaVemAteOHeroi()
+        {
+            yield return BeginStory();
+            StageScene("[prosa]\ngarrick: Ei, espera.\n");
+            var garrick = GameObject.Find("Garrick").transform;
+            player.Teleport((Vector2)garrick.position + new Vector2(-5f, -1f), Vector2.up);
+            yield return null;
+            stageDirector.Play("prosa");
+            for (float limit = Time.time + 8f; stageDirector.Line.Length == 0 && Time.time < limit;) yield return null;
+            Assert.IsNotEmpty(stageDirector.Line);
+            Assert.Less(Vector2.Distance(garrick.position, player.transform.position), 1.8f, "falou de longe");
+            yield return Finish();
+        }
+
+        /// <summary>Um dia de vila com pressa: todos saem para alguma coisa, e ninguém atravessa parede.</summary>
+        [UnityTest, Timeout(400000)]
+        public IEnumerator MoradoresSaemParaResolverCoisas()
+        {
+            yield return BeginStory();
+            NpcController.StaysPut = false;
+            yield return SetHour(8.6f);
+            var everyone = UnityEngine.Object.FindObjectsByType<NpcController>(FindObjectsSortMode.None);
+            var went = new HashSet<string>();
+            var walls = new Dictionary<string, int>();
+            Time.timeScale = 6f;
+            for (float limit = Time.time + 150f; Time.time < limit;)
+            {
+                foreach (var npc in everyone)
+                {
+                    if (!npc.IsOnErrand) continue;
+                    went.Add(npc.name);
+                    if (npc.IsInside || !npc.IsTravelling) continue;
+                    var wall = Physics2D.OverlapPointAll(npc.transform.position).FirstOrDefault(c => !c.isTrigger && c.GetComponentInParent<CharacterView>() == null);
+                    if (wall != null) walls[npc.name + " em " + wall.name + " " + (Vector2)npc.transform.position] = 1;
+                }
+                yield return null;
+            }
+            Time.timeScale = 1f;
+            Debug.Log($"[Vida] {went.Count} saíram: {string.Join(", ", went)}. Paredes: {string.Join("; ", walls.Keys.Take(8))}");
+            Assert.Greater(went.Count, 12);
+            Assert.IsEmpty(walls.Keys.Take(8));
+        }
+
+        /// <summary>Ao meio-dia a Dalva almoça em casa: a cena dela espera, em vez de acontecer sem ela.</summary>
+        [UnityTest, Timeout(200000)]
+        public IEnumerator CenaSoComecaComQuemParticipa()
+        {
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "Cena:goteira", "Cena:telhado_pago" }) player.Story.Add(mark);
+            yield return SetHour(13f);
+            stageDirector.TryPoint("a:39.6,41.2", out var square);
+            player.Teleport(square, Vector2.up);
+            yield return new WaitForSeconds(1f);
+            Assert.IsFalse(stageDirector.IsPlaying, "a Dalva está em casa");
+            yield return SetHour(15f);
+            for (float limit = Time.time + 3f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+            Assert.IsTrue(stageDirector.IsPlaying, "agora ela está na praça");
+            yield return Finish();
+            Assert.IsTrue(player.Story.Has("Cena:colcha_pedido"));
+        }
+
+        [UnityTest, Timeout(200000)]
+        public IEnumerator QuemNaoEDaCenaAbreEspaco()
+        {
+            yield return BeginStory();
+            yield return SetHour(16.4f);
+            stageDirector.TryPoint("v:27.5,21", out var mark);
+            var garrick = GameObject.Find("Garrick").GetComponent<NpcController>();
+            garrick.StepOut();
+            garrick.transform.position = mark;
+            garrick.GetComponent<Rigidbody2D>().position = mark;
+            stageDirector.Play("chegada");
+            yield return new WaitForSeconds(3f);
+            Assert.IsTrue(garrick.IsExtra);
+            Assert.Greater(Vector2.Distance(garrick.transform.position, mark), 0.75f, "saiu do meio da cena");
+            var place = garrick.transform.position;
+            yield return new WaitForSeconds(1f);
+            Assert.Less(Vector2.Distance(garrick.transform.position, place), 0.05f, "e espera parado");
+            yield return Finish();
+            Assert.IsFalse(garrick.IsExtra, "depois, a vida segue");
         }
 
         [UnityTest, Timeout(200000)]

@@ -48,11 +48,16 @@ namespace EnchantedVale.Story
         [SerializeField] SceneStage.Face[] faces;
         [SerializeField] SceneStage.Picture[] pictures;
 
+        /// <summary>Espaço que cada um pede em volta. Para baixo é maior: quem passa na frente cobre o corpo inteiro.</summary>
+        const float RoomBeside = 0.9f, RoomBehind = 1f, RoomInFront = 1.7f, InSight = 7f, TalkingDistance = 1.7f, ComeSpeed = 2.3f;
+
         readonly Dictionary<string, Actor> actors = new();
+        readonly List<Vector2> marks = new();
+        NpcController[] extras = Array.Empty<NpcController>();
         SceneScript scenes;
         VisualElement screen, bubble, tail, arrow, choices, cover;
         Label speaker, text, title;
-        bool skipping, answered;
+        bool skipping, answered, chasing;
         string answer;
         int moving;
         string followed;
@@ -106,6 +111,49 @@ namespace EnchantedVale.Story
             if (!IsPlaying) StartCoroutine(Run(scene, done));
         }
 
+        /// <summary>Quem a cena não põe no lugar precisa já estar por perto: na rua, e não almoçando em casa.</summary>
+        public bool IsCastHere(string scene) => Unplaced(scene).All(n => !n.IsInside && Vector2.Distance(n.transform.position, player.transform.position) <= InSight);
+
+        /// <summary>Os moradores que a cena usa sem dizer onde estão.</summary>
+        IEnumerable<NpcController> Unplaced(string scene)
+        {
+            var placed = new HashSet<string> { HeroActor };
+            foreach (var step in scenes.StepsOf(scene))
+            {
+                if (step.Actor == null || !placed.Add(step.Actor) || step.Kind == StepKind.Place) continue;
+                var npc = FindObjectsByType<NpcController>(FindObjectsSortMode.None).FirstOrDefault(n => string.Equals(n.name, step.Actor, StringComparison.OrdinalIgnoreCase));
+                // quem não tem rotina, como a Lina, está onde a história a deixou
+                if (npc == null || npc.Post != null) continue;
+                yield return npc;
+            }
+        }
+
+        /// <summary>Ninguém conversa de longe: quem vai falar caminha até o herói antes da primeira fala.</summary>
+        IEnumerator ComeOver(string scene)
+        {
+            // a cena que põe o herói em outro lugar cuida disso sozinha
+            if (scenes.StepsOf(scene).Any(s => s.Kind == StepKind.Place && s.Actor == HeroActor)) yield break;
+            foreach (var npc in Unplaced(scene).ToArray())
+            {
+                Vector2 hero = player.transform.position;
+                float away = Vector2.Distance(npc.transform.position, hero);
+                if (away <= TalkingDistance || away > InSight) continue;
+                var self = Find(HeroActor);
+                var actor = Find(npc.name.ToLowerInvariant());
+                followed ??= HeroActor;
+                foreach (var point in WayFinder.Find(actor.Body.position, hero, IsFree))
+                {
+                    self.Look = actor.Body.position - self.Body.position;
+                    yield return Walk(actor, point, ComeSpeed);
+                }
+                actor.Look = self.Body.position - actor.Body.position;
+                self.Look = -actor.Look;
+            }
+        }
+
+        /// <summary>Dá para pisar aqui? Gente não conta: ela abre espaço.</summary>
+        static bool IsFree(Vector2 point) => Physics2D.OverlapCircleAll(point, 0.24f).All(c => c.isTrigger || c.GetComponentInParent<CharacterView>() != null);
+
         /// <summary>A resposta dada em uma pergunta de cena, ou nulo.</summary>
         public string AnswerTo(string question)
         {
@@ -120,6 +168,8 @@ namespace EnchantedVale.Story
             player.Lock();
             screen.AddToClassList("in-scene");
             var steps = scenes.StepsOf(scene);
+            GatherExtras(steps);
+            yield return ComeOver(scene);
             for (int i = 0; i < steps.Count;)
             {
                 var step = steps[i++];
@@ -142,10 +192,13 @@ namespace EnchantedVale.Story
             view.Focus = null;
             followed = null;
             cover.style.opacity = 0f;
-            foreach (var actor in actors.Values) Free(actor);
-            actors.Clear();
             screen.RemoveFromClassList("in-scene");
             yield return new WaitForSeconds(skipping ? 0.1f : StepIn);
+            // só agora: antes disso, quem tem lugar marcado em uma festa já sairia andando
+            foreach (var actor in actors.Values) Free(actor);
+            actors.Clear();
+            foreach (var npc in extras) npc.IsExtra = false;
+            extras = Array.Empty<NpcController>();
             player.Unlock();
             IsPlaying = false;
             done?.Invoke();
@@ -154,9 +207,11 @@ namespace EnchantedVale.Story
         void Update()
         {
             if (!IsPlaying) return;
-            skipping |= Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+            // no pega-pega quem manda é o jogador, e Esc abre a pausa
+            skipping |= !chasing && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
             // parados, piscam e olham para onde o roteiro mandou; quem anda se anima no próprio passo
             foreach (var actor in actors.Values) if (!actor.IsWalking) actor.View.Tick(Vector2.zero, actor.Look, Time.deltaTime);
+            foreach (var npc in extras) if (!npc.IsPuppet) npc.MakeRoom(Crowds);
         }
 
         void LateUpdate()
@@ -167,6 +222,20 @@ namespace EnchantedVale.Story
         }
 
         // ---------------------------------------------------------------- pessoas
+        /// <summary>Quem não é da cena para onde está e sai das marcas dela.</summary>
+        void GatherExtras(IReadOnlyList<SceneStep> steps)
+        {
+            marks.Clear();
+            foreach (var step in steps) if (step.Kind is StepKind.Place or StepKind.Walk) marks.Add(PointOf(step));
+            marks.Add(player.transform.position);
+            extras = FindObjectsByType<NpcController>(FindObjectsSortMode.None);
+            foreach (var npc in extras) npc.IsExtra = true;
+        }
+
+        bool Crowds(Vector2 point) => marks.Any(m => IsTooClose(point, m)) || actors.Values.Any(a => IsTooClose(point, a.Body.position));
+
+        static bool IsTooClose(Vector2 point, Vector2 mark) => Mathf.Abs(point.x - mark.x) < RoomBeside && point.y - mark.y < RoomBehind && mark.y - point.y < RoomInFront;
+
         Actor Find(string name)
         {
             if (actors.TryGetValue(name, out var known)) return known;
@@ -271,6 +340,7 @@ namespace EnchantedVale.Story
                 case StepKind.Relight: foreach (var glow in Glows()) glow.Snuff(false); break;
                 case StepKind.Snuff: yield return SnuffAround(step.X, step.Number); break;
                 case StepKind.Game: yield return SkipRope(step.Target); break;
+                case StepKind.Chase: yield return Chase(step.Target); break;
                 case StepKind.Stage: if (!skipping || step.Target.Length == 0) stage.Open(step.Target); break;
             }
         }
@@ -375,6 +445,42 @@ namespace EnchantedVale.Story
                 if (n >= RopeGame.Good) player.Story.Add(goodMark);
             });
             Hide();
+        }
+
+        // a volta da praça, pelas mesmas ruas dos moradores
+        static readonly string[] SquareRing = { "a:42,40.7", "a:37.4,37.2", "a:42.1,33.4", "a:46.6,37.2" };
+
+        /// <summary>O Miguel foge pela praça, e o jogador corre atrás com os controles de sempre.</summary>
+        IEnumerator Chase(string caughtMark)
+        {
+            if (skipping) yield break;
+            Actor hero = Find(HeroActor), runner = Find("miguel");
+            var ring = Array.ConvertAll(SquareRing, p => TryPoint(p, out var point) ? point : default);
+            chasing = hero.IsWalking = runner.IsWalking = true;
+            var before = followed;
+            followed = null;
+            view.Focus = null;
+            player.IsPuppet = false;
+            player.Unlock();
+            yield return new ChaseGame(ring, runner.Body.position, hero.Body.position).Play(() => runner.Body.position, () => hero.Body.position, () => player.IsLocked, (place, pace) =>
+            {
+                Put(runner, place);
+                runner.View.Tick(pace, pace == Vector2.zero ? hero.Body.position - runner.Body.position : pace, Time.deltaTime);
+            }, () =>
+            {
+                SoundPlayer.Play(Sfx.Dodge);
+                ShowEmote(runner, "nota");
+            }, caught =>
+            {
+                if (caught) player.Story.Add(caughtMark);
+            });
+            player.Lock();
+            player.IsPuppet = true;
+            chasing = hero.IsWalking = runner.IsWalking = false;
+            hero.Physics.linearVelocity = Vector2.zero;
+            followed = before;
+            runner.Look = hero.Body.position - runner.Body.position;
+            hero.Look = -runner.Look;
         }
 
         void Shout(Actor actor, string words)

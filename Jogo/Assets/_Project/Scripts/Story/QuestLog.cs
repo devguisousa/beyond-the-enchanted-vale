@@ -122,6 +122,7 @@ namespace EnchantedVale.Story
                 }
                 if (meeting.Kind != MeetingKind.Near || hour < meeting.FromHour || hour >= meeting.ToHour || !IsReady(meeting)) continue;
                 if (Vector2.Distance(PlaceOf(meeting.Target), player.transform.position) > meeting.Radius) continue;
+                if (!director.IsCastHere(meeting.Scene)) continue;
                 Play(meeting);
                 return;
             }

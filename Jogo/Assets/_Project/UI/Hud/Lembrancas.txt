@@ -1,10 +1,10 @@
-# A colcha de memórias: um retalho por pessoa, na ordem em que aparecem costurados.
+# O que se viveu com cada pessoa, na ordem em que aparecem na página Pessoas.
 #
-# [retalho] NomeDoArquivo          o tecido (Arte/pixellab/colcha.py) e a pessoa, como em Falas.txt
-# marca | bordado | lembrança      quando a marca existe, o bordado aparece, com as palavras do protagonista
+# [apelido] NomeDoArquivo          a pessoa, como em Falas.txt
+# marca | desenho | lembrança      quando a marca existe, a lembrança aparece, com as palavras do protagonista
 #
-# bordados: pao, cavalo, corda, flor, roda, telhado, balanco, torta, neblina, marco, foto, voz, chave, fogo, semente, mao, presente
-# {o|a} funciona como nas falas. Sem número e sem barra (decisão 107).
+# desenhos: pao, cavalo, corda, flor, roda, telhado, balanco, torta, neblina, marco, foto, voz, chave, fogo, semente, mao, presente
+# {o|a} funciona como nas falas. Sem número e sem barra.
 
 [lina] LinaFirstMeeting
 FatherPhoto | foto | Disse que nunca viu o pai rir com dente.
@@ -51,10 +51,12 @@ Cena:trilha | marco | Não quis saber o nome dela. Só pediu para trazer.
 
 [clara] ClaraFirstMeeting
 Cena:febre | voz | Veio sozinha, correndo, pedir ajuda.
+Cena:esconde_clara | mao | Contou até cem duas vezes, esperando eu achar.
 Cena:festa_corda | corda | Bateu a corda para mim.
 
 [miguel] MiguelFirstMeeting
 Cena:pao_marina | pao | PÃO!
+Cena:esconde_miguel | corda | Achar não vale. Tem que pegar.
 Cena:cura | corda | Voltou a contar, do quarenta e um.
 Corda:bom | corda | Disse que eu sou {bom|boa}. Ele nunca fala isso para ninguém.
 
@@ -93,8 +95,10 @@ Cena:nome_ambrose | cavalo | Nunca viu, e nem precisou olhar.
 Cena:dizem_edith | neblina | Nunca ficou para ouvir a neblina.
 
 [tomas] TomasFirstMeeting
+Cena:esconde_tomas | voz | Saiu do esconderijo com medo de eu ter ido embora.
 
 [wren] WrenFirstMeeting
+Cena:esconde_wren | foto | Se escondeu lendo, no meio da praça.
 
 [orvell] OrvellFirstMeeting
 

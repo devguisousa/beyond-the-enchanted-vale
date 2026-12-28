@@ -14,7 +14,7 @@ namespace EnchantedVale.NPCs
     [RequireComponent(typeof(Rigidbody2D))]
     public sealed class NpcController : MonoBehaviour
     {
-        const float ArriveDistance = 0.05f, Acceleration = 5f;
+        const float ArriveDistance = 0.05f, Acceleration = 5f, MakeRoomSpeed = 2.2f, LongestErrand = 32f;
         const double JumpMinutes = 30; // dormir, carregar ou adiantar a hora
 
         [SerializeField] CharacterView view;
@@ -29,7 +29,17 @@ namespace EnchantedVale.NPCs
         [SerializeField] RoadMap roads;
         [SerializeField] GameTime time;
 
+        [Tooltip("O que sai para fazer no meio do dia, antes de voltar ao lugar dele.")]
+        [SerializeField] Errand[] errands;
+
+        /// <summary>Para os testes: ninguém sai do lugar da rotina.</summary>
+        public static bool StaysPut { get; set; }
+
         readonly Queue<Vector2> path = new();
+        Errand? errand;
+        int lastErrand = -1;
+        float errandEnd, nextErrand, nextGlance;
+        Vector2 glance;
         Rigidbody2D body;
         PatrolRoute route;
         DailyRoutine day;
@@ -48,19 +58,24 @@ namespace EnchantedVale.NPCs
         public bool IsTalking => talker.IsOpen;
         /// <summary>Em uma cena: o roteiro manda no corpo, e a rotina espera.</summary>
         public bool IsPuppet { get; set; }
+        /// <summary>Há uma cena, e ele não é dela: não passeia, e só anda para abrir espaço.</summary>
+        public bool IsExtra { get; set; }
         /// <summary>Com quem está de prosa: fica parado, de frente para ele.</summary>
         public NpcController Partner { get; set; }
         /// <summary>Na rua ou em uma sala, sem o herói por perto e sem ir a lugar nenhum.</summary>
         public bool IsFreeToTalk => day != null && !IsInside && !IsTravelling && !approaching && !returning && !NoticesPlayer;
-        public bool IsPaused => IsFreeToTalk && route.WaitingAt >= 0;
+        public bool IsPaused => IsFreeToTalk && (errand != null || route.WaitingAt >= 0);
+        /// <summary>Saiu para resolver alguma coisa e ainda não voltou.</summary>
+        public bool IsOnErrand => errand != null;
         /// <summary>Parado no lugar de trabalho, sem ninguém por perto.</summary>
-        public bool IsWorking => day != null && !IsInside && !IsTravelling && routine[block].works && Partner == null && route.WaitingAt == 0 && !NoticesPlayer && !returning;
+        public bool IsWorking => day != null && !IsInside && !IsTravelling && routine[block].works && errand == null && Partner == null && route.WaitingAt == 0 && !NoticesPlayer && !returning;
 
         void Awake()
         {
             body = GetComponent<Rigidbody2D>();
             route = new PatrolRoute(stops, speed);
             if (routine.Length > 0) day = new DailyRoutine(routine);
+            nextErrand = Time.time + Random.Range(8f, 70f);
         }
 
         Vector2 ToPlayer => player.transform.position - transform.position;
@@ -79,18 +94,75 @@ namespace EnchantedVale.NPCs
         {
             if (IsPuppet) return;
             if (day != null) FollowRoutine();
-            if (!IsInside) view.Tick(body.linearVelocity, NoticesPlayer && !approaching ? ToPlayer : Partner != null ? Partner.transform.position - transform.position : body.linearVelocity, Time.deltaTime);
+            if (!IsExtra && !talker.IsOpen) MindErrands();
+            if (!IsInside) view.Tick(body.linearVelocity, NoticesPlayer && !approaching ? ToPlayer : Partner != null ? Partner.transform.position - transform.position : LookAround(), Time.deltaTime);
         }
+
+        /// <summary>Andando, olha para onde vai. Parado, de vez em quando repara em outra coisa.</summary>
+        Vector2 LookAround()
+        {
+            if (body.linearVelocity.sqrMagnitude > 0.01f)
+            {
+                glance = Vector2.zero;
+                nextGlance = Time.time + Random.Range(2.5f, 6f);
+                return body.linearVelocity;
+            }
+            if (errand is { } here && !IsTravelling) return here.look;
+            if (day == null || Time.time < nextGlance) return glance;
+            nextGlance = Time.time + Random.Range(3f, 8f);
+            // quase sempre de frente ou de lado; de costas para a rua, só andando
+            return glance = Random.value < 0.45f ? Vector2.down : Random.value < 0.5f ? Vector2.left : Vector2.right;
+        }
+
+        void MindErrands()
+        {
+            if (day == null || block < 0) return;
+            if (errand != null)
+            {
+                if (IsTravelling || returning || Time.time < errandEnd || Partner != null) return;
+                // terminou: volta pelas ruas ao lugar dele
+                SetInside(false);
+                errand = null;
+                nextErrand = Time.time + Random.Range(35f, 95f);
+                route = Wander(routine[block].stops);
+                foreach (var point in roads.Graph.FindPath(body.position, routine[block].StreetEnd)) path.Enqueue(point);
+                return;
+            }
+            if (StaysPut || errands.Length == 0 || Time.time < nextErrand || routine[block].indoors || routine[block].throughDoor || !IsPaused || route.WaitingAt != 0) return;
+            nextErrand = Time.time + Random.Range(20f, 45f);
+            int pick = Random.Range(0, errands.Length);
+            if (pick == lastErrand) pick = (pick + 1) % errands.Length;
+            var going = roads.Graph.FindPath(body.position, errands[pick].position);
+            if (!HasTimeFor(going, errands[pick].stay)) return;
+            lastErrand = pick;
+            errand = errands[pick];
+            foreach (var point in going) path.Enqueue(point);
+        }
+
+        /// <summary>Dá para ir e voltar antes do próximo compromisso?</summary>
+        bool HasTimeFor(List<Vector2> way, float stay)
+        {
+            float length = Vector2.Distance(body.position, way[0]);
+            for (int i = 1; i < way.Count; i++) length += Vector2.Distance(way[i - 1], way[i]);
+            float until = routine[(block + 1) % routine.Length].fromHour - time.Clock.Hour;
+            if (until < 0f) until += 24f;
+            return length <= LongestErrand && (2f * length / speed + stay) * 1.2f < until * time.SecondsPerHour;
+        }
+
+        /// <summary>Fica bastante no lugar principal e só às vezes dá uma volta por perto. Nunca o mesmo tempo duas vezes.</summary>
+        PatrolRoute Wander(PatrolStop[] places) => new(places, speed, i => places[i].wait * (i == 0 ? Random.Range(3f, 6f) : Random.Range(1.2f, 2.6f)));
 
         void FixedUpdate()
         {
             if (IsPuppet) return;
             Vector2 wanted;
             if (IsInside || talker.IsOpen || Partner != null) wanted = Vector2.zero;
-            else if (approaching) wanted = StepTo(meetingPoint, ref approaching);
+            else if (approaching) wanted = StepTo(meetingPoint, ref approaching, IsExtra ? MakeRoomSpeed : speed);
+            else if (IsExtra) wanted = Vector2.zero;
             else if (NoticesPlayer) wanted = Vector2.zero;
-            else if (returning) wanted = StepTo(post, ref returning);
+            else if (returning) wanted = StepTo(post, ref returning, speed);
             else if (IsTravelling) wanted = Travel();
+            else if (errand != null) wanted = Vector2.zero;
             else wanted = route.NextVelocity(body.position, Time.fixedDeltaTime);
             // arranca aos poucos; para frear, a rota já reduz a velocidade perto do destino
             bool speedingUp = wanted.sqrMagnitude > body.linearVelocity.sqrMagnitude;
@@ -105,14 +177,37 @@ namespace EnchantedVale.NPCs
             float walk = Mathf.Min(stepCloser, distance - 1.1f);
             if (walk < 0.3f) return;
             var direction = ToPlayer / distance;
-            foreach (var hit in Physics2D.CircleCastAll(body.position, 0.2f, direction, walk))
-                if (!hit.collider.isTrigger && hit.rigidbody != body && hit.transform != player.transform) return;
+            if (!IsClear(direction, walk)) return;
             post = body.position;
             meetingPoint = post + direction * walk;
             approaching = returning = true;
         }
 
-        Vector2 StepTo(Vector2 point, ref bool walking)
+        bool IsClear(Vector2 direction, float walk)
+        {
+            foreach (var hit in Physics2D.CircleCastAll(body.position, 0.2f, direction, walk))
+                if (!hit.collider.isTrigger && hit.rigidbody != body && hit.transform != player.transform) return false;
+            return true;
+        }
+
+        /// <summary>Está no meio de uma cena: vai a pé ao lugar livre mais perto. Volta quando ela acabar.</summary>
+        public void MakeRoom(System.Predicate<Vector2> crowds)
+        {
+            if (IsInside || approaching || !crowds(body.position)) return;
+            for (float walk = 0.8f; walk <= 4f; walk += 0.4f)
+                for (int turn = 0; turn < 12; turn++)
+                {
+                    float angle = turn * Mathf.PI / 6f;
+                    var direction = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+                    if (crowds(body.position + direction * walk) || !IsClear(direction, walk)) continue;
+                    if (!returning) post = body.position;
+                    meetingPoint = body.position + direction * walk;
+                    approaching = returning = true;
+                    return;
+                }
+        }
+
+        Vector2 StepTo(Vector2 point, ref bool walking, float speed)
         {
             var offset = point - body.position;
             float distance = offset.magnitude;
@@ -133,7 +228,8 @@ namespace EnchantedVale.NPCs
             int before = block;
             block = now;
             var current = routine[block];
-            route = new PatrolRoute(current.stops, speed);
+            route = Wander(current.stops);
+            errand = null;
             path.Clear();
             approaching = returning = false;
             var destination = current.stops[0].position;
@@ -153,6 +249,7 @@ namespace EnchantedVale.NPCs
         public void StepOut()
         {
             if (IsInside) SetInside(false);
+            errand = null;
             path.Clear();
             approaching = returning = false;
         }
@@ -163,7 +260,8 @@ namespace EnchantedVale.NPCs
             if (day == null) return false;
             block = day.IndexAt(time.Clock.Hour);
             lastMinutes = time.Clock.ElapsedMinutes;
-            route = new PatrolRoute(routine[block].stops, speed);
+            route = Wander(routine[block].stops);
+            errand = null;
             path.Clear();
             foreach (var point in roads.Graph.FindPath(body.position, routine[block].StreetEnd)) path.Enqueue(point);
             return true;
@@ -176,6 +274,12 @@ namespace EnchantedVale.NPCs
             if (distance > ArriveDistance) return offset / distance * Mathf.Min(speed, distance / Time.fixedDeltaTime);
             path.Dequeue();
             if (path.Count > 0) return Vector2.zero;
+            if (errand is { } reached)
+            {
+                errandEnd = Time.time + reached.stay * Random.Range(0.8f, 1.5f);
+                if (reached.enters) SetInside(true);
+                return Vector2.zero;
+            }
             if (routine[block].indoors) SetInside(true);
             if (routine[block].throughDoor)
             {

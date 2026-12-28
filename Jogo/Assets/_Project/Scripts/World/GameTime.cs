@@ -15,6 +15,7 @@ namespace EnchantedVale.World
         [SerializeField] float startHour = 8f;
 
         public GameClock Clock { get; private set; }
+        public float SecondsPerHour => secondsPerHour;
         /// <summary>Durante uma festa, o relógio só anda quando a cena manda.</summary>
         public bool IsHeld { get; set; }
         /// <summary>Por que não dá para dormir enquanto o relógio espera.</summary>

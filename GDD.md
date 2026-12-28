@@ -246,12 +246,12 @@ Conferido no código em 28/12/2026.
 - Mapa do mundo, 16 espaços de salvamento, menu, configurações, música por lugar e hora.
 
 **Incompleto**
-- Relações: a colcha de memórias (107) está na tela. Por dentro, a confiança continua contada como antes. Os gestos (108) estão na tecla C. Faltam as perguntas dos moradores.
+- Relações: a página Pessoas mostra uma palavra, os gostos descobertos e as lembranças (144). Por dentro, a confiança continua contada como antes. Os gestos (108) estão na tecla C. Faltam as perguntas dos moradores.
 - Cenas da história: duas, a chegada e a primeira noite. Só dentro delas há escolhas.
 - Roda de feitiços: as regras existem e têm testes, mas nada no jogo as usa.
 
 **Não existe**
-- Três missões secundárias do capítulo 1 (Pega-pega, Cheiro de chuva e Uma partida), cartas e mural, as cinco habilidades dos finais, chefes, as oito cavernas, clima, eventos, romance, pesca, culinária, bestiário, finais e Novo Jogo+.
+- Duas missões secundárias do capítulo 1 (Cheiro de chuva e Uma partida), cartas e mural, as cinco habilidades dos finais, chefes, as oito cavernas, clima, eventos, romance, pesca, culinária, bestiário, finais e Novo Jogo+.
 
 ## 5. Problemas conhecidos
 | Problema | Detalhe | Tratado na fase |

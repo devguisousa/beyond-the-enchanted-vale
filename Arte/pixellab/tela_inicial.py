@@ -137,11 +137,11 @@ def luzes(dia, noite):
 # ------------------------------------------------------------------ coisas que se mexem
 def fumaca(n=20, w=64, h=112):
     """Sai da chaminé, entorta com o vento e se rasga. Fria em cima, morna na boca."""
-    tons = [c(x) for x in ("#8a7a86", "#5d6684", "#46527a", "#36426a", "#28335a")]; r = random.Random(2); N = b.ruido(9, 4); F = [(k / 11, r.uniform(-1, 1), r.uniform(.8, 1.3)) for k in range(11)]; o = []
+    tons = [c(x) for x in ("#6c6a80", "#5d6684", "#46527a", "#36426a", "#28335a")]; r = random.Random(2); N = b.ruido(9, 4); F = [(k / 11, r.uniform(-1, 1), r.uniform(.8, 1.3)) for k in range(11)]; o = []
     for i in range(n):
         t = i / n; campo = {}; im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
         for z, d, tam in F:
-            q = (z + t) % 1; x = 7 + 15 * q ** 1.4 + 2.4 * math.sin(q * 7 + d * 2) + d * 2.5 * q; y = h / 2 - 3 - q * 49; R = (1.8 + 7.5 * q ** .8) * tam
+            q = (z + t) % 1; x = 7 + 15 * q ** 1.4 + 2.4 * math.sin(q * 7 + d * 2) + d * 2.5 * q; y = h / 2 - q * 52; R = (3 + 6.6 * q ** .8) * tam
             for yy in range(int(y - R), int(y + R) + 2):
                 for xx in range(int(x - R), int(x + R) + 2):
                     e = 1 - math.hypot(xx + .5 - x, (yy + .5 - y) * 1.15) / R

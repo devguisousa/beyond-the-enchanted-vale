@@ -4,7 +4,7 @@ using System.Globalization;
 
 namespace EnchantedVale.Story
 {
-    public enum StepKind { Say, Place, Walk, Turn, Wait, Camera, Follow, Sound, Emote, Glimpse, Dark, Bright, Hour, Ask, Jump, Remember, Carry, Stage, Give, Take, Pay, JumpIf, Pass, Silence, Snuff, Relight, Game, Dawn, Title }
+    public enum StepKind { Say, Place, Walk, Turn, Wait, Camera, Follow, Sound, Emote, Glimpse, Dark, Bright, Hour, Ask, Jump, Remember, Carry, Stage, Give, Take, Pay, JumpIf, Pass, Silence, Snuff, Relight, Game, Chase, Dawn, Title }
 
     /// <summary>Uma linha do roteiro, já entendida.</summary>
     public sealed class SceneStep
@@ -120,7 +120,7 @@ namespace EnchantedVale.Story
                 case "amanhece": step.Kind = StepKind.Dawn; break;
                 case "titulo": step.Kind = StepKind.Title; step.Text = line[7..].Trim(); break;
                 case "acende": step.Kind = StepKind.Relight; break;
-                case "jogo": step.Kind = At(1) == "corda" ? StepKind.Game : throw Wrong(number, "o único jogo é corda"); step.Target = At(2); break;
+                case "jogo": step.Kind = At(1) switch { "corda" => StepKind.Game, "pega" => StepKind.Chase, _ => throw Wrong(number, "os jogos são corda e pega") }; step.Target = At(2); break;
                 case "lembra": step.Kind = StepKind.Remember; step.Target = At(1); break;
                 default: throw Wrong(number, "não conheço @" + words[0]);
             }

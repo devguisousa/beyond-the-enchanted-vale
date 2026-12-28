@@ -22,6 +22,7 @@
 # @amanhece                         começa o dia seguinte
 # @titulo Palavras                  letreiro no meio da tela, por alguns segundos
 # @jogo corda Marca                 pular corda. A marca fica guardada para quem pula bem
+# @jogo pega Marca                  o Miguel foge pela praça. A marca fica guardada para quem o pega
 # :destino                          para onde uma opção leva. @vai destino pula direto
 # @& antes de uma ação              começa e já passa para a linha seguinte
 # @conversa                         retrato grande de quem fala, com a cena escurecida atrás
@@ -35,7 +36,7 @@
 @hora 16.4
 @poe heroi v:33.5,21 oeste
 @poe lina v:32.2,21.3 oeste
-@segue heroi
+@camera v:25.5,20.6 0
 @&anda heroi v:27.5,21 1.5
 @anda lina v:25,21 2.3
 @vira lina heroi
@@ -1964,3 +1965,191 @@ cecilia: Olha esse sal! Que sal bonito! Toma aqui pelo trabalho, vai.
 @baloes
 @moedas 35
 @espera 0.6
+
+[esconde_pedido]
+@segue heroi
+@poe miguel a:43.2,41.2 oeste
+@poe clara a:44.2,41 oeste
+@vira miguel heroi
+@vira clara heroi
+@vira heroi miguel
+miguel: {nome}! Você sabe contar até trinta?
+heroi: Acho que chego.
+clara: Ele quer brincar de esconder. Mas a gente é dois. Um conta e só sobra um pra achar.
+miguel: E ela sempre me acha!
+clara: Você fica contando pulo.
+@poe wren a:45.2,33.8 sul
+@poe tomas a:52.6,40.2 oeste
+@&anda wren a:44.6,38.4 2.6
+@anda tomas a:45.9,41.4 2.6
+@anda wren a:43.5,39.9 2.4
+@vira wren heroi
+@vira tomas miguel
+wren: Eu ouvi "esconder". E acabei o capítulo.
+@espera 0.5
+tomas: ...Eu posso?
+miguel: PODE! Agora a gente é quatro!
+@emocao tomas brilho
+@vira miguel heroi
+miguel: Vale a praça toda. Não vale dentro de casa. E tem que contar ALTO.
+@vira clara heroi
+clara: E não vale lá.
+heroi: Lá onde?
+@vira clara oeste
+@espera 1.3
+@vira clara heroi
+clara: Lá não vale.
+@espera 0.8
+miguel: Fecha o olho! Sem olhar pelo dedo!
+@vira heroi sul
+heroi: Um. Dois. Três...
+@escuro
+@som StepGrass
+@espera 0.25
+@som StepGrass
+@espera 0.25
+@som StepGrass
+miguel: Esse lugar é MEU!
+clara: Shhh!
+@som StepGrass
+@espera 0.3
+@som StepGrass
+@poe clara a:47.3,33.7 sul
+@poe miguel a:42.2,35.75 sul
+@poe wren a:44.9,32.5 norte
+@poe tomas a:48.7,44.5 oeste
+@poe heroi a:43.4,42 sul
+heroi: ...vinte e nove, trinta. Lá vou eu!
+@claro
+
+[esconde_clara]
+@segue heroi
+@vira heroi clara
+@vira clara heroi
+@emocao clara exclama
+clara: Ah, não. Foi minha mãe, né?
+heroi: Foi o quê?
+clara: Que olhou pra cá. Ela não tira o olho.
+@espera 0.8
+clara: Eu contei até cem duas vezes. Você demora.
+@anda clara a:48.8,34 3.6
+@anda clara a:48.6,36.4 4
+@anda clara a:43.4,41.4 4.4
+@vira clara sul
+
+[esconde_wren]
+@segue heroi
+@vira heroi wren
+@vira wren norte
+heroi: Achei você.
+@espera 1
+wren: Eu não tava escondida.
+heroi: Não?
+@vira wren heroi
+wren: Eu tava lendo o quadro. Ninguém olha pra quem tá lendo.
+@espera 1
+heroi: ...Isso é muito bom.
+wren: Eu sei.
+@anda wren a:45,36.6 3
+@anda wren a:45.1,41.4 3.4
+@vira wren sul
+
+[esconde_tomas]
+@segue heroi
+@vira heroi tomas
+@vira tomas heroi
+@emocao tomas gota
+tomas: Tô aqui.
+heroi: Ei. Eu ia achar você agora.
+tomas: É que tava demorando. Aí eu achei que você tinha ido embora.
+@espera 1.3
+heroi: Eu não ia embora sem achar todo mundo.
+@espera 1
+tomas: ...Tá.
+@anda tomas a:47,43 2.6
+@anda tomas a:44.2,41.7 2.6
+@vira tomas sul
+
+[esconde_miguel]
+@segue heroi
+@vira miguel sul
+miguel: ...quarenta e dois, quarenta e três...
+@vira heroi miguel
+heroi: Miguel. Você tá contando pulo escondido?
+@vira miguel heroi
+@emocao miguel exclama
+miguel: Eu não pulei! Eu só contei!
+heroi: Achei você.
+miguel: Achar não vale! Tem que PEGAR!
+heroi: Isso é outra brincadeira.
+miguel: Agora é ESSA!
+@jogo pega MiguelPego
+@se MiguelPego pego
+@espera 0.4
+miguel: Cansou? Eu não cansei. Eu parei porque eu quis.
+@vai fim
+:pego
+@som Hit
+@emocao miguel gota
+miguel: Não valeu! Meu sapato desamarrou!
+heroi: Seu sapato não tem cadarço.
+@espera 1.1
+miguel: Então foi por isso.
+@vai fim
+:fim
+@escuro
+@poe miguel a:42.6,41.7 sul
+@claro
+
+[esconde_rowan]
+@segue heroi
+@vira heroi rowan
+@vira rowan heroi
+heroi: Viu alguma criança escondida por aqui?
+rowan: Aqui?
+@espera 1.2
+rowan: Aqui ninguém se esconde.
+@espera 0.8
+@vira rowan sul
+rowan: Tenta do outro lado.
+@espera 0.5
+
+[esconde_fim]
+@segue heroi
+@escuro
+@hora 17.05
+@poe heroi a:43.4,43 norte
+@poe miguel a:42.3,41.8 sul
+@poe clara a:43.2,41.5 sul
+@poe tomas a:44.1,41.6 sul
+@poe wren a:45,41.4 sul
+@poe marina a:46.6,37.6 oeste
+@claro
+clara: Um, dois, três, quatro.
+@espera 0.9
+clara: Quatro.
+miguel: De novo! Agora {o|a} {nome} se esconde!
+@anda marina a:45.6,39.4 1.6
+@vira marina clara
+marina: Clara. Miguel. Pra dentro.
+@vira miguel marina
+@vira clara marina
+miguel: Mas ainda tá sol!
+@espera 1.2
+marina: É. Ainda tá.
+@espera 1
+@vira clara heroi
+clara: Amanhã traz a Lina? Aí dá cinco.
+heroi: Ela vai querer contar.
+@vira tomas heroi
+tomas: Toma. É da Pipoca. Ela divide.
+@da carrot 2
+@vira wren heroi
+wren: Da próxima vez eu fico mais perto. Você não vai ver.
+@espera 0.8
+@&anda marina a:43.2,46.6 1.7
+@&anda clara a:42.6,45.6 1.9
+@&anda miguel a:41.8,45.8 1.9
+@&anda tomas a:47.6,40.6 1.8
+@anda wren a:44.8,37.6 1.8
+@espera 0.4

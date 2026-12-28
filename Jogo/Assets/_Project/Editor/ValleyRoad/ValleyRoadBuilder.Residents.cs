@@ -42,6 +42,7 @@ namespace EnchantedVale.EditorTools
                 var npc = BuildNpc(name, $"{Root}/Art/Characters/{name}", sheet, speed, slow ? 1.06f : child ? 0.95f : 1.25f, child ? 50f : 62f, TextFor(sheet), hero, new Vector3(first.position.x, first.position.y, first.wait));
                 SetReferences(npc, ("roads", roads), ("time", time));
                 SetRoutine(npc, blocks);
+                SetErrands(npc, name);
                 AddExpression(npc, name, hero, time);
                 if (name == "Garrick") AddForge(npc.gameObject);
                 if (name == "Cecilia") SetReferences(npc.gameObject.AddComponent<ShopKeeper>(), ("shop", CeciliaShop()), ("window", UnityEngine.Object.FindFirstObjectByType<ShopWindow>()));
@@ -94,6 +95,43 @@ namespace EnchantedVale.EditorTools
             // família da Maelis e da Nyra
             Add("Ysla", 1f, Work(7f, (9.6f, 45.6f, 9), (10.8f, 46.8f, 4)), home(12f, "chale2"), Work(16f, (64.2f, 47.6f, 8), (62.6f, 47.6f, 4)), home(18.5f, "chale2"));
             Add("Naevra", 0.65f, Work(9f, (46.6f, 28.6f, 10), (45f, 29.2f, 5)), home(12f, "moradia1"), Work(15f, (41.8f, 41.9f, 9), (40.4f, 41.7f, 4)), home(17f, "moradia1"));
+        }
+
+        // aonde se vai no meio do dia: ponto, para onde olha e quanto fica
+        static readonly Dictionary<string, (float x, float y, Vector2 look, float stay)> ErrandSpots = new()
+        {
+            ["poco"] = (42.4f, 38.6f, Vector2.up, 11f), ["poco2"] = (41f, 38.7f, Vector2.up, 9f), ["quadro"] = (44.9f, 32.9f, Vector2.up, 10f), ["feira"] = (38.6f, 36.7f, Vector2.left, 12f),
+            ["feira2"] = (47.4f, 36.4f, Vector2.up, 12f), ["lago"] = (22.4f, 37.7f, Vector2.down, 15f), ["portao"] = (41.2f, 48.4f, Vector2.down, 8f),
+        };
+
+        // o que cada um tem para resolver. Nome de construção é entrar nela. As crianças só vão até a porta de casa
+        static readonly Dictionary<string, string> Errands = new()
+        {
+            ["Garrick"] = "carpintaria loja poco", ["Rowan"] = "loja quadro poco2", ["Cecilia"] = "estalagem poco quadro", ["Dalva"] = "loja feira2 poco2", ["Livia"] = "biblioteca feira lago",
+            ["Marina"] = "loja clinica feira", ["Thorne"] = "ferraria loja lago", ["Bento"] = "chale ferraria feira2", ["Sebastiao"] = "poco feira quadro", ["Caio"] = "ferraria lago poco",
+            ["Eleanor"] = "loja quadro poco2", ["Ambrose"] = "biblioteca quadro", ["Edith"] = "sobrado biblioteca feira", ["Orvell"] = "loja cabana lago", ["Davi"] = "quadro loja portao",
+            ["Vessa"] = "loja feira poco", ["Maelis"] = "chale2 loja feira2", ["Nyra"] = "portao poco2 chale2", ["Hazel"] = "ferraria loja feira2", ["Rosa"] = "chale feira2 ferraria",
+            ["Teresa"] = "chale ferraria poco", ["Tomas"] = "chale", ["Clara"] = "clinica", ["Miguel"] = "clinica", ["Wren"] = "biblioteca", ["Ysla"] = "chale2 loja", ["Naevra"] = "moradia1 biblioteca feira",
+            ["Otavio"] = "",
+        };
+
+        static void SetErrands(NpcController npc, string name)
+        {
+            if (!Errands.TryGetValue(name, out var list)) throw new ArgumentException($"{name} não tem o que fazer: falta em Errands");
+            var data = new SerializedObject(npc);
+            var array = data.FindProperty("errands");
+            var places = list.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            array.arraySize = places.Length;
+            for (int i = 0; i < places.Length; i++)
+            {
+                bool spot = ErrandSpots.TryGetValue(places[i], out var place);
+                var item = array.GetArrayElementAtIndex(i);
+                item.FindPropertyRelative("position").vector2Value = spot ? At(place.x, place.y) : DoorOf(places[i]);
+                item.FindPropertyRelative("look").vector2Value = spot ? place.look : Vector2.up;
+                item.FindPropertyRelative("stay").floatValue = spot ? place.stay : 14f;
+                item.FindPropertyRelative("enters").boolValue = !spot;
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static RoadMap BuildRoads()

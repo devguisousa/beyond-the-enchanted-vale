@@ -113,21 +113,20 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        /// <summary>Todas as pessoas da cena, para a página de relações.</summary>
-        /// <summary>A colcha, conferida na montagem: toda pessoa tem retalho, e todo bordado tem desenho.</summary>
-        static EnchantedVale.UI.QuiltArt BuildQuilt(System.Collections.Generic.HashSet<string> people)
+        /// <summary>As lembranças, conferidas na montagem: toda pessoa está lá, e toda lembrança tem desenho.</summary>
+        static EnchantedVale.UI.MemoryArt BuildMemories(System.Collections.Generic.HashSet<string> people)
         {
             const string folder = Root + "/Art/UI/Quilt";
-            var script = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/UI/Hud/Colcha.txt");
-            var book = EnchantedVale.Relations.QuiltBook.Parse(script.text);
-            var missing = people.Except(book.Patches.Select(p => p.Person)).Concat(book.Patches.Select(p => p.Person).Except(people)).ToArray();
-            if (missing.Length > 0) throw new System.ArgumentException("Colcha.txt não bate com as pessoas do jogo: " + string.Join(", ", missing));
-            foreach (var name in book.Patches.Select(p => "retalho_" + p.Cloth).Concat(book.Patches.SelectMany(p => p.Memories).Select(m => "bordado_" + m.Icon)))
-                if (!System.IO.File.Exists($"{folder}/{name}.png")) throw new System.ArgumentException($"Colcha.txt: falta o desenho {name}");
-            var art = LoadOrCreate<EnchantedVale.UI.QuiltArt>(Root + "/ScriptableObjects/Quilt.asset");
+            var script = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/UI/Hud/Lembrancas.txt");
+            var book = EnchantedVale.Relations.MemoryBook.Parse(script.text);
+            var missing = people.Except(book.People.Select(p => p.Id)).Concat(book.People.Select(p => p.Id).Except(people)).ToArray();
+            if (missing.Length > 0) throw new System.ArgumentException("Lembrancas.txt não bate com as pessoas do jogo: " + string.Join(", ", missing));
+            foreach (var name in book.People.SelectMany(p => p.Memories).Select(m => "bordado_" + m.Icon))
+                if (!System.IO.File.Exists($"{folder}/{name}.png")) throw new System.ArgumentException($"Lembrancas.txt: falta o desenho {name}");
+            var art = LoadOrCreate<EnchantedVale.UI.MemoryArt>(Root + "/ScriptableObjects/Memories.asset");
             var data = new SerializedObject(art);
             data.FindProperty("script").objectReferenceValue = script;
-            var files = System.IO.Directory.GetFiles(folder, "*.png").OrderBy(f => f, System.StringComparer.Ordinal).ToArray();
+            var files = System.IO.Directory.GetFiles(folder, "bordado_*.png").OrderBy(f => f, System.StringComparer.Ordinal).ToArray();
             var pieces = data.FindProperty("pieces");
             pieces.arraySize = files.Length;
             for (int i = 0; i < files.Length; i++)
@@ -139,12 +138,13 @@ namespace EnchantedVale.EditorTools
             return art;
         }
 
+        /// <summary>Todas as pessoas da cena, para a página de relações.</summary>
         static void ListPeople()
         {
             var people = Object.FindObjectsByType<NpcController>(FindObjectsSortMode.None).Where(n => n.name != "Viajante").Select(n => n.Talker.Dialogue).OrderBy(d => d.SpeakerName).ToArray<Object>();
             var data = new SerializedObject(Object.FindFirstObjectByType<EnchantedVale.UI.Hud>());
             SetArray(data.FindProperty("people"), people);
-            data.FindProperty("quiltArt").objectReferenceValue = BuildQuilt(people.Cast<EnchantedVale.Dialogue.DialogueData>().Select(p => p.Id).ToHashSet());
+            data.FindProperty("memoryArt").objectReferenceValue = BuildMemories(people.Cast<EnchantedVale.Dialogue.DialogueData>().Select(p => p.Id).ToHashSet());
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 

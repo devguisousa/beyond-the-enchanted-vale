@@ -26,7 +26,7 @@ namespace EnchantedVale.UI
         [SerializeField] QuestLog quests;
         [Tooltip("Todas as pessoas do jogo, para a página de relações.")]
         [SerializeField] DialogueData[] people;
-        [SerializeField] QuiltArt quiltArt;
+        [SerializeField] MemoryArt memoryArt;
         [Tooltip("Desenho de cada talento, na ordem de Talent.")]
         [SerializeField] Sprite[] talentIcons;
 
@@ -122,7 +122,7 @@ namespace EnchantedVale.UI
             (gestureRow = root.Q("gesture-row")).style.display = DisplayStyle.None;
             bagPage = root.Q("bag-page");
             notebook = root.Q("notebook");
-            peoplePage = new PeoplePage(root.Q("quilt"), root.Q("quilt-card"), people, quiltArt);
+            peoplePage = new PeoplePage(root.Q<ScrollView>("people-list"), root.Q("person-card"), people, memoryArt);
             (bagTab = root.Q<Button>("tab-bag")).clicked += () => ShowPage(Page.Bag);
             (peopleTab = root.Q<Button>("tab-people")).clicked += () => ShowPage(Page.People);
             (heroTab = root.Q<Button>("tab-hero")).clicked += () => ShowPage(Page.Hero);

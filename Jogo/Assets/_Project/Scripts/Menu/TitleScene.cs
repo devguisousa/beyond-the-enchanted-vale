@@ -15,7 +15,7 @@ namespace EnchantedVale.Menu
         const int Fireflies = 13, Moths = 3, EyeFrames = 4;
         const int NightOrder = -20, LightOrder = -19, SmokeOrder = -18, EyeOrder = -17, MistOrder = -16, FireflyOrder = -15, MothOrder = -14;
         // as mesmas posições de Arte/pixellab/tela_inicial.py
-        static readonly Vector2 LightCenter = new(200f, 268f), SmokeCenter = new(258f, 44f), Lamp = new(250f, 264f);
+        static readonly Vector2 LightCenter = new(200f, 268f), SmokeCenter = new(258f, 28f), Lamp = new(250f, 264f);
         /// <summary>Vãos entre as árvores, fora do caminho dos botões.</summary>
         static readonly Vector2[] Gaps = { new(337, 187), new(37, 166), new(13, 252), new(301, 130), new(64, 98), new(364, 236), new(627, 216), new(629, 320) };
         static readonly Rect[] Meadows = { new(262, 236, 130, 110), new(14, 300, 120, 50), new(300, 160, 80, 60), new(392, 300, 60, 44) };

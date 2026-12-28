@@ -167,6 +167,12 @@ comeca Cena:caixa_pedido
   Na lista tinha uma boneca. Na caixa, não.
 fim Todo ano ela encomenda uma boneca, e todo ano a boneca não chega. Ela não disse para quem é.
 
+[esconde] Pega-pega
+comeca Cena:esconde_pedido
+- Achar as crianças na praça ({feitos}/4) | Cena:esconde_clara, Cena:esconde_miguel, Cena:esconde_tomas, Cena:esconde_wren
+  Vale a praça toda. Menos lá. Perguntei onde era lá, e mudaram de assunto para a contagem.
+fim Achei os quatro. O Miguel diz que não valeu. A mãe chamou com o sol ainda alto, e ninguém pediu mais cinco minutos.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -244,3 +250,10 @@ fim Todo ano ela encomenda uma boneca, e todo ano a boneca não chega. Ela não 
 @fala CeciliaFirstMeeting > caixa_pedido | Cena:pao_fim, Cena:roda, !Cena:festa_convite
 @fala LostParcel > caixa_achada | Cena:caixa_pedido
 @fala CeciliaFirstMeeting > caixa_fim | Cena:caixa_achada
+@perto a:43.6,40.9 3.4 14.5-16.5 > esconde_pedido | Cena:pao_fim, !Cena:febre
+@perto a:47.3,33.7 1.6 0-24 > esconde_clara | Cena:esconde_pedido
+@perto a:42.2,35.75 1.6 0-24 > esconde_miguel | Cena:esconde_pedido
+@perto a:44.9,32.5 1.5 0-24 > esconde_wren | Cena:esconde_pedido
+@perto a:48.7,44.5 1.6 0-24 > esconde_tomas | Cena:esconde_pedido
+@fala RowanFirstMeeting > esconde_rowan | Cena:esconde_pedido, !Cena:esconde_fim
+@quando Cena:esconde_clara > esconde_fim | Cena:esconde_miguel, Cena:esconde_tomas, Cena:esconde_wren

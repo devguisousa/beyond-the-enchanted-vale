@@ -330,6 +330,7 @@ namespace EnchantedVale.EditorTools
             During(parcel, "Cena:caixa_pedido", "CaixaNaMao");
             BuildFestival(hero, director);
             BuildLongNight(hero, director);
+            BuildHideAndSeek(hero, director);
             BuildQuests(hero, hud, director);
             return director;
         }
@@ -411,6 +412,54 @@ namespace EnchantedVale.EditorTools
             spot.FindPropertyRelative("place").vector2Value = new Vector2(VillageOrigin.x + 33.15f, top - 42.5f);
             spot.FindPropertyRelative("look").vector2Value = Vector2.left;
             data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Pega-pega: onde cada criança se esconde e onde espera depois de achada. Ninguém fica perto do balanço.</summary>
+        static void BuildHideAndSeek(PlayerController hero, SceneDirector director)
+        {
+            const string From = "Cena:esconde_pedido", Until = "Cena:esconde_fim";
+            float top = VillageOrigin.y + LoadLayout(VillageLayoutPath).height / Ppu;
+            Vector2 In(float x, float y) => new(VillageOrigin.x + x, top - y);
+            var children = new (string who, Vector2 hides, Vector2 look, Vector2 waits, string balloon, Sfx sound)[]
+            {
+                ("Clara", In(47.3f, 33.7f), Vector2.down, In(43.4f, 41.4f), "nota", Sfx.Talk), ("Miguel", In(42.2f, 35.75f), Vector2.down, In(42.6f, 41.7f), "exclama", Sfx.Talk),
+                ("Wren", In(44.9f, 32.5f), Vector2.up, In(45.1f, 41.4f), "reticencias", Sfx.Page), ("Tomas", In(48.7f, 44.5f), Vector2.left, In(44.2f, 41.7f), "gota", Sfx.Talk),
+            };
+            var game = new GameObject("Hide And Seek");
+            var places = game.AddComponent<Gathering>();
+            SetReferences(places, ("player", hero), ("director", director), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
+            var data = new SerializedObject(places);
+            data.FindProperty("from").stringValue = From;
+            data.FindProperty("until").stringValue = Until;
+            data.FindProperty("excuse").stringValue = "Ainda tem criança escondida na praça.";
+            var noise = game.AddComponent<HidingNoise>();
+            SetReferences(noise, ("player", hero), ("director", director));
+            var sounds = new SerializedObject(noise);
+            sounds.FindProperty("from").stringValue = From;
+            sounds.FindProperty("until").stringValue = Until;
+            var spots = data.FindProperty("spots");
+            var hidden = sounds.FindProperty("children");
+            spots.arraySize = hidden.arraySize = children.Length;
+            for (int i = 0; i < children.Length; i++)
+            {
+                var (who, hides, look, waits, balloon, sound) = children[i];
+                var npc = GameObject.Find(who).GetComponent<NpcController>();
+                string found = "Cena:esconde_" + who.ToLowerInvariant();
+                var spot = spots.GetArrayElementAtIndex(i);
+                spot.FindPropertyRelative("who").objectReferenceValue = npc;
+                spot.FindPropertyRelative("place").vector2Value = hides;
+                spot.FindPropertyRelative("look").vector2Value = look;
+                spot.FindPropertyRelative("moves").stringValue = found;
+                spot.FindPropertyRelative("thenPlace").vector2Value = waits;
+                spot.FindPropertyRelative("thenLook").vector2Value = Vector2.down;
+                var child = hidden.GetArrayElementAtIndex(i);
+                child.FindPropertyRelative("who").objectReferenceValue = npc;
+                child.FindPropertyRelative("found").stringValue = found;
+                child.FindPropertyRelative("balloon").objectReferenceValue = Emote(balloon);
+                child.FindPropertyRelative("sound").intValue = (int)sound;
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+            sounds.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>Só existe entre duas marcas da história. Com hides, some durante esse trecho.</summary>

@@ -3,7 +3,11 @@ using UnityEngine;
 
 namespace EnchantedVale.World
 {
-    /// <summary>Segue o alvo sem mostrar nada fora do mapa. O encaixe em pixels é da Pixel Perfect Camera.</summary>
+    /// <summary>
+    /// Segue o alvo sem mostrar nada fora do mapa. O encaixe em pixels é da Pixel Perfect Camera.
+    /// Roda depois de todos: um quadro de atraso faz o herói pular um pixel para lá e para cá.
+    /// </summary>
+    [DefaultExecutionOrder(500)]
     [RequireComponent(typeof(Camera))]
     public sealed class CameraFollow : MonoBehaviour
     {

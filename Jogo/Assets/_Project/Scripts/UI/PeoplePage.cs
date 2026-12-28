@@ -9,97 +9,92 @@ using UnityEngine.UIElements;
 namespace EnchantedVale.UI
 {
     /// <summary>
-    /// A colcha de memórias: cada pessoa é um retalho, e o que foi vivido com ela vira bordado. A costura diz como anda a
-    /// relação, sem número nem barra. Quem ainda não foi conhecido é só um risco de giz no pano.
+    /// Quem o herói conhece, com uma palavra para a relação. A ficha de cada pessoa conta do que ela gosta e o que já
+    /// viveram juntos. Sem número nem barra.
     /// </summary>
     public sealed class PeoplePage
     {
-        const int BadgesShown = 3;
-
-        readonly VisualElement cloth, card;
+        readonly ScrollView list;
+        readonly VisualElement card;
         readonly IReadOnlyList<DialogueData> people;
-        readonly QuiltArt art;
-        readonly QuiltBook book;
+        readonly MemoryArt art;
+        readonly MemoryBook book;
         string chosen;
 
-        public PeoplePage(VisualElement cloth, VisualElement card, IReadOnlyList<DialogueData> people, QuiltArt art)
+        public PeoplePage(ScrollView list, VisualElement card, IReadOnlyList<DialogueData> people, MemoryArt art)
         {
-            this.cloth = cloth;
+            this.list = list;
             this.card = card;
             this.people = people;
             this.art = art;
-            book = QuiltBook.Parse(art.Script);
+            book = MemoryBook.Parse(art.Script);
         }
 
-        /// <summary>Quantos bordados a colcha tem agora.</summary>
+        /// <summary>Quantas lembranças já existem.</summary>
         public int CountOf(PlayerController player) => book.CountLived(player.Story.Has);
 
         public void Refresh(PlayerController player, int day)
         {
-            cloth.Clear();
-            foreach (var patch in book.Patches) cloth.Add(PatchOf(patch, player, day));
-            var shown = book.Patches.FirstOrDefault(p => p.Person == chosen);
-            if (shown == null) Welcome();
+            var known = book.People.Where(p => player.Relations.Knows(p.Id)).ToList();
+            // a primeira ficha já vem aberta: a página nunca começa vazia
+            var shown = known.FirstOrDefault(p => p.Id == chosen) ?? known.FirstOrDefault();
+            chosen = shown?.Id;
+            var place = list.scrollOffset;
+            list.Clear();
+            foreach (var person in known) list.Add(RowOf(person.Id, player, day));
+            list.scrollOffset = place;
+            card.Clear();
+            if (shown == null) Write("person-card-note", "Quem você conhecer aparece aqui.");
             else Show(shown, player, day);
         }
 
-        VisualElement PatchOf(QuiltBook.Patch patch, PlayerController player, int day)
+        VisualElement RowOf(string id, PlayerController player, int day)
         {
-            bool known = player.Relations.Knows(patch.Person);
-            var button = new Button(() =>
+            var data = people.First(p => p.Id == id);
+            var level = player.Relations.LevelOf(id);
+            var row = new Button(() =>
             {
-                if (!known) return;
-                chosen = patch.Person;
+                chosen = id;
                 SoundPlayer.Play(Sfx.Bag);
                 Refresh(player, day);
-            }) { name = "person-" + patch.Person, focusable = known };
-            button.AddToClassList("patch");
-            button.EnableInClassList("chosen", known && patch.Person == chosen);
-            if (known) button.style.backgroundImage = new StyleBackground(art.Find("retalho_" + patch.Cloth));
-            button.Add(Picture("patch-seam", "costura_" + SeamOf(known ? player.Relations.LevelOf(patch.Person) : RelationLevel.Stranger)));
-            if (!known) return button;
-            var badges = new VisualElement { pickingMode = PickingMode.Ignore };
-            badges.AddToClassList("patch-badges");
-            // os mais recentes, sem repetir desenho
-            foreach (var icon in patch.Lived(player.Story.Has).Select(m => m.Icon).Reverse().Distinct().Take(BadgesShown)) badges.Add(Picture("badge", "bordado_" + icon));
-            button.Add(badges);
-            return button;
+            }) { name = "person-" + id };
+            row.AddToClassList("person");
+            row.EnableInClassList("chosen", id == chosen);
+            row.Add(FaceOf(data));
+            var name = new Label(data.SpeakerName) { pickingMode = PickingMode.Ignore };
+            name.AddToClassList("person-name");
+            row.Add(name);
+            var word = new Label(WordFor(level)) { pickingMode = PickingMode.Ignore };
+            word.AddToClassList("person-level");
+            word.EnableInClassList("friend", level == RelationLevel.Friend);
+            word.EnableInClassList("close", level == RelationLevel.Close);
+            row.Add(word);
+            return row;
         }
 
-        static string SeamOf(RelationLevel level) => level switch
+        static VisualElement FaceOf(DialogueData data)
         {
-            RelationLevel.Stranger => "vazio",
-            RelationLevel.Acquaintance => "alinhavo",
-            RelationLevel.Friend => "firme",
-            _ => "dourada"
-        };
-
-        static string WordsFor(RelationLevel level) => level switch
-        {
-            RelationLevel.Acquaintance => "Só alinhavado, por enquanto.",
-            RelationLevel.Friend => "Costura firme. Não solta fácil.",
-            _ => "Costurado com linha dourada."
-        };
-
-        void Welcome()
-        {
-            card.Clear();
-            Write("quilt-title", "Colcha de memórias");
-            Write("quilt-note", "Cada pessoa é um retalho. O que vocês viverem juntos vira bordado.");
-        }
-
-        void Show(QuiltBook.Patch patch, PlayerController player, int day)
-        {
-            card.Clear();
-            var person = people.First(p => p.Id == patch.Person);
-            var head = new VisualElement();
-            head.AddToClassList("quilt-head");
-            var face = new VisualElement();
+            var face = new VisualElement { pickingMode = PickingMode.Ignore };
             face.AddToClassList("person-face");
-            face.style.backgroundImage = new StyleBackground(person.Portrait);
-            head.Add(face);
-            var title = new Label(person.SpeakerName);
-            title.AddToClassList("quilt-title");
+            face.style.backgroundImage = new StyleBackground(data.Portrait);
+            return face;
+        }
+
+        static string WordFor(RelationLevel level) => level switch
+        {
+            RelationLevel.Friend => "Amizade",
+            RelationLevel.Close => "Muito próximos",
+            _ => "Conhecidos"
+        };
+
+        void Show(MemoryBook.Person person, PlayerController player, int day)
+        {
+            var data = people.First(p => p.Id == person.Id);
+            var head = new VisualElement();
+            head.AddToClassList("person-card-head");
+            head.Add(FaceOf(data));
+            var title = new Label(data.SpeakerName);
+            title.AddToClassList("person-card-title");
             head.Add(title);
             var marks = new VisualElement();
             marks.AddToClassList("person-marks");
@@ -108,14 +103,18 @@ namespace EnchantedVale.UI
             marks.Add(Mark("gift", !player.Relations.CanGift(person.Id, day)));
             head.Add(marks);
             card.Add(head);
-            Write("quilt-seam", WordsFor(player.Relations.LevelOf(person.Id)));
+            var tastes = GiftReceiver.KnownTastes(player.Story, person.Id);
+            Write("person-card-seam", tastes.Length > 0 ? "Gosta de " + string.Join(", ", tastes) + "." : "Ainda não sei do que gosta.");
 
-            var memories = new ScrollView { name = "quilt-memories", horizontalScrollerVisibility = ScrollerVisibility.Hidden };
-            foreach (var memory in patch.Lived(player.Story.Has).Reverse())
+            var memories = new ScrollView { name = "person-memories", horizontalScrollerVisibility = ScrollerVisibility.Hidden };
+            foreach (var memory in person.Lived(player.Story.Has).Reverse())
             {
                 var line = new VisualElement();
                 line.AddToClassList("memory");
-                line.Add(Picture("badge", "bordado_" + memory.Icon));
+                var picture = new VisualElement();
+                picture.AddToClassList("badge");
+                picture.style.backgroundImage = new StyleBackground(art.Find("bordado_" + memory.Icon));
+                line.Add(picture);
                 var text = new Label(TextTokens.Fill(memory.Text, player.HeroName, player.Appearance.Feminine));
                 text.AddToClassList("memory-text");
                 line.Add(text);
@@ -123,19 +122,11 @@ namespace EnchantedVale.UI
             }
             if (memories.childCount == 0)
             {
-                var empty = new Label("Nenhum bordado ainda.");
-                empty.AddToClassList("quilt-note");
+                var empty = new Label("Ainda não vivemos nada de marcante.");
+                empty.AddToClassList("person-card-note");
                 memories.Add(empty);
             }
             card.Add(memories);
-        }
-
-        VisualElement Picture(string style, string piece)
-        {
-            var picture = new VisualElement { pickingMode = PickingMode.Ignore };
-            picture.AddToClassList(style);
-            picture.style.backgroundImage = new StyleBackground(art.Find(piece));
-            return picture;
         }
 
         void Write(string style, string text)

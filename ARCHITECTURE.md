@@ -99,8 +99,10 @@ RegionGate -> RegionLoader (carrega Region_id, teleporta, descarrega a anterior)
 - `UI/Hud/Missoes.txt` tem as missões, o texto do diário e os encontros que tocam cenas; o formato está explicado no topo. `QuestBook` lê e `QuestLog` acompanha. Erro de cena, item, fala ou lugar aparece na montagem.
 - O andamento das missões não é guardado à parte: sai das marcas em `StoryFlags`. Por isso, fazer algo antes da hora não prende ninguém.
 - `DialogueTrigger.Interceptor` deixa a história responder no lugar do texto de sempre. `ResourceNode` com `byHand` é o que se apanha do chão. `StoryProp` mostra ou esconde alguém entre duas marcas.
-- `Gathering` segura cada pessoa em um lugar durante uma festa e para o relógio (`GameTime.IsHeld`). `RopeGame` é o jogo de pular corda, chamado por `@jogo` em `Cenas.txt`.
-- `UI/Hud/Colcha.txt` tem o retalho e as lembranças de cada pessoa. `QuiltBook` lê, `PeoplePage` mostra, e `Arte/pixellab/colcha.py` desenha. Pessoa sem retalho ou bordado sem desenho aparece na montagem.
+- `Gathering` segura cada pessoa em um lugar durante uma festa e para o relógio (`GameTime.IsHeld`). Um lugar pode mudar depois de uma marca (`moves`). `RopeGame` (pular corda) e `ChaseGame` (pega-pega, com o jogador no controle) são chamados por `@jogo` em `Cenas.txt`. `HidingNoise` faz quem está escondido soltar um barulho.
+- `UI/Hud/Lembrancas.txt` tem o que se viveu com cada pessoa. `MemoryBook` lê, e `PeoplePage` mostra.
+- `NpcController` cuida da rotina e das saídas (`Errand`, preenchidas em `ValleyRoadBuilder.Residents.cs`). Nos testes, `StaysPut` deixa todos no lugar.
+- `SceneDirector` traz quem fala até o herói (`WayFinder`) e tira os outros do caminho. `CameraFollow` roda depois de todos: um quadro de atraso faz a imagem tremer.
 - `Editor/ValleyRoad/Gestos.txt` tem as respostas aos gestos; `GestureReceiver` escolhe qual vale.
 - Na história, `RegionGate` só leva a uma região depois da marca `Abre:região`.
 - As respostas ficam em `StoryFlags`, como `Escolha:pergunta=resposta`, e se leem com `AnswerTo`.

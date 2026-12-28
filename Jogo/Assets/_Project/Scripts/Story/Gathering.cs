@@ -19,6 +19,8 @@ namespace EnchantedVale.Story
         {
             public NpcController who;
             public Vector2 place, look;
+            [Tooltip("Opcional: depois desta marca, muda para o segundo lugar.")] public string moves;
+            public Vector2 thenPlace, thenLook;
         }
 
         [SerializeField] string from, until;
@@ -54,6 +56,7 @@ namespace EnchantedVale.Story
             for (int i = 0; i < spots.Length; i++)
             {
                 var spot = spots[i];
+                if (!string.IsNullOrEmpty(spot.moves) && player.Story.Has(spot.moves)) (spot.place, spot.look) = (spot.thenPlace, spot.thenLook);
                 if (!spot.who.IsPuppet) Settle(spot);
                 var toPlayer = (Vector2)player.transform.position - spot.place;
                 views[i].Tick(Vector2.zero, spot.who.IsTalking || toPlayer.magnitude < NoticeDistance ? toPlayer : spot.look, Time.deltaTime);

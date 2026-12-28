@@ -18,14 +18,17 @@ namespace EnchantedVale.NPCs
 
         readonly IReadOnlyList<PatrolStop> stops;
         readonly float speed;
+        readonly Func<int, float> waitAt;
         int next;
         float waiting;
         int arrivedAt = -1;
 
-        public PatrolRoute(IReadOnlyList<PatrolStop> stops, float speed)
+        /// <param name="waitAt">Quanto parar em cada ponto. Sem isso, vale sempre o tempo escrito nele.</param>
+        public PatrolRoute(IReadOnlyList<PatrolStop> stops, float speed, Func<int, float> waitAt = null)
         {
             this.stops = stops;
             this.speed = speed;
+            this.waitAt = waitAt ?? (i => stops[i].wait);
         }
 
         /// <summary>Ponto em que está parado, ou -1 se está andando.</summary>
@@ -44,7 +47,7 @@ namespace EnchantedVale.NPCs
             float distance = offset.magnitude;
             if (distance <= ArriveDistance)
             {
-                waiting = stops[next].wait;
+                waiting = waitAt(next);
                 arrivedAt = next;
                 next = (next + 1) % stops.Count;
                 return Vector2.zero;

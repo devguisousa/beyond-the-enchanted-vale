@@ -71,8 +71,8 @@
                 <ui:VisualElement name="bag-side" />
             </ui:VisualElement>
             <ui:VisualElement name="notebook">
-                <ui:VisualElement name="quilt" />
-                <ui:VisualElement name="quilt-card" />
+                <ui:ScrollView name="people-list" horizontal-scroller-visibility="Hidden" />
+                <ui:VisualElement name="person-card" />
             </ui:VisualElement>
             <ui:VisualElement name="hero-notes" />
             <ui:VisualElement name="diary-notes">
@@ -80,7 +80,7 @@
             </ui:VisualElement>
             <ui:Button name="tab-bag" text="Mochila" class="sign" />
             <ui:Button name="tab-hero" text="Talentos" class="sign" />
-            <ui:Button name="tab-people" text="Colcha" class="sign" />
+            <ui:Button name="tab-people" text="Pessoas" class="sign" />
             <ui:Button name="tab-diary" text="Diário" class="sign" />
         </ui:VisualElement>
         <ui:Label name="goal" class="wood-tag" picking-mode="Ignore" />
