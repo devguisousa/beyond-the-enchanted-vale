@@ -135,15 +135,19 @@ namespace EnchantedVale.Combat
             player.Inventory.Warn($"{player.Inventory.Items[index].Item.DisplayName}: chegou ao fim.\nO Garrick conserta.");
         }
 
-        /// <summary>Solta o projétil da arma de longe.</summary>
-        void Fire(ItemData weapon, Vector2 direction, float power = 1f)
+        /// <summary>O bônus de quem acabou de bloquear bem. Vale para um golpe só, de arma ou de magia.</summary>
+        public float TakeCounter()
         {
-            if (CanCounter)
-            {
-                power *= CounterPower;
-                counterUntil = 0f;
-            }
-            var shot = new Shot { Angles = 16, Damage = Edge * power, Kind = weapon.Element, Radius = 0.2f, Impact = effects.hit };
+            if (!CanCounter) return 1f;
+            counterUntil = 0f;
+            return CounterPower;
+        }
+
+        /// <summary>Solta o projétil da arma de longe.</summary>
+        void Fire(ItemData weapon, Vector2 direction, float power = 1f, bool special = false)
+        {
+            power *= TakeCounter();
+            var shot = new Shot { Angles = 16, Damage = Edge * power, Kind = weapon.Element, Radius = 0.2f, Impact = effects.hit, FromSpecial = special };
             (shot.Clip, shot.Speed, shot.Seconds, shot.Pierce) = weapon.Style switch
             {
                 WeaponStyle.Crossbow => (effects.quarrel, 18f, 0.7f, 1),
@@ -153,7 +157,8 @@ namespace EnchantedVale.Combat
             Projectile.Launch(this, effects, shot, (Vector2)transform.position + direction.normalized * 0.5f, direction);
         }
 
-        public void Hit(Enemy enemy, float damage, Vector2 push, DamageKind kind)
+        /// <param name="fills">Se o acerto enche a barra. Os do próprio especial, não.</param>
+        public void Hit(Enemy enemy, float damage, Vector2 push, DamageKind kind, bool fills = true)
         {
             Effect.Play(effects, effects.HitOf(kind), enemy.transform.position + Vector3.up * 0.6f, 21);
             // só golpes de arma acertam em cheio
@@ -168,17 +173,17 @@ namespace EnchantedVale.Combat
             // a magia já fez barulho ao estourar
             if (Weapon != null) SoundPlayer.PlayAt(Weapon.Style == WeaponStyle.Hammer ? Sfx.HeavyHit : Sfx.Hit, enemy.transform.position);
             enemy.TakeHit(damage, push, kind);
-            Special.Add(SpecialGauge.PerHit);
+            if (fills) Special.Add(SpecialGauge.PerHit);
         }
 
         /// <summary>Acerta todas as criaturas em volta de um ponto: magias e especiais.</summary>
-        public void HitAround(Vector2 point, float radius, float damage, DamageKind kind)
+        public void HitAround(Vector2 point, float radius, float damage, DamageKind kind, bool fills = true)
         {
             for (int i = Enemy.Alive.Count - 1; i >= 0; i--)
             {
                 var enemy = Enemy.Alive[i];
                 Vector2 offset = (Vector2)enemy.transform.position - point;
-                if (enemy.CanBeHit && offset.magnitude <= radius + enemy.Radius) Hit(enemy, damage, offset.normalized, kind);
+                if (enemy.CanBeHit && offset.magnitude <= radius + enemy.Radius) Hit(enemy, damage, offset.normalized, kind, fills);
             }
         }
     }

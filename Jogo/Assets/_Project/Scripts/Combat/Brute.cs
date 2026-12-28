@@ -8,7 +8,9 @@ namespace EnchantedVale.Combat
     /// </summary>
     public sealed class Brute : Enemy
     {
-        enum State { Disguised, Idle, Walk, Windup, Strike, Tired }
+        enum State { Disguised, Waking, Idle, Walk, Windup, Strike, Tired }
+
+        const float WakeDistance = 2.3f, WakeSeconds = 0.7f, StrikeSeconds = 0.42f;
 
         [SerializeField] bool disguised;
         [Tooltip("A que distância começa o golpe.")]
@@ -23,59 +25,58 @@ namespace EnchantedVale.Combat
         Vector2 aim;
 
         public bool IsDisguised => state == State.Disguised;
-        protected override int HurtFrame => 18;
-        protected override int DeathStart => 19;
-        protected override int DeathFrames => 5;
         // só um bom bloqueio interrompe quem é grande; pancada, não
         protected override bool FlinchesWhenHit => false;
         protected override bool ShowsPain => state is not (State.Windup or State.Strike);
-        float Elapsed => Time.time - since;
+        float Elapsed => Now - since;
 
         protected override void OnRevived() => Enter(disguised ? State.Disguised : State.Idle);
         protected override void OnInterrupted() => Enter(State.Tired);
 
         protected override void OnHurt()
         {
-            if (state is State.Disguised or State.Idle) Enter(State.Walk);
+            if (state == State.Disguised) Enter(State.Waking);
+            else if (state == State.Idle) Enter(State.Walk);
         }
 
         void Enter(State next)
         {
             state = next;
-            since = Time.time;
+            since = Now;
         }
 
         protected override void Think()
         {
             float distance = ToHero.magnitude;
-            bool hunting = distance < data.Sight && FromHome < data.Territory;
             switch (state)
             {
                 case State.Disguised:
-                    Body.linearVelocity = Vector2.zero;
-                    Show(0);
-                    if (distance < 2.3f) Enter(State.Idle);
+                    Stand();
+                    Loop(Motion.Disguise, 0.5f);
+                    if (distance < WakeDistance) Enter(State.Waking);
+                    break;
+                case State.Waking:
+                    Stand();
+                    Act(Motion.Wake, Elapsed / WakeSeconds);
+                    if (Elapsed > WakeSeconds) Enter(State.Idle);
                     break;
                 case State.Idle:
-                    Body.linearVelocity = Vector2.zero;
-                    Show((disguised ? 2 : 0) + (int)(Time.time * 5f) % (disguised ? 4 : 6));
-                    if (hunting && Elapsed > 0.5f) Enter(State.Walk);
+                    Stand();
+                    Loop(Motion.Idle, 7f);
+                    if (Hunts && Elapsed > 0.4f) Enter(State.Walk);
                     break;
                 case State.Walk:
-                    Vector2 goal = hunting ? ToHero : Home - (Vector2)transform.position;
-                    if (!hunting && goal.magnitude < 0.2f)
+                    if (!Hunts && ToHome.magnitude < 0.2f)
                     {
                         Enter(disguised ? State.Disguised : State.Idle);
                         return;
                     }
-                    Show(6 + (int)(Time.time * 7f) % 6);
-                    Face(goal.x);
-                    Body.linearVelocity = goal.normalized * data.Speed;
-                    if (hunting && distance < strikeDistance) Enter(State.Windup);
+                    Walk(Hunts ? ToHero : ToHome, data.Speed);
+                    if (Hunts && distance < strikeDistance) Enter(State.Windup);
                     break;
                 case State.Windup:
-                    Body.linearVelocity = Vector2.zero;
-                    Show(Elapsed < windupSeconds * 0.35f ? 12 : 13);
+                    Stand();
+                    Act(Motion.Warn, Elapsed / windupSeconds);
                     // mira até quase o fim: esquivar cedo demais não adianta
                     if (Elapsed < windupSeconds * 0.75f)
                     {
@@ -88,12 +89,12 @@ namespace EnchantedVale.Combat
                     Cry();
                     break;
                 case State.Strike:
-                    Show(14 + Mathf.Min(2, (int)(Elapsed * 12f)));
-                    if (Elapsed > 0.4f) Enter(State.Tired);
+                    Act(Motion.Strike, Elapsed / StrikeSeconds);
+                    if (Elapsed > StrikeSeconds) Enter(State.Tired);
                     break;
                 case State.Tired:
-                    Body.linearVelocity = Vector2.zero;
-                    Show(IsStunned ? HurtFrame : 17);
+                    Stand();
+                    Loop(Motion.Tired, 4f);
                     if (Elapsed > tiredSeconds) Enter(State.Walk);
                     break;
             }

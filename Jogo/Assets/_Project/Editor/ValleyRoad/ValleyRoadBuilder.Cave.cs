@@ -11,6 +11,7 @@ using EnchantedVale.World;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
+using Motion = EnchantedVale.Combat.Motion;
 
 namespace EnchantedVale.EditorTools
 {
@@ -145,18 +146,46 @@ namespace EnchantedVale.EditorTools
         }
 
         // ---------------------------------------------------------------- criaturas
-        // folha, célula, altura dos pés e da barra de vida, e tamanho do corpo no chão, em pixels
-        static readonly Dictionary<string, (string label, int width, int height, float feet, float bar, float body)> Shapes = new()
+        // nome, altura da barra de vida e tamanho do corpo no chão, em pixels
+        static readonly Dictionary<string, (string label, float bar, float body)> Shapes = new()
         {
-            ["slime"] = ("Slime", 48, 48, 5f, 27f, 20f), ["fungo"] = ("Living Fungus", 48, 48, 5f, 34f, 20f),
-            ["troll"] = ("Troll", 152, 120, 7f, 100f, 42f), ["enraizado"] = ("Rooted", 96, 104, 6f, 100f, 34f),
-            ["fantasma"] = ("Ghost", 104, 96, 6f, 88f, 20f), ["lobisomem"] = ("Werewolf", 96, 96, 7f, 82f, 28f),
+            ["slime"] = ("Slime", 27f, 20f), ["fungo"] = ("Living Fungus", 34f, 20f), ["troll"] = ("Troll", 104f, 42f),
+            ["enraizado"] = ("Rooted", 104f, 34f), ["fantasma"] = ("Ghost", 92f, 20f), ["lobisomem"] = ("Werewolf", 82f, 28f),
         };
+
+        // célula, pés, passada e onde começa cada movimento: gravado por Arte/pixellab/exportar_unity.py
+        const string SheetsPath = Root + "/Editor/ValleyRoad/monster_sheets.json";
+        [Serializable] class SheetList { public MonsterSheet[] monsters; }
+        [Serializable] class MonsterSheet { public string name; public int width, height, feet; public float stride; public SheetMotion[] motions; }
+        [Serializable] class SheetMotion { public string name; public int first, count; }
+
+        static readonly Dictionary<string, Motion> MotionNames = new()
+        {
+            ["disfarce"] = Motion.Disguise, ["acordar"] = Motion.Wake, ["parado"] = Motion.Idle, ["andar"] = Motion.Walk, ["sumir"] = Motion.Vanish, ["aviso"] = Motion.Warn,
+            ["golpe"] = Motion.Strike, ["salto"] = Motion.Strike, ["cansado"] = Motion.Tired, ["pouso"] = Motion.Tired, ["tonto"] = Motion.Dazed, ["morte"] = Motion.Death, ["dano"] = Motion.Pain,
+        };
+
+        static MonsterSheet SheetOf(string name) => JsonUtility.FromJson<SheetList>(File.ReadAllText(SheetsPath)).monsters.First(m => m.name == name);
+
+        static void SetMotions(SerializedObject enemy, MonsterSheet sheet)
+        {
+            var list = enemy.FindProperty("motions");
+            list.arraySize = Enum.GetValues(typeof(Motion)).Length;
+            for (int i = 0; i < list.arraySize; i++) list.GetArrayElementAtIndex(i).FindPropertyRelative("count").intValue = 0;
+            foreach (var motion in sheet.motions)
+            {
+                var range = list.GetArrayElementAtIndex((int)MotionNames[motion.name]);
+                range.FindPropertyRelative("first").intValue = motion.first;
+                range.FindPropertyRelative("count").intValue = motion.count;
+            }
+            enemy.FindProperty("stride").floatValue = sheet.stride;
+        }
 
         static void BuildMonster(Transform root, string name, Vector3 position, Rect area, PlayerController hero, GameTime time, EffectLibrary library, int index)
         {
             var shape = Shapes[name];
-            var frames = ArtImporter.ImportSheet($"{MonsterArt}/{name}.png", shape.width, new Vector2(0.5f, shape.feet / shape.height), shape.height);
+            var sheet = SheetOf(name);
+            var frames = ArtImporter.ImportSheet($"{MonsterArt}/{name}.png", sheet.width, new Vector2(0.5f, sheet.feet / (float)sheet.height), sheet.height);
             var go = NewSprite(shape.label, frames[0], 0).gameObject;
             go.transform.SetParent(root, false);
             go.transform.position = position;
@@ -205,6 +234,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(enemy, ("data", KindOf(name)), ("hero", hero), ("time", time), ("shadow", shadow), ("bar", bar), ("barFill", fill), ("effects", library));
             var data = new SerializedObject(enemy);
             SetArray(data.FindProperty("frames"), frames);
+            SetMotions(data, sheet);
             data.FindProperty("area").rectValue = area;
             // os pequenos variam de nível, para a gruta não ser toda igual
             data.FindProperty("level").intValue = KindOf(name).Level + (name is "slime" or "fungo" ? index % 2 : 0);
@@ -323,6 +353,23 @@ namespace EnchantedVale.EditorTools
             var kinds = new[] { "fisico", "magia", "fogo", "agua" }; // na ordem de DamageKind
             SetArray(data.FindProperty("weakMarks"), kinds.Select(k => ArtImporter.ImportSingle($"{MonsterArt}/sinal_{k}_fraco.png")).ToArray<UnityEngine.Object>());
             SetArray(data.FindProperty("resistMarks"), kinds.Select(k => ArtImporter.ImportSingle($"{MonsterArt}/sinal_{k}_resiste.png")).ToArray<UnityEngine.Object>());
+            Clip("bolt", "dardo", 16f, violet, 2.8f);
+            Clip("orb", "orbe", 16f, violet, 4.6f);
+            Clip("runeCircle", "circulo", 18f, violet, 6f);
+            var sea = new Color(0.36f, 0.76f, 1f);
+            Clip("breath", "sopro", 20f, fire, 4f);
+            Clip("bird", "ave", 16f, fire, 4.4f);
+            Clip("wallRise", "muralha_nasce", 18f, fire, 4f);
+            Clip("wall", "muralha", 14f, fire, 4.6f);
+            Clip("wallFade", "muralha_apaga", 16f, fire, 3f);
+            Clip("meteor", "meteoro", 18f, fire, 5f);
+            Clip("moon", "lua", 16f, sea, 3.4f);
+            Clip("bubble", "bolha", 12f, sea, 3f);
+            Clip("bubbleBurst", "bolha_estoura", 18f, sea, 4.4f);
+            Clip("whirlRise", "redemoinho_nasce", 18f, sea, 4f);
+            Clip("whirl", "redemoinho", 14f, sea, 5f);
+            Clip("whirlFade", "redemoinho_seca", 16f, sea, 3f);
+            Clip("leviathan", "leviata", 16f, sea, 8f);
             Clip("eclipse", "eclipse", 18f, new Color(1f, 0.52f, 0.62f), 9f);
             Clip("hit", "acerto", 24f, fire, 2f);
             Clip("claw", "garra", 24f, Color.black, 0f);
@@ -333,11 +380,8 @@ namespace EnchantedVale.EditorTools
 
             void Magic(string set, string tint, Color light, string hit)
             {
-                Clip(set + ".bolt", "dardo" + tint, 16f, light, 2.8f);
-                Clip(set + ".orb", "orbe" + tint, 16f, light, 4.6f);
                 Clip(set + ".trail", "rastro" + tint, 16f, Color.black, 0f);
                 Clip(set + ".impact", "impacto" + tint, 22f, light, 4.6f);
-                Clip(set + ".circle", "circulo" + tint, 18f, light, 6f);
                 Clip(set + ".gatherGround", "junta_chao" + tint, 24f, light, 3f);
                 Clip(set + ".gatherCrystal", "junta_cristal" + tint, 24f, light, 2.4f);
                 Clip(set + ".readyGround", "carga_chao" + tint, 16f, light, 4.6f);
@@ -350,7 +394,7 @@ namespace EnchantedVale.EditorTools
                 var files = Directory.GetFiles(folder, art + "_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal);
                 var clip = data.FindProperty(field);
                 // altura do chão no desenho, para os efeitos que nascem dele
-                float? pivot = art.StartsWith("circulo") ? 68f : art.Contains("_chao") ? 44f : art == "nivel" ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
+                float? pivot = art == "circulo" || art.StartsWith("redemoinho") ? 68f : art.StartsWith("muralha") ? 20f : art == "meteoro" ? 26f : art == "leviata" ? 54f : art.Contains("_chao") ? 44f : art == "nivel" ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
                 SetArray(clip.FindPropertyRelative("frames"), files.Select(f => ArtImporter.ImportSingle(f, 0.5f, pivot)).ToArray<UnityEngine.Object>());
                 clip.FindPropertyRelative("fps").floatValue = fps;
                 clip.FindPropertyRelative("light").colorValue = light;

@@ -11,22 +11,33 @@ namespace EnchantedVale.Combat
 
     /// <summary>
     /// O que toda criatura tem: vida, dano, recuo, tontura, morte, itens, fraquezas e retorno.
-    /// Volta quando o herói sai da gruta, um tempo depois de morta ou no dia seguinte.
+    /// Volta quando o herói sai da gruta, um tempo depois de morta ou no dia seguinte, sempre fora da vista dele.
     /// O jeito de cada uma fica nas classes que herdam daqui.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer))]
     public abstract class Enemy : MonoBehaviour
     {
-        const float DeathFps = 9f, BarSeconds = 3f, WakeUpDistance = 16f;
-        const int PainFrames = 4;
+        const float DeathSeconds = 0.9f, BarSeconds = 3f, WakeUpDistance = 16f;
         const float PainSeconds = 0.26f, PushSeconds = 0.14f, MarkEvery = 0.6f;
-        /// <summary>Morta, volta depois deste tempo, desde que o herói não esteja por perto para ver.</summary>
-        public const float ReturnSeconds = 90f, ReturnDistance = 12f;
+        /// <summary>Morta, volta depois deste tempo, se o canto dela estiver fora da tela.</summary>
+        public const float ReturnSeconds = 90f;
+        // metade da tela, em tiles, com folga para o maior corpo
+        const float HalfViewWidth = 10f, HalfViewHeight = 5.7f, ViewMargin = 3f;
+        // apanhar de longe: por um tempo ela persegue mesmo sem ver, e vai mais longe do que iria
+        const float AngrySeconds = 6f, AngryTerritory = 1.7f, HomeDistance = 1f;
+        // depois de alguns trancos seguidos, aguenta firme e revida
+        const int FlinchesBeforeSteady = 3;
+        const float FlinchMemory = 2.2f, SteadySeconds = 1.8f;
+
         static readonly List<Enemy> alive = new();
         public static IReadOnlyList<Enemy> Alive => alive;
 
         [SerializeField] protected EnemyData data;
         [SerializeField] protected Sprite[] frames;
+        [Tooltip("Na ordem de Motion.")]
+        [SerializeField] MotionRange[] motions;
+        [Tooltip("Pixels andados em um ciclo de passos: nessa conta o pé não desliza.")]
+        [SerializeField] float stride = 32f;
         [SerializeField] protected PlayerController hero;
         [SerializeField] GameTime time;
         [SerializeField] SpriteRenderer shadow;
@@ -45,23 +56,34 @@ namespace EnchantedVale.Combat
         protected Rigidbody2D Body { get; private set; }
         protected HeroCombat Target { get; private set; }
         protected Vector2 Home { get; private set; }
+        /// <summary>O tempo da criatura. Para junto com ela quando o herói conversa ou abre a mochila.</summary>
+        protected float Now { get; private set; }
+        /// <summary>Se o último golpe dela tirou vida.</summary>
+        protected bool Wounded { get; private set; }
+
         SpriteRenderer image;
         Collider2D solid;
-        float health, stunnedUntil, recoilUntil, pushUntil, tintUntil, barUntil, painStart = -1f, nextMark, deathStart = -1f;
-        bool present, heroWasHere;
+        float health, fullHealth, stunnedUntil, recoilUntil, pushUntil, tintUntil, barUntil, painStart = -9f, nextMark, deathStart = -1f;
+        float angryUntil, heldUntil, steadyUntil, lastFlinch = -9f;
+        int flinches;
+        bool present, heroWasHere, isNewDay, goingHome;
 
         public float Radius => data.Radius;
         public float Health => health;
         public bool IsDead => deathStart >= 0f;
         /// <summary>Se um golpe a alcança agora.</summary>
         public virtual bool CanBeHit => present && !IsDead;
-        public bool IsStunned => Time.time < stunnedUntil;
+        public bool IsStunned => Now < stunnedUntil;
+        /// <summary>Presa em uma bolha.</summary>
+        public bool IsHeld => Now < heldUntil;
         protected bool IsNight => time.Clock.Hour is >= 20f or < 6f;
         public int Level => level > 0 ? level : data.Level;
         float Growth => 1f + EnemyData.PowerPerLevel * (Level - data.Level);
         float Power => Growth * (IsNight ? EnemyData.NightPower : 1f);
         protected Vector2 ToHero => (Vector2)hero.transform.position - (Vector2)transform.position;
-        protected float FromHome => Vector2.Distance(transform.position, Home);
+        protected Vector2 ToHome => Home - (Vector2)transform.position;
+        /// <summary>Persegue quem vê ou quem a feriu, até o limite do território. Passou dele, desiste até chegar perto de casa.</summary>
+        protected bool Hunts { get; private set; }
 
         // o editor entra no modo de jogo sem recarregar o código, então limpa à mão
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -86,17 +108,19 @@ namespace EnchantedVale.Combat
             alive.Remove(this);
         }
 
-        void StartDay(int day) => Revive();
+        void StartDay(int day) => isNewDay = true;
 
         void Revive()
         {
             deathStart = -1f;
-            health = data.Health * Power;
+            health = fullHealth = data.Health * Power;
             transform.position = Home;
             Body.position = Home;
             Body.linearVelocity = Vector2.zero;
-            stunnedUntil = barUntil = recoilUntil = 0f;
-            painStart = -1f;
+            stunnedUntil = barUntil = recoilUntil = angryUntil = heldUntil = steadyUntil = 0f;
+            painStart = lastFlinch = -9f;
+            flinches = 0;
+            isNewDay = goingHome = false;
             SetPresent(BelongsNow);
             OnRevived();
         }
@@ -113,60 +137,75 @@ namespace EnchantedVale.Combat
             else if (!here) alive.Remove(this);
         }
 
-        /// <summary>Refaz a criatura quando o herói deixa a gruta, ou longe dos olhos dele algum tempo depois.</summary>
+        static bool IsOnScreen(Vector2 place)
+        {
+            var camera = Camera.main;
+            if (camera == null) return false;
+            Vector2 offset = place - (Vector2)camera.transform.position;
+            return Mathf.Abs(offset.x) < HalfViewWidth + ViewMargin && Mathf.Abs(offset.y) < HalfViewHeight + ViewMargin;
+        }
+
+        /// <summary>Nada aparece nem some na frente do jogador: espera ele sair da gruta ou o lugar deixar a tela.</summary>
         void ReturnWhenUnseen()
         {
             bool heroHere = area.Contains((Vector2)hero.transform.position);
             bool left = heroWasHere && !heroHere;
             heroWasHere = heroHere;
-            if (left || IsDead && Time.time - deathStart > ReturnSeconds && Vector2.Distance(hero.transform.position, Home) > ReturnDistance) Revive();
+            bool isDue = isNewDay || IsDead && Time.time - deathStart > ReturnSeconds || present != BelongsNow;
+            if (left || isDue && !IsOnScreen(Home) && (IsDead || !IsOnScreen(transform.position))) Revive();
         }
 
-        bool InPain => painStart >= 0f && Time.time - painStart < PainSeconds;
-        void ShowPain() => Show(frames.Length - PainFrames + (int)((Time.time - painStart) / PainSeconds * PainFrames));
-
+        // ---------------------------------------------------------------- a cada quadro
         void Update()
         {
             ReturnWhenUnseen();
             ShowBar();
-            image.color = Time.time < tintUntil ? new Color(1f, 0.5f, 0.45f) : IsStunned ? new Color(0.78f, 0.8f, 1f) : Color.white;
             if (IsDead)
             {
-                int frame = (int)((Time.time - deathStart) * DeathFps);
-                if (frame < DeathFrames) image.sprite = frames[DeathStart + frame];
+                float progress = (Time.time - deathStart) / DeathSeconds;
+                if (progress < 1f) Act(Motion.Death, progress);
                 else image.enabled = shadow.enabled = false;
                 return;
             }
-            float distance = ToHero.magnitude;
-            // aparece ou some só com o herói longe
-            if (distance > WakeUpDistance && present != BelongsNow) Revive();
             if (!present) return;
-            if (hero.IsLocked || Target.Vitals.IsDown || distance > WakeUpDistance)
+            if (hero.IsLocked || Target.Vitals.IsDown || ToHero.magnitude > WakeUpDistance)
             {
                 Body.linearVelocity = Vector2.zero;
                 return;
             }
-            if (Time.time < recoilUntil)
+            Now += Time.deltaTime;
+            image.color = Now < tintUntil ? new Color(1f, 0.5f, 0.45f) : IsHeld ? new Color(0.7f, 0.86f, 1f) : IsStunned ? new Color(0.78f, 0.8f, 1f) : Color.white;
+            if (Now < recoilUntil)
             {
                 if (InPain) ShowPain();
-                if (Time.time > pushUntil) Body.linearVelocity = Vector2.zero;
+                if (Now > pushUntil) Body.linearVelocity = Vector2.zero;
                 return;
             }
-            if (IsStunned)
+            if (IsStunned || IsHeld)
             {
                 Body.linearVelocity = Vector2.zero;
                 if (InPain) ShowPain();
-                else Show(HurtFrame);
+                else Loop(Motion.Dazed, 4f);
                 return;
             }
+            DecideHunt();
             Think();
             if (InPain && ShowsPain) ShowPain();
         }
 
+        void DecideHunt()
+        {
+            bool angry = Now < angryUntil;
+            float fromHome = ToHome.magnitude;
+            if (fromHome > data.Territory * (angry ? AngryTerritory : 1f)) goingHome = true;
+            else if (fromHome < HomeDistance) goingHome = false;
+            Hunts = !goingHome && (angry || ToHero.magnitude < data.Sight);
+        }
+
+        bool InPain => Now - painStart < PainSeconds;
+        void ShowPain() => Act(Motion.Pain, (Now - painStart) / PainSeconds);
+
         // ---------------------------------------------------------------- para as criaturas
-        protected abstract int HurtFrame { get; }
-        protected abstract int DeathStart { get; }
-        protected abstract int DeathFrames { get; }
         protected abstract void Think();
         protected virtual void OnRevived() { }
         /// <summary>Apanhou ou ficou tonta: interrompe o que estava fazendo.</summary>
@@ -180,36 +219,63 @@ namespace EnchantedVale.Combat
 
         protected void SetVisible(bool visible) => image.enabled = shadow.enabled = visible && present;
 
-        protected void Show(int frame) => image.sprite = frames[frame];
+        protected void Loop(Motion motion, float fps) => image.sprite = frames[motions[(int)motion].Loop(Now, fps)];
+        protected void Act(Motion motion, float progress) => image.sprite = frames[motions[(int)motion].At(progress)];
+
+        /// <summary>Anda em uma direção, com os passos no compasso da velocidade.</summary>
+        protected void Walk(Vector2 direction, float speed)
+        {
+            var walk = motions[(int)Motion.Walk];
+            Face(direction.x);
+            Body.linearVelocity = direction.normalized * speed;
+            Loop(Motion.Walk, speed * 32f / stride * walk.count);
+        }
+
+        protected void Stand() => Body.linearVelocity = Vector2.zero;
+
         protected void Face(float x)
         {
             if (Mathf.Abs(x) > 0.05f) image.flipX = x < 0f;
         }
 
+        /// <summary>O barulho do ataque dela.</summary>
+        protected void Cry() => SoundPlayer.PlayAt(data.Attack, transform.position);
+
+        /// <summary>Tenta acertar o herói se ele estiver perto. Verdadeiro se o golpe chegou nele, mesmo defendido.</summary>
+        protected bool TryHit(float range) => TryHitAt(transform.position, range);
+
+        protected bool TryHitAt(Vector2 point, float range)
+        {
+            Wounded = false;
+            if (Vector2.Distance(hero.transform.position, point) > range) return false;
+            float before = Target.Vitals.Health;
+            float stun = Target.TakeHit(data.Damage * Power, transform.position, data.Heavy);
+            Wounded = Target.Vitals.Health < before;
+            if (stun > 0f)
+            {
+                stunnedUntil = Now + stun;
+                OnInterrupted();
+            }
+            return true;
+        }
+
+        // ---------------------------------------------------------------- o que fazem com ela
         /// <summary>Arrastada por uma magia.</summary>
         public void Pull(Vector2 velocity)
         {
             if (!CanBeHit) return;
             Body.linearVelocity = velocity * (FlinchesWhenHit ? 1f : 0.5f);
-            recoilUntil = pushUntil = Time.time + 0.06f;
+            recoilUntil = pushUntil = Now + 0.06f;
         }
 
-        /// <summary>O barulho do ataque dela.</summary>
-        protected void Cry() => SoundPlayer.PlayAt(data.Attack, transform.position);
-
-        /// <summary>Acerta o herói se ele estiver perto o bastante.</summary>
-        protected bool TryHit(float range) => TryHitAt(transform.position, range);
-
-        protected bool TryHitAt(Vector2 point, float range)
+        /// <summary>Presa por um tempo. As grandes se soltam antes.</summary>
+        public float Hold(float seconds)
         {
-            if (Vector2.Distance(hero.transform.position, point) > range) return false;
-            float stun = Target.TakeHit(data.Damage * Power, transform.position, data.Heavy);
-            if (stun > 0f)
-            {
-                stunnedUntil = Time.time + stun;
-                OnInterrupted();
-            }
-            return true;
+            if (!CanBeHit) return 0f;
+            seconds *= FlinchesWhenHit ? 1f : 0.55f;
+            heldUntil = Now + seconds;
+            OnInterrupted();
+            return seconds;
         }
 
         public void TakeHit(float damage, Vector2 push, DamageKind kind = DamageKind.Physical)
@@ -223,18 +289,32 @@ namespace EnchantedVale.Combat
                 AffinityMark.Show(effects, kind, factor > 1f, bar.transform.position + Vector3.up * 0.3f);
             }
             SoundPlayer.PlayAt(data.Voice, transform.position);
-            painStart = Time.time;
+            painStart = Now;
             barUntil = Time.time + BarSeconds;
-            if (FlinchesWhenHit)
+            angryUntil = Now + AngrySeconds;
+            goingHome = false;
+            if (FlinchesWhenHit && !IsSteady())
             {
-                recoilUntil = Time.time + PainSeconds;
-                pushUntil = Time.time + PushSeconds;
+                recoilUntil = Now + PainSeconds;
+                pushUntil = Now + PushSeconds;
                 Body.linearVelocity = push * data.Recoil;
                 OnInterrupted();
             }
-            else if (!ShowsPain) tintUntil = Time.time + 0.12f;
+            else if (!ShowsPain) tintUntil = Now + 0.12f;
             OnHurt();
             if (health <= 0f) Die();
+        }
+
+        /// <summary>Quem apanha sem parar deixa de recuar por um instante, para poder reagir.</summary>
+        bool IsSteady()
+        {
+            if (Now < steadyUntil) return true;
+            flinches = Now - lastFlinch > FlinchMemory ? 1 : flinches + 1;
+            lastFlinch = Now;
+            if (flinches <= FlinchesBeforeSteady) return false;
+            flinches = 0;
+            steadyUntil = Now + SteadySeconds;
+            return true;
         }
 
         void Die()
@@ -243,11 +323,22 @@ namespace EnchantedVale.Combat
             SoundPlayer.PlayAt(data.Death, transform.position);
             Body.linearVelocity = Vector2.zero;
             solid.enabled = false;
+            image.color = Color.white;
+            SetVisible(true);
             alive.Remove(this);
             hero.Growth.Gain(hero.Growth.WorthOf(Mathf.RoundToInt(data.Experience * Power), Level));
             float luck = IsNight ? 1.5f : 1f;
             foreach (var drop in data.Drops)
                 if (Random.value < drop.chance * luck) Loot.Drop(drop.item, transform.position, hero, image.sharedMaterial);
+        }
+
+        // ---------------------------------------------------------------- barra e nível
+        void ShowBar()
+        {
+            bool visible = present && !IsDead && image.enabled && Time.time < barUntil;
+            bar.enabled = barFill.enabled = visible;
+            ShowLevel(visible);
+            if (visible) barFill.transform.localScale = new Vector3(Mathf.Clamp01(health / fullHealth), 1f, 1f);
         }
 
         /// <summary>O número fica vermelho quando a criatura está bem acima do herói.</summary>
@@ -262,14 +353,6 @@ namespace EnchantedVale.Combat
                 levelDigits[i].sprite = effects.digits[digit];
                 levelDigits[i].color = color;
             }
-        }
-
-        void ShowBar()
-        {
-            bool visible = present && !IsDead && Time.time < barUntil;
-            bar.enabled = barFill.enabled = visible;
-            ShowLevel(visible);
-            if (visible) barFill.transform.localScale = new Vector3(Mathf.Clamp01(health / (data.Health * Power)), 1f, 1f);
         }
     }
 }

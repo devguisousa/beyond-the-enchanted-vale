@@ -215,8 +215,8 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 384
-        width: 96
+        y: 576
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -236,9 +236,9 @@ TextureImporter:
       name: lobisomem_001
       rect:
         serializedVersion: 2
-        x: 96
-        y: 384
-        width: 96
+        x: 128
+        y: 576
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -258,9 +258,9 @@ TextureImporter:
       name: lobisomem_002
       rect:
         serializedVersion: 2
-        x: 192
-        y: 384
-        width: 96
+        x: 256
+        y: 576
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -280,9 +280,9 @@ TextureImporter:
       name: lobisomem_003
       rect:
         serializedVersion: 2
-        x: 288
-        y: 384
-        width: 96
+        x: 384
+        y: 576
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -302,9 +302,9 @@ TextureImporter:
       name: lobisomem_004
       rect:
         serializedVersion: 2
-        x: 384
-        y: 384
-        width: 96
+        x: 512
+        y: 576
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -324,9 +324,9 @@ TextureImporter:
       name: lobisomem_005
       rect:
         serializedVersion: 2
-        x: 480
-        y: 384
-        width: 96
+        x: 640
+        y: 576
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -347,8 +347,8 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 288
-        width: 96
+        y: 480
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -368,9 +368,9 @@ TextureImporter:
       name: lobisomem_007
       rect:
         serializedVersion: 2
-        x: 96
-        y: 288
-        width: 96
+        x: 128
+        y: 480
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -390,9 +390,9 @@ TextureImporter:
       name: lobisomem_008
       rect:
         serializedVersion: 2
-        x: 192
-        y: 288
-        width: 96
+        x: 256
+        y: 480
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -412,9 +412,9 @@ TextureImporter:
       name: lobisomem_009
       rect:
         serializedVersion: 2
-        x: 288
-        y: 288
-        width: 96
+        x: 384
+        y: 480
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -434,9 +434,9 @@ TextureImporter:
       name: lobisomem_010
       rect:
         serializedVersion: 2
-        x: 384
-        y: 288
-        width: 96
+        x: 512
+        y: 480
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -456,9 +456,9 @@ TextureImporter:
       name: lobisomem_011
       rect:
         serializedVersion: 2
-        x: 480
-        y: 288
-        width: 96
+        x: 640
+        y: 480
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -479,8 +479,8 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 192
-        width: 96
+        y: 384
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -500,9 +500,9 @@ TextureImporter:
       name: lobisomem_013
       rect:
         serializedVersion: 2
-        x: 96
-        y: 192
-        width: 96
+        x: 128
+        y: 384
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -522,9 +522,9 @@ TextureImporter:
       name: lobisomem_014
       rect:
         serializedVersion: 2
-        x: 192
-        y: 192
-        width: 96
+        x: 256
+        y: 384
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -544,9 +544,9 @@ TextureImporter:
       name: lobisomem_015
       rect:
         serializedVersion: 2
-        x: 288
-        y: 192
-        width: 96
+        x: 384
+        y: 384
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -566,9 +566,9 @@ TextureImporter:
       name: lobisomem_016
       rect:
         serializedVersion: 2
-        x: 384
-        y: 192
-        width: 96
+        x: 512
+        y: 384
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -588,9 +588,9 @@ TextureImporter:
       name: lobisomem_017
       rect:
         serializedVersion: 2
-        x: 480
-        y: 192
-        width: 96
+        x: 640
+        y: 384
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -611,8 +611,8 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 96
-        width: 96
+        y: 288
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -632,9 +632,9 @@ TextureImporter:
       name: lobisomem_019
       rect:
         serializedVersion: 2
-        x: 96
-        y: 96
-        width: 96
+        x: 128
+        y: 288
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -654,9 +654,9 @@ TextureImporter:
       name: lobisomem_020
       rect:
         serializedVersion: 2
-        x: 192
-        y: 96
-        width: 96
+        x: 256
+        y: 288
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -676,9 +676,9 @@ TextureImporter:
       name: lobisomem_021
       rect:
         serializedVersion: 2
-        x: 288
-        y: 96
-        width: 96
+        x: 384
+        y: 288
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -698,9 +698,9 @@ TextureImporter:
       name: lobisomem_022
       rect:
         serializedVersion: 2
-        x: 384
-        y: 96
-        width: 96
+        x: 512
+        y: 288
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -720,9 +720,9 @@ TextureImporter:
       name: lobisomem_023
       rect:
         serializedVersion: 2
-        x: 480
-        y: 96
-        width: 96
+        x: 640
+        y: 288
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -743,8 +743,8 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 96
+        y: 192
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -764,9 +764,9 @@ TextureImporter:
       name: lobisomem_025
       rect:
         serializedVersion: 2
-        x: 96
-        y: 0
-        width: 96
+        x: 128
+        y: 192
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -786,9 +786,9 @@ TextureImporter:
       name: lobisomem_026
       rect:
         serializedVersion: 2
-        x: 192
-        y: 0
-        width: 96
+        x: 256
+        y: 192
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -808,9 +808,9 @@ TextureImporter:
       name: lobisomem_027
       rect:
         serializedVersion: 2
-        x: 288
-        y: 0
-        width: 96
+        x: 384
+        y: 192
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -830,9 +830,9 @@ TextureImporter:
       name: lobisomem_028
       rect:
         serializedVersion: 2
-        x: 384
-        y: 0
-        width: 96
+        x: 512
+        y: 192
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -852,9 +852,9 @@ TextureImporter:
       name: lobisomem_029
       rect:
         serializedVersion: 2
-        x: 480
-        y: 0
-        width: 96
+        x: 640
+        y: 192
+        width: 128
         height: 96
       alignment: 9
       pivot: {x: 0.5, y: 0.072916664}
@@ -866,6 +866,270 @@ TextureImporter:
       bones: []
       spriteID: ff63dfa9d9cdfd660a285387bfc22677
       internalID: 2075342533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_030
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b98f6ce3b14b48fc935a6ed854387ac
+      internalID: 2129939586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_031
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fee4aca5cdade28f6b0845470d0a58f7
+      internalID: 136233425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_032
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f4203779f8e649f79495c92fd2341b7
+      internalID: -1629194720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_033
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a6c5fd8fc6fa334397ba564d47f20c9
+      internalID: 1375630501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_034
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e2a1efbe57b9fb2d9b7c88be5b4fb33
+      internalID: 1018149094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_035
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 96
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0710bf186551e5763bad5dcbcc399f57
+      internalID: 958543413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_036
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28ce05c2bf8b33bbcade129a77c6ff01
+      internalID: -1615615686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_037
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 616a06bb1e522bd96b1fe5b3e7eb920d
+      internalID: -1741970177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_038
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b72e7ce6f6f56526291c94eab204e033
+      internalID: 1709199153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_039
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b08ab82621e26f2bf8e215256b33f131
+      internalID: 1086654536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_040
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2a0bec2f173e6f2ba34294fccc5afe1
+      internalID: 1572709834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: lobisomem_041
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 96
+      alignment: 9
+      pivot: {x: 0.5, y: 0.072916664}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74f943a61db8cb436bf13525c85338e9
+      internalID: -582648856
       vertices: []
       indices: 
       edges: []
@@ -914,6 +1178,18 @@ TextureImporter:
       lobisomem_027: 1281505002
       lobisomem_028: -628831077
       lobisomem_029: 2075342533
+      lobisomem_030: 2129939586
+      lobisomem_031: 136233425
+      lobisomem_032: -1629194720
+      lobisomem_033: 1375630501
+      lobisomem_034: 1018149094
+      lobisomem_035: 958543413
+      lobisomem_036: -1615615686
+      lobisomem_037: -1741970177
+      lobisomem_038: 1709199153
+      lobisomem_039: 1086654536
+      lobisomem_040: 1572709834
+      lobisomem_041: -582648856
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

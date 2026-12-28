@@ -8,18 +8,14 @@ namespace EnchantedVale.Combat
         enum State { Rest, Hop, Coil, Leap, Settle }
 
         const float HopSeconds = 0.55f, CoilSeconds = 0.45f, LeapSeconds = 0.32f, SettleSeconds = 0.7f;
-        const float LeapDistance = 1.7f, LeapSpeed = 5.6f;
+        const float LeapDistance = 1.7f, LeapSpeed = 5.6f, TakeOff = 0.17f, TouchDown = 0.7f;
 
         State state;
         float since, restSeconds;
         Vector2 direction;
         bool landed;
 
-        protected override int HurtFrame => 12;
-        protected override int DeathStart => 13;
-        protected override int DeathFrames => 5;
-
-        float Elapsed => Time.time - since;
+        float Elapsed => Now - since;
 
         protected override void OnRevived() => Rest(Random.Range(0.4f, 1.6f));
         protected override void OnInterrupted() => Rest(0.25f);
@@ -33,37 +29,38 @@ namespace EnchantedVale.Combat
         void Enter(State next)
         {
             state = next;
-            since = Time.time;
+            since = Now;
         }
 
         protected override void Think()
         {
-            bool hunting = ToHero.magnitude < data.Sight && FromHome < data.Territory;
             switch (state)
             {
                 case State.Rest:
-                    Body.linearVelocity = Vector2.zero;
-                    Show((int)(Time.time * 6f) % 6);
-                    if (hunting) Face(ToHero.x);
+                    Stand();
+                    Loop(Motion.Idle, 8f);
+                    if (Hunts) Face(ToHero.x);
                     if (Elapsed < restSeconds) return;
-                    if (hunting && ToHero.magnitude < LeapDistance)
+                    if (Hunts && ToHero.magnitude < LeapDistance)
                     {
                         Enter(State.Coil);
                         return;
                     }
-                    direction = hunting ? ToHero.normalized : FromHome > 1.5f ? (Home - (Vector2)transform.position).normalized : Random.insideUnitCircle.normalized;
+                    direction = Hunts ? ToHero.normalized : ToHome.magnitude > 1.5f ? ToHome.normalized : Random.insideUnitCircle.normalized;
                     Face(direction.x);
                     Enter(State.Hop);
                     break;
                 case State.Hop:
                     float t = Elapsed / HopSeconds;
-                    Show(6 + Mathf.Min(5, (int)(t * 6f)));
-                    Body.linearVelocity = t is > 0.17f and < 0.7f ? direction * (data.Speed * (hunting ? 1.6f : 0.9f)) : Vector2.zero;
-                    if (t >= 1f) Rest(hunting ? 0.12f : Random.Range(1f, 2.6f));
+                    if (t < TakeOff) Act(Motion.Warn, t / TakeOff);
+                    else if (t < TouchDown) Act(Motion.Strike, (t - TakeOff) / (TouchDown - TakeOff));
+                    else Act(Motion.Tired, (t - TouchDown) / (1f - TouchDown));
+                    Body.linearVelocity = t is > TakeOff and < TouchDown ? direction * (data.Speed * (Hunts ? 1.6f : 0.9f)) : Vector2.zero;
+                    if (t >= 1f) Rest(Hunts ? 0.12f : Random.Range(1f, 2.6f));
                     break;
                 case State.Coil: // aviso: encolhe antes de pular
-                    Body.linearVelocity = Vector2.zero;
-                    Show(Elapsed < CoilSeconds * 0.4f ? 6 : 10);
+                    Stand();
+                    Act(Motion.Warn, Elapsed / CoilSeconds);
                     direction = ToHero.normalized;
                     Face(direction.x);
                     if (Elapsed < CoilSeconds) return;
@@ -72,14 +69,14 @@ namespace EnchantedVale.Combat
                     Cry();
                     break;
                 case State.Leap:
-                    Show(Elapsed < LeapSeconds * 0.5f ? 8 : 9);
+                    Act(Motion.Strike, Elapsed / LeapSeconds);
                     Body.linearVelocity = direction * LeapSpeed;
                     if (!landed && TryHit(0.75f)) landed = true;
                     if (state == State.Leap && Elapsed >= LeapSeconds) Enter(State.Settle);
                     break;
                 case State.Settle: // hora boa para atacar
-                    Body.linearVelocity = Vector2.zero;
-                    Show(Elapsed < 0.15f ? 10 : 11);
+                    Stand();
+                    Act(Motion.Tired, Elapsed / 0.4f);
                     if (Elapsed >= SettleSeconds) Rest(0.2f);
                     break;
             }

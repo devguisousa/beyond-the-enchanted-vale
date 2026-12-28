@@ -1,0 +1,318 @@
+{
+ "monsters": [
+  {
+   "name": "slime",
+   "width": 48,
+   "height": 48,
+   "feet": 5,
+   "stride": 32,
+   "motions": [
+    {
+     "name": "parado",
+     "first": 0,
+     "count": 8
+    },
+    {
+     "name": "aviso",
+     "first": 8,
+     "count": 3
+    },
+    {
+     "name": "salto",
+     "first": 11,
+     "count": 4
+    },
+    {
+     "name": "pouso",
+     "first": 15,
+     "count": 3
+    },
+    {
+     "name": "tonto",
+     "first": 18,
+     "count": 2
+    },
+    {
+     "name": "morte",
+     "first": 20,
+     "count": 6
+    },
+    {
+     "name": "dano",
+     "first": 26,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "fungo",
+   "width": 48,
+   "height": 48,
+   "feet": 5,
+   "stride": 15,
+   "motions": [
+    {
+     "name": "disfarce",
+     "first": 0,
+     "count": 2
+    },
+    {
+     "name": "acordar",
+     "first": 2,
+     "count": 4
+    },
+    {
+     "name": "parado",
+     "first": 6,
+     "count": 6
+    },
+    {
+     "name": "andar",
+     "first": 12,
+     "count": 8
+    },
+    {
+     "name": "aviso",
+     "first": 20,
+     "count": 4
+    },
+    {
+     "name": "golpe",
+     "first": 24,
+     "count": 2
+    },
+    {
+     "name": "cansado",
+     "first": 26,
+     "count": 3
+    },
+    {
+     "name": "tonto",
+     "first": 29,
+     "count": 2
+    },
+    {
+     "name": "morte",
+     "first": 31,
+     "count": 7
+    },
+    {
+     "name": "dano",
+     "first": 38,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "troll",
+   "width": 152,
+   "height": 120,
+   "feet": 7,
+   "stride": 43,
+   "motions": [
+    {
+     "name": "parado",
+     "first": 0,
+     "count": 8
+    },
+    {
+     "name": "andar",
+     "first": 8,
+     "count": 8
+    },
+    {
+     "name": "aviso",
+     "first": 16,
+     "count": 4
+    },
+    {
+     "name": "golpe",
+     "first": 20,
+     "count": 5
+    },
+    {
+     "name": "cansado",
+     "first": 25,
+     "count": 3
+    },
+    {
+     "name": "tonto",
+     "first": 28,
+     "count": 2
+    },
+    {
+     "name": "morte",
+     "first": 30,
+     "count": 8
+    },
+    {
+     "name": "dano",
+     "first": 38,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "enraizado",
+   "width": 128,
+   "height": 112,
+   "feet": 6,
+   "stride": 26,
+   "motions": [
+    {
+     "name": "disfarce",
+     "first": 0,
+     "count": 2
+    },
+    {
+     "name": "acordar",
+     "first": 2,
+     "count": 4
+    },
+    {
+     "name": "parado",
+     "first": 6,
+     "count": 8
+    },
+    {
+     "name": "andar",
+     "first": 14,
+     "count": 8
+    },
+    {
+     "name": "aviso",
+     "first": 22,
+     "count": 4
+    },
+    {
+     "name": "golpe",
+     "first": 26,
+     "count": 5
+    },
+    {
+     "name": "cansado",
+     "first": 31,
+     "count": 3
+    },
+    {
+     "name": "tonto",
+     "first": 34,
+     "count": 2
+    },
+    {
+     "name": "morte",
+     "first": 36,
+     "count": 8
+    },
+    {
+     "name": "dano",
+     "first": 44,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "fantasma",
+   "width": 128,
+   "height": 96,
+   "feet": 6,
+   "stride": 32,
+   "motions": [
+    {
+     "name": "parado",
+     "first": 0,
+     "count": 8
+    },
+    {
+     "name": "andar",
+     "first": 8,
+     "count": 8
+    },
+    {
+     "name": "sumir",
+     "first": 16,
+     "count": 4
+    },
+    {
+     "name": "aviso",
+     "first": 20,
+     "count": 3
+    },
+    {
+     "name": "golpe",
+     "first": 23,
+     "count": 3
+    },
+    {
+     "name": "cansado",
+     "first": 26,
+     "count": 3
+    },
+    {
+     "name": "tonto",
+     "first": 29,
+     "count": 2
+    },
+    {
+     "name": "morte",
+     "first": 31,
+     "count": 8
+    },
+    {
+     "name": "dano",
+     "first": 39,
+     "count": 4
+    }
+   ]
+  },
+  {
+   "name": "lobisomem",
+   "width": 128,
+   "height": 96,
+   "feet": 7,
+   "stride": 60,
+   "motions": [
+    {
+     "name": "parado",
+     "first": 0,
+     "count": 8
+    },
+    {
+     "name": "andar",
+     "first": 8,
+     "count": 8
+    },
+    {
+     "name": "aviso",
+     "first": 16,
+     "count": 4
+    },
+    {
+     "name": "golpe",
+     "first": 20,
+     "count": 4
+    },
+    {
+     "name": "cansado",
+     "first": 24,
+     "count": 3
+    },
+    {
+     "name": "tonto",
+     "first": 27,
+     "count": 2
+    },
+    {
+     "name": "morte",
+     "first": 29,
+     "count": 8
+    },
+    {
+     "name": "dano",
+     "first": 37,
+     "count": 4
+    }
+   ]
+  }
+ ]
+}

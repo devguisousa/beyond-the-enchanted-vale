@@ -209,8 +209,9 @@ def exportar(monstros, icones):
     Image.new("RGBA", (22, 4), c("#1a1626")).save(f"{monstros}/barra.png"); f_ = Image.new("RGBA", (20, 2), c("#d8483f")); f_.paste(c("#f08a6a"), (0, 0, 20, 1)); f_.save(f"{monstros}/barra_cheia.png")
     for e in SINAIS:
         sinal(e, True).save(f"{monstros}/sinal_{e}_fraco.png"); sinal(e, False).save(f"{monstros}/sinal_{e}_resiste.png")
+    import feiticos                                                    # os livros e o cajado têm ícone próprio
     for n in ICONES:
-        icone(n).save(f"{icones}/icone_{n}.png")
+        (feiticos.icone(n) if n in feiticos.ICONES else icone(n)).save(f"{icones}/icone_{n}.png")
 
 
 if __name__ == "__main__":

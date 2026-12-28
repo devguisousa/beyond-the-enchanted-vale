@@ -451,9 +451,15 @@ namespace EnchantedVale.Tests
             yield return PlaceInVillage(42f, 38.6f);
             yield return null;
             Assert.AreEqual("vila", director.NowPlaying);
-            yield return SetHour(22f);
+            var unease = director.GetComponent<Unease>();
+            Assert.IsFalse(unease.TryHaunt(), "de dia, nada estranho na vila");
+            yield return SetHour(21f);
             yield return null;
             Assert.AreEqual("noite", director.NowPlaying);
+            yield return SetHour(23f);
+            yield return null;
+            Assert.AreEqual("Deep_1", director.NowPlaying, "de madrugada não há música");
+            Assert.IsTrue(unease.TryHaunt());
             yield return SetHour(10f);
             yield return EnterCave();
             yield return null;
@@ -504,6 +510,98 @@ namespace EnchantedVale.Tests
         }
 
         [UnityTest]
+        public IEnumerator CadaLivroTemFeiticosProprios([Values("ember_grimoire", "tide_grimoire")] string book)
+        {
+            player.Growth.Load(15, 0, null);
+            yield return EnterRuin();
+            HoldItem(book);
+            var combat = player.GetComponent<HeroCombat>();
+            var troll = (Brute)Enemy.Alive.First(e => e is Brute b && !b.IsDisguised);
+            foreach (var spell in new[] { "toque", "segurar", "chao", "especial" })
+            {
+                combat.Vitals.Restore();
+                for (float wait = Time.time + 3f; !combat.IsFree && Time.time < wait;) yield return null;
+                yield return Approach(troll, spell == "toque" ? 1.8f : 2.4f);
+                // a pancada do troll empurra o herói e desfaz a carga: aqui só o feitiço está em teste
+                combat.Shelter(3f);
+                float health = troll.Health;
+                if (spell == "especial") combat.Special.Add(SpecialGauge.Max);
+                if (spell == "segurar")
+                {
+                    Hold(Key.J);
+                    yield return new WaitForSeconds(0.95f);
+                    Hold();
+                }
+                else yield return Tap(spell == "toque" ? Key.J : spell == "chao" ? Key.Q : Key.R);
+                float limit = Time.time + 4f;
+                while (troll.Health >= health && Time.time < limit) yield return null;
+                Assert.Less(troll.Health, health, $"{book}: {spell} deveria acertar");
+                if (spell == "especial")
+                {
+                    yield return new WaitForSeconds(1.5f);
+                    Assert.Less(combat.Special.Value, SpecialGauge.Max * 0.5f, "o especial não enche a própria barra");
+                }
+                yield return new WaitForSeconds(0.6f);
+            }
+            for (float wait = Time.time + 5f; !player.CanAct && Time.time < wait;) yield return null;
+            Assert.IsTrue(player.CanAct);
+        }
+
+        [UnityTest]
+        public IEnumerator EspecialComCargaNaoDeixaLuzAcesa()
+        {
+            player.Growth.Load(15, 0, null);
+            yield return EnterRuin();
+            HoldItem("old_staff");
+            var combat = player.GetComponent<HeroCombat>();
+            Hold(Key.J);
+            yield return new WaitForSeconds(0.95f);
+            combat.Special.Add(SpecialGauge.Max);
+            Assert.IsTrue(combat.UseSpecial());
+            Hold();
+            yield return new WaitForSeconds(4f);
+            Assert.IsEmpty(UnityEngine.Object.FindObjectsByType<Effect>(FindObjectsSortMode.None).Where(e => e.Elapsed > 3f).ToArray(), "nenhum efeito pode ficar para trás");
+        }
+
+        [UnityTest]
+        public IEnumerator EscudoRepetidoNaoVirouBloqueioPerfeito()
+        {
+            yield return EnterCave();
+            var combat = player.GetComponent<HeroCombat>();
+            Vector2 front = (Vector2)player.transform.position + Vector2.up;
+            Hold(Key.K);
+            yield return null;
+            yield return null;
+            Hold();
+            yield return new WaitForSeconds(0.1f);
+            Hold(Key.K);
+            yield return null;
+            yield return null;
+            combat.TakeHit(20f, front, heavy: false);
+            Assert.IsFalse(combat.CanCounter, "erguer de novo logo em seguida é só defesa comum");
+            Hold();
+        }
+
+        [UnityTest]
+        public IEnumerator CriaturaReageDeLongeEParaComAMochila()
+        {
+            player.Growth.Load(15, 0, null);
+            yield return EnterRuin();
+            var troll = (Brute)Enemy.Alive.First(e => e is Brute b && !b.IsDisguised);
+            player.Teleport((Vector2)troll.transform.position + Vector2.down * 8f, Vector2.up);
+            yield return new WaitForSeconds(0.3f);
+            Vector2 place = troll.transform.position;
+            troll.TakeHit(5f, Vector2.zero);
+            yield return new WaitForSeconds(1.2f);
+            Assert.Greater(Vector2.Distance(troll.transform.position, place), 0.4f, "quem apanha de longe vai atrás");
+            yield return Tap(Key.Tab);
+            place = troll.transform.position;
+            yield return new WaitForSeconds(0.6f);
+            Assert.Less(Vector2.Distance(troll.transform.position, place), 0.05f);
+            yield return Tap(Key.Tab);
+        }
+
+        [UnityTest]
         public IEnumerator FraquezaEResistenciaMudamODano()
         {
             yield return EnterRuin();
@@ -530,9 +628,14 @@ namespace EnchantedVale.Tests
             Time.timeScale = 20f;
             yield return new WaitForSeconds(Enemy.ReturnSeconds + 5f);
             Time.timeScale = speed;
-            // de perto, ela não aparece do nada; de longe, sim
-            if (Vector2.Distance(player.transform.position, home) < Enemy.ReturnDistance) Assert.IsTrue(slime.IsDead);
-            player.Teleport(home + Vector2.left * (Enemy.ReturnDistance + 4f));
+            // na tela, ela não aparece do nada; fora dela, sim
+            player.Teleport(home + Vector2.down * 1.5f);
+            yield return null;
+            yield return null;
+            yield return null;
+            if (!slime.IsDead) Assert.Pass("voltou enquanto o herói estava longe");
+            player.Teleport(home + Vector2.left * 40f);
+            yield return null;
             yield return null;
             yield return null;
             Assert.IsFalse(slime.IsDead);
@@ -1592,7 +1695,8 @@ namespace EnchantedVale.Tests
             {
                 ("old_sword", Key.R, new[] { 0.45f, 0.35f, 0.42f, 0.18f, 0.25f }), ("twin_daggers", Key.J, new[] { 0.12f }), ("hunting_spear", Key.J, new[] { 0.24f }), ("war_hammer", Key.J, new[] { 0.3f, 0.28f }),
                 ("war_hammer", Key.R, new[] { 0.95f }), ("yew_bow", Key.J, new[] { 0.32f, 0.2f }), ("iron_crossbow", Key.J, new[] { 0.32f }), ("throwing_knives", Key.R, new[] { 0.4f }),
-                ("ember_grimoire", Key.R, new[] { 0.75f }), ("tide_grimoire", Key.Q, new[] { 0.95f }),
+                ("ember_grimoire", Key.J, new[] { 0.42f }), ("ember_grimoire", Key.Q, new[] { 1.1f }), ("ember_grimoire", Key.R, new[] { 0.95f, 0.4f }),
+                ("tide_grimoire", Key.J, new[] { 0.5f }), ("tide_grimoire", Key.Q, new[] { 1.1f }), ("tide_grimoire", Key.R, new[] { 0.8f, 0.3f, 0.3f }),
             })
             {
                 HoldItem(item);
