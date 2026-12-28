@@ -25,8 +25,6 @@ EFEITOS = {
     "Hit": ([S8 + f"/blade_0{i}.ogg" for i in (1, 2, 3)], .6, .7), "HeavyHit": ([S8 + f"/item_stone_0{i}.ogg" for i in (1, 2, 3)], .85, .8), "Critical": ([f"swc/sword_clash.{i}.ogg" for i in (8, 9)], .7, .9),
     "Block": ([S8 + f"/wood_0{i}.ogg" for i in (1, 2, 3)], .8, .6), "PerfectBlock": ([f"swc/sword_clash.{i}.ogg" for i in (1, 2, 3)], .8, 1.0),
     "Bow": ([W % 9, W % 10], .6, .5), "Crossbow": ([K + "/metalLatch.ogg"], .9, .6), "Knife": ([K + "/knifeSlice.ogg", K + "/knifeSlice2.ogg"], .55, .5),
-    "Cast": ([A + "/battle/magic1.wav", A + "/battle/spell.wav"], .55, 1.4), "CastFire": ([S8 + f"/spell_fire_0{i}.ogg" for i in (1, 2, 3)], .6, 1.4), "CastWater": ([A + "/inventory/bubble2.wav", A + "/inventory/bubble3.wav"], .75, 1.2),
-    "Impact": ([S8 + "/spell_01.ogg", S8 + "/spell_02.ogg"], .75, 1.6), "ImpactFire": ([S8 + f"/spell_fire_0{i}.ogg" for i in (4, 5, 6)], .85, 1.8), "ImpactWater": ([C + "/burble_01.ogg", C + "/burble_02.ogg"], .85, 1.4),
     "HeroHurt": ([A + "/inventory/cloth-heavy.wav", K + "/dropLeather.ogg"], .9, .5), "HeroFall": ([K + "/dropLeather.ogg"], 1, .8), "Dodge": ([K + f"/cloth{i}.ogg" for i in (1, 2, 3)], .5, .5),
     "Eat": ([C + f"/eat_0{i}.ogg" for i in (1, 2, 3, 4)], .5, .5), "StepGrass": ([f"foot/Fantozzi-footsteps/ogg/Fantozzi-Sand{i}.ogg" for i in ("L1", "R1", "L2", "R2", "L3", "R3")], .2, .4), "StepStone": ([f"foot/Fantozzi-footsteps/ogg/Fantozzi-Stone{i}.ogg" for i in ("L1", "R1", "L2", "R2", "L3", "R3")], .24, .4),
     "Mine": ([S8 + f"/metal_0{i}.ogg" for i in (1, 2, 3)], .55, .6), "RockBreak": ([S8 + f"/stones_0{i}.ogg" for i in (1, 2, 3, 4)], .85, 1.2), "Pick": ([S8 + f"/item_misc_0{i}.ogg" for i in (1, 2, 3)], .5, .6),
@@ -101,12 +99,6 @@ def ruido_filtrado(dur, corte, r):
     return s
 
 
-def carga():
-    """Zumbido da magia: três vozes que batem entre si, com um fio agudo por cima. Em laço de 2 s."""
-    dur = 2.0; n = int(dur * TAXA)                                     # frequências inteiras por segundo: o laço fecha sozinho
-    return [.5 * math.sin(2 * math.pi * 110 * t) + .35 * math.sin(2 * math.pi * 110.5 * t) + .3 * math.sin(2 * math.pi * 165 * t + math.sin(2 * math.pi * 6 * t)) + .10 * math.sin(2 * math.pi * 880 * t) * (.5 + .5 * math.sin(2 * math.pi * 7 * t)) for t in (i / TAXA for i in range(n))]
-
-
 def rio():
     r = random.Random(5); a, b_ = ruido_filtrado(9, .09, r), ruido_filtrado(9, .30, r); s = [v * 1.0 + w * .35 * (.6 + .4 * math.sin(i / TAXA * 1.7) * math.sin(i / TAXA * .9)) for i, (v, w) in enumerate(zip(a, b_))]
     return em_volta(s, 1)
@@ -144,25 +136,11 @@ def passaros():
     return em_volta(s, 1)
 
 
-def eclipse():
-    """Vibração grave que cresce, some por um instante e explode."""
-    r = random.Random(2); n = int(2.4 * TAXA); s = []; fase = y = 0.0
-    for i in range(n):
-        t = i / TAXA; y += .06 * (r.uniform(-1, 1) - y)
-        if t < 1.1:
-            fase += 2 * math.pi * (45 + 60 * (t / 1.1) ** 2) / TAXA; s.append((t / 1.1) ** 1.5 * (.6 * math.sin(fase) + .25 * math.sin(fase * 3.01) + y * .8))
-        elif t < 1.2:
-            s.append(0.0)
-        else:
-            u = t - 1.2; fase += 2 * math.pi * (30 + 70 * math.exp(-u * 6)) / TAXA; s.append(math.exp(-u * 2.6) * (1.1 * math.sin(fase) + y * 3.2))
-    return s
-
-
 def regar():
     r = random.Random(4); s = ruido_filtrado(.75, .42, r); n = len(s); return [v * math.sin(math.pi * i / n) ** .6 * (.65 + .35 * r.random()) for i, v in enumerate(s)]
 
 
-GERADOS = {"LevelUp_1": (subir_de_nivel, .6), "Charge_1": (carga, .3), "Eclipse_1": (eclipse, .95), "Water_1": (regar, .45), "River_1": (rio, .5), "Night_1": (grilos, .5), "Birds_1": (passaros, .5)}
+GERADOS = {"LevelUp_1": (subir_de_nivel, .6), "Water_1": (regar, .45), "River_1": (rio, .5), "Night_1": (grilos, .5), "Birds_1": (passaros, .5)}
 
 
 def principal(origem):
@@ -173,6 +151,7 @@ def principal(origem):
     for n, (f, volume) in GERADOS.items():
         gravar(n, f(), volume)
     import sombrio; sombrio.exportar(origem)                           # usa este módulo: importa só na hora
+    import feiticos; feiticos.exportar()
     volumes = {}
     for n, (a, alvo) in MUSICAS.items():
         shutil.copyfile(f"{origem}/{a}", f"{DESTINO}/Music/{n}.ogg"); s = ler(f"{origem}/{a}"); rms = math.sqrt(sum(v * v for v in s[::7]) / (len(s) / 7)); volumes[n] = round(min(1, alvo * .22 / max(rms, .01)), 3)

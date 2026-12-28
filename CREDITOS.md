@@ -25,6 +25,6 @@ Tudo aqui é CC0 (domínio público): uso livre, inclusive comercial, sem obriga
 | Swishes Sound Pack | artisticdude | https://opengameart.org/content/swishes-sound-pack |
 | Fantozzi's Footsteps | Fantozzi, publicado por qubodup | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone |
 
-Subida de nível, carga da magia, eclipse, rega, rio, grilos e pássaros foram gerados por código em `Arte/som/preparar.py`.
+Subida de nível, rega, rio, grilos e pássaros foram gerados por código em `Arte/som/preparar.py`. O som de todos os feitiços foi gerado em `Arte/som/feiticos.py`.
 
 Os efeitos visuais de golpe e magia foram feitos na oficina de efeitos do PixelLab.
