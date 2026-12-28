@@ -44,7 +44,7 @@ O diretor quer um mapa grande. Hoje são duas áreas de superfície, com cerca d
 | Partes de caverna | 2 | cerca de 40 |
 | Atravessar tudo correndo | menos de 1 minuto | de 3 a 4 minutos |
 
-Regiões a mais, além das sete do mapa: **Bosque Dourado** (outono, serraria e caça), **Colinas do Vento** (moinhos, pastores e ruínas à vista), **Costa Partida** (mar, naufrágio e farol apagado).
+Regiões a mais, além das nove do mapa: **Bosque Dourado** (outono, serraria e caça), **Colinas do Vento** (moinhos, pastores e ruínas à vista), **Costa Partida** (mar, naufrágio e farol apagado).
 
 Para ser grande sem ser vazio: alguma coisa para achar a cada 20 ou 30 segundos de caminhada, atalhos que se abrem dos dois lados, lugares que mudam à noite e com a chuva, e pelo menos um segredo por área que nenhuma missão aponta.
 
