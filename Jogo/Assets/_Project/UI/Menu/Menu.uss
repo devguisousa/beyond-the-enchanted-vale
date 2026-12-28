@@ -115,7 +115,7 @@ Label { margin: 0; padding: 0; }
     background-color: rgba(0, 0, 0, 0);
     color: rgb(244, 234, 210);
 }
-.option-row.tight { height: 18px; margin-bottom: 0; padding-bottom: 0; font-size: 15px; }
+.option-row.tight { height: 16px; margin-bottom: 0; padding-bottom: 0; font-size: 15px; }
 .option-row:hover, .option-row:focus { background-color: rgba(166, 120, 78, 0.3); border-color: rgb(232, 192, 105); }
 .option-row.listening { background-color: rgba(150, 72, 46, 0.55); }
 .option-value { color: rgb(255, 224, 150); -unity-text-align: middle-right; }

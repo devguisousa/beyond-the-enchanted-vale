@@ -501,7 +501,27 @@ namespace EnchantedVale.Story
                 yield return null;
             }
             choices.style.display = DisplayStyle.None;
-            player.Story.Add(ChoicePrefix + step.Target + "=" + answer);
+            if (step.Target != null) player.Story.Add(ChoicePrefix + step.Target + "=" + answer);
+        }
+
+        /// <summary>Uma escolha rápida, fora de cena. Não fica guardada na história.</summary>
+        public void Choose((string words, string id)[] options, Action<string> done)
+        {
+            if (!IsPlaying) StartCoroutine(Offer(options, done));
+        }
+
+        IEnumerator Offer((string, string)[] options, Action<string> done)
+        {
+            IsPlaying = true;
+            skipping = false;
+            player.Lock();
+            yield return null; // a tecla que abriu não pode escolher
+            yield return Ask(new SceneStep { Kind = StepKind.Ask, Options = options.ToList() });
+            player.Unlock();
+            IsPlaying = false;
+            yield return null;
+            yield return null;
+            done(answer);
         }
 
         void Answer(string target)

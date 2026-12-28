@@ -94,6 +94,10 @@
                     <ui:Label name="gift-key" class="hint-key" text="G" picking-mode="Ignore" />
                     <ui:Label name="gift-hint" picking-mode="Ignore" />
                 </ui:VisualElement>
+                <ui:VisualElement name="gesture-row" class="hint-row wood-tag" picking-mode="Ignore">
+                    <ui:Label name="gesture-key" class="hint-key" text="C" picking-mode="Ignore" />
+                    <ui:Label name="gesture-hint" text="Gesto" picking-mode="Ignore" />
+                </ui:VisualElement>
                 <ui:VisualElement name="eat-row" class="hint-row wood-tag" picking-mode="Ignore">
                     <ui:Label name="eat-key" class="hint-key" text="F" picking-mode="Ignore" />
                     <ui:Label text="Comer" picking-mode="Ignore" />

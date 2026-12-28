@@ -32,7 +32,7 @@ namespace EnchantedVale.UI
 
         readonly SlotView[] hotbar = new SlotView[PlayerInventory.HotbarSize];
         readonly SlotView[] bag = new SlotView[PlayerInventory.Capacity];
-        VisualElement hintRow, giftRow, window, bagPage, notebook, heroNotes, experience;
+        VisualElement hintRow, giftRow, gestureRow, window, bagPage, notebook, heroNotes, experience;
         Button bagTab, peopleTab, heroTab, diaryTab;
         VisualElement diaryNotes;
         DiaryPage diaryPage;
@@ -119,6 +119,7 @@ namespace EnchantedVale.UI
             gift = root.Q<Label>("gift-hint");
             giftRow = root.Q("gift-row");
             giftRow.style.display = DisplayStyle.None;
+            (gestureRow = root.Q("gesture-row")).style.display = DisplayStyle.None;
             bagPage = root.Q("bag-page");
             notebook = root.Q("notebook");
             peoplePage = new PeoplePage(root.Q("quilt"), root.Q("quilt-card"), people, quiltArt);
@@ -168,6 +169,7 @@ namespace EnchantedVale.UI
         void NameKeys()
         {
             root.Q<Label>("gift-key").text = KeyMap.NameOf(Command.Gift);
+            root.Q<Label>("gesture-key").text = KeyMap.NameOf(Command.Gesture);
             root.Q<Label>("eat-key").text = KeyMap.NameOf(Command.Eat);
             root.Q<Label>("special-hint").text = KeyMap.NameOf(Command.Special);
         }
@@ -277,6 +279,7 @@ namespace EnchantedVale.UI
         {
             ReadInput();
             RefreshGiftHint();
+            gestureRow.style.display = interactor.GestureHint == null ? DisplayStyle.None : DisplayStyle.Flex;
             RefreshVitals();
             RefreshGoal();
             int stitched = peoplePage.CountOf(player);

@@ -56,6 +56,7 @@ namespace EnchantedVale.NPCs
             workPhase = Random.value * 16f;
             npc.Talker.GotCloser += CelebrateSoon;
             if (TryGetComponent(out GiftReceiver gifts)) gifts.Received += ShowTaste;
+            if (TryGetComponent(out GestureReceiver gestures)) gestures.Received += ShowFeeling;
             if (TryGetComponent(out Companionship company)) company.Kept += gained => Say(gained ? gotCloser : greetings[(int)RelationLevel.Friend]);
         }
 
@@ -76,6 +77,15 @@ namespace EnchantedVale.NPCs
         }
 
         void CelebrateSoon() => Say(gotCloser);
+
+        void ShowFeeling(Relations.Gesture gesture, bool welcome)
+        {
+            Say(!welcome ? bumped : gesture == Relations.Gesture.Hug ? gotCloser : greetings[(int)RelationLevel.Friend]);
+            if (!welcome || reactions.Length == 0) return;
+            // um abraço aceito é devolvido de braços abertos
+            if (gesture == Relations.Gesture.Hug) level = RelationLevel.Close;
+            reactionStart = Time.time;
+        }
 
         void ShowTaste(GiftTaste taste)
         {

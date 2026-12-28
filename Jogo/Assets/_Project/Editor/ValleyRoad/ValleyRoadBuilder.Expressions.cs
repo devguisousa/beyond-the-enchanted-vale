@@ -81,6 +81,38 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// <summary>O que cada pessoa responde a um aceno, um elogio e um abraço. Vem de Gestos.txt.</summary>
+        static void AddGestures(NpcController npc, string name)
+        {
+            const string file = Root + "/Editor/ValleyRoad/Gestos.txt";
+            var lines = System.IO.File.ReadAllLines(file);
+            int start = System.Array.FindIndex(lines, l => l.StartsWith("[" + name.ToLowerInvariant() + "]"));
+            if (start < 0) throw new System.ArgumentException($"Gestos.txt: falta [{name.ToLowerInvariant()}]");
+            var data = new SerializedObject(npc.gameObject.AddComponent<GestureReceiver>());
+            bool highFive = data.FindProperty("highFive").boolValue = lines[start].EndsWith("toque");
+            var said = new System.Collections.Generic.HashSet<char>();
+            var moments = data.FindProperty("moments");
+            for (int i = start + 1; i < lines.Length && !lines[i].StartsWith("["); i++)
+            {
+                var line = lines[i].Trim();
+                if (line.Length == 0 || line[0] == '#') continue;
+                said.Add(line[0]);
+                if (line[0] != 'm')
+                {
+                    data.FindProperty(line[0] switch { 'a' => "wave", 'e' => "praise", 'b' => "hug", 'r' => "shy", _ => throw new System.ArgumentException($"Gestos.txt, linha {i + 1}: use a, e, b, r ou m") }).stringValue = line[2..];
+                    continue;
+                }
+                var parts = line[2..].Split('|', 3);
+                if (parts.Length != 3) throw new System.ArgumentException($"Gestos.txt, linha {i + 1}: um momento é m marcas | gesto | fala");
+                var moment = moments.GetArrayElementAtIndex(moments.arraySize++);
+                SetLines(moment.FindPropertyRelative("needs"), parts[0].Split(',').Select(p => p.Trim()).ToArray());
+                moment.FindPropertyRelative("gesture").enumValueIndex = "aeb".IndexOf(parts[1].Trim()[0]);
+                moment.FindPropertyRelative("line").stringValue = parts[2].Trim();
+            }
+            foreach (char need in highFive ? "aeb" : "aebr") if (!said.Contains(need)) throw new System.ArgumentException($"Gestos.txt: {name} não tem a resposta {need}");
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         /// <summary>Todas as pessoas da cena, para a página de relações.</summary>
         /// <summary>A colcha, conferida na montagem: toda pessoa tem retalho, e todo bordado tem desenho.</summary>
         static EnchantedVale.UI.QuiltArt BuildQuilt(System.Collections.Generic.HashSet<string> people)
@@ -121,6 +153,7 @@ namespace EnchantedVale.EditorTools
         static void AddExpression(NpcController npc, string name, PlayerController hero, GameTime time)
         {
             AddGifts(npc, name);
+            AddGestures(npc, name);
             SetReferences(npc.gameObject.AddComponent<Companionship>(), ("player", hero), ("time", time));
             var mood = Moods[name];
             var bubble = NewSprite("Emotion", Emote(mood.greet[0]), 12);

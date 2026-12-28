@@ -18,6 +18,7 @@ namespace EnchantedVale.Relations
         public int lastTalkDay;
         public int lastCompanyDay;
         public int lastGiftDay;
+        public int lastGestureDay;
         public string lastGift;
         /// <summary>Gostou de um presente e ainda vai retribuir.</summary>
         public bool owes;
@@ -76,6 +77,15 @@ namespace EnchantedVale.Relations
             var record = people[person];
             record.lastCompanyDay = day;
             return Trust(record, CompanyTrust, limit);
+        }
+
+        /// <summary>Um gesto bem recebido. Vale uma vez por dia; os outros são só carinho.</summary>
+        public bool Greet(string person, int day, Gesture gesture, RelationLevel limit = RelationLevel.Close)
+        {
+            if (!Knows(person) || people[person].lastGestureDay == day) return false;
+            var record = people[person];
+            record.lastGestureDay = day;
+            return Trust(record, gesture switch { Gesture.Wave => 1, Gesture.Praise => 2, _ => 3 }, limit);
         }
 
         /// <summary>Entre um presente e outro, a pessoa precisa de uns dias para não ficar sem graça.</summary>

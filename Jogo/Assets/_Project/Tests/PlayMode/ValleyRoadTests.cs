@@ -1625,6 +1625,41 @@ namespace EnchantedVale.Tests
             foreach (var quest in quests.Book.Quests.Where(q => q.Id is not ("terra" or "colcha"))) Assert.IsNull(quests.GoalOf(quest), "ficou aberta: " + quest.Title);
         }
 
+        [UnityTest]
+        public IEnumerator GestosMudamConformeAPessoaEOMomento()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            var marina = GameObject.Find("Marina");
+            var gestures = marina.GetComponent<GestureReceiver>();
+            var box = UnityEngine.Object.FindFirstObjectByType<DialogueBox>();
+            Assert.IsNull(gestures.HintFor(player), "ninguém abraça quem não conhece");
+            player.Relations.Talk("MarinaFirstMeeting", 1);
+            yield return null;
+            int answers = 0;
+            bool accepted = false;
+            gestures.Received += (_, welcome) => { answers++; accepted = welcome; };
+            player.Teleport((Vector2)marina.transform.position + Vector2.down * 0.8f, Vector2.up);
+            for (float limit = Time.time + 2f; player.GetComponent<PlayerInteractor>().GestureHint == null && Time.time < limit;) yield return null;
+            yield return Tap(Key.C);
+            yield return new WaitForSeconds(0.3f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "gesto_escolha");
+            yield return Tap(Key.Digit3);
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsTrue(box.IsOpen, "ela responde");
+            for (int i = 0; i < 12 && !player.CanAct; i++) yield return Tap(Key.E);
+            Assert.AreEqual(1, answers);
+            Assert.IsFalse(accepted, "abraço pede intimidade");
+            // com o filho doente, ela aceita
+            player.Story.Add("Cena:febre");
+            gestures.Give(player, Gesture.Hug);
+            yield return null;
+            for (int i = 0; i < 12 && !player.CanAct; i++) yield return Tap(Key.E);
+            Assert.AreEqual(2, answers);
+            Assert.IsTrue(accepted);
+            Assert.IsTrue(player.CanAct);
+        }
+
         [UnityTest, Timeout(200000)]
         public IEnumerator MissaoContinuaDepoisDeCarregar()
         {

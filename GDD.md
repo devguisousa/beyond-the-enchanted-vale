@@ -246,7 +246,7 @@ Conferido no código em 28/12/2026.
 - Mapa do mundo, 16 espaços de salvamento, menu, configurações, música por lugar e hora.
 
 **Incompleto**
-- Relações: a colcha de memórias (107) está na tela. Por dentro, a confiança continua contada como antes. Os gestos (108) não foram feitos.
+- Relações: a colcha de memórias (107) está na tela. Por dentro, a confiança continua contada como antes. Os gestos (108) estão na tecla C. Faltam as perguntas dos moradores.
 - Cenas da história: duas, a chegada e a primeira noite. Só dentro delas há escolhas.
 - Roda de feitiços: as regras existem e têm testes, mas nada no jogo as usa.
 

@@ -1,6 +1,7 @@
 # Mudanças
 
 ## 2026-12-28
+- Gestos: acenar, elogiar e abraçar, com respostas próprias de 31 pessoas.
 - Missão secundária Colcha para o frio, com oito cenas.
 - Colcha de memórias no lugar dos corações: 31 retalhos, quatro jeitos de costura e bordados do que foi vivido com cada pessoa.
 - Missão 11, O balanço: a cama vazia, o vilarejo de madrugada, uma ilustração nova e o letreiro de fim de capítulo. O capítulo 1 pode ser jogado do começo ao fim.

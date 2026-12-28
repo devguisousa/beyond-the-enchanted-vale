@@ -26,6 +26,8 @@ namespace EnchantedVale.Interaction
         public string Hint { get; private set; }
         /// <summary>Texto para presentear quem está à frente com o item da mão, ou nulo.</summary>
         public string GiftHint { get; private set; }
+        /// <summary>Texto para acenar, elogiar ou abraçar quem está à frente, ou nulo.</summary>
+        public string GestureHint { get; private set; }
 
         void Awake() => player = GetComponent<PlayerController>();
         void OnEnable() => interactAction.action.Enable();
@@ -41,6 +43,14 @@ namespace EnchantedVale.Interaction
             {
                 ChangeTarget(null);
                 receiver.Give(player);
+                return;
+            }
+            var friend = target is Component someone ? someone.GetComponent<GestureReceiver>() : null;
+            GestureHint = friend != null ? friend.HintFor(player) : null;
+            if (GestureHint != null && KeyMap.Pressed(Command.Gesture))
+            {
+                ChangeTarget(null);
+                friend.Ask(player);
                 return;
             }
             if (target != null && interactAction.action.WasPressedThisFrame())

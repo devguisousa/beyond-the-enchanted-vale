@@ -101,6 +101,7 @@ RegionGate -> RegionLoader (carrega Region_id, teleporta, descarrega a anterior)
 - `DialogueTrigger.Interceptor` deixa a história responder no lugar do texto de sempre. `ResourceNode` com `byHand` é o que se apanha do chão. `StoryProp` mostra ou esconde alguém entre duas marcas.
 - `Gathering` segura cada pessoa em um lugar durante uma festa e para o relógio (`GameTime.IsHeld`). `RopeGame` é o jogo de pular corda, chamado por `@jogo` em `Cenas.txt`.
 - `UI/Hud/Colcha.txt` tem o retalho e as lembranças de cada pessoa. `QuiltBook` lê, `PeoplePage` mostra, e `Arte/pixellab/colcha.py` desenha. Pessoa sem retalho ou bordado sem desenho aparece na montagem.
+- `Editor/ValleyRoad/Gestos.txt` tem as respostas aos gestos; `GestureReceiver` escolhe qual vale.
 - Na história, `RegionGate` só leva a uma região depois da marca `Abre:região`.
 - As respostas ficam em `StoryFlags`, como `Escolha:pergunta=resposta`, e se leem com `AnswerTo`.
 

@@ -1,0 +1,197 @@
+# Gestos (decisão 108): o que cada pessoa responde quando você acena, elogia ou abraça.
+#
+# [pessoa] toque         com "toque", o abraço vira um "toca aqui": crianças e adolescentes
+# a linha                ao acenar
+# e linha                ao elogiar
+# b linha                ao abraçar quem já é próximo
+# r linha                ao tentar abraçar quem ainda não é
+# m marca, !marca | b | linha    em um momento da história, no lugar da resposta de sempre. Aceita o abraço mesmo sem intimidade
+
+[lina]
+a Por que você tá me dando tchau? Eu tô aqui.
+e Eu sei. Mas pode falar de novo.
+b Você tá apertando. ...Não falei pra parar.
+r Abraço!
+m Cena:balanco_lina | b | Eu não vou mais sem te avisar. Tá?
+
+[dalva]
+a Oi, meu bem! Tô te vendo, tô te vendo.
+e Ô, que isso. Eu só tô velha, meu amor. Velha e bem penteada.
+b Vem cá. Assim. Seu pai abraçava desse jeito, com força.
+r Vem cá, bobagem. Abraço não precisa de intimidade.
+m Escolha:segredo=contar | b | ...Obrigada por ter me contado. Eu queria não saber.
+
+[morgana]
+a Eu te vi chegando. Desde a ponte.
+e Hum. O que você quer?
+b ...Isso é necessário? Tá. Três segundos.
+r Mais um passo e você pisa na sálvia de novo.
+m Cena:cura | e | Ele voltou a contar. Eu ouvi. ...Não precisa agradecer.
+
+[garrick]
+a Opa.
+e Que nada. É só martelar até ficar bom.
+b Cuidado, que eu tô sujo. ...Ah, que se dane.
+r Tô cheio de fuligem. Fica pra próxima.
+m Cena:roda_pronta, !Cena:nome_dalva | a | ...Opa. Tô ocupado.
+
+[hazel]
+a Oi, oi! Não levanta a mão perto do fio, que enrosca.
+e Repete isso perto do Garrick, por favor.
+b Que abraço bom. Tá precisando comer mais, hein?
+r Segura o novelo primeiro. Depois a gente vê.
+
+[cecilia]
+a Oi! Compra alguma coisa!
+e Gostou? Elogio dá desconto. Mentira, não dá.
+b Aaah! Que fofura. Mas tira o cotovelo do tomate.
+r Calma! A gente se conhece faz três cenouras.
+
+[thorne]
+a ...Oi.
+e É só madeira.
+b ...
+r Não.
+m Cena:telhado_pronto | e | Ficou bom, né. O telhado.
+
+[marina]
+a Oi! Essa mão tá boa, tá mexendo direitinho.
+e Você também. Dormindo mais, eu espero.
+b Ai. Eu precisava disso, sabia?
+r Lavou a mão? Então amanhã.
+m Cena:febre, !Cena:cura | b | ...Desculpa. Eu tô bem. Eu tô bem.
+m Cena:cura | b | Obrigada. Pelo chá.
+
+[otavio]
+a Shhh. Oi.
+e Espalha isso. Quem sabe os peixes escutam.
+b Eita. Tô fedendo a rio, hein? Você que sabe.
+r Opa, a vara! Cuidado com a vara!
+m Cena:trilha, !Cena:cura | b | Só traz. Por favor.
+m Cena:cura | b | Eu não sei falar essas coisas. Valeu.
+
+[clara] toque
+a Oi! Oi oi oi!
+e Obrigada! Você tem seis pétalas.
+b Toca aqui! Agora embaixo! Agora... demorou!
+m Cena:cura | b | Toca aqui bem forte. Porque ele voltou.
+
+[miguel] toque
+a Não me distrai! ...Tá, oi.
+e Eu SEI!
+b Toca aqui! Mais alto! Eu alcanço!
+m Corda:bom | a | É {o|a} {campeão|campeã}!
+
+[rowan] toque
+a E aí.
+e Tá querendo o quê?
+b ...Tá. Mas ninguém viu.
+
+[wren] toque
+a ...Oi.
+e Você já leu esse? É melhor do que eu.
+b Assim? Eu nunca sei a hora.
+
+[tomas] toque
+a Mmf! Oi! Eu tava comendo.
+e Igual a quem? A um super-herói?
+b Toca! Ops. Tinha geleia.
+
+[caio] toque
+a E aí! Tá indo pra onde? Posso ir?
+e Fala isso pro Rowan!
+b Toca aqui! Valendo!
+
+[nyra] toque
+a Oi! Você viu alguma coisa diferente hoje? Qualquer coisa?
+e Um dia eu vou embora daqui e vou lembrar disso.
+b Toca! Isso é o mais emocionante que aconteceu hoje.
+
+[livia] toque
+a Oi! Espera, que eu tô com a bandeja.
+e Ai, para. Fala mais.
+b Toca aqui! Sem derrubar nada!
+
+[maelis]
+a Meu bem! Chega mais!
+e É a farinha. Faz bem pra pele.
+b Isso. Agora senta e come.
+r Vem cá, magreza. Abraço de vó não pede licença.
+
+[rosa]
+a Oi! O Bento também tá dando oi. Bento! DÁ OI!
+e Ih, fala mais alto, que é pra ele escutar.
+b Ô, gente. Que coisa boa.
+r Tô cheia de farinha, criatura!
+
+[bento]
+a Chuva? Que chuva?
+e Obrigado, comi sim!
+b Opa! Também gosto do senhor! Da senhora! De você!
+r Hein?
+
+[teresa]
+a Oi! Fica assim, de braço levantado. Isso. Anotado.
+e Foi a costura. A costura faz a pessoa.
+b Ombro tenso, hein? Eu sinto na mão.
+r Deixa eu tirar os alfinetes primeiro.
+
+[sebastiao]
+a Opa! Senta aí.
+e Bonito eu era. Agora eu sou confortável.
+b Ê, {menino|menina}. Quer dizer. Desculpa. É que faz tempo.
+r Senta aqui do lado, que já vale por um abraço.
+
+[ambrose]
+a Hum.
+e E o que você quer com isso?
+b ...Já chega. ...Pode mais um pouco.
+r Não.
+
+[edith]
+a Ai! ...Ah, é você.
+e Você é um amor. Não fala isso perto do Ambrose, que ele estranha.
+b Fica mais um pouquinho? Assim tá bom.
+r Desculpa. Eu me assusto fácil.
+
+[orvell]
+a Bom dia. Cheira isso. É capim-limão.
+e É o chá. Todo mundo devia tomar mais chá.
+b Cuidado com os vidrinhos. Pronto. Agora sim.
+r Tô com urtiga no bolso. Pro seu bem, não.
+
+[eleanor]
+a Oi! ...Vinte e dois. Ou vinte e três? Perdi.
+e Você é gentil. Quer um livro? Eu fico sem jeito e empresto livro.
+b Obrigada. Biblioteca é um lugar quieto demais.
+r Ah! Os óculos. Quer dizer, eu nem uso óculos.
+
+[davi]
+a Fala! Cuidado com o cimento.
+e É tudo pedra, {irmão|irmã}. A gente só empilha com carinho.
+b Abraço de pedreiro. Segura a coluna!
+r Tô com cal até na sobrancelha. Depois!
+
+[vessa]
+a Olha só quem tá vivo.
+e Eu sei. A estrada faz isso com a gente.
+b Quem viaja aprende a abraçar rápido. Mas esse foi bom.
+r Epa. Primeiro me paga uma sopa.
+
+[ysla]
+a Oi! Tô com a mão branca de farinha, repara não.
+e Que nada. É o lenço que ajuda.
+b Pronto, agora você também tá {branco|branca} de farinha.
+r Vai te sujar toda essa roupa, deixa.
+
+[naevra]
+a Eu ouvi os seus passos antes.
+e Palavra bonita também gasta. Guarda para quando precisar.
+b ...Faz muito tempo.
+r Ainda não.
+
+[jonas]
+a Opa! Mesa pra quantos?
+e É o avental. Sem ele eu não sou ninguém.
+b Aí sim! Essa é por conta da casa.
+r Calma, que eu tô com três canecas na mão!
