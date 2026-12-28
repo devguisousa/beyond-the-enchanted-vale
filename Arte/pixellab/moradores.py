@@ -191,7 +191,10 @@ def pessoa(cabelo, roupa, penteado=None, depois=None, barba=None, jovem=False, f
     def montar(q, d, i, a):
         seg, topo, x0, x1 = f.partes(q, d); meio = (x0 + x1 + 1) / 2
         s = (.3 if not a else 1.0) * math.sin((i if a else 0) / 8 * 4 * math.pi - .9); v = -1.4 if a and d in (1, 2, 3) else 0
-        o = f.vestir(q, seg, {**roupa, "cabelo": h.FIO}, topo, meio, d); o = o if isinstance(penteado, str) else h.pentear(o, q, d)
+        o = f.vestir(q, seg, {**roupa, "cabelo": h.FIO}, topo, meio, d)
+        if roupa.get("decote") and d == 1:
+            sem_ponta(o, seg, topo)
+        o = o if isinstance(penteado, str) else h.pentear(o, q, d)
         if roupa.get("sobre"):
             roupa["sobre"](o, seg, topo, meio, d)
         if isinstance(penteado, str):
@@ -206,6 +209,19 @@ def pessoa(cabelo, roupa, penteado=None, depois=None, barba=None, jovem=False, f
         afinar(o, topo)
         return lina.encurtar(o, round(meio), jovem) if jovem else o
     return montar
+
+
+def sem_ponta(o, seg, topo):
+    """Quem não usa cachecol não pode ter a ponta dele saindo para fora do corpo."""
+    beira = {y: max((x for (x, w), k in seg.items() if w == y and k != "linha"), default=0) for y in range(topo + 14, topo + 44)}
+    braco = {(x + i, y + j) for (x, y), k in seg.items() if k in ("mao", "manga") for i in (-2, -1, 0, 1, 2) for j in (-2, -1, 0, 1, 2)}
+    for y in range(topo + 22, topo + 37):
+        lim = max(beira[y - 6], beira[y + 6])
+        fora = [x for (x, w) in seg if w == y and x > lim + 1 and (x, y) not in braco]
+        for x in fora:
+            seg.pop((x, y)); o.putpixel((x, y), (0, 0, 0, 0))
+        if fora and (lim + 1, y) in seg:
+            seg[lim + 1, y] = "linha"; o.putpixel((lim + 1, y), LINHA)
 
 
 def contornar_cabeca(o, topo, ate):
@@ -377,7 +393,7 @@ PENTES = {
     # sob o chapéu: ondas curtas que viram para fora na nuca
     "bento": dict(mechas=A_(95, 265, 7, 16.5, 4, var=1, abre=1.4, ponta=.6) + [M_(-86, 14.6, 4.6, 1.2, ponta=.6), M_(86, 14.2, 4.6, 1.2, ponta=.6)] + A_(-66, 66, 5, 10, 7, var=.9)),
     # professora: comprido e liso, risca de lado, franja em cortina
-    "eleanor": dict(mechas=f.afinar(A_(95, 265, 9, 27, 3, var=2, abre=.6, ponta=.4), 7, 2.4, 172) + [M_(-88, 21.5, 4.8, .5, cima=.6), M_(88, 20.5, 4.6, .5, cima=.6), M_(-70, 18, 3.6, .8, cima=.9, ponta=.6), M_(-26, 12, 5.4, vira=-46, cima=1.4), M_(2, 11.4, 5.4, vira=48, cima=1.2), M_(34, 12.4, 5, vira=36, cima=.9), M_(-52, 12.5, 4.6, vira=-24, cima=.8)], polo=(-2.6, .6), vol=.3),
+    "eleanor": dict(mechas=f.afinar(A_(95, 265, 7, 27, 3, var=2.4, larg=5.8, ponta=.5), 8, 2.8, 176) + f.camada(15, 14.5, 8, 3, 5.6) + [M_(-88, 20.5, 4.6, .4, cima=.6, ponta=.55), M_(88, 19, 4.4, .4, cima=.6, ponta=.55), M_(-70, 17, 3.4, .6, cima=.9, ponta=.65), M_(-26, 12, 5.4, vira=-46, cima=1.4), M_(2, 11.4, 5.4, vira=48, cima=1.2), M_(34, 12.4, 5, vira=36, cima=.9), M_(-52, 12.5, 4.6, vira=-24, cima=.8)], polo=(-2.6, .6)),
     # médica: franja longa de lado e rabo alto e cheio
     "marina": dict(mechas=A_(95, 265, 8, 14.6, 8, var=.7) + [M_(-86, 13.4, 5), M_(86, 13.4, 5), M_(76, 17, 2.8, 1, cima=.9, ponta=.7), M_(34, 11.4, 5.2, vira=-40, cima=.8), M_(6, 11.6, 5.6, vira=-46, cima=1.2), M_(-26, 12, 5.2, vira=-40, cima=1), M_(56, 10.6, 4.6, vira=18)], polo=(3, .6), extra=rabo(16, 7.4, 5, (206, 92, 84))),
     # herborista: penteado para trás, testa alta, rabo baixo e comprido
@@ -391,29 +407,29 @@ PENTES = {
     # sob a boina: branco, fofo dos lados
     "sebastiao": dict(mechas=A_(95, 265, 7, 15.4, 5, var=1.2, abre=.8, ponta=.6) + [M_(-86, 14, 4.6, 1.8, sobe=.6, ponta=.6), M_(86, 13.4, 4.6, 1.8, sobe=.6, ponta=.6), M_(-66, 12.2, 4, 1), M_(68, 11.8, 4, 1)] + A_(-50, 50, 4, 8.6, 7, var=.8), vol=-.7, alto=-.8),
     # aprendiz: espetado para cima e para trás
-    "rowan": dict(mechas=A_(95, 265, 6, 13.8, 5, var=2, abre=1, ponta=.65) + f.camada(3, 9.6, 22, 4, 5.4, abre=1) + [M_(-86, 14, 4.6, .8, ponta=.6), M_(86, 13.6, 4.6, .8, ponta=.6)] + A_(-62, 62, 5, 11.4, 13, var=1.3, larg=4.6, ponta=.65) + f.ESPETOS, brilho=(3.6, 6.6), nuca=11),
+    "rowan": dict(mechas=A_(95, 265, 6, 13.8, 5, var=2, abre=1, ponta=.65) + f.camada(3, 9.6, 22, 4, 5.4, abre=1) + [M_(-86, 14, 4.6, .8, ponta=.6), M_(86, 13.6, 4.6, .8, ponta=.6)] + A_(-62, 62, 5, 11, 13, var=1.3, larg=4.6, ponta=.65) + f.ESPETOS, vol=-.3, brilho=(3.6, 6.6), nuca=11),
     # ajudante da taverna: chanel reto, franja cheia e fita
-    "livia": dict(mechas=A_(95, 265, 9, 18.4, 3, var=.5, ponta=.18, abre=.4) + [M_(-86, 18.6, 5, .8, ponta=.25, cima=.4), M_(86, 18.4, 5, .8, ponta=.25, cima=.4), M_(-68, 17.6, 3.4, -.2, ponta=.3, cima=.5), M_(70, 17.2, 3.4, -.2, ponta=.3, cima=.5)] + A_(-58, 58, 5, 10.7, 6, var=.5, larg=5, ponta=.22), vol=.4),
+    "livia": dict(mechas=A_(95, 265, 8, 17.6, 3, var=1, ponta=.4) + f.camada(12, 12.4, 10, 3, 5.6) + [M_(-86, 17.4, 4.8, .4, ponta=.45, cima=.4), M_(86, 16.8, 4.8, .4, ponta=.45, cima=.4), M_(-68, 15.8, 3.4, -.4, ponta=.5, cima=.5), M_(70, 15.4, 3.4, -.4, ponta=.5, cima=.5)] + A_(-58, 58, 5, 10.4, 6, var=.9, larg=4.8, ponta=.45), junta=.18),
     # moleira mirim: risca no meio, esticado, dois pompons
     "nyra": dict(mechas=A_(95, 265, 8, 14.4, 6, var=.4, ponta=.25) + [M_(-84, 12.6, 5), M_(84, 12.6, 5), M_(-12, 8.4, 5.4, vira=-52, cima=.8), M_(12, 8.2, 5.4, vira=52, cima=.7), M_(-50, 9.6, 5, vira=-20), M_(50, 9.6, 5, vira=20)], polo=(0, 3), risca=True, extra=pompons, brilho=(4, 6.8)),
     # ondas largas e cheias, caindo na testa
-    "caio": dict(mechas=A_(95, 265, 7, 16.6, 11, var=1.5, abre=2, larg=5.8, onda=1.2, ponta=.6) + [M_(-84, 15.6, 5.4, 2.6, onda=1.2, fase=1, ponta=.6), M_(84, 14.8, 5.4, 2.4, onda=1.2, fase=3, ponta=.6), M_(-58, 13, 5.2, 1.4, vira=-12, onda=1.2, fase=2, cima=.5, ponta=.6), M_(-32, 10.6, 5.4, vira=16, onda=1.3, fase=.6, cima=.9, ponta=.65), M_(-4, 12, 5.6, vira=-14, onda=1.3, fase=2.4, cima=1.3, ponta=.65), M_(26, 10.4, 5.2, vira=14, onda=1.3, fase=4, cima=1, ponta=.65), M_(54, 13, 5.2, 1.2, vira=12, onda=1.2, fase=5.4, cima=.7, ponta=.6), M_(-60, 5.5, 4.6, .6, sobe=3.4, vira=-30, ponta=.7, cima=1.6), M_(120, 5.5, 4.6, .8, sobe=2.8, vira=20, ponta=.7, cima=1.4)], vol=.9, alto=1, solta=1.3),
+    "caio": dict(mechas=A_(95, 265, 7, 15.4, 11, var=1.6, abre=.9, larg=5.4, onda=.8, ponta=.6) + f.camada(7, 9.6, 20, 4, 5.4, onda=.6) + [M_(-84, 14.4, 5, 1, onda=.8, fase=1, ponta=.6), M_(84, 13.6, 5, 1, onda=.8, fase=3, ponta=.6), M_(-58, 12.2, 4.8, .6, vira=-12, onda=.8, fase=2, cima=.5, ponta=.6), M_(-32, 10, 5, vira=16, onda=.9, fase=.6, cima=.9, ponta=.65), M_(-4, 11.4, 5.2, vira=-14, onda=.9, fase=2.4, cima=1.3, ponta=.65), M_(26, 9.8, 5, vira=14, onda=.9, fase=4, cima=1, ponta=.65), M_(54, 12, 4.8, .5, vira=12, onda=.8, fase=5.4, cima=.7, ponta=.6), M_(-50, 5.2, 4.4, .4, sobe=1.8, vira=-30, ponta=.7, cima=1.6)], polo=(1.8, -.6), vol=.1, alto=.4, solta=1),
     # marias-chiquinhas e franja curtinha
     "clara": dict(mechas=A_(95, 265, 8, 14.6, 4, var=.5, ponta=.3) + [M_(-84, 12.8, 5), M_(84, 12.8, 5), M_(-46, 10.4, 5, ponta=.3), M_(-16, 9.8, 5.4, vira=-8, ponta=.35, cima=.5), M_(14, 10.4, 5.4, vira=8, ponta=.35, cima=.7), M_(46, 10.2, 5, ponta=.3)], polo=(0, 0), extra=maria_chiquinha),
     # recém-acordado: topete torto e redemoinho atrás
-    "miguel": dict(mechas=A_(95, 265, 6, 13.8, 9, var=2, abre=1.6, ponta=.65) + f.camada(6, 9.4, 24, 4, 5.4, abre=.8) + [M_(-86, 14, 4.6, 1.8, ponta=.65), M_(86, 13, 4.6, 1.8, ponta=.65), M_(-58, 12.6, 4.4, vira=-8, ponta=.6), M_(-32, 10.4, 4.8, vira=-18, cima=.6, ponta=.65), M_(-4, 12, 4.8, vira=-22, cima=1, ponta=.65), M_(24, 10.2, 4.6, vira=-14, cima=.8, ponta=.65), M_(52, 12, 4.6, vira=14, ponta=.6)] + [M_(-170, 7.6, 4, 2.4, sobe=6, vira=24, ponta=.75, cima=1.6), M_(165, 8.2, 4.2, 3.4, sobe=4.4, vira=-20, ponta=.75, cima=1.6), M_(-120, 9, 4.2, 3.4, sobe=3.4, vira=-14, ponta=.75, cima=1), M_(160, 5, 4.2, .8, sobe=5.4, vira=20, ponta=.75, cima=2), M_(-60, 4.6, 3.8, .8, sobe=4.4, vira=-20, ponta=.75, cima=2)], polo=(1.5, -2.4), vol=.3, solta=1.2, nuca=11),
+    "miguel": dict(mechas=A_(95, 265, 6, 13.2, 9, var=1.8, abre=.5, ponta=.65) + f.camada(6, 9, 24, 4, 5.2, abre=.4) + [M_(-86, 13, 4.4, .5, ponta=.65), M_(86, 12.2, 4.4, .5, ponta=.65), M_(-58, 11.4, 4.4, vira=-8, ponta=.6), M_(-32, 9.6, 4.8, vira=-18, cima=.6, ponta=.65), M_(-4, 11, 4.8, vira=-22, cima=1, ponta=.65), M_(24, 9.4, 4.6, vira=-14, cima=.8, ponta=.65), M_(52, 11, 4.6, vira=14, ponta=.6)] + [M_(-172, 6.4, 4, 1.2, sobe=3.2, vira=24, ponta=.75, cima=1.6), M_(150, 6, 4, 1.4, sobe=2.6, vira=-20, ponta=.75, cima=1.6), M_(-70, 5, 3.8, .6, sobe=2.4, vira=-24, ponta=.75, cima=1.8)], polo=(1.5, -2), vol=-.5, solta=.9, nuca=11),
     # menina de cabelo comprido, franja reta e mechas na frente do ombro
-    "wren": dict(mechas=f.afinar(A_(95, 265, 9, 24, 12, var=1.4, abre=1, ponta=.4), 5, 2, 186) + [M_(-88, 20, 4.8, 1, cima=.5), M_(88, 19.4, 4.8, 1, cima=.5), M_(-70, 16.4, 3.4, .4, ponta=.25, cima=.8), M_(70, 16.2, 3.4, .4, ponta=.25, cima=.8)] + A_(-56, 56, 5, 10.8, 9, var=.7, ponta=.3), vol=.5),
+    "wren": dict(mechas=f.afinar(A_(95, 265, 7, 24, 12, var=2, larg=5.6, ponta=.5), 7, 2.6, 186) + f.camada(10, 13.5, 8, 3, 5.4) + [M_(-88, 19, 4.4, .4, cima=.5, ponta=.55), M_(88, 18, 4.4, .4, cima=.5, ponta=.55), M_(-70, 15.4, 3.2, .2, ponta=.5, cima=.8), M_(70, 15, 3.2, .2, ponta=.5, cima=.8)] + A_(-56, 56, 5, 10.4, 9, var=1, larg=4.8, ponta=.5), vol=-.2),
     # cortado em casa, com a tigela
-    "tomas": dict(mechas=A_(95, 265, 8, 12, 9, var=.7, ponta=.3) + f.camada(2, 7.4, -10, 4, 5.6) + [M_(-84, 13, 5, .4, ponta=.2), M_(84, 12.6, 5, .4, ponta=.2), M_(-58, 11.8, 4.8, ponta=.3), M_(-32, 10.6, 5, ponta=.4), M_(-6, 11.4, 5, vira=6, ponta=.4, cima=.4), M_(24, 10.2, 5, ponta=.4), M_(54, 11.6, 4.8, ponta=.3), M_(-172, 6, 3, 2.4, sobe=3.4, vira=24, ponta=.8, cima=2)], vol=.8, alto=.2, nuca=11),
+    "tomas": dict(mechas=A_(95, 265, 7, 12.6, 9, var=1.6, ponta=.6) + f.camada(2, 8.4, 18, 4, 5.4) + [M_(-84, 12.4, 4.4, ponta=.6), M_(84, 12, 4.4, ponta=.6), M_(-62, 10.8, 4.6, vira=10, ponta=.6), M_(-38, 9.4, 4.8, vira=18, cima=.4, ponta=.6), M_(-12, 10.8, 5, vira=22, cima=.9, ponta=.65), M_(16, 9.2, 4.8, vira=20, cima=.6, ponta=.6), M_(46, 10.6, 4.6, vira=12, ponta=.6), M_(-160, 5.4, 3.4, 1, sobe=2.6, vira=26, ponta=.8, cima=2)], polo=(-1.6, -1), vol=-.7, nuca=11),
     # tecelã: risca no meio, liso e colado, trança grossa do outro lado
     "hazel": dict(mechas=A_(95, 265, 8, 16, 2, var=.7) + [M_(-86, 15.4, 5, .6), M_(86, 15, 5, .6), M_(-12, 13, 5.6, vira=-62, cima=1.2), M_(12, 12.6, 5.6, vira=62, cima=1), M_(-48, 13, 5, vira=-26, cima=.5), M_(48, 13, 5, vira=26, cima=.4)], polo=(0, 2.5), brilho=(5, 8), risca=True, extra=tranca_no_ombro(-1, 14)),
     # cozinheira: coque desfeito na nuca, franja leve e fios soltos
     "rosa": dict(mechas=A_(95, 265, 8, 14.8, 11, var=.8) + [M_(-84, 14, 5, .6), M_(84, 14, 5, .6), M_(-72, 17, 2.6, 1.6, cima=.8, ponta=.7, onda=.6), M_(-36, 11.8, 5.2, vira=-26, cima=.7), M_(-10, 11, 5.4, vira=-30, cima=1), M_(18, 11.2, 5.4, vira=34, cima=1.2), M_(48, 12.4, 4.8, vira=24, cima=.7)], polo=(.8, .8), vol=.4, alto=.3, extra=coque_baixo),
     # pescador: molhado para trás, comprido na nuca, bico na testa
-    "otavio": dict(mechas=A_(95, 265, 7, 17.2, 13, var=2.2, abre=1.8, ponta=.65) + f.camada(5, 10.6, 8, 3, 6) + [M_(-84, 15.6, 4.8, 1.4, ponta=.6), M_(84, 15, 4.8, 1.4, ponta=.6), M_(-54, 8.6, 4.8, vira=-10), M_(-26, 7, 5, sobe=1), M_(0, 9, 4.6, cima=.6), M_(26, 7.2, 5, sobe=1), M_(56, 9, 4.8, vira=10)], alto=.1, brilho=(3, 6.4)),
+    "otavio": dict(mechas=A_(95, 265, 7, 17, 13, var=2.4, abre=.8, ponta=.7, larg=4.8) + f.camada(5, 11.4, 14, 4, 5.4) + [M_(-84, 15.2, 4.4, .8, ponta=.65), M_(84, 14.6, 4.4, .8, ponta=.65), M_(-54, 8.6, 4.8, vira=-10), M_(-26, 7, 5, sobe=1), M_(0, 8.6, 4.6, cima=.6), M_(26, 7.2, 5, sobe=1), M_(56, 9, 4.8, vira=10)], alto=.1, junta=.2, brilho=(3, 6.4)),
     # costureira: ondas largas até o ombro, risca de lado
-    "teresa": dict(mechas=A_(95, 265, 8, 21.5, 7, var=1.3, abre=1.8, onda=1.3, larg=5.8, ponta=.45) + [M_(-88, 21, 5.4, 2.4, onda=1.3, fase=.6, cima=.5), M_(88, 20, 5.2, 2.2, onda=1.3, fase=3, cima=.5), M_(-66, 16, 4, 1.2, onda=.8, fase=1.6, cima=.9), M_(66, 15.4, 4, 1.2, onda=.8, fase=4, cima=.9), M_(26, 12, 5.4, vira=36, cima=1), M_(2, 11.8, 5.6, vira=-48, cima=1.3), M_(-32, 12.4, 5.2, vira=-34, cima=1)], polo=(2.6, .6), vol=.5),
+    "teresa": dict(mechas=A_(95, 265, 7, 20.6, 7, var=1.8, abre=.7, onda=.9, larg=5.6, ponta=.55) + f.camada(9, 12.6, 14, 3, 5.6, onda=.7) + [M_(-88, 19.6, 5, 1.3, onda=1, fase=.6, cima=.5, ponta=.55), M_(88, 18.4, 4.8, 1.2, onda=1, fase=3, cima=.5, ponta=.55), M_(-66, 15.4, 3.8, .6, onda=.7, fase=1.6, cima=.9, ponta=.55), M_(66, 14.8, 3.8, .6, onda=.7, fase=4, cima=.9, ponta=.55), M_(26, 12, 5.4, vira=36, cima=1), M_(2, 11.8, 5.6, vira=-48, cima=1.3), M_(-32, 12.4, 5.2, vira=-34, cima=1)], polo=(2.6, .6), vol=.1),
     # moleira: crespo solto, preso por um lenço amarrado na frente
     "ysla": dict(crespo=dict(rx=9.4, ry=8.8, cy=5.2, cx=-.6, testa=8.2, semente=6, ate=14), extra=lenco_ysla),
     # guardiã: risca no meio, severa, rabo muito comprido

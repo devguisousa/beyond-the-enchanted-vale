@@ -42,7 +42,7 @@ def marcar(q, d, guia=None):
             if not p[3]:
                 continue
             r, g, b = p[:3]; k = seg.get((x, y)); parte = DE.get(k, "nada"); alto = y - topo
-            if p[:3] in fios and k not in ("bota", "couro", "calca"):       # os fios vão por cima de tudo
+            if p[:3] in fios and (k == "cabelo" or guia is None or guia.getpixel((x, y)) != p):       # os fios vão por cima de tudo. O que já estava no desenho com essa cor é roupa
                 parte = "cabelo"
             elif k == "ponta" and (d == 2 and x > meio and alto > 19 or d == 1 and x < meio + 3 and alto > 20 or d == 0 and x < meio + 1 and alto > 20):
                 parte = "bota"                                           # a bolsa e a alça têm a cor do cachecol
@@ -203,35 +203,27 @@ ACESSORIOS = [("Nenhum", None), ("Chapéu de palha", chapeu_palha), ("Boina", bo
 
 
 def coque(o, q, d, topo, x0, x1):
-    """Coque enrolado, meio torto, com duas pontas que escapam."""
-    x, y = int(((x0 + x1) / 2 + 1, (x0 + x1) / 2 - 3, x0 + 1, x0 + 4, (x0 + x1) / 2)[d]), topo + (-1, 0, 2, 2, 2)[d]; R = ("...0112...", ".10011233.", "1001122233", "1011223123", "1122311234", "2211122334", ".22222334.", "..33344...")
-    px = {(x - 5 + i, y - 6 + j): int(k) for j, l in enumerate(R) for i, k in enumerate(l) if k != "."}; f.fio(px, x + 4, y - 7, 3, 1, 1.5, tom=2); f.fio(px, x - 5, y - 1, 4, 1.2, -1.4, tom=2); return f.soltar(o, px)
+    """Coque baixo e frouxo, assentado na parte de trás da cabeça, com fios que escapam."""
+    x, y = int(((x0 + x1) / 2 + 1, (x0 + x1) / 2 - 4, x0 + 1, x0 + 4, (x0 + x1) / 2)[d]), topo + (0, 1, 3, 3, 3)[d]
+    R = (("..01122..", ".0011223.", "010112233", "101221223", "112112334", ".2233344.") if d < 3 else ("..01112..", ".0011223.", "001122233", "101221123", "112112234", "122223334", ".2333344."))
+    px = {(x - 4 + i, y - 4 + j): int(k) for j, l in enumerate(R) for i, k in enumerate(l) if k != "."}
+    f.fio(px, x + 4, y - 3, 3, 1, 1.2, tom=2); f.fio(px, x - 4, y, 4, 1.2, -1.2, tom=2)
+    return f.soltar(o, px, emenda=0 if d < 2 else 2)
+
+
+# cheio e solto: cada mecha faz uma curva larga, e as pontas acabam em alturas diferentes
+ONDAS = f.afinar(f.anel(98, 262, 7, 24, 21, larg=6, var=2.2, abre=1.3, onda=1.1, ponta=.5), 4, .8, 184) + [
+    f.mecha(-88, 22, 5.4, 2, onda=1.2, fase=.5, cima=.5, ponta=.55), f.mecha(88, 20.5, 5.2, 1.8, onda=1.2, fase=2.8, cima=.5, ponta=.55),
+    f.mecha(-72, 17.5, 3.8, 1.6, onda=1, fase=1.6, cima=.9, ponta=.6), f.mecha(74, 16.5, 3.6, 1.4, onda=1, fase=4, cima=.9, ponta=.6)]
 
 
 def ondulado(o, d, topo, x0, x1):
-    """Cabelo solto até os ombros, em mechas largas que fazem um S. Cada uma tem onda, comprimento e ponta próprios."""
-    meio = (x0 + x1 + 1) / 2; FIO = f.h.FIO; tras, frente = Image.new("RGBA", o.size, (0, 0, 0, 0)), Image.new("RGBA", o.size, (0, 0, 0, 0))
-
-    def mecha(t, x, y, comp, larg, onda, fase, tom, puxa=0.0):
-        px = {}
-        for j in range(comp):
-            u = j / (comp - 1); c = x + puxa * u + onda * 1.45 * math.sin(u * 7.4 + fase) * min(1, u * 2.2); w = larg * (.75 + u if u < .25 else 1 if u < .55 else 1 - ((u - .55) / .45) ** 1.6 * .8); a, z = int(math.floor(c - w / 2 + .5)), int(math.floor(c + w / 2 + .5)); dobra = math.cos(u * 7.4 + fase)
-            for i in range(a, max(a + 1, z)):
-                e = (i - a) / max(1, z - a - 1); px[i, y + j] = FIO[max(0, min(4, int(tom + (1.1 if e > .75 else -.6 if e < .3 else 0) + (.7 if dobra < -.35 else -.5 if dobra > .6 else 0) + u * .5)))]
-        f.colar(t, px)
-    # (camada, x a partir do meio, altura, comprimento, largura, onda, fase, tom, para onde a ponta vai)
-    M = {0: ((0, -7.5, 5, 21, 5, 1.8, .4, 2.0, -2.5), (0, 7.5, 6, 20, 5, 1.8, 2.6, 2.6, 2.5), (1, -7.6, 7, 14, 3.4, 1.5, 1.0, 1.2, -1.2), (1, 7.8, 8, 12, 3.2, 1.5, 3.6, 2.2, 1.4)),
-         1: ((0, -7, 5, 22, 6, 1.9, .2, 2.0, -3), (0, -2, 8, 17, 5, 1.6, 1.6, 2.5, -2), (1, -6.4, 7, 16, 4.2, 1.7, 1.1, 1.3, -2), (1, 7.4, 8, 9, 2.4, 1.2, 3.2, 2.3, .8)),
-         2: ((0, -7, 5, 22, 6, 1.9, .5, 2.2, -3.5), (1, -5.4, 6, 18, 5, 1.8, 1.3, 1.3, -2.4), (1, -1.6, 7, 14, 3.6, 1.6, 2.9, 1.7, -1.4)),
-         3: ((1, -6, 6, 20, 5, 1.8, .4, 1.2, -2), (1, 4.6, 7, 18, 4.6, 1.7, 2.4, 2.3, .4), (1, -1.4, 6, 21, 5.4, 1.7, 1.5, 1.6, -1)),
-         4: ((1, -6.4, 6, 19, 4.8, 1.8, .3, 1.2, -1.8), (1, 6.4, 7, 18, 4.8, 1.8, 2.7, 2.5, 1.8), (1, -2.4, 6, 21, 4.8, 1.6, 1.4, 1.4, -.4), (1, 2.4, 6, 20, 4.6, 1.6, 3.4, 2.0, .6))}[d]
-    for camada_, dx, dy, comp, larg, onda, fase, tom, puxa in M:
-        mecha(frente if camada_ else tras, meio + dx, topo + dy, comp, larg, onda, fase, tom, puxa)
-    for y in range(o.height):                                           # a mecha nasce do cabelo: sem linha entre os dois
-        for x in range(o.width):
-            if frente.getpixel((x, y)) == LINHA and y < topo + 13 and o.getpixel((x, y))[3] and sum(o.getpixel((x, y))[:3]) > 90 and d > 1 or frente.getpixel((x, y)) == LINHA and y < topo + 9 and o.getpixel((x, y))[3]:
-                frente.putpixel((x, y), (0, 0, 0, 0))
-    r = Image.new("RGBA", o.size, (0, 0, 0, 0)); r.alpha_composite(tras); r.alpha_composite(o); r.alpha_composite(frente); return r
+    """Cabelo solto até os ombros, em ondas largas. A franja continua a de sempre."""
+    ax = int((x0 + x1 + 1) / 2); tras, frente = f.tecer(d, ONDAS, vol=.3, nuca=0, junta=.06); dentro = lambda x, y: 0 <= x < Q and 0 <= y < Q
+    corte = {0: 6, 1: 6, 2: 5}.get(d, 4); livre = {0: (-6, 6), 1: (-4, 9), 2: (0, 9)}.get(d)
+    atras = {(x + ax, y + topo): n for (x, y), n in tras.items() if y >= corte and dentro(x + ax, y + topo)}
+    fora = {(x + ax, y + topo): n for (x, y), n in frente.items() if y >= corte + (abs(x) < 5) and not (livre and livre[0] <= x <= livre[1]) and dentro(x + ax, y + topo)}
+    return f.soltar(f.soltar(o, atras, True), fora, emenda=8)
 
 
 PENTEADOS = [("Natural", None), ("Ondulado", lambda o, q, d, s: ondulado(o, d, *s[1:])), ("Espetado", lambda o, q, d, s: f.espetado(o, *s[1:], d)), ("Coque", lambda o, q, d, s: coque(o, q, d, *s[1:])), ("Rabo de cavalo", lambda o, q, d, s: f.rabo(o, q, d, 0, 0, *s[1:], 17))]

@@ -47,7 +47,7 @@ def so_manchas_grandes(antes, depois, azuis, minimo=7):
                 depois.putpixel(p, antes.getpixel(p))
 
 
-def recolorir(q, topo):
+def recolorir(q, topo, d=None):
     """Casaco vinho e cachecol verde-azulado. O cachecol ruivo, junto do cabelo, pareceria barba."""
     antes, q, azuis = q, q.copy(), []
     px = q.load()
@@ -63,6 +63,15 @@ def recolorir(q, topo):
                 v = (r * 1.1 + g + b) / 3
                 px[x, y] = (int(v * .60), min(255, int(v * 1.16)), min(255, int(v * 1.12)), 255); azuis.append((x, y))
     so_manchas_grandes(antes, q, azuis)
+    if d is not None:                                      # sobras laranja na beira do cachecol, que pareciam cabelo na roupa
+        import figurino as f
+        seg, topo, x0, x1 = f.partes(antes, d); meio = (x0 + x1 + 1) / 2
+        for (x, y), k in seg.items():
+            r, g, b, a = q.getpixel((x, y)); alto = y - topo
+            bolsa = d == 2 and x > meio and alto > 19 or d == 1 and x < meio + 3 and alto > 20 or d == 0 and x < meio + 1 and alto > 20
+            boca = alto < 15 and seg.get((x, y + 1)) in ("pele", "rosto")
+            if k in ("gola", "ponta") and alto > 12 and not boca and not (k == "ponta" and bolsa) and r > g * 1.3:
+                v = (r * 1.1 + g + b) / 3; q.putpixel((x, y), (int(v * .60), min(255, int(v * 1.16)), min(255, int(v * 1.12)), 255))
     return q
 
 
@@ -115,7 +124,7 @@ def quadro(q, d, i, forca):
     """d: 0 sul, 1 sudeste, 2 leste, 3 nordeste, 4 norte. forca: quanto o cabelo balança."""
     import figurino as f
     topo, x0, x1 = achar_cabeca(q); guia = q; meio = (x0 + x1 + 1) / 2
-    q = pentear(recolorir(q, topo), q, d)
+    q = pentear(recolorir(q, topo, d), q, d)
     s = forca * math.sin(i / 8 * 4 * math.pi - .8)
     vento = -forca * 1.8 if d in (1, 2, 3) else 0          # ao andar de lado, vai para trás
     tras, frente = f.tecer(d, penteado_natural()[1], s, vento, vol=.5, nuca=0)

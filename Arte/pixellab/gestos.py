@@ -110,6 +110,9 @@ class Corpo:
                 fora.add((x, y))
         if not self.tem_partes:
             fora = {(x, y) for y in range(self.topo + 20, self.topo + 36) for x in range(Q) if (x - self.meio) * lado > 9 and o.getpixel((x, y))[3]}
+            def pele(x, y):
+                r, g, b, a = o.getpixel((x, y)); return a and r > 140 and r > g * 1.22 and r - b > 34 and b > 60
+            fora |= {(x, y) for y in range(self.topo + 24, self.topo + 40) for x in range(Q) if (x - self.meio) * lado > 6 and pele(x, y)}      # a mão, que passava do corte
         for p in fora:
             o.putpixel(p, (0, 0, 0, 0))
         for _ in range(4):                                             # rebarbas finas ao lado do corpo
@@ -362,7 +365,7 @@ def assustar(b, i):
     if b.tem_partes and i < 6:
         b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, -1, (-12, 22), (-8, 16)); b.braco(o, 1, (12, 22), (8, 16))
     elif i < 6:
-        b.braco(o, 1, (11, 24), (3, 19)); b.braco(o, -1, (-11, 24), (-3, 19))
+        b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, 1, (11, 24), (3, 19)); b.braco(o, -1, (-11, 24), (-3, 19))
     return pular(o, L((2, 5, 6, 4, 1, 0, 0, 0), i))
 
 
