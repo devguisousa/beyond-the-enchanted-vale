@@ -11,6 +11,7 @@ namespace EnchantedVale.Combat
         const float PullSpeed = 3.4f;
 
         HeroCombat caster;
+        EffectLibrary library;
         float radius, pullUntil;
         bool special;
         DamageKind kind;
@@ -24,6 +25,7 @@ namespace EnchantedVale.Combat
             var spell = new GameObject("Area Spell").AddComponent<AreaSpell>();
             spell.transform.position = point;
             spell.caster = caster;
+            spell.library = library;
             spell.radius = radius;
             spell.kind = kind;
             spell.special = special;
@@ -41,6 +43,7 @@ namespace EnchantedVale.Combat
                 if (pullUntil <= 0f) SoundPlayer.PlayAt(HeroMagic.ImpactSound(kind), transform.position);
                 caster.HitAround(transform.position, radius, damage, kind, fills: !special);
                 CameraShake.Kick(damage > 40f ? 7f : 3f);
+                if (time == blows[0].time) GroundScar.Leave(library, kind, transform.position, radius);
             }
             Destroy(gameObject);
         }

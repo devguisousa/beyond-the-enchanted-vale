@@ -117,6 +117,7 @@ namespace EnchantedVale.Combat
             if (weapon.Style == WeaponStyle.Hammer)
             {
                 Effect.Play(effects, effects.tremor, here + direction * 1.3f + Vector2.up * 0.5f, -20);
+                GroundScar.Leave(effects, weapon.Element, here + direction * 1.3f, 1f);
                 CameraShake.Kick(3f);
                 SoundPlayer.Play(Sfx.Slam, 0.6f);
             }

@@ -114,7 +114,7 @@ namespace EnchantedVale.Combat
                 if (struck.Count > shot.Pierce) Destroy(gameObject);
                 return;
             }
-            if (enemy != null || Time.time > end || HitsWall()) Burst();
+            if (enemy != null || Time.time > end || HitsWall()) Burst(enemy != null);
         }
 
         bool HitsWall()
@@ -131,8 +131,10 @@ namespace EnchantedVale.Combat
             return null;
         }
 
-        void Burst()
+        /// <param name="onEnemy">Quem recebe o feitiço em cheio não deixa marca no chão.</param>
+        void Burst(bool onEnemy)
         {
+            if (!onEnemy && shot.Kind != DamageKind.Physical) GroundScar.Leave(library, shot.Kind, ground, shot.Splash);
             if (shot.Impact != null) Effect.Play(library, shot.Impact, body.transform.position, 22);
             if (shot.Splash > 0f)
             {

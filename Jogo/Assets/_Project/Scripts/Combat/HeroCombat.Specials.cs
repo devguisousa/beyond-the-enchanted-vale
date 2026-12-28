@@ -76,6 +76,7 @@ namespace EnchantedVale.Combat
             for (int i = 7; i < 11; i++) yield return Pose(i, i == 9 ? 0.14f : 0.07f);
             Effect.Play(effects, effects.fall, feet, 19);
             HitAround(feet, SwordRadius, Edge * 3.4f, DamageKind.Fire, fills: false);
+            GroundScar.Leave(effects, DamageKind.Fire, feet, SwordRadius);
             CameraShake.Kick(10f);
             SoundPlayer.Play(Sfx.ImpactFire);
             SoundPlayer.Play(Sfx.Slam);
@@ -164,6 +165,7 @@ namespace EnchantedVale.Combat
             view.Override(MoveFrame(weapon, 1, 6));
             Vector2 center = (Vector2)transform.position + aim * 0.8f;
             PlayFromChest(effects.smash);
+            GroundScar.Leave(effects, weapon.Element, center, SwordRadius);
             for (int wave = 0; wave < 3; wave++)
             {
                 int cracks = wave * 4 + 1;

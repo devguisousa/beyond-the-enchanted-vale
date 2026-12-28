@@ -26,6 +26,10 @@ namespace EnchantedVale.Combat
         public EffectClip hit;
     }
 
+    /// <summary>As marcas que um tipo de dano deixa no chão.</summary>
+    [Serializable]
+    public sealed class ScarClips { public EffectClip large, small; }
+
     /// <summary>Todos os efeitos de golpe e magia, feitos na oficina de efeitos do PixelLab.</summary>
     [CreateAssetMenu(menuName = "Enchanted Vale/Effect Library")]
     public sealed class EffectLibrary : ScriptableObject
@@ -75,6 +79,8 @@ namespace EnchantedVale.Combat
         public EffectClip hit;
         public EffectClip claw;
         public EffectClip tremor;
+        [Header("Marcas no chão, na ordem de DamageKind")]
+        public ScarClips[] scars;
         [Header("Avisos sobre a criatura, na ordem de DamageKind")]
         public Sprite[] weakMarks;
         public Sprite[] resistMarks;

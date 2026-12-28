@@ -181,6 +181,7 @@ namespace EnchantedVale.Combat
         {
             Vector2 way = view.Facing.Direction;
             Effect.Play(effects, effects.breath, (Vector2)transform.position + Vector2.up * 0.75f, 20, view.Facing.Mirrored, (int)view.Facing.View, 5);
+            GroundScar.Leave(effects, DamageKind.Fire, (Vector2)transform.position + way * 1.6f, 1f);
             StartCoroutine(Burn(way, combat.Edge * 0.62f * power));
         }
 
@@ -327,6 +328,7 @@ namespace EnchantedVale.Combat
             SoundPlayer.PlayAt(Sfx.ImpactWater, place);
             CameraShake.Kick(7f);
             combat.HitAround(place, LeviathanRadius, damage, DamageKind.Water, fills: false);
+            GroundScar.Leave(effects, DamageKind.Water, place, LeviathanRadius);
         }
 
         void Begin(Vector2 point)

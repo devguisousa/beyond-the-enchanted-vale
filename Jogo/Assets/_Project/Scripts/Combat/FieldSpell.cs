@@ -51,6 +51,7 @@ namespace EnchantedVale.Combat
             {
                 if (body != null) body.Stop();
                 Effect.Play(library, field.Fade, transform.position, Order);
+                GroundScar.Leave(library, field.Kind, transform.position, field.Radius);
                 Destroy(gameObject);
                 return;
             }

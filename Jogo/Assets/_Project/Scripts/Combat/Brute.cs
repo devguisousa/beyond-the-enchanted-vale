@@ -1,3 +1,4 @@
+using EnchantedVale.Items;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -106,6 +107,7 @@ namespace EnchantedVale.Combat
             if (shakesGround)
             {
                 Effect.Play(effects, effects.tremor, point + Vector2.down * 0.1f + Vector2.up * 0.6f, -20);
+                GroundScar.Leave(effects, DamageKind.Physical, point, 1.7f);
                 CameraShake.Kick(5f);
             }
             else Effect.Play(effects, effects.claw, (Vector2)transform.position + Vector2.up * 1.1f, 20, aim.x < 0f);
