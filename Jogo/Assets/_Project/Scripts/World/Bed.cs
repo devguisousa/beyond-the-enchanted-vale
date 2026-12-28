@@ -43,7 +43,26 @@ namespace EnchantedVale.World
             }
             var quests = FindFirstObjectByType<QuestLog>();
             if (quests != null && quests.TrySleep()) return;
+            if (quests != null && quests.HourToWait() is { } hour)
+            {
+                director.Choose(new[] { ($"Descansar até as {hour:0} horas.", "espera"), ("Dormir até amanhã.", "dorme"), ("Levantar.", "nada") }, id =>
+                {
+                    if (id == "dorme") Sleep(player);
+                    if (id == "espera") Rest(player, hour);
+                });
+                return;
+            }
             Sleep(player);
+        }
+
+        void Rest(PlayerController player, float hour)
+        {
+            player.Lock();
+            fader.FadeThrough(() =>
+            {
+                time.Clock.SetHour(hour);
+                return $"{hour:00}:00";
+            }, player.Unlock);
         }
 
         void Sleep(PlayerController player)

@@ -19,6 +19,13 @@ namespace EnchantedVale.Story
     public sealed class Quest
     {
         public string Id, Title, Ending;
+        /// <summary>Secundária: nunca segura a história, e quem pede aceita esperar.</summary>
+        public bool IsSide;
+        /// <summary>Quem pede e onde encontrar, para o diário lembrar de quem ficou para depois.</summary>
+        public string Asker = string.Empty;
+        /// <summary>O jogador disse "agora não".</summary>
+        public string PostponedMark => "Adiada:" + Id;
+        public bool Uses(string mark) => Starts.Contains(mark) || Steps.Any(s => s.Marks.Contains(mark));
         public string[] Starts = Array.Empty<string>();
         public readonly List<QuestStep> Steps = new();
 
@@ -85,6 +92,11 @@ namespace EnchantedVale.Story
                 else if (inMeetings) book.Meetings.Add(ReadMeeting(line, number));
                 else if (quest == null) throw Wrong(number, "falta o [nome da missão] antes");
                 else if (line.StartsWith("comeca ")) quest.Starts = List(line[7..]);
+                else if (line == "lado" || line.StartsWith("lado "))
+                {
+                    quest.IsSide = true;
+                    quest.Asker = line[4..].Trim();
+                }
                 else if (line.StartsWith("fim ")) quest.Ending = line[4..].Trim();
                 else if (line[0] == '-')
                 {
@@ -147,6 +159,9 @@ namespace EnchantedVale.Story
         static FormatException Wrong(int line, string why) => new($"Missoes.txt, linha {line}: {why}");
 
         static readonly Regex ItemToken = new(@"\{item:(\w+)/(\d+)\}"), IfToken = new(@"\{se ([^;{}]+);([^;{}]*);([^{}]*)\}");
+
+        /// <summary>O texto do diário, com o que depende de uma escolha.</summary>
+        public static string FillNote(string note, Func<string, bool> has) => IfToken.Replace(note, m => has(m.Groups[1].Value.Trim()) ? m.Groups[2].Value : m.Groups[3].Value);
 
         /// <summary>O objetivo com os números de agora.</summary>
         public static string Fill(QuestStep step, Func<string, bool> has, Func<string, int> countOf) =>

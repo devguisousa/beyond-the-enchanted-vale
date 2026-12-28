@@ -17,6 +17,12 @@ namespace EnchantedVale.Saving
         {
             if (flags.Add(id)) Changed?.Invoke();
         }
+        /// <summary>Desfaz uma marca: quem deixou um pedido para depois pode ouvi-lo de novo.</summary>
+        public void Remove(string id)
+        {
+            if (flags.Remove(id)) Changed?.Invoke();
+        }
+
         public string[] ToArray() => flags.OrderBy(f => f, StringComparer.Ordinal).ToArray();
 
         public void Load(IEnumerable<string> ids)

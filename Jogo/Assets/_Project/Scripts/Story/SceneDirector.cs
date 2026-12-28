@@ -23,7 +23,7 @@ namespace EnchantedVale.Story
     [RequireComponent(typeof(UIDocument))]
     public sealed class SceneDirector : MonoBehaviour
     {
-        const string ChoicePrefix = "Escolha:", HeroActor = "heroi";
+        const string ChoicePrefix = "Escolha:", HeroActor = "heroi", Accepted = "aceita";
         const float LettersPerSecond = 38f, SyllableGap = 0.105f, BubbleGap = 8f, ScreenEdge = 8f, StepIn = 0.5f, FarFromHome = 15f, AnotherMap = 45f;
         const float TitleSeconds = 3.6f;
         const int ReferenceWidth = 640, ReferenceHeight = 360;
@@ -182,6 +182,14 @@ namespace EnchantedVale.Story
                 {
                     yield return Ask(step);
                     i = scenes.MarkOf(scene, answer);
+                }
+                else if (step.Kind == StepKind.Offer)
+                {
+                    yield return Ask(new SceneStep { Options = new() { ("Pode deixar.", Accepted), ("Agora não. Depois eu volto.", step.Target) } });
+                    if (answer == Accepted) continue;
+                    player.Story.Add("Adiada:" + step.Text);
+                    player.Story.Remove(QuestBook.ScenePrefix + scene);
+                    i = scenes.MarkOf(scene, step.Target);
                 }
                 else if (step.AtOnce) StartCoroutine(Perform(step));
                 else yield return Perform(step);

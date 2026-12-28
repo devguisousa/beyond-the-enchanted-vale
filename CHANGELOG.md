@@ -1,6 +1,7 @@
 # Mudanças
 
 ## 2026-12-28
+- Regras das missões: quem tem missão mostra um sinal, dourado para a história e azul para as secundárias. Secundária pode ser aceita ou deixada para depois, não some e não segura a história. O diário sempre diz o que fazer agora, e guarda quem ficou esperando. Os bancos da praça e a cama deixam o tempo passar até a hora marcada.
 - O dia passa mais depressa: 12 minutos em vez de 16.
 - Corrigido: morador que estava andando saía deslizando no meio da cena, da conversa ou da escolha de gesto.
 - A Lina passa o dia no vilarejo e volta para casa no fim da tarde.

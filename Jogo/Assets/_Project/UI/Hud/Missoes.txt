@@ -3,6 +3,7 @@
 #
 # [chave] Título
 # comeca marca, marca               a missão entra no diário quando tudo isso já aconteceu
+# lado Fulano, na praça             secundária: não segura a história. O texto diz de quem é, para quem deixar para depois
 # - objetivo | marca, marca         um passo. Acaba quando todas as marcas existem. Fora de ordem também vale
 #   texto                           o que o protagonista escreve no diário quando chega a esse passo
 #
@@ -48,6 +49,7 @@ fim A Cecília pagou, e ainda deu sementes. Ela disse para eu olhar o telhado.
 
 [terra] Terra boa
 comeca primeira_manha
+lado
 - Achar com que regar a horta | Cena:barril
   Tem uma horta do lado da casa. A terra ainda é boa. Trouxe sementes, mas não tenho com que regar. Vi um barril do lado da casa.
 - Plantar alguma coisa | Plantou
@@ -123,7 +125,7 @@ fim O vilarejo inteiro sabe que ela existe. Queria entender por que ninguém diz
 
 [festa] Festa da Colheita
 comeca Cena:festa_convite
-- Ir à praça do vilarejo a partir das quatro da tarde | Cena:festa
+- Ir à praça do vilarejo a partir das quatro da tarde. Dá para esperar em um banco | Cena:festa
   O Miguel veio convidar, correndo. Noventa e dois. A festa vai até as oito, que é o mais tarde que tem.
 - Aproveitar a festa ({feitos}/3): a corda do Miguel, a torta da Maelis e a conversa do Sebastião | Cena:festa_corda, Cena:festa_torta, Cena:festa_sebastiao
   Tem bandeirinha, fogueira e torta de três sabores. Acho que nunca vi a Lina tão feliz.
@@ -139,6 +141,7 @@ fim Ela perguntou o nome da menina. A menina disse que tiraram. A Lina já volto
 
 [colcha] Colcha para o frio
 comeca Cena:colcha_pedido
+lado É da Dalva. De manhã e à tarde, ela fica na praça.
 - Pedir um retalho em cinco casas ({feitos}/5): Hazel, Teresa, Maelis, Bento e Eleanor | Cena:retalho_hazel, Cena:retalho_teresa, Cena:retalho_maelis, Cena:retalho_bento, Cena:retalho_eleanor
   A Dalva quer fazer uma colcha para a gente. Falta pano. Ela disse para pedir a história junto.
 - Levar os retalhos à Dalva, na praça | Cena:colcha_costura
@@ -151,6 +154,7 @@ fim A colcha está na cama da Lina. No canto tem um pedaço em branco. A Dalva s
 
 [recado] Pai e filho
 comeca Cena:recado_pedido
+lado É do Rowan. De manhã, na beira do lago. À tarde, perto da praça.
 - Levar o recado do Rowan ao Garrick, na ferraria | Cena:recado_ida
   O Rowan não vai jantar, e não quer dizer isso ao pai. Também me disse o motivo, e pediu para eu não contar.
 - Voltar e falar com o Rowan | Cena:recado_volta
@@ -161,6 +165,7 @@ fim Os dois discutiram se a peça estava torta. Estava. Foi a conversa mais comp
 
 [caixa] Encomenda perdida
 comeca Cena:caixa_pedido
+lado É da Cecília. Ela fica na banca da praça o dia todo.
 - Procurar a caixa da Cecília na estrada do vale | Cena:caixa_achada
   Caiu da carroça, no caminho entre a casa e o portão. Ela disse que é sal, rápido demais.
 - Devolver a caixa à Cecília | Cena:caixa_fim
@@ -169,6 +174,7 @@ fim Todo ano ela encomenda uma boneca, e todo ano a boneca não chega. Ela não 
 
 [esconde] Pega-pega
 comeca Cena:esconde_pedido
+lado É do Miguel. De manhã, na frente da clínica. À tarde, na praça.
 - Achar as crianças em volta da praça ({feitos}/4) | Cena:esconde_clara, Cena:esconde_miguel, Cena:esconde_tomas, Cena:esconde_wren
   Vale a praça e em volta dela. Menos lá. Perguntei onde era lá, e mudaram de assunto. Ninguém consegue ficar quieto: de perto, dá para ouvir.
 fim Achei os quatro. O Miguel diz que não valeu. A mãe chamou com o sol ainda alto, e ninguém pediu mais cinco minutos.
@@ -196,28 +202,28 @@ fim A porta tem duas trancas. {se Escolha:voltas=duas;Dei as duas voltas.;Dei um
 @fala CeciliaFirstMeeting > pao_fim | Cena:pao_bento, Cena:pao_maelis, Cena:pao_marina
 @fala FatherBarrel > barril | primeira_manha
 @amanhece dia_do_telhado | Cena:pao_fim
-@perto House_Outside_Arrival 3.5 6-18 > goteira | dia_do_telhado
+@perto House_Outside_Arrival 3.5 6-20 > goteira | dia_do_telhado
 @fala ThorneFirstMeeting > telhado_pago | Cena:goteira | wood 6, stone 6
 @amanhece telhado_pronto | Cena:telhado_pago
-@perto House_Outside_Arrival 3.5 6-18 > chave | telhado_pronto
+@perto House_Outside_Arrival 3.5 6-20 > chave | telhado_pronto
 @fala FatherChest > bau | Cena:chave
 @sempre FatherChest > bau_vazio | Cena:bau
 @amanhece dia_da_roda | Cena:bau
-@perto House_Outside_Arrival 3.5 6-17 > roda | dia_da_roda
+@perto House_Outside_Arrival 3.5 6-20 > roda | dia_da_roda
 @fala GarrickFirstMeeting > roda_garrick | Cena:roda
-@perto a:36,15.5 2.6 6-17 > ponte | Cena:roda_garrick
+@perto a:36,15.5 2.6 6-19 > ponte | Cena:roda_garrick
 @perto g:544,660 2.6 0-24 > gruta_dentro | Cena:roda_garrick
 @perto g:540,470 3 0-24 > cantiga | Cena:gruta_dentro
 @fala ToyHorse > brinquedo | Cena:gruta_dentro
 @fala GarrickFirstMeeting > roda_pronta | Cena:brinquedo | copper_ore 4
 @amanhece dia_do_nome | Cena:roda_pronta
-@perto c:80,180 5 5-12 > nome_comeco | dia_do_nome
+@perto c:80,180 5 5-21 > nome_comeco | dia_do_nome
 @fala DalvaFirstMeeting > nome_dalva | Cena:nome_comeco
 @fala SebastiaoFirstMeeting > nome_sebastiao | Cena:nome_comeco
 @fala AmbroseFirstMeeting > nome_ambrose | Cena:nome_comeco
 @fala LinaFirstMeeting > nome_fim | Acredita
 @amanhece dia_da_febre | Cena:nome_fim
-@perto House_Outside_Arrival 3.5 6-18 > febre | dia_da_febre
+@perto House_Outside_Arrival 3.5 6-20 > febre | dia_da_febre
 @fala DoorClinic > clinica | Cena:febre
 @fala EdithFirstMeeting > dizem_edith | Cena:clinica
 @fala ThorneFirstMeeting > dizem_thorne | Cena:clinica
@@ -243,7 +249,7 @@ fim A porta tem duas trancas. {se Escolha:voltas=duas;Dei as duas voltas.;Dei um
 @perto v:47,9.5 4 0-6 > estrada_noite | Cena:cama_vazia, !Cena:praca_noite
 @perto a:42,46 4 0-6 > praca_noite | Cena:cama_vazia, !Cena:balanco_lina
 @perto a:35,43.2 3 0-6 > balanco_lina | Cena:cama_vazia
-@perto a:39.6,41.2 2.6 8-17 > colcha_pedido | Cena:telhado_pago, !Cena:festa_convite
+@fala DalvaFirstMeeting > colcha_pedido | Cena:telhado_pago
 @fala HazelFirstMeeting > retalho_hazel | Cena:colcha_pedido
 @fala TeresaFirstMeeting > retalho_teresa | Cena:colcha_pedido
 @fala MaelisFirstMeeting > retalho_maelis | Cena:colcha_pedido
@@ -252,22 +258,22 @@ fim A porta tem duas trancas. {se Escolha:voltas=duas;Dei as duas voltas.;Dei um
 @fala DalvaFirstMeeting > colcha_costura | Cena:retalho_hazel, Cena:retalho_teresa, Cena:retalho_maelis, Cena:retalho_bento, Cena:retalho_eleanor
 @amanhece colcha_pronta | Cena:colcha_costura
 @fala DalvaFirstMeeting > colcha_fim | colcha_pronta
-@fala RowanFirstMeeting > recado_pedido | Cena:roda_pronta, !Cena:festa_convite
+@fala RowanFirstMeeting > recado_pedido | Cena:roda_pronta
 @fala GarrickFirstMeeting > recado_ida | Cena:recado_pedido
 @fala RowanFirstMeeting > recado_volta | Cena:recado_ida
 @amanhece dia_do_recado | Cena:recado_volta
-@perto a:57,37 3.6 8-12 > recado_fim | dia_do_recado
-@fala CeciliaFirstMeeting > caixa_pedido | Cena:pao_fim, Cena:roda, !Cena:festa_convite
+@perto a:57,37 3.6 7-18 > recado_fim | dia_do_recado
+@fala CeciliaFirstMeeting > caixa_pedido | Cena:pao_fim, Cena:roda
 @fala LostParcel > caixa_achada | Cena:caixa_pedido
 @fala CeciliaFirstMeeting > caixa_fim | Cena:caixa_achada
-@perto a:43.6,40.9 3.4 14.5-16.5 > esconde_pedido | Cena:pao_fim, !Cena:febre
+@fala MiguelFirstMeeting > esconde_pedido | Cena:pao_fim
 @perto a:51.2,39.5 1.6 0-24 > esconde_clara | Cena:esconde_pedido
 @perto a:37,33.75 1.2 0-24 > esconde_miguel | Cena:esconde_pedido
 @perto a:53.1,31.2 1.7 0-24 > esconde_wren | Cena:esconde_pedido
 @perto a:48.6,43 1.5 0-24 > esconde_tomas | Cena:esconde_pedido
 @fala RowanFirstMeeting > esconde_rowan | Cena:esconde_pedido, !Cena:esconde_fim
 @quando Cena:esconde_clara > esconde_fim | Cena:esconde_miguel, Cena:esconde_tomas, Cena:esconde_wren
-@perto House_Outside_Arrival 3.5 6-19 > cap2_manha | Capitulo:2
+@perto House_Outside_Arrival 3.5 6-20 > cap2_manha | Capitulo:2
 @fala GarrickFirstMeeting > cap2_garrick | Cena:cap2_manha
 @perto a:34.4,43.6 3 0-24 > cap2_rowan | Cena:cap2_garrick
 @fala RowanFirstMeeting > cap2_rowan | Cena:cap2_garrick

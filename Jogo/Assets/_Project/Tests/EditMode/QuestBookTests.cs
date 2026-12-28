@@ -65,6 +65,17 @@ namespace EnchantedVale.Tests
             Assert.IsFalse(meeting.Allows(new HashSet<string> { "dia", "Colheu" }.Contains));
         }
 
+        [Test]
+        public void SecundariaNaoSeguraAHistoria()
+        {
+            var quests = QuestBook.Parse("[a] Uma\ncomeca x\n- P | p\n  N\nfim F\n[b] Outra\ncomeca y\nlado É da Dalva.\n- P | q\n  {se q;Fui;Não fui}\nfim F").Quests;
+            Assert.IsFalse(quests[0].IsSide);
+            Assert.IsTrue(quests[1].IsSide);
+            Assert.AreEqual("É da Dalva.", quests[1].Asker);
+            Assert.IsTrue(quests[1].Uses("y") && quests[1].Uses("q") && !quests[1].Uses("p"));
+            Assert.AreEqual("Não fui", QuestBook.FillNote(quests[1].Steps[0].Note, _ => false));
+        }
+
         [TestCase("- solto | a")]
         [TestCase("[a] Uma\ncomeca x\n- sem marcas")]
         [TestCase("[a] Uma\ncomeca x\n- p | a\n  nota")]

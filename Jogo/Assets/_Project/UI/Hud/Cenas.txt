@@ -13,6 +13,7 @@
 # @leva Objeto lugar:x,y            muda uma coisa de lugar, e ela fica lá
 # @escuro  @claro  @hora 16.5
 # @da item 3  @tira item 3  @moedas 20   põe ou tira da mochila. O que não couber chega quando houver espaço
+# @aceita missao                   o jogador aceita ou deixa para depois. Quem deixa vai para :depois, e pode voltar e falar de novo
 # @lembra Marca                     guarda uma marca da história, que Missoes.txt pode usar
 # @pergunta chave                   seguida das opções: > texto | destino. A resposta fica guardada
 # @se Marca destino                 vai para o destino se a marca existir
@@ -1635,6 +1636,8 @@ lina: Ela pediu a mesma coisa.
 [colcha_pedido]
 @segue heroi
 @vira dalva heroi
+@vira heroi dalva
+@se Adiada:colcha volta
 dalva: {nome}! Vem cá, meu bem. Abre os braços.
 @vira heroi dalva
 heroi: Assim?
@@ -1649,8 +1652,18 @@ dalva: Costurar eu costuro. O que eu não tenho é pano. Mas cada casa daqui tem
 heroi: Só pano?
 dalva: Pede a história junto. Pano sem história não esquenta.
 @baloes
+@vai pergunta
+:volta
+dalva: Veio pelos retalhos, meu bem? O frio não desistiu.
+:pergunta
+@aceita colcha
 @emocao dalva nota
-@espera 0.6
+dalva: Então vai. E não aceita pano com furo.
+@vai fim
+:depois
+dalva: Sem pressa. Pano velho sabe esperar.
+:fim
+@espera 0.4
 
 [retalho_hazel]
 @segue heroi
@@ -1779,6 +1792,7 @@ dalva: Põe na cama da pequena primeiro. Ela sente mais frio.
 @segue heroi
 @vira rowan heroi
 @vira heroi rowan
+@se Adiada:recado volta
 rowan: Ei. Você vai passar na ferraria?
 heroi: Posso passar. Por quê?
 rowan: Fala pro meu pai que eu não vou jantar.
@@ -1792,7 +1806,17 @@ heroi: E por que você não vai jantar?
 rowan: Ele quer que eu fique com a ferraria. Eu não vou fazer tranca a vida inteira.
 @vira rowan heroi
 rowan: Essa parte você não fala.
-@espera 0.6
+@vai pergunta
+:volta
+rowan: E aí? Vai passar na ferraria hoje?
+:pergunta
+@aceita recado
+rowan: Valeu. Fala rápido e sai de perto.
+@vai fim
+:depois
+rowan: Tá. Eu também ia dizer não.
+:fim
+@espera 0.4
 
 [recado_ida]
 @segue heroi
@@ -1874,9 +1898,11 @@ heroi: Porque eu perguntei.
 
 [recado_fim]
 @segue heroi
+@escuro
 @poe garrick a:58.1,35.4 oeste
 @poe rowan a:56.4,35.6 leste
 @vira heroi garrick
+@claro
 @som Forge
 @espera 0.8
 rowan: Tá torto.
@@ -1911,6 +1937,7 @@ garrick: Leva essa barra. Sobrou.
 @segue heroi
 @vira cecilia heroi
 @vira heroi cecilia
+@se Adiada:caixa volta
 @conversa
 cecilia: {nome}! Você que anda por aí. Não viu uma caixa, não?
 heroi: Que caixa?
@@ -1920,7 +1947,17 @@ heroi: Por quê? O que tem dentro?
 cecilia: Nada! Sal!
 @baloes
 @emocao heroi reticencias
-@espera 0.6
+@vai pergunta
+:volta
+cecilia: E a minha caixa? Arrumou um tempinho?
+:pergunta
+@aceita caixa
+cecilia: Você é um amor! No caminho entre a sua casa e o portão!
+@vai fim
+:depois
+cecilia: Tudo bem. Ela não vai sair andando. ...Espero.
+:fim
+@espera 0.4
 
 [caixa_achada]
 @segue heroi
@@ -1968,18 +2005,32 @@ cecilia: Olha esse sal! Que sal bonito! Toma aqui pelo trabalho, vai.
 
 [esconde_pedido]
 @segue heroi
-@poe miguel a:43.2,41.2 oeste
-@poe clara a:44.2,41 oeste
 @vira miguel heroi
-@vira clara heroi
 @vira heroi miguel
+@se Adiada:esconde volta
 miguel: {nome}! Você sabe contar até trinta?
 heroi: Acho que chego.
-clara: Ele quer brincar de esconder. Mas a gente é dois. Um conta e só sobra um pra achar.
-miguel: E ela sempre me acha!
-clara: Você fica contando pulo.
+miguel: Então dá! É esconde-esconde! Eu, a Clara e quem mais aparecer!
+heroi: Agora?
+@vai pergunta
+:volta
+miguel: AGORA dá pra brincar?
+:pergunta
+@aceita esconde
+miguel: EBA! Na praça! Quem chegar por último conta!
+@escuro
+@passa 0.3
+@poe heroi a:43.4,42.4 norte
+@poe miguel a:42.8,41.2 sul
+@poe clara a:44,41 sul
 @poe wren a:45.2,33.8 sul
 @poe tomas a:52.6,40.2 oeste
+@claro
+@vira miguel heroi
+@vira clara heroi
+clara: A gente é dois. Um conta e só sobra um pra achar.
+miguel: E ela sempre me acha!
+clara: Você fica contando pulo.
 @&anda wren a:44.6,38.4 2.6
 @anda tomas a:45.9,41.4 2.6
 @anda wren a:43.5,39.9 2.4
@@ -2021,6 +2072,11 @@ clara: Shhh!
 @poe heroi a:43.4,42 sul
 heroi: ...vinte e nove, trinta. Lá vou eu!
 @claro
+@vai fim
+:depois
+miguel: Tá. Mas eu vou perguntar de novo. E de novo.
+:fim
+@espera 0.2
 
 [esconde_clara]
 @segue heroi
@@ -2120,7 +2176,7 @@ rowan: Tenta do outro lado.
 [esconde_fim]
 @segue heroi
 @escuro
-@hora 17.05
+@passa 1.2
 @poe heroi a:43.4,43 norte
 @poe miguel a:42.3,41.8 sul
 @poe clara a:43.2,41.5 sul
@@ -2142,8 +2198,10 @@ miguel: Mas ainda tá sol!
 marina: É. Ainda tá.
 @espera 1
 @vira clara heroi
+@se Cena:festa depois_da_festa
 clara: Amanhã traz a Lina? Aí dá cinco.
 heroi: Ela vai querer contar.
+:depois_da_festa
 @vira tomas heroi
 tomas: Toma. É da Pipoca. Ela divide.
 @da carrot 2

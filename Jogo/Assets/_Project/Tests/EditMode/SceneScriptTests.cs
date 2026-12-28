@@ -32,6 +32,7 @@ namespace EnchantedVale.Tests
         [TestCase("[a]\n@pergunta x\n> Só uma | a\n:a")]
         [TestCase("[a]\n> solta | a")]
         [TestCase("[a]\n@jogo dama Marca")]
+        [TestCase("[a]\n@aceita colcha")]
         public void ErroDizALinha(string text) => StringAssert.Contains("linha", Assert.Throws<FormatException>(() => SceneScript.Parse(text)).Message);
 
         [Test]

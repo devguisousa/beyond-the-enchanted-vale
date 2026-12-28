@@ -360,6 +360,7 @@ Label { margin: 0; padding: 0; }
 #diary-notes { position: absolute; left: 14px; top: 34px; width: 432px; height: 188px; background-image: url("../../Art/UI/Frames/caderno.png"); }
 #diary { position: absolute; left: 16px; top: 10px; right: 14px; bottom: 10px; }
 .quest { margin-bottom: 9px; padding-bottom: 6px; border-bottom-width: 1px; border-bottom-color: rgba(120, 82, 60, 0.35); }
+.quest-group { font-size: 13px; color: rgb(122, 90, 68); margin: 2px 0 4px 0; -unity-text-align: middle-center; border-bottom-width: 1px; border-bottom-color: rgba(120, 82, 60, 0.55); }
 .quest-title { font-size: 17px; color: rgb(150, 72, 46); }
 .quest-goal { font-size: 14px; white-space: normal; color: rgb(74, 42, 38); margin: 1px 0 3px 0; }
 .quest-note { font-size: 13px; white-space: normal; color: rgb(110, 78, 62); margin-bottom: 3px; }

@@ -4,7 +4,7 @@ using System.Globalization;
 
 namespace EnchantedVale.Story
 {
-    public enum StepKind { Say, Place, Walk, Turn, Wait, Camera, Follow, Sound, Emote, Glimpse, Dark, Bright, Hour, Ask, Jump, Remember, Carry, Stage, Give, Take, Pay, JumpIf, Pass, Silence, Snuff, Relight, Game, Chase, Dawn, Title }
+    public enum StepKind { Say, Place, Walk, Turn, Wait, Camera, Follow, Sound, Emote, Glimpse, Dark, Bright, Hour, Ask, Jump, Remember, Carry, Stage, Give, Take, Pay, JumpIf, Pass, Silence, Snuff, Relight, Game, Chase, Offer, Dawn, Title }
 
     /// <summary>Uma linha do roteiro, já entendida.</summary>
     public sealed class SceneStep
@@ -121,6 +121,8 @@ namespace EnchantedVale.Story
                 case "titulo": step.Kind = StepKind.Title; step.Text = line[7..].Trim(); break;
                 case "acende": step.Kind = StepKind.Relight; break;
                 case "jogo": step.Kind = At(1) switch { "corda" => StepKind.Game, "pega" => StepKind.Chase, _ => throw Wrong(number, "os jogos são corda e pega") }; step.Target = At(2); break;
+                // aceitar ou deixar para depois. Quem deixa vai para o destino :depois, e o pedido continua de pé
+                case "aceita": step.Kind = StepKind.Offer; step.Text = At(1); step.Target = "depois"; break;
                 case "lembra": step.Kind = StepKind.Remember; step.Target = At(1); break;
                 default: throw Wrong(number, "não conheço @" + words[0]);
             }
@@ -145,7 +147,7 @@ namespace EnchantedVale.Story
             foreach (var (name, steps) in scenes)
                 foreach (var step in steps)
                 {
-                    if (step.Kind is (StepKind.Jump or StepKind.JumpIf) && !marks[name].ContainsKey(step.Target)) throw Wrong(step.Line, $"não há :{step.Target}");
+                    if (step.Kind is (StepKind.Jump or StepKind.JumpIf or StepKind.Offer) && !marks[name].ContainsKey(step.Target)) throw Wrong(step.Line, $"não há :{step.Target}");
                     if (step.Kind != StepKind.Ask) continue;
                     if (step.Options.Count < 2) throw Wrong(step.Line, "a pergunta precisa de duas opções ou mais");
                     foreach (var (_, target) in step.Options) if (!marks[name].ContainsKey(target)) throw Wrong(step.Line, $"não há :{target}");

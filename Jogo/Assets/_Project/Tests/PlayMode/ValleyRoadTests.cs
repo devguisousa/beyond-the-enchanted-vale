@@ -1059,7 +1059,7 @@ namespace EnchantedVale.Tests
             var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
             if (shot != null && !string.IsNullOrEmpty(folder))
             {
-                for (float limit = Time.time + 40f; stageDirector.IsPlaying && !stageDirector.Line.Contains(line) && Time.time < limit;) yield return Tap(Key.E);
+                for (float limit = Time.time + 40f; stageDirector.IsPlaying && !stageDirector.Line.Contains(line) && Time.time < limit;) yield return Tap(stageDirector.IsAsking ? Key.Digit1 : Key.E);
                 Assert.IsTrue(stageDirector.IsPlaying, "a fala não apareceu: " + line);
                 yield return new WaitForSeconds(1.2f);
                 yield return Shot(folder, shot);
@@ -1510,9 +1510,7 @@ namespace EnchantedVale.Tests
         {
             yield return BeginStory();
             foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:goteira", "Cena:telhado_pago", "Cena:chave", "Cena:bau", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim" }) player.Story.Add(mark);
-            stageDirector.TryPoint("a:39.6,42", out var square);
-            player.Teleport(square, Vector2.up);
-            yield return Scene("a Dalva chama", "colcha_pedido", "Pano sem história");
+            yield return Use("Dalva", "colcha_pedido", "Pano sem história");
             StringAssert.Contains("(0/5)", GoalNow("colcha"));
             foreach (var (who, line) in new[] { ("Hazel", "Cada um faz"), ("Teresa", "ser de nada"), ("Maelis", "finjo melhor"), ("Bento", "RETALHO"), ("Eleanor", "não tá mais lá") }) yield return Use(who, "retalho_" + who.ToLowerInvariant(), line);
             Assert.AreEqual(5, Owned("cloth_scrap"));
@@ -1746,12 +1744,10 @@ namespace EnchantedVale.Tests
             NpcController.StaysPut = false;
             yield return BeginStory();
             foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim" }) player.Story.Add(mark);
-            stageDirector.TryPoint("a:42.4,42.4", out var square);
             yield return SetHour(15f);
             // a 60 quadros por segundo, como em uma tela comum: mais rápido que isso, o defeito não aparece
             Time.captureDeltaTime = 1f / 60f;
-            player.Teleport(square, Vector2.up);
-            yield return Scene("o Miguel chama para brincar");
+            yield return Use("Miguel");
             yield return new WaitForSeconds(0.3f);
             stageDirector.TryPoint("a:42,50", out var away);
             player.Teleport(away, Vector2.up);
@@ -1770,8 +1766,7 @@ namespace EnchantedVale.Tests
             foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim" }) player.Story.Add(mark);
             Vector2 At(string place) => stageDirector.TryPoint(place, out var point) ? point : throw new ArgumentException(place);
             yield return SetHour(15f);
-            player.Teleport(At("a:42.4,42.4"), Vector2.up);
-            yield return Scene("o Miguel chama para brincar", "pega_pedido", "Lá não vale");
+            yield return Use("Miguel", "pega_pedido", "Lá não vale");
             StringAssert.Contains("(0/4)", GoalNow("esconde"));
             yield return new WaitForSeconds(0.3f);
             var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
@@ -2066,6 +2061,87 @@ namespace EnchantedVale.Tests
             Assert.AreEqual("duas", stageDirector.AnswerTo("voltas"));
             Assert.IsNull(GoalNow("dia_seguinte"));
             Assert.IsTrue(player.CanAct);
+        }
+
+        [UnityTest, Timeout(200000)]
+        public IEnumerator MissaoTemSinalEPodeFicarParaDepois()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:goteira", "Cena:telhado_pago", "Cena:chave", "Cena:bau" }) player.Story.Add(mark);
+            var signs = UnityEngine.Object.FindFirstObjectByType<QuestSigns>();
+            stageDirector.TryPoint("a:39.6,43", out var square);
+            player.Teleport(square, Vector2.up);
+            yield return new WaitForSeconds(2.6f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "missao_sinais");
+            Assert.AreEqual(Calling.Story, signs.Over("CeciliaFirstMeeting"), "a história é dourada");
+            Assert.AreEqual(Calling.Side, signs.Over("DalvaFirstMeeting"), "a secundária é azul");
+            Assert.AreEqual(Calling.None, signs.Over("MarinaFirstMeeting"));
+
+            IEnumerator Answer(Key key)
+            {
+                for (float limit = Time.time + 60f; stageDirector.IsPlaying && !stageDirector.IsAsking && Time.time < limit;) yield return Tap(Key.E);
+                Assert.IsTrue(stageDirector.IsAsking, "ela pergunta");
+                yield return new WaitForSeconds(0.2f);
+                if (key == Key.Digit2 && !string.IsNullOrEmpty(folder)) yield return Shot(folder, "missao_aceitar");
+                yield return Tap(key);
+                yield return Finish();
+            }
+            void Talk(string who)
+            {
+                var trigger = GameObject.Find(who).GetComponent<DialogueTrigger>();
+                player.Teleport((Vector2)trigger.transform.position + Vector2.down * 0.8f, Vector2.up);
+                trigger.Interact(player);
+            }
+            Talk("Dalva");
+            yield return Answer(Key.Digit2);
+            Assert.IsNull(GoalNow("colcha"), "ficou para depois");
+            var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
+            var root = hud.GetComponent<UIDocument>().rootVisualElement;
+            yield return Tap(Key.Tab);
+            Press(hud, "tab-diary");
+            yield return new WaitForSeconds(0.3f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "missao_diario");
+            Assert.IsNotNull(root.Q("later-colcha"), "o diário lembra de quem é");
+            yield return Tap(Key.Tab);
+            yield return new WaitForSeconds(0.5f);
+            Talk("Dalva");
+            yield return Answer(Key.Digit1);
+            StringAssert.Contains("(0/5)", GoalNow("colcha"));
+            Assert.IsEmpty(quests.Postponed);
+        }
+
+        [UnityTest, Timeout(100000)]
+        public IEnumerator DaParaEsperarAHoraDaFesta()
+        {
+            yield return BeginStory();
+            Assert.IsNull(quests.HourToWait());
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:cura", "dia_da_festa", "Cena:festa_convite" }) player.Story.Add(mark);
+            Assert.AreEqual(16f, quests.HourToWait());
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            int day = time.Clock.Day;
+            var bench = UnityEngine.Object.FindObjectsByType<WaitingBench>(FindObjectsSortMode.None).OrderBy(b => b.transform.position.x).First();
+            player.Teleport((Vector2)bench.transform.position + Vector2.down * 1f, Vector2.up);
+            yield return new WaitForSeconds(0.2f);
+            bench.Interact(player);
+            for (float limit = Time.time + 3f; !stageDirector.IsAsking && Time.time < limit;) yield return null;
+            yield return new WaitForSeconds(0.2f);
+            yield return Tap(Key.Digit1);
+            for (float limit = Time.time + 6f; time.Clock.Hour < 15.9f && Time.time < limit;) yield return null;
+            Assert.AreEqual(16f, time.Clock.Hour, 0.2f);
+            Assert.AreEqual(day, time.Clock.Day);
+            for (float limit = Time.time + 6f; !player.CanAct && !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+        }
+
+        [UnityTest, Timeout(100000)]
+        public IEnumerator ODiarioSempreDizOQueFazer()
+        {
+            yield return BeginStory();
+            Assert.IsNull(quests.NextStep(), "a primeira missão já está aberta");
+            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim" }) player.Story.Add(mark);
+            StringAssert.Contains("até amanhã", quests.NextStep());
+            player.Story.Add("dia_do_telhado");
+            StringAssert.Contains("Passar em casa", quests.NextStep());
         }
 
         [UnityTest, Timeout(200000)]

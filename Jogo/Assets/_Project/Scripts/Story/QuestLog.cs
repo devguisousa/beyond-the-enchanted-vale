@@ -78,13 +78,11 @@ namespace EnchantedVale.Story
         bool TryMeet(DialogueTrigger trigger, PlayerController hero)
         {
             var id = trigger.Dialogue.Id;
-            foreach (var meeting in book.Meetings)
-            {
-                if (meeting.Kind is not (MeetingKind.Talk or MeetingKind.Always) || meeting.Target != id || !IsReady(meeting)) continue;
-                Play(meeting);
-                return true;
-            }
-            return false;
+            // a mesma pessoa pode ter as duas coisas: a história vem antes
+            var meeting = book.Meetings.Where(m => m.Kind is MeetingKind.Talk or MeetingKind.Always && m.Target == id && IsReady(m)).OrderBy(IsSide).FirstOrDefault();
+            if (meeting == null) return false;
+            Play(meeting);
+            return true;
         }
 
         /// <summary>Deitou na cama. Verdadeiro quando a noite tem outros planos.</summary>
@@ -95,8 +93,11 @@ namespace EnchantedVale.Story
             return meeting != null;
         }
 
+        /// <summary>Ninguém pede favor no meio de uma festa ou de uma noite importante.</summary>
+        bool IsBadTime(Meeting meeting) => time.IsHeld && book.Quests.Any(q => q.IsSide && q.Starts.Contains(QuestBook.ScenePrefix + meeting.Scene));
+
         bool IsReady(Meeting meeting) =>
-            (meeting.Kind == MeetingKind.Always || !Has(QuestBook.ScenePrefix + meeting.Scene)) && meeting.Allows(Has) && meeting.Items.All(i => CountOf(i.item) >= i.count);
+            !IsBadTime(meeting) && (meeting.Kind == MeetingKind.Always || !Has(QuestBook.ScenePrefix + meeting.Scene)) && meeting.Allows(Has) && meeting.Items.All(i => CountOf(i.item) >= i.count);
 
         void Play(Meeting meeting)
         {
@@ -185,6 +186,59 @@ namespace EnchantedVale.Story
             let now = entry.quest.StepNow(Has)
             let isOver = now >= entry.quest.Steps.Count
             orderby isOver, -entry.order
-            select (entry.quest, GoalOf(entry.quest), entry.quest.Steps.Take(now + 1).SelectMany(s => AnswerOf(s) is { } said ? new[] { s.Note, "Eu acredito: " + char.ToLowerInvariant(said[0]) + said[1..] } : new[] { s.Note }).Concat(isOver ? new[] { entry.quest.Ending } : Array.Empty<string>()).ToArray());
+            select (entry.quest, GoalOf(entry.quest), entry.quest.Steps.Take(now + 1).SelectMany(s => AnswerOf(s) is { } said ? new[] { s.Note, "Eu acredito: " + char.ToLowerInvariant(said[0]) + said[1..] } : new[] { s.Note }).Concat(isOver ? new[] { entry.quest.Ending } : Array.Empty<string>()).Select(n => QuestBook.FillNote(n, Has)).ToArray());
+
+        /// <summary>Pedidos que o jogador deixou para depois.</summary>
+        public IEnumerable<Quest> Postponed => book.Quests.Where(q => Has(q.PostponedMark) && !q.HasStarted(Has));
+
+        /// <summary>O que fazer agora na história, quando nenhuma missão principal está aberta. Nulo se há uma aberta.</summary>
+        public string NextStep()
+        {
+            if (book.Quests.Any(q => !q.IsSide && GoalOf(q) != null)) return null;
+            foreach (var meeting in book.Meetings)
+            {
+                if (meeting.Kind == MeetingKind.Dawn && !Has(meeting.Target) && meeting.Allows(Has) && OpensStory(meeting.Target)) return "Descansar em casa até amanhã.";
+                if (meeting.Kind == MeetingKind.Near && StartsStory(meeting) && !Has(QuestBook.ScenePrefix + meeting.Scene) && meeting.Allows(Has)) return "Passar em casa. Alguém deve aparecer por lá.";
+                if (meeting.Kind == MeetingKind.Sleep && StartsStory(meeting) && IsReady(meeting)) return "Descansar em casa.";
+            }
+            return "Nada urgente. Dá para cuidar do resto.";
+        }
+
+        bool IsSide(Meeting meeting) => book.Quests.Any(q => q.IsSide && q.Uses(QuestBook.ScenePrefix + meeting.Scene));
+        bool StartsStory(Meeting meeting) => book.Quests.Any(q => !q.IsSide && q.Starts.Contains(QuestBook.ScenePrefix + meeting.Scene));
+        bool OpensStory(string mark) => book.Meetings.Any(m => m.Needs.Contains(mark) && m.Scene != null && StartsStory(m));
+
+        /// <summary>A hora que a história espera hoje, como a da festa. Nulo quando não há nada marcado, ou a hora já chegou.</summary>
+        public float? HourToWait()
+        {
+            if (!enabled) return null;
+            float now = time.Clock.Hour;
+            foreach (var meeting in book.Meetings)
+                if (meeting.Kind == MeetingKind.Near && meeting.FromHour > now && now >= 6f && !Has(QuestBook.ScenePrefix + meeting.Scene) && meeting.Allows(Has) && book.Quests.Any(q => !q.IsSide && GoalOf(q) != null && q.Steps[q.StepNow(Has)].Marks.Contains(QuestBook.ScenePrefix + meeting.Scene)))
+                    return meeting.FromHour;
+            return null;
+        }
+
+        /// <summary>O que esta pessoa, porta ou coisa tem para o jogador agora: nada, história ou secundária.</summary>
+        public Calling WaitsAt(string dialogue)
+        {
+            if (!enabled) return Calling.None;
+            var found = Calling.None;
+            foreach (var meeting in book.Meetings)
+            {
+                if (meeting.Kind != MeetingKind.Talk || meeting.Target != dialogue || !IsReady(meeting)) continue;
+                var quest = book.Quests.FirstOrDefault(q => q.Uses(QuestBook.ScenePrefix + meeting.Scene));
+                if (quest == null) continue;
+                if (!quest.IsSide) return Calling.Story;
+                found = Calling.Side;
+            }
+            return found;
+        }
+
+        /// <summary>Tudo o que pode ter um encontro, para saber onde pôr o sinal.</summary>
+        public bool CanWait(string dialogue) => book.Meetings.Any(m => m.Kind == MeetingKind.Talk && m.Target == dialogue);
     }
+
+    /// <summary>O sinal sobre alguém: missão da história ou secundária.</summary>
+    public enum Calling { None, Story, Side }
 }

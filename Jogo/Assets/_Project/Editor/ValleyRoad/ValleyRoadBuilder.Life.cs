@@ -546,6 +546,22 @@ namespace EnchantedVale.EditorTools
             var log = hud.AddComponent<QuestLog>();
             SetReferences(log, ("script", script), ("player", hero), ("director", director), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("places", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()), ("catalog", AssetDatabase.LoadAssetAtPath<GameCatalog>(Root + "/ScriptableObjects/GameCatalog.asset")));
             SetReferences(hud.GetComponent<Hud>(), ("quests", log));
+
+            Sprite Sign(string name) => ArtImporter.ImportSingle($"{Root}/Art/UI/sinal_{name}.png", 0.35f, 2f);
+            var signs = new GameObject("Quest Signs").AddComponent<QuestSigns>();
+            var pattern = NewSprite("Sign Pattern", Sign("historia"), 19);
+            pattern.sharedMaterial = unlit;
+            pattern.transform.SetParent(signs.transform, false);
+            pattern.enabled = false;
+            SetReferences(signs, ("log", log), ("director", director), ("player", hero), ("pattern", pattern), ("story", Sign("historia")), ("side", Sign("lado")));
+
+            // os dois bancos da praça, para deixar o tempo passar
+            float top = VillageOrigin.y + LoadLayout(VillageLayoutPath).height / Ppu;
+            foreach (float x in new[] { 37.4f, 46.6f })
+            {
+                var bench = Spot(null, "Waiting Bench", new Vector3(VillageOrigin.x + x, top - 39.4f), new Vector2(46f, 14f));
+                SetReferences(bench.AddComponent<WaitingBench>(), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("fader", UnityEngine.Object.FindFirstObjectByType<ScreenFader>()), ("director", director), ("prompt", AddPrompt(bench, 36f)));
+            }
         }
 
         static void BuildCinema(PlayerController hero)
