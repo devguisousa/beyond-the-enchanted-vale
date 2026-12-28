@@ -68,13 +68,33 @@ def recolorir(q, topo):
 
 _natural, _longo = [], []
 
+# contorno do cabelo comprido, de perfil e de costas: linha a partir do alto da cabeça -> (esquerda, direita)
+MOLDE = {2: {5: (-6, 7), 7: (-8, 5), 10: (-9, 2), 12: (-9, -1), 14: (-10, -1), 17: (-10, -2), 20: (-10, -3), 23: (-9, -4), 25: (-8, -5), 28: (-7, -6)},
+         3: {5: (-6, 7), 7: (-8, 6), 9: (-9, 6), 11: (-9, 5), 14: (-10, 5), 17: (-9, 4), 20: (-8, 3), 22: (-6, 2), 24: (-5, 0), 28: (-4, -2)},
+         4: {5: (-7, 6), 7: (-8, 7), 9: (-9, 8), 11: (-8, 7), 14: (-9, 7), 17: (-8, 7), 19: (-7, 6), 21: (-6, 5), 23: (-4, 4), 25: (-3, 3), 28: (0, 2)}}
+
+
+def moldar(px, d, balanco):
+    """Recorta o cabelo no contorno, que acompanha o balanço das pontas."""
+    if d not in MOLDE:
+        return px
+    marcas, linhas, r = sorted(MOLDE[d]), {}, {}
+    for (x, y), n in px.items():
+        linhas.setdefault(y, {})[x] = n
+    for y, fila in linhas.items():
+        a = max([k for k in marcas if k <= y], default=marcas[0]); b = min([k for k in marcas if k >= y], default=marcas[-1]); u = (y - a) / (b - a) if b > a else 0
+        vai = balanco * (max(0, y - 11.6) / 14) ** 1.5; lim = [round(MOLDE[d][a][k] + (MOLDE[d][b][k] - MOLDE[d][a][k]) * u + vai) for k in (0, 1)]
+        fora = min(fila) - lim[1] if min(fila) > lim[1] else max(fila) - lim[0] if max(fila) < lim[0] else 0        # a ponta que escapou volta para dentro
+        r.update({(x - fora, y): n for x, n in fila.items() if fora or lim[0] <= x <= lim[1]})
+    return r
+
 
 def penteado_natural():
     """Mechas do cabelo de sempre dos irmãos: redemoinho à direita, franja jogada e nuca curta."""
     import figurino as f
     if not _natural:
         _natural.extend(f.anel(95, 265, 8, 15, 5, var=1) + [f.mecha(a, b, w, vira=v, cima=c) for a, b, w, v, c in ((-86, 14, 5, 0, 0), (86, 14, 5, 0, 0), (-56, 13, 5, -14, .4), (-30, 12.4, 5.4, -20, .9), (-2, 12.4, 5.4, -26, 1.3), (24, 12.4, 5.2, 18, 1.1), (54, 13, 5, 20, .6))])
-        _longo.extend(f.afinar([f.mecha(fi, fim, w, a, tom=k, ponta=.42, cima=c) for fi, fim, w, a, k, c in ((104, 23.5, 5, .6, .2, 0), (122, 27, 5.2, .3, 0, .2), (142, 26, 5, 0, .3, 0), (160, 29, 5.6, -.4, 0, .5), (181, 28, 5.4, -.4, -.2, .3), (199, 30, 5.4, -.4, 0, .6), (218, 27.6, 5.2, 0, .2, .1), (238, 28.4, 5, .3, 0, .3), (257, 24, 5, .6, 0, 0))], 9.5, 3.4, 188) + [f.mecha(-88, 21, 4.6, .4, cima=.6), f.mecha(88, 20, 4.4, .4, cima=.6), f.mecha(-76, 20.5, 3.6, 1, cima=.9, ponta=.6), f.mecha(76, 21.5, 3.4, 1, cima=.9, ponta=.6)])
+        _longo.extend(f.afinar([f.mecha(fi, fim, w, a, tom=k, ponta=.42, cima=c) for fi, fim, w, a, k, c in ((104, 23.5, 5, .6, .2, 0), (122, 27, 5.2, .3, 0, .2), (142, 26, 5, 0, .3, 0), (160, 29, 5.6, -.4, 0, .5), (181, 28, 5.4, -.4, -.2, .3), (199, 30, 5.4, -.4, 0, .6), (218, 27.6, 5.2, 0, .2, .1), (238, 28.4, 5, .3, 0, .3), (257, 24, 5, .6, 0, 0))], 6, 1.2, 186) + [f.mecha(-88, 21, 4.6, .4, cima=.6), f.mecha(88, 20, 4.4, .4, cima=.6), f.mecha(-76, 20.5, 3.6, 1, cima=.9, ponta=.6), f.mecha(76, 21.5, 3.4, 1, cima=.9, ponta=.6)])
     return _natural, _longo
 
 
@@ -99,6 +119,7 @@ def quadro(q, d, i, forca):
     s = forca * math.sin(i / 8 * 4 * math.pi - .8)
     vento = -forca * 1.8 if d in (1, 2, 3) else 0          # ao andar de lado, vai para trás
     tras, frente = f.tecer(d, penteado_natural()[1], s, vento, vol=.5, nuca=0)
+    tras, frente = moldar(tras, d, s + vento), moldar(frente, d, s + vento)
     corte = {0: 7, 1: 7, 2: 6}.get(d, 5)                   # o alto da cabeça continua o de sempre
     return f.por_cabelo(q, guia, d, topo, meio, {p: n for p, n in tras.items() if p[1] >= corte}, {p: n for p, n in frente.items() if p[1] >= corte + (abs(p[0]) < 5 if d > 2 else 0) and (d > 2 or p[0] < (99, 4, 1)[d])})
 

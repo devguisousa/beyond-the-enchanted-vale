@@ -162,6 +162,7 @@ namespace EnchantedVale.Tests
             // um exemplar de cada tipo: as mudas são baixas, e as grandes, altas
             var kinds = UnityEngine.Object.FindObjectsByType<FadeWhenCovering>(FindObjectsSortMode.None).Where(f => f.name.StartsWith("arvore")).GroupBy(f => f.name).Select(g => g.First()).ToArray();
             Assert.AreEqual(8, kinds.Length);
+            int seen = 0;
             foreach (var tree in kinds)
             {
                 var image = tree.GetComponent<SpriteRenderer>();
@@ -170,6 +171,9 @@ namespace EnchantedVale.Tests
                 {
                     player.Teleport(spot);
                     yield return new WaitForSeconds(0.3f);
+                    // na borda do mapa, a parede empurra o herói: ali ninguém chega
+                    if (Vector2.Distance(player.transform.position, spot) > 0.1f) continue;
+                    seen++;
                     Assert.AreEqual(0.42f, image.color.a, 0.01f, $"{tree.name} em {spot - tree.transform.position}");
                     for (int i = 0; i < 20; i++)
                     {
@@ -182,6 +186,7 @@ namespace EnchantedVale.Tests
                 yield return new WaitForSeconds(0.3f);
                 Assert.AreEqual(1f, image.color.a, 0.01f, tree.name + " deveria voltar ao normal");
             }
+            Assert.Greater(seen, 24, "quase todos os lugares precisam ser alcançáveis");
         }
 
         /// <summary>Em meio pixel, a placa de vídeo troca de coluna conforme a câmera anda: tracinhos correm pelo desenho.</summary>
