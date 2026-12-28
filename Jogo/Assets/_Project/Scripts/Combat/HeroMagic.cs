@@ -5,6 +5,7 @@ using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.Sound;
 using EnchantedVale.UI;
+using EnchantedVale.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -64,16 +65,16 @@ namespace EnchantedVale.Combat
             var mouse = Mouse.current;
             if (IsCharging)
             {
-                bool held = keyboard.jKey.isPressed || mouse != null && mouse.leftButton.isPressed;
+                bool held = KeyMap.Held(Command.Strike) || mouse != null && mouse.leftButton.isPressed;
                 if (!player.CanAct || Staff == null || player.IsDriven) StopCharging();
                 else if (held) Channel();
                 else Release();
                 return;
             }
             if (Staff == null || !combat.IsFree || combat.IsGuarding) return;
-            bool pressed = keyboard.jKey.wasPressedThisFrame || mouse != null && mouse.leftButton.wasPressedThisFrame && !Hud.IsPointerOverUi;
+            bool pressed = KeyMap.Pressed(Command.Strike) || mouse != null && mouse.leftButton.wasPressedThisFrame && !Hud.IsPointerOverUi;
             if (pressed) chargeStart = Time.time;
-            else if (keyboard.qKey.wasPressedThisFrame) CastCircle(combat.AimPoint(CastReach));
+            else if (KeyMap.Pressed(Command.Spell)) CastCircle(combat.AimPoint(CastReach));
         }
 
         // ---------------------------------------------------------------- toque e carga

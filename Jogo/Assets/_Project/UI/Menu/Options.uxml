@@ -1,11 +1,13 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Common/Common.uss" />
     <Style src="Menu.uss" />
-    <ui:VisualElement name="options" class="panel">
+    <ui:VisualElement name="options" class="wood-panel">
         <ui:Label text="Configurações" class="panel-title" />
-        <ui:Button name="option-animations" class="menu-button" />
-        <ui:Button name="option-fullscreen" class="menu-button" />
-        <ui:Button name="option-music" class="menu-button" />
-        <ui:Button name="option-effects" class="menu-button" />
-        <ui:Button name="option-back" text="Voltar" class="menu-button" />
+        <ui:VisualElement name="option-body">
+            <ui:VisualElement name="option-tabs" />
+            <ui:VisualElement name="option-page" />
+        </ui:VisualElement>
+        <ui:Label name="option-note" />
+        <ui:Button name="option-back" text="Voltar" class="wood-button" />
     </ui:VisualElement>
 </ui:UXML>

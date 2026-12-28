@@ -39,14 +39,13 @@ namespace EnchantedVale.Tests
         Keyboard keyboard;
         PlayerController player;
         CharacterView view;
-        bool originalAnimations;
 
         [UnitySetUp]
         public IEnumerator SetUp()
         {
             // nada de tocar no jogo salvo nem nas preferências de quem está testando
             SaveFile.FolderOverride = Path.Combine(Path.GetTempPath(), "vale-test-" + Guid.NewGuid().ToString("N"));
-            originalAnimations = GameSettings.ActionAnimations;
+            GameSettings.Detach(true);
             GameSettings.ActionAnimations = false;
             GameSession.StartNew("Teste");
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
@@ -69,7 +68,7 @@ namespace EnchantedVale.Tests
         public void TearDown()
         {
             InputSystem.RemoveDevice(keyboard);
-            GameSettings.ActionAnimations = originalAnimations;
+            GameSettings.Detach(false);
             SaveFile.FolderOverride = null;
             Time.timeScale = 1f;
         }
@@ -599,6 +598,69 @@ namespace EnchantedVale.Tests
                     Assert.AreNotEqual(EnchantedVale.Sound.Sfx.None, sound, kind.DisplayName);
                     Assert.IsTrue(used.Add(sound), $"{kind.DisplayName}: {sound} repetido");
                 }
+        }
+
+        /// <summary>Cada opção da tela muda o jogo de verdade.</summary>
+        [UnityTest]
+        public IEnumerator ConfiguracoesMudamOJogo()
+        {
+            var hud = UnityEngine.Object.FindFirstObjectByType<Hud>().GetComponent<UIDocument>().rootVisualElement;
+            GameSettings.ShowClock = GameSettings.ShowHints = false;
+            yield return null;
+            yield return null;
+            Assert.AreEqual(DisplayStyle.None, hud.Q("clock").resolvedStyle.display);
+            Assert.AreEqual(DisplayStyle.None, hud.Q("hints").resolvedStyle.display);
+
+            GameSettings.Graphics = GraphicsLevel.Low;
+            Assert.AreEqual(GraphicsLevel.Low, GameSettings.Graphics);
+            yield return EnterRuin();
+            HoldItem("ember_grimoire");
+            yield return Tap(Key.Q);
+            for (float end = Time.time + 2f; Time.time < end;)
+            {
+                foreach (var effect in UnityEngine.Object.FindObjectsByType<Effect>(FindObjectsSortMode.None)) Assert.IsNull(effect.GetComponent<UnityEngine.Rendering.Universal.Light2D>(), "no nível baixo, feitiço não joga luz");
+                yield return null;
+            }
+            yield return new WaitForSeconds(3f);
+            Assert.AreEqual(0, GroundScar.Count);
+            GameSettings.SpellTrails = true;
+            Assert.AreEqual(GraphicsLevel.Custom, GameSettings.Graphics);
+
+            GameSettings.CameraShake = false;
+            CameraShake.Kick(12f);
+            Assert.AreEqual(Vector2.zero, CameraShake.Offset());
+        }
+
+        [UnityTest]
+        public IEnumerator TrocarATeclaVale()
+        {
+            yield return EnterCave();
+            HoldItem("old_sword");
+            var combat = player.GetComponent<HeroCombat>();
+            Assert.IsTrue(KeyMap.Assign(Command.Strike, Key.L));
+            yield return Tap(Key.J);
+            Assert.IsFalse(combat.IsSwinging, "a tecla antiga não golpeia mais");
+            yield return Tap(Key.L);
+            Assert.IsTrue(combat.IsSwinging);
+        }
+
+        [UnityTest]
+        public IEnumerator TelaDeVolumeGuardaOValor()
+        {
+            yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
+            Press(menu, "settings");
+            var root = menu.GetComponent<UIDocument>().rootVisualElement;
+            root.Q<SliderInt>("option-music").value = 35;
+            yield return null;
+            Assert.AreEqual(0.35f, GameSettings.MusicVolume, 0.001f);
+            Press(menu, "tab-video");
+            Press(menu, "tab-audio");
+            Assert.AreEqual(35, root.Q<SliderInt>("option-music").value);
+            root.Q<SliderInt>("option-music").value = 0;
+            yield return null;
+            Assert.AreEqual("mudo", root.Q("option-music").parent.Q<Label>("value").text);
         }
 
         [UnityTest]
@@ -1478,9 +1540,10 @@ namespace EnchantedVale.Tests
             yield return null;
             var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
             Press(menu, "settings");
+            Press(menu, "tab-play");
             Press(menu, "option-animations");
             Assert.IsFalse(GameSettings.ActionAnimations);
-            StringAssert.EndsWith("não", menu.GetComponent<UIDocument>().rootVisualElement.Q<Button>("option-animations").text);
+            Assert.AreEqual("não", menu.GetComponent<UIDocument>().rootVisualElement.Q("option-animations").Q<Label>("value").text);
         }
 
         [UnityTest]
@@ -1896,7 +1959,12 @@ namespace EnchantedVale.Tests
             yield return Shot(folder, "nome");
             Press(menu, "naming-back");
             Press(menu, "settings");
-            yield return Shot(folder, "configuracoes");
+            yield return new WaitForSecondsRealtime(0.3f);
+            foreach (var tab in new[] { "audio", "video", "graphics", "interface", "play", "keys" })
+            {
+                Press(menu, "tab-" + tab);
+                yield return Shot(folder, "config_" + tab);
+            }
 
             GameSession.StartNew("Ana", "woman");
             yield return LoadValley();

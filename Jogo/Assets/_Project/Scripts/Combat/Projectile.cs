@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using EnchantedVale.Items;
 using EnchantedVale.Sound;
+using EnchantedVale.Settings;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -94,7 +95,7 @@ namespace EnchantedVale.Combat
             if (shot.Homing > 0f) Steer();
             ground += velocity * Time.deltaTime;
             body.transform.position = ground + Vector2.up * Height;
-            if (shot.Trail != null && Time.time > nextTrail)
+            if (shot.Trail != null && GameSettings.SpellTrails && Time.time > nextTrail)
             {
                 nextTrail = Time.time + TrailEvery;
                 Effect.Play(library, shot.Trail, (Vector2)body.transform.position - velocity * 0.02f + Random.insideUnitCircle * (shot.Radius * 0.35f), 19);

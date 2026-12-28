@@ -7,6 +7,7 @@ using EnchantedVale.Player;
 using EnchantedVale.Shop;
 using EnchantedVale.Sound;
 using EnchantedVale.World;
+using EnchantedVale.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -35,7 +36,7 @@ namespace EnchantedVale.UI
 
         enum Page { Bag, Hero, People }
         Label gift, notice;
-        VisualElement root, bottom, vitals, health, energy, special, specialHint, eatRow;
+        VisualElement root, bottom, vitals, health, energy, special, specialHint, eatRow, hints;
         HeroCombat combat;
         DialogueBox talk;
         ShopWindow shop;
@@ -87,6 +88,7 @@ namespace EnchantedVale.UI
             clock = root.Q<Label>("clock");
             hint = root.Q<Label>("hint");
             hintRow = root.Q("hint-row");
+            hints = root.Q("hints");
             window = root.Q("bag");
             itemName = root.Q<Label>("item-name");
             coins = root.Q<Label>("coins");
@@ -131,10 +133,20 @@ namespace EnchantedVale.UI
             inventory.Wallet.Changed += RefreshCoins;
             RefreshItems();
             RefreshCoins();
+            KeyMap.Changed += NameKeys;
+            NameKeys();
+        }
+
+        void NameKeys()
+        {
+            root.Q<Label>("gift-key").text = KeyMap.NameOf(Command.Gift);
+            root.Q<Label>("eat-key").text = KeyMap.NameOf(Command.Eat);
+            root.Q<Label>("special-hint").text = KeyMap.NameOf(Command.Special);
         }
 
         void OnDestroy()
         {
+            KeyMap.Changed -= NameKeys;
             if (inventory == null) return;
             inventory.Items.Changed -= RefreshItems;
             inventory.SelectionChanged -= RefreshItems;
@@ -189,6 +201,8 @@ namespace EnchantedVale.UI
             // conversas, a banca e a ferraria ocupam a parte de baixo da tela
             bottom.style.display = talk.IsOpen || shop.IsOpen || forge.IsOpen ? DisplayStyle.None : DisplayStyle.Flex;
 
+            clock.style.display = GameSettings.ShowClock ? DisplayStyle.Flex : DisplayStyle.None;
+            hints.style.display = GameSettings.ShowHints ? DisplayStyle.Flex : DisplayStyle.None;
             // o relógio muda de 10 em 10 minutos
             int now = time.Clock.Day * 144 + (int)(time.Clock.Hour * 6f);
             if (now != shownClock)
@@ -231,7 +245,7 @@ namespace EnchantedVale.UI
         {
             var keyboard = Keyboard.current;
             if (keyboard == null) return;
-            bool toggle = keyboard.tabKey.wasPressedThisFrame || keyboard.iKey.wasPressedThisFrame;
+            bool toggle = KeyMap.Pressed(Command.Bag) || keyboard.iKey.wasPressedThisFrame;
             if (IsBagOpen)
             {
                 if (toggle || keyboard.escapeKey.wasPressedThisFrame) SetBagOpen(false);

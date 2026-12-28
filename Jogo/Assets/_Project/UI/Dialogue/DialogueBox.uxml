@@ -1,7 +1,8 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Common/Common.uss" />
     <Style src="DialogueBox.uss" />
     <ui:VisualElement name="dialogue" picking-mode="Ignore">
-        <ui:VisualElement name="frame">
+        <ui:VisualElement name="frame" class="wood-panel screen-font">
             <ui:VisualElement name="portrait" />
             <ui:VisualElement name="content">
                 <ui:VisualElement name="heading">

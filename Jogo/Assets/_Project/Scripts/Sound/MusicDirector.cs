@@ -138,7 +138,7 @@ namespace EnchantedVale.Sound
             // o combate entra depressa e sai devagar
             float seconds = fighting ? FightFadeSeconds : FadeSeconds;
             voice.Level = Mathf.MoveTowards(voice.Level, plays ? 1f : 0f, Time.unscaledDeltaTime / seconds);
-            voice.Source.volume = voice.Level * voice.Track.volume * (isMusic ? GameSettings.MusicVolume : plays || voice.Level > 0f ? VolumeOf(voice) : 0f);
+            voice.Source.volume = voice.Level * voice.Track.volume * (isMusic ? GameSettings.MasterVolume * GameSettings.MusicVolume : plays || voice.Level > 0f ? VolumeOf(voice) : 0f);
             if (voice.Level <= 0f)
             {
                 if (voice.Source.isPlaying) voice.Source.Pause();
@@ -151,6 +151,6 @@ namespace EnchantedVale.Sound
         }
 
         // quem está saindo pode ter sido música ou ambiente
-        float VolumeOf(Voice voice) => Array.Exists(zones, z => z.ambienceByDay.clip == voice.Track.clip || z.ambienceByNight.clip == voice.Track.clip) ? GameSettings.EffectsVolume : GameSettings.MusicVolume;
+        float VolumeOf(Voice voice) => Array.Exists(zones, z => z.ambienceByDay.clip == voice.Track.clip || z.ambienceByNight.clip == voice.Track.clip) ? GameSettings.MasterVolume * GameSettings.AmbienceVolume : GameSettings.MasterVolume * GameSettings.MusicVolume;
     }
 }

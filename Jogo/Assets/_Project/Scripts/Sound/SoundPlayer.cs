@@ -63,10 +63,18 @@ namespace EnchantedVale.Sound
         }
 
         /// <summary>Som de interface ou do próprio herói: sempre no volume cheio.</summary>
-        public static void Play(Sfx id, float volume = 1f)
+        public static void Play(Sfx id, float volume = 1f, float pitch = 1f)
         {
-            if (current != null) current.PlayHere(id, volume, 0f);
+            if (current != null) current.PlayHere(id, volume, 0f, pitch);
         }
+
+        /// <summary>Cada som obedece ao próprio controle, e todos ao volume geral.</summary>
+        static float VolumeOf(Sfx id) => GameSettings.MasterVolume * id switch
+        {
+            Sfx.Talk => GameSettings.DialogueVolume,
+            Sfx.Whisper or Sfx.MusicBox or Sfx.FarBell or Sfx.FarCreak or Sfx.FarCry or Sfx.Breath or Sfx.StepsBehind => GameSettings.AmbienceVolume,
+            _ => GameSettings.EffectsVolume,
+        };
 
         /// <summary>Som de algo no mundo.</summary>
         public static void PlayAt(Sfx id, Vector2 place, float volume = 1f)
@@ -84,7 +92,7 @@ namespace EnchantedVale.Sound
             var clips = current.library.Of(id);
             if (clips.Length == 0 || current.loop.isPlaying && current.loop.clip == clips[0]) return;
             current.loop.clip = clips[0];
-            current.loop.volume = volume * GameSettings.EffectsVolume;
+            current.loop.volume = volume * VolumeOf(id);
             current.loop.pitch = 1f;
             current.loop.Play();
         }
@@ -99,7 +107,7 @@ namespace EnchantedVale.Sound
             if (current != null) current.loop.Stop();
         }
 
-        void PlayHere(Sfx id, float volume, float pan)
+        void PlayHere(Sfx id, float volume, float pan, float pitch = 1f)
         {
             var clips = library.Of(id);
             float now = Time.unscaledTime;
@@ -112,9 +120,9 @@ namespace EnchantedVale.Sound
             var voice = voices[next];
             next = (next + 1) % Voices;
             voice.clip = clips[pick];
-            voice.volume = volume * GameSettings.EffectsVolume;
+            voice.volume = volume * VolumeOf(id);
             voice.panStereo = pan;
-            voice.pitch = 1f + Random.Range(-PitchVariation, PitchVariation);
+            voice.pitch = pitch + Random.Range(-PitchVariation, PitchVariation);
             voice.Play();
         }
     }

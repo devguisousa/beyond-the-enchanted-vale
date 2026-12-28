@@ -7,6 +7,7 @@ using EnchantedVale.Player;
 using EnchantedVale.Sound;
 using EnchantedVale.UI;
 using EnchantedVale.World;
+using EnchantedVale.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -90,14 +91,14 @@ namespace EnchantedVale.Combat
             var mouse = Mouse.current;
             bool overUi = Hud.IsPointerOverUi;
 
-            ReadGuard(keyboard.kKey.isPressed || mouse != null && mouse.rightButton.isPressed && !overUi);
-            bool strike = keyboard.jKey.wasPressedThisFrame || mouse != null && mouse.leftButton.wasPressedThisFrame && !overUi;
+            ReadGuard(KeyMap.Held(Command.Guard) || mouse != null && mouse.rightButton.isPressed && !overUi);
+            bool strike = KeyMap.Pressed(Command.Strike) || mouse != null && mouse.leftButton.wasPressedThisFrame && !overUi;
             if (swinging && strike) queued = true;
             if (!IsFree) return;
-            if (keyboard.spaceKey.wasPressedThisFrame) Dodge();
-            else if (keyboard.rKey.wasPressedThisFrame) UseSpecial();
-            else if (strike && Weapon != null) Attack(keyboard.jKey.wasPressedThisFrame ? Vector2.zero : AimDirection());
-            else if (keyboard.fKey.wasPressedThisFrame) Eat();
+            if (KeyMap.Pressed(Command.Dodge)) Dodge();
+            else if (KeyMap.Pressed(Command.Special)) UseSpecial();
+            else if (strike && Weapon != null) Attack(KeyMap.Pressed(Command.Strike) ? Vector2.zero : AimDirection());
+            else if (KeyMap.Pressed(Command.Eat)) Eat();
         }
 
         // ---------------------------------------------------------------- defesa

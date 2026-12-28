@@ -33,7 +33,7 @@ Cada etapa termina com testes, página com o visual, versão para jogar e resumo
 
 | Etapa | Entra |
 |---|---|
-| 2A. Base das interfaces | Molduras, letras, botões e transições em um conjunto único. Configurações por categoria, com cinco volumes. Sons novos de armas e monstros e trilha mais sombria, já pedidos |
+| 2A. Base das interfaces (feita) | Molduras, letras, botões e transições em um conjunto único. Configurações por categoria, com cinco volumes. Sons novos de armas e monstros e trilha mais sombria, já pedidos |
 | 2B. Salvamento | Vários espaços, automático, manual e prévia |
 | 2C. Tela inicial | A casa à noite, logo, carregar e créditos |
 | Combate 1 | Roda com oito feitiços, armas 12 a 16 e os quatro monstros escolhidos |
@@ -45,6 +45,8 @@ Cada etapa termina com testes, página com o visual, versão para jogar e resumo
 | 6. Testes e desempenho | Medição por nível gráfico, salvamentos, preferências e regressões |
 
 As cinco lendárias entram com os chefes, nos capítulos.
+
+Fica para as etapas seguintes, por depender do que ainda não existe: sombras, brilho, névoa e pós-processamento (4), minimapa (3) e escala da interface (5).
 
 ## 4. Roda de feitiços (proposta)
 Segurar V abre a roda e deixa o jogo quase parado. O mouse ou os números escolhem, e soltar fecha. O Q lança o feitiço escolhido. Cabem oito na roda, trocáveis na mochila.

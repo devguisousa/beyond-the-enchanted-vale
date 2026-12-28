@@ -1,3 +1,4 @@
+using EnchantedVale.Settings;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
@@ -35,7 +36,7 @@ namespace EnchantedVale.Combat
             effect.image.sortingOrder = order;
             effect.image.flipX = flip;
             effect.image.sprite = clip.frames[effect.first];
-            if (clip.light.maxColorComponent > 0f) effect.AddLight();
+            if (clip.light.maxColorComponent > 0f && GameSettings.EffectLights) effect.AddLight();
             return effect;
         }
 

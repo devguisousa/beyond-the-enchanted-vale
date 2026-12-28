@@ -39,6 +39,7 @@ namespace EnchantedVale.Menu
             {
                 if (player.CanAct) SetOpen(true);
             }
+            else if (options.IsListening) return;
             else if (options.IsOpen) options.Close();
             else SetOpen(false);
         }

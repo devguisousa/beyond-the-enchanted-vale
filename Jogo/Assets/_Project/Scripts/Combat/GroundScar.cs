@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using EnchantedVale.Items;
+using EnchantedVale.Settings;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -31,6 +32,7 @@ namespace EnchantedVale.Combat
         /// <param name="radius">Tamanho do golpe, em tiles. Os muito largos deixam também marcas menores em volta.</param>
         public static void Leave(EffectLibrary library, DamageKind kind, Vector2 point, float radius)
         {
+            if (!GameSettings.GroundMarks) return;
             var clips = library.scars[(int)kind];
             if (!Mark(library, radius < SmallBelow ? clips.small : clips.large, point) || radius < WideAbove) return;
             int around = Mathf.RoundToInt(radius);

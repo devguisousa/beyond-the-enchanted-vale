@@ -9,13 +9,13 @@
 
 #frame {
     flex-direction: row;
-    width: 440px;
-    min-height: 78px;
-    padding: 8px 14px 8px 10px;
-    background-color: rgb(24, 33, 54);
-    border-width: 2px;
-    border-color: rgb(195, 162, 115);
+    width: 456px;
+    min-height: 88px;
+    padding: 15px 20px 15px 18px;
+    transition-property: opacity, translate;
+    transition-duration: 0.12s;
 }
+#frame.arriving { opacity: 0; translate: 0 6px; }
 
 #portrait {
     width: 56px;
@@ -23,9 +23,10 @@
     margin-right: 12px;
     align-self: center;
     flex-shrink: 0;
-    background-color: rgb(54, 83, 92);
-    border-width: 1px;
-    border-color: rgb(125, 97, 70);
+    background-color: rgb(58, 40, 42);
+    border-width: 2px;
+    border-top-color: rgb(70, 42, 38); border-left-color: rgb(92, 58, 46);
+    border-right-color: rgb(140, 95, 62); border-bottom-color: rgb(166, 120, 78);
 }
 
 #content { flex-grow: 1; flex-shrink: 1; }
@@ -38,15 +39,16 @@
 #speaker, #text {
     margin: 0;
     padding: 0;
-    -unity-font-definition: url("../../Art/Fonts/PixelifySans/PixelifySans.ttf");
+    -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf");
 }
 
-#speaker { font-size: 15px; color: rgb(232, 192, 105); margin-bottom: 3px; }
-#text { font-size: 14px; color: rgb(244, 234, 210); white-space: normal; }
+#speaker { font-size: 19px; color: rgb(232, 192, 105); margin-bottom: 3px; }
+#text { font-size: 18px; color: rgb(244, 234, 210); white-space: normal; }
+#text.large { font-size: 22px; }
 
 #arrow {
     position: absolute;
-    right: 8px; bottom: 7px;
+    right: 18px; bottom: 15px;
     width: 6px; height: 6px;
     background-color: rgb(232, 192, 105);
 }

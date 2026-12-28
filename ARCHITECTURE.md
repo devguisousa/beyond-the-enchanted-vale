@@ -57,7 +57,10 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 - Mudou o formato: aumentar `SaveData.CurrentVersion` e tratar a versão antiga.
 - Canteiros são salvos pela ordem. Novos canteiros entram sempre no fim da lista.
 - Nome da empresa e do produto definem a pasta do salvamento. Não mudar sem migrar.
-- `GameSettings` guarda preferências do jogador fora do jogo salvo.
+- `GameSettings` guarda preferências do jogador fora do jogo salvo. Cada opção tem uma propriedade, e quem a usa lê na hora. Opção nova: criar a propriedade, usar no jogo e só então pôr a linha em `OptionsPanel`.
+- `KeyMap` diz que tecla faz cada `Command`. Ler sempre por ele, nunca pela tecla direta. Andar, correr e interagir são fixos.
+- Testes chamam `GameSettings.Detach(true)`, para não tocar nas preferências de quem testa.
+- `UI/Common/Common.uss` tem o que todas as telas dividem: letra, moldura de madeira, botões e placas. Tela nova começa por ele.
 - `HeroActions` toca plantar e regar. O efeito acontece no meio do gesto, ou na hora se a animação estiver desligada.
 
 ## Protagonista e textos
@@ -165,3 +168,9 @@ Arte/pixellab/mapa.py -> valley_road_layout.json -> ValleyRoadBuilder -> ValleyR
 ## Ramos do Git
 - `main`: só etapas aprovadas.
 - Trabalho novo em um ramo por funcionalidade.
+
+## Efeitos e sons
+- Fogo e água dos feitiços são simulados em `Arte/pixellab/fluidos.py` (motor) e `elementos.py` (cada feitiço). A magia arcana e as marcas no chão vêm da oficina do PixelLab.
+- `GroundScar.Leave` deixa a marca de um golpe no chão. Quem é atingido em cheio não gera marca.
+- `Arte/som/feiticos.py`, `monstros.py` e `armas.py` geram os sons por código, com variações. O nome do arquivo é o do enum `Sfx`, seguido de um número.
+- Cada `EnemyData` tem presença, aviso, golpe, dor, morte e, se for pesado, passo.

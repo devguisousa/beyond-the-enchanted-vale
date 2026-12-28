@@ -1,8 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Common/Common.uss" />
     <Style src="Hud.uss" />
     <ui:VisualElement name="screen" picking-mode="Ignore">
-        <ui:Label name="clock" picking-mode="Ignore" />
-        <ui:VisualElement name="purse" picking-mode="Ignore">
+        <ui:Label name="clock" class="wood-tag" picking-mode="Ignore" />
+        <ui:VisualElement name="purse" class="wood-tag" picking-mode="Ignore">
             <ui:VisualElement class="coin" picking-mode="Ignore" />
             <ui:Label name="coins" picking-mode="Ignore" />
         </ui:VisualElement>
@@ -83,16 +84,16 @@
         </ui:VisualElement>
         <ui:VisualElement name="bottom" picking-mode="Ignore">
             <ui:VisualElement name="hints" picking-mode="Ignore">
-                <ui:VisualElement name="hint-row" class="hint-row" picking-mode="Ignore">
+                <ui:VisualElement name="hint-row" class="hint-row wood-tag" picking-mode="Ignore">
                     <ui:Label name="hint-key" class="hint-key" text="E" picking-mode="Ignore" />
                     <ui:Label name="hint" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:VisualElement name="gift-row" class="hint-row" picking-mode="Ignore">
-                    <ui:Label class="hint-key" text="G" picking-mode="Ignore" />
+                <ui:VisualElement name="gift-row" class="hint-row wood-tag" picking-mode="Ignore">
+                    <ui:Label name="gift-key" class="hint-key" text="G" picking-mode="Ignore" />
                     <ui:Label name="gift-hint" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:VisualElement name="eat-row" class="hint-row" picking-mode="Ignore">
-                    <ui:Label class="hint-key" text="F" picking-mode="Ignore" />
+                <ui:VisualElement name="eat-row" class="hint-row wood-tag" picking-mode="Ignore">
+                    <ui:Label name="eat-key" class="hint-key" text="F" picking-mode="Ignore" />
                     <ui:Label text="Comer" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>

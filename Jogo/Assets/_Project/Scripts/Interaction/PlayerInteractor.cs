@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using EnchantedVale.Player;
 using EnchantedVale.Relations;
+using EnchantedVale.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -36,7 +37,7 @@ namespace EnchantedVale.Interaction
             Hint = target?.HintFor(player);
             var receiver = target is Component person ? person.GetComponent<GiftReceiver>() : null;
             GiftHint = receiver != null ? receiver.HintFor(player) : null;
-            if (GiftHint != null && Keyboard.current != null && Keyboard.current.gKey.wasPressedThisFrame)
+            if (GiftHint != null && KeyMap.Pressed(Command.Gift))
             {
                 ChangeTarget(null);
                 receiver.Give(player);

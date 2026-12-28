@@ -1,0 +1,58 @@
+/* O que todas as telas têm em comum: letra, madeira, papel e botões. Medidas em pixels da resolução base (640x360). */
+.screen-font {
+    -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf");
+    color: rgb(244, 234, 210);
+    font-size: 16px;
+}
+
+/* moldura de vigas pregadas, com o fundo escuro */
+.wood-panel {
+    padding: 16px 18px 14px 18px;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../../Art/UI/Frames/painel.png");
+    -unity-slice-left: 14; -unity-slice-right: 14; -unity-slice-top: 14; -unity-slice-bottom: 14;
+}
+
+.wood-button {
+    height: 24px;
+    margin: 0;
+    padding: 0 9px 3px 9px;
+    border-width: 0;
+    border-radius: 0;
+    font-size: 15px;
+    color: rgb(255, 244, 218);
+    text-shadow: 1px 1px 0 rgb(67, 40, 43);
+    -unity-text-align: middle-center;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../../Art/UI/Frames/botao_normal.png");
+    -unity-slice-left: 7; -unity-slice-right: 7; -unity-slice-top: 6; -unity-slice-bottom: 7;
+}
+
+.wood-button:hover, .wood-button:focus { background-image: url("../../Art/UI/Frames/botao_sobre.png"); }
+.wood-button:active { background-image: url("../../Art/UI/Frames/botao_apertado.png"); padding: 1px 9px 2px 9px; }
+.wood-button:disabled { background-image: url("../../Art/UI/Frames/botao_apagado.png"); color: rgb(176, 168, 160); opacity: 1; }
+
+.sign {
+    position: absolute;
+    width: 76px; height: 24px;
+    margin: 0;
+    padding: 2px 0 0 0;
+    border-width: 0;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+    color: rgb(222, 196, 158);
+    text-shadow: 1px 1px 0 rgb(50, 28, 30);
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../../Art/UI/Frames/placa.png");
+}
+
+.sign:hover, .sign:focus { color: rgb(255, 240, 204); }
+.sign.active { color: rgb(255, 244, 208); background-image: url("../../Art/UI/Frames/placa_ativa.png"); }
+
+/* plaquinha de madeira para o que fica sempre na tela */
+.wood-tag {
+    background-color: rgba(38, 24, 28, 0.9);
+    border-width: 1px;
+    border-top-color: rgb(166, 120, 78); border-left-color: rgb(140, 95, 62);
+    border-right-color: rgb(92, 58, 46); border-bottom-color: rgb(70, 42, 38);
+}

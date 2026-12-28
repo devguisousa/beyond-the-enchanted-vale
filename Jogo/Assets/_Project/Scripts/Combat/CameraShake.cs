@@ -1,3 +1,4 @@
+using EnchantedVale.Settings;
 using UnityEngine;
 
 namespace EnchantedVale.Combat
@@ -12,6 +13,7 @@ namespace EnchantedVale.Combat
         /// <param name="pixels">Força do tremor. Vale o mais forte, sem somar.</param>
         public static void Kick(float pixels)
         {
+            if (!GameSettings.CameraShake) return;
             strength = Mathf.Max(Current(), pixels);
             last = Time.time;
         }

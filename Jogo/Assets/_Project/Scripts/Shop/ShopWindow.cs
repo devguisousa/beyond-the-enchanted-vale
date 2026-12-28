@@ -5,6 +5,7 @@ using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.Sound;
 using EnchantedVale.UI;
+using EnchantedVale.Settings;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
@@ -86,7 +87,7 @@ namespace EnchantedVale.Shop
         void Update()
         {
             if (!IsOpen || Time.frameCount == openedFrame || Keyboard.current == null) return;
-            if (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.tabKey.wasPressedThisFrame) Close();
+            if (Keyboard.current.escapeKey.wasPressedThisFrame || KeyMap.Pressed(Command.Bag)) Close();
         }
 
         void Close()
