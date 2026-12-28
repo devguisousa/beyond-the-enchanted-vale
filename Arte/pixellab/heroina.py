@@ -5,7 +5,6 @@ O rosto, a altura e as animações são os mesmos, então tudo o que serve para 
 para o outro. Pode ser trocada por uma versão do PixelLab quando houver saldo.
 """
 import math
-import random
 import sys
 from PIL import Image
 
@@ -67,81 +66,41 @@ def recolorir(q, topo):
     return q
 
 
-def massa(o, cx, y0, larg, alt, sway, curva=0.0, luz=.25, ponta=.55, contorno=True):
-    """Cabelo comprido em mechas: cada uma tem comprimento, curva e balanço próprios, e afina até a ponta."""
-    r = random.Random(int(larg * 7 + alt * 3)); n = max(1, round(larg / 2.6)); px = {}
-    ordem = sorted(range(n), key=lambda k: -abs(k - (n - 1) / 2))       # as de fora primeiro; as do meio por cima
-    dados = [(r.uniform(-.14, .06), r.uniform(-.7, .7), r.uniform(0, 6.28), r.uniform(.8, 1.25)) for _ in range(n)]
-    for k in ordem:
-        falta, amp, fase, solto = dados[k]; u = (k + .5) / n; base = cx + (u - .5) * larg * .92; borda = abs(u - .5) * 2
-        comp = max(4, int(alt * (1 + falta - borda * ponta * .22))); fecha = (cx - base) * ponta * .55; esp = min(3.6, larg / n + 1.3) if n > 1 else larg
-        for j in range(comp):
-            f = j / (comp - 1); w = esp * (1 if f < .5 else 1 - ((f - .5) / .5) ** 1.7 * .82)
-            c = base + fecha * f ** 1.8 + sway * solto * f ** 1.6 + curva * math.sin(f * math.pi) + amp * math.sin(f * 4.2 + fase) * f
-            x0 = int(math.floor(c - w / 2 + .5)); x1 = max(x0 + 1, int(math.floor(c + w / 2 + .5)))
-            for x in range(x0, x1):
-                e = (x - x0) / max(1, x1 - x0 - 1) if x1 - x0 > 1 else .5
-                v = 1.25 + (u - luz) * 1.5 + (.75 if e > .8 else -.45 if e < .3 else 0) + f * .9 + (.5 if k % 2 else 0)
-                if .10 < f < .30 and u < .72:                          # brilho no alto, quebrado de mecha em mecha
-                    v -= 1.05 - (k % 3) * .25
-                px[(x, y0 + j)] = FIO[max(0, min(4, int(v)))]
-    if contorno:
-        for (x, y) in px:
-            for i, j in ((1, 0), (-1, 0), (0, 1)):
-                p = (x + i, y + j)
-                if p not in px and 0 <= p[0] < o.width and 0 <= p[1] < o.height:
-                    o.putpixel(p, LINHA)
-    for (x, y), c in px.items():
-        if 0 <= x < o.width and 0 <= y < o.height:
-            o.putpixel((x, y), c + (255,))
+_natural, _longo = [], []
+
+
+def penteado_natural():
+    """Mechas do cabelo de sempre dos irmãos: redemoinho à direita, franja jogada e nuca curta."""
+    import figurino as f
+    if not _natural:
+        _natural.extend(f.anel(95, 265, 8, 15, 5, var=1) + [f.mecha(a, b, w, vira=v, cima=c) for a, b, w, v, c in ((-86, 14, 5, 0, 0), (86, 14, 5, 0, 0), (-56, 13, 5, -14, .4), (-30, 12.4, 5.4, -20, .9), (-2, 12.4, 5.4, -26, 1.3), (24, 12.4, 5.2, 18, 1.1), (54, 13, 5, 20, .6))])
+        _longo.extend([f.mecha(fi, fim, w, a, tom=k, ponta=.42, cima=c) for fi, fim, w, a, k, c in ((104, 23.5, 5, .6, .2, 0), (122, 27, 5.2, .3, 0, .2), (142, 26, 5, 0, .3, 0), (160, 29, 5.6, -.4, 0, .5), (181, 28, 5.4, -.4, -.2, .3), (199, 30, 5.4, -.4, 0, .6), (218, 27.6, 5.2, 0, .2, .1), (238, 28.4, 5, .3, 0, .3), (257, 24, 5, .6, 0, 0))] + [f.mecha(-88, 26, 5, 1.2, cima=.6), f.mecha(88, 25, 4.8, 1.2, cima=.6), f.mecha(-76, 20.5, 3.6, 1, cima=.9, ponta=.6), f.mecha(76, 21.5, 3.4, 1, cima=.9, ponta=.6)])
+    return _natural, _longo
 
 
 def pentear(o, q, d, cabelo=None):
-    """Refaz o alto da cabeça: fios que saem do topo e acompanham o crânio, com brilho em arco."""
+    """Refaz o alto da cabeça sem mudar a silhueta: mechas largas que saem do redemoinho, com brilho em arco."""
     import figurino as f
-    seg, topo, x0, x1 = f.partes(q, d); meio = (x0 + x1 + 1) / 2; cabelo = cabelo or FIO
-    # redemoinho de onde saem os fios, e mechas largas que descem dele
-    cx, cy = meio + (2.5, -1.5, -3.5, -1, 0)[d], topo + (1.5, 1.5, 2, 3, 4)[d]; esq = [random.Random(k * 31 + 7 + d).uniform(-.5, .5) for k in range(40)]
+    seg, topo, x0, x1 = f.partes(q, d); ax = int((x0 + x1 + 1) / 2); cabelo = cabelo or FIO; px = {}
+    tras, frente = f.tecer(d, penteado_natural()[0], vol=1.4, alto=.8, polo=(1.6, -.6), brilho=(4.2, 8))
     for (x, y), k in seg.items():
-        if k != "cabelo" or not o.getpixel((x, y))[3]:
-            continue
-        dx, dy = x - cx + .01, y - cy; r = math.hypot(dx, dy * 1.1); a = math.atan2(dy + 1.5, dx) + .07 * r * (1 if dx < 0 else -1) * .35
-        t = (a + math.pi) / (2 * math.pi) * 15; n = int(t) % 40; u = t - int(t); lado = (x - x0) / (x1 - x0)
-        v = 1.15 + lado * 1.1 + esq[n] * .7 + (1.05 if u < .16 and r > 3 else .35 if u > .86 else 0) + max(0, y - topo - 8) * .16
-        alto = topo + 3.6 + abs(x - (x0 + x1) / 2 + 2) * .22                 # arco de brilho, cortado pelas divisões das mechas
-        if alto <= y < alto + 2.2 and lado < .74 and u > .2:
-            v -= 1.1
-        elif y < topo + 2:
-            v += .5
-        o.putpixel((x, y), tuple(cabelo[max(0, min(4, int(v)))]) + (255,))
+        if k == "cabelo" and o.getpixel((x, y))[3]:
+            p = (x - ax, y - topo); n = frente.get(p, tras.get(p)); px[x, y] = 3 if n is None else min(4, n + (y == topo + 1 and n < 2))
+    for (x, y), n in f.limpar(px).items():
+        o.putpixel((x, y), tuple(cabelo[n]) + (255,))
     return o
 
 
 def quadro(q, d, i, forca):
     """d: 0 sul, 1 sudeste, 2 leste, 3 nordeste, 4 norte. forca: quanto o cabelo balança."""
-    topo, x0, x1 = achar_cabeca(q)
+    import figurino as f
+    topo, x0, x1 = achar_cabeca(q); guia = q; meio = (x0 + x1 + 1) / 2
     q = pentear(recolorir(q, topo), q, d)
-    meio = (x0 + x1 + 1) / 2
     s = forca * math.sin(i / 8 * 4 * math.pi - .8)
     vento = -forca * 1.8 if d in (1, 2, 3) else 0          # ao andar de lado, vai para trás
-    tras, frente = Image.new("RGBA", q.size, (0, 0, 0, 0)), Image.new("RGBA", q.size, (0, 0, 0, 0))
-    if d == 0:
-        massa(tras, meio, topo + 8, x1 - x0 + 5, 19, s, ponta=.25)
-        massa(frente, x0 + .5, topo + 10, 3, 11, s * .5, -.6)
-        massa(frente, x1 + 1, topo + 10, 3, 11, s * .5, .6, luz=0)
-    elif d == 1:
-        massa(tras, x0 + 5, topo + 8, 13, 20, s + vento, -1.4, ponta=.3)
-        massa(frente, x0 + 2, topo + 10, 4, 13, s * .6 + vento * .6, -.8)
-    elif d == 2:
-        massa(tras, x0 + 5, topo + 7, 11, 21, s + vento * 1.3, -1.8, ponta=.35)
-        massa(frente, x0 + 4, topo + 9, 7, 16, s + vento, -1.4)
-    elif d == 3:
-        massa(frente, meio - 1, topo + 9, x1 - x0 + 1, 18, s + vento * .8, -.8)
-    else:
-        massa(frente, meio, topo + 9, x1 - x0 + 2, 18, s)
-    o = Image.new("RGBA", q.size, (0, 0, 0, 0))
-    o.alpha_composite(tras); o.alpha_composite(q); o.alpha_composite(frente)
-    return o
+    tras, frente = f.tecer(d, penteado_natural()[1], s, vento, vol=.5, nuca=0)
+    corte = {0: 7, 1: 7, 2: 6}.get(d, 5)                   # o alto da cabeça continua o de sempre
+    return f.por_cabelo(q, guia, d, topo, meio, {p: n for p, n in tras.items() if p[1] >= corte}, {p: n for p, n in frente.items() if p[1] >= corte + (abs(p[0]) < 5 if d > 2 else 0) and (d > 2 or p[0] < (99, 4, 1)[d])})
 
 
 def pentear_folha(im):

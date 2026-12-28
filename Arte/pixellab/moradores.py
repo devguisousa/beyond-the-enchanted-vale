@@ -46,17 +46,36 @@ def vestida(q, cabelo, xale, vestido, iris=(108, 76, 60)):
 
 def dalva(q, d, i, a):
     """Cabelo branco, xale cor de areia e vestido azul-petróleo, com os olhos escuros."""
-    return vestida(q, [(244, 238, 226), (214, 206, 200), (172, 162, 166), (122, 112, 124), (78, 70, 86)], [(214, 180, 136), (180, 142, 104), (132, 98, 78), (84, 60, 56)], [(78, 122, 126), (56, 94, 104), (40, 70, 84), (28, 48, 62)], (104, 138, 118))
+    tons = [(244, 238, 226), (214, 206, 200), (172, 162, 166), (122, 112, 124), (78, 70, 86)]
+    return mechas_nas_costas(vestida(q, tons, [(214, 180, 136), (180, 142, 104), (132, 98, 78), (84, 60, 56)], [(78, 122, 126), (56, 94, 104), (40, 70, 84), (28, 48, 62)], (104, 138, 118)), q, d, tons, ONDAS_DALVA)
+
+
+def mechas_nas_costas(o, q, d, tons, mechas, ate=99):
+    """De costas, o cabelo da Morgana trocado de cor virava uma mancha lisa: aqui ganha mechas, dentro da mesma silhueta."""
+    if d < 3:
+        return o
+    meio_tom = lambda i, k: tuple(int(a * k + b * (1 - k)) for a, b in zip(tons[i], tons[i + 1])); luz = [tons[0], tons[1], meio_tom(1, .45), meio_tom(2, .75), tons[2]]
+    bb = q.getbbox(); topo, ax, fios = bb[1], (bb[0] + bb[2]) // 2, set(tons); _, frente = f.tecer(d, mechas, vol=1.6, alto=.6, nuca=0, brilho=(4.4, 8))
+    for (x, y), n in frente.items():
+        p = (x + ax, y + topo)
+        if 0 < y < ate and 0 <= p[0] < Q and 0 <= p[1] < Q and o.getpixel(p)[:3] in fios:
+            o.putpixel(p, luz[max(n, 1 if y > 13 else 0)] + (255,))
+    return o
+
+
+ONDAS_DALVA = f.anel(80, 280, 9, 34, 8, larg=5.4, var=3, abre=3.4, onda=.9, fase=.6, ponta=.4)
+NUCA_MAELIS = f.anel(80, 280, 8, 17, 5, var=.8, vira=0)
 
 
 def faixa(cor):
     """Faixa na testa, com ponta para trás."""
     def por(o, seg, d, topo, x0, x1, meio):
-        for x in range(x0 - 1, x1 + 2):
+        for x in range(x0 - 4, x1 + 5):
+            u = (x - meio) / 9; cai = round((1.4 if d < 3 else -1.2) * (1 - u * u)); y = topo + 5 + cai + (d > 2) * 2
             for k in range(2):
-                p = o.getpixel((x, topo + 6 + k))
-                if p[3] and sum(p[:3]) > 110:
-                    o.putpixel((x, topo + 6 + k), (cor if k == 0 else tuple(int(v * .7) for v in cor)) + (255,))
+                p = o.getpixel((x, y + k))
+                if p[3] and p[:3] != LINHA[:3]:
+                    o.putpixel((x, y + k), tuple(int(v * ((1, .72)[k] - (.14 if u > .55 else 0))) for v in cor) + (255,))
     return por
 
 
@@ -68,6 +87,7 @@ LOIRO = [(236, 206, 138), (206, 166, 98), (164, 124, 76), (116, 84, 62), (74, 54
 CLARO = [(226, 206, 160), (192, 166, 120), (150, 124, 92), (106, 84, 70), (70, 54, 54)]
 GRISALHO = [(186, 176, 172), (150, 140, 142), (114, 104, 112), (80, 72, 84), (52, 46, 60)]
 BRANCO = [(244, 240, 232), (212, 206, 204), (170, 162, 168), (120, 112, 126), (78, 72, 86)]
+NEVE = [(250, 246, 240), (228, 223, 220), (194, 187, 191), (146, 137, 148), (92, 84, 98)]
 CARMIM = [(190, 84, 72), (150, 58, 58), (112, 42, 50), (78, 30, 42), (48, 22, 34)]
 FERRO = [(130, 104, 90), (98, 76, 70), (70, 52, 54), (48, 35, 42), (32, 23, 32)]
 PELE = [(252, 212, 178), (236, 178, 140), (206, 138, 108), (158, 98, 82)]
@@ -171,10 +191,12 @@ def pessoa(cabelo, roupa, penteado=None, depois=None, barba=None, jovem=False, f
     def montar(q, d, i, a):
         seg, topo, x0, x1 = f.partes(q, d); meio = (x0 + x1 + 1) / 2
         s = (.3 if not a else 1.0) * math.sin((i if a else 0) / 8 * 4 * math.pi - .9); v = -1.4 if a and d in (1, 2, 3) else 0
-        o = h.pentear(f.vestir(q, seg, {**roupa, "cabelo": h.FIO}, topo, meio, d), q, d)
+        o = f.vestir(q, seg, {**roupa, "cabelo": h.FIO}, topo, meio, d); o = o if isinstance(penteado, str) else h.pentear(o, q, d)
         if roupa.get("sobre"):
             roupa["sobre"](o, seg, topo, meio, d)
-        if penteado:
+        if isinstance(penteado, str):
+            o = arrumar(penteado, o, q, seg, d, s, v, topo, x0, x1, roupa.get("pele", PELE))
+        elif penteado:
             o = penteado(o, q, seg, d, s, v, topo, x0, x1) or o
         o = f.tingir(o, cabelo, fitas)
         if barba:
@@ -184,16 +206,6 @@ def pessoa(cabelo, roupa, penteado=None, depois=None, barba=None, jovem=False, f
         afinar(o, topo)
         return lina.encurtar(o, round(meio), jovem) if jovem else o
     return montar
-
-
-COQUE = ("...0..1...", "..0112..1.", ".101121.2.", ".0112212..", "1011221233", ".112123233", ".21122323.", "..ff22ff..", "...3223...")
-
-
-def coque(o, q, seg, d, s, v, topo, x0, x1):
-    """Coque frouxo no alto, com pontas soltas."""
-    meio = (x0 + x1 + 1) // 2; cx, cy = ((meio, topo - 1), (meio - 4, topo), (x0 + 1, topo + 3), (meio - 3, topo + 2), (meio, topo + 3))[d]
-    px = {(cx - 5 + x, cy - 6 + y): (lina.FITA[0] if k == "f" else h.FIO[int(k)]) for y, l in enumerate(COQUE) for x, k in enumerate(l) if k != "."}
-    f.colar(o, {p: c for p, c in px.items() if d > 1 or not o.getpixel(p)[3] or sum(o.getpixel(p)[:3]) < 60})
 
 
 def contornar_cabeca(o, topo, ate):
@@ -265,17 +277,158 @@ def _rosto_calvo(o, seg, d, topo, x0, x1, meio):
     contornar_cabeca(o, topo, 19)
 
 
-def trancado(o, q, seg, d, s, v, topo, x0, x1):
-    """Trança única, jogada sobre o ombro."""
-    r = f.solto(o, q, d, s * .5, v * .5, topo, x0, x1, 9)
-    x = (x1 - 2, x0 + 2, x0 + 3, x0 + 3, (x0 + x1) // 2 - 2)[d]; lina.cabelo(r, lina.TRANCA + ("..1..", "..2.."), x, topo + 13, s * 1.4 + v, (.8, -.6, -1, -.6, 0)[d], d == 0); return r
+# ------------------------------------------------------------------ o cabelo de cada um
+M_, A_ = f.mecha, f.anel
 
 
-def puffs(o, q, seg, d, s, v, topo, x0, x1):
-    """Dois pompons crespos."""
-    P = ("..1.11...", ".1101121.", "110112122", "101121223", "112122233", ".21223233", "..223333.", "...333...")
-    for lado in (((-1, 1), (-1,), (-1,), (-1, 1), (-1, 1))[d]):
-        x = x0 - 4 if lado < 0 else x1 - 3; f.mascara(o, P, x + (2 if d in (1, 2) else 0), topo - 3 + (1 if d == 2 else 0), lado > 0)
+def coque_alto(o, d, s, v, topo, ax):
+    """Coque cheio no alto da cabeça, enrolado para um lado, com duas pontas que escapam."""
+    x, y = ((0, -2), (-3, -1), (-5, 0), (-3, 1), (0, 1))[d]; x += ax; y += topo
+    R = ("...122...", ".1101233.", "110012233", "101122334", "112112334", ".22222343", "..33344..")
+    px = {(x - 4 + i, y - 5 + j): int(k) for j, l in enumerate(R) for i, k in enumerate(l) if k != "."}; f.fio(px, x + 4, y - 6, 3, 1, 1.5, tom=2); f.fio(px, x - 4, y - 1, 4, 1.2, -1.6, tom=2)
+    o = f.soltar(o, px, d < 2)
+    for i in range(-2, 3):
+        p = (x + i, y + 2)
+        if d > 1 or o.getpixel(p)[:3] in (LINHA[:3], h.FIO[4]):
+            o.putpixel(p, lina.FITA[0 if i < 1 else 1] + (255,))
+    return o
+
+
+def coque_baixo(o, d, s, v, topo, ax):
+    """Coque frouxo na nuca, meio desfeito."""
+    x, y = ((7, 12), (-8, 11), (-9, 10), (-4, 12), (0, 12))[d]; x += ax; y += topo
+    R = (("..1122..", ".1012233", "11012123", "12101223", "12211234", ".2322334", "..33344.") if d > 2 else (".1122.", "110123", "101223", "112234", "121234", ".2334."))
+    px = {(x - len(R[0]) // 2 + i, y - 3 + j): int(k) for j, l in enumerate(R) for i, k in enumerate(l) if k != "."}
+    f.fio(px, x + (2 if d > 2 else -1), y + 3, 5, 1.6, .6, tom=2.4, balanco=s + v * .5); f.fio(px, x - 3, y + 2, 4, 1.2, -1, tom=2, balanco=s + v * .5); o = f.soltar(o, px, d < 2)
+    if d > 2:
+        for i in range(-2, 2):
+            o.putpixel((x + i, y - 4), lina.FITA[0 if i < 1 else 1] + (255,))
+    return o
+
+
+def tranca_no_ombro(lado, comeco=13, grossa=True):
+    """Trança única sobre um ombro. lado: -1 à esquerda do desenho, 1 à direita."""
+    des = lina.TRANCA + ("..1..", "..2..") if grossa else lina.TRANCA_FINA + (".12.", ".2..")
+
+    def por(o, d, s, v, topo, ax):
+        if lado < 0:
+            x, inc = (ax - 9, ax - 6, ax - 5, ax - 6, ax - 7)[d], (-.6, -.6, -1, -.6, -.4)[d]
+        else:
+            x, inc = (ax + 3, ax + 3, ax - 6, ax - 4, ax + 1)[d], (.8, .4, -1, -.6, .4)[d]
+        if lado > 0 and d in (1, 2):                                   # cai do ombro de lá para a frente do peito
+            lina.cabelo(o, lina.TRANCA_FINA, ax + (3, 2)[d - 1], topo + comeco + 1, s + v * .6, -.4); return o
+        lina.cabelo(o, des, x, topo + comeco, s * 1.4 + v, inc, lado > 0); return o
+    return por
+
+
+def pompons(o, d, s, v, topo, ax):
+    """Dois pompons crespos, um mais alto que o outro."""
+    px = {}
+    for lado, sobe in ((-1, 0), (1, 1)):
+        if d in (1, 2) and lado > 0:
+            continue
+        bola = f.crespa(d, 4.9, 4.4, 0, 0, semente=9 + lado, onda=.9, ate=6, cara=False); x = ax + ((9 if lado > 0 else -9) if d in (0, 3, 4) else -7 if d == 1 else -4) + (1 if d == 3 else 0)
+        px.update({(x + i + round(s * .4 + v * .3), topo + sobe - 1 + j): min(4, n + (1 if lado > 0 else 0)) for (i, j), n in bola.items()})
+    o = f.soltar(o, px, d < 2)
+    return o
+
+
+def maria_chiquinha(o, d, s, v, topo, ax):
+    """Marias-chiquinhas curtas e cheias, viradas para fora, presas com fita."""
+    px, nos = {}, []
+    for lado in {0: (-1, 1), 1: (-1,), 2: (-1,), 3: (-1, 1), 4: (-1, 1)}[d]:
+        x, y = ax + ({0: -9, 1: -8, 2: -8, 3: -8, 4: -9}[d] if lado < 0 else {0: 9, 3: 8, 4: 8}[d]), topo + 8 + (lado > 0); b = s * 1.3 + v
+        f.fio(px, x, y, 9, 4.6, lado * 1.8, lado * 1.3, tom=2 + (lado > 0) * .6, balanco=b); f.fio(px, x + lado * 1.6, y + 1, 6, 2.6, lado * 2.4, lado, tom=2.4, balanco=b); nos.append((x, y - 1))
+    o = f.soltar(o, px)
+    for x, y in nos:
+        for i, j in ((-1, 0), (0, 0), (1, 0), (0, 1)):
+            o.putpixel((x + i, y + j), lina.FITA[0 if j == 0 and i < 1 else 1] + (255,))
+    return o
+
+
+def rabo(alt, larg, alto, fita, dx=0):
+    return lambda o, d, s, v, topo, ax: f.rabo(o, None, d, s, v, topo, ax - 7 + dx, ax + 7 + dx, alt, larg, alto, fita)
+
+
+def lenco_ysla(o, d, s, v, topo, ax):
+    """Lenço largo amarrado na frente; o crespo transborda por cima e por trás."""
+    P = [(238, 180, 108), (214, 146, 78), (170, 102, 62), (122, 66, 54)]; E, D_ = {0: (-8, 8), 1: (-8, 7), 2: (-8, 6), 3: (-8, 7), 4: (-8, 7)}[d]
+    for x in range(E, D_ + 1):
+        u = (x - E) / (D_ - E); cai = round(1.6 * (1 - (2 * u - 1) ** 2)) * (1 if d < 3 else -1) + (2 if d == 2 and u < .4 else 0)
+        for j in range(4):
+            p = (ax + x, topo + 4 + cai + j)
+            if o.getpixel(p)[3]:
+                o.putpixel(p, P[(0 if j == 0 and u < .6 else 1 if j < 2 else 2) + (1 if u > .72 else 0) if j < 3 or u > .1 else 2] + (255,))
+    nx = ax + (3, 6, 6, 0, 0)[d]
+    if d < 3:
+        for i, j, k in ((0, 2, 1), (1, 2, 2), (-1, 1, 0), (-2, 0, 0), (-1, 0, 1), (2, 1, 1), (3, 0, 1), (2, 0, 0), (0, 3, 3), (1, 3, 3)):
+            o.putpixel((nx + i, topo + 2 + j), P[k] + (255,))
+    return o
+
+
+# mechas: a forma do cabelo. O resto são ajustes do crânio: vol (largura), alto (altura), polo (de onde saem os fios).
+PENTES = {
+    # ferreiro: curto, jogado para trás, com entradas
+    "garrick": dict(mechas=A_(95, 265, 7, 15.5, 5) + [M_(-84, 13.5, 4.6), M_(84, 13.5, 4.6)] + [M_(-58, 9, 5, vira=-10), M_(-30, 7.4, 4.8, sobe=1.4, vira=-20, cima=.5), M_(-4, 8, 5, sobe=2.4, vira=14, cima=1), M_(26, 7.2, 5, sobe=1.6, vira=18, cima=.6), M_(58, 9.2, 5, vira=10)], alto=.4, brilho=(3, 6)),
+    # taverneira: coque alto, franja aberta e dois fios compridos junto do rosto
+    "cecilia": dict(mechas=A_(95, 265, 8, 15, 3, var=.8) + [M_(-86, 13, 5), M_(86, 13, 5), M_(-70, 18, 2.8, 1, cima=.8, ponta=.7), M_(72, 17, 2.8, 1, cima=.8, ponta=.7), M_(-14, 10.6, 5.4, vira=-46, cima=1.2), M_(10, 10.2, 5.2, vira=44, cima=1), M_(-44, 10.6, 4.6, vira=-24), M_(46, 10.8, 4.6, vira=24)], polo=(0, 1), extra=coque_alto),
+    # carpinteiro: loiro na altura da orelha, franja jogada, toco de rabo
+    "thorne": dict(mechas=A_(95, 265, 7, 15.4, 6, abre=.8) + [M_(-84, 16.4, 4.6, 1.4, ponta=.6), M_(84, 15.6, 4.6, 1.6, ponta=.6), M_(-60, 13.4, 4.4, .8, vira=-10, cima=.5, ponta=.6), M_(-40, 11, 4.6, vira=16, cima=.6, ponta=.6), M_(-14, 12.4, 5, vira=24, cima=1.2, ponta=.65), M_(16, 11, 4.6, vira=26, cima=.9, ponta=.6), M_(44, 12.8, 4.6, .8, vira=18, cima=.6, ponta=.6)], polo=(-2.5, .5), vol=.4, solta=1.1, extra=rabo(8, 4, 11, (110, 74, 58))),
+    # sob o chapéu: ondas curtas que viram para fora na nuca
+    "bento": dict(mechas=A_(95, 265, 7, 16.5, 4, var=1, abre=1.4, ponta=.6) + [M_(-86, 14.6, 4.6, 1.2, ponta=.6), M_(86, 14.2, 4.6, 1.2, ponta=.6)] + A_(-66, 66, 5, 10, 7, var=.9)),
+    # professora: comprido e liso, risca de lado, franja em cortina
+    "eleanor": dict(mechas=A_(95, 265, 9, 27, 3, var=2.4, abre=.6, ponta=.3) + [M_(-88, 25, 4.8, .8, cima=.6), M_(88, 24, 4.6, .8, cima=.6), M_(-70, 18, 3.6, .8, cima=.9, ponta=.6), M_(-26, 12, 5.4, vira=-46, cima=1.4), M_(2, 11.4, 5.4, vira=48, cima=1.2), M_(34, 12.4, 5, vira=36, cima=.9), M_(-52, 12.5, 4.6, vira=-24, cima=.8)], polo=(-2.6, .6), vol=.3),
+    # médica: franja longa de lado e rabo alto e cheio
+    "marina": dict(mechas=A_(95, 265, 8, 14.6, 8, var=.7) + [M_(-86, 13.4, 5), M_(86, 13.4, 5), M_(76, 17, 2.8, 1, cima=.9, ponta=.7), M_(34, 11.4, 5.2, vira=-40, cima=.8), M_(6, 11.6, 5.6, vira=-46, cima=1.2), M_(-26, 12, 5.2, vira=-40, cima=1), M_(56, 10.6, 4.6, vira=18)], polo=(3, .6), extra=rabo(16, 7.4, 5, (206, 92, 84))),
+    # herborista: penteado para trás, testa alta, rabo baixo e comprido
+    "orvell": dict(mechas=A_(95, 265, 8, 16, 5, var=.8) + [M_(-84, 14.5, 4.8, .6), M_(84, 14.5, 4.8, .6), M_(-56, 10, 4.6, vira=-12), M_(-34, 7.6, 4.2, vira=-16, cima=.3), M_(-12, 7.2, 4.4, sobe=.8, cima=.6), M_(12, 6.6, 4.4, sobe=1, cima=.5), M_(36, 7.6, 4.2, vira=14, cima=.2), M_(60, 10, 4.6, vira=10)], alto=.2, brilho=(2.4, 5), extra=rabo(15, 5, 12, (120, 90, 60))),
+    # estalajadeiro: risca de lado, bem penteado, costeleta
+    "jonas": dict(mechas=A_(95, 265, 8, 14.8, 7, var=.6, ponta=.3) + [M_(-84, 13.8, 4.4), M_(84, 13.8, 4.4), M_(-60, 10.8, 4.6, vira=-10), M_(-40, 9, 4.2, vira=-14, cima=.3), M_(-19, 9.4, 5, vira=36, cima=1.3, sobe=2, ponta=.6), M_(4, 10.2, 4.8, vira=32, cima=1, sobe=.8, ponta=.6), M_(34, 11.2, 4.8, vira=26, cima=.7, ponta=.6)], polo=(-4.4, 1.6), risca=True, solta=1.1, brilho=(3.6, 7)),
+    # pedreiro: crespo alto, mais baixo dos lados
+    "davi": dict(crespo=dict(rx=9.4, ry=8.6, cy=5.4, cx=.4, testa=7.4, semente=4, ate=13)),
+    # viajante: franjão de lado, volumoso e desarrumado, trança sobre o ombro
+    "vessa": dict(mechas=A_(95, 265, 8, 17, 9, var=1.6, abre=.8) + [M_(-86, 18, 5.2, 1.8, ponta=.6, cima=.4), M_(86, 16.6, 5, 1.6, ponta=.6), M_(44, 13, 5.2, vira=26, cima=.8), M_(20, 11.6, 5.6, vira=-38, cima=1.3), M_(-10, 12.2, 5.6, vira=-44, cima=1.1), M_(-44, 14, 5, .8, vira=-28, cima=.8)], polo=(3, .6), vol=.8, alto=.5, extra=tranca_no_ombro(1)),
+    # sob a boina: branco, fofo dos lados
+    "sebastiao": dict(mechas=A_(95, 265, 7, 15.4, 5, var=1.2, abre=.8, ponta=.6) + [M_(-86, 14, 4.6, 1.8, sobe=.6, ponta=.6), M_(86, 13.4, 4.6, 1.8, sobe=.6, ponta=.6), M_(-66, 12.2, 4, 1), M_(68, 11.8, 4, 1)] + A_(-50, 50, 4, 8.6, 7, var=.8), vol=-.7, alto=-.8),
+    # aprendiz: espetado para cima e para trás
+    "rowan": dict(mechas=A_(95, 265, 7, 14.8, 5, var=1.2, ponta=.6) + [M_(-86, 14, 4.6, .8, ponta=.6), M_(86, 13.6, 4.6, .8, ponta=.6)] + A_(-62, 62, 5, 11.4, 13, var=1.3, larg=4.6, ponta=.65) + f.ESPETOS, brilho=(3.6, 6.6)),
+    # ajudante da taverna: chanel reto, franja cheia e fita
+    "livia": dict(mechas=A_(95, 265, 9, 18.4, 3, var=.5, ponta=.18, abre=.4) + [M_(-86, 18.6, 5, .8, ponta=.25, cima=.4), M_(86, 18.4, 5, .8, ponta=.25, cima=.4), M_(-68, 17.6, 3.4, -.2, ponta=.3, cima=.5), M_(70, 17.2, 3.4, -.2, ponta=.3, cima=.5)] + A_(-58, 58, 5, 10.7, 6, var=.5, larg=5, ponta=.22), vol=.4),
+    # moleira mirim: risca no meio, esticado, dois pompons
+    "nyra": dict(mechas=A_(95, 265, 8, 14.4, 6, var=.4, ponta=.25) + [M_(-84, 12.6, 5), M_(84, 12.6, 5), M_(-12, 8.4, 5.4, vira=-52, cima=.8), M_(12, 8.2, 5.4, vira=52, cima=.7), M_(-50, 9.6, 5, vira=-20), M_(50, 9.6, 5, vira=20)], polo=(0, 3), risca=True, extra=pompons, brilho=(4, 6.8)),
+    # ondas largas e cheias, caindo na testa
+    "caio": dict(mechas=A_(95, 265, 7, 16.6, 11, var=1.5, abre=2, larg=5.8, onda=1.2, ponta=.6) + [M_(-84, 15.6, 5.4, 2.6, onda=1.2, fase=1, ponta=.6), M_(84, 14.8, 5.4, 2.4, onda=1.2, fase=3, ponta=.6), M_(-58, 13, 5.2, 1.4, vira=-12, onda=1.2, fase=2, cima=.5, ponta=.6), M_(-32, 10.6, 5.4, vira=16, onda=1.3, fase=.6, cima=.9, ponta=.65), M_(-4, 12, 5.6, vira=-14, onda=1.3, fase=2.4, cima=1.3, ponta=.65), M_(26, 10.4, 5.2, vira=14, onda=1.3, fase=4, cima=1, ponta=.65), M_(54, 13, 5.2, 1.2, vira=12, onda=1.2, fase=5.4, cima=.7, ponta=.6), M_(-60, 5.5, 4.6, .6, sobe=3.4, vira=-30, ponta=.7, cima=1.6), M_(120, 5.5, 4.6, .8, sobe=2.8, vira=20, ponta=.7, cima=1.4)], vol=.9, alto=1, solta=1.3),
+    # marias-chiquinhas e franja curtinha
+    "clara": dict(mechas=A_(95, 265, 8, 14.6, 4, var=.5, ponta=.3) + [M_(-84, 12.8, 5), M_(84, 12.8, 5), M_(-46, 10.4, 5, ponta=.3), M_(-16, 9.8, 5.4, vira=-8, ponta=.35, cima=.5), M_(14, 10.4, 5.4, vira=8, ponta=.35, cima=.7), M_(46, 10.2, 5, ponta=.3)], polo=(0, 0), extra=maria_chiquinha),
+    # recém-acordado: topete torto e redemoinho atrás
+    "miguel": dict(mechas=A_(95, 265, 7, 15.2, 9, var=1.6, abre=1.2, ponta=.65) + [M_(-86, 14, 4.6, 1.8, ponta=.65), M_(86, 13, 4.6, 1.8, ponta=.65), M_(-58, 12.6, 4.4, vira=-8, ponta=.6), M_(-32, 10.4, 4.8, vira=-18, cima=.6, ponta=.65), M_(-4, 12, 4.8, vira=-22, cima=1, ponta=.65), M_(24, 10.2, 4.6, vira=-14, cima=.8, ponta=.65), M_(52, 12, 4.6, vira=14, ponta=.6)] + [M_(-170, 7.6, 4, 2.4, sobe=6, vira=24, ponta=.75, cima=1.6), M_(165, 8.2, 4.2, 3.4, sobe=4.4, vira=-20, ponta=.75, cima=1.6), M_(-120, 9, 4.2, 3.4, sobe=3.4, vira=-14, ponta=.75, cima=1), M_(160, 5, 4.2, .8, sobe=5.4, vira=20, ponta=.75, cima=2), M_(-60, 4.6, 3.8, .8, sobe=4.4, vira=-20, ponta=.75, cima=2)], polo=(1.5, -2.4), vol=.3, solta=1.2),
+    # menina de cabelo comprido, franja reta e mechas na frente do ombro
+    "wren": dict(mechas=A_(95, 265, 9, 24, 12, var=1.1, abre=1.6, ponta=.3) + [M_(-88, 22.5, 5, 1.6, cima=.5), M_(88, 22, 5, 1.6, cima=.5), M_(-70, 16.4, 3.4, .4, ponta=.25, cima=.8), M_(70, 16.2, 3.4, .4, ponta=.25, cima=.8)] + A_(-56, 56, 5, 10.8, 9, var=.7, ponta=.3), vol=.5),
+    # cortado em casa, com a tigela
+    "tomas": dict(mechas=A_(95, 265, 8, 13.4, 9, var=.5, ponta=.2) + [M_(-84, 13, 5, .4, ponta=.2), M_(84, 12.6, 5, .4, ponta=.2), M_(-58, 11.8, 4.8, ponta=.3), M_(-32, 10.6, 5, ponta=.4), M_(-6, 11.4, 5, vira=6, ponta=.4, cima=.4), M_(24, 10.2, 5, ponta=.4), M_(54, 11.6, 4.8, ponta=.3), M_(-172, 6, 3, 2.4, sobe=3.4, vira=24, ponta=.8, cima=2)], vol=.8, alto=.2),
+    # tecelã: risca no meio, liso e colado, trança grossa do outro lado
+    "hazel": dict(mechas=A_(95, 265, 8, 16, 2, var=.7) + [M_(-86, 15.4, 5, .6), M_(86, 15, 5, .6), M_(-12, 13, 5.6, vira=-62, cima=1.2), M_(12, 12.6, 5.6, vira=62, cima=1), M_(-48, 13, 5, vira=-26, cima=.5), M_(48, 13, 5, vira=26, cima=.4)], polo=(0, 2.5), brilho=(5, 8), risca=True, extra=tranca_no_ombro(-1, 14)),
+    # cozinheira: coque desfeito na nuca, franja leve e fios soltos
+    "rosa": dict(mechas=A_(95, 265, 8, 14.8, 11, var=.8) + [M_(-84, 14, 5, .6), M_(84, 14, 5, .6), M_(-72, 17, 2.6, 1.6, cima=.8, ponta=.7, onda=.6), M_(-36, 11.8, 5.2, vira=-26, cima=.7), M_(-10, 11, 5.4, vira=-30, cima=1), M_(18, 11.2, 5.4, vira=34, cima=1.2), M_(48, 12.4, 4.8, vira=24, cima=.7)], polo=(.8, .8), vol=.4, alto=.3, extra=coque_baixo),
+    # pescador: molhado para trás, comprido na nuca, bico na testa
+    "otavio": dict(mechas=A_(95, 265, 7, 17.2, 13, var=1.6, abre=1.8, ponta=.6) + [M_(-84, 15.6, 4.8, 1.4, ponta=.6), M_(84, 15, 4.8, 1.4, ponta=.6), M_(-54, 8.6, 4.8, vira=-10), M_(-26, 7, 5, sobe=1), M_(0, 9, 4.6, cima=.6), M_(26, 7.2, 5, sobe=1), M_(56, 9, 4.8, vira=10)], alto=.1, brilho=(3, 6.4)),
+    # costureira: ondas largas até o ombro, risca de lado
+    "teresa": dict(mechas=A_(95, 265, 8, 21.5, 7, var=1.3, abre=1.8, onda=1.3, larg=5.8, ponta=.45) + [M_(-88, 21, 5.4, 2.4, onda=1.3, fase=.6, cima=.5), M_(88, 20, 5.2, 2.2, onda=1.3, fase=3, cima=.5), M_(-66, 16, 4, 1.2, onda=.8, fase=1.6, cima=.9), M_(66, 15.4, 4, 1.2, onda=.8, fase=4, cima=.9), M_(26, 12, 5.4, vira=36, cima=1), M_(2, 11.8, 5.6, vira=-48, cima=1.3), M_(-32, 12.4, 5.2, vira=-34, cima=1)], polo=(2.6, .6), vol=.5),
+    # moleira: crespo solto, preso por um lenço amarrado na frente
+    "ysla": dict(crespo=dict(rx=9.4, ry=8.8, cy=5.2, cx=-.6, testa=8.2, semente=6, ate=14), extra=lenco_ysla),
+    # guardiã: risca no meio, severa, rabo muito comprido
+    "naevra": dict(mechas=A_(95, 265, 8, 15.4, 5, var=.4, ponta=.3) + [M_(-84, 14, 5), M_(84, 14, 5), M_(-12, 11, 5.2, vira=-44, cima=1.1), M_(12, 10.8, 5.2, vira=44, cima=.9), M_(-46, 12.4, 5, vira=-26, cima=.3), M_(46, 12.4, 5, vira=26, cima=.2)], polo=(0, 2.5), risca=True, brilho=(4.6, 7.2), extra=rabo(22, 5, 12, (150, 60, 72))),
+}
+_feitos = {}
+
+
+def arrumar(nome, o, q, seg, d, s, v, topo, x0, x1, pele):
+    """Raspa o cabelo do desenho original e põe o penteado do morador."""
+    P_, meio = PENTES[nome], (x0 + x1 + 1) / 2; chave = (nome, d, round(s, 2), round(v, 2)); ax = int(meio)
+    if chave not in _feitos:
+        op = {k: w for k, w in P_.items() if k not in ("mechas", "crespo", "extra")}
+        _feitos[chave] = f.tecer(d, P_["mechas"], s, v, **op) if "mechas" in P_ else ({}, f.crespa(d, **P_["crespo"]))
+    o = f.por_cabelo(f.raspar(o, q, seg, d, topo, meio, pele), q, d, topo, meio, *_feitos[chave]); return P_["extra"](o, d, s, v, topo, ax) if "extra" in P_ else o
 
 
 def _marina(o, seg, topo, meio, d):
@@ -355,82 +508,68 @@ BRIM = C((92, 86, 104))
 RECEITAS = {
     # braços à mostra e avental grosso de couro
     "garrick": pessoa(FERRO, {"decote": True, "manga": C((150, 74, 62)), "curta": 21, "tronco": C((150, 74, 62)), "gola": "tronco", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "barra": BRIM, "calca": BRIM, "bota": C((90, 66, 60)), "pele": PELE, "calca_na_barra": True, "sobre": _garrick},
-                      lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), barba=("cheia", [(134, 108, 92), (100, 78, 72), (70, 52, 54), (46, 34, 42)])),
+                      "garrick", barba=("cheia", [(134, 108, 92), (100, 78, 72), (70, 52, 54), (46, 34, 42)])),
     # vestido verde de mangas claras, avental de feira e coque
-    "cecilia": pessoa(PRETO, {"decote": True, "manga": LINHO, "tronco": C((124, 168, 104)), "barra": "tronco", "gola": "tronco", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((126, 74, 62)), "pele": PELE, "vestido": True, "sobre": _cecilia}, coque, fitas=((226, 190, 122), (184, 144, 88))),
+    "cecilia": pessoa(PRETO, {"decote": True, "manga": LINHO, "tronco": C((124, 168, 104)), "barra": "tronco", "gola": "tronco", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((126, 74, 62)), "pele": PELE, "vestido": True, "sobre": _cecilia}, "cecilia", fitas=((226, 190, 122), (184, 144, 88))),
     # camisa xadrez, calça e cinto de ferramentas
     "thorne": pessoa(LOIRO, {"decote": True, "manga": C((186, 86, 70)), "curta": 27, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((134, 108, 86)), "calca": "barra", "bota": C((104, 74, 60)), "pele": PELE, "calca_na_barra": True, "estampa": {"manga": f.xadrez}, "sobre": _thorne},
-                     lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 8, 4, 10, (110, 74, 58)), _lapis),
+                     "thorne", _lapis),
     # macacão de brim e chapéu de palha torto
-    "bento": pessoa(CASTANHO, {"decote": True, "manga": C((232, 214, 176)), "curta": 27, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 134, 164)), "calca": "barra", "bota": C((110, 82, 62)), "pele": PELE, "calca_na_barra": True, "sobre": _bento}, None,
+    "bento": pessoa(CASTANHO, {"decote": True, "manga": C((232, 214, 176)), "curta": 27, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 134, 164)), "calca": "barra", "bota": C((110, 82, 62)), "pele": PELE, "calca_na_barra": True, "sobre": _bento}, "bento",
                     lambda o, seg, d, topo, x0, x1, meio: (bigode(o, d, topo, meio, CASTANHO[1:]), chapeu(o, d, topo, meio))),
     # casaco comprido de sempre, agora com a cabeça quase sem cabelo
     "ambrose": pessoa(BRANCO, {"manga": C((112, 104, 108)), "tronco": "manga", "barra": "manga", "gola": C((122, 62, 66)), "ponta": "gola", "calca": C((92, 82, 82)), "bota": C((80, 58, 58)), "pele": PELE}, careca, _rosto_calvo, ("longa", [(244, 240, 232), (208, 202, 202), (160, 152, 164), (112, 104, 122)])),
     # colete azul, blusa clara, saia longa e cabelo solto
-    "eleanor": pessoa(CLARO, {"decote": True, "manga": LINHO, "tronco": C((96, 112, 156)), "barra": C((92, 74, 104)), "gola": LINHO, "ponta": "tronco", "camisa": LINHO, "couro": "tronco", "calca": "barra", "bota": C((84, 60, 60)), "pele": PELE, "vestido": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s, v, topo, x0, x1, 17)),
+    "eleanor": pessoa(CLARO, {"decote": True, "manga": LINHO, "tronco": C((96, 112, 156)), "barra": C((92, 74, 104)), "gola": LINHO, "ponta": "tronco", "camisa": LINHO, "couro": "tronco", "calca": "barra", "bota": C((84, 60, 60)), "pele": PELE, "vestido": True}, "eleanor"),
     # vestido verde-água, jaleco e rabo de cavalo
-    "marina": pessoa(CHOCOLATE, {"decote": True, "manga": C((132, 184, 172)), "tronco": "manga", "barra": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((104, 72, 62)), "pele": MORENA, "vestido": True, "sobre": _marina}, lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 15, 7, 6, (206, 92, 84))),
+    "marina": pessoa(CHOCOLATE, {"decote": True, "manga": C((132, 184, 172)), "tronco": "manga", "barra": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((104, 72, 62)), "pele": MORENA, "vestido": True, "sobre": _marina}, "marina"),
     # túnica comprida com cordão de ervas e cabelo grisalho preso
-    "orvell": pessoa(GRISALHO, {"manga": C((130, 150, 96)), "tronco": "manga", "barra": "manga", "gola": C((206, 178, 120)), "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "barra", "bota": C((112, 86, 62)), "pele": PELE, "vestido": True, "sobre": _orvell}, lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 14, 5, 11, (120, 90, 60)), barba=("curta", [(196, 186, 180), (160, 150, 150), (122, 112, 118), (84, 76, 88)])),
+    "orvell": pessoa(GRISALHO, {"manga": C((130, 150, 96)), "tronco": "manga", "barra": "manga", "gola": C((206, 178, 120)), "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "barra", "bota": C((112, 86, 62)), "pele": PELE, "vestido": True, "sobre": _orvell}, "orvell", barba=("curta", [(196, 186, 180), (160, 150, 150), (122, 112, 118), (84, 76, 88)])),
     # estalajadeiro: camisa arregaçada, colete vinho, pano de prato no avental e bigode
-    "jonas": pessoa(CHOCOLATE, {"decote": True, "manga": C((236, 226, 202)), "curta": 24, "tronco": C((136, 66, 74)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((104, 92, 88)), "calca": "barra", "bota": C((86, 62, 58)), "pele": MORENA, "calca_na_barra": True, "sobre": _jonas}, lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), lambda o, seg, d, topo, x0, x1, meio: bigode(o, d, topo, meio, CHOCOLATE[1:])),
+    "jonas": pessoa(CHOCOLATE, {"decote": True, "manga": C((236, 226, 202)), "curta": 24, "tronco": C((136, 66, 74)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((104, 92, 88)), "calca": "barra", "bota": C((86, 62, 58)), "pele": MORENA, "calca_na_barra": True, "sobre": _jonas}, "jonas", lambda o, seg, d, topo, x0, x1, meio: bigode(o, d, topo, meio, CHOCOLATE[1:])),
     # colete de couro, camisa dobrada e cabelo crespo
-    "davi": pessoa(PRETO, {"decote": True, "manga": C((236, 224, 196)), "curta": 26, "tronco": C((168, 116, 74)), "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "barra": C((96, 112, 100)), "calca": "barra", "bota": C((120, 82, 58)), "pele": NEGRA, "calca_na_barra": True, "sobre": _davi}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 3, 1), barba=("curta", [(84, 60, 64), (62, 44, 52), (46, 32, 44), (32, 22, 36)])),
+    "davi": pessoa(PRETO, {"decote": True, "manga": C((236, 224, 196)), "curta": 26, "tronco": C((168, 116, 74)), "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "barra": C((96, 112, 100)), "calca": "barra", "bota": C((120, 82, 58)), "pele": NEGRA, "calca_na_barra": True, "sobre": _davi}, "davi", barba=("curta", [(84, 60, 64), (62, 44, 52), (46, 32, 44), (32, 22, 36)])),
     # poncho de viagem e trança única
-    "vessa": pessoa(CARMIM, {"manga": C((104, 112, 132)), "tronco": "manga", "gola": C((178, 78, 66)), "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "barra": C((104, 88, 82)), "calca": "barra", "bota": C((134, 92, 62)), "pele": PELE, "calca_na_barra": True, "sobre": _vessa}, trancado, fitas=((236, 200, 120), (190, 144, 84))),
+    "vessa": pessoa(CARMIM, {"manga": C((104, 112, 132)), "tronco": "manga", "gola": C((178, 78, 66)), "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "barra": C((104, 88, 82)), "calca": "barra", "bota": C((134, 92, 62)), "pele": PELE, "calca_na_barra": True, "sobre": _vessa}, "vessa", fitas=((236, 200, 120), (190, 144, 84))),
     # camisa branca, suspensório e boina
-    "sebastiao": pessoa(BRANCO, {"decote": True, "manga": C((232, 226, 212)), "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((132, 108, 88)), "calca": "barra", "bota": C((92, 66, 58)), "pele": MORENA, "calca_na_barra": True, "sobre": _sebastiao}, lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), lambda o, seg, d, topo, x0, x1, meio: (bigode(o, d, topo, meio, BRANCO), boina(o, d, topo, meio))),
+    "sebastiao": pessoa(NEVE, {"decote": True, "manga": C((232, 226, 212)), "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((132, 108, 88)), "calca": "barra", "bota": C((92, 66, 58)), "pele": MORENA, "calca_na_barra": True, "sobre": _sebastiao}, "sebastiao", lambda o, seg, d, topo, x0, x1, meio: (bigode(o, d, topo, meio, BRANCO), boina(o, d, topo, meio))),
     # colete escuro sem manga e cabelo espetado
-    "rowan": pessoa(PRETO, {"decote": True, "manga": C((190, 72, 64)), "curta": 22, "tronco": C((92, 84, 102)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((88, 78, 82)), "calca": "barra", "bota": C((70, 54, 60)), "pele": PELE, "calca_na_barra": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.espetado(o, topo, x0, x1, d), jovem=JOVEM),
+    "rowan": pessoa(PRETO, {"decote": True, "manga": C((190, 72, 64)), "curta": 22, "tronco": C((92, 84, 102)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((88, 78, 82)), "calca": "barra", "bota": C((70, 54, 60)), "pele": PELE, "calca_na_barra": True}, "rowan", jovem=JOVEM),
     # vestido oliva, avental curto e chanel com fita
-    "livia": pessoa(CHOCOLATE, {"decote": True, "manga": C((160, 164, 108)), "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((118, 78, 62)), "pele": PELE, "vestido": True, "sobre": _livia}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s * .5, v * .4, topo, x0, x1, 10), faixa((228, 128, 82)), jovem=JOVEM),
+    "livia": pessoa(CHOCOLATE, {"decote": True, "manga": C((160, 164, 108)), "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((118, 78, 62)), "pele": PELE, "vestido": True, "sobre": _livia}, "livia", faixa((228, 128, 82)), jovem=JOVEM),
     # túnica laranja com faixa e dois pompons
-    "nyra": pessoa(PRETO, {"decote": True, "manga": C((230, 154, 74)), "curta": 25, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": "manga", "calca": C((112, 76, 66)), "bota": C((104, 70, 58)), "pele": NEGRA, "sobre": _nyra}, puffs, jovem=JOVEM),
+    "nyra": pessoa(PRETO, {"decote": True, "manga": C((230, 154, 74)), "curta": 25, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": "manga", "calca": C((112, 76, 66)), "bota": C((104, 70, 58)), "pele": NEGRA, "sobre": _nyra}, "nyra", jovem=JOVEM),
     # camisa listrada, suspensório e cabelo cacheado
-    "caio": pessoa(CASTANHO, {"decote": True, "manga": C((226, 220, 200)), "curta": 24, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 126, 98)), "calca": "barra", "bota": C((122, 82, 58)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}, "sobre": _caio}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 4, 1), jovem=JOVEM),
+    "caio": pessoa(CASTANHO, {"decote": True, "manga": C((226, 220, 200)), "curta": 24, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 126, 98)), "calca": "barra", "bota": C((122, 82, 58)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}, "sobre": _caio}, "caio", jovem=JOVEM),
 }
-
-
-def lacos(o, q, seg, d, s, v, topo, x0, x1):
-    """Marias-chiquinhas curtas, presas com laço."""
-    M = (".12.", "0113", "0123", "1123", ".123", ".12.", "..2.")
-    for lado in {0: (-1, 1), 1: (-1,), 2: (-1,), 3: (-1, 1), 4: (-1, 1)}[d]:
-        x = (x0 - 3 if lado < 0 else x1 - 1) + (1 if d in (1, 2) else 0); r = {}
-        for j, l in enumerate(M):
-            for i, k in enumerate(l[::-1] if lado > 0 else l):
-                if k != ".":
-                    r[(x + i + round((s * 1.2 + v) * (j / 6) ** 1.5), topo + 8 + j)] = h.FIO[int(k)]
-        f.colar(o, r)
-        for i, j in ((0, 0), (1, 0), (2, 0), (1, 1)):
-            o.putpixel((x + (0 if lado > 0 else 1) + i, topo + 7 + j), lina.FITA[0 if j == 0 else 1] + (255,))
 
 
 # crianças: do tamanho da Lina
 RECEITAS.update({
     # filha da Marina: marias-chiquinhas e vestido amarelo
-    "clara": pessoa(CHOCOLATE, {"decote": True, "manga": C((244, 232, 200)), "tronco": C((232, 184, 92)), "barra": "tronco", "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((150, 86, 72)), "pele": MORENA, "vestido": True, "estampa": {"tronco": f.pontos}}, lacos, jovem=CRIANCA, fitas=((214, 92, 84), (158, 60, 66))),
+    "clara": pessoa(CHOCOLATE, {"decote": True, "manga": C((244, 232, 200)), "tronco": C((232, 184, 92)), "barra": "tronco", "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((150, 86, 72)), "pele": MORENA, "vestido": True, "estampa": {"tronco": f.pontos}}, "clara", jovem=CRIANCA, fitas=((214, 92, 84), (158, 60, 66))),
     # filho da Marina: camiseta listrada e cabelo arrepiado
-    "miguel": pessoa(CHOCOLATE, {"decote": True, "manga": C((112, 164, 176)), "curta": 23, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((156, 120, 88)), "calca": "barra", "bota": C((128, 84, 62)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}}, lambda o, q, seg, d, s, v, topo, x0, x1: f.espetado(o, topo, x0, x1, d), jovem=CRIANCA),
+    "miguel": pessoa(CHOCOLATE, {"decote": True, "manga": C((112, 164, 176)), "curta": 23, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((156, 120, 88)), "calca": "barra", "bota": C((128, 84, 62)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}}, "miguel", jovem=CRIANCA),
     # filha da Eleanor: cabelo comprido e vestido azul com gola
-    "wren": pessoa(CLARO, {"decote": True, "manga": C((104, 118, 164)), "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((92, 66, 64)), "pele": PELE, "vestido": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s * .7, v * .6, topo, x0, x1, 15), faixa((206, 92, 96)), jovem=CRIANCA),
+    "wren": pessoa(CLARO, {"decote": True, "manga": C((104, 118, 164)), "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((92, 66, 64)), "pele": PELE, "vestido": True}, "wren", faixa((206, 92, 96)), jovem=CRIANCA),
     # filho do Bento: macacão igual ao do pai
-    "tomas": pessoa(CASTANHO, {"decote": True, "manga": C((206, 108, 76)), "curta": 25, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 134, 164)), "calca": "barra", "bota": C((118, 86, 64)), "pele": PELE, "calca_na_barra": True, "sobre": _bento}, lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), jovem=CRIANCA),
+    "tomas": pessoa(CASTANHO, {"decote": True, "manga": C((206, 108, 76)), "curta": 25, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 134, 164)), "calca": "barra", "bota": C((118, 86, 64)), "pele": PELE, "calca_na_barra": True, "sobre": _bento}, "tomas", jovem=CRIANCA),
 })
 
 
 RECEITAS.update({
     # esposa do Garrick, mãe do Rowan: tecelã, trança preta e vestido vinho
-    "hazel": pessoa(PRETO, {"decote": True, "manga": C((224, 206, 178)), "tronco": C((150, 72, 84)), "barra": "tronco", "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((92, 64, 60)), "pele": PELE, "vestido": True}, trancado, fitas=((214, 176, 108), (160, 120, 74))),
+    "hazel": pessoa(PRETO, {"decote": True, "manga": C((224, 206, 178)), "tronco": C((150, 72, 84)), "barra": "tronco", "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((92, 64, 60)), "pele": PELE, "vestido": True}, "hazel", fitas=((214, 176, 108), (160, 120, 74))),
     # esposa do Bento, mãe do Tomás: coque, vestido coral e avental de cozinha
-    "rosa": pessoa(CHOCOLATE, {"decote": True, "manga": C((228, 138, 108)), "curta": 26, "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((120, 80, 62)), "pele": PELE, "vestido": True, "sobre": _marina}, coque, fitas=((206, 92, 84), (150, 60, 64))),
+    "rosa": pessoa(CHOCOLATE, {"decote": True, "manga": C((228, 138, 108)), "curta": 26, "tronco": "manga", "barra": "manga", "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((120, 80, 62)), "pele": PELE, "vestido": True, "sobre": _marina}, "rosa", fitas=((206, 92, 84), (150, 60, 64))),
     # marido da Marina, pai da Clara e do Miguel: pescador
-    "otavio": pessoa(PRETO, {"decote": True, "manga": C((226, 222, 204)), "curta": 25, "tronco": C((92, 122, 128)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((112, 104, 84)), "calca": "barra", "bota": C((78, 84, 88)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}, "sobre": _davi}, lambda o, q, seg, d, s, v, topo, x0, x1: f.curto(o, topo), barba=("curta", [(96, 74, 72), (70, 52, 56), (50, 36, 46), (34, 24, 36)])),
+    "otavio": pessoa(PRETO, {"decote": True, "manga": C((226, 222, 204)), "curta": 25, "tronco": C((92, 122, 128)), "gola": "manga", "ponta": "tronco", "camisa": "manga", "couro": "tronco", "barra": C((112, 104, 84)), "calca": "barra", "bota": C((78, 84, 88)), "pele": MORENA, "calca_na_barra": True, "estampa": {"manga": f.listras}, "sobre": _davi}, "otavio", barba=("curta", [(96, 74, 72), (70, 52, 56), (50, 36, 46), (34, 24, 36)])),
     # filha do Sebastião, irmã do Bento, mãe do Caio: costureira, cabelo na altura do ombro
-    "teresa": pessoa(CASTANHO, {"decote": True, "manga": C((112, 158, 152)), "tronco": "manga", "barra": C((86, 92, 122)), "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "barra", "bota": C((110, 74, 62)), "pele": MORENA, "vestido": True, "sobre": _livia}, lambda o, q, seg, d, s, v, topo, x0, x1: f.solto(o, q, d, s * .7, v * .6, topo, x0, x1, 13)),
+    "teresa": pessoa(CASTANHO, {"decote": True, "manga": C((112, 158, 152)), "tronco": "manga", "barra": C((86, 92, 122)), "gola": LINHO, "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "barra", "bota": C((110, 74, 62)), "pele": MORENA, "vestido": True, "sobre": _livia}, "teresa"),
     # filha da Maelis, mãe da Nyra: moleira, cachos presos por um lenço
-    "ysla": pessoa(PRETO, {"decote": True, "manga": C((236, 226, 204)), "curta": 26, "tronco": C((142, 128, 176)), "barra": "tronco", "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((116, 82, 66)), "pele": NEGRA, "vestido": True, "sobre": _cecilia}, lambda o, q, seg, d, s, v, topo, x0, x1: f.cachos(o, seg, topo, 5, 1, 9), faixa((224, 160, 92))),
+    "ysla": pessoa(PRETO, {"decote": True, "manga": C((236, 226, 204)), "curta": 26, "tronco": C((142, 128, 176)), "barra": "tronco", "gola": "manga", "ponta": "tronco", "camisa": "tronco", "couro": "tronco", "calca": "tronco", "bota": C((116, 82, 66)), "pele": NEGRA, "vestido": True, "sobre": _cecilia}, "ysla", faixa((224, 160, 92))),
     # antiga guardiã dos registros: túnica escura e cabelo branco preso
-    "naevra": pessoa(BRANCO, {"manga": C((92, 116, 108)), "tronco": "manga", "barra": "manga", "gola": C((206, 190, 158)), "ponta": "gola", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((74, 60, 62)), "pele": MORENA, "vestido": True}, lambda o, q, seg, d, s, v, topo, x0, x1: f.rabo(o, q, d, s, v, topo, x0, x1, 17, 5, 11, (150, 60, 72))),
+    "naevra": pessoa(NEVE, {"manga": C((92, 116, 108)), "tronco": "manga", "barra": "manga", "gola": C((206, 190, 158)), "ponta": "gola", "camisa": "manga", "couro": "manga", "calca": "manga", "bota": C((74, 60, 62)), "pele": MORENA, "vestido": True}, "naevra"),
 })
 
 
@@ -472,13 +611,13 @@ def preso(o, q, d, topo, cabelo, xale, vestido, atras):
 def maelis(q, d, i, a):
     """Cabelo grisalho em coque baixo, vestido rosa-queimado de bolinhas e avental."""
     tons = [(232, 222, 214), (200, 188, 186), (160, 148, 154), (116, 104, 116), (76, 66, 82)]; xale = [(240, 224, 190), (212, 190, 154), (166, 140, 116), (106, 84, 78)]; vest = [(186, 106, 112), (152, 82, 94), (112, 58, 76), (72, 38, 56)]
-    B = (".0112.", "001123", "011223", "112233", ".2333.")
-    N = ("..kkkkk..", ".k01112k.", "k0011223k", "k0112123k", "k1121233k", "k1212334k", ".k23343k.", "..kkkkk..")     # coque de costas, na nuca
+    B = (".0112..", "0012123", "0121223", "1122134", ".233343", "..3.4..")
+    N = ("...kkkk...", ".kk0011kk.", "k000122kk.", "k00123112k", "k01231123k", "k12311234k", ".k1112334k", ".kk2333kk.", "...kkkk...")     # coque de costas, enrolado na nuca
 
     def atras(r, d, topo, meio):
-        x = (None, meio - 10, meio - 11, meio - 7, meio - 3)[d]
+        mechas_nas_costas(r, q, d, tons, NUCA_MAELIS, 17); x = (None, meio - 10, meio - 11, meio - 7, meio - 3)[d]
         if d > 2:
-            f.colar(r, {(int(meio) - (4 if d == 4 else 7) + k, topo + 9 + j): LINHA[:3] if c == "k" else tons[int(c)] for j, l in enumerate(N) for k, c in enumerate(l) if c != "."})
+            f.colar(r, {(int(meio) - (4 if d == 4 else 7) + k, topo + 9 + j): tons[4] if c == "k" else tons[int(c)] for j, l in enumerate(N) for k, c in enumerate(l) if c != "."})
         elif x is not None:
             f.colar(r, {(int(x) + k, topo + 9 + j): tons[int(c)] for j, l in enumerate(B) for k, c in enumerate(l) if c != "."})
         for y in range(topo + 26, topo + 46):

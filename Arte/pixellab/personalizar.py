@@ -203,8 +203,9 @@ ACESSORIOS = [("Nenhum", None), ("Chapéu de palha", chapeu_palha), ("Boina", bo
 
 
 def coque(o, q, d, topo, x0, x1):
-    x, y = ((x0 + x1) / 2 + 1, (x0 + x1) / 2 - 3, x0 + 1, x0 + 4, (x0 + x1) / 2)[d], topo + (-2, -1, 1, 1, 1)[d]
-    return camada(o, lambda t: ov.elipse(t, x, y, 5, 4.4, lambda a, b_, e: f.h.FIO[(0 if a < x - 1 and b_ < y else 1 if a < x + 2 else 2) + (1 if (a * 2 + b_) % 5 == 0 else 0)]))
+    """Coque enrolado, meio torto, com duas pontas que escapam."""
+    x, y = int(((x0 + x1) / 2 + 1, (x0 + x1) / 2 - 3, x0 + 1, x0 + 4, (x0 + x1) / 2)[d]), topo + (-1, 0, 2, 2, 2)[d]; R = ("...0112...", ".10011233.", "1001122233", "1011223123", "1122311234", "2211122334", ".22222334.", "..33344...")
+    px = {(x - 5 + i, y - 6 + j): int(k) for j, l in enumerate(R) for i, k in enumerate(l) if k != "."}; f.fio(px, x + 4, y - 7, 3, 1, 1.5, tom=2); f.fio(px, x - 5, y - 1, 4, 1.2, -1.4, tom=2); return f.soltar(o, px)
 
 
 def ondulado(o, d, topo, x0, x1):

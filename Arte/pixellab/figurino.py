@@ -1,4 +1,6 @@
 """Separa os quadros do herói em partes, para vestir e pentear cada morador de um jeito."""
+import math
+import random
 import sys
 
 sys.dont_write_bytecode = True
@@ -153,37 +155,114 @@ def pontos(x, y, d):
 
 
 # ------------------------------------------------------------------ penteados, nas cores h.FIO
-def curto(o, topo):
-    """Corte baixo: a copa do cabelo desce duas linhas."""
-    n = o.copy()
-    for y in range(max(0, topo - 3), topo + 2):
-        for x in range(Q):
-            n.putpixel((x, y), (0, 0, 0, 0))
-    for alvo, fonte in ((topo + 2, topo), (topo + 3, topo + 1), (topo + 4, topo + 2), (topo + 5, topo + 4)):
-        for x in range(Q):
-            n.putpixel((x, alvo), o.getpixel((x, fonte)))
-    return n
+# Cada penteado é uma lista de mechas presas ao crânio. As cinco vistas saem da mesma lista, então combinam entre si.
+CX, INCL, RAIO = (0, 0, -1, -.5, -.5), .34, 7.4                         # centro do crânio em cada vista, inclinação da câmera e raio
 
 
-CACHOS = ((".12.", "1013", "2134", ".34."), (".11..", "10223", "12334", ".233."), ("..1.", ".102", "1123", ".334"))
+def mecha(fi, fim, larg=4.5, abre=0.0, vira=0.0, onda=0.0, fase=0.0, tom=0.0, sobe=0.0, cima=0.0, ponta=.45, ini=0.0):
+    """Uma mecha. fi: ângulo a partir do rosto (negativo é a esquerda do desenho); fim: comprimento em pixels desde o alto
+    (10 é franja, 17 o queixo, 25 os ombros); abre: afasta a ponta; vira: graus que ela varre; sobe: levanta a ponta;
+    cima: passa por cima das vizinhas; ponta: parte final que afina; ini: onde nasce."""
+    return dict(fi=fi, fim=fim, larg=larg, abre=abre, vira=vira, onda=onda, fase=fase, tom=tom, sobe=sobe, cima=cima, ponta=ponta, ini=ini)
 
 
-def cachos(o, seg, topo, passo=4, fora=1, ate=13):
-    """Cachos irregulares em volta da cabeça."""
-    import math
-    cab = [p for p, k in seg.items() if k == "cabelo"]; cx, cy = sum(p[0] for p in cab) / len(cab), topo + 8; borda = []
-    for (x, y), k in seg.items():
-        if k in ("cabelo", "linha") and y < topo + ate and any((x + i, y + j) not in seg for i, j in ((1, 0), (-1, 0), (0, -1))):
-            borda.append((math.atan2(y - cy, x - cx), x, y))
-    borda.sort(); px = {}
-    for n, (a, x, y) in enumerate(borda[::passo]):
-        m = CACHOS[(n * 5 + 1) % 3]; dx, dy = round(math.cos(a) * fora), round(math.sin(a) * fora)
-        for j, lin in enumerate(m):
-            for i, k in enumerate(lin):
-                if k != ".":
-                    px[x + dx + i - 2, y + dy + j - 2] = h.FIO[min(4, int(k) + (1 if a > -1.0 and a < 1.2 else 0))]
-    colar(o, px)
-    return o
+def anel(de, ate, n, fim, semente, larg=5, var=1.2, **k):
+    """Fileira de mechas vizinhas, com comprimento, largura e ângulo desiguais."""
+    r = random.Random(semente); passo = (ate - de) / n; fase = k.pop("fase", None)
+    return [mecha(de + passo * (i + .5) + r.uniform(-.24, .24) * passo, fim + r.uniform(-var, var), larg + r.uniform(-.7, .7), fase=r.uniform(0, 6) if fase is None else fase + i * .9, **k) for i in range(n)]
+
+
+def limpar(px):
+    """Tira o chuvisco: tom que não tem companhia assume o dos vizinhos."""
+    novo = {}
+    for (x, y), n in px.items():
+        viz = [px[x + i, y + j] for i in (-1, 0, 1) for j in (-1, 0, 1) if (i or j) and (x + i, y + j) in px]
+        novo[x, y] = max(sorted(set(viz)), key=viz.count) if len(viz) > 2 and n not in viz else n
+    return novo
+
+
+NUCA = {1: (-7, -5), 2: (-7, -4), 3: (-6, 2), 4: (-6, 5)}
+
+
+_tecidos = {}
+
+
+def tecer(d, mechas, s=0.0, v=0.0, **ajustes):
+    """Como projetar, mas guarda o que já fez: o mesmo cabelo aparece em muitos quadros."""
+    chave = (id(mechas), d, round(s, 2), round(v, 2), *sorted(ajustes.items()))
+    if chave not in _tecidos:
+        _tecidos[chave] = projetar(d, mechas, s, v, **ajustes)
+    return _tecidos[chave]
+
+
+def projetar(d, mechas, s=0.0, v=0.0, vol=0.0, alto=0.0, polo=(0, -1.5), brilho=(4.4, 8.4), nuca=14, solta=.7, risca=False):
+    """Projeta as mechas na vista d. Devolve o que fica atrás e na frente do corpo: posição -> tom de 0 a 4."""
+    giro, R = d * math.pi / 4, RAIO + vol; eq = R * math.pi / 2; seno, coss = math.sin(giro), math.cos(giro); buf, jeito = {}, {}
+    for n, c in enumerate(mechas):
+        g = random.Random(n * 13 + 5); jeito[n] = (g.uniform(-1, 1), g.uniform(0, 1), g.uniform(-solta, solta))
+        for k in range(int(c["ini"] * 3), int(c["fim"] * 3) + 1):
+            a = k / 3; t = a / c["fim"]; fi = giro + math.radians(c["fi"] + c["vira"] * t ** 1.3); te = min(a / R, math.pi / 2); cai = max(0, a - eq); u = cai / max(1, c["fim"] - eq)
+            r = R * math.sin(te) + c["abre"] * (u if c["fim"] > eq + 3 else t) ** 1.4; al = (R + alto + jeito[n][2]) * math.cos(te) - cai + c["sobe"] * t ** 2
+            misto = max(0, 1 - a / 6); px_, pz_ = polo[0] * coss + polo[1] * seno * .35, polo[1] * coss - polo[0] * seno
+            x = r * math.sin(fi) + px_ * misto; z = r * math.cos(fi) + pz_ * misto
+            x += (s + v) * (max(0, a - eq) / 14) ** 1.5 + c["onda"] * math.sin(a * .62 + c["fase"]) * min(1, max(0, a - 4) / 5)
+            w = c["larg"] * min(1, .35 + a / 7) * (1 if t < 1 - c["ponta"] else max(.12, 1 - max(0, (t - 1 + c["ponta"]) / c["ponta"]) ** 1.5))
+            lado = max(.6, abs(math.cos(fi))); y = 8.4 - al * math.cos(INCL) + z * math.sin(INCL); perto = z * math.cos(INCL) + al * math.sin(INCL)
+            for j in range(-9, 10):
+                e = j / 18; X, Y = round(x + CX[d] + e * w * lado), round(y); fundo = perto - abs(e) * .5 + c["cima"] - x * .16
+                if (X, Y) not in buf or buf[X, Y][0] < fundo:
+                    buf[X, Y] = (fundo, n, a, t, e, x / (R + 2), z)
+    for _ in range(3):                                                  # buracos entre as mechas
+        for (x, y) in {(x + i, y + j) for x, y in buf for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))} - set(buf):
+            viz = [buf[p] for p in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)) if p in buf]
+            if y < 13 and (len(viz) > 2 or (x + 1, y) in buf and (x - 1, y) in buf):
+                buf[x, y] = min(viz)[:3] + (.9, .5) + min(viz)[5:]
+    tras, frente = {}, {}
+    for (x, y), (_, n, a, t, e, nx, z) in buf.items():
+        c, (jit, forca, _) = mechas[n], jeito[n]; viz = buf.get((x + 1, y)); b0, b1 = brilho[0] + jit * .7, brilho[1] + jit - abs(e + .1) * 4.4
+        tom = 1 + (nx > .08 + jit * .14) + (nx > .62) + (1 if t > .84 + jit * .08 - e * .16 and a > 5.5 else 0) + c["tom"]
+        if b0 <= a <= b1 and nx < .55:                                   # arco de brilho, com um dente em cada mecha
+            tom = 0 if nx < .3 and jit < .8 else 1
+        elif a > brilho[1] + 1 and e < -.05 and .08 < nx < .4 and t < .56 + jit * .16:      # a luz corre pela mecha abaixo do brilho
+            tom -= 1
+        if c["onda"] and a > 6:                                         # dobra da onda: luz na barriga, sombra no fundo
+            dobra = math.cos(a * .62 + c["fase"]); tom += -1 if dobra > .55 and e < .2 and nx < .5 and tom >= 1 else 1 if dobra < -.6 and e > -.25 else 0
+        corte = viz and viz[1] != n and a > (0 if risca and abs(c["fi"]) < 20 else 3.2 + jit)                    # divisão entre duas mechas
+        if corte and (forca > .25 or a < 11 + jit * 2 or t > .72):          # algumas divisões somem no meio do caminho
+            tom = max(tom + 1, 2 + (forca > .6 and a > 9))
+        if z < -1 and a > 6:
+            tom = 3 + (bool(corte) or nx > .3)
+        (tras if z < -1 else frente)[x, y] = max(0, min(4, int(tom)))
+    if d in NUCA:
+        for y in range(8, nuca + 1):
+            for x in range(NUCA[d][0] + (y > 12), NUCA[d][1] + 1 - (y > 12)):
+                if (x, y) not in frente and (x, y) not in tras:
+                    tras[x, y] = 3 if x < 0 and y < nuca else 4
+    return limpar(tras), limpar(frente)
+
+
+def crespa(d, rx=9.6, ry=9.0, cy=6.6, cx=0.0, testa=8.0, semente=3, onda=.8, ate=14, cara=True):
+    """Cabelo crespo: uma massa só, de borda ondulada, com manchas de luz e de sombra por dentro."""
+    r = random.Random(semente * 7 + d); fases = [r.uniform(0, 6.28) for _ in range(3)]; ox = CX[d] + cx; px = {}
+    rosto_ = {0: (0, 6.2), 1: (2.6, 5.8), 2: (6.5, 7.4), 3: (6.2, 3.0)}.get(d)
+    pts = [(ox + i * 3.3 + (j % 2) * 1.6 + r.uniform(-.9, .9), cy + j * 2.9 + r.uniform(-.8, .8), r.uniform(-.55, .55)) for i in range(-5, 6) for j in range(-5, 6)]
+    for y in range(int(cy - ry - 3), ate + 1):
+        for x in range(int(ox - rx - 3), int(ox + rx + 4)):
+            dx, dy = (x - ox) / rx, (y - cy) / ry; a = math.atan2(dy, dx); borda = 1 + onda / rx * (.6 * math.sin(a * 8 + fases[0]) + .5 * math.sin(a * 13 + fases[1]))
+            if math.hypot(dx, dy) > borda:
+                continue
+            if cara and rosto_ and y > testa + .5 * math.sin(x * 1.7 + fases[1]) + abs((x - rosto_[0]) / rosto_[1]) ** 3 * 2 and abs(x - rosto_[0]) < rosto_[1]:
+                continue
+            if cara and d in (1, 2, 3) and x > rosto_[0] + 2 - (d == 3) * 2 and y > testa + 1 - (d == 3) * 2:   # nada pendurado na frente do rosto
+                continue
+            q = sorted((math.hypot(x - i, (y - j) * 1.1), i, j, t) for i, j, t in pts)[:2]; (d1, i, j, t), d2 = q[0], q[1][0]
+            tom = 1.95 + dx * .85 + dy * .75 + t * .8
+            if (x - i) + (y - j) > .7 and d2 - d1 < 1.5:                  # dobra do cacho, só do lado da sombra
+                tom += 1
+            elif (x - i) + (y - j) < -.8 and dx + dy < .5:
+                tom -= .9
+            px[x, y] = max(0, min(4, int(tom + .25)))
+    return limpar(px)
 
 
 def colar(o, px, contorno=True):
@@ -203,41 +282,125 @@ def mascara(o, des, x, y, espelho=False, cores=None):
     colar(o, {(x + i, y + j): cores[int(k)] for j, l in enumerate(des) for i, k in enumerate(l[::-1] if espelho else l) if k != "."})
 
 
-ESPETOS = ("....1.....2.......", "...12..1..12...2..", ".1.112.12.112.12..", ".12112112112112.2.", "..1122111211222.2.")
+def olhos_de(q, d):
+    """Pixels dos olhos, que nenhum cabelo pode cobrir."""
+    import rosto
+    e = rosto.achar_olhos(q, d); return {(x, y + j) for xb, xp, y, _ in e for x in (xb, xp, 2 * xb - xp) for j in (0, 1)} | {(x, y - 1) for xb, xp, y, _ in e for x in (xb, xp)}
+
+
+# rosto sem cabelo: em cada linha, a partir do alto da cabeça, onde a pele começa e acaba
+CARA = {0: {4: (-4, 4), 5: (-5, 5), **{k: (-6, 6) for k in range(6, 12)}, 12: (-5, 6)},
+        1: {4: (-3, 3), 5: (-3, 5), 6: (-3, 6), 7: (-4, 6), 8: (-4, 6), 9: (-5, 6), 10: (-5, 4), 11: (-5, 4), 12: (-5, 4)},
+        2: {4: (0, 2), 5: (0, 4), 6: (0, 5), 7: (0, 5), 8: (-1, 5), 9: (-2, 5), 10: (-2, 4), 11: (-2, 4), 12: (-3, 5)},
+        3: {k: (2, 4) for k in (9, 10, 11, 12)}, 4: {}}
+
+
+LIVRE = {0: (-4, 4), 1: (-1, 5), 2: (1, 7)}                            # abaixo da franja, o rosto fica à mostra
+
+
+def raspar(o, q, seg, d, topo, meio, pele):
+    """Tira o cabelo do desenho original e refaz a testa, para receber outro penteado."""
+    ax, guarda = int(meio), olhos_de(q, d)
+    for y in range(max(0, topo - 1), topo + 15):
+        kk = y - topo; cara = CARA[d].get(kk)
+        for x in range(ax - 14, ax + 15):
+            k = seg.get((x, y))
+            if k is None or (x, y) in guarda or k in ("gola", "tronco", "manga"):
+                continue
+            na_cara = cara and cara[0] <= x - ax <= cara[1]
+            if k in ("pele", "camisa") and kk > 8 and (na_cara or kk > 12):
+                continue
+            if na_cara:
+                o.putpixel((x, y), pele[1 if x - ax < cara[1] - 1 and kk > 7 else 2] + (255,))
+            elif k in ("cabelo", "linha", "rosto") and (kk < 13 or k == "cabelo"):
+                o.putpixel((x, y), (0, 0, 0, 0))
+    return o
+
+
+def por_cabelo(o, q, d, topo, meio, tras, frente):
+    """Coloca o cabelo: uma camada atrás do corpo e outra na frente, contorno contra o fundo e sombra sobre a pele e a roupa."""
+    from PIL import Image
+    ax, guarda = int(meio), olhos_de(q, d); r = Image.new("RGBA", o.size, (0, 0, 0, 0)); dentro = lambda p: 0 <= p[0] < Q and 0 <= p[1] < Q
+    fundo = {(x + ax, y + topo): n for (x, y), n in tras.items() if dentro((x + ax, y + topo))}; px = {(x + ax, y + topo): n for (x, y), n in frente.items() if (x + ax, y + topo) not in guarda and not (d in LIVRE and 10 <= y < 15 and LIVRE[d][0] + (y == 10) <= x <= LIVRE[d][1] - (y == 10)) and dentro((x + ax, y + topo))}
+    for p, n in fundo.items():
+        r.putpixel(p, h.FIO[n] + (255,))
+    r.alpha_composite(o); usadas = sorted({c[:3] for _, c in o.getcolors(Q * Q) if c[3] and sum(c[:3]) > 90 and c[:3] not in h.FIO}); escuras = {}
+
+    def sombra(c, k):
+        """Um tom mais escuro que o próprio desenho já usa: não cria cor nova, para a troca de cores do protagonista."""
+        if (c, k) not in escuras:
+            alvo = (c[0] * k, c[1] * (k - .08), c[2] * (k - .06)); opcoes = [u for u in usadas if sum(u) < sum(c) * .96 and abs(max(range(3), key=u.__getitem__) - max(range(3), key=c.__getitem__)) < 1]
+            escuras[c, k] = min(opcoes, key=lambda u: sum(abs(a - b) for a, b in zip(u, alvo)), default=c)
+        return escuras[c, k] + (255,)
+    for x, y in px:
+        for p, k in (((x, y + 1), .8), ((x + 1, y), .66), ((x - 1, y), .66)):
+            if p not in px and p not in guarda and dentro(p) and (k == .8 or y > topo + 14):
+                c = r.getpixel(p)
+                if c[3] and sum(c[:3]) > 150 and p not in fundo or c[3] and sum(c[:3]) > 150 and o.getpixel(p)[3]:
+                    r.putpixel(p, sombra(c[:3], k))
+    for p, n in px.items():
+        r.putpixel(p, h.FIO[n] + (255,))
+    pele = {(x, y) for y in range(topo, topo + 14) for x in range(ax - 8, ax + 9) if r.getpixel((x, y))[3] and sum(r.getpixel((x, y))[:3]) > 110}
+    for x, y in set(px) | set(fundo) | pele:
+        for p in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if dentro(p) and p not in px and p not in fundo and not r.getpixel(p)[3]:
+                r.putpixel(p, LINHA)
+    return r
+
+
+def fio(px, x, y, comp, larg, puxa=0.0, curva=0.0, onda=0.0, fase=0.0, tom=2, balanco=0.0, ponta=.5):
+    """Mecha solta desenhada direto na vista: rabos, coques desfeitos e marias-chiquinhas. Soma os tons em px."""
+    for j in range(int(comp)):
+        u = j / max(1, comp - 1); c = x + puxa * u + balanco * u ** 1.6 + curva * math.sin(u * math.pi) + onda * math.sin(u * 7.4 + fase) * min(1, u * 2.2)
+        w = larg * (.62 + u * 1.5 if u < .25 else 1 if u < 1 - ponta else max(.2, 1 - max(0, (u - 1 + ponta) / ponta) ** 1.6)); a, z = int(math.floor(c - w / 2 + .5)), int(math.floor(c + w / 2 + .5))
+        for i in range(a, max(a + 1, z)):
+            e = (i - a) / max(1, z - a - 1) if z - a > 1 else .4
+            px[i, int(y) + j] = max(0, min(4, int(tom + (1.05 if e > .78 else -.9 if e < .42 and .12 < u < .42 else 0) + (.7 if u > .7 else 0))))
+    return px
+
+
+def soltar(o, px, atras=False, emenda=0):
+    """Cola mechas em posição absoluta, com contorno contra o fundo e sombra sobre o que estiver embaixo.
+    emenda: linhas do começo que nascem do cabelo, sem divisão escura."""
+    from PIL import Image
+    px = {p: n for p, n in limpar(px).items() if 0 <= p[0] < Q and 0 <= p[1] < Q}; r = Image.new("RGBA", o.size, (0, 0, 0, 0)) if atras else o
+    raiz = min((y for _, y in px), default=0) + emenda
+    for x, y in px:
+        for p in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if p not in px and 0 <= p[0] < Q and 0 <= p[1] < Q:
+                c = r.getpixel(p); fio_ = c[:3] in h.FIO
+                if fio_ and y < raiz:
+                    continue
+                r.putpixel(p, LINHA if not c[3] else h.FIO[4] + (255,) if fio_ else c if sum(c[:3]) < 120 else tuple(int(v * .66) for v in c[:3]) + (255,))
+    for p, n in px.items():
+        r.putpixel(p, h.FIO[n] + (255,))
+    if atras:
+        r.alpha_composite(o)
+    return r
+
+
+ESPETOS = [mecha(fi, k, w, abre=a, sobe=sb, vira=vi, ponta=.75, cima=c) for fi, k, w, a, sb, vi, c in ((-165, 9, 5, 2.4, 5.6, 14, 0), (-120, 9.5, 5, 3.2, 5.4, -10, 0), (-78, 9, 5, 2.4, 7.5, 10, .4), (-40, 8.6, 5.4, 1.2, 8, -12, 1), (-6, 6.6, 5, .2, 5.4, 24, 1.4), (30, 7.6, 5.4, .8, 8, 30, 1), (66, 9, 5, 2.4, 7.6, 10, .5), (104, 9.6, 5, 3.4, 5.4, -12, 0), (148, 9, 5, 2, 7, 12, .3), (-150, 5, 5, .4, 7.4, 20, 2), (10, 4.6, 5, .2, 7.6, -20, 2), (122, 4.6, 5, .6, 6.8, 10, 2.2), (-58, 4.4, 5, .4, 7.8, -10, 2.4))]
 
 
 def espetado(o, topo, x0, x1, d):
-    mascara(o, ESPETOS, (x0 + x1) // 2 - 8 + (1, 0, -1, -1, 0)[d], topo - 2, d in (3, 4)); return o
-
-
-def solto(o, q, d, s, v, topo, x0, x1, alt):
-    """Cabelo solto, com o comprimento dado. alt 19 é o da protagonista; 10 é um chanel."""
-    from PIL import Image
-    meio = (x0 + x1 + 1) / 2; tras, frente = Image.new("RGBA", q.size, (0, 0, 0, 0)), Image.new("RGBA", q.size, (0, 0, 0, 0)); k = alt / 19
-    if d == 0:
-        h.massa(tras, meio, topo + 8, x1 - x0 + 5, alt, s, ponta=.2); h.massa(frente, x0 + .5, topo + 9, 3, max(6, int(11 * k + 2)), s * .4, -.6); h.massa(frente, x1 + 1, topo + 9, 3, max(5, int(11 * k + 1)), s * .4, .6, luz=0)
-    elif d == 1:
-        h.massa(tras, x0 + 5, topo + 8, 13, alt, s + v, -1.2, ponta=.25); h.massa(frente, x0 + 2, topo + 9, 4, max(6, int(13 * k + 1)), s * .5 + v * .5, -.7)
-    elif d == 2:
-        h.massa(frente, x0 + 5, topo + 7, 11, alt, s + v * 1.2, -1.2, ponta=.3)
-    else:
-        h.massa(frente, meio - (1 if d == 3 else 0), topo + 9, x1 - x0 + (1 if d == 3 else 2), alt - 1, s + (v * .7 if d == 3 else 0), -.5 if d == 3 else 0, ponta=.35)
-    r = Image.new("RGBA", q.size, (0, 0, 0, 0)); r.alpha_composite(tras); r.alpha_composite(o); r.alpha_composite(frente); return r
+    """Pontas para cima, que nascem do próprio cabelo: refaz o alto da cabeça e deixa a franja e a nuca como estão."""
+    ax = int((x0 + x1 + 1) / 2); px = {(x + ax, y + topo): n for p in tecer(d, ESPETOS, nuca=0, alto=-.6) for (x, y), n in p.items() if y < 6 + (x * 3 % 4 == 0)}
+    dentro = {p: n for p, n in px.items() if p[1] < topo + 3 or 0 <= p[0] < Q and o.getpixel(p)[:3] in h.FIO}; return soltar(o, dentro, emenda=99)
 
 
 def rabo(o, q, d, s, v, topo, x0, x1, alt, larg=6, alto=8, fita=None):
-    """Rabo de cavalo que balança para trás ao andar."""
-    from PIL import Image
-    meio = (x0 + x1 + 1) / 2; c = Image.new("RGBA", q.size, (0, 0, 0, 0)); atras = d < 2
-    x, y = ((x1 - 1, alto + 2), (x0 + 1, alto), (x0 + 1, alto), (x0 + 5, alto + 2), (meio, alto + 2))[d]; y += topo
-    h.massa(c, x, y, larg, alt, s * 1.4 + v * (1.6 if d in (1, 2, 3) else 0), (1.4, -1.8, -2.2, -1.4, 0)[d], ponta=.7)
-    if fita and d > 1:
-        for i in range(-2, 3):
-            c.putpixel((int(x) + i, y + 1), fita + (255,)); c.putpixel((int(x) + i, y + 2), tuple(int(k * .7) for k in fita) + (255,))
-    r = Image.new("RGBA", q.size, (0, 0, 0, 0))
-    for im in ((c, o) if atras else (o, c)):
-        r.alpha_composite(im)
-    return r
+    """Rabo de cavalo em três mechas, que balança para trás ao andar."""
+    meio = (x0 + x1 + 1) / 2; x, y = ((x1 - 1, alto + 2), (x0 + 1, alto), (x0 + 1, alto), (x0 + 4, alto + 1), (meio - .5, alto + 1))[d]; y += topo; b = s * 1.4 + v * (1.6 if d in (1, 2, 3) else 0); fora = (1.6, -2.6, -3.2, -1.8, -.4)[d]; px = {}
+    fio(px, x + (.8 if d > 2 else -.4), y + 1, alt - 2, larg * .62, fora * .3, fora * .4, tom=3, balanco=b * .8); fio(px, x - .6, y, alt, larg * .8, fora, fora * .7, tom=2, balanco=b, ponta=.6); fio(px, x + 1, y + 2, alt - 4.5, larg * .5, fora * .5, fora * .5, tom=2.4, balanco=b * .9)
+    o = soltar(o, px, d < 2, 0 if fita else 5)
+    if fita and d:
+        w = int(larg / 2 + .5)
+        for i in range(-w + 1, w):
+            for j, k in ((0, 1), (1, .7)):
+                p = (int(x) + i, int(y) + j)
+                if d > 1 or not o.getpixel(p)[3] or o.getpixel(p)[:3] in h.FIO:
+                    o.putpixel(p, tuple(int(c * k) for c in fita) + (255,))
+    return o
 
 
 def tingir(o, cabelo, fitas=None):
