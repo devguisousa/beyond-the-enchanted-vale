@@ -12,7 +12,7 @@ RPG 2D em pixel art, com identidade própria, mundo vivo, exploração que recom
 2. Antes de começar, apresentar os nove pontos: objetivo, como funciona, dependências, estado atual, o que falta, complexidade, prioridade, critério de conclusão e como será testada.
 3. Esperar a aprovação do diretor.
 4. Implementar, testar, corrigir e atualizar a documentação.
-5. Commit, push e merge só com autorização explícita do diretor. Nunca `git reset --hard`, `git clean` nem descarte de alterações. O repositório é privado; confira antes de enviar.
+5. Commit e push na ramificação de trabalho sempre que os testes passarem, sem perguntar (decisão 125). Se algum falhar, não enviar. Merge na `main` pede aprovação. Nunca `git reset --hard`, `git clean` nem descarte de alterações. O repositório é privado; confira antes de enviar.
 6. Mostrar o resultado e esperar a aprovação para avançar.
 
 ## Não fazer

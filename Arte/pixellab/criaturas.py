@@ -1,7 +1,8 @@
 """Criaturas sombrias do vale: monta as folhas e diz onde fica cada movimento.
 
 O desenho de cada uma está em monstro_*.py, sobre o motor de corpo.py. Os quadros saem prontos, seis
-por linha, olhando para a direita. Os quatro últimos são sempre os de dano: clarão, recuo, tranco e volta.
+por linha, olhando para a direita. "dano" são quatro: clarão, recuo, tranco e volta. Depois dele vêm os outros
+dois ataques de cada uma, cada um com aviso e golpe.
 """
 import sys
 from PIL import Image
@@ -19,12 +20,12 @@ PARTES = {"slime": monstro_slime.partes, "fungo": monstro_fungo.partes, "troll":
 
 # nome -> {movimento: (primeiro quadro, quantidade)}
 QUADROS = {
-    "slime": {"parado": (0, 8), "aviso": (8, 3), "salto": (11, 4), "pouso": (15, 3), "tonto": (18, 2), "morte": (20, 6), "dano": (26, 4)},
-    "fungo": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 6), "andar": (12, 8), "aviso": (20, 4), "golpe": (24, 2), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 7), "dano": (38, 4)},
-    "troll": {"parado": (0, 8), "andar": (8, 8), "aviso": (16, 4), "golpe": (20, 5), "cansado": (25, 3), "tonto": (28, 2), "morte": (30, 8), "dano": (38, 4)},
-    "enraizado": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 8), "andar": (14, 8), "aviso": (22, 4), "golpe": (26, 5), "cansado": (31, 3), "tonto": (34, 2), "morte": (36, 8), "dano": (44, 4)},
-    "fantasma": {"parado": (0, 8), "andar": (8, 8), "sumir": (16, 4), "aviso": (20, 3), "golpe": (23, 3), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 8), "dano": (39, 4)},
-    "lobisomem": {"parado": (0, 8), "andar": (8, 8), "aviso": (16, 4), "golpe": (20, 4), "cansado": (24, 3), "tonto": (27, 2), "morte": (29, 8), "dano": (37, 4)},
+    "slime": {"parado": (0, 8), "aviso": (8, 3), "salto": (11, 4), "pouso": (15, 3), "tonto": (18, 2), "morte": (20, 6), "dano": (26, 4), "aviso2": (30, 3), "golpe2": (33, 2), "aviso3": (35, 3), "golpe3": (38, 2)},
+    "fungo": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 6), "andar": (12, 8), "aviso": (20, 4), "golpe": (24, 2), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 7), "dano": (38, 4), "aviso2": (42, 3), "golpe2": (45, 2), "aviso3": (47, 3), "golpe3": (50, 2)},
+    "troll": {"parado": (0, 8), "andar": (8, 8), "aviso": (16, 4), "golpe": (20, 5), "cansado": (25, 3), "tonto": (28, 2), "morte": (30, 8), "dano": (38, 4), "aviso2": (42, 4), "golpe2": (46, 3), "aviso3": (49, 3), "golpe3": (52, 3)},
+    "enraizado": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 8), "andar": (14, 8), "aviso": (22, 4), "golpe": (26, 5), "cansado": (31, 3), "tonto": (34, 2), "morte": (36, 8), "dano": (44, 4), "aviso2": (48, 3), "golpe2": (51, 2), "aviso3": (53, 3), "golpe3": (56, 2)},
+    "fantasma": {"parado": (0, 8), "andar": (8, 8), "sumir": (16, 4), "aviso": (20, 3), "golpe": (23, 3), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 8), "dano": (39, 4), "aviso2": (43, 3), "golpe2": (46, 3), "aviso3": (49, 3), "golpe3": (52, 2)},
+    "lobisomem": {"parado": (0, 8), "andar": (8, 8), "aviso": (16, 4), "golpe": (20, 4), "cansado": (24, 3), "tonto": (27, 2), "morte": (29, 8), "dano": (37, 4), "aviso2": (41, 2), "golpe2": (43, 4), "aviso3": (47, 2), "golpe3": (49, 3)},
 }
 # nome -> largura e altura da célula, e a distância dos pés até a base
 CELULAS = {"slime": (48, 48, 5), "fungo": (48, 48, 5), "troll": (152, 120, 7), "enraizado": (128, 112, 6), "fantasma": (128, 96, 6), "lobisomem": (128, 96, 7)}

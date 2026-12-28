@@ -179,25 +179,20 @@ def explosao(quadros=18, lado=176, tam=1.0, sem=4, chao=96, tons=CARVAO, quente=
     return L
 
 
-def sopro(ang, n=14, lado=208):
-    """Leque de labaredas que sai das páginas. ang: para baixo da horizontal, em graus."""
-    L = []; o = lado // 2; r = random.Random(3); ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang)); em = lambda u, v: (o + u * ca - v * sa, o + u * sa + v * ca); cacos = [(r.uniform(50, 110), r.uniform(-34, 34), r.randrange(4), r.uniform(.5, 1)) for _ in range(12)]
+def estilhaco(ang, n=8, lado=96):
+    """Pedaço de carvão aceso, arrancado do livro. Gira enquanto voa, e a chama fica para trás em três línguas desiguais."""
+    L = []; o = lado // 2; ca, sa = math.cos(math.radians(ang)), math.sin(math.radians(ang)); em = lambda u, v: (o + u * ca - v * sa, o + u * sa + v * ca)
     for i in range(n):
-        T = Tela(lado, lado, 6); f = min(1, (i + 1) / 4); alc = 24 + 50 * f; ini = 0 if i < 7 else (i - 6) * 9
-        def onde(x, y):
-            u, v = (x - o) * ca + (y - o) * sa - 12, -(x - o) * sa + (y - o) * ca; q = math.hypot(u, v) / alc
-            return 9 if u < ini * .8 or q > 1.12 else max(abs(v) / (5 + u * .46), q * .98, (1 - (u - ini * .8) / 9) if u - ini * .8 < 9 else 0)
-        T.vulto(onde, (0, 0, lado, lado), max(0, (i - 6) / 7.5), (-i * 5 * ca, -i * 5 * sa), .5, vivo=1 - max(0, i - 6) * .1)
-        if i < 10:
-            T.agulhas(*em(12, 0), 13, 18, alc + 8, 5 + i // 2, 3 if i < 6 else 2, (-ang - 30, -ang + 30))
-            for z, g, l, sm, menos in ((-21, .66, 8, 1, 1), (21, .62, 8, 2, 1), (-9, .86, 9, 3, 1), (10, .90, 9, 4, 1), (0, 1.04, 10, 5, 0)):
-                T.fogueira(*em(15 + ini, z * .12), -ang + z, l * (.6 + .4 * f) * (1 - max(0, i - 6) * .10), max(9, alc * g * (.95 + .09 * math.sin(i * 1.8 + sm)) - ini), dentes(sm + 3, 3, i * 1.1 + sm, 0, 1.2, .95), tons=max(2, (6 if i < 5 else 5 if i < 7 else 4) - menos), fundo=.08, desl=-i * 3 + sm * 4, gasto=max(0, i - 6) * .08)
-        if 2 <= i < 8:
-            T.raio(*em(16, 0), -ang + (9 if i % 4 < 2 else -11), alc * .98, 40 + i // 2, 5 if i < 5 else 3, 1)
-        for u, v, k, vida in cacos:
-            q = i / n / vida
-            if .1 < q < 1:
-                T.caco(*em(14 + u * q ** .7, v * q), k, tom=5 if q < .4 else 3 if q < .7 else 1)
+        t = i / n; T = Tela(lado, lado, 12); treme = math.sin(TAU * t)
+        def onde(x, y):                                                 # fumaça escura que afina para trás
+            u, v = (x - o) * ca + (y - o) * sa, -(x - o) * sa + (y - o) * ca
+            return 9 if u > 8 else max(abs(v + (1.6 * math.sin(u * .22 + TAU * t) if u < 0 else 0)) / max(1.2, 8 + u * .22), -u / 34)
+        T.vulto(onde, (0, 0, lado, lado), .16, (i * 6 * ca, i * 6 * sa), .40)
+        for v, giro, larg, alt, sm, menos in ((-4, 14, 6, 25 + 4 * treme, 1, 1), (4, -16, 6, 21 - 4 * treme, 2, 1), (0, 2, 9, 38 + 2 * math.sin(TAU * t + 2), 3, 0)):
+            T.fogueira(*em(2, v), 180 - ang + giro, larg, alt, dentes(sm + 20, 3, t, 1, 1.1, .95), tons=6 - menos, fundo=.24, desl=i * 5 + sm * 7)
+        rocha(T, *em(4, 0), 6.4, TAU * t, 9)
+        for k, (atras, lado_) in enumerate(((16, -8), (25, 7), (34, -3), (30, 10))):
+            q = (t + k * .27) % 1; T.caco(*em(-atras * (.5 + q * .7), lado_ * (.6 + q * .6)), k, tom=5 if q < .35 else 3 if q < .7 else 1)
         L.append(T.im)
     return L
 
@@ -315,5 +310,5 @@ def rastro(n=7, lado=32):
 
 if __name__ == "__main__":
     import fluidos
-    for nome, L in (("explosao", explosao()), ("sopro", sopro(0)), ("sopro45", sopro(45)), ("muralha", muralha()), ("meteoro", meteoro()), ("fenix", fenix(0)), ("fenix45", fenix(45)), ("clarao", clarao()), ("rastro", rastro())):
+    for nome, L in (("explosao", explosao()), ("estilhaco", estilhaco(0)), ("estilhaco45", estilhaco(45)), ("muralha", muralha()), ("meteoro", meteoro()), ("fenix", fenix(0)), ("fenix45", fenix(45)), ("clarao", clarao()), ("rastro", rastro())):
         fluidos.folha([L], f"{sys.argv[1]}/b_{nome}.png", 2, 8); print(nome, len(L), L[0].size)

@@ -131,7 +131,18 @@ def partes():
     h1 = muda(B, q=(-3, 2), t=(-5, 1), c=(-5, 0, -.45), m1=(50, 66), m2=(66, 62), boca=.7, pelo=4, orelha=1.0, cauda=(3, -3), abre=.6)
     h2 = muda(B, q=(-7, 5), t=(-9, 5), c=(-6, 3, -.55), m1=(38, 66), m2=(58, 60), boca=.6, olho=0, pelo=6, orelha=1.2, cauda=(5, -6), abre=.7, p1=(29, 0, .2), p2=(46, 4, .6))
     h3 = muda(B, q=(-5, 7), t=(-4, 9), c=(-1, 7, .20), m1=(54, 80), m2=(68, 79), boca=.3, pelo=-3, orelha=.8, cauda=(1, 6), p1=(31, 0, 0), p2=(50, 0, .2)); h4 = muda(B, q=(-2, 2), t=(3, 7), c=(2, 7, .14), m1=(53, 79), m2=(73, 76), pelo=-1, orelha=.3, cauda=(0, 3), p1=(34, 0, 0), boca=.15)
-    L["dano"] = [fx.clarao(lobo(h1)), lobo(h2), lobo(h3), lobo(h4)]; return L
+    L["dano"] = [fx.clarao(lobo(h1)), lobo(h2), lobo(h3), lobo(h4)]
+    # garras: uma mão depois da outra, avançando
+    j1 = muda(B, q=(0, 3), t=(3, 4), c=(1, 5, .04), m1=(46, 46), m2=(76, 70), boca=.6, olho=2, abre=.6, pelo=2, orelha=.9, cauda=(2, -4), p2=(54, 0, .2)); j2 = muda(j1, q=(-2, 4), t=(0, 4), m1=(41, 36), boca=.8, pelo=3, abre=.7)
+    L["aviso2"] = [lobo(j1), lobo(j2)]
+    n1 = muda(B, q=(5, 2), t=(13, 7), c=(3, 6, .20), m1=(86, 64), m2=(66, 44), p1=(33, 3, .4), p2=(58, 0, .1), boca=.9, olho=2, pelo=-5, abre=.6, orelha=1.0, cauda=(-2, 7)); n2 = muda(B, q=(4, 1), t=(11, 3), c=(3, 3, .08), m1=(66, 70), m2=(74, 26), p1=(40, 0, .2), p2=(56, 4, .5), boca=.7, olho=2, pelo=-2, abre=.7, orelha=.9, cauda=(-1, 5))
+    n3 = muda(B, q=(7, 3), t=(15, 8), c=(3, 7, .24), m1=(60, 66), m2=(92, 66), p1=(36, 4, .5), p2=(62, 0, 0), boca=1, olho=2, pelo=-6, abre=.6, orelha=1.0, cauda=(-3, 9)); n4 = muda(B, q=(5, 6), t=(12, 11), c=(2, 8, .24), m1=(70, 80), m2=(84, 80), p1=(36, 0, .1), p2=(58, 0, 0), boca=.4, pelo=3, abre=.4, orelha=.5, cauda=(1, 0))
+    L["golpe2"] = [riscos(lobo(n1), 80, 44, 34, -1.7, .5), lobo(n2), riscos(lobo(n3), 84, 46, 34, -1.5, .7), lobo(n4)]
+    # uivo: puxa o ar com a cabeça baixa e joga o focinho para o céu
+    w1 = muda(B, q=(-1, 5), t=(2, 7), c=(0, 8, .34), m1=(52, 80), m2=(68, 78), boca=.1, pelo=2, orelha=.8, cauda=(1, 2)); w2 = muda(B, q=(-3, 3), t=(-3, 2), c=(-5, 0, -.62), m1=(44, 70), m2=(66, 66), boca=.3, pelo=4, orelha=1.0, cauda=(3, -4), abre=.5)
+    L["aviso3"] = [lobo(w1), lobo(w2)]; w3 = muda(B, q=(-4, 2), t=(-5, -1), c=(-6, 0, -1.02), m1=(38, 64), m2=(68, 58), boca=.95, olho=2, pelo=5, orelha=1.2, cauda=(4, -7), abre=.75, p2=(52, 0, 0))
+    L["golpe3"] = [lobo(w3), lobo(muda(w3, t=(-6, -2), c=(-6, -1, -1.10), boca=1, pelo=3, m1=(37, 62))), lobo(muda(w3, t=(-4, 0), boca=.8, pelo=6, m2=(69, 60)))]
+    return L
 
 
 CINZA = [k.base.c(x) for x in ("#b9b2a8", "#8c8786", "#646268", "#45454f", "#2e2e3a", "#1a1a26")]

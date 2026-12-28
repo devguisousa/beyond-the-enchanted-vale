@@ -74,6 +74,12 @@ Bed, pausa, região nova ou amanhecer -> SaveManager.Capture -> SaveData -> Save
 - `Jogo/testar.sh [filtro]` monta a cena e roda os testes. As capturas ficam em `Jogo/Logs/testes/shots`.
 - `ArtImporter` só reimporta a imagem cujas opções mudaram.
 
+## Ataques das criaturas
+- `Enemy` decide quando: cada classe diz a distância e o descanso em `SecondReach` e `ThirdReach`, pergunta com `Wants` e avisa com `Begin`. O corpo usa `Motion.Warn2`, `Strike2`, `Warn3` e `Strike3`.
+- O que sai dela: `EnemyShot` (reto, perseguindo ou em arco), `GroundHazard` (brota do chão) e `ScreamRing` (anel). Os três ferem por `Enemy.StrikeFrom` e param com o jogo pausado.
+- Poses em `Arte/pixellab/monstro_*.py`; efeitos em `Arte/pixellab/ataques.py`. Movimento novo muda os índices em `criaturas.QUADROS`.
+- Nos testes, `Enemy.OnlyFirst` deixa só o primeiro ataque, e `Order` escolhe o próximo.
+
 ## Regiões
 ```
 RegionGate -> RegionLoader (carrega Region_id, teleporta, descarrega a anterior) -> WorldAnchor (herói, relógio e tela para quem vive na região)

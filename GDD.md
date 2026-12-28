@@ -195,9 +195,20 @@ Só personagens adultos elegíveis podem ter romance.
 | Lobisomem | Fogo (1,6) | Magia (0,5) |
 | Mulher fantasma | Magia (1,6) | Físico (0,4) |
 
+- Cada criatura tem três ataques. O primeiro é o de sempre; os outros dependem da distância e descansam alguns segundos, com pelo menos 1,6 s entre um e outro. Uma sombra no chão avisa onde algo vai cair ou brotar. Tudo pode ser defendido com o escudo ou evitado com a esquiva:
+
+| Criatura | Primeiro | Segundo | Terceiro |
+|---|---|---|---|
+| Slime | Bote | Cuspe em arco, que deixa lento | Incha e estoura em sete gotas (nível 3 ou mais) |
+| Fungo vivo | Nuvem de esporos | Três esporos que flutuam atrás de você | Quatro cogumelos que furam o chão em fila (nível 3 ou mais) |
+| Troll | Clava no chão | Arranca e arremessa uma pedra, que empurra | Varrida em volta, que pega nas costas |
+| Enraizado | Garras e raízes | Três raízes, cada uma onde você está | Leque de cinco espinhos |
+| Lobisomem | Um ou dois saltos | Duas garras seguidas, avançando | Uivo que empurra e chama as criaturas por perto |
+| Mulher fantasma | Toque pelas costas | Lamento em anel, que a esquiva atravessa | Três pares de mãos que saem do chão e gelam |
+
 - As criaturas voltam quando o protagonista sai da gruta e entra de novo, 90 segundos depois de mortas, se ele estiver longe, e a cada novo dia.
 - Barra de especial: enche ao acertar (7), bloquear bem (24) e apanhar (5). Com ela cheia, R solta o especial da arma na mão. Um contra-ataque com a barra cheia vira especial.
-- Magias do cajado e dos grimórios: dardo (9 de energia), orbe carregada (28) e círculo de runas (36).
+- Magias do cajado e dos grimórios: ataque rápido (9 de energia; no fogo, três estilhaços de meio dano cada), orbe carregada (28) e círculo de runas (36).
 - Escudo: segurar reduz 75% do dano e gasta energia. Erguer até 0,2 s antes do golpe anula o dano, abre o inimigo e faz o próximo golpe valer o dobro. Contra golpe forte, desequilibra por mais tempo.
 - Esquiva: 22 de energia, com um instante sem levar dano.
 - Comer colheita ou cogumelo recupera vida. Leva cerca de um segundo, e apanhar interrompe sem gastar a comida.

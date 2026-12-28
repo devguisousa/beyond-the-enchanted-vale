@@ -107,4 +107,10 @@ def partes():
     # morte: estufa, estoura e o lodo foge pelas frestas; o crânio rola e apaga
     L["morte"] = [slime(muda(B, w=15, h=20, f=.2, cy=-2, boca=2, olho=1.3)), respingos(respingos(restos(0, 1.3, -1), .3, 5, 12, 18), .5, 8, 8, 20, 34), respingos(restos(.2, 1, 0), .85, 5, 9, 18), restos(.45, .5, 2), restos(.72, .5, 3), restos(1, 0, 3)]
     h1 = muda(B, w=12.6, h=16.5, dx=-3, cx=-1.4, boca=1, olho=1.3, f=.1); L["dano"] = [fx.clarao(slime(h1)), respingos(slime(muda(h1, w=10.4, h=19, dx=-6.5, cx=-3, f=.3, boca=2, olho=.5)), .45, 6, 5), slime(muda(B, w=16.4, h=11, dx=3, cx=1.6, f=.55, olho=.5, cy=.6)), slime(muda(B, w=12.4, h=17.2, dx=-1, cx=-.5, f=.8))]
+    # cuspe: empina para trás, enche a boca e joga o corpo todo na cusparada
+    L["aviso2"] = [slime(muda(B, w=14.8, h=13.8, dx=-2.2, cx=-1, boca=1, f=.1)), slime(muda(B, w=12.2, h=19.6, dx=-3.8, cx=-1.8, cy=-1.4, boca=2, olho=1.3, f=.3)), slime(muda(B, w=12.8, h=20.6, dx=-4.4, cx=-2, cy=-1.8, boca=1, olho=1.3, f=.42))]
+    L["golpe2"] = [respingos(slime(muda(B, w=11.8, h=17, dx=5.4, cx=3.4, cy=-.6, boca=2, olho=1.3, f=.55)), .28, 9, 6, 20, 32), slime(muda(B, w=14.8, h=13.6, dx=2.6, cx=1.4, cy=.8, boca=1, f=.72))]
+    # estouro: incha até quase rasgar, com o crânio apertado contra a pele, e desaba em gotas
+    L["aviso3"] = [slime(muda(B, w=14.6, h=17.6, dx=.8, cy=-.8, f=.15)), slime(muda(B, w=16.4, h=21, dx=-1.2, cx=.8, cy=-2, boca=1, olho=1.3, f=.4)), slime(muda(B, w=17.6, h=23.4, dx=1, cx=-.8, cy=-3, boca=2, olho=1.3, f=.65))]
+    L["golpe3"] = [respingos(respingos(slime(muda(B, w=18.4, h=7.8, cy=1, olho=1.3, f=.2)), .34, 13, 14, 20, 34), .2, 14, 8, 14, 30), respingos(slime(muda(B, w=16.8, h=10, cy=.6, olho=.5, f=.5)), .8, 13, 9, 20)]
     return L

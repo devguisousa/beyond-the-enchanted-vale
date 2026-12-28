@@ -4,7 +4,7 @@ using UnityEngine;
 namespace EnchantedVale.Combat
 {
     /// <summary>Movimentos que uma criatura pode ter. Os nomes em português são os da folha, em Arte/pixellab/criaturas.py.</summary>
-    public enum Motion { Disguise, Wake, Idle, Walk, Vanish, Warn, Strike, Tired, Dazed, Death, Pain }
+    public enum Motion { Disguise, Wake, Idle, Walk, Vanish, Warn, Strike, Tired, Dazed, Death, Pain, Warn2, Strike2, Warn3, Strike3 }
 
     /// <summary>Onde cada movimento começa na folha e quantos quadros tem. Sem quadros: a criatura não faz isso.</summary>
     [Serializable]

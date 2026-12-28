@@ -9,6 +9,12 @@ namespace EnchantedVale.Combat
 {
     public enum Presence { Always, Day, Night }
 
+    /// <summary>Cada criatura tem três ataques. O primeiro é o de sempre; os outros têm distância e descanso próprios.</summary>
+    public enum Attack { First, Second, Third }
+
+    /// <summary>O que fica em quem foi ferido: nada, passos lentos ou um empurrão.</summary>
+    public enum Aftermath { None, Chill, Shove }
+
     /// <summary>
     /// O que toda criatura tem: vida, dano, recuo, tontura, morte, itens, fraquezas e retorno.
     /// Volta quando o herói sai da gruta, um tempo depois de morta ou no dia seguinte, sempre fora da vista dele.
@@ -30,6 +36,9 @@ namespace EnchantedVale.Combat
         // de vez em quando ela se faz ouvir, e quem presta atenção sabe o que há adiante
         const float ShortestQuiet = 5f, LongestQuiet = 13f, MurmurVolume = 0.8f, StepVolume = 0.9f;
         const float FlinchMemory = 2.2f, SteadySeconds = 1.8f;
+
+        // depois de um ataque, os outros esperam um pouco: nunca vêm dois seguidos sem respiro
+        const float BreathBetween = 1.6f, ChillSeconds = 1.5f, ShoveSpeed = 7f, ShoveSeconds = 0.16f;
 
         static readonly List<Enemy> alive = new();
         public static IReadOnlyList<Enemy> Alive => alive;
@@ -70,7 +79,27 @@ namespace EnchantedVale.Combat
         int flinches, steps;
         float nextMurmur;
         bool present, heroWasHere, isNewDay, goingHome;
+        float secondReady, thirdReady;
 
+        /// <summary>De que distância até que distância um ataque serve, e quanto ele descansa.</summary>
+        protected readonly struct Reach
+        {
+            public readonly float Near, Far, Wait;
+            public Reach(float near, float far, float wait) => (Near, Far, Wait) = (near, far, wait);
+        }
+
+        protected abstract Reach SecondReach { get; }
+        protected abstract Reach ThirdReach { get; }
+        /// <summary>As mais fracas só aprendem o terceiro ataque a partir de um nível.</summary>
+        protected virtual int ThirdFromLevel => 1;
+        /// <summary>O próximo ataque, escolhido por fora. Nulo: ela decide.</summary>
+        public Attack? Order { get; set; }
+        /// <summary>Só o primeiro ataque, para medir um golpe de cada vez.</summary>
+        public static bool OnlyFirst { get; set; }
+
+        public Vector2 HeroPlace => hero.transform.position;
+        /// <summary>O herói conversa, mexe na mochila ou caiu: o que está no ar espera.</summary>
+        public bool IsPaused => hero.IsLocked || Target.Vitals.IsDown;
         public EnemyData Kind => data;
         public float Radius => data.Radius;
         public float Health => health;
@@ -93,7 +122,11 @@ namespace EnchantedVale.Combat
 
         // o editor entra no modo de jogo sem recarregar o código, então limpa à mão
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Clear() => alive.Clear();
+        static void Clear()
+        {
+            alive.Clear();
+            OnlyFirst = false;
+        }
 
         protected virtual void Awake()
         {
@@ -208,7 +241,12 @@ namespace EnchantedVale.Combat
             float fromHome = ToHome.magnitude;
             if (fromHome > data.Territory * (angry ? AngryTerritory : 1f)) goingHome = true;
             else if (fromHome < HomeDistance) goingHome = false;
+            bool wasHunting = Hunts;
             Hunts = !goingHome && (angry || ToHero.magnitude < data.Sight);
+            if (!Hunts || wasHunting) return;
+            // começa pelo ataque de sempre: os outros aparecem no meio da luta
+            secondReady = Now + Random.Range(0.8f, 2.4f);
+            thirdReady = Now + Random.Range(2.5f, 5f);
         }
 
         /// <summary>Se a presença dela pode ser ouvida agora. Quem se finge de árvore range do mesmo jeito.</summary>
@@ -228,6 +266,35 @@ namespace EnchantedVale.Combat
         protected virtual bool FlinchesWhenHit => true;
         /// <summary>Se a dor aparece no corpo agora. No meio de um ataque, o aviso do golpe vem primeiro.</summary>
         protected virtual bool ShowsPain => true;
+
+        /// <summary>Se é hora de um dos outros ataques.</summary>
+        protected bool Wants(Attack attack)
+        {
+            if (Order.HasValue) return Order == attack;
+            if (OnlyFirst || attack == Attack.Third && Level < ThirdFromLevel) return false;
+            var reach = attack == Attack.Second ? SecondReach : ThirdReach;
+            float distance = ToHero.magnitude;
+            return Now > (attack == Attack.Second ? secondReady : thirdReady) && distance > reach.Near && distance < reach.Far;
+        }
+
+        /// <summary>Começou um dos outros ataques: ele descansa, e o outro espera.</summary>
+        protected void Begin(Attack attack)
+        {
+            Order = null;
+            secondReady = Mathf.Max(secondReady, Now + BreathBetween);
+            thirdReady = Mathf.Max(thirdReady, Now + BreathBetween);
+            if (attack == Attack.Second) secondReady = Now + SecondReach.Wait * Random.Range(0.8f, 1.3f);
+            else thirdReady = Now + ThirdReach.Wait * Random.Range(0.8f, 1.3f);
+            Face(ToHero.x);
+            Threaten();
+        }
+
+        /// <summary>Atiçada por outra: persegue mesmo sem ter visto.</summary>
+        public void Rouse()
+        {
+            angryUntil = Mathf.Max(angryUntil, Now + AngrySeconds);
+            goingHome = false;
+        }
 
         protected void SetVisible(bool visible) => image.enabled = shadow.enabled = visible && present;
 
@@ -272,12 +339,13 @@ namespace EnchantedVale.Combat
         /// <summary>Tenta acertar o herói se ele estiver perto. Verdadeiro se o golpe chegou nele, mesmo defendido.</summary>
         protected bool TryHit(float range) => TryHitAt(transform.position, range);
 
-        protected bool TryHitAt(Vector2 point, float range)
+        /// <param name="share">Parte do dano dela.</param>
+        protected bool TryHitAt(Vector2 point, float range, float share = 1f)
         {
             Wounded = false;
             if (Vector2.Distance(hero.transform.position, point) > range) return false;
             float before = Target.Vitals.Health;
-            float stun = Target.TakeHit(data.Damage * Power, transform.position, data.Heavy);
+            float stun = Target.TakeHit(data.Damage * Power * share, transform.position, data.Heavy);
             Wounded = Target.Vitals.Health < before;
             if (stun > 0f)
             {
@@ -286,6 +354,21 @@ namespace EnchantedVale.Combat
             }
             return true;
         }
+
+        /// <summary>O que ela jogou, fez brotar ou gritou chegou ao herói. Defender não a deixa tonta: ela está longe.</summary>
+        /// <param name="way">De onde veio, para o escudo saber se estava virado para lá.</param>
+        public bool StrikeFrom(Vector2 point, float range, float share, Aftermath after, Vector2 way = default)
+        {
+            if (Vector2.Distance(HeroPlace, point) > range) return false;
+            float before = Target.Vitals.Health;
+            Target.TakeHit(data.Damage * Power * share, HeroPlace - (way == default ? HeroPlace - point : way).normalized * 0.5f, false);
+            if (Target.Vitals.Health >= before) return true;
+            if (after == Aftermath.Chill) Target.Chill(ChillSeconds);
+            else if (after == Aftermath.Shove) Shove(way == default ? HeroPlace - point : way);
+            return true;
+        }
+
+        protected void Shove(Vector2 way) => hero.Drive(way.normalized * ShoveSpeed, ShoveSeconds);
 
         // ---------------------------------------------------------------- o que fazem com ela
         /// <summary>Arrastada por uma magia.</summary>

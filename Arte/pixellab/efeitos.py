@@ -114,7 +114,8 @@ def efeitos():
     o["orbe"], o["circulo"] = grao.assentar(o["orbe"], grao.ORBE), carga.runas_no_circulo(grao.assentar(o["circulo"], grao.ORBE))
     for n, tons in (("acerto_agua", grao.MARE), ("acerto_magia", grao.ARCANO)):
         o[n] = grao.assentar(o[n], tons)
-    o.update(feiticos.novos()); o.update(carga.todas()); o.update(marcas()); return o
+    import ataques
+    o.update(feiticos.novos()); o.update(carga.todas()); o.update(marcas()); o.update(ataques.todos()); return o
 
 
 def exportar(pasta):

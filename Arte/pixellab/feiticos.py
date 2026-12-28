@@ -1,7 +1,7 @@
 """Feitiços próprios de cada arma mágica: efeitos, livros, cajado e os movimentos do herói.
 
 Cajado torto: magia arcana, já em efeitos.py (dardo, orbe, círculo e eclipse).
-Grimório das brasas: sopro, ave de brasas, muralha de chamas e chuva de meteoros.
+Grimório das brasas: estilhaços de brasa, ave de brasas, muralha de chamas e chuva de meteoros.
 Grimório das marés: lua d'água, bolha que prende, redemoinho e o leviatã.
 A magia arcana vem da oficina de efeitos do PixelLab. O fogo é desenhado em brasas.py, na mesma
 língua dela. A água é simulada em fluidos.py e elementos.py, e o leviatã é desenhado com o motor de corpo.py.
@@ -25,12 +25,12 @@ LR = Image.FLIP_LEFT_RIGHT
 # o que cada arma faz. Os nomes são os dos efeitos exportados
 FEITICOS = {
     "cajado": {"toque": "dardo", "segurar": "orbe", "q": "circulo", "especial": "eclipse"},
-    "grimorio": {"toque": "sopro", "segurar": "ave", "q": "muralha", "especial": "meteoro"},
+    "grimorio": {"toque": "estilhaco", "segurar": "ave", "q": "muralha", "especial": "meteoro"},
     "grimorio_agua": {"toque": "lua", "segurar": "bolha", "q": "redemoinho", "especial": "leviata"},
 }
 # quadros por segundo, partes por direção, se repete, e a altura do ponto de apoio a partir da base (None: centro)
 CLIPES = {
-    "sopro": (20, 5, False, None), "ave": (16, 8, True, None), "muralha_nasce": (18, 1, False, 20), "muralha": (14, 1, True, 20), "muralha_apaga": (16, 1, False, 20), "meteoro": (18, 1, False, 26),
+    "estilhaco": (16, 8, True, None), "ave": (16, 8, True, None), "muralha_nasce": (18, 1, False, 20), "muralha": (14, 1, True, 20), "muralha_apaga": (16, 1, False, 20), "meteoro": (18, 1, False, 26),
     "lua": (16, 8, True, None), "bolha": (12, 1, True, None), "bolha_estoura": (18, 1, False, None), "redemoinho_nasce": (18, 1, False, 68), "redemoinho": (14, 1, True, 68), "redemoinho_seca": (16, 1, False, 68), "leviata": (16, 1, False, 54),
 }
 
@@ -53,7 +53,7 @@ def oito(E, D, lado):
 def novos():
     """Nome -> quadros, para entrar junto com os de efeitos.py."""
     import brasas as br, elementos as el, fluidos                     # importam a base: só na hora
-    o = {"sopro": [q for v in ef.por_direcao(br.sopro(0), br.sopro(45), 0) for q in v], "ave": oito(br.fenix(0), br.fenix(45), 128), "lua": oito(el.lua(0), el.lua(45), 96), "eclipse": el.eclipse(), "leviata": leviata()}
+    o = {"estilhaco": oito(br.estilhaco(0), br.estilhaco(45), 96), "ave": oito(br.fenix(0), br.fenix(45), 128), "lua": oito(el.lua(0), el.lua(45), 96), "eclipse": el.eclipse(), "leviata": leviata()}
     o["muralha_nasce"], o["muralha"], o["muralha_apaga"] = br.muralha("nasce", 5), br.muralha(), br.muralha("apaga", 6); o["meteoro"], o["gigante"] = br.meteoro(), br.meteoro(1.75, 25, 20, 320, 330, .55, 236, 9)
     o["redemoinho_nasce"], o["redemoinho"], o["redemoinho_seca"] = el.redemoinho(lambda i: .25 + .15 * i, 5), el.redemoinho(), el.redemoinho(lambda i: max(.12, 1 - .16 * i), 6); o["bolha"], o["bolha_estoura"] = el.bolha(), el.estouro()
     o["impacto_fogo"], o["impacto_agua"] = br.explosao(), [q for q in fluidos.explosao_agua() if q.getbbox()]
@@ -65,7 +65,7 @@ def novos():
         o[n] = grao.assentar(o[n], grao.ARCANO)
     for n in ("lua", "bolha_estoura", "redemoinho_nasce", "redemoinho", "redemoinho_seca", "impacto_agua", "clarao_agua", "rastro_agua"):
         o[n] = grao.assentar(o[n], grao.MARE)
-    for n in ("sopro", "ave", "muralha_nasce", "muralha", "muralha_apaga", "impacto_fogo", "clarao_fogo", "rastro_fogo"):
+    for n in ("estilhaco", "ave", "muralha_nasce", "muralha", "muralha_apaga", "impacto_fogo", "clarao_fogo", "rastro_fogo"):
         o[n] = grao.assentar(o[n], br.CARVAO + br.CHAMA)
     for n in ("meteoro", "gigante", "bolha"):                           # a sombra no chão e o vidro da bolha são transparentes
         o[n] = grao.assentar(o[n], vidro=True)

@@ -49,6 +49,8 @@ namespace EnchantedVale.Tests
             GameSettings.Detach(true);
             GameSettings.ActionAnimations = false;
             GameSettings.Scenes = false;
+            // os testes antigos medem um golpe de cada vez
+            Enemy.OnlyFirst = true;
             GameSession.StartNew("Teste");
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
 #if UNITY_EDITOR
@@ -70,6 +72,7 @@ namespace EnchantedVale.Tests
         public void TearDown()
         {
             InputSystem.RemoveDevice(keyboard);
+            Enemy.OnlyFirst = false;
             GameSettings.Detach(false);
             SaveFile.FolderOverride = null;
             Time.timeScale = 1f;
@@ -246,6 +249,149 @@ namespace EnchantedVale.Tests
             }
             Assert.IsTrue(slime.IsDead);
             Assert.IsFalse(Enemy.Alive.Contains(slime));
+        }
+
+        /// <summary>Cada criatura tem três ataques. Ficar parado custa vida; quem sai do aviso escapa.</summary>
+        [UnityTest, Timeout(400000)]
+        public IEnumerator CadaCriaturaTemTresAtaques()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            var combat = player.GetComponent<HeroCombat>();
+            var kinds = new (string name, bool ruin, float second, float third, Func<Enemy, bool> isIt)[]
+            {
+                ("slime", false, 3.2f, 1.2f, e => e is Slime), ("fungo", false, 2.2f, 2.4f, e => e is LivingFungus), ("troll", true, 4f, 1.8f, e => e is Brute b && !b.name.StartsWith("Rooted")),
+                ("enraizado", true, 2.8f, 2.8f, e => e.name.StartsWith("Rooted")), ("lobisomem", true, 2f, 3f, e => e is Werewolf), ("fantasma", true, 2f, 2.6f, e => e is Ghost),
+            };
+            foreach (var (name, ruin, second, third, isIt) in kinds)
+                foreach (var attack in new[] { Attack.Second, Attack.Third })
+                {
+                    yield return SetHour(10f);
+                    yield return ruin ? EnterRuin() : EnterCave();
+                    var enemy = Enemy.Alive.First(isIt);
+                    // só ela luta: as outras ficam longe demais para ver
+                    foreach (var other in Enemy.Alive.Where(e => e != enemy).ToArray()) other.gameObject.SetActive(false);
+                    combat.Vitals.Restore();
+                    // acorda quem se disfarça
+                    yield return Approach(enemy, 1.1f);
+                    for (float wake = Time.time + 1.6f; Time.time < wake;) yield return null;
+                    combat.Vitals.Restore();
+                    enemy.Order = attack;
+                    yield return Approach(enemy, attack == Attack.Second ? second : third);
+                    float limit = Time.time + 9f, before = combat.Vitals.Health;
+                    bool shown = false;
+                    while (combat.Vitals.Health >= before && Time.time < limit)
+                    {
+                        if (enemy.Order == null && !shown && !string.IsNullOrEmpty(folder) && (UnityEngine.Object.FindFirstObjectByType<EnemyShot>() != null || UnityEngine.Object.FindFirstObjectByType<GroundHazard>() != null || UnityEngine.Object.FindFirstObjectByType<ScreamRing>() != null))
+                        {
+                            shown = true;
+                            yield return new WaitForSeconds(0.22f);
+                            yield return Shot(folder, $"ataque_{name}_{attack}");
+                        }
+                        // fica no alcance pedido até ela começar
+                        if (enemy.Order != null) player.Teleport((Vector2)enemy.transform.position + Vector2.left * (attack == Attack.Second ? second : third), Vector2.right);
+                        yield return null;
+                    }
+                    Assert.IsNull(enemy.Order, $"{name}: não usou {attack}");
+                    Assert.Less(combat.Vitals.Health, before, $"{name}: {attack} deveria ferir quem fica parado");
+                    if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, $"ataque_{name}_{attack}_acerto");
+                    yield return new WaitForSeconds(1.5f);
+                    yield return LoadValley();
+                    combat = player.GetComponent<HeroCombat>();
+                }
+        }
+
+        [UnityTest]
+        public IEnumerator DaParaSairDaPedraEDasRaizes()
+        {
+            var combat = player.GetComponent<HeroCombat>();
+            foreach (bool rooted in new[] { false, true })
+            {
+                yield return SetHour(10f);
+                yield return EnterRuin();
+                var enemy = Enemy.Alive.First(e => e is Brute && e.name.StartsWith("Rooted") == rooted);
+                foreach (var other in Enemy.Alive.Where(e => e != enemy).ToArray()) other.gameObject.SetActive(false);
+                yield return Approach(enemy, 1.5f);
+                yield return new WaitForSeconds(1.4f);
+                combat.Vitals.Restore();
+                enemy.Order = Attack.Second;
+                yield return Approach(enemy, 4f);
+                float limit = Time.time + 6f;
+                while (UnityEngine.Object.FindFirstObjectByType<EnemyShot>() == null && UnityEngine.Object.FindFirstObjectByType<GroundHazard>() == null && Time.time < limit) yield return null;
+                float before = combat.Vitals.Health;
+                // quem não para de andar não é pego
+                for (float end = Time.time + 1.3f; Time.time < end;)
+                {
+                    player.Teleport((Vector2)player.transform.position + Vector2.down * (5f * Time.deltaTime));
+                    yield return null;
+                }
+                Assert.AreEqual(before, combat.Vitals.Health, 0.01f, rooted ? "raízes" : "pedra");
+                yield return LoadValley();
+                combat = player.GetComponent<HeroCombat>();
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator SozinhasElasVariamOsAtaques()
+        {
+            Enemy.OnlyFirst = false;
+            yield return SetHour(10f);
+            yield return EnterRuin();
+            var combat = player.GetComponent<HeroCombat>();
+            var troll = Enemy.Alive.First(e => e is Brute b && !b.name.StartsWith("Rooted"));
+            foreach (var other in Enemy.Alive.Where(e => e != troll).ToArray()) other.gameObject.SetActive(false);
+            combat.Shelter(9999f);
+            var seen = new HashSet<string>();
+            for (float limit = Time.time + 40f; Time.time < limit && seen.Count < 3;)
+            {
+                // ora longe, ora perto
+                player.Teleport((Vector2)troll.transform.position + Vector2.left * (Time.time % 8f < 4f ? 4f : 1.4f), Vector2.right);
+                foreach (var motion in new[] { "Warn", "Warn2", "Warn3" }) if (IsPlaying(troll, motion)) seen.Add(motion);
+                yield return null;
+            }
+            CollectionAssert.AreEquivalent(new[] { "Warn", "Warn2", "Warn3" }, seen);
+        }
+
+        /// <summary>Se o quadro à mostra é de um movimento, pela posição na folha.</summary>
+        static bool IsPlaying(Enemy enemy, string motion)
+        {
+            const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+            var range = ((MotionRange[])typeof(Enemy).GetField("motions", any).GetValue(enemy))[(int)Enum.Parse(typeof(Combat.Motion), motion)];
+            int frame = Array.IndexOf((Sprite[])typeof(Enemy).GetField("frames", any).GetValue(enemy), enemy.GetComponent<SpriteRenderer>().sprite);
+            return frame >= range.first && frame < range.first + range.count;
+        }
+
+        [UnityTest]
+        public IEnumerator BrasasSoltamTresEstilhacos()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return SetHour(10f);
+            yield return EnterRuin();
+            HoldItem("ember_grimoire");
+            var combat = player.GetComponent<HeroCombat>();
+            combat.Shelter(9999f);
+            var rooted = Enemy.Alive.First(e => e.name.StartsWith("Rooted"));
+            float far = 0f, near = 0f;
+            foreach (float distance in new[] { 3.8f, 1.2f })
+            {
+                yield return Approach(rooted, distance);
+                yield return new WaitForSeconds(0.5f);
+                float health = rooted.Health;
+                yield return Approach(rooted, distance);
+                yield return Tap(Key.J);
+                int most = 0;
+                for (float limit = Time.time + 1.4f; Time.time < limit;)
+                {
+                    int flying = UnityEngine.Object.FindObjectsByType<Projectile>(FindObjectsSortMode.None).Length;
+                    if (flying > most && flying == 3 && distance > 2f && !string.IsNullOrEmpty(folder)) yield return Shot(folder, "estilhacos");
+                    most = Mathf.Max(most, flying);
+                    yield return null;
+                }
+                if (distance > 2f) Assert.AreEqual(3, most, "são três pedaços");
+                if (distance > 2f) far = health - rooted.Health;
+                else near = health - rooted.Health;
+            }
+            Assert.Greater(far, 0f, "de longe, ao menos um acerta");
+            Assert.Greater(near, far * 1.5f, "de perto, acertam mais");
         }
 
         [UnityTest]

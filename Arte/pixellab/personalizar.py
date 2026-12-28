@@ -207,7 +207,33 @@ def coque(o, q, d, topo, x0, x1):
     return camada(o, lambda t: ov.elipse(t, x, y, 5, 4.4, lambda a, b_, e: f.h.FIO[(0 if a < x - 1 and b_ < y else 1 if a < x + 2 else 2) + (1 if (a * 2 + b_) % 5 == 0 else 0)]))
 
 
-PENTEADOS = [("Natural", None), ("Cacheado", lambda o, q, d, s: f.cachos(o, s[0], s[1])), ("Espetado", lambda o, q, d, s: f.espetado(o, *s[1:], d)), ("Coque", lambda o, q, d, s: coque(o, q, d, *s[1:])), ("Rabo de cavalo", lambda o, q, d, s: f.rabo(o, q, d, 0, 0, *s[1:], 17))]
+def ondulado(o, d, topo, x0, x1):
+    """Cabelo solto até os ombros, em mechas largas que fazem um S. Cada uma tem onda, comprimento e ponta próprios."""
+    meio = (x0 + x1 + 1) / 2; FIO = f.h.FIO; tras, frente = Image.new("RGBA", o.size, (0, 0, 0, 0)), Image.new("RGBA", o.size, (0, 0, 0, 0))
+
+    def mecha(t, x, y, comp, larg, onda, fase, tom, puxa=0.0):
+        px = {}
+        for j in range(comp):
+            u = j / (comp - 1); c = x + puxa * u + onda * 1.45 * math.sin(u * 7.4 + fase) * min(1, u * 2.2); w = larg * (.75 + u if u < .25 else 1 if u < .55 else 1 - ((u - .55) / .45) ** 1.6 * .8); a, z = int(math.floor(c - w / 2 + .5)), int(math.floor(c + w / 2 + .5)); dobra = math.cos(u * 7.4 + fase)
+            for i in range(a, max(a + 1, z)):
+                e = (i - a) / max(1, z - a - 1); px[i, y + j] = FIO[max(0, min(4, int(tom + (1.1 if e > .75 else -.6 if e < .3 else 0) + (.7 if dobra < -.35 else -.5 if dobra > .6 else 0) + u * .5)))]
+        f.colar(t, px)
+    # (camada, x a partir do meio, altura, comprimento, largura, onda, fase, tom, para onde a ponta vai)
+    M = {0: ((0, -7.5, 5, 21, 5, 1.8, .4, 2.0, -2.5), (0, 7.5, 6, 20, 5, 1.8, 2.6, 2.6, 2.5), (1, -7.6, 7, 14, 3.4, 1.5, 1.0, 1.2, -1.2), (1, 7.8, 8, 12, 3.2, 1.5, 3.6, 2.2, 1.4)),
+         1: ((0, -7, 5, 22, 6, 1.9, .2, 2.0, -3), (0, -2, 8, 17, 5, 1.6, 1.6, 2.5, -2), (1, -6.4, 7, 16, 4.2, 1.7, 1.1, 1.3, -2), (1, 7.4, 8, 9, 2.4, 1.2, 3.2, 2.3, .8)),
+         2: ((0, -7, 5, 22, 6, 1.9, .5, 2.2, -3.5), (1, -5.4, 6, 18, 5, 1.8, 1.3, 1.3, -2.4), (1, -1.6, 7, 14, 3.6, 1.6, 2.9, 1.7, -1.4)),
+         3: ((1, -6, 6, 20, 5, 1.8, .4, 1.2, -2), (1, 4.6, 7, 18, 4.6, 1.7, 2.4, 2.3, .4), (1, -1.4, 6, 21, 5.4, 1.7, 1.5, 1.6, -1)),
+         4: ((1, -6.4, 6, 19, 4.8, 1.8, .3, 1.2, -1.8), (1, 6.4, 7, 18, 4.8, 1.8, 2.7, 2.5, 1.8), (1, -2.4, 6, 21, 4.8, 1.6, 1.4, 1.4, -.4), (1, 2.4, 6, 20, 4.6, 1.6, 3.4, 2.0, .6))}[d]
+    for camada_, dx, dy, comp, larg, onda, fase, tom, puxa in M:
+        mecha(frente if camada_ else tras, meio + dx, topo + dy, comp, larg, onda, fase, tom, puxa)
+    for y in range(o.height):                                           # a mecha nasce do cabelo: sem linha entre os dois
+        for x in range(o.width):
+            if frente.getpixel((x, y)) == LINHA and y < topo + 13 and o.getpixel((x, y))[3] and sum(o.getpixel((x, y))[:3]) > 90 and d > 1 or frente.getpixel((x, y)) == LINHA and y < topo + 9 and o.getpixel((x, y))[3]:
+                frente.putpixel((x, y), (0, 0, 0, 0))
+    r = Image.new("RGBA", o.size, (0, 0, 0, 0)); r.alpha_composite(tras); r.alpha_composite(o); r.alpha_composite(frente); return r
+
+
+PENTEADOS = [("Natural", None), ("Ondulado", lambda o, q, d, s: ondulado(o, d, *s[1:])), ("Espetado", lambda o, q, d, s: f.espetado(o, *s[1:], d)), ("Coque", lambda o, q, d, s: coque(o, q, d, *s[1:])), ("Rabo de cavalo", lambda o, q, d, s: f.rabo(o, q, d, 0, 0, *s[1:], 17))]
 
 
 def carimbo(antes, depois, topo, meio):

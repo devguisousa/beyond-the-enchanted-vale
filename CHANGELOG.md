@@ -6,6 +6,9 @@
 - Carregamento de magia refeito, um para cada elemento. Arcano: sete runas acendem em volta dos pés e se ligam. Fogo: o chão racha e as chamas sobem. Água: uma poça se abre e a água se ergue. O desenho acompanha o tempo da carga e avisa, com som, quando fecha.
 - Todos os ataques de magia, as marcas no chão e o carregamento usam o mesmo pixel e o mesmo contorno escuro dos personagens, com poucos tons.
 - Mundo maior: cinco regiões novas para andar, Bosque Dourado, Colinas do Vento, Mata Calada, Campo Raso e Serra Alta, cada uma com cenário, clima, criaturas, minérios, baús, textos e lugares escondidos. Abertas no modo de teste.
+- Cada criatura passa a ter três ataques: cuspe, esporos, brotos, pedrada, varrida, raízes, espinhos, garras, uivo, lamento e mãos do chão.
+- Ataque rápido do fogo refeito: três estilhaços de brasa no lugar do sopro.
+- Penteado ondulado no lugar do cacheado.
 - Construções nas cinco regiões: serraria, capela, forte com torres, cripta, cemitérios, mina, casas tapadas e queimadas, celeiros e acampamentos, com mais de sessenta textos novos.
 - Coisas que assustam: estátuas, portas e bancos que mudam quando ninguém olha, mesas cujas velas se apagam, sons por perto e alguém parado na beira da tela.
 - Mapa do mundo na tecla M: rascunho a carvão que ganha tinta conforme se visita.

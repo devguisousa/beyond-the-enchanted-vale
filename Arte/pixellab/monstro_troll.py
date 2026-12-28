@@ -13,7 +13,9 @@ CRINA = Escala(("#5b5a50", "#3c3d3e", "#282a32", "#1a1b26", "#12131c"), "#0b0c16
 BOCA = Escala(("#8d3a3c", "#5a1f28", "#2c1018", "#1a0a12"), "#0c1220")
 OLHO = Escala(("#ffd676", "#e8913a"), "#0c1220")
 
-BASE = dict(q=(0, 0), t=(0, 0), c=(0, 0, 0.0), p1=(48, 0), p2=(80, 0), m1=(50, 91), a1=3.12, m2=(101, 96), boca=0.0, olho=1, crina=0.0, barriga=0.0, arma=None, mole=0.0)
+ROCHA = Escala(("#b9aa96", "#948a80", "#746b69", "#564e55", "#3a333e", "#26222e"), "#121018")
+
+BASE = dict(q=(0, 0), t=(0, 0), c=(0, 0, 0.0), p1=(48, 0), p2=(80, 0), m1=(50, 91), a1=3.12, m2=(101, 96), boca=0.0, olho=1, crina=0.0, barriga=0.0, arma=None, mole=0.0, pedra=0.0)
 C = .5
 
 
@@ -101,6 +103,8 @@ def troll(p, desenho=True):
     e1, _ = braco(t, tx - 7, ty - 2, *p["m1"], 24, 23, 1 if p["m1"][1] > ty - 14 else -1, .06, 113, [(tx - 8, ty - 7, 13)])
     if not p["arma"]:
         clava(t, *e1(6, 0), p["a1"])
+    if p["pedra"]:                                                      # rocha arrancada do chão, com terra ainda grudada
+        x, y, r = p["m2"][0] + 1, p["m2"][1] - p["pedra"] * .8, p["pedra"]; t.massa([[(x - r * .5, y + r * .2, r * .74), (x + r * .1, y - r * .25, r * .86), (x + r * .6, y + r * .25, r * .64)]], ROCHA, k.casca(77, 6, 2.6), forca=.9, sem=77); t.ruga([(x - r * .6, y - r * .3), (x, y + r * .1), (x + r * .3, y + r * .6)], 2)
     j = _; f = eixo(*j, math.atan2(p["m1"][1] - j[1], p["m1"][0] - j[0]))                 # tira de couro no antebraço
     for u in (9, 12, 15):
         t.fio([f(u, -7), f(u + 1.5, 0), f(u, 7)], COURO, (0, 1, 2), 2 if u != 12 else 1, 2 if u != 12 else 1, linha=0)
@@ -152,4 +156,16 @@ def partes():
     h1 = muda(B, q=(-3, 2), t=(-5, 0), c=(-5, 1, -.35), m1=(47, 86), a1=3.15, m2=(97, 88), boca=1, crina=4, mole=.6)
     h2 = muda(B, q=(-7, 4), t=(-10, 3), c=(-6, 3, -.45), m1=(44, 80), a1=3.3, m2=(88, 84), boca=.9, olho=0, crina=6, mole=.9, p2=(78, 3), barriga=-2)
     h3 = muda(B, q=(-5, 5), t=(-4, 6), c=(-1, 7, .12), m1=(46, 91), a1=3.08, m2=(98, 97), boca=.4, crina=-3, barriga=3, p2=(79, 0)); h4 = muda(B, q=(-2, 2), t=(-1, 2), c=(0, 2, .05), crina=-1, barriga=-1, boca=.1)
-    L["dano"] = [fx.clarao(troll(h1)), troll(h2), troll(h3), troll(h4)]; return L
+    L["dano"] = [fx.clarao(troll(h1)), troll(h2), troll(h3), troll(h4)]
+    # pedrada: agacha, arranca um pedaço do chão, ergue acima da cabeça e lança
+    r1 = muda(B, q=(4, 7), t=(9, 10), c=(4, 7, .26), m1=(50, 95), a1=3.1, m2=(114, 107), boca=.3, crina=-2, mole=1); r2 = muda(r1, q=(2, 6), t=(6, 7), c=(3, 5, .16), m2=(113, 98), pedra=8, boca=.6, olho=2, barriga=2)
+    r3 = muda(B, q=(-3, 0), t=(-5, -2), c=(-4, 1, -.16), m1=(46, 88), a1=3.2, m2=(98, 25), pedra=10, boca=.8, olho=2, crina=3, p2=(82, 2), mole=1); r4 = muda(r3, q=(-5, 1), t=(-9, -1), c=(-5, 2, -.24), m2=(90, 23), crina=1, p2=(85, 5))
+    L["aviso2"] = [troll(r1), fx.poeira(troll(r2), 114, 113, .3, 16, lascas=7), troll(r3), troll(r4)]
+    f1 = muda(B, q=(6, 3), t=(12, 3), c=(6, 3, .20), m1=(44, 86), a1=3.3, m2=(127, 48), boca=1, olho=2, crina=-7, mole=1, p2=(94, 0), barriga=2.5); f2 = muda(f1, q=(6, 5), t=(13, 8), c=(5, 6, .26), m2=(121, 92), crina=-3, boca=.5, olho=1, barriga=-1)
+    L["golpe2"] = [troll(f1), troll(f2), troll(muda(f2, t=(10, 7), c=(4, 6, .2), crina=0, barriga=.6, boca=.3))]
+    # varrida: torce o corpo todo para trás e solta a clava rente ao chão, dando a volta
+    v1 = muda(B, q=(-3, 3), t=(-6, 4), c=(-3, 3, -.06), m1=(38, 80), a1=2.75, m2=(98, 86), crina=3, boca=.3); v2 = muda(B, q=(-5, 5), t=(-10, 6), c=(-6, 4, -.16), m1=(33, 72), a1=2.55, m2=(92, 80), crina=4, boca=.8, olho=2, p2=(84, 2), barriga=-2)
+    L["aviso3"] = [troll(v1), troll(v2), troll(muda(v2, q=(-6, 5), t=(-11, 6), crina=2, m1=(32, 73), boca=1))]
+    h1 = muda(B, q=(3, 5), t=(6, 7), c=(4, 5, .14), m1=(80, 88), a1=.42, m2=(74, 78), boca=1, olho=2, crina=-7, p2=(90, 0), barriga=3); h2 = muda(B, q=(6, 5), t=(12, 6), c=(5, 4, .16), m1=(106, 74), a1=-.20, m2=(84, 90), boca=.9, olho=2, crina=-6, p2=(94, 0), barriga=2)
+    L["golpe3"] = [fx.rastro(troll(h1), 76, 88, 64, 22, 3.05, .55, VENTO, achata=.36, atras=False), fx.poeira(fx.rastro(troll(h2), 76, 88, 66, 18, 1.5, -.5, VENTO, achata=.40), 118, 113, .3, 20, lascas=4), troll(muda(h2, q=(5, 5), t=(10, 7), c=(4, 6, .2), m1=(101, 86), a1=.1, crina=1, boca=.5, olho=1))]
+    return L

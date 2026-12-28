@@ -119,4 +119,10 @@ def partes():
     # morte: o chapéu cede, vira tinta e escorre; no fim, um broto novo sai da poça
     L["morte"] = [bafo(fungo(muda(B, alt=15, w=.86, h=1.15, ang=-.34, dx=-2.4, olho=2, boca=1, braco=1)), .3), fungo(muda(B, alt=9, w=1.12, h=.7, ang=.24, dx=2, olho=0, boca=.8, derrete=.5, gota=1.3)), fungo(muda(B, alt=6, w=1.2, h=.55, ang=.12, dx=1, olho=0, boca=.2, derrete=.9, gota=1.3, p1=(17, 0), p2=(29, 0))), poca(0), poca(.35), poca(.62, 2), poca(.95, 3)]
     h1 = muda(B, alt=13, ang=-.30, dx=-2, olho=2, boca=.9, w=.95, h=1.05, braco=.9); L["dano"] = [fx.clarao(fungo(h1)), fungo(muda(h1, alt=14.5, ang=-.48, dx=-5, w=.86, h=1.12, olho=0, p2=(26, 3))), fungo(muda(B, alt=10, ang=.26, dx=1.5, w=1.12, h=.82, olho=0, boca=.4, gota=1.4)), fungo(muda(B, alt=13.6, ang=-.16, dx=-.6, h=1.04, w=.97))]
+    # sacode a cabeça: joga o chapéu para trás e estala para a frente, soltando esporos vivos
+    L["aviso2"] = [fungo(muda(B, alt=12, ang=-.24, dx=-1.8, olho=1, boca=.3, incha=.3, braco=.3)), fungo(muda(B, alt=14, ang=-.44, dx=-3.4, h=1.1, w=1.04, olho=2, boca=.6, incha=.7, braco=.8)), fungo(muda(B, alt=13.4, ang=-.50, dx=-3.8, h=1.14, w=1.06, olho=2, boca=.5, incha=.9, braco=1))]
+    L["golpe2"] = [bafo(fungo(muda(B, alt=10.6, ang=.36, dx=3.4, h=.84, w=1.12, olho=2, boca=1, braco=1, incha=.3)), .3, 5), fungo(muda(B, alt=12, ang=.18, dx=1.8, boca=.6, braco=.5))]
+    # finca o talo na terra: os brotos saem longe dali
+    L["aviso3"] = [fungo(muda(B, alt=8.6, w=1.06, h=.88, ang=.06, olho=1, boca=.2, braco=.1)), fungo(muda(B, alt=5.6, w=1.16, h=.80, ang=-.06, olho=2, boca=.6, braco=0, dx=-.6)), fungo(muda(B, alt=5, w=1.20, h=.78, ang=.05, olho=2, boca=.8, braco=0, dx=.7))]
+    L["golpe3"] = [fungo(muda(B, alt=4.4, w=1.30, h=.64, olho=0, boca=1, braco=1, incha=.5)), fungo(muda(B, alt=7.4, w=1.10, h=.82, ang=.08, olho=1, boca=.4, braco=.4))]
     return L

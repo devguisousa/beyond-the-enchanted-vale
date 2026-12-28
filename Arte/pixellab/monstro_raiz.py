@@ -142,7 +142,16 @@ def partes():
     L["morte"] = [folhas(raiz(m1), .15), terra(folhas(raiz(m2), .35), .15), terra(folhas(raiz(m3), .55), .3, 7), terra(folhas(raiz(m4), .75), .3, 9), terra(raiz(m5), .35, 11), terra(raiz(m6), .4, 13), terra(muda_vazia(), .55, 13), terra(muda_vazia(), .85, 13)]
     h1 = muda(B, q=(-2, 1), t=(-8, 0), m1=(20, 74), m2=(72, 70), galho=5, boca=.7, olho=1.2, dedos=1); h2 = muda(B, q=(-5, 3), t=(-14, 4), m1=(10, 72), m2=(64, 64), galho=7, boca=.6, olho=.3, dedos=1)
     h3 = muda(B, q=(-3, 4), t=(-3, 7), m1=(20, 86), m2=(73, 84), galho=-5, boca=.3, olho=.7, dedos=.3); h4 = muda(B, q=(-1, 1), t=(-1, 2), galho=2, boca=.2)
-    L["dano"] = [fx.clarao(raiz(h1)), folhas(raiz(h2), .12), folhas(raiz(h3), .4), folhas(raiz(h4), .65)]; return L
+    L["dano"] = [fx.clarao(raiz(h1)), folhas(raiz(h2), .12), folhas(raiz(h3), .4), folhas(raiz(h4), .65)]
+    # raízes: enterra as duas mãos, e a brasa desce pelos braços até o chão
+    e1 = muda(B, q=(0, 3), t=(7, 8), m1=(44, 88), m2=(84, 87), galho=2, boca=.4, olho=1.1, dedos=.8); e2 = muda(B, q=(0, 6), t=(9, 14), m1=(46, 94), m2=(86, 93), galho=-2, boca=.9, olho=1.3, dedos=1)
+    L["aviso2"] = [raiz(e1), fx.poeira(raiz(e2), 66, 106, .2, 26, lascas=5, tons=TERRA, frente=0), fx.poeira(folhas(raiz(muda(e2, t=(8, 13), galho=2, olho=1.4)), .3), 66, 106, .45, 28, 6, 5, TERRA, 0)]
+    L["golpe2"] = [folhas(raiz(muda(e2, q=(0, 7), t=(10, 16), galho=-6, boca=1, olho=1.4)), .15), folhas(raiz(muda(e2, t=(9, 13), galho=4, boca=.7, olho=1.2)), .45)]
+    # espinhos: verga a copa toda para trás e a solta como um chicote
+    u1 = muda(B, q=(-1, 1), t=(-8, 1), m1=(16, 72), m2=(68, 74), galho=5, boca=.3); u2 = muda(B, q=(-3, 1), t=(-14, 0), m1=(12, 64), m2=(62, 68), galho=8, boca=.7, olho=1.3, dedos=1)
+    L["aviso3"] = [raiz(u1), raiz(u2), folhas(raiz(muda(u2, t=(-15, 1), galho=6)), .1)]
+    L["golpe3"] = [folhas(raiz(muda(B, q=(3, 2), t=(16, 6), m1=(36, 72), m2=(90, 72), galho=-9, boca=1, olho=1.3, dedos=1)), .2, 88, 34, 9, 14), folhas(raiz(muda(B, q=(2, 3), t=(11, 7), m1=(34, 80), m2=(86, 80), galho=5, boca=.5, olho=1.1)), .5, 88, 34, 9, 14)]
+    return L
 
 
 def muda_vazia():

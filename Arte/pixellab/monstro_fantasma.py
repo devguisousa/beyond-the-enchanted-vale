@@ -134,4 +134,13 @@ def partes():
     L["morte"] = [fantasma(n1), fantasma(n2), fantasma(n3), monte(-.45), monte(.35), monte(.95), monte(1, .40), monte(1, .64)]
     h1 = muda(B, q=(-3, 0), c=(-5, -1, -.45), m1=(50, 50), m2=(66, 46), f=.1, boca=.7, olho=2, vento=.5, ergue=.35, dedos=1); h2 = muda(h1, q=(-5, 2), c=(-4, 1, -.55), m1=(46, 54), m2=(62, 48), f=.3, vento=.9, ergue=.5, olho=0)
     h3 = muda(B, q=(-6, 3), c=(-1, 5, .18), m1=(47, 64), m2=(58, 60), f=.55, vento=.3, ergue=.15, boca=.3, dedos=.4)
-    L["dano"] = [fx.clarao(fantasma(h1)), esvair(fantasma(h2), .20), esvair(fantasma(h3), .10), fantasma(muda(B, q=(-2, 1), c=(0, 2, .10), f=.8, vento=.1))]; return L
+    L["dano"] = [fx.clarao(fantasma(h1)), esvair(fantasma(h2), .20), esvair(fantasma(h3), .10), fantasma(muda(B, q=(-2, 1), c=(0, 2, .10), f=.8, vento=.1))]
+    # lamento: recolhe os braços no peito, o cabelo se levanta inteiro e a boca se abre além do queixo
+    k1 = muda(B, q=(-1, 1), c=(-1, 3, .24), m1=(52, 60), m2=(60, 56), f=.1, ergue=.2, boca=.15, dedos=.3); k2 = muda(B, q=(-3, -1), c=(-3, 0, -.20), m1=(42, 52), m2=(70, 46), f=.3, ergue=.7, boca=.5, olho=2, dedos=.8); k3 = muda(k2, c=(-4, -1, -.32), f=.45, ergue=.95, boca=.75, m1=(39, 49), m2=(73, 42))
+    L["aviso2"] = [fantasma(k1), fantasma(k2), fantasma(k3)]; k4 = muda(B, q=(-3, -3), c=(-4, -2, -.44), m1=(35, 46), m2=(78, 38), f=.6, olho=2, boca=1, ergue=1.15, dedos=1, vento=.2)
+    L["golpe2"] = [fantasma(k4), fantasma(muda(k4, f=.75, ergue=1.0, m1=(36, 48), vento=.35)), fantasma(muda(k4, f=.9, ergue=1.1, m2=(77, 40), vento=.1))]
+    # mãos: desce os braços até quase tocar o chão e depois os ergue, puxando algo de baixo
+    o1 = muda(B, q=(0, 3), c=(2, 5, .28), m1=(54, 78), m2=(70, 75), f=.2, dedos=.5, boca=.1); o2 = muda(B, q=(0, 5), c=(3, 7, .38), m1=(56, 84), m2=(74, 81), f=.4, dedos=1, boca=.3, olho=2, ergue=.2)
+    L["aviso3"] = [fantasma(o1), fantasma(o2), fantasma(muda(o2, f=.55, m1=(57, 83), ergue=.3))]
+    L["golpe3"] = [fantasma(muda(B, q=(-1, -2), c=(-2, -1, -.18), m1=(42, 42), m2=(76, 37), f=.7, olho=2, boca=.8, ergue=.7, dedos=1)), fantasma(muda(B, q=(-1, 0), c=(-1, 1, -.05), m1=(42, 50), m2=(74, 45), f=.85, olho=2, boca=.5, ergue=.4, dedos=.7))]
+    return L

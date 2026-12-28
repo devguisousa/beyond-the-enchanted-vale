@@ -176,7 +176,7 @@ namespace EnchantedVale.EditorTools
 
         static readonly Dictionary<string, Motion> MotionNames = new()
         {
-            ["disfarce"] = Motion.Disguise, ["acordar"] = Motion.Wake, ["parado"] = Motion.Idle, ["andar"] = Motion.Walk, ["sumir"] = Motion.Vanish, ["aviso"] = Motion.Warn,
+            ["disfarce"] = Motion.Disguise, ["acordar"] = Motion.Wake, ["parado"] = Motion.Idle, ["andar"] = Motion.Walk, ["sumir"] = Motion.Vanish, ["aviso"] = Motion.Warn, ["aviso2"] = Motion.Warn2, ["golpe2"] = Motion.Strike2, ["aviso3"] = Motion.Warn3, ["golpe3"] = Motion.Strike3,
             ["golpe"] = Motion.Strike, ["salto"] = Motion.Strike, ["cansado"] = Motion.Tired, ["pouso"] = Motion.Tired, ["tonto"] = Motion.Dazed, ["morte"] = Motion.Death, ["dano"] = Motion.Pain,
         };
 
@@ -381,7 +381,7 @@ namespace EnchantedVale.EditorTools
             Clip("orb", "orbe", 16f, violet, 4.6f);
             Clip("runeCircle", "circulo", 18f, violet, 6f);
             var sea = new Color(0.36f, 0.76f, 1f);
-            Clip("breath", "sopro", 20f, fire, 4f);
+            Clip("splinter", "estilhaco", 16f, fire, 2.6f);
             Clip("bird", "ave", 16f, fire, 4.4f);
             Clip("wallRise", "muralha_nasce", 18f, fire, 4f);
             Clip("wall", "muralha", 14f, fire, 4.6f);
@@ -399,6 +399,13 @@ namespace EnchantedVale.EditorTools
             Clip("hit", "acerto", 24f, fire, 2f);
             Clip("claw", "garra", 24f, Color.black, 0f);
             Clip("tremor", "tremor", 16f, new Color(1f, 0.55f, 0.3f), 3f);
+            var none = Color.black;
+            foreach (var (field, art, fps, light, radius) in new[]
+            {
+                ("goo", "gosma", 12f, none, 0f), ("gooSplash", "gosma_chao", 9f, none, 0f), ("spore", "esporo", 9f, new Color(0.7f, 0.68f, 0.34f), 1.4f), ("sporePop", "esporo_some", 14f, none, 0f),
+                ("sprout", "broto", 15f, none, 0f), ("root", "raiz", 15f, none, 0f), ("hands", "mao", 15f, new Color(0.3f, 0.42f, 0.5f), 1.8f), ("rock", "pedra", 14f, none, 0f), ("rockBreak", "pedra_racha", 16f, none, 0f),
+                ("thorn", "espinho", 1f, none, 0f), ("howl", "uivo", 15f, none, 0f), ("wail", "lamento", 13f, new Color(0.4f, 0.62f, 0.72f), 4f), ("targetMark", "alvo", 14f, none, 0f),
+            }) Clip(field, "criatura_" + art, fps, light, radius);
             data.FindProperty("scars").arraySize = kinds.Length;
             for (int i = 0; i < kinds.Length; i++)
             {
@@ -427,7 +434,7 @@ namespace EnchantedVale.EditorTools
                 var files = Directory.GetFiles(folder, art + "_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal);
                 var clip = data.FindProperty(field);
                 // altura do chão no desenho, para os efeitos que nascem dele
-                float? pivot = art == "circulo" || art.StartsWith("redemoinho") ? 68f : art.StartsWith("muralha") ? 22f : art == "meteoro" ? 68f : art == "gigante" ? 94f : art == "leviata" ? 54f : art.Contains("_chao") ? 44f : art.StartsWith("nivel") ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
+                float? pivot = art is "criatura_broto" or "criatura_raiz" or "criatura_mao" ? 8f : art == "criatura_gosma_chao" ? 12f : art == "criatura_pedra_racha" ? 14f : art == "circulo" || art.StartsWith("redemoinho") ? 68f : art.StartsWith("muralha") ? 22f : art == "meteoro" ? 68f : art == "gigante" ? 94f : art == "leviata" ? 54f : art.Contains("_chao") ? 44f : art.StartsWith("nivel") ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
                 SetArray(clip.FindPropertyRelative("frames"), files.Select(f => ArtImporter.ImportSingle(f, 0.5f, pivot)).ToArray<UnityEngine.Object>());
                 clip.FindPropertyRelative("fps").floatValue = fps;
                 clip.FindPropertyRelative("light").colorValue = light;

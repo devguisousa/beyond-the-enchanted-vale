@@ -13,7 +13,7 @@ namespace EnchantedVale.Combat
 {
     /// <summary>
     /// Magia com o cajado ou um grimório na mão. Toque, segurar, Q e especial mudam de arma para arma:
-    /// cajado: dardo, orbe, círculo e eclipse; brasas: sopro, ave, muralha e meteoros;
+    /// cajado: dardo, orbe, círculo e eclipse; brasas: estilhaços, ave, muralha e meteoros;
     /// marés: lua d'água, bolha, redemoinho e leviatã. Usa a mesma energia das outras armas.
     /// </summary>
     [RequireComponent(typeof(HeroCombat))]
@@ -22,7 +22,10 @@ namespace EnchantedVale.Combat
         const float ChargeSeconds = 0.75f, ShowGatherAfter = 0.18f, ChargePace = 0.35f, ChannelFps = 10f;
         const float TapEnergy = 9f, HoldEnergy = 28f, GroundEnergy = 36f;
         const float CircleRadius = 2.7f, EclipseRadius = 4.2f, CastReach = 6f;
-        const float BreathReach = 2.5f, BreathArc = 42f, WallRadius = 1.5f, WallSeconds = 4f, WhirlRadius = 2.9f, WhirlSeconds = 2.6f;
+        // cada pedaço: para que lado abre, em graus, e a velocidade
+        static readonly (float turn, float speed)[] SplinterFan = { (2f, 10.5f), (-17f, 9.6f), (21f, 9f) };
+        const float SplinterDamage = 0.5f, SplinterReach = 4.6f;
+        const float WallRadius = 1.5f, WallSeconds = 4f, WhirlRadius = 2.9f, WhirlSeconds = 2.6f;
         const int Meteors = 6;
         const float MeteorFall = 0.4f, MeteorEvery = 0.17f, MeteorSpread = 2.6f, MeteorRadius = 1.5f, GiantFall = 0.55f, GiantRadius = 3.4f;
         // o leviatã sai da água à esquerda do ponto e mergulha à direita, em segundos e em tiles
@@ -163,7 +166,7 @@ namespace EnchantedVale.Combat
             float power = combat.TakeCounter();
             switch (Staff.Style)
             {
-                case WeaponStyle.EmberGrimoire: Breathe(power); break;
+                case WeaponStyle.EmberGrimoire: StartCoroutine(Splinters(power)); break;
                 // atravessa todos, mas vai devagar e não vai longe
                 case WeaponStyle.TideGrimoire: Shoot(new Shot { Clip = effects.moon, Angles = 8, Speed = 7.5f, Damage = 0.95f * power, Radius = 0.6f, Seconds = 0.75f, Pierce = 99 }); break;
                 default: Shoot(new Shot { Clip = effects.bolt, Angles = 8, Speed = 11f, Damage = power, Radius = 0.28f, Splash = 0.7f, Seconds = 1.6f }); break;
@@ -183,9 +186,9 @@ namespace EnchantedVale.Combat
         }
 
         /// <summary>O dano chega em múltiplos do dano da arma.</summary>
-        void Shoot(Shot shot)
+        void Shoot(Shot shot, Vector2? toward = null)
         {
-            Vector2 way = lastDirection == Vector2.zero ? view.Facing.Direction : lastDirection;
+            Vector2 way = toward ?? (lastDirection == Vector2.zero ? view.Facing.Direction : lastDirection);
             shot.Damage *= combat.Edge;
             shot.Kind = Staff.Element;
             // o tamanho do estouro acompanha o alcance: só o feitiço carregado explode grande
@@ -194,26 +197,14 @@ namespace EnchantedVale.Combat
             Projectile.Launch(combat, effects, shot, (Vector2)transform.position + way.normalized * 0.7f, way);
         }
 
-        /// <summary>Um leque curto de fogo à frente, que queima duas vezes.</summary>
-        void Breathe(float power)
+        /// <summary>Três pedaços de carvão aceso, em leque torto e fora de compasso. De perto, os três acertam.</summary>
+        IEnumerator Splinters(float power)
         {
-            Vector2 way = view.Facing.Direction;
-            Effect.Play(effects, effects.breath, (Vector2)transform.position + Vector2.up * 0.75f, 20, view.Facing.Mirrored, (int)view.Facing.View, 5);
-            GroundScar.Leave(effects, DamageKind.Fire, (Vector2)transform.position + way * 1.6f, 1f);
-            StartCoroutine(Burn(way, combat.Edge * 0.62f * power));
-        }
-
-        IEnumerator Burn(Vector2 way, float damage)
-        {
-            for (int tick = 0; tick < 2; tick++)
+            Vector2 way = lastDirection == Vector2.zero ? view.Facing.Direction : lastDirection;
+            foreach (var (turn, speed) in SplinterFan)
             {
-                for (int i = Enemy.Alive.Count - 1; i >= 0; i--)
-                {
-                    var enemy = Enemy.Alive[i];
-                    Vector2 offset = enemy.transform.position - transform.position;
-                    if (enemy.CanBeHit && offset.magnitude < BreathReach + enemy.Radius && (offset.magnitude < 0.6f || Vector2.Angle(way, offset) < BreathArc)) combat.Hit(enemy, damage, offset.normalized, DamageKind.Fire);
-                }
-                yield return new WaitForSeconds(0.16f);
+                Shoot(new Shot { Clip = effects.splinter, Angles = 8, Speed = speed, Damage = SplinterDamage * power, Radius = 0.3f, Splash = 0.5f, Seconds = SplinterReach / speed }, Quaternion.Euler(0f, 0f, turn) * way);
+                yield return new WaitForSeconds(0.07f);
             }
         }
 

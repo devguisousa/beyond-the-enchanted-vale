@@ -125,3 +125,7 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 119 | 2026-12-28 | Estabilização | Antes de qualquer funcionalidade nova: preservar, corrigir, equilibrar, rever textos, documentar e medir. Commit e push só com autorização explícita | Prompt do diretor. Substitui o envio automático de partes prontas. |
 | 120 | 2026-12-28 | Estruturas exploráveis | Construções abandonadas e lugares esquecidos em quatro escalas, com exploração de verdade e climas variados | Prompt do diretor, guardado em `CLAUDE.md`. Começa depois da estabilização, com levantamento e proposta. |
 | 121 | 2026-12-28 | Repositório | Privado | Estava público, com o roteiro inteiro à vista. |
+| 122 | 2026-12-28 | Ataque rápido do fogo | O sopro sai. No lugar, três estilhaços de brasa em leque, com o mesmo traço das outras magias | Pedido do diretor: melhorar o ataque rápido, sem mudar o estilo. |
+| 123 | 2026-12-28 | Ataques das criaturas | Cada criatura tem três ataques, com pose, aviso e efeito próprios. Slime e fungo só usam o terceiro a partir do nível 3 | Pedido do diretor. Quais são, os números e o nível 3 são proposta, para ajustar jogando. |
+| 124 | 2026-12-28 | Penteado | Sai o cacheado e entra o ondulado | Pedido do diretor. Quem já usava o cacheado passa a ter o ondulado. |
+| 125 | 2026-12-28 | Envio | Commit e push sempre que os testes passarem | Pedido do diretor. Substitui essa parte da 119. Merge na `main` continua pedindo aprovação. |

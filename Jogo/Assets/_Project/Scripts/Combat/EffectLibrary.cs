@@ -62,8 +62,8 @@ namespace EnchantedVale.Combat
         public EffectClip orb;
         public EffectClip runeCircle;
         public EffectClip eclipse;
-        [Header("Grimório das brasas: o sopro tem cinco vistas, a ave, oito ângulos")]
-        public EffectClip breath;
+        [Header("Grimório das brasas: o estilhaço e a ave têm oito ângulos")]
+        public EffectClip splinter;
         public EffectClip bird;
         public EffectClip wallRise;
         public EffectClip wall;
@@ -82,6 +82,20 @@ namespace EnchantedVale.Combat
         public EffectClip hit;
         public EffectClip claw;
         public EffectClip tremor;
+        [Header("Ataques das criaturas, de Arte/pixellab/ataques.py")]
+        public EffectClip goo;
+        public EffectClip gooSplash;
+        public EffectClip spore;
+        public EffectClip sporePop;
+        public EffectClip sprout;
+        public EffectClip root;
+        public EffectClip hands;
+        public EffectClip rock;
+        public EffectClip rockBreak;
+        [Tooltip("Dezesseis ângulos.")] public EffectClip thorn;
+        public EffectClip howl;
+        public EffectClip wail;
+        [Tooltip("A sombra que avisa onde algo vai cair ou brotar.")] public EffectClip targetMark;
         [Header("Marcas no chão, na ordem de DamageKind")]
         public ScarClips[] scars;
         [Header("Avisos sobre a criatura, na ordem de DamageKind")]
