@@ -1,6 +1,7 @@
 # Mudanças
 
 ## 2026-12-28
+- Missão 10, Festa da Colheita: a praça enfeitada, o vilarejo reunido, um jogo de pular corda e as oito horas, com oito cenas.
 - Missões 7, 8 e 9: a febre do Miguel, os boatos sobre a mulher da mata e o encontro com a Morgana, com doze cenas, dois itens novos e uma escolha que o jogo lembra.
 - A Mata Calada se abre na história.
 - Missão 6, O nome no brinquedo: três pessoas, três respostas, e o diário pergunta em quem você acredita. O jogo lembra a resposta e o destino do cavalinho.

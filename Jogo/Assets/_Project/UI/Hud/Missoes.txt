@@ -120,6 +120,16 @@ comeca Cena:trilha
   Três pétalas na água quente, uma vez só. Repeti isso o caminho inteiro.
 fim O vilarejo inteiro sabe que ela existe. Queria entender por que ninguém diz.
 
+[festa] Festa da Colheita
+comeca Cena:festa_convite
+- Ir à praça do vilarejo a partir das quatro da tarde | Cena:festa
+  O Miguel veio convidar, correndo. Noventa e dois. A festa vai até as oito, que é o mais tarde que tem.
+- Aproveitar a festa ({feitos}/3): a corda do Miguel, a torta da Maelis e a conversa do Sebastião | Cena:festa_corda, Cena:festa_torta, Cena:festa_sebastiao
+  Tem bandeirinha, fogueira e torta de três sabores. Acho que nunca vi a Lina tão feliz.
+- Ver onde está a Lina | Cena:oito_horas
+  Faz um tempo que eu não vejo a Lina.
+fim Às oito, a música parou no meio. Ninguém avisou ninguém. Todo mundo só foi embora, e as portas bateram uma atrás da outra.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -166,3 +176,13 @@ fim O vilarejo inteiro sabe que ela existe. Queria entender por que ninguém diz
 @fala MorganaFirstMeeting > preco_cerca | Escolha:preco=cerca | wood 4
 @fala MorganaFirstMeeting > preco_mata | Escolha:preco=mata | moon_cap 3
 @fala DoorClinic > cura | Erva | frost_flower 1
+@amanhece dia_da_festa | Cena:cura
+@perto House_Outside_Arrival 3.5 6-19 > festa_convite | dia_da_festa
+@perto a:42,43 6 16-24 > festa | Cena:festa_convite
+@fala MiguelFirstMeeting > festa_corda | Cena:festa
+@sempre MiguelFirstMeeting > festa_corda_de_novo | Cena:festa_corda, !Cena:oito_horas
+@fala MaelisFirstMeeting > festa_torta | Cena:festa
+@fala SebastiaoFirstMeeting > festa_sebastiao | Cena:festa
+@quando Cena:festa_corda > viajante | Cena:festa_torta, Cena:festa_sebastiao
+@quando Cena:viajante > oito_horas
+@amanhece depois_da_festa | Cena:oito_horas

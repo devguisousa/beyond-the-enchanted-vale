@@ -1075,6 +1075,8 @@ namespace EnchantedVale.Tests
                 yield return null;
             }
             yield return null;
+            for (int i = 0; i < 4; i++) yield return null;
+            if (stageDirector.IsPlaying) yield break; // outra cena emendou nesta
             for (float limit = Time.time + 12f; !player.CanAct && Time.time < limit;) yield return Tap(Key.E);
             Assert.IsTrue(player.CanAct, "o controle deveria voltar");
         }
@@ -1376,6 +1378,55 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(miguel.activeSelf, "ele voltou");
             Assert.AreEqual(0, Owned("frost_flower"));
             foreach (var quest in new[] { "febre", "dizem", "casa_mata" }) Assert.IsNull(GoalNow(quest), quest);
+        }
+
+        [UnityTest, Timeout(400000)]
+        public IEnumerator FestaDaColheitaAteAsOito()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:goteira", "Cena:roda", "Cena:febre", "Cena:clinica", "Cena:trilha", "Cena:encontro", "Erva", "Cena:cura", "Cena:pao_marina", "MiguelFirstMeeting" }) player.Story.Add(mark);
+            player.Teleport(GameObject.Find("House Inside Arrival").transform.position, Vector2.up);
+            Assert.IsNull(GameObject.Find("Bonfire"), "a praça ainda não está enfeitada");
+            yield return SleepAtHome();
+            yield return SetHour(9f);
+            Assert.IsNotNull(GameObject.Find("Bonfire"));
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position, Vector2.down);
+            yield return Scene("o Miguel vem convidar", "festa_convite", "mais tarde que tem");
+            yield return SetHour(16.5f);
+            stageDirector.TryPoint("a:42,46", out var square);
+            player.Teleport(square, Vector2.up);
+            yield return Scene("a festa começa", "festa_abertura", "monte de meia");
+            yield return new WaitForSeconds(0.5f);
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            float hour = time.Clock.Hour;
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "festa_praca");
+            yield return new WaitForSeconds(1.5f);
+            Assert.AreEqual(hour, time.Clock.Hour, 0.001f, "na festa, o relógio espera");
+            Assert.Less(Vector2.Distance(GameObject.Find("Garrick").transform.position, GameObject.Find("Hazel").transform.position), 2f, "cada um no seu lugar");
+
+            RopeGame.PlaysItself = true;
+            var miguel = GameObject.Find("Miguel").GetComponent<DialogueTrigger>();
+            player.Teleport((Vector2)miguel.transform.position + Vector2.down * 0.8f, Vector2.up);
+            yield return null;
+            miguel.Interact(player);
+            for (float limit = Time.time + 60f; !player.Story.Has("Corda:bom") && Time.time < limit;)
+            {
+                if (stageDirector.Line == "7" && !string.IsNullOrEmpty(folder)) yield return Shot(folder, "festa_corda");
+                yield return stageDirector.Line.Contains("Aperta E") || stageDirector.Line.Contains("contar alto") ? Tap(Key.Enter) : null;
+            }
+            RopeGame.PlaysItself = false;
+            Assert.IsTrue(player.Story.Has("Corda:bom"));
+            yield return Finish();
+            Assert.AreEqual(2, Owned("pumpkin_seeds"));
+            yield return Use("Maelis", "festa_torta", "Nem parece que");
+            StringAssert.Contains("(2/3)", GoalNow("festa"));
+            yield return Use("Sebastiao", "festa_sebastiao", "não dava cinco");
+            yield return Scene("a Lina e o viajante", "festa_viajante", "nome bom");
+            yield return Scene("oito horas", "festa_oito", "Ninguém deu tchau");
+            Assert.IsNull(GoalNow("festa"));
+            Assert.IsFalse(time.IsHeld, "o relógio volta a andar");
+            Assert.Less(Vector2.Distance(player.transform.position, GameObject.Find("Lina").transform.position), 3f, "os dois chegam em casa");
         }
 
         [UnityTest, Timeout(200000)]

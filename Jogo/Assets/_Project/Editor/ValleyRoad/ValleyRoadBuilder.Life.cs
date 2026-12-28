@@ -323,8 +323,69 @@ namespace EnchantedVale.EditorTools
             SetReferences(UnityEngine.Object.FindFirstObjectByType<Bed>(), ("director", director));
             // com febre, o Miguel não está na praça
             During(GameObject.Find("Miguel"), "Cena:febre", "Cena:cura", hides: true);
+            BuildFestival(hero, director);
             BuildQuests(hero, hud, director);
             return director;
+        }
+
+        /// <summary>A Festa da Colheita: enfeites que aparecem no dia, o lugar de cada pessoa e a corda das crianças.</summary>
+        static void BuildFestival(PlayerController hero, SceneDirector director)
+        {
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            float top = VillageOrigin.y + LoadLayout(VillageLayoutPath).height / Ppu;
+            Vector3 In(float x, float y) => Snap(new Vector3(VillageOrigin.x + x, top - y));
+            Sprite[] Frames(string art, float bottom) => Directory.GetFiles(VillageArt, art + "_??.png").OrderBy(f => f, StringComparer.Ordinal).Select(f => ArtImporter.ImportSingle(f.Replace('\\', '/'), 0.5f, bottom)).ToArray();
+
+            var root = new GameObject("Festival").transform;
+            SpriteRenderer Prop(string name, Sprite sprite, Vector3 place, int order = 0)
+            {
+                var prop = NewSprite(name, sprite, order);
+                prop.transform.SetParent(root, false);
+                prop.transform.position = place;
+                return prop;
+            }
+            var bunting = Frames("bandeirinhas", 0f);
+            foreach (var (x, y) in new[] { (38.8f, 37.4f), (45.2f, 37.4f), (42f, 45.6f) }) Animate(Prop("Bunting", bunting[0], In(x, y), 6).gameObject, bunting, 6f);
+            foreach (float x in new[] { 38.55f, 45.45f }) AddBox(Prop("Pole", ArtImporter.ImportSingle(VillageArt + "/mastro.png", 0.5f, 2f), In(x, 47f)).gameObject, new Rect(-4f, 0f, 8f, 6f), 2f);
+            AddBox(Prop("Pie Table", ArtImporter.ImportSingle(VillageArt + "/mesa_festa.png", 0.5f, 5f), In(45.1f, 41.7f)).gameObject, new Rect(-50f, 0f, 100f, 16f), 5f);
+            var fire = Frames("fogueira", 6f);
+            var bonfire = Prop("Bonfire", fire[0], In(39.1f, 42.6f));
+            bonfire.sharedMaterial = unlit;
+            Animate(bonfire.gameObject, fire, 9f);
+            AddBox(bonfire.gameObject, new Rect(-20f, 0f, 40f, 12f), 6f);
+            Glow(bonfire.transform, "Bonfire Light", bonfire.transform.position + Vector3.up * 0.7f, new Color(1f, 0.62f, 0.28f), 1.2f, 9f).gameObject.AddComponent<FireFlicker>();
+            During(root.gameObject, "dia_da_festa", "depois_da_festa");
+
+            var turns = Frames("corda", 6f);
+            var rope = NewSprite("Skipping Rope", turns[0], 0);
+            var game = rope.gameObject.AddComponent<RopeGame>();
+            SetList(game, "frames", turns);
+            SetReferences(director, ("rope", game), ("music", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()));
+
+            // fora do mapa até a cena chamar. Não tem rotina, nem entra na página de pessoas
+            BuildNpc("Viajante", Root + "/Art/Characters/Viajante", "viajante", 1f, 1.15f, 62f, TextFor("viajante"), hero, new Vector3(-60f, -60f, 5f));
+
+            var party = new GameObject("Festival Guests").AddComponent<Gathering>();
+            SetReferences(party, ("player", hero), ("director", director), ("time", time));
+            var data = new SerializedObject(party);
+            data.FindProperty("from").stringValue = "Cena:festa";
+            data.FindProperty("until").stringValue = "Cena:oito_horas";
+            var guests = new (string who, float x, float y, float lookX, float lookY)[]
+            {
+                ("Dalva", 42.6f, 41.4f, 0f, -1f), ("Maelis", 44.3f, 42.8f, -0.4f, -1f), ("Cecilia", 44.4f, 38.6f, -0.3f, -1f), ("Garrick", 37.1f, 41.4f, 1f, 0f), ("Hazel", 36.4f, 42.3f, 1f, 0f), ("Rowan", 37.3f, 43.9f, 1f, 0.4f),
+                ("Marina", 40.4f, 41.1f, 0f, -1f), ("Otavio", 41.3f, 40.9f, 0f, -1f), ("Miguel", 40.35f, 44.1f, 1f, 0f), ("Clara", 43.65f, 44.1f, -1f, 0f), ("Lina", 40.4f, 45.8f, 0f, 1f), ("Wren", 39f, 46.2f, 0.6f, 1f), ("Tomas", 37.8f, 46f, 1f, 0.6f),
+                ("Sebastiao", 46.6f, 39.72f, 0f, -1f), ("Bento", 38.2f, 41f, 0.5f, -1f), ("Teresa", 44.9f, 40.2f, 0f, -1f), ("Caio", 36.6f, 45f, 1f, 0.4f), ("Edith", 48.3f, 40.6f, -1f, 0f), ("Ambrose", 49.4f, 40.9f, -1f, 0f), ("Thorne", 49.2f, 43f, -1f, 0f), ("Eleanor", 35.6f, 41.2f, 1f, 0f),
+            };
+            var spots = data.FindProperty("spots");
+            spots.arraySize = guests.Length;
+            for (int i = 0; i < guests.Length; i++)
+            {
+                var spot = spots.GetArrayElementAtIndex(i);
+                spot.FindPropertyRelative("who").objectReferenceValue = GameObject.Find(guests[i].who).GetComponent<NpcController>();
+                spot.FindPropertyRelative("place").vector2Value = In(guests[i].x, guests[i].y);
+                spot.FindPropertyRelative("look").vector2Value = new Vector2(guests[i].lookX, guests[i].lookY);
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>Só existe entre duas marcas da história. Com hides, some durante esse trecho.</summary>

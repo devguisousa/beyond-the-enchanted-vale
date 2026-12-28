@@ -15,6 +15,11 @@
 # @da item 3  @tira item 3  @moedas 20   põe ou tira da mochila. O que não couber chega quando houver espaço
 # @lembra Marca                     guarda uma marca da história, que Missoes.txt pode usar
 # @pergunta chave                   seguida das opções: > texto | destino. A resposta fica guardada
+# @se Marca destino                 vai para o destino se a marca existir
+# @passa 0.8                        adianta o relógio, em horas
+# @silencio 60                      a música para, e só volta depois desses segundos
+# @apaga 15 0.4                     apaga os lampiões até essa distância, um a cada tantos segundos. @acende devolve
+# @jogo corda Marca                 pular corda. A marca fica guardada para quem pula bem
 # :destino                          para onde uma opção leva. @vai destino pula direto
 # @& antes de uma ação              começa e já passa para a linha seguinte
 # @conversa                         retrato grande de quem fala, com a cena escurecida atrás
@@ -1222,3 +1227,264 @@ miguel: Quarenta e três. Mãe, esse chá é HORRÍVEL.
 @escuro
 @poe lina c:190,176 sul
 @claro
+
+[festa_convite]
+@segue heroi
+@acende
+@poe lina v:9.2,21.2 leste
+@poe miguel v:19.8,22.4 oeste
+@anda miguel v:14.4,21.6 3.2
+@vira miguel heroi
+@vira heroi miguel
+miguel: NOVENTA E DOIS!
+heroi: Bom dia, Miguel.
+miguel: Noventa e dois! Sem parar! A Clara contou junto!
+lina: Eu sabia que você ia passar de sessenta e dois.
+@emocao miguel brilho
+miguel: Hoje tem festa! A da Colheita! Tem torta, tem fogueira, e pode ficar na rua até TARDE.
+lina: Tarde quanto?
+miguel: Até as oito!
+@espera 1
+heroi: Oito é tarde?
+@espera 0.8
+miguel: É o mais tarde que tem.
+@espera 1.2
+@vira miguel lina
+miguel: Você vem, né? Falta uma pessoa pra bater a corda.
+lina: EU VOU!
+@vira lina heroi
+@espera 0.6
+lina: ...Eu posso ir?
+heroi: A gente vai junto.
+@emocao lina coracao
+@anda miguel v:20.5,22.6 3.2
+@escuro
+@poe lina c:190,176 sul
+@claro
+
+[festa]
+@segue heroi
+@escuro
+@hora 17.2
+@poe heroi a:42,48.6 norte
+@poe lina a:41,48.8 norte
+@claro
+@&anda lina a:41,46.4 2.2
+@anda heroi a:42,46.6 1.6
+@camera a:42,43.6 2.4
+@espera 1.2
+lina: Uau.
+@espera 0.5
+lina: Eles penduraram um monte de meia!
+heroi: É bandeirinha, Lina.
+@segue heroi
+@poe dalva a:43.6,42.4 sul
+@anda dalva a:42.9,44.8 1
+@vira dalva heroi
+@conversa
+dalva: Chegaram! Vem, vem, que a torta da Maelis não espera ninguém.
+@baloes
+miguel: LINA! A corda!
+@vira lina heroi
+@vira heroi lina
+@pergunta lina_festa
+> Vai lá. Se diverte. | solta
+> Vai, mas fica onde eu te vejo. | perto
+:solta
+lina: OBRIGADA TCHAU!
+@vai fim
+:perto
+lina: Onde você me vê é muito lugar?
+heroi: É essa praça.
+lina: Dá.
+@vai fim
+:fim
+@anda lina a:39.8,45.6 2.8
+@espera 0.5
+
+[festa_corda]
+@segue heroi
+@poe miguel a:40.35,44.1 leste
+@poe clara a:43.65,44.1 oeste
+@poe heroi a:42,44.1 sul
+miguel: Sua vez! A gente bate, você pula. Aperta E na hora que ela for raspar no chão!
+clara: Ele vai contar alto. Não liga.
+@jogo corda Corda:bom
+@espera 0.5
+@passa 0.8
+@se Corda:bom bom
+miguel: Acontece. Eu já perdi no três.
+clara: Você perdeu no três ONTEM.
+@vai fim
+:bom
+miguel: Você é {BOM|BOA}! Mais {bom|boa} que o Rowan!
+clara: Ele nunca fala isso pra ninguém. Toma, eu achei no quintal.
+@da pumpkin_seeds 2
+@vai fim
+:fim
+@espera 0.4
+
+[festa_corda_de_novo]
+@segue heroi
+@poe miguel a:40.35,44.1 leste
+@poe clara a:43.65,44.1 oeste
+@poe heroi a:42,44.1 sul
+miguel: De novo? EBA!
+@jogo corda Corda:bom
+@espera 0.6
+miguel: Mais uma?
+
+[festa_torta]
+@segue heroi
+@vira maelis heroi
+@vira heroi maelis
+maelis: Meu bem! Prova essa, é de abóbora. Não, essa aqui. Não, as duas.
+@som Eat
+@espera 1
+heroi: Tá muito bom.
+maelis: Falta açúcar, né?
+heroi: Não falta nada.
+@espera 0.9
+maelis: Falta. Mas hoje pode faltar.
+@vira maelis oeste
+@espera 0.7
+maelis: Olha isso. Todo mundo junto. Nem parece que...
+@espera 1.6
+@vira maelis heroi
+maelis: Come mais um pedaço, come.
+@som Eat
+@passa 0.8
+@espera 0.6
+
+[festa_sebastiao]
+@segue heroi
+@vira sebastiao heroi
+@vira heroi sebastiao
+sebastiao: Senta. Daqui dá pra ver todo mundo.
+@vira heroi oeste
+@camera a:41.4,43 2
+@espera 0.8
+sebastiao: Um, dois, três, quatro... Cinco.
+@segue heroi
+@vira heroi sebastiao
+heroi: Cinco o quê?
+sebastiao: Criança. Fazia tempo que não dava cinco.
+@espera 1.3
+sebastiao: Teve festa que eu contava até vinte.
+@espera 1.2
+heroi: E pra onde foram?
+@espera 1.8
+@vira sebastiao oeste
+sebastiao: ...Tá bonita a fogueira, né?
+@passa 0.8
+@espera 0.8
+
+[viajante]
+@segue heroi
+@espera 0.8
+@vira heroi sul
+heroi: Cadê a Lina?
+@se Escolha:lina_festa=perto perto
+@poe lina a:36.6,43.9 oeste
+@poe viajante a:35.2,43.9 leste
+@camera a:37,42.6 2.6
+@espera 1.2
+viajante: E você conta até quanto?
+lina: Até onde precisar.
+viajante: Que resposta bonita.
+@segue heroi
+@poe heroi a:40.6,44.2 oeste
+@anda heroi a:38.2,44 2.6
+@vira viajante heroi
+@vira lina heroi
+viajante: Ah. Você deve ser {o irmão|a irmã}. Ela falou muito de você.
+heroi: Falou?
+viajante: Só coisa boa. Quase.
+@vai junto
+:perto
+@poe heroi a:40.8,45.2 oeste
+@poe lina a:39.4,45.2 leste
+@poe viajante a:34.6,44.6 leste
+@espera 0.8
+lina: Tô aqui. Você me viu?
+heroi: Vi.
+@anda viajante a:37.6,45 1.1
+@vira lina viajante
+viajante: Que festa boa. Vocês são daqui?
+lina: A gente é de agora.
+viajante: De agora. Gostei.
+@vai junto
+:junto
+@espera 0.7
+@vira viajante lina
+viajante: Lina, né? É um nome bom. Cuida dele.
+@espera 1.6
+lina: ...Tá bom.
+viajante: Boa festa pra vocês. Aproveitem até as oito.
+@anda viajante a:30.5,44.4 1.3
+@espera 0.5
+@vira heroi lina
+heroi: Quem era?
+lina: Um moço. Ele perguntou o meu nome, e eu falei.
+@espera 1
+heroi: Lina...
+lina: O quê? Ele foi educado!
+@espera 0.8
+
+[oito_horas]
+@segue heroi
+@poe heroi a:42,43.4 norte
+@poe lina a:41,43.8 norte
+@poe cecilia a:43,42.2 oeste
+@vira cecilia heroi
+@vira heroi cecilia
+heroi: Cecília, quem era aquele moço de chapéu?
+cecilia: Que moço?
+heroi: O que tava falando com a Lina. Agora.
+@espera 1.1
+cecilia: {nome}, eu tô aqui desde as quatro. De chapéu, só tem o Bento.
+@espera 1.4
+@hora 20
+@silencio 120
+@espera 1.2
+@som FarBell
+@vira cecilia norte
+@espera 1.6
+lina: Por que a música parou?
+@espera 1.2
+@&anda cecilia a:36.6,37.4 2.6
+@espera 0.6
+@&apaga 15 0.42
+@som Door
+@espera 0.8
+@som Door
+@espera 0.6
+@som Door
+@espera 0.45
+@som Door
+@espera 0.35
+@som Click
+@espera 0.3
+@som Click
+@espera 1.6
+@vira lina heroi
+@vira heroi lina
+lina: Ninguém deu tchau.
+@espera 1.6
+lina: A fogueira ainda tá acesa.
+@espera 1.4
+@som MusicBox
+@espera 2.2
+heroi: Vem. Me dá a mão.
+@&anda lina a:41.4,48.4 1.5
+@anda heroi a:42.2,48.4 1.5
+@escuro
+@som Door
+@poe lina c:150,166 oeste
+@poe heroi c:176,196 norte
+@claro
+lina: Foi a melhor festa do mundo.
+@espera 0.9
+lina: Até a parte que acabou.
+@espera 0.8
+heroi: Dorme, Lina.

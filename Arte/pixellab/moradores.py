@@ -183,9 +183,9 @@ def boina(o, d, topo, meio):
     f.colar(o, {(int(meio) - 6 + (1 if d in (1, 2) else 0) + i, topo - 1 + j): (P + [(44, 34, 40)])[int(k)] for j, l in enumerate(m_) for i, k in enumerate(l) if k != "."})
 
 
-def chapeu(o, d, topo, meio):
-    """Chapéu de palha amassado, de aba torta."""
-    P = [(236, 204, 128), (208, 168, 88), (164, 122, 62), (112, 78, 48), (84, 108, 74)]
+def chapeu(o, d, topo, meio, P=None):
+    """Chapéu de palha amassado, de aba torta. P: outras cores, para um de feltro."""
+    P = P or [(236, 204, 128), (208, 168, 88), (164, 122, 62), (112, 78, 48), (84, 108, 74)]
     des = (".........1100...........", ".......11000111.........", "......1000111112........", "......1001111122........", ".....44444444444........", ".....444444444443.......", "..100000111111112222....", ".10000111111111112222231", "..3.1111111122222223331.", ".....33333333333333.....")
     f.colar(o, {(int(meio) - 12 + i, topo - 2 + j): P[int(k)] for j, l in enumerate(des) for i, k in enumerate(l[::-1] if d in (3, 4) else l) if k != "."})
 
@@ -579,6 +579,9 @@ RECEITAS = {
     # macacão de brim e chapéu de palha torto
     "bento": pessoa(CASTANHO, {"decote": True, "manga": C((232, 214, 176)), "curta": 27, "tronco": "manga", "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "barra": C((104, 134, 164)), "calca": "barra", "bota": C((110, 82, 62)), "pele": PELE, "calca_na_barra": True, "sobre": _bento}, "bento",
                     lambda o, seg, d, topo, x0, x1, meio: (bigode(o, d, topo, meio, CASTANHO[1:]), chapeu(o, d, topo, meio))),
+    # viajante: só aparece na festa. Bem vestido demais para quem veio a pé
+    "viajante": pessoa(CASTANHO, {"manga": C((98, 104, 122)), "tronco": "manga", "barra": "manga", "gola": C((214, 196, 150)), "ponta": "gola", "camisa": LINHO, "calca": C((104, 92, 88)), "bota": C((92, 66, 58)), "pele": PELE}, "bento",
+                       lambda o, seg, d, topo, x0, x1, meio: chapeu(o, d, topo, meio, [(122, 108, 112), (92, 80, 88), (66, 56, 68), (42, 34, 48), (196, 158, 84)])),
     # casaco comprido de sempre, agora com a cabeça quase sem cabelo
     "ambrose": pessoa(BRANCO, {"manga": C((112, 104, 108)), "tronco": "manga", "barra": "manga", "gola": C((122, 62, 66)), "ponta": "gola", "calca": C((92, 82, 82)), "bota": C((80, 58, 58)), "pele": PELE}, careca, _rosto_calvo, ("longa", [(244, 240, 232), (208, 202, 202), (160, 152, 164), (112, 104, 122)])),
     # colete azul, blusa clara, saia longa e cabelo solto
@@ -759,7 +762,7 @@ def eleanor(q, d, i, a):
 
 
 QUEM = {**{n: ("heroi", r) for n, r in RECEITAS.items()}, "dalva": ("morgana", dalva), "maelis": ("morgana", maelis), "edith": ("morgana", edith)}
-IRIS = {"hazel": (96, 120, 92), "rosa": (112, 74, 46), "otavio": (92, 58, 40), "teresa": (110, 122, 62), "ysla": (104, 66, 40), "naevra": (128, 138, 150), "clara": (96, 60, 40), "miguel": (96, 60, 40), "wren": (84, 118, 160), "tomas": (120, 84, 48), "jonas": (104, 78, 46), "garrick": (122, 82, 50), "cecilia": (92, 132, 74), "thorne": (74, 124, 170), "bento": (120, 84, 48), "ambrose": (104, 132, 156), "eleanor": (84, 118, 160), "marina": (96, 60, 40),
+IRIS = {"viajante": (146, 132, 92), "hazel": (96, 120, 92), "rosa": (112, 74, 46), "otavio": (92, 58, 40), "teresa": (110, 122, 62), "ysla": (104, 66, 40), "naevra": (128, 138, 150), "clara": (96, 60, 40), "miguel": (96, 60, 40), "wren": (84, 118, 160), "tomas": (120, 84, 48), "jonas": (104, 78, 46), "garrick": (122, 82, 50), "cecilia": (92, 132, 74), "thorne": (74, 124, 170), "bento": (120, 84, 48), "ambrose": (104, 132, 156), "eleanor": (84, 118, 160), "marina": (96, 60, 40),
         "orvell": (104, 128, 72), "davi": (92, 56, 38), "vessa": (74, 146, 128), "sebastiao": (108, 72, 48), "rowan": (112, 108, 132), "livia": (128, 88, 48), "nyra": (98, 60, 38), "caio": (110, 122, 62)}
 
 

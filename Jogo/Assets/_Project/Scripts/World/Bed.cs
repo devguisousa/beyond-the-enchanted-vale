@@ -29,6 +29,11 @@ namespace EnchantedVale.World
 
         public void Interact(PlayerController player)
         {
+            if (time.IsHeld)
+            {
+                player.Inventory.Warn("A festa ainda não acabou.");
+                return;
+            }
             // na história, a primeira noite na casa não passa em branco
             if (GameSession.IsStory && GameSettings.Scenes && !player.Story.Has(Seen + FirstNight))
             {

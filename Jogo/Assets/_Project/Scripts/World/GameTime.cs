@@ -15,13 +15,15 @@ namespace EnchantedVale.World
         [SerializeField] float startHour = 8f;
 
         public GameClock Clock { get; private set; }
+        /// <summary>Durante uma festa, o relógio só anda quando a cena manda.</summary>
+        public bool IsHeld { get; set; }
         public event Action<int> DayStarted;
 
         void Awake() => Clock = new GameClock(startHour);
 
         void Update()
         {
-            if (player.IsLocked) return;
+            if (player.IsLocked || IsHeld) return;
             Advance(Time.deltaTime / secondsPerHour * 60f);
             // provisório, para testar: N adianta uma hora
             if (Keyboard.current != null && Keyboard.current.nKey.wasPressedThisFrame) Advance(60f);

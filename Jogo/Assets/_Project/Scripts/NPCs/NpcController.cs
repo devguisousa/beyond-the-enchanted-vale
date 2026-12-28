@@ -42,6 +42,8 @@ namespace EnchantedVale.NPCs
         /// <summary>De quão longe percebe o herói; quem gosta dele nota antes.</summary>
         public float NoticeDistance { get => noticeDistance; set => noticeDistance = value; }
         public DialogueTrigger Talker => talker;
+        /// <summary>O lugar de quem não tem rotina, como a Lina em casa. Nulo para quem tem.</summary>
+        public Vector2? Post => day == null && stops.Length > 0 ? stops[0].position : null;
         public bool IsTravelling => path.Count > 0;
         public bool IsTalking => talker.IsOpen;
         /// <summary>Em uma cena: o roteiro manda no corpo, e a rotina espera.</summary>

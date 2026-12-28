@@ -99,6 +99,7 @@ RegionGate -> RegionLoader (carrega Region_id, teleporta, descarrega a anterior)
 - `UI/Hud/Missoes.txt` tem as missões, o texto do diário e os encontros que tocam cenas; o formato está explicado no topo. `QuestBook` lê e `QuestLog` acompanha. Erro de cena, item, fala ou lugar aparece na montagem.
 - O andamento das missões não é guardado à parte: sai das marcas em `StoryFlags`. Por isso, fazer algo antes da hora não prende ninguém.
 - `DialogueTrigger.Interceptor` deixa a história responder no lugar do texto de sempre. `ResourceNode` com `byHand` é o que se apanha do chão. `StoryProp` mostra ou esconde alguém entre duas marcas.
+- `Gathering` segura cada pessoa em um lugar durante uma festa e para o relógio (`GameTime.IsHeld`). `RopeGame` é o jogo de pular corda, chamado por `@jogo` em `Cenas.txt`.
 - Na história, `RegionGate` só leva a uma região depois da marca `Abre:região`.
 - As respostas ficam em `StoryFlags`, como `Escolha:pergunta=resposta`, e se leem com `AnswerTo`.
 

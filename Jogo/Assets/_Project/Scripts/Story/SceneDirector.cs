@@ -40,6 +40,8 @@ namespace EnchantedVale.Story
         [SerializeField] CameraFollow view;
         [SerializeField] GameTime time;
         [SerializeField] SaveManager bag;
+        [SerializeField] MusicDirector music;
+        [SerializeField] RopeGame rope;
         [SerializeField] Space[] spaces;
         [SerializeField] Sprite[] emotes;
         [SerializeField] SceneStage.Face[] faces;
@@ -120,6 +122,10 @@ namespace EnchantedVale.Story
             {
                 var step = steps[i++];
                 if (step.Kind == StepKind.Jump) i = scenes.MarkOf(scene, step.Target);
+                else if (step.Kind == StepKind.JumpIf)
+                {
+                    if (player.Story.Has(step.Text)) i = scenes.MarkOf(scene, step.Target);
+                }
                 else if (step.Kind == StepKind.Ask)
                 {
                     yield return Ask(step);
@@ -177,7 +183,7 @@ namespace EnchantedVale.Story
                 actor = new Actor { Name = data.SpeakerName, Body = npc.transform, Physics = npc.GetComponent<Rigidbody2D>(), View = npc.GetComponent<CharacterView>(), Npc = npc, Voice = data.Voice, Head = data.Voice > 1.4f ? 1.45f : 1.75f };
             }
             actor.Look = actor.View.Facing.Direction;
-            actor.Origin = actor.Body.position;
+            actor.Origin = actor.Npc != null && actor.Npc.Post is { } post ? post : actor.Body.position;
             return actors[name] = actor;
         }
 
@@ -194,6 +200,9 @@ namespace EnchantedVale.Story
             // quem tem rotina caminha de volta a ela; quem mora na cena, como a Lina, só volta se saiu do lugar dela
             if (!actor.Npc.Resume() && Vector2.Distance(actor.Origin, actor.Body.position) > FarFromHome) Put(actor, actor.Origin);
         }
+
+        /// <summary>Esta pessoa está em cena agora?</summary>
+        public bool Directs(NpcController npc) => IsPlaying && actors.Values.Any(a => a.Npc == npc);
 
         Vector2 PointOf(SceneStep step)
         {
@@ -253,6 +262,11 @@ namespace EnchantedVale.Story
                 case StepKind.Take: bag.TakeAway(step.Target, (int)step.Number); break;
                 case StepKind.Pay: player.Inventory.Wallet.Add((int)step.Number); SoundPlayer.Play(Sfx.Coins); break;
                 case StepKind.Remember: player.Story.Add(step.Target); break;
+                case StepKind.Pass: time.Clock.SetHour(time.Clock.Hour + step.Number); break;
+                case StepKind.Silence: music.Hush(step.Number); break;
+                case StepKind.Relight: foreach (var glow in Glows()) glow.Snuff(false); break;
+                case StepKind.Snuff: yield return SnuffAround(step.X, step.Number); break;
+                case StepKind.Game: yield return SkipRope(step.Target); break;
                 case StepKind.Stage: if (!skipping || step.Target.Length == 0) stage.Open(step.Target); break;
             }
         }
@@ -322,6 +336,41 @@ namespace EnchantedVale.Story
 
         // ---------------------------------------------------------------- balões
         static bool WantsNext() => Keyboard.current != null && (Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame) || Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+
+        static NightGlow[] Glows() => FindObjectsByType<NightGlow>(FindObjectsSortMode.None);
+
+        /// <summary>Os lampiões se apagam um a um, dos mais longe para os mais perto.</summary>
+        IEnumerator SnuffAround(float radius, float interval)
+        {
+            Vector2 center = player.transform.position;
+            foreach (var glow in Glows().Where(g => g.IsLit && Vector2.Distance(g.transform.position, center) < radius).OrderByDescending(g => Vector2.Distance(g.transform.position, center)).ToArray())
+            {
+                glow.Snuff(true);
+                yield return Pause(interval);
+            }
+        }
+
+        /// <summary>As crianças batem a corda, e o Miguel conta em voz alta.</summary>
+        IEnumerator SkipRope(string goodMark)
+        {
+            if (skipping) yield break;
+            var hero = Find(HeroActor);
+            var caller = Find("miguel");
+            yield return rope.Play(hero.Body.position, p => Put(hero, p), n => Shout(caller, n.ToString()), () => skipping, n =>
+            {
+                if (n >= RopeGame.Good) player.Story.Add(goodMark);
+            });
+            Hide();
+        }
+
+        void Shout(Actor actor, string words)
+        {
+            current = actor;
+            speaker.text = Speaker = actor.Name;
+            text.text = Line = words;
+            bubble.style.display = tail.style.display = DisplayStyle.Flex;
+            arrow.style.visibility = Visibility.Hidden;
+        }
 
         IEnumerator Say(SceneStep step)
         {
