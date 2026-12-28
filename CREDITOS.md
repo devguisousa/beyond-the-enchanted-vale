@@ -28,3 +28,6 @@ Tudo aqui é CC0 (domínio público): uso livre, inclusive comercial, sem obriga
 Subida de nível, rega, rio, grilos e pássaros foram gerados por código em `Arte/som/preparar.py`. O som de todos os feitiços foi gerado em `Arte/som/feiticos.py`. As vozes dos monstros foram geradas em `Arte/som/monstros.py`, e os golpes, a defesa e a voz das conversas, em `Arte/som/armas.py`.
 
 Os efeitos visuais de golpe e magia foram feitos na oficina de efeitos do PixelLab.
+
+## Retratos das cenas
+Morgana, Lina, Dalva, Cecília e Garrick: gerados no PixelLab (`create_image_pixflux`), com cor e acabamento por código em `Arte/pixellab/retratos.py`. Originais em `Arte/pixellab/original/retratos`. A Dalva ainda vai ser refeita: ficou jovem demais.

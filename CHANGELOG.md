@@ -6,6 +6,9 @@
 - Carregamento de magia refeito, um para cada elemento. Arcano: sete runas acendem em volta dos pés e se ligam. Fogo: o chão racha e as chamas sobem. Água: uma poça se abre e a água se ergue. O desenho acompanha o tempo da carga e avisa, com som, quando fecha.
 - Todos os ataques de magia, as marcas no chão e o carregamento usam o mesmo pixel e o mesmo contorno escuro dos personagens, com poucos tons.
 - Mundo maior: cinco regiões novas para andar, Bosque Dourado, Colinas do Vento, Mata Calada, Campo Raso e Serra Alta, cada uma com cenário, clima, criaturas, minérios, baús, textos e lugares escondidos. Abertas no modo de teste.
+- Chegada ao vilarejo no Novo jogo: os moradores percebem os irmãos, se aproximam e se apresentam.
+- Conversas importantes com retrato grande, e lembranças com quadro ilustrado. A primeira está na foto do pai, dentro de casa.
+- A Morgana saiu da estrada. Mora na cabana da Mata Calada, com horta e luz na janela.
 - Cada criatura passa a ter três ataques: cuspe, esporos, brotos, pedrada, varrida, raízes, espinhos, garras, uivo, lamento e mãos do chão.
 - Ataque rápido do fogo refeito: três estilhaços de brasa no lugar do sopro.
 - Penteado ondulado no lugar do cacheado.

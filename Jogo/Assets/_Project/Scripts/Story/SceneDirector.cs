@@ -23,7 +23,7 @@ namespace EnchantedVale.Story
     public sealed class SceneDirector : MonoBehaviour
     {
         const string ChoicePrefix = "Escolha:", HeroActor = "heroi";
-        const float LettersPerSecond = 38f, SyllableGap = 0.105f, BubbleGap = 8f, ScreenEdge = 8f, StepIn = 0.5f;
+        const float LettersPerSecond = 38f, SyllableGap = 0.105f, BubbleGap = 8f, ScreenEdge = 8f, StepIn = 0.5f, FarFromHome = 15f;
         const int ReferenceWidth = 640, ReferenceHeight = 360;
 
         [Serializable]
@@ -40,6 +40,8 @@ namespace EnchantedVale.Story
         [SerializeField] GameTime time;
         [SerializeField] Space[] spaces;
         [SerializeField] Sprite[] emotes;
+        [SerializeField] SceneStage.Face[] faces;
+        [SerializeField] SceneStage.Picture[] pictures;
 
         readonly Dictionary<string, Actor> actors = new();
         SceneScript scenes;
@@ -50,7 +52,11 @@ namespace EnchantedVale.Story
         int moving;
         string followed;
 
+        SceneStage stage;
+
         public bool IsPlaying { get; private set; }
+        /// <summary>O quadro de lembrança à mostra, ou vazio.</summary>
+        public string Picture => stage.Shown;
         /// <summary>O que está escrito no balão agora, ou vazio.</summary>
         public string Line { get; private set; } = string.Empty;
         public string Speaker { get; private set; } = string.Empty;
@@ -67,6 +73,8 @@ namespace EnchantedVale.Story
             public float Voice, Head;
             public Vector2 Look = Vector2.down;
             public bool IsWalking;
+            /// <summary>De onde saiu: quem não tem rotina volta para lá no fim.</summary>
+            public Vector2 Origin;
         }
 
         void Awake() => scenes = SceneScript.Parse(script.text);
@@ -81,6 +89,7 @@ namespace EnchantedVale.Story
             text = screen.Q<Label>("speech-text");
             choices = screen.Q("choices");
             cover = screen.Q("scene-cover");
+            stage = new SceneStage(screen, faces, pictures);
             Hide();
         }
 
@@ -118,6 +127,7 @@ namespace EnchantedVale.Story
                 else yield return Perform(step);
             }
             while (moving > 0) yield return null;
+            stage.Close();
             Hide();
             view.Focus = null;
             followed = null;
@@ -143,7 +153,7 @@ namespace EnchantedVale.Story
         {
             if (!IsPlaying) return;
             if (followed != null) view.Focus = Find(followed).Body.position;
-            if (Line.Length > 0) PlaceBubble();
+            if (Line.Length > 0 && !stage.IsOpen) PlaceBubble();
         }
 
         // ---------------------------------------------------------------- pessoas
@@ -160,17 +170,25 @@ namespace EnchantedVale.Story
             {
                 var npc = FindObjectsByType<NpcController>(FindObjectsSortMode.None).First(n => string.Equals(n.name, name, StringComparison.OrdinalIgnoreCase));
                 npc.IsPuppet = true;
+                npc.StepOut();
                 var data = npc.Talker.Dialogue;
                 actor = new Actor { Name = data.SpeakerName, Body = npc.transform, Physics = npc.GetComponent<Rigidbody2D>(), View = npc.GetComponent<CharacterView>(), Npc = npc, Voice = data.Voice, Head = data.Voice > 1.4f ? 1.45f : 1.75f };
             }
             actor.Look = actor.View.Facing.Direction;
+            actor.Origin = actor.Body.position;
             return actors[name] = actor;
         }
 
         void Free(Actor actor)
         {
-            if (actor.Npc != null) actor.Npc.IsPuppet = false;
-            else player.IsPuppet = false;
+            if (actor.Npc == null)
+            {
+                player.IsPuppet = false;
+                return;
+            }
+            actor.Npc.IsPuppet = false;
+            // quem tem rotina caminha de volta a ela; quem mora na cena, como a Lina, só volta se saiu do lugar dela
+            if (!actor.Npc.Resume() && Vector2.Distance(actor.Origin, actor.Body.position) > FarFromHome) Put(actor, actor.Origin);
         }
 
         Vector2 PointOf(SceneStep step)
@@ -215,6 +233,7 @@ namespace EnchantedVale.Story
                 case StepKind.Hour: time.Clock.SetHour(step.Number); break;
                 case StepKind.Carry: GameObject.Find(step.Target.Replace('_', ' ')).transform.position = PointOf(step); break;
                 case StepKind.Remember: player.Story.Add(step.Target); break;
+                case StepKind.Stage: if (!skipping || step.Target.Length == 0) stage.Open(step.Target); break;
             }
         }
 
@@ -287,13 +306,24 @@ namespace EnchantedVale.Story
         IEnumerator Say(SceneStep step)
         {
             if (skipping) yield break;
-            var actor = Find(step.Actor);
-            current = actor;
-            Speaker = actor.Name;
+            // no quadro, fala também quem só existe na lembrança
+            bool onStage = stage.IsOpen, onlyVoice = stage.TryFace(step.Actor, out var face) && face.voice > 0f;
+            var actor = onlyVoice ? null : Find(step.Actor);
+            float tone = onlyVoice ? face.voice : actor.Voice;
+            if (!onlyVoice) current = actor;
+            Speaker = onlyVoice ? face.shownName : actor.Name;
             Line = TextTokens.Fill(step.Text, player.HeroName, player.Appearance.Feminine);
-            speaker.text = actor.Name;
-            bubble.style.display = tail.style.display = DisplayStyle.Flex;
-            arrow.style.visibility = Visibility.Hidden;
+            if (onStage)
+            {
+                stage.Speak(step.Actor, Speaker);
+                stage.Wait(false);
+            }
+            else
+            {
+                speaker.text = Speaker;
+                bubble.style.display = tail.style.display = DisplayStyle.Flex;
+                arrow.style.visibility = Visibility.Hidden;
+            }
             float shown = 0f, nextSyllable = 0f;
             int spoken = 0;
             yield return null; // o aperto que fechou o balão anterior não pode adiantar este
@@ -301,20 +331,24 @@ namespace EnchantedVale.Story
             {
                 shown = WantsNext() ? Line.Length : shown + Time.deltaTime * LettersPerSecond * Settings.GameSettings.DialogueSpeedFactor;
                 int visible = Mathf.Min(Line.Length, (int)shown);
-                text.text = visible >= Line.Length ? Line : Line[..visible] + "<alpha=#00>" + Line[visible..];
+                string written = visible >= Line.Length ? Line : Line[..visible] + "<alpha=#00>" + Line[visible..];
+                if (onStage) stage.Write(written);
+                else text.text = written;
                 if (visible < Line.Length && Time.time >= nextSyllable)
                     for (int i = spoken; i < visible; i++)
                     {
                         if (!Speech.StartsSyllable(Line, i)) continue;
                         nextSyllable = Time.time + SyllableGap;
-                        SoundPlayer.Play(Sfx.Talk, 1f, actor.Voice * Speech.ToneAt(Line, i));
+                        SoundPlayer.Play(Sfx.Talk, 1f, tone * Speech.ToneAt(Line, i));
                         break;
                     }
                 spoken = visible;
                 yield return null;
             }
-            arrow.style.visibility = Visibility.Visible;
+            if (onStage) stage.Wait(true);
+            else arrow.style.visibility = Visibility.Visible;
             while (!skipping && !WantsNext()) yield return null;
+            if (onStage) stage.Wait(false);
             HideBubble();
         }
 
@@ -372,6 +406,8 @@ namespace EnchantedVale.Story
                 button.AddToClassList("choice");
                 choices.Add(button);
             }
+            // com a caixa escura aberta, as respostas ficam acima dela, sem tapar a pergunta
+            choices.EnableInClassList("above-stage", stage.IsOpen);
             choices.style.display = DisplayStyle.Flex;
             yield return null;
             choices[0].Focus();

@@ -15,20 +15,23 @@
 # @pergunta chave                   seguida das opções: > texto | destino. A resposta fica guardada
 # :destino                          para onde uma opção leva. @vai destino pula direto
 # @& antes de uma ação              começa e já passa para a linha seguinte
+# @conversa                         retrato grande de quem fala, com a cena escurecida atrás
+# @quadro balanco                   o mesmo, com uma ilustração: Art/UI/Portraits/quadro_balanco_0.png em diante
+# @baloes                           volta aos balões
 #
-# lugares: v = vale, em tiles; c = dentro de casa, em pixels
+# lugares: v = vale, em tiles; a = vilarejo, em tiles; c = dentro de casa, em pixels
+# quem só existe em lembrança, como "menino", está em SceneFaces (ValleyRoadBuilder.Life.cs)
 
 [chegada]
 @hora 16.4
 @poe heroi v:33.5,21 oeste
 @poe lina v:32.2,21.3 oeste
-@poe morgana v:26.3,19.4 sul
 @segue heroi
 @&anda heroi v:27.5,21 1.5
 @anda lina v:25,21 2.3
 @vira lina heroi
 lina: Anda, {nome}! Você anda igual gente velha!
-heroi: Eu tô carregando as suas malas. As duas.
+heroi: A carroça quebra, e quem carrega as suas duas malas sou eu. Claro que eu ando devagar.
 lina: Três. Tem a das pedras.
 heroi: Você trouxe uma mala de pedra?
 lina: De pedras. É diferente.
@@ -127,3 +130,132 @@ heroi: ...Nada. Volta pra cama.
 @espera 1.2
 @som Breath
 @espera 1.4
+
+[vilarejo]
+@escuro
+@poe heroi a:42,50.6 norte
+@poe lina a:41.1,50.8 norte
+@poe dalva a:39.4,40.4 leste
+@poe cecilia a:37.6,37.6 leste
+@poe garrick a:46.8,37.8 oeste
+@poe ambrose a:45.4,40.4 oeste
+@poe miguel a:43.6,42.4 leste
+@poe clara a:44.6,41.8 oeste
+@segue heroi
+@claro
+@&anda lina a:41.1,46.6 2
+@anda heroi a:42,47.6 1.6
+@vira lina norte
+@espera 0.4
+lina: Uau.
+@camera a:42,40.4 3
+@som Forge
+@&anda clara a:44.2,43.6 2.4
+@anda miguel a:42.4,43.4 2.6
+@espera 0.5
+@segue lina
+lina: Tem GENTE! Olha, {nome}! Um monte de gente!
+heroi: É um vilarejo, Lina. Costuma ter.
+@anda lina a:41.4,45 2.2
+@camera a:42,43 1
+@vira miguel sul
+@emocao miguel exclama
+miguel: Clara. Clara! Tem gente NOVA!
+@vira clara sul
+@espera 0.3
+@vira cecilia sul
+@espera 0.35
+@vira garrick sul
+@espera 0.25
+@vira dalva sul
+@espera 0.45
+@vira ambrose sul
+@espera 1.6
+lina: ...Eles tão olhando.
+heroi: Então acena.
+@anda lina a:41.6,44.4 1.6
+lina: OI! EU SOU A LINA! A GENTE MORA AQUI AGORA!
+@espera 1.1
+@&anda dalva a:40.6,43 1
+@&anda cecilia a:43.4,42 1.7
+@anda heroi a:42,45.2 1.5
+@vira lina dalva
+@vira heroi dalva
+@conversa
+dalva: Olha só pra vocês! Chegaram a pé? Com esse vento?
+dalva: Eu sou a Dalva. Vem mais pra cá, minha filha, que aí bate sol.
+lina: A senhora tem cheiro de bolo.
+dalva: É porque tem bolo. Você é das minhas.
+cecilia: Cecília, da banca ali. Tenho de tudo. O que eu não tenho, eu invento.
+@baloes
+@anda garrick a:43.9,42.8 1.3
+@vira garrick heroi
+@conversa
+garrick: Garrick. Ferraria.
+garrick: ...Bem-vind{o|a}. A roda da carroça na estrada é de vocês? Amanhã eu busco.
+@baloes
+@&anda clara a:42.8,43.9 1.8
+@anda miguel a:42.4,44.2 2
+@vira miguel lina
+@vira lina miguel
+miguel: Você sabe assobiar com dois dedos?
+lina: Sei com QUATRO.
+miguel: Mentira!
+@emocao clara nota
+@espera 0.6
+@conversa
+dalva: E vocês são filhos de quem, meu bem?
+@pergunta de_quem
+> Do dono da casa velha, perto da estrada. Ele cresceu aqui. | casa
+> O pai nasceu aqui. Mas nunca falou muito do lugar. | calado
+> Ele morreu faz pouco. A casa ficou pra gente. | luto
+:casa
+@vai silencio
+:calado
+@vai silencio
+:luto
+@vai silencio
+:silencio
+@baloes
+@camera a:42,42.6 0.8
+@vira cecilia dalva
+@espera 0.5
+@vira garrick norte
+@espera 0.6
+@vira ambrose norte
+@espera 1.7
+@segue heroi
+@conversa
+dalva: ...Claro. Claro que é. Tem o jeito dele de parar na porta.
+dalva: Então vocês não chegaram. Vocês voltaram. Bem-vindos.
+cecilia: Bom! Quem tá com fome? Tem pão saindo, e eu com três entregas atrasadas. Passa na banca quando der, que eu te arranjo um trocado.
+@baloes
+@&anda cecilia a:38.6,38.6 1.7
+@&anda garrick a:47,39.4 1.2
+@vira lina heroi
+lina: Posso ficar brincando? Posso? Eles sabem um lugar que tem SAPO.
+heroi: Até escurecer.
+@&anda miguel a:44.8,41 2.8
+@&anda clara a:45.4,41.6 2.6
+@anda lina a:43.8,42.4 2.6
+@espera 0.5
+
+[foto_balanco]
+@som Page
+@quadro balanco
+@espera 1.6
+ninguem: Tarde de sol. Um balanço. O menino que empurra tem o seu queixo.
+menino: Mais alto?
+@espera 0.8
+riscada: Mais alto!
+menino: Se você cair, a culpa é minha.
+@espera 0.7
+riscada: Eu não caio. Você me segura.
+@som MusicBox
+@espera 1.6
+menino: ...
+menino: Seguro.
+@espera 1.4
+ninguem: Alguém riscou um dos rostos. Com força, e mais de uma vez.
+@baloes
+@espera 0.5

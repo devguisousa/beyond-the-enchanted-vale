@@ -94,6 +94,9 @@ RegionGate -> RegionLoader (carrega Region_id, teleporta, descarrega a anterior)
 ## Cenas da história
 - `UI/Hud/Cenas.txt` tem falas, movimento, câmera e escolhas; o formato está explicado no topo. `SceneScript` lê e acusa erro com o número da linha, já na montagem. `SceneDirector` toca.
 - Em cena, `IsPuppet` entrega o corpo ao roteiro. Esc pula, mas para nas escolhas, e o que faltava acontecer acontece de uma vez.
+- `SceneStage` é o palco dos momentos importantes: `@conversa` põe o retrato de quem fala, `@quadro nome` acrescenta a ilustração, e `@baloes` volta ao normal. Retratos e quadros em `Art/UI/Portraits`, feitos por `Arte/pixellab/retratos.py`. Quem aparece está em `SceneFaces` (`ValleyRoadBuilder.Life.cs`).
+- Quem mora no vilarejo pode ser chamado para uma cena mesmo dentro de casa (`StepOut`), e volta a pé para a rotina no fim (`Resume`).
+- `MemoryTrigger` liga um objeto a uma lembrança, que toca uma vez, depois do texto dele.
 - As respostas ficam em `StoryFlags`, como `Escolha:pergunta=resposta`, e se leem com `AnswerTo`.
 
 ## Personalização do protagonista

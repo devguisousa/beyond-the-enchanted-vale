@@ -33,6 +33,10 @@ namespace EnchantedVale.UI
         [SerializeField] MusicDirector places;
         [SerializeField] CameraFollow view;
         [SerializeField] SceneDirector director;
+        [SerializeField] GameTime time;
+
+        const string Village = "vila", VillageScene = "vilarejo";
+        const float DayFrom = 7.5f, DayUntil = 17.5f;
         [SerializeField] Arrival[] arrivals;
         [SerializeField] Arrival opening;
 
@@ -78,6 +82,14 @@ namespace EnchantedVale.UI
             if (director.IsPlaying || here == null || here == region || !player.CanAct) return;
             region = here;
             if (!GameSettings.Scenes || player.Story.Has(SeenPrefix + here)) return;
+            // na história, a primeira vez no vilarejo é uma cena, e precisa de gente na rua
+            if (GameSession.IsStory && here == Village)
+            {
+                if (time.Clock.Hour is < DayFrom or > DayUntil) return;
+                player.Story.Add(SeenPrefix + here);
+                director.Play(VillageScene);
+                return;
+            }
             player.Story.Add(SeenPrefix + here);
             foreach (var arrival in arrivals)
                 if (arrival.region == here) StartCoroutine(Play(arrival, Places.NameOf(here)));

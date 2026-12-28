@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using EnchantedVale.Characters;
 using EnchantedVale.Dialogue;
 using EnchantedVale.NPCs;
@@ -62,9 +63,23 @@ namespace EnchantedVale.EditorTools
             return root;
         }
 
-        static NpcController BuildMorgana(PlayerController player) =>
-            BuildNpc("Morgana", MorganaArt, "morgana", 1.06f, 1.06f, 60f, TextFor("morgana"), player,
-                ToWorld(700, 706), ToWorld(860, 684), ToWorld(1010, 690, 1.8f), ToWorld(860, 684), ToWorld(700, 706, 1.8f));
+        /// <summary>
+        /// Mora na cabana da Mata Calada, e cuida das ervas em volta. A mata é outra cena, mas o lugar dela no mundo é fixo:
+        /// ela fica aqui, na principal, e só é vista quando a região está aberta.
+        /// </summary>
+        static NpcController BuildMorgana(PlayerController player)
+        {
+            int index = System.Array.FindIndex(Regions, r => r.id == "mata");
+            var forest = Regions[index];
+            var cabin = forest.objects.First(o => o.name == "cabana");
+            Vector3 Near(float x, float y, float wait)
+            {
+                var place = CornerOf(index) + new Vector2(cabin.x, forest.height - cabin.baseY) / Ppu + new Vector2(x, -y);
+                return new Vector3(place.x, place.y, wait);
+            }
+            // horta, banco e porta: cada parada tem o seu tempo
+            return BuildNpc("Morgana", MorganaArt, "morgana", 0.9f, 1.06f, 60f, TextFor("morgana"), player, Near(-3.4f, 1.3f, 9f), Near(-1.2f, 1.5f, 3f), Near(3.4f, 1.4f, 7f), Near(0.6f, 1.2f, 4f));
+        }
 
         /// <summary>A rota começa no primeiro ponto. O z de cada ponto é a pausa, em segundos.</summary>
         static NpcController BuildNpc(string name, string art, string sheet, float speed, float walkCycle, float promptHeight, DialogueData dialogue, PlayerController player, params Vector3[] route)

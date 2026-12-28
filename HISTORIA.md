@@ -1,6 +1,6 @@
 # História
 
-O capítulo 1 está aprovado (decisão 103), e as regras da seção 0 também (095 a 102). O mapa, os nomes e os outros capítulos ainda são proposta. A base é o `ROTEIRO.md` com as decisões 004 a 008 e 028 a 032.
+O capítulo 1 está aprovado (decisão 103), com as missões revistas na seção 3, e as regras da seção 0 também (095 a 102, 126 a 130). O mapa, os nomes e os outros capítulos ainda são proposta. A base é o `ROTEIRO.md` com as decisões 004 a 008 e 028 a 032.
 
 ## 0. O que sustenta a história
 - **A virada:** o pai era a criança escolhida, e outra foi no lugar dele. O jogador só junta as peças no capítulo 9, mas elas estão à vista desde o primeiro dia: a hesitação ao ouvir o nome do pai, o nome raspado no brinquedo, a cama a mais na casa.
@@ -91,16 +91,21 @@ Um fragmento do encantamento em cada uma é proposta: daria ao jogador um motivo
 **O que ele não descobre ainda:** Borius, a maldição e as crianças entregues. Isso começa no capítulo 2.
 
 ### Missões principais
+Revistas com o roteiro v0.3 e as decisões 126 a 130. **Proposta:** a ordem e os detalhes. As missões 1, 3, 4, 5, 6, 8 e 10 vêm da versão aprovada.
+
 | Nº | Missão | O que acontece | O que ensina ou abre |
 |---|---|---|---|
-| 1 | A casa do pai | Fim de tarde. Você e a Lina chegam pela estrada à casa onde o pai cresceu, fechada há anos. Abrir as janelas, acender o fogo, escolher as camas | Andar, examinar, dormir |
-| 2 | Terra boa | A horta ainda presta. O regador do pai está no barril | Plantar, regar, relógio |
-| 3 | Gente nova | Ir ao vilarejo e conhecer cinco moradores. Quando você diz de quem é filho ou filha, todos demoram um segundo a mais para responder | Conversa, relações, loja |
-| 4 | Goteira | O telhado está ruim. O Thorne conserta, se você trouxer pedra e madeira. No baú do pai há uma espada velha e um escudo | Mochila, equipamento |
-| 5 | Depois da ponte | A primeira gruta: pedra, cobre e slimes. No fundo, um brinquedo de madeira com um nome raspado | Combate, mineração, primeiro minichefe |
-| 6 | O nome no brinquedo | Três pessoas para perguntar. Cada uma dá uma resposta diferente, e uma delas está mentindo | Investigação e primeira escolha |
-| 7 | Festa da Colheita | A praça com lampiões, comida, música e jogos. O melhor dia do capítulo. Às oito em ponto a música para, e em um minuto não há ninguém na rua | Evento, minijogos |
-| 8 | O balanço | De madrugada, a cama da Lina está vazia. Você segue uma cantiga até o vilarejo e a encontra no balanço que ninguém usa. Ela diz que uma menina a chamou para brincar. Vocês vão embora, e o balanço continua se mexendo | Noite, tensão sem luta, fim do capítulo |
+| 1 | A casa do pai | A carroça quebrou na estrada. Você e a Lina chegam a pé, no fim da tarde | Andar, examinar, dormir. À noite, as primeiras três coisas |
+| 2 | Boas-vindas | Primeira ida ao vilarejo, com cena própria. A Cecília pede ajuda: três pães para três casas, descritas por pistas | Orientar-se sem seta. Apresenta três famílias |
+| 3 | Terra boa | A horta ainda presta. O regador do pai está no barril | Plantar, regar, relógio |
+| 4 | Goteira | O Thorne conserta o telhado, se você trouxer pedra e madeira. No baú do pai há uma espada, um escudo e uma foto | Mochila e equipamento. **Primeira lembrança** |
+| 5 | Depois da ponte | A primeira gruta. No fundo, um brinquedo de madeira com o nome raspado | Combate e mineração |
+| 6 | O nome no brinquedo | Três pessoas, três respostas. Uma está mentindo | O diário pergunta em quem você acredita |
+| 7 | Febre na casa ao lado | O Miguel adoece. A Marina sabe o que falta, e abaixa a voz para dizer quem tem | Motivo urgente |
+| 8 | O que dizem dela | Um morador teme, um deve um favor, um muda de assunto. Cada um solta um pedaço do caminho | Rumores que viram mapa |
+| 9 | A casa na mata | Você acha a Morgana trabalhando. A porta abre um palmo. **Cena do encontro.** Ela cobra um preço justo pela erva: colher algo difícil ou consertar a cerca | Escolha que define o tom da relação |
+| 10 | Festa da Colheita | O melhor dia do capítulo. O Miguel já corre de novo, e a Marina pede que ninguém saiba de onde veio o remédio. Às oito, a música para | Evento e jogos |
+| 11 | O balanço | De madrugada, a cama da Lina está vazia. Ela está no balanço que ninguém usa. Uma menina a chamou para brincar | Fim do capítulo |
 
 ### Escolhas que o jogo guarda
 1. **O brinquedo:** entregar à Dalva, guardar com você ou devolver à gruta. Muda quem confia em você no capítulo 3.
@@ -129,20 +134,60 @@ Um fragmento do encantamento em cada uma é proposta: daria ao jogador um motivo
 ### Eventos que se repetem
 Feira a cada cinco dias, chuva, visita de um vendedor e noite de neblina. Nenhum obriga o jogador, e perder um não castiga.
 
-## 4. Os outros capítulos, em uma linha
-| Cap. | Título | O que muda |
+## 4. A campanha, unida ao roteiro v0.3
+Base: `ROTEIRO.md`, o roteiro v0.3 do diretor (decisão 127) e as decisões aprovadas. **Os títulos e a verdade central estão aprovados; as missões abaixo são proposta** e passam por aprovação quando cada capítulo começar.
+
+**A verdade (126):** o vilarejo entregou crianças a Borius por décadas e finge que elas nunca existiram. Ninguém esqueceu. O silêncio é ensaiado, e por isso as versões não batem.
+
+**A virada que isso permite (proposta):** quando a Lina é levada, no capítulo 7, o vilarejo acorda e faz com ela o que sempre fez. "Que irmã?" As mesmas pessoas que a abraçaram na festa repetem a mesma frase. O jogador já ouviu esse jeito de falar, no capítulo 1, sobre outra criança.
+
+### Os três fios
+| Fio | Como se joga | O que revela aos poucos |
 |---|---|---|
-| 2 | O Despertar | Os adolescentes acham um livro na gruta. O protagonista descobre que algo antigo está solto, e que alguém ali já sabia |
-| 3 | Sussurros na Escuridão | Criaturas na Mata Calada e um desaparecimento. Todos têm um motivo para mentir |
-| 4 | A Bruxa e Seus Segredos | A Morgana abre a porta. Magia, amizade e a primeira página do passado dela |
-| 5 | As Marcas do Passado | Os registros da Naevra, os Elfos Superiores e o primeiro chefe: Metrius |
-| 6 | O Preço da Confiança | A verdade sobre Ambrose, Maelis e Edith. Fellen usa isso para dividir o vilarejo |
-| 7 | A Noite da Captura | Borius leva a Lina. Ele mata um monstro com um golpe, e ninguém consegue ficar de pé |
-| 8 | Até Onde Você Iria? | Dhormyn, Fyxes e os aliados que suas escolhas deixaram |
-| 9 | A Verdade Proibida | O Mosteiro do Sino, o fundo da oitava caverna e a origem do selo |
-| 10 | O Mundo em Ruínas | Aluzius e a noite em que a ameaça chega à praça |
-| 11 | O Coração da Escuridão | A descida, a Lina e o preço do encantamento |
-| 12 | O Fim de Uma Era | Borius e os finais, conforme as cinco habilidades e as escolhas |
+| **A fotografia** | Sobrepor a foto antiga ao lugar de hoje e achar a diferença | Casas, pessoas e um balanço que mudaram de dono |
+| **Três coisas** | À noite, os irmãos contam três coisas que notaram no dia. O jogador escolhe as dele | Começa brincadeira. Depois mostra o que a Lina viu e ninguém mais admite |
+| **O diário** | Guarda quem disse o quê. O jogador marca em qual versão acredita | O jogo nunca diz quem mentiu |
+
+### Escala do medo
+| Capítulos | Nível | Regra |
+|---|---|---|
+| 1 e 2 | Acolhimento | No máximo um detalhe por dia, sempre com explicação possível |
+| 3 e 4 | Estranheza | Um detalhe fora do lugar |
+| 5 e 6 | Contradição | Duas versões, e o jogador tem prova de uma |
+| 7 a 9 | Ruptura | Atinge quem ele já ama |
+| 10 a 12 | Confronto | A causa aparece |
+
+### Capítulo a capítulo
+| Cap. | Título | O que se joga | Fecho |
+|---|---|---|---|
+| 1 | Um Novo Começo | A chegada, o vilarejo, a primeira gruta, o brinquedo sem nome, a febre do Miguel e a Morgana | O balanço que se mexe sozinho |
+| 2 | O Despertar | A foto atrás do quadro, três memórias de um lugar, o coreto que sumiu, os adolescentes e o livro | A página com a data foi arrancada há pouco tempo |
+| 3 | Sussurros na Escuridão | Um desaparecimento, um acampamento frio de alguém que já investigou, marcos sem nome na mata | Quem investigava antes era o seu pai |
+| 4 | A Bruxa e Seus Segredos | Luzes no brejo, o preço de um segredo, a primeira magia. A Morgana pede ajuda pela primeira vez | Ela sabe por que ninguém fala, e não pode dizer |
+| 5 | As Marcas do Passado | O arquivo soterrado, as três partes da chave, Metrius | Duas certidões do mesmo dia, com a mesma letra e finais opostos |
+| 6 | O Preço da Confiança | Todos negam o que disseram antes. Fellen usa isso para dividir o vilarejo | Uma chaminé a menos do que a Lina contou na chegada, e ninguém diz de quem era a casa |
+| 7 | A Noite da Captura | A melhor festa do ano, e a Lina | Borius |
+| 8 | Até Onde Você Iria? | "Que irmã?" Três dilemas: a carta, a reunião e a busca. Quem ainda fica do seu lado | Alguém quebra o silêncio e diz o nome dela em voz alta |
+| 9 | A Verdade Proibida | O pai era a criança escolhida, e outra foi no lugar dele. Selo, elfos e Borius | O nome riscado do balanço |
+| 10 | O Mundo em Ruínas | O quadro de pistas: ligar fotos, registros e relatos. O vilarejo sob ataque | O que custa contar a verdade |
+| 11 | O Coração da Escuridão | Quem vem com você, o plano da Lina e a véspera | As três coisas, uma última vez |
+| 12 | O Fim de Uma Era | A travessia, Borius e a escolha | Cada morador mostra a consequência |
+
+### O que mudou em relação à v0.3, e por quê
+| Na v0.3 | Aqui | Motivo |
+|---|---|---|
+| Moradores esquecem de verdade | Fingem, negam ou contam pela metade | Decisão 126 |
+| Todos voltam ao dia da chegada (cap. 9) | Todos agem como se a Lina nunca tivesse existido (cap. 8) | Mesmo susto, sem magia na memória |
+| Base na estalagem | Casa do pai | Já aprovada e construída |
+| Viagem sem motivo, carroça quebrada | A carroça quebra, e o destino é a casa herdada | Explica por que chegam a pé, com malas |
+| Morgana no capítulo 2 | Fim do capítulo 1 | Decisão 128 |
+
+### Arcos
+- **Lina:** encontrar o próprio lugar. Faz um amigo antes de você, discorda, percebe o que você não vê, lidera parte do fim. Nunca trai.
+- **Morgana:** deixar alguém entrar. Defensiva e irônica, pede ajuda, ri, mostra onde dói. O romance é opcional e lento. Nunca trai nem manipula.
+
+### Secundárias da v0.3 que entram
+A casa abandonada, uma família dividida, a criatura protetora, fotografias perdidas, o segredo do morador, um amor antigo e o tesouro que é uma caixa de recordações. **O comerciante desaparecido** e **o visitante com a foto dos irmãos** esperam: sugerem magia do tempo, que ainda não foi aprovada.
 
 ## 5. O que só o diretor decide
 Fica para uma pergunta de cada vez, quando o capítulo precisar:
