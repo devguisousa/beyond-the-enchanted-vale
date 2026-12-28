@@ -1660,6 +1660,35 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(player.CanAct);
         }
 
+        [UnityTest, Timeout(300000)]
+        public IEnumerator PaiEFilhoEAEncomendaPerdida()
+        {
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:goteira", "Cena:chave", "Cena:bau", "Cena:roda", "Cena:roda_garrick", "Cena:ponte", "Cena:brinquedo", "Cavalinho", "Cena:roda_pronta", "Cena:pao_pedido", "Cena:pao_fim" }) player.Story.Add(mark);
+            Assert.IsNull(GameObject.Find("encomenda"), "ninguém perdeu caixa ainda");
+            yield return Use("Rowan", "recado_rowan", "Aí ele martela");
+            yield return Use("Garrick", "recado_garrick", "Fala.");
+            Assert.AreEqual("seco", stageDirector.AnswerTo("recado_ida"));
+            yield return Use("Rowan", "recado_volta", "O que ele falou");
+            yield return Use("Cecilia", "caixa_pedido", "não abre");
+            yield return Use("encomenda", "caixa_achada", "Menos a boneca");
+            Assert.AreEqual(1, Owned("parcel"));
+            Assert.IsNull(GameObject.Find("encomenda"));
+            yield return Use("Cecilia", "caixa_fim", "Todo ano");
+            Assert.AreEqual(0, Owned("parcel"));
+            Assert.IsNull(GoalNow("caixa"));
+            player.Teleport(GameObject.Find("House Inside Arrival").transform.position, Vector2.up);
+            yield return SleepAtHome();
+            for (int i = 0; i < 5; i++) yield return null;
+            if (stageDirector.IsPlaying) yield return Finish(); // a Lina e o cavalinho, ao acordar
+            yield return SetHour(9f);
+            stageDirector.TryPoint("a:57,37", out var forge);
+            player.Teleport(forge, Vector2.up);
+            yield return Scene("os dois na bigorna", "recado_fim", "Olha daqui");
+            Assert.IsNull(GoalNow("recado"));
+            Assert.AreEqual(1, Owned("iron_bar"));
+        }
+
         [UnityTest, Timeout(200000)]
         public IEnumerator MissaoContinuaDepoisDeCarregar()
         {

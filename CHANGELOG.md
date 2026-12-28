@@ -1,6 +1,7 @@
 # Mudanças
 
 ## 2026-12-28
+- Missões secundárias Pai e filho, com escolhas que mudam a conversa dos dois, e Encomenda perdida.
 - Gestos: acenar, elogiar e abraçar, com respostas próprias de 31 pessoas.
 - Missão secundária Colcha para o frio, com oito cenas.
 - Colcha de memórias no lugar dos corações: 31 retalhos, quatro jeitos de costura e bordados do que foi vivido com cada pessoa.

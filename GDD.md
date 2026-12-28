@@ -251,7 +251,7 @@ Conferido no código em 28/12/2026.
 - Roda de feitiços: as regras existem e têm testes, mas nada no jogo as usa.
 
 **Não existe**
-- Cinco missões secundárias do capítulo 1, cartas e mural, as cinco habilidades dos finais, chefes, as oito cavernas, clima, eventos, romance, pesca, culinária, bestiário, finais e Novo Jogo+.
+- Três missões secundárias do capítulo 1 (Pega-pega, Cheiro de chuva e Uma partida), cartas e mural, as cinco habilidades dos finais, chefes, as oito cavernas, clima, eventos, romance, pesca, culinária, bestiário, finais e Novo Jogo+.
 
 ## 5. Problemas conhecidos
 | Problema | Detalhe | Tratado na fase |

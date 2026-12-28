@@ -26,16 +26,19 @@ Cena:colcha_fim | mao | Costurou uma colcha para a gente. Deixou um pedaço em b
 Cena:pao_pedido | pao | Me deu três pães e nenhum endereço.
 Cena:pao_fim | pao | Apostou contra mim. Perdeu.
 Cena:dizem_cecilia | neblina | Que mulher? Aqui só tem tomate.
+Cena:caixa_fim | presente | Todo ano encomenda uma boneca. Todo ano ela não chega.
 
 [garrick] GarrickFirstMeeting
 Cena:roda_garrick | roda | Achou a roda da carroça.
 Cena:roda_pronta | cavalo | Não perguntou onde eu achei o cavalinho.
+Cena:recado_fim | roda | Discutiu com o Rowan se a peça estava torta. Estava.
 
 [hazel] HazelFirstMeeting
 Cena:retalho_hazel | chave | Quando o Rowan nasceu, fizeram três trancas e uma manta.
 
 [rowan] RowanFirstMeeting
 Cena:roda | roda | Foi mandado à gruta. Veio me chamar.
+Cena:recado_volta | voz | Mandou recado por mim, para não ter que falar.
 
 [marina] MarinaFirstMeeting
 Cena:pao_marina | pao | Miguel, não precisa gritar.

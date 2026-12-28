@@ -323,6 +323,11 @@ namespace EnchantedVale.EditorTools
             SetReferences(UnityEngine.Object.FindFirstObjectByType<Bed>(), ("director", director));
             // com febre, o Miguel não está na praça
             During(GameObject.Find("Miguel"), "Cena:febre", "Cena:cura", hides: true);
+            var parcel = Spot(null, "encomenda", new Vector3(31.2f, layout.height / Ppu - 23.4f), new Vector2(30f, 14f));
+            var box = NewSprite("Parcel", ArtImporter.ImportSingle(FarmingArt + "/icone_encomenda.png", 0.5f, 1f), 0);
+            box.transform.SetParent(parcel.transform, false);
+            SetReferences(AddDialogue(parcel, 28f, "Olhar"), ("dialogue", TextFor("encomenda")), ("box", UnityEngine.Object.FindFirstObjectByType<DialogueBox>()));
+            During(parcel, "Cena:caixa_pedido", "CaixaNaMao");
             BuildFestival(hero, director);
             BuildLongNight(hero, director);
             BuildQuests(hero, hud, director);

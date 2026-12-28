@@ -1773,3 +1773,194 @@ heroi: Pra quem?
 dalva: Põe na cama da pequena primeiro. Ela sente mais frio.
 @baloes
 @espera 0.8
+
+[recado_pedido]
+@segue heroi
+@vira rowan heroi
+@vira heroi rowan
+rowan: Ei. Você vai passar na ferraria?
+heroi: Posso passar. Por quê?
+rowan: Fala pro meu pai que eu não vou jantar.
+heroi: Por que você não fala?
+@espera 1.1
+rowan: Porque aí ele pergunta por quê. Aí eu falo. Aí ele martela.
+@espera 0.8
+heroi: E por que você não vai jantar?
+@espera 1.3
+@vira rowan sul
+rowan: Ele quer que eu fique com a ferraria. Eu não vou fazer tranca a vida inteira.
+@vira rowan heroi
+rowan: Essa parte você não fala.
+@espera 0.6
+
+[recado_ida]
+@segue heroi
+@vira garrick heroi
+@vira heroi garrick
+heroi: O Rowan mandou um recado.
+@vira garrick norte
+@som Forge
+@espera 0.8
+garrick: Fala.
+@pergunta recado_ida
+> Ele não vai jantar. | seco
+> Ele não vai jantar. E não quer fazer tranca a vida inteira. | inteiro
+> Ele vai chegar tarde. Pediu pra guardar um prato. | suave
+:seco
+@espera 1
+garrick: Ele falou por quê?
+heroi: Pediu pra não falar.
+@som Forge
+@espera 1
+garrick: Hum. Diz que a comida esfria.
+@vai fim
+:inteiro
+@espera 1.8
+@vira garrick heroi
+garrick: Nem eu queria.
+@espera 1.6
+garrick: Fala isso pra ele. Não. Não fala. Fala que a comida esfria.
+@vai fim
+:suave
+@vira garrick heroi
+@espera 0.8
+garrick: Guardar um prato? Ele pediu isso?
+heroi: Mais ou menos.
+@espera 1.2
+garrick: Diz que eu guardo. E que a comida esfria.
+@vai fim
+:fim
+@vira garrick norte
+@som Forge
+@espera 0.6
+
+[recado_volta]
+@segue heroi
+@vira rowan heroi
+@vira heroi rowan
+rowan: E aí? O que ele falou?
+@se Escolha:recado_ida=inteiro sabe
+@pergunta recado_volta
+> Que a comida esfria. | seco
+> Que a mesa fica vazia sem você. | suave
+:sabe
+@pergunta recado_volta
+> Que a comida esfria. | seco
+> Que ele também não queria ser ferreiro. | verdade
+:seco
+@espera 0.8
+rowan: Só isso?
+@espera 1.2
+rowan: ...É a cara dele.
+@vai fim
+:suave
+rowan: Ele falou ISSO? Com essas palavras?
+heroi: Quase com essas palavras.
+@espera 1.2
+rowan: ...Qual era a janta?
+@vai fim
+:verdade
+@espera 1.8
+rowan: Ele nunca me falou isso.
+heroi: Falou pra mim.
+rowan: Por que pra você?
+heroi: Porque eu perguntei.
+@espera 1.4
+@vai fim
+:fim
+@vira rowan sul
+@espera 0.6
+
+[recado_fim]
+@segue heroi
+@poe garrick a:58.1,35.4 oeste
+@poe rowan a:56.4,35.6 leste
+@vira heroi garrick
+@som Forge
+@espera 0.8
+rowan: Tá torto.
+garrick: Não tá.
+rowan: Tá, sim. Olha daqui.
+@espera 1.2
+garrick: ...Tá.
+@som Forge
+@espera 0.8
+garrick: Segura aí, então.
+@som Forge
+@espera 0.7
+@som Forge
+@espera 1
+@vira rowan heroi
+@se Escolha:recado_ida=inteiro inteiro
+rowan: Nem começa.
+@vai fim
+:inteiro
+@vira garrick heroi
+garrick: Você fala demais.
+@espera 1.2
+garrick: ...Obrigado.
+@vai fim
+:fim
+@vira garrick heroi
+garrick: Leva essa barra. Sobrou.
+@da iron_bar 1
+@espera 0.6
+
+[caixa_pedido]
+@segue heroi
+@vira cecilia heroi
+@vira heroi cecilia
+@conversa
+cecilia: {nome}! Você que anda por aí. Não viu uma caixa, não?
+heroi: Que caixa?
+cecilia: Minha encomenda! Caiu da carroça no caminho do vale. O moço só percebeu quando chegou aqui.
+cecilia: Uma caixinha assim, com barbante. Se achar, não abre.
+heroi: Por quê? O que tem dentro?
+cecilia: Nada! Sal!
+@baloes
+@emocao heroi reticencias
+@espera 0.6
+
+[caixa_achada]
+@segue heroi
+@vira heroi norte
+@espera 0.6
+heroi: Achei. O barbante arrebentou.
+@som Page
+@espera 0.8
+heroi: Tem uma lista. Sal, agulha, fita azul... e uma boneca.
+@espera 1.2
+heroi: Tá tudo aqui. Menos a boneca.
+@som Pick
+@da parcel 1
+@lembra CaixaNaMao
+@espera 0.6
+
+[caixa_fim]
+@segue heroi
+@vira cecilia heroi
+@vira heroi cecilia
+@tira parcel 1
+@conversa
+cecilia: Minha caixa! Ai, que alívio. Você abriu?
+heroi: Ela já tava aberta. Falta uma coisa da lista.
+@baloes
+@espera 1.6
+@conversa
+cecilia: A boneca, né?
+heroi: Como você sabe?
+@baloes
+@vira cecilia sul
+@espera 2
+@conversa
+cecilia: Todo ano eu encomendo uma. Todo ano ela não chega.
+@baloes
+@espera 1.6
+heroi: Pra quem é?
+@espera 1.6
+@vira cecilia heroi
+@conversa
+cecilia: Olha esse sal! Que sal bonito! Toma aqui pelo trabalho, vai.
+@baloes
+@moedas 35
+@espera 0.6
