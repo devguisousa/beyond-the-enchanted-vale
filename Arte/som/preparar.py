@@ -21,19 +21,14 @@ A, S8, K, C = "art/RPG Sound Pack", "s80", "ken/OGG", "cre"
 W = "swi/swishes/swish-%d.wav"
 # nome -> (arquivos, volume relativo, segundos no máximo)
 EFEITOS = {
-    "Swing": ([W % i for i in (1, 2, 3, 4)], .5, .6), "HeavySwing": ([A + "/battle/swing.wav", A + "/battle/swing2.wav", A + "/battle/swing3.wav"], .65, .8),
-    "Hit": ([S8 + f"/blade_0{i}.ogg" for i in (1, 2, 3)], .6, .7), "HeavyHit": ([S8 + f"/item_stone_0{i}.ogg" for i in (1, 2, 3)], .85, .8), "Critical": ([f"swc/sword_clash.{i}.ogg" for i in (8, 9)], .7, .9),
-    "Block": ([S8 + f"/wood_0{i}.ogg" for i in (1, 2, 3)], .8, .6), "PerfectBlock": ([f"swc/sword_clash.{i}.ogg" for i in (1, 2, 3)], .8, 1.0),
-    "Bow": ([W % 9, W % 10], .6, .5), "Crossbow": ([K + "/metalLatch.ogg"], .9, .6), "Knife": ([K + "/knifeSlice.ogg", K + "/knifeSlice2.ogg"], .55, .5),
-    "HeroHurt": ([A + "/inventory/cloth-heavy.wav", K + "/dropLeather.ogg"], .9, .5), "HeroFall": ([K + "/dropLeather.ogg"], 1, .8), "Dodge": ([K + f"/cloth{i}.ogg" for i in (1, 2, 3)], .5, .5),
     "Eat": ([C + f"/eat_0{i}.ogg" for i in (1, 2, 3, 4)], .5, .5), "StepGrass": ([f"foot/Fantozzi-footsteps/ogg/Fantozzi-Sand{i}.ogg" for i in ("L1", "R1", "L2", "R2", "L3", "R3")], .2, .4), "StepStone": ([f"foot/Fantozzi-footsteps/ogg/Fantozzi-Stone{i}.ogg" for i in ("L1", "R1", "L2", "R2", "L3", "R3")], .24, .4),
     "Mine": ([S8 + f"/metal_0{i}.ogg" for i in (1, 2, 3)], .55, .6), "RockBreak": ([S8 + f"/stones_0{i}.ogg" for i in (1, 2, 3, 4)], .85, 1.2), "Pick": ([S8 + f"/item_misc_0{i}.ogg" for i in (1, 2, 3)], .5, .6),
     "Coins": ([K + "/handleCoins.ogg", K + "/handleCoins2.ogg"], .6, .9), "Door": ([K + "/doorOpen_1.ogg", K + "/doorOpen_2.ogg"], .6, 1.0), "Click": ([K + "/metalClick.ogg"], .3, .2), "Page": ([K + f"/bookFlip{i}.ogg" for i in (1, 2, 3)], .5, .7), "Bag": ([K + "/handleSmallLeather.ogg", K + "/handleSmallLeather2.ogg"], .7, .6),
     "Forge": ([S8 + "/metal_01.ogg", "swc/sword_clash.5.ogg", S8 + "/metal_02.ogg"], .7, 1.0), "Smelt": ([S8 + "/spell_fire_07.ogg"], .6, 1.8), "Plant": ([S8 + "/item_misc_05.ogg", K + "/cloth4.ogg"], .5, .6), "Harvest": ([K + "/clothBelt.ogg", K + "/clothBelt2.ogg"], .6, .6),
-    "Chest": ([K + "/creak2.ogg"], .7, 1.2), "Slam": ([S8 + "/stones_01.ogg", S8 + "/stones_03.ogg"], 1, 1.4), "Claw": ([W % 12, W % 13], .7, .6),
+    "Chest": ([K + "/creak2.ogg"], .7, 1.2), "Claw": ([W % 12, W % 13], .7, .6),
 }
 MUSICAS = {
-    "tema": ("explo/Exploration Theme/Exploration Theme.ogg", .5), "vale": ("jrpg4/Calm1 - A Place I Call Home.ogg", .42), "vila": ("jrpg2/Town1 - Home Town.ogg", .42), "noite": ("jrpg1/Exploration4 - Prairie Nights.ogg", .4), "interior": ("jrpg4/Calm6 - Innocence.ogg", .4),
+    "tema": ("haunt/a.mp3", .5), "vale": ("jrpg4/Calm1 - A Place I Call Home.ogg", .42), "vila": ("jrpg2/Town1 - Home Town.ogg", .42), "noite": ("longing/a.ogg", .4), "interior": ("jrpg4/Calm6 - Innocence.ogg", .4),
     "caverna": ("cav2/a.ogg", .5), "ruina": ("cav/a.ogg", .5), "combate": ("bat2/a.ogg", .45), "gotas": ("cav3/a.ogg", .3),
 }
 
@@ -45,6 +40,13 @@ def ler(arquivo):
         with wave.open(w) as f:
             a = array.array("h"); a.frombytes(f.readframes(f.getnframes()))
     return [v / 32768 for v in a]
+
+
+def para_ogg(de, para):
+    if de.endswith(".ogg"):
+        shutil.copyfile(de, para)
+    else:
+        subprocess.run(["gst-launch-1.0", "-q", "filesrc", f"location={os.path.abspath(de)}", "!", "decodebin", "!", "audioconvert", "!", "vorbisenc", "quality=0.5", "!", "oggmux", "!", "filesink", f"location={para}"], check=True, stderr=subprocess.DEVNULL)
 
 
 def gravar(nome, s, volume):
@@ -148,10 +150,10 @@ def principal(origem):
     for n, (f, volume) in GERADOS.items():
         gravar(n, f(), volume)
     import sombrio; sombrio.exportar(origem)                           # usa este módulo: importa só na hora
-    import feiticos, monstros; feiticos.exportar(); monstros.exportar()
+    import armas, feiticos, monstros; feiticos.exportar(); monstros.exportar(); armas.exportar()
     volumes = {}
     for n, (a, alvo) in MUSICAS.items():
-        shutil.copyfile(f"{origem}/{a}", f"{DESTINO}/Music/{n}.ogg"); s = ler(f"{origem}/{a}"); rms = math.sqrt(sum(v * v for v in s[::7]) / (len(s) / 7)); volumes[n] = round(min(1, alvo * .22 / max(rms, .01)), 3)
+        para_ogg(f"{origem}/{a}", f"{DESTINO}/Music/{n}.ogg"); s = ler(f"{origem}/{a}"); rms = math.sqrt(sum(v * v for v in s[::7]) / (len(s) / 7)); volumes[n] = round(min(1, alvo * .22 / max(rms, .01)), 3)
     json.dump(volumes, open(DESTINO + "/../Editor/ValleyRoad/music_volumes.json", "w"), indent=1); print(volumes)
 
 

@@ -5,10 +5,10 @@ Tudo aqui é CC0 (domínio público): uso livre, inclusive comercial, sem obriga
 ## Músicas
 | No jogo | Obra | Autor | Origem |
 |---|---|---|---|
-| Tema do menu | Exploration Theme | Cleyton Kauffman | https://opengameart.org/content/exploration-theme |
+| Tema do menu | Haunting Piano | Emma_MA | https://opengameart.org/content/haunting-piano |
 | Casa e vale, de dia | A Place I Call Home | Juhani Junkala | https://opengameart.org/content/jrpg-pack-4-calm |
 | Vilarejo, de dia | Home Town | Juhani Junkala | https://opengameart.org/content/jrpg-pack-2-towns |
-| Noite | Prairie Nights | Juhani Junkala | https://opengameart.org/content/jrpg-pack-1-exploration |
+| Noite | The Longing | Ruhinre | https://opengameart.org/content/the-longing |
 | Interiores | Innocence | Juhani Junkala | https://opengameart.org/content/jrpg-pack-4-calm |
 | Gruta | Ancient caverns | congusbongus | https://opengameart.org/content/ancient-caverns-horror-ambient-loop |
 | Ruína | Dark Cavern Ambient | Paul Wortmann | https://opengameart.org/content/dark-cavern-ambient |
@@ -25,6 +25,6 @@ Tudo aqui é CC0 (domínio público): uso livre, inclusive comercial, sem obriga
 | Swishes Sound Pack | artisticdude | https://opengameart.org/content/swishes-sound-pack |
 | Fantozzi's Footsteps | Fantozzi, publicado por qubodup | https://opengameart.org/content/fantozzis-footsteps-grasssand-stone |
 
-Subida de nível, rega, rio, grilos e pássaros foram gerados por código em `Arte/som/preparar.py`. O som de todos os feitiços foi gerado em `Arte/som/feiticos.py`. As vozes dos monstros foram geradas em `Arte/som/monstros.py`.
+Subida de nível, rega, rio, grilos e pássaros foram gerados por código em `Arte/som/preparar.py`. O som de todos os feitiços foi gerado em `Arte/som/feiticos.py`. As vozes dos monstros foram geradas em `Arte/som/monstros.py`, e os golpes, a defesa e a voz das conversas, em `Arte/som/armas.py`.
 
 Os efeitos visuais de golpe e magia foram feitos na oficina de efeitos do PixelLab.
