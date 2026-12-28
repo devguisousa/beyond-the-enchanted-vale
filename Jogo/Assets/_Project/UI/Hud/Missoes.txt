@@ -1,0 +1,78 @@
+# As missões da história e os encontros que as movem. É aqui que se muda ordem, objetivo e diário.
+# Nada disto vale no modo de teste.
+#
+# [chave] Título
+# comeca marca, marca               a missão entra no diário quando tudo isso já aconteceu
+# - objetivo | marca, marca         um passo. Acaba quando todas as marcas existem. Fora de ordem também vale
+#   texto                           o que o protagonista escreve no diário quando chega a esse passo
+#
+# no objetivo: {feitos} conta quantas marcas do passo já existem; {item:stone/6} mostra quantas pedras há na mochila
+#
+# Marcas que o jogo põe sozinho: inicio, Lugar:vila ao chegar em uma região, Plantou, Regou, Colheu,
+# Cena:nome quando um encontro acontece, e o NomeDoArquivo de cada texto lido ou pessoa conhecida.
+#
+# Encontros: tocam uma cena de Cenas.txt, uma vez só.
+# @fala NomeDoArquivo > cena | marcas | itens        ao conversar, bater ou examinar, no lugar do texto de sempre
+# @sempre NomeDoArquivo > cena | marcas              o mesmo, mas toda vez
+# @perto Objeto 4 7-18 > cena | marcas               ao chegar perto de um ponto, entre duas horas
+# @amanhece marca | marcas                           ao começar um dia, se as outras marcas já existem
+
+[casa] A casa do pai
+comeca inicio
+- Olhar a casa e a foto na parede | FatherPhoto
+  A carroça ficou na estrada, com a roda quebrada. A casa ainda está de pé, o que já é mais do que eu esperava.
+- Descansar até amanhã | primeira_manha
+  Tem uma foto do pai na parede. Ele está mais novo do que eu. A Lina já escolheu a cama dela, então a outra é a minha.
+fim Dormimos. Mais ou menos.
+
+[boas_vindas] Boas-vindas
+comeca primeira_manha
+- Conhecer o vilarejo, depois do portão | Lugar:vila
+  Tem um vilarejo subindo a estrada. A Lina quer ir desde que acordou. Eu quero achar café.
+- Falar com a Cecília, na banca da praça | Cena:pao_pedido
+  Todo mundo parou para olhar a gente. A Cecília, da banca, disse que me arranja um trocado.
+- Entregar os pães da Cecília ({feitos}/3) | Cena:pao_bento, Cena:pao_maelis, Cena:pao_marina
+  Três pães. Um é na casa colada no celeiro. Outro, na ponta da rua de baixo, onde alguém canta mal. O último é na clínica, e é para gritar.
+- Voltar à banca da Cecília | Cena:pao_fim
+  Entreguei os três. Os pés doem, mas agora eu sei onde mora meia dúzia de pessoas.
+fim A Cecília pagou, e ainda deu sementes. Ela disse para eu olhar o telhado.
+
+[terra] Terra boa
+comeca primeira_manha
+- Achar com que regar a horta | Cena:barril
+  Tem uma horta do lado da casa. A terra ainda é boa. Trouxe sementes, mas não tenho com que regar. Vi um barril do lado da casa.
+- Plantar alguma coisa | Plantou
+  O regador estava no fundo do barril. Amassado, mas serve. Agora é escolher um canteiro.
+- Regar o que foi plantado | Regou
+  Plantei. Parece pouco, visto de cima. Falta a água.
+- Cuidar da horta até colher | Colheu
+  É regar todo dia e esperar. Esperar nunca foi o meu forte.
+fim Colhi. A Lina quis comer sem lavar.
+
+[goteira] Goteira
+comeca Cena:goteira
+- Juntar 6 galhos ({item:wood/6}) e 6 pedras ({item:stone/6}) e levar ao Thorne | Cena:telhado_pago
+  O Thorne conserta o telhado, mas quer o material. Galho seco e pedra, seis de cada. Ele disse que é só olhar para o chão. A carpintaria fica na ponta oeste da rua do vilarejo.
+- Esperar o conserto, até amanhã | telhado_pronto
+  Entreguei tudo. Ele disse que amanhã cedo está pronto.
+- Falar com o Thorne, na frente de casa | Cena:chave
+  O telhado está inteiro. O Thorne ainda está lá fora.
+- Abrir o baú do quarto | Cena:bau
+  Ele achou uma chave em cima da viga. Pequena demais para uma porta. O baú do quarto está trancado desde que chegamos.
+fim Uma espada, um escudo e uma foto. O pai nunca me contou de nenhuma das três coisas.
+
+[encontros]
+@amanhece primeira_manha
+@fala CeciliaFirstMeeting > pao_pedido | primeira_manha, Lugar:vila
+@fala DoorCottage > pao_bento | Cena:pao_pedido
+@fala DoorWideCottage > pao_maelis | Cena:pao_pedido
+@fala DoorClinic > pao_marina | Cena:pao_pedido
+@fala CeciliaFirstMeeting > pao_fim | Cena:pao_bento, Cena:pao_maelis, Cena:pao_marina
+@fala FatherBarrel > barril | primeira_manha
+@amanhece dia_do_telhado | Cena:pao_fim
+@perto House_Outside_Arrival 3.5 6-18 > goteira | dia_do_telhado
+@fala ThorneFirstMeeting > telhado_pago | Cena:goteira | wood 6, stone 6
+@amanhece telhado_pronto | Cena:telhado_pago
+@perto House_Outside_Arrival 3.5 6-18 > chave | telhado_pronto
+@fala FatherChest > bau | Cena:chave
+@sempre FatherChest > bau_vazio | Cena:bau

@@ -96,6 +96,24 @@ namespace EnchantedVale.Saving
             player.Inventory.Announce(item, 1);
         }
 
+        /// <summary>Dá um item na história. O que não couber fica devendo e chega quando houver espaço.</summary>
+        public void Deliver(string id, int count)
+        {
+            var item = catalog.Item(id) ?? throw new ArgumentException("Cenas.txt: não existe o item " + id);
+            int left = player.Inventory.Items.Add(item, count);
+            if (count > left) player.Inventory.Announce(item, count - left);
+            for (int i = 0; i < left; i++) owed.Add(id);
+            SoundPlayer.Play(Sfx.Pick);
+        }
+
+        /// <summary>Tira um item da mochila, ou o que houver dele.</summary>
+        public void TakeAway(string id, int count)
+        {
+            var item = catalog.Item(id) ?? throw new ArgumentException("Cenas.txt: não existe o item " + id);
+            count = Math.Min(count, player.Inventory.Items.CountOf(item));
+            if (count > 0) player.Inventory.Items.Remove(item, count);
+        }
+
         /// <summary>Salva no espaço desta jornada.</summary>
         public bool Save()
         {

@@ -1,0 +1,153 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using EnchantedVale.Dialogue;
+using EnchantedVale.Player;
+using EnchantedVale.Saving;
+using EnchantedVale.Sound;
+using EnchantedVale.World;
+using UnityEngine;
+
+namespace EnchantedVale.Story
+{
+    /// <summary>
+    /// Leva a história adiante: percebe o que aconteceu, toca o encontro certo e diz qual é o objetivo de agora. Só existe na história.
+    /// </summary>
+    public sealed class QuestLog : MonoBehaviour
+    {
+        const string PlacePrefix = "Lugar:", FirstDawn = "primeira_manha", Beginning = "inicio";
+
+        [SerializeField] TextAsset script;
+        [SerializeField] PlayerController player;
+        [SerializeField] SceneDirector director;
+        [SerializeField] GameTime time;
+        [SerializeField] MusicDirector places;
+        [SerializeField] GameCatalog catalog;
+
+        readonly Dictionary<string, Transform> spots = new();
+        readonly Dictionary<string, string> goals = new();
+        QuestBook book;
+        string region;
+        bool isDirty = true;
+
+        public QuestBook Book => book;
+        /// <summary>Um objetivo mudou: a missão e o texto novo, ou nulo quando ela acabou.</summary>
+        public event Action<string, string> GoalChanged;
+
+        bool Has(string mark) => player.Story.Has(mark);
+        int CountOf(string item) => player.Inventory.Items.CountOf(catalog.Item(item));
+
+        void Awake()
+        {
+            book = QuestBook.Parse(script.text);
+            enabled = GameSession.IsStory;
+        }
+
+        void Start()
+        {
+            // jogo salvo antes de existirem missões: quem já dormiu na casa não volta à primeira noite
+            player.Story.Add(Beginning);
+            if (time.Clock.Day > 1) player.Story.Add(FirstDawn);
+            DialogueTrigger.Interceptor = TryMeet;
+            time.DayStarted += Dawn;
+            player.Story.Changed += Touch;
+            player.Inventory.Items.Changed += Touch;
+        }
+
+        void OnDestroy()
+        {
+            if (DialogueTrigger.Interceptor == TryMeet) DialogueTrigger.Interceptor = null;
+            time.DayStarted -= Dawn;
+            if (player == null) return;
+            player.Story.Changed -= Touch;
+            player.Inventory.Items.Changed -= Touch;
+        }
+
+        void Touch() => isDirty = true;
+
+        /// <summary>Uma marca por vez dependeria da ordem do arquivo: primeiro vê quais valem, depois guarda todas.</summary>
+        void Dawn(int day)
+        {
+            foreach (var meeting in book.Meetings.Where(m => m.Kind == MeetingKind.Dawn && m.Needs.All(Has)).ToArray()) player.Story.Add(meeting.Target);
+        }
+
+        bool TryMeet(DialogueTrigger trigger, PlayerController hero)
+        {
+            var id = trigger.Dialogue.Id;
+            foreach (var meeting in book.Meetings)
+            {
+                if (meeting.Kind is not (MeetingKind.Talk or MeetingKind.Always) || meeting.Target != id || !IsReady(meeting)) continue;
+                Play(meeting);
+                return true;
+            }
+            return false;
+        }
+
+        bool IsReady(Meeting meeting) =>
+            (meeting.Kind == MeetingKind.Always || !Has(QuestBook.ScenePrefix + meeting.Scene)) && meeting.Needs.All(Has) && meeting.Items.All(i => CountOf(i.item) >= i.count);
+
+        void Play(Meeting meeting)
+        {
+            if (meeting.Kind != MeetingKind.Always) player.Story.Add(QuestBook.ScenePrefix + meeting.Scene);
+            director.Play(meeting.Scene);
+        }
+
+        void Update()
+        {
+            if (director.IsPlaying) return;
+            var here = Places.RegionOf(places.PlaceAt(player.transform.position));
+            if (here != null && here != region) player.Story.Add(PlacePrefix + (region = here));
+            if (player.CanAct) MeetNearby();
+            if (isDirty && player.CanAct) Refresh();
+        }
+
+        void MeetNearby()
+        {
+            float hour = time.Clock.Hour;
+            foreach (var meeting in book.Meetings)
+            {
+                if (meeting.Kind != MeetingKind.Near || hour < meeting.FromHour || hour >= meeting.ToHour || !IsReady(meeting)) continue;
+                if (Vector2.Distance(SpotOf(meeting.Target).position, player.transform.position) > meeting.Radius) continue;
+                Play(meeting);
+                return;
+            }
+        }
+
+        Transform SpotOf(string name)
+        {
+            if (!spots.TryGetValue(name, out var spot)) spots[name] = spot = GameObject.Find(name).transform;
+            return spot;
+        }
+
+        /// <summary>Compara os objetivos de agora com os de antes e avisa o que mudou.</summary>
+        void Refresh()
+        {
+            isDirty = false;
+            foreach (var quest in book.Quests)
+            {
+                var goal = GoalOf(quest);
+                goals.TryGetValue(quest.Id, out var before);
+                if (goal == before) continue;
+                goals[quest.Id] = goal;
+                GoalChanged?.Invoke(quest.Id, goal);
+            }
+        }
+
+        /// <summary>O objetivo de agora, ou nulo se a missão não começou ou já acabou.</summary>
+        public string GoalOf(Quest quest)
+        {
+            if (!quest.HasStarted(Has)) return null;
+            int now = quest.StepNow(Has);
+            return now < quest.Steps.Count ? QuestBook.Fill(quest.Steps[now], Has, CountOf) : null;
+        }
+
+        /// <summary>O que está escrito no diário: missões em andamento primeiro, as mais novas no alto.</summary>
+        public IEnumerable<(Quest quest, string goal, string[] notes)> Pages() =>
+            from entry in book.Quests.Select((quest, order) => (quest, order))
+            where entry.quest.HasStarted(Has)
+            let now = entry.quest.StepNow(Has)
+            let isOver = now >= entry.quest.Steps.Count
+            orderby isOver, -entry.order
+            select (entry.quest, GoalOf(entry.quest), entry.quest.Steps.Take(now + 1).Select(s => s.Note).Concat(isOver ? new[] { entry.quest.Ending } : Array.Empty<string>()).ToArray());
+    }
+}

@@ -2,8 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using EnchantedVale.Dialogue;
+using EnchantedVale.Items;
 using EnchantedVale.NPCs;
 using EnchantedVale.Player;
+using EnchantedVale.Saving;
 using EnchantedVale.Sound;
 using EnchantedVale.Story;
 using EnchantedVale.UI;
@@ -281,7 +284,7 @@ namespace EnchantedVale.EditorTools
             var script = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/UI/Hud/Cenas.txt");
             SceneScript.Parse(script.text); // erro de roteiro aparece aqui, e não no meio do jogo
             var director = hud.AddComponent<SceneDirector>();
-            SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
+            SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("bag", UnityEngine.Object.FindFirstObjectByType<SaveManager>()));
             var data = new SerializedObject(director);
             var spaces = data.FindProperty("spaces");
             var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f) };
@@ -318,12 +321,31 @@ namespace EnchantedVale.EditorTools
             SetArray(data.FindProperty("emotes"), Directory.GetFiles(Root + "/Art/UI/Emotes", "*.png").Select(f => (UnityEngine.Object)Emote(Path.GetFileNameWithoutExtension(f))).ToArray());
             data.ApplyModifiedPropertiesWithoutUndo();
             SetReferences(UnityEngine.Object.FindFirstObjectByType<Bed>(), ("director", director));
-            var memory = GameObject.Find("foto").AddComponent<MemoryTrigger>();
-            SetReferences(memory, ("director", director));
-            var photo = new SerializedObject(memory);
-            photo.FindProperty("scene").stringValue = "foto_balanco";
-            photo.ApplyModifiedPropertiesWithoutUndo();
+            BuildQuests(hero, hud, director);
             return director;
+        }
+
+        /// <summary>As missões, conferidas já na montagem: cena, item e lugar que não existem aparecem aqui, e não no meio do jogo.</summary>
+        static void BuildQuests(PlayerController hero, GameObject hud, SceneDirector director)
+        {
+            var script = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/UI/Hud/Missoes.txt");
+            var book = QuestBook.Parse(script.text);
+            var scenes = SceneScript.Parse(AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/UI/Hud/Cenas.txt").text);
+            var items = AllItems().Cast<ItemData>().Select(i => i.Id).ToHashSet();
+            var talks = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(t => t.Dialogue != null).Select(t => t.Dialogue.Id).ToHashSet();
+            foreach (var meeting in book.Meetings)
+            {
+                string wrong = meeting.Kind != MeetingKind.Dawn && !scenes.Has(meeting.Scene) ? "a cena " + meeting.Scene
+                    : meeting.Kind is MeetingKind.Talk or MeetingKind.Always && !talks.Contains(meeting.Target) ? "a fala " + meeting.Target
+                    : meeting.Kind == MeetingKind.Near && GameObject.Find(meeting.Target) == null ? "o lugar " + meeting.Target
+                    : meeting.Items.FirstOrDefault(i => !items.Contains(i.item)).item;
+                if (wrong != null) throw new ArgumentException($"Missoes.txt, linha {meeting.Line}: não existe {wrong}");
+            }
+            foreach (var step in scenes.Names.SelectMany(scenes.StepsOf))
+                if (step.Kind is StepKind.Give or StepKind.Take && !items.Contains(step.Target)) throw new ArgumentException($"Cenas.txt, linha {step.Line}: não existe o item {step.Target}");
+            var log = hud.AddComponent<QuestLog>();
+            SetReferences(log, ("script", script), ("player", hero), ("director", director), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("places", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()), ("catalog", AssetDatabase.LoadAssetAtPath<GameCatalog>(Root + "/ScriptableObjects/GameCatalog.asset")));
+            SetReferences(hud.GetComponent<Hud>(), ("quests", log));
         }
 
         static void BuildCinema(PlayerController hero)

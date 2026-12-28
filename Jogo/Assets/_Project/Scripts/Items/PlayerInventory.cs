@@ -13,6 +13,8 @@ namespace EnchantedVale.Items
         [Serializable] struct StartingItem { public ItemData item; public int count; }
 
         [SerializeField] StartingItem[] startingItems;
+        [Tooltip("No lugar de startingItems, quando se joga a história.")]
+        [SerializeField] StartingItem[] storyItems;
         [Tooltip("Só no modo de teste: o que na história ainda vai ser encontrado.")]
         [SerializeField] StartingItem[] testItems;
 
@@ -28,8 +30,13 @@ namespace EnchantedVale.Items
 
         void Awake()
         {
+            // na história, o resto é encontrado: regador no barril, espada e escudo no baú do pai
+            if (GameSession.IsStory)
+            {
+                foreach (var s in storyItems) Items.Add(s.item, s.count);
+                return;
+            }
             foreach (var s in startingItems) Items.Add(s.item, s.count);
-            if (GameSession.IsStory) return;
             foreach (var s in testItems) Items.Add(s.item, s.count);
         }
 

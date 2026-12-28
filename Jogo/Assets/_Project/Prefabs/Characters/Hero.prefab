@@ -201,6 +201,11 @@ MonoBehaviour:
     count: 1
   - item: {fileID: 11400000, guid: 3c72bbd0220c0ba5c967ef149e330254, type: 2}
     count: 1
+  storyItems:
+  - item: {fileID: 11400000, guid: 020f3d5416f523d65bb838b49be41b2f, type: 2}
+    count: 9
+  - item: {fileID: 11400000, guid: 27018f27e96b90ecc9ff9b1288e02171, type: 2}
+    count: 6
   testItems:
   - item: {fileID: 11400000, guid: b597a145a1760f9fd8a8a749944f9384, type: 2}
     count: 1

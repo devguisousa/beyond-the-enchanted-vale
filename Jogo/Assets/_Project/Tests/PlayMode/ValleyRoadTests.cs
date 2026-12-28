@@ -1023,23 +1023,211 @@ namespace EnchantedVale.Tests
             Assert.IsFalse(director.IsPlaying, "a cena acontece uma vez só");
         }
 
-        [UnityTest, Timeout(200000)]
-        public IEnumerator FotoGuardaUmaLembranca()
+        // ---------------------------------------------------------------- missões
+        QuestLog quests;
+        SceneDirector stageDirector;
+
+        IEnumerator BeginStory()
+        {
+            GameSession.StartNew("Ana", "woman", story: true);
+            yield return LoadValley();
+            quests = UnityEngine.Object.FindFirstObjectByType<QuestLog>();
+            stageDirector = UnityEngine.Object.FindFirstObjectByType<SceneDirector>();
+            yield return SetHour(10f);
+            yield return null;
+        }
+
+        string GoalNow(string quest) => quests.GoalOf(quests.Book.Quests.First(q => q.Id == quest));
+
+        /// <summary>Fala, bate ou examina, e passa a cena ou o texto até o fim.</summary>
+        IEnumerator Use(string name, string shot = null, string line = null)
+        {
+            var trigger = GameObject.Find(name).GetComponent<DialogueTrigger>();
+            player.Teleport((Vector2)trigger.transform.position + Vector2.down * 0.8f, Vector2.up);
+            yield return null;
+            trigger.Interact(player);
+            yield return Finish(shot, line);
+        }
+
+        IEnumerator Finish(string shot = null, string line = null)
         {
             var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
-            GameSettings.Scenes = true;
-            var director = UnityEngine.Object.FindFirstObjectByType<SceneDirector>();
-            var photo = GameObject.Find("foto").GetComponent<DialogueTrigger>();
-            player.Teleport((Vector2)photo.transform.position + Vector2.down * 0.5f, Vector2.up);
-            yield return new WaitForSeconds(0.4f);
-            yield return Tap(Key.E);
-            for (float limit = Time.time + 12f; !director.IsPlaying && Time.time < limit;) yield return Tap(Key.E);
-            Assert.IsTrue(director.IsPlaying);
-            for (float limit = Time.time + 4f; director.Picture.Length == 0 && Time.time < limit;) yield return null;
-            Assert.AreEqual("balanco", director.Picture);
-            yield return Watch(director, folder, "lembranca", "seu queixo", "Mais alto!", "riscou um dos rostos");
-            Assert.AreEqual(string.Empty, director.Picture);
-            Assert.IsTrue(player.CanAct);
+            if (shot != null && !string.IsNullOrEmpty(folder))
+            {
+                for (float limit = Time.time + 40f; stageDirector.IsPlaying && !stageDirector.Line.Contains(line) && Time.time < limit;) yield return Tap(Key.E);
+                Assert.IsTrue(stageDirector.IsPlaying, "a fala não apareceu: " + line);
+                yield return new WaitForSeconds(1.2f);
+                yield return Shot(folder, shot);
+            }
+            // cena: só espera. Apertar E no fim dela puxaria conversa de novo, e a da Cecília abre a loja
+            if (stageDirector.IsPlaying) yield return Tap(Key.Escape);
+            for (float limit = Time.time + 20f; stageDirector.IsPlaying && Time.time < limit;) yield return null;
+            yield return null;
+            for (float limit = Time.time + 12f; !player.CanAct && Time.time < limit;) yield return Tap(Key.E);
+            Assert.IsTrue(player.CanAct, "o controle deveria voltar");
+        }
+
+        IEnumerator SleepAtHome()
+        {
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            int day = time.Clock.Day;
+            GameObject.Find("Hero Bed").GetComponent<Bed>().Interact(player);
+            for (float limit = Time.time + 12f; (time.Clock.Day == day || !player.CanAct) && Time.time < limit;) yield return null;
+            Assert.AreEqual(day + 1, time.Clock.Day);
+            yield return null;
+        }
+
+        int Owned(string item)
+        {
+            var bag = player.Inventory.Items;
+            return Enumerable.Range(0, bag.Capacity).Where(i => !bag[i].IsEmpty && bag[i].Item.Id == item).Sum(i => bag[i].Count);
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator PrimeirasMissoesDoComecoAoFim()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            bool shots = !string.IsNullOrEmpty(folder);
+            yield return BeginStory();
+
+            // 1. A casa do pai
+            StringAssert.Contains("foto", GoalNow("casa"));
+            Assert.IsNull(GoalNow("terra"), "a horta é assunto para amanhã");
+            yield return Use("barril_pai");
+            Assert.AreEqual(0, Owned("watering_can"), "no primeiro dia, é só um barril");
+            yield return Use("foto");
+            StringAssert.Contains("Descansar", GoalNow("casa"));
+            yield return SleepAtHome();
+            Assert.IsNull(GoalNow("casa"), "acabou");
+            var shown = UnityEngine.Object.FindFirstObjectByType<Hud>().GetComponent<UIDocument>().rootVisualElement.Q<Label>("goal");
+            for (float limit = Time.time + 3f; Time.time < limit;)
+            {
+                Assert.IsFalse(shown.ClassListContains("showing") && shown.text.Contains("Descansar"), "o objetivo cumprido não pode voltar à tela");
+                yield return null;
+            }
+            yield return SetHour(10f);
+
+            // 3. Terra boa, em paralelo com o vilarejo
+            StringAssert.Contains("regar", GoalNow("terra"));
+            yield return Use("barril_pai", "missao_barril", "no fundo");
+            Assert.AreEqual(1, Owned("watering_can"));
+            StringAssert.Contains("Plantar", GoalNow("terra"));
+            if (shots)
+            {
+                yield return new WaitForSeconds(1.5f);
+                yield return Shot(folder, "missao_objetivo");
+            }
+            yield return Use("barril_pai");
+            Assert.AreEqual(1, Owned("watering_can"), "só um regador");
+
+            // 2. Boas-vindas
+            StringAssert.Contains("vilarejo", GoalNow("boas_vindas"));
+            player.Teleport(GameObject.Find("Village Arrival").transform.position, Vector2.up);
+            yield return new WaitForSeconds(0.6f);
+            StringAssert.Contains("Cecília", GoalNow("boas_vindas"));
+            yield return Use("porta_chale");
+            Assert.IsFalse(player.Story.Has("Cena:pao_bento"), "sem pão, a porta é só uma porta");
+            yield return Use("Cecilia", "missao_cecilia", "número de porta");
+            Assert.AreEqual(3, Owned("bread"));
+            StringAssert.Contains("(0/3)", GoalNow("boas_vindas"));
+            yield return Use("porta_clinica", "missao_clinica", "não precisa gritar");
+            yield return Use("porta_chale", "missao_chale", "o galo cantou");
+            StringAssert.Contains("(2/3)", GoalNow("boas_vindas"));
+            yield return Use("porta_chale2", "missao_chale2", "passei pano");
+            Assert.AreEqual(0, Owned("bread"));
+            int coins = player.Inventory.Wallet.Coins;
+            yield return Use("Cecilia", "missao_cecilia_fim", "perdi");
+            Assert.AreEqual(coins + 30, player.Inventory.Wallet.Coins);
+            Assert.AreEqual(3, Owned("tomato_seeds"));
+            Assert.IsNull(GoalNow("boas_vindas"));
+
+            // 4. Goteira: o Thorne só vem no dia seguinte
+            var outside = GameObject.Find("House Outside Arrival").transform.position;
+            player.Teleport(outside, Vector2.down);
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsFalse(stageDirector.IsPlaying);
+            yield return SleepAtHome();
+            yield return SetHour(9f);
+            Vector2 workshop = GameObject.Find("Thorne").transform.position;
+            player.Teleport(outside, Vector2.down);
+            for (float limit = Time.time + 4f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+            Assert.IsTrue(stageDirector.IsPlaying, "o Thorne vem até a casa");
+            yield return Finish("missao_thorne", "contar o de hoje");
+            Assert.Greater(GameObject.Find("Thorne").transform.position.y, 100f, "ele volta para o vilarejo");
+            StringAssert.Contains("(0/6)", GoalNow("goteira"));
+
+            var ground = ResourceNode.All.Where(n => n.HintFor(player) == "Pegar").ToArray();
+            Assert.GreaterOrEqual(ground.Length, 15);
+            foreach (var piece in ground)
+            {
+                Assert.IsFalse(Physics2D.OverlapCircleAll(piece.Position, 0.2f).Any(c => !c.isTrigger && c.GetComponentInParent<Rigidbody2D>() == null), $"{piece.Id} está dentro de alguma coisa");
+                if (shots && piece == ground[0])
+                {
+                    player.Teleport(piece.Position + Vector2.down * 0.6f, Vector2.up);
+                    yield return new WaitForSeconds(0.5f);
+                    yield return Shot(folder, "missao_galho");
+                }
+                if (Owned("wood") >= 6 && Owned("stone") >= 6) break;
+                piece.Interact(player);
+                Assert.IsNull(piece.HintFor(player), "já foi apanhado");
+            }
+            foreach (var piece in ground) if (piece.HintFor(player) != null) piece.Interact(player);
+            Assert.GreaterOrEqual(Owned("wood"), 6);
+            Assert.GreaterOrEqual(Owned("stone"), 6);
+            yield return null;
+            StringAssert.Contains("(6/6)", GoalNow("goteira"));
+            int wood = Owned("wood");
+            yield return Use("Thorne", "missao_material", "palito");
+            Assert.AreEqual(wood - 6, Owned("wood"));
+
+            // salvar e carregar no meio não perde nada
+            var saved = UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture();
+            CollectionAssert.Contains(saved.story, "Cena:telhado_pago");
+
+            yield return Use("bau_pai");
+            Assert.AreEqual(0, Owned("old_sword"), "o baú está trancado");
+            yield return SleepAtHome();
+            yield return SetHour(9f);
+            player.Teleport(outside, Vector2.down);
+            for (float limit = Time.time + 4f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+            yield return Finish("missao_chave", "De porta não é");
+            StringAssert.Contains("baú", GoalNow("goteira"));
+            if (shots)
+            {
+                yield return Tap(Key.Tab);
+                Press(UnityEngine.Object.FindFirstObjectByType<Hud>(), "tab-diary");
+                yield return new WaitForSeconds(0.3f);
+                yield return Shot(folder, "missao_diario");
+                yield return Tap(Key.Tab);
+            }
+            yield return Use("bau_pai", "missao_bau", "riscou um dos rostos");
+            Assert.AreEqual(1, Owned("old_sword"));
+            Assert.AreEqual(1, Owned("wooden_shield"));
+            Assert.AreEqual(string.Empty, stageDirector.Picture);
+            Assert.IsNull(GoalNow("goteira"));
+            yield return Use("bau_pai");
+            Assert.AreEqual(1, Owned("old_sword"), "o baú só dá uma vez");
+        }
+
+        [UnityTest, Timeout(200000)]
+        public IEnumerator MissaoContinuaDepoisDeCarregar()
+        {
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_bento" }) player.Story.Add(mark);
+            var data = UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture();
+            GameSession.Continue(data);
+            yield return LoadValley();
+            quests = UnityEngine.Object.FindFirstObjectByType<QuestLog>();
+            Assert.IsTrue(quests.enabled);
+            StringAssert.Contains("(1/3)", GoalNow("boas_vindas"));
+        }
+
+        [UnityTest]
+        public IEnumerator NoTesteNaoHaMissoes()
+        {
+            yield return null;
+            Assert.IsFalse(UnityEngine.Object.FindFirstObjectByType<QuestLog>().enabled);
+            Assert.AreEqual(DisplayStyle.None, UnityEngine.Object.FindFirstObjectByType<Hud>().GetComponent<UIDocument>().rootVisualElement.Q("tab-diary").resolvedStyle.display);
         }
 
         [UnityTest]
@@ -2312,7 +2500,7 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(GameSession.IsStory);
             var bag = UnityEngine.Object.FindFirstObjectByType<PlayerController>().Inventory.Items;
             var owned = Enumerable.Range(0, bag.Capacity).Where(i => !bag[i].IsEmpty).Select(i => bag[i].Item.Id).ToArray();
-            CollectionAssert.Contains(owned, "old_sword");
+            CollectionAssert.AreEquivalent(new[] { "carrot_seeds", "kale_seeds" }, owned, "regador, espada e escudo são encontrados");
             CollectionAssert.DoesNotContain(owned, "old_staff", "na história, a magia ainda vai ser encontrada");
             Assert.IsNull(GameObject.Find("Ruin Stairs"), "a ruína é só do teste");
             Assert.IsTrue(UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture().isStory);

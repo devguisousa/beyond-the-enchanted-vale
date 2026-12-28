@@ -121,7 +121,10 @@ namespace EnchantedVale.EditorTools
         static ItemData TomatoItem() => Food(Item("tomato", "Tomate", "tomate", ItemKind.Material, "Bem vermelho. Cuidado para não amassar.", sellPrice: 12), 18);
         static ItemData PumpkinItem() => Food(Item("pumpkin", "Abóbora", "abobora", ItemKind.Material, "Pesada. A Maelis faria um doce com isso.", sellPrice: 22), 32);
 
-        static Object[] AllItems() => new Object[] { WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
+        static ItemData BreadItem() => Item("bread", "Pão da Cecília", "pao", ItemKind.Material, "Ainda quente. Não é para você.");
+        static ItemData WoodItem() => Item("wood", "Galho seco", "galho", ItemKind.Material, "Seco e firme. O Thorne ia gostar.");
+
+        static Object[] AllItems() => new Object[] { BreadItem(), WoodItem(), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
 
         static Object[] AllCrops() => new Object[]
         {
@@ -167,6 +170,7 @@ namespace EnchantedVale.EditorTools
         {
             var data = new SerializedObject(inventory);
             Fill("startingItems", (WateringCan(), 1), (CarrotSeeds(), 9), (KaleSeeds(), 6), (OldSword(), 1), (WoodenShield(), 1));
+            Fill("storyItems", (CarrotSeeds(), 9), (KaleSeeds(), 6));
             // no teste, todas as armas já vêm na mochila
             Fill("testItems", MoreWeapons().Prepend(OldStaff()).Select(w => (w, 1)).ToArray());
             data.ApplyModifiedPropertiesWithoutUndo();

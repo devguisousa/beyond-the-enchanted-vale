@@ -1,6 +1,10 @@
 # Mudanças
 
 ## 2026-12-28
+- As quatro primeiras missões da história: A casa do pai, Boas-vindas, Terra boa e Goteira, com cenas próprias. Dá para salvar no meio e fazer fora de ordem.
+- Diário na mochila, com as palavras do protagonista, e um objetivo que aparece na tela quando algo muda.
+- Galhos e pedras soltas para apanhar com a mão, pão da Cecília, barril e baú do pai.
+- A história começa só com sementes na mochila.
 - Tela inicial nova: a casa à noite, com luz que treme, fumaça, neblina, vaga-lumes, mariposas no lampião e olhos na mata, que se fecham quando o mouse chega perto.
 - Nome do jogo desenhado à mão, grilos no menu, créditos que sobem sozinhos e transição escura ao entrar no jogo.
 - Carregamento de magia refeito, um para cada elemento. Arcano: sete runas acendem em volta dos pés e se ligam. Fogo: o chão racha e as chamas sobem. Água: uma poça se abre e a água se ergue. O desenho acompanha o tempo da carga e avisa, com som, quando fecha.

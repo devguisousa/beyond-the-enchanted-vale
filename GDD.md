@@ -102,7 +102,7 @@ Só personagens adultos elegíveis podem ter romance.
 - Tempo: 1 hora de jogo a cada 40 segundos (um dia em 16 minutos). O dia vira às 6h. O relógio para em conversas e no inventário.
 - Anoitecer das 17h às 20h15 e amanhecer das 4h30 às 7h15.
 - Cenoura em 3 dias regados e couve em 4. Cada colheita dá 2 unidades e devolve 1 semente. Sem água, a planta não cresce, mas também não morre.
-- Início com regador, 9 sementes de cenoura e 6 de couve.
+- Início da história com 9 sementes de cenoura e 6 de couve. O regador está no barril, ao lado da casa. No modo de teste, tudo já vem na mochila.
 - Regador sem limite de água.
 - Passar a noite acordado é permitido e não tem castigo.
 
@@ -251,7 +251,7 @@ Conferido no código em 28/12/2026.
 - Roda de feitiços: as regras existem e têm testes, mas nada no jogo as usa.
 
 **Não existe**
-- Missões, diário, as cinco habilidades dos finais, chefes, as oito cavernas, clima, eventos, romance, pesca, culinária, bestiário, finais e Novo Jogo+.
+- As missões 5 a 11 do capítulo 1, cartas e mural, as cinco habilidades dos finais, chefes, as oito cavernas, clima, eventos, romance, pesca, culinária, bestiário, finais e Novo Jogo+.
 
 ## 5. Problemas conhecidos
 | Problema | Detalhe | Tratado na fase |

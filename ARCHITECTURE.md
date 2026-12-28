@@ -96,7 +96,9 @@ RegionGate -> RegionLoader (carrega Region_id, teleporta, descarrega a anterior)
 - Em cena, `IsPuppet` entrega o corpo ao roteiro. Esc pula, mas para nas escolhas, e o que faltava acontecer acontece de uma vez.
 - `SceneStage` é o palco dos momentos importantes: `@conversa` põe o retrato de quem fala, `@quadro nome` acrescenta a ilustração, e `@baloes` volta ao normal. Retratos e quadros em `Art/UI/Portraits`, feitos por `Arte/pixellab/retratos.py`. Quem aparece está em `SceneFaces` (`ValleyRoadBuilder.Life.cs`).
 - Quem mora no vilarejo pode ser chamado para uma cena mesmo dentro de casa (`StepOut`), e volta a pé para a rotina no fim (`Resume`).
-- `MemoryTrigger` liga um objeto a uma lembrança, que toca uma vez, depois do texto dele.
+- `UI/Hud/Missoes.txt` tem as missões, o texto do diário e os encontros que tocam cenas; o formato está explicado no topo. `QuestBook` lê e `QuestLog` acompanha. Erro de cena, item, fala ou lugar aparece na montagem.
+- O andamento das missões não é guardado à parte: sai das marcas em `StoryFlags`. Por isso, fazer algo antes da hora não prende ninguém.
+- `DialogueTrigger.Interceptor` deixa a história responder no lugar do texto de sempre. `ResourceNode` com `byHand` é o que se apanha do chão.
 - As respostas ficam em `StoryFlags`, como `Escolha:pergunta=resposta`, e se leem com `AnswerTo`.
 
 ## Personalização do protagonista

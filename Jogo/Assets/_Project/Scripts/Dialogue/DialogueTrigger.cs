@@ -22,6 +22,12 @@ namespace EnchantedVale.Dialogue
         public event Action GotCloser;
         public DialogueData Dialogue => dialogue;
 
+        /// <summary>A história pode responder no lugar do texto de sempre. Verdadeiro quando ela assumiu.</summary>
+        public static Func<DialogueTrigger, PlayerController, bool> Interceptor;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Clear() => Interceptor = null;
+
         const float PromptOverHero = 2.35f;
 
         Vector3 promptPlace;
@@ -68,6 +74,7 @@ namespace EnchantedVale.Dialogue
 
         public void Interact(PlayerController player)
         {
+            if (Interceptor != null && Interceptor(this, player)) return;
             IsOpen = true;
             player.Lock(Position);
             bool isMeeting = false;

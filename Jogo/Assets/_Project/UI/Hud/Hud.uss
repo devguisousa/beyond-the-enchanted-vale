@@ -344,3 +344,16 @@ Label { margin: 0; padding: 0; }
 #stage-picture { transition-property: left; transition-duration: 0.35s; }
 #stage.alone #stage-picture { left: 155px; }
 #choices.above-stage { left: 24px; right: 262px; bottom: 112px; }
+
+/* diário e objetivo */
+#tab-diary { left: 344px; top: 6px; }
+#tab-diary.news { color: rgb(255, 214, 110); }
+#diary-notes { position: absolute; left: 14px; top: 34px; width: 432px; height: 188px; background-image: url("../../Art/UI/Frames/caderno.png"); }
+#diary { position: absolute; left: 16px; top: 10px; right: 14px; bottom: 10px; }
+.quest { margin-bottom: 9px; padding-bottom: 6px; border-bottom-width: 1px; border-bottom-color: rgba(120, 82, 60, 0.35); }
+.quest-title { font-size: 17px; color: rgb(150, 72, 46); }
+.quest-goal { font-size: 14px; white-space: normal; color: rgb(74, 42, 38); margin: 1px 0 3px 0; }
+.quest-note { font-size: 13px; white-space: normal; color: rgb(110, 78, 62); margin-bottom: 3px; }
+.quest.over { opacity: 0.62; }
+#goal { position: absolute; left: 10px; top: 58px; max-width: 250px; padding: 3px 9px 4px 9px; font-size: 13px; white-space: normal; color: rgb(250, 236, 204); opacity: 0; translate: -14px 0; transition-property: opacity, translate; transition-duration: 0.4s; }
+#goal.showing { opacity: 1; translate: 0 0; }
