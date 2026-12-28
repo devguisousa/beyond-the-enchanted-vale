@@ -25,7 +25,8 @@ Unity 6.3 LTS, URP 2D, luz 2D em meia resolução, sem HDR e sem pós-processame
 4. **Brilho (bloom):** exige ligar o HDR, que pesa em computador modesto. Será opcional, e o nível Baixo fica sem ele.
 5. **Escala da interface e dos textos:** só em passos que mantenham a letra nítida.
 6. **Retratos:** o saldo de personagens do PixelLab acabou. Serão feitos a partir dos rostos já aprovados, com poucas expressões por pessoa.
-7. **Jogo salvo atual:** vira o primeiro espaço, sem perda.
+7. **Letra dos títulos:** na fonte atual, o C parece O e o 5 parece S. A troca entra na etapa 2A.
+8. **Jogo salvo atual:** vira o primeiro espaço, sem perda.
 
 ## 3. Ordem
 Cada etapa termina com testes, página com o visual, versão para jogar e resumo.
