@@ -47,6 +47,7 @@ namespace EnchantedVale.Tests
             SaveFile.FolderOverride = Path.Combine(Path.GetTempPath(), "vale-test-" + Guid.NewGuid().ToString("N"));
             GameSettings.Detach(true);
             GameSettings.ActionAnimations = false;
+            GameSettings.Scenes = false;
             GameSession.StartNew("Teste");
             InputSystem.settings.backgroundBehavior = InputSettings.BackgroundBehavior.IgnoreFocus;
 #if UNITY_EDITOR
@@ -509,6 +510,101 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(player.CanAct);
         }
 
+        [UnityTest]
+        public IEnumerator PassarinhoFogeECapimSeMexe()
+        {
+            yield return SetHour(10f);
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            var bird = UnityEngine.Object.FindObjectsByType<Skittish>(FindObjectsSortMode.None).First(b => b.name == "Bird" && b.transform.position.x < 60f);
+            Vector2 nest = bird.transform.position;
+            yield return Place(nest.x - 2.8f, MapHeight - nest.y);
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsFalse(bird.IsAway, "de longe, só fica atento");
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "vida_passarinho");
+            yield return Place(nest.x - 1.2f, MapHeight - nest.y);
+            yield return new WaitForSeconds(0.6f);
+            Assert.IsTrue(bird.IsAway);
+            Assert.Greater(Vector2.Distance(bird.transform.position, nest), 1f, "deveria ter voado");
+
+            var undergrowth = UnityEngine.Object.FindFirstObjectByType<Undergrowth>();
+            var grass = UnityEngine.Object.FindObjectsByType<SpriteLoop>(FindObjectsSortMode.None).First(l => l.name == "capim1" && l.transform.position.x is > 10f and < 40f && l.transform.position.y is > 8f and < 16f);
+            yield return Place(grass.transform.position.x - 0.8f, MapHeight - grass.transform.position.y);
+            Assert.AreEqual(0, undergrowth.Stirred, "parado, não mexe");
+            Hold(Key.D);
+            bool stirred = false;
+            for (float limit = Time.time + 0.8f; Time.time < limit; stirred |= undergrowth.Stirred > 0) yield return null;
+            Hold();
+            Assert.IsTrue(stirred, "passar pelo capim deveria mexer nele");
+        }
+
+        [UnityTest]
+        public IEnumerator CogumeloDaGrutaAcendeEMorcegoFoge()
+        {
+            yield return EnterCave();
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            var combat = player.GetComponent<HeroCombat>();
+            combat.Shelter(60f);
+            var plant = UnityEngine.Object.FindObjectsByType<NearGlow>(FindObjectsSortMode.None).OrderByDescending(n => Vector2.Distance(n.transform.position, player.transform.position)).First();
+            Assert.AreEqual(0f, plant.Level, 0.01f, "longe, dorme");
+            player.Teleport((Vector2)plant.transform.position + Vector2.down * 0.9f, Vector2.up);
+            yield return new WaitForSeconds(0.9f);
+            Assert.Greater(plant.Level, 0.8f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "vida_cogumelo");
+            foreach (var (name, x, y) in new[] { ("entrada", 548f, 640f), ("salao", 548f, 470f), ("poca", 900f, 460f), ("esquerda", 200f, 450f), ("fundo", 548f, 200f) })
+            {
+                player.Teleport(new Vector2(220f + x / 32f, (800f - y) / 32f), Vector2.down);
+                yield return new WaitForSeconds(0.9f);
+                if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "gruta_" + name);
+            }
+            var bat = UnityEngine.Object.FindObjectsByType<Skittish>(FindObjectsSortMode.None).First(b => b.name == "Bat" && b.transform.position.x < 260f && !b.IsAway);
+            player.Teleport((Vector2)bat.transform.position + Vector2.down * 1.6f, Vector2.up);
+            yield return new WaitForSeconds(0.4f);
+            Assert.IsTrue(bat.IsAway);
+        }
+
+        [UnityTest]
+        public IEnumerator VizinhosConversamEntreSi()
+        {
+            var talk = UnityEngine.Object.FindFirstObjectByType<Smalltalk>();
+            yield return SetHour(13f);
+            for (float limit = Time.time + 8f; talk.Count == 0 && Time.time < limit;) yield return null;
+            Assert.Greater(talk.Count, 0, "no almoço, Garrick e Thorne sentam juntos");
+            var garrick = GameObject.Find("Garrick").GetComponent<NpcController>();
+            Assert.AreEqual("Thorne", garrick.Partner.name);
+            for (float limit = Time.time + 14f; garrick.Partner != null && Time.time < limit;) yield return null;
+            Assert.IsNull(garrick.Partner, "a prosa acaba");
+        }
+
+        [UnityTest]
+        public IEnumerator ChegadaMostraOLugarUmaVezSo()
+        {
+            GameSettings.Scenes = true;
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            var cinema = UnityEngine.Object.FindFirstObjectByType<Cinema>();
+            yield return PlaceInVillage(42f, 52f);
+            yield return null;
+            Assert.IsTrue(cinema.IsPlaying);
+            Assert.IsFalse(player.CanAct);
+            yield return new WaitForSeconds(3f);
+            Assert.Greater(Camera.main.transform.position.y - player.transform.position.y, 5f, "a câmera mostra a praça");
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "cena_vila");
+            yield return Tap(Key.Space);
+            yield return new WaitForSeconds(0.4f);
+            Assert.IsFalse(cinema.IsPlaying, "qualquer tecla pula");
+            Assert.IsTrue(player.CanAct);
+            yield return Place(12f, 21f);
+            yield return PlaceInVillage(42f, 52f);
+            yield return null;
+            Assert.IsFalse(cinema.IsPlaying, "só na primeira vez");
+            foreach (var (name, hour, x, y) in new[] { ("manha", 8f, 42f, 42f), ("meio_dia", 12.5f, 42f, 42f), ("tarde", 17.2f, 42f, 42f), ("noite", 21f, 42f, 42f), ("campo", 8f, 70f, 42f) })
+            {
+                yield return SetHour(hour);
+                yield return PlaceInVillage(x, y);
+                yield return new WaitForSeconds(1.2f);
+                if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "vida_" + name);
+            }
+        }
+
         /// <summary>O efeito acompanha o herói, e a faixa diz o que ele ganhou e depois sai.</summary>
         [UnityTest]
         public IEnumerator SubirDeNivelTemFesta()
@@ -527,7 +623,7 @@ namespace EnchantedVale.Tests
             yield return new WaitForSeconds(0.4f);
             Assert.IsTrue(banner.ClassListContains("showing"));
             Assert.AreEqual("Nível 2", banner.Q<Label>("level-title").text);
-            StringAssert.Contains("+6 de vida", banner.Q<Label>("level-gains").text);
+            StringAssert.Contains("+6 vida", banner.Q<Label>("level-gains").text);
             if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "nivel_1");
             yield return new WaitForSeconds(0.45f);
             if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "nivel_2");
@@ -542,7 +638,7 @@ namespace EnchantedVale.Tests
             var people = Resources.FindObjectsOfTypeAll<DialogueData>().Where(d => d.IsPerson).ToDictionary(d => d.SpeakerName);
             Assert.Greater(people["Lina"].Voice, people["Morgana"].Voice);
             Assert.Greater(people["Morgana"].Voice, people["Garrick"].Voice);
-            foreach (var person in people.Values) Assert.AreNotEqual(1f, person.Voice == 1f && person.SpeakerName != "Edith" ? 1f : 0f, person.SpeakerName + " ficou com a voz de fábrica");
+            foreach (var person in people.Values) Assert.AreNotEqual(1f, person.Voice, person.SpeakerName + " ficou com a voz de fábrica");
         }
 
         [UnityTest]

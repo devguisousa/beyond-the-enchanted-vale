@@ -34,6 +34,9 @@ MAPAS = {
         "parede": [("coluna1", 452, 480), ("estatua1", 500, 480), ("estatua2", 636, 480), ("coluna2", 678, 480), ("coluna1", 150, 440), ("estatua3", 206, 440), ("coluna3", 262, 440), ("coluna1", 446, 200), ("estatua4", 492, 200), ("estatua1", 606, 200), ("coluna2", 652, 200), ("coluna3", 826, 430), ("estatua2", 884, 430)],
         "objetos": [("velas", 520, 420), ("velas", 616, 424), ("velas", 188, 366), ("velas", 230, 372), ("velas", 516, 156), ("velas", 582, 158), ("velas", 866, 372), ("estalagmite1", 372, 452), ("estalagmite2", 640, 578), ("estalagmite1", 440, 566), ("estalagmite2", 962, 494), ("coluna_caida", 460, 520), ("coluna_caida", 120, 500), ("bau", 548, 150),
                     ("minerio_pedra", 790, 500), ("minerio_cobre", 980, 470), ("minerio_cobre", 836, 520), ("minerio_pedra", 96, 440), ("minerio_cobre", 300, 480), ("minerio_pedra", 690, 190), ("minerio_ferro", 400, 190), ("escada", 700, 226)],
+        # x e y pedidos: cada um vai para o ponto livre mais próximo. Morcegos sobem até a parede acima
+        "vida": [("cogluz0", 462, 596), ("cogluz1", 112, 474), ("cogluz2", 668, 560), ("cogluz1", 978, 372), ("cogluz0", 866, 508), ("cogluz2", 588, 246), ("cogluz0", 404, 150), ("cogluz1", 296, 352),
+                 ("morcego", 474, 440), ("morcego", 604, 440), ("morcego", 236, 380), ("morcego", 910, 390), ("morcego", 420, 150), ("morcego", 160, 420), ("goteira", 610, 560), ("goteira", 130, 400), ("goteira", 902, 402), ("goteira", 480, 214), ("goteira", 790, 452)],
         "monstros": [("slime", 470, 540), ("slime", 626, 500), ("slime", 836, 470), ("slime", 900, 474), ("fungo", 180, 430), ("fungo", 262, 420), ("fungo", 150, 500), ("fungo", 420, 180), ("slime", 640, 220)],
     },
     # abaixo dela, por enquanto só para testar as criaturas grandes e a magia
@@ -44,6 +47,8 @@ MAPAS = {
         "poca": None, "feixes": [(640, 540, 170), (640, 220, 130), (230, 480, 100), (1050, 480, 100)],
         "parede": [("coluna1", 440, 520), ("estatua1", 490, 520), ("coluna2", 540, 520), ("coluna1", 740, 520), ("estatua3", 790, 520), ("coluna3", 840, 520), ("coluna1", 470, 200), ("estatua2", 520, 200), ("coluna2", 570, 200), ("estatua4", 640, 200), ("coluna1", 710, 200), ("estatua1", 760, 200), ("coluna3", 812, 200), ("coluna2", 160, 470), ("estatua3", 214, 470), ("coluna1", 268, 470), ("coluna1", 1010, 470), ("estatua2", 1064, 470), ("coluna3", 1118, 470)],
         "objetos": [("velas", 506, 404), ("velas", 774, 404), ("velas", 624, 152), ("velas", 660, 156), ("velas", 230, 390), ("velas", 1048, 390), ("coluna_caida", 480, 600), ("coluna_caida", 820, 470), ("estalagmite1", 380, 560), ("estalagmite2", 900, 580), ("minerio_ferro", 130, 520), ("minerio_ferro", 1160, 520), ("minerio_cobre", 1130, 560)],
+        "vida": [("cogluz0", 556, 812), ("cogluz1", 724, 806), ("cogluz2", 352, 470), ("cogluz1", 930, 460), ("cogluz0", 120, 440), ("cogluz2", 1150, 440), ("cogluz1", 440, 230), ("cogluz0", 840, 230),
+                 ("morcego", 566, 430), ("morcego", 584, 430), ("morcego", 714, 430), ("morcego", 240, 400), ("morcego", 1090, 400), ("morcego", 660, 160), ("goteira", 560, 560), ("goteira", 760, 620), ("goteira", 180, 520), ("goteira", 1090, 540), ("goteira", 700, 250)],
         "monstros": [("troll", 640, 230), ("enraizado", 1050, 500), ("fantasma", 230, 500), ("lobisomem", 640, 520), ("slime", 500, 640), ("fungo", 830, 620)],
     },
 }
@@ -472,8 +477,18 @@ def exportar(pasta, dados):
             objs.append((n, x, y + 7))
         ruins = [o for o in objs + mp["monstros"] if not livre(o[1], o[2])]; assert not ruins, (nome, ruins)
         caixas = solidos(mp, dentro) + ([(mp["poca"][0] - 46, mp["poca"][1] - 16, 92, 30)] if mp["poca"] else [])
+        vida = []
+        for n, x, y in mp["vida"]:
+            x, y = min(((x + i, y + j) for i in range(-60, 61, 4) for j in range(-60, 61, 4) if 20 < x + i < L - 20 and 20 < y + j < A - 20 and all(livre(x + i + u, y + j + v) for u in (-14, 0, 14) for v in (-6, 0, 6)) and im.getpixel((x + i, y + j)) not in AGUA or n == "goteira" and livre(x + i, y + j)), key=lambda q: math.hypot(q[0] - x, q[1] - y))
+            if n == "morcego":
+                while livre(x, y - 1):
+                    y -= 1
+                y -= mp["face"] - 12
+            vida.append((n, x, y))
+        vida += [("cintila", x + 2, y - 12) for n, x, y in mp["objetos"] if n in ("minerio_cobre", "minerio_ferro")] + ([("reflexo", mp["poca"][0], mp["poca"][1])] if mp["poca"] else [])
+        mascara = Image.new("RGBA", (L, A), (0, 0, 0, 0)); mascara.putdata([(255, 255, 255, 255 if v else 0) for v in dentro]); mascara.save(f"{pasta}/{nome}_mascara.png")
         lista = lambda q: [{"name": n, "x": x, "baseY": y} for n, x, y in q]
-        saida.append({"name": nome, "width": L, "height": A, "exitX": mp["saida"][0], "exitY": mp["saida"][1], "solids": [dict(zip(("x", "y", "width", "height"), k)) for k in caixas], "objects": lista(objs), "monsters": lista(mp["monstros"]), "beams": [{"name": "feixe", "x": x, "baseY": y} for x, y, _ in mp["feixes"]]})
+        saida.append({"name": nome, "width": L, "height": A, "exitX": mp["saida"][0], "exitY": mp["saida"][1], "solids": [dict(zip(("x", "y", "width", "height"), k)) for k in caixas], "objects": lista(objs), "monsters": lista(mp["monstros"]), "life": lista(vida), "beams": [{"name": "feixe", "x": x, "baseY": y} for x, y, _ in mp["feixes"]]})
     json.dump({"caves": saida}, open(dados, "w")); return saida
 
 

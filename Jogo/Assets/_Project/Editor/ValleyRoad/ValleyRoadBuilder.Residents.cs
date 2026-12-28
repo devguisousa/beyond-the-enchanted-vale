@@ -55,13 +55,13 @@ namespace EnchantedVale.EditorTools
             RoutineBlock Home(float hour, string house) => new() { fromHour = hour, indoors = true, stops = new[] { new PatrolStop { position = DoorOf(house) } } };
 
             BuildFamilies(Resident, Home, (hour, house, works, points) => Inside(hour, house, works, points));
-            Resident("Garrick", 1f, Work(7f, (58.1f, 35.3f, 9), (55.4f, 35.8f, 3)), Inside(12f, "estalagem", false, (134f, 184f, 60)), Work(13.5f, (58.1f, 35.3f, 9), (55.4f, 35.8f, 3)), Home(18.5f, "ferraria"));
+            Resident("Garrick", 1f, Work(7f, (58.1f, 35.3f, 9), (55.4f, 35.8f, 3)), Inside(12f, "estalagem", false, (134f, 184f, 60)), Work(13.5f, (58.1f, 35.3f, 9), (55.4f, 35.8f, 3)), Inside(18.5f, "estalagem", false, (134f, 184f, 60)), Home(21.5f, "ferraria"));
             Resident("Rowan", 1.15f, Work(8.5f, (18.9f, 39.2f, 9), (17.7f, 39.3f, 5)), Work(13f, (33.2f, 43.2f, 8), (35.4f, 43.3f, 6)), Work(17f, (43.6f, 39.2f, 9)), Home(19.5f, "ferraria"));
             Resident("Cecilia", 1f, Work(7.5f, (37.1f, 36.4f, 7), (34.6f, 35.9f, 3)), Out(18f, (40.4f, 39f, 8)), Home(19f, "loja"));
             Resident("Dalva", 0.7f, Work(8f, (39.4f, 40f, 8), (40.9f, 40.6f, 5)), Home(12f, "moradia2"), Work(14.5f, (39.4f, 40f, 8), (40.9f, 40.6f, 5)), Home(18f, "moradia2"));
             Resident("Livia", 1.15f, Out(8f, (44.2f, 32.6f, 7)), Work(11f, (43.8f, 29.4f, 6), (45.4f, 28.9f, 4)), Work(15f, (29.8f, 47.7f, 6), (31.4f, 47.5f, 4)), Home(18.5f, "moradia2"));
             Resident("Marina", 1.1f, Work(7f, (28.2f, 47.6f, 6), (26.4f, 47.7f, 4)), Work(10f, (17.8f, 47.4f, 8)), Work(14f, (46.9f, 36.4f, 6), (48.9f, 35.9f, 4)), Out(17f, (28.2f, 47.6f, 6)), Home(19f, "clinica"));
-            Resident("Thorne", 1f, Work(7f, (8.9f, 35.2f, 8), (13.6f, 35.6f, 3)), Inside(12.5f, "estalagem", false, (107f, 183f, 60)), Work(14.5f, (8.9f, 35.2f, 8), (13.6f, 35.6f, 3)), Home(19f, "carpintaria"));
+            Resident("Thorne", 1f, Work(7f, (8.9f, 35.2f, 8), (13.6f, 35.6f, 3)), Inside(12.5f, "estalagem", false, (107f, 183f, 60)), Work(14.5f, (8.9f, 35.2f, 8), (13.6f, 35.6f, 3)), Inside(18.8f, "estalagem", false, (107f, 183f, 60)), Home(21.3f, "carpintaria"));
             Resident("Bento", 1f, Work(6.5f, (72.4f, 43.8f, 6), (72.4f, 38.6f, 4)), Out(12f, (74f, 35.2f, 9)), Work(14f, (72.4f, 43.8f, 6), (72.4f, 38.6f, 4)), Home(18f, "chale"));
             Resident("Sebastiao", 0.7f, Work(8f, (46.6f, 39.72f, 14), (45.1f, 40.2f, 5)), Home(17.5f, "chale"));
             Resident("Caio", 1.25f, Out(8f, (70.6f, 35.6f, 4), (73f, 36.4f, 5)), Work(11f, (20.6f, 37.5f, 8), (22.4f, 37.7f, 4)), Work(15f, (42.8f, 50.4f, 7), (41.2f, 48.4f, 4)), Home(18.5f, "chale"));
@@ -69,7 +69,7 @@ namespace EnchantedVale.EditorTools
             Resident("Ambrose", 0.65f, Work(9f, (52.6f, 26.2f, 10), (50.6f, 26.4f, 6)), Work(16f, (45.4f, 32.6f, 15)), Home(20.5f, "sobrado"));
             Resident("Edith", 0.7f, Work(8.5f, (31.8f, 25.9f, 9), (33.6f, 26f, 5)), Work(13f, (24.2f, 26f, 9)), Home(17f, "sobrado"));
             Resident("Orvell", 1f, Work(6.5f, (23.5f, 37.8f, 7), (21.8f, 37.6f, 4)), Work(11f, (20f, 25.9f, 8), (22.6f, 25.9f, 4)), Work(15f, (9.4f, 45.4f, 7), (10.4f, 46.8f, 4)), Home(19f, "cabana"));
-            Resident("Davi", 1.25f, Work(7f, (41.2f, 51.2f, 7), (42.6f, 48.8f, 4)), Inside(12f, "estalagem", false, (366f, 194f, 60)), Work(16f, (43.2f, 32.8f, 9)), Home(19f, "chale_alto"));
+            Resident("Davi", 1.25f, Work(7f, (41.2f, 51.2f, 7), (42.6f, 48.8f, 4)), Inside(12f, "estalagem", false, (366f, 194f, 60)), Work(16f, (43.2f, 32.8f, 9)), Inside(19f, "estalagem", false, (366f, 194f, 60)), Home(21.6f, "chale_alto"));
             Resident("Vessa", 1.1f, Work(9f, (48.4f, 36f, 6), (46.2f, 36.5f, 5)), Work(13f, (40.6f, 38.6f, 7), (43f, 39f, 5)), Work(17f, (59.8f, 26f, 8), (61.8f, 26f, 6)), Home(22f, "estalagem"));
             Resident("Maelis", 0.7f, Work(8f, (65.4f, 47.6f, 7), (67.2f, 47.6f, 5)), Out(11f, (38.6f, 37.4f, 8)), Work(14f, (65.4f, 47.6f, 7), (67.2f, 47.6f, 5)), Home(18f, "chale2"));
             Resident("Nyra", 1.25f, Work(8f, (13.2f, 47.2f, 5), (14.8f, 47.6f, 5)), Work(13f, (41f, 50.6f, 8), (41f, 48.2f, 3)), Work(16f, (41f, 41.2f, 6), (43f, 41.4f, 6)), Home(19f, "chale2"));

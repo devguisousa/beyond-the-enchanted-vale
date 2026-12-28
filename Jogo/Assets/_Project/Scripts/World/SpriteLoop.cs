@@ -15,6 +15,12 @@ namespace EnchantedVale.World
         float offset;
         int shown = -1;
 
+        // empurrada por quem passa: por um instante, balança mais depressa e se inclina um pixel
+        const float StirSeconds = 0.55f, StirSpeed = 3.5f;
+        float stirredAt = -9f, hurry, push;
+        Vector3 home;
+        bool leaning;
+
         void Awake()
         {
             image = GetComponent<SpriteRenderer>();
@@ -22,9 +28,30 @@ namespace EnchantedVale.World
             offset = wave < 0f ? Random.value * frames.Length : frames.Length * 100 - transform.position.x * wave;
         }
 
+        public void Stir(float direction)
+        {
+            if (Time.time - stirredAt > StirSeconds)
+            {
+                stirredAt = Time.time;
+                if (!leaning) home = transform.localPosition;
+                leaning = true;
+            }
+            push = direction < 0f ? -1f : 1f;
+        }
+
+        void Lean()
+        {
+            float t = (Time.time - stirredAt) / StirSeconds;
+            hurry += Time.deltaTime * StirSpeed;
+            leaning = t < 1f;
+            float sway = leaning ? Mathf.Round(Mathf.Cos(t * 9f) * (1f - t) * 2f * push) / 32f : 0f;
+            transform.localPosition = home + Vector3.right * sway;
+        }
+
         void Update()
         {
-            int frame = (int)((Time.time * framesPerSecond + offset) % frames.Length);
+            if (leaning) Lean();
+            int frame = (int)(((Time.time + hurry) * framesPerSecond + offset) % frames.Length);
             if (frame == shown) return;
             shown = frame;
             image.sprite = frames[frame];

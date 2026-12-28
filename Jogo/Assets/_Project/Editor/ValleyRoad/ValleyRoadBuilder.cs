@@ -139,6 +139,7 @@ namespace EnchantedVale.EditorTools
             ListPeople();
             BuildAmbientLight(time);
             BuildSound(hero, time);
+            BuildLife(hero, time);
             SetReferences(saves, ("places", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()), ("hud", UnityEngine.Object.FindFirstObjectByType<Hud>()));
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));

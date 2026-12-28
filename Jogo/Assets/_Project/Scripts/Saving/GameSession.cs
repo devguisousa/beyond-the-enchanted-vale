@@ -16,6 +16,8 @@ namespace EnchantedVale.Saving
         /// <summary>O espaço em que esta jornada é gravada.</summary>
         public static int Space { get; set; } = 1;
         public static string Journey { get; private set; }
+        /// <summary>Acabou de ser criado no menu: a cena abre com a abertura, uma vez.</summary>
+        public static bool IsBrandNew { get; set; }
 
         public static void StartNew(string heroName, string appearanceId = null, int space = 1)
         {
@@ -51,6 +53,7 @@ namespace EnchantedVale.Saving
             HeroName = DefaultName;
             AppearanceId = null;
             Space = 1;
+            IsBrandNew = false;
             Journey = Guid.NewGuid().ToString("N");
         }
     }

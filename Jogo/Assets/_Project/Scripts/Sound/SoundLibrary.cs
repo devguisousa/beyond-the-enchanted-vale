@@ -18,7 +18,8 @@ namespace EnchantedVale.Sound
         SlimeMurmur, SlimeWarn, SlimeLeap, FungusMurmur, FungusWarn, TrollMurmur, TrollWarn, TrollStrike, HeavyStep,
         RootMurmur, RootWarn, RootStrike, WolfMurmur, WolfWarn, WolfBite, GhostMurmur, GhostWarn, GhostCry,
         Talk,
-        ReadyArcane, ReadyFire, ReadyWater
+        ReadyArcane, ReadyFire, ReadyWater,
+        Rustle, Flutter
     }
 
     /// <summary>Os arquivos de cada efeito. Vários para o mesmo som evitam a repetição cansativa.</summary>

@@ -34,6 +34,8 @@ import tela_inicial  # noqa: E402
 import vegetacao  # noqa: E402
 import vila_casas as vila  # noqa: E402
 import vila_mapa  # noqa: E402
+import vida_gruta  # noqa: E402
+import vida_vale  # noqa: E402
 
 PROJ = os.path.join(m.AQUI, "..", "..", "Jogo", "Assets", "_Project")
 ART = os.path.join(PROJ, "Art")
@@ -203,6 +205,7 @@ def main():
     json.dump({"rooms": [{"name": n, "width": w, "height": h, "furniture": [{"name": p, "x": x, "baseY": y, "width": a, "depth": d} for p, x, y, a, d in mob]} for n, (w, h, mob) in salas.MOBILIA.items()]}, open(f"{ed}/rooms_layout.json", "w"))
     json.dump(aldeia_mapa, open(f"{ed}/village_layout.json", "w"))
     tela_inicial.exportar(pasta("UI", "Title"))
+    vida_gruta.exportar(pasta("Environments", "Life")); vida_vale.exportar(pasta("Environments", "Life"))
     print("exportado:", sum(len(f) for _, _, f in os.walk(ART)), "imagens")
 
 

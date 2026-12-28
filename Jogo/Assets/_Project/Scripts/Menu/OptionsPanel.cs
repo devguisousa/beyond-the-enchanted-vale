@@ -112,6 +112,8 @@ namespace EnchantedVale.Menu
             Switch("lights", "Luz dos feitiços", () => GameSettings.EffectLights, v => GameSettings.EffectLights = v);
             Switch("trails", "Rastros dos feitiços", () => GameSettings.SpellTrails, v => GameSettings.SpellTrails = v);
             Switch("marks", "Marcas no chão", () => GameSettings.GroundMarks, v => GameSettings.GroundMarks = v);
+            Switch("shadows", "Sombras do sol, das nuvens e das grutas", () => GameSettings.SunShadows, v => GameSettings.SunShadows = v);
+            Switch("life", "Borboletas, folhas e vaga-lumes", () => GameSettings.AmbientLife, v => GameSettings.AmbientLife = v);
             note.text = "Em computador modesto, comece pelo nível Baixo.";
         }
 
@@ -126,6 +128,7 @@ namespace EnchantedVale.Menu
         void ShowPlay()
         {
             Switch("shake", "Tremor da câmera", () => GameSettings.CameraShake, v => GameSettings.CameraShake = v);
+            Switch("scenes", "Cenas de abertura e de chegada", () => GameSettings.Scenes, v => GameSettings.Scenes = v);
             Switch("animations", "Animar plantar e regar", () => GameSettings.ActionAnimations, v => GameSettings.ActionAnimations = v);
         }
 

@@ -24,7 +24,7 @@ namespace EnchantedVale.EditorTools
         static readonly Dictionary<string, Vector2> CavePlaces = new() { ["gruta"] = new Vector2(220f, 0f), ["ruina"] = new Vector2(270f, 0f) };
 
         [Serializable] class CaveList { public CaveLayout[] caves; }
-        [Serializable] class CaveLayout { public string name; public float width, height, exitX, exitY; public CaveBox[] solids; public CaveSpot[] objects, monsters, beams; }
+        [Serializable] class CaveLayout { public string name; public float width, height, exitX, exitY; public CaveBox[] solids; public CaveSpot[] objects, monsters, beams, life; }
         [Serializable] class CaveBox { public float x, y, width, height; }
         [Serializable] class CaveSpot { public string name; public float x, baseY; }
 
@@ -47,6 +47,7 @@ namespace EnchantedVale.EditorTools
                 var root = new GameObject("Cave " + cave.name).transform;
                 BuildCaveShell(root, cave);
                 foreach (var o in cave.objects) BuildCaveObject(root, o.name, PointIn(cave, o.x, o.baseY), hero, time);
+                BuildCaveLife(root, cave, time);
                 for (int i = 0; i < cave.beams.Length; i++) BuildBeam(root, $"feixe_{cave.name}_{i}", PointIn(cave, cave.beams[i].x, cave.beams[i].baseY));
                 for (int i = 0; i < cave.monsters.Length; i++) BuildMonster(root, cave.monsters[i].name, PointIn(cave, cave.monsters[i].x, cave.monsters[i].baseY), AreaOf(cave), hero, time, library, i);
             }
@@ -60,7 +61,10 @@ namespace EnchantedVale.EditorTools
             ConnectCave(null, "Ruin Stairs", top + Vector3.up * (13f / Ppu), new Vector2(46f, 40f), 44f, "Descer", top + Vector3.down * 0.7f, deep, "Subir", fader);
 
             SetReferences(hero.GetComponent<HeroCombat>(), ("time", time), ("fader", fader), ("wakePlace", GameObject.Find("House Inside Arrival").transform));
-            var lamp = Glow(hero.transform, "Cave Lamp", hero.transform.position + Vector3.up * 0.8f, new Color(1f, 0.82f, 0.6f), 0.5f, 5f);
+            var lamp = Glow(hero.transform, "Cave Lamp", hero.transform.position + Vector3.up * 0.8f, new Color(1f, 0.8f, 0.56f), 0.8f, 5.5f);
+            lamp.shadowIntensity = 0.72f;
+            lamp.shadowsEnabled = true;
+            SetNumbers(lamp.gameObject.AddComponent<FireFlicker>(), ("amount", 0.05f));
             lamp.enabled = false;
         }
 
@@ -106,7 +110,7 @@ namespace EnchantedVale.EditorTools
                 layer.transform.position = ground;
             }
             Animate(motes.gameObject, dust, 4f);
-            Glow(root, "Beam Light", ground, new Color(1f, 0.8f, 0.5f), 0.85f, 5f);
+            Glow(root, "Beam Light", ground, new Color(1f, 0.82f, 0.54f), 1.15f, 6f);
         }
 
         static void BuildCaveObject(Transform root, string name, Vector3 position, PlayerController hero, GameTime time)
@@ -119,12 +123,13 @@ namespace EnchantedVale.EditorTools
             if (candles)
             {
                 Animate(sprite.gameObject, Enumerable.Range(0, 4).Select(i => ArtImporter.ImportSingle($"{CaveArt}/velas_{i}.png", 0.5f, sortLine)).ToArray(), 7f, 0f);
-                Glow(sprite.transform, "Candle Light", position + Vector3.up * 0.5f, new Color(1f, 0.62f, 0.26f), 0.8f, 3.4f).gameObject.AddComponent<FireFlicker>();
+                Glow(sprite.transform, "Candle Light", position + Vector3.up * 0.5f, new Color(1f, 0.62f, 0.26f), 1.15f, 4.4f).gameObject.AddComponent<FireFlicker>();
                 return;
             }
             if (name == "escada") return;
             float half = sprite.sprite.rect.width / 2f - 5f;
             AddBox(sprite.gameObject, new Rect(-half, 0f, half * 2f, 10f), sortLine);
+            if (name.StartsWith("estatua") || name is "coluna1" or "coluna2" or "coluna3") AddCaster(sprite);
             if (name.StartsWith("minerio")) BuildNode(sprite.gameObject, name, hero, time);
             if (name == "bau") BuildChest(root, sprite, position);
         }

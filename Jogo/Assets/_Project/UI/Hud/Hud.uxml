@@ -105,6 +105,11 @@
             <ui:Label name="item-name" picking-mode="Ignore" />
             <ui:VisualElement name="hotbar" picking-mode="Ignore" />
         </ui:VisualElement>
+        <ui:VisualElement name="scene-top" class="scene-bar" picking-mode="Ignore" />
+        <ui:VisualElement name="scene-bottom" class="scene-bar" picking-mode="Ignore" />
+        <ui:VisualElement name="place-title" picking-mode="Ignore">
+            <ui:Label name="place-name" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="fader" picking-mode="Ignore">
             <ui:Label name="fader-message" picking-mode="Ignore" />
         </ui:VisualElement>

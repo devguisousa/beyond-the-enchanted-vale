@@ -69,6 +69,14 @@ Bed, pausa, região nova ou amanhecer -> SaveManager.Capture -> SaveData -> Save
 - `UI/Common/Common.uss` tem o que todas as telas dividem: letra, moldura de madeira, botões e placas. Tela nova começa por ele.
 - `HeroActions` toca plantar e regar. O efeito acontece no meio do gesto, ou na hora se a animação estiver desligada.
 
+## Vida do cenário
+- `ValleyRoadBuilder.Life.cs` monta tudo o que se mexe sozinho ou reage. Os desenhos saem de `vida_vale.py` e `vida_gruta.py`, e os lugares das grutas, da lista `vida` em `caverna.py`.
+- `Skittish` foge e volta (pássaros e morcegos), `Undergrowth` mexe as plantas por onde o herói passa, `NearGlow` acende de perto, `AmbientLife` mantém poucos bichos em volta da câmera.
+- `SunShadows` move toda sombra chamada "Shadow" do lado de fora. Objeto novo com sombra entra sozinho.
+- Só a luz do herói projeta sombra nas grutas, e só estátuas e colunas a barram (`AddCaster`): mais que isso pesa.
+- `Smalltalk` junta vizinhos parados a até 2,6 tiles. Para dois moradores conversarem, basta a rotina levá-los para perto.
+- `Cinema` toca a abertura e as chegadas. Região nova: incluir em `BuildCinema`. Os testes desligam as cenas com `GameSettings.Scenes`.
+
 ## Protagonista e textos
 - `HeroAppearance` reúne quadros, ações e retrato de cada versão. Todas seguem a mesma ordem de quadros, então o resto do jogo não muda.
 - Nova aparência: criar o arquivo e incluir no `GameCatalog`. O menu mostra sozinho.

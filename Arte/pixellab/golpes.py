@@ -37,18 +37,30 @@ def vista(ang):
 
 
 _memo = {}
+dormindo = False                                                       # olhos fechados, na derrota
+
+
+def fechar_olhos(corpo, nome):
+    """Troca o olho aberto por um cílio baixo. O desenho original diz onde ele fica."""
+    import rosto
+    d = m.DIRECOES.index(nome); guia = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); guia.alpha_composite(acoes.rot_heroi(nome), (14, 14)); olhos = rosto.achar_olhos(guia, d)
+    for dy in (0, 1, -1, 2):                                           # a cabeça da protagonista fica em outra altura
+        o = rosto.pintar_olhos(corpo.copy(), olhos, guia, rosto.PUPILA, dy, True)
+        if o.tobytes() != corpo.tobytes():
+            return o
+    raise ValueError("não achei os olhos em " + nome)
 
 
 def base_de(nome):
-    chave = (nome, id(acoes.rot))
+    chave = (nome, id(acoes.rot), dormindo)
     if chave not in _memo:
-        _memo[chave] = co.corpo_sem_mao(nome)
+        corpo = co.corpo_sem_mao(nome); _memo[chave] = fechar_olhos(corpo, nome) if dormindo else corpo
     return _memo[chave]
 
 
 def partes_de(nome):
     """Tronco e pernas do corpo, separados."""
-    chave = ("partes", nome, id(acoes.rot))
+    chave = ("partes", nome, id(acoes.rot), dormindo)
     if chave not in _memo:
         _memo[chave] = pernas.separar(base_de(nome))
     return _memo[chave]
@@ -289,7 +301,16 @@ def comer(i):
 
 
 def derrota(i):
-    """Leva o golpe, cambaleia, cai de joelhos e tomba. 12 quadros."""
+    """Leva o golpe, cambaleia, cai de joelhos, fecha os olhos e tomba. 12 quadros."""
+    global dormindo
+    dormindo = i >= 5
+    try:
+        return _derrota(i)
+    finally:
+        dormindo = False
+
+
+def _derrota(i):
     t = tela()
     if i < 7:
         incl, ag, dx, qx = ((-6, 0, -2, 0), (-9, 2, -4, 0), (5, 3, -1, 1), (3, 8, 0, 1), (4, 12, 1, 2), (8, 13, 2, 2), (21, 17, 6, 3))[i]; p = Pose(0, dx, 0, incl, ag, 0, 0, qx, joelhos=i > 3); m1, m2 = p.mao((-140, -150, 60, 80, 85, 70, 40)[i], (11, 12, 10, 10, 11, 12, 12)[i]), p.mao((-60, -40, 110, 95, 90, 80, 55)[i], (10, 12, 9, 10, 11, 12, 13)[i], True); t = montar(p, (), (), ((p.outro, m2), (p.ombro, m1)))

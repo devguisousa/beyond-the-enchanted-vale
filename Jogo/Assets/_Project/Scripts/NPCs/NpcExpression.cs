@@ -41,6 +41,7 @@ namespace EnchantedVale.NPCs
         bool wasNear, gesturing;
         RelationLevel level;
 
+        public NpcController Npc => npc;
         public bool IsReacting => reactionStart >= 0f;
         public bool IsShowingBubble => bubble.enabled;
         public Sprite Emotion => bubble.sprite;
@@ -126,6 +127,13 @@ namespace EnchantedVale.NPCs
                 nextThought = Time.time + Random.Range(9f, 22f);
                 Say(thoughts[Random.Range(0, thoughts.Length)]);
             }
+        }
+
+        /// <summary>A vez dele em uma prosa entre vizinhos.</summary>
+        public void Chat()
+        {
+            int pick = Random.Range(0, thoughts.Length + 2);
+            Say(pick < thoughts.Length ? thoughts[pick] : greetings[(int)RelationLevel.Acquaintance + pick - thoughts.Length]);
         }
 
         void Say(Sprite emotion)

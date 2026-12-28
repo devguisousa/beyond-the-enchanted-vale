@@ -150,7 +150,7 @@ def principal(origem):
     for n, (f, volume) in GERADOS.items():
         gravar(n, f(), volume)
     import sombrio; sombrio.exportar(origem)                           # usa este módulo: importa só na hora
-    import armas, feiticos, monstros; feiticos.exportar(); monstros.exportar(); armas.exportar()
+    import armas, feiticos, monstros, vida; feiticos.exportar(); monstros.exportar(); armas.exportar(); vida.exportar()
     volumes = {}
     for n, (a, alvo) in MUSICAS.items():
         para_ogg(f"{origem}/{a}", f"{DESTINO}/Music/{n}.ogg"); s = ler(f"{origem}/{a}"); rms = math.sqrt(sum(v * v for v in s[::7]) / (len(s) / 7)); volumes[n] = round(min(1, alvo * .22 / max(rms, .01)), 3)

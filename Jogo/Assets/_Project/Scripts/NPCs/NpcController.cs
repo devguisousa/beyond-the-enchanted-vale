@@ -44,8 +44,13 @@ namespace EnchantedVale.NPCs
         public DialogueTrigger Talker => talker;
         public bool IsTravelling => path.Count > 0;
         public bool IsTalking => talker.IsOpen;
+        /// <summary>Com quem está de prosa: fica parado, de frente para ele.</summary>
+        public NpcController Partner { get; set; }
+        /// <summary>Na rua ou em uma sala, sem o herói por perto e sem ir a lugar nenhum.</summary>
+        public bool IsFreeToTalk => day != null && !IsInside && !IsTravelling && !approaching && !returning && !NoticesPlayer;
+        public bool IsPaused => IsFreeToTalk && route.WaitingAt >= 0;
         /// <summary>Parado no lugar de trabalho, sem ninguém por perto.</summary>
-        public bool IsWorking => day != null && !IsInside && !IsTravelling && routine[block].works && route.WaitingAt == 0 && !NoticesPlayer && !returning;
+        public bool IsWorking => day != null && !IsInside && !IsTravelling && routine[block].works && Partner == null && route.WaitingAt == 0 && !NoticesPlayer && !returning;
 
         void Awake()
         {
@@ -69,13 +74,13 @@ namespace EnchantedVale.NPCs
         void Update()
         {
             if (day != null) FollowRoutine();
-            if (!IsInside) view.Tick(body.linearVelocity, NoticesPlayer && !approaching ? ToPlayer : body.linearVelocity, Time.deltaTime);
+            if (!IsInside) view.Tick(body.linearVelocity, NoticesPlayer && !approaching ? ToPlayer : Partner != null ? Partner.transform.position - transform.position : body.linearVelocity, Time.deltaTime);
         }
 
         void FixedUpdate()
         {
             Vector2 wanted;
-            if (IsInside || talker.IsOpen) wanted = Vector2.zero;
+            if (IsInside || talker.IsOpen || Partner != null) wanted = Vector2.zero;
             else if (approaching) wanted = StepTo(meetingPoint, ref approaching);
             else if (NoticesPlayer) wanted = Vector2.zero;
             else if (returning) wanted = StepTo(post, ref returning);

@@ -200,7 +200,7 @@ namespace EnchantedVale.UI
         {
             bannerFrom = Time.time + BannerDelay;
             bannerTitle.text = $"Nível {player.Growth.Level}";
-            bannerGains.text = $"+{HeroGrowth.HealthPerLevel * levels:0} de vida    +{HeroGrowth.EnergyPerLevel * levels:0} de energia    {(levels == 1 ? "1 talento" : levels + " talentos")}";
+            bannerGains.text = $"+{HeroGrowth.HealthPerLevel * levels:0} vida   +{HeroGrowth.EnergyPerLevel * levels:0} energia   +{levels} {(levels == 1 ? "talento" : "talentos")}";
         }
 
         void ShowNotice(ItemData item, int count, int coins)

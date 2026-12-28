@@ -15,9 +15,13 @@ namespace EnchantedVale.World
         [Tooltip("Metade da área visível, em unidades.")]
         [SerializeField] Vector2 halfView = new(10f, 5.625f);
 
+        /// <summary>Nas cenas, olha para este ponto em vez do herói.</summary>
+        public Vector2? Focus { get; set; }
+
         void LateUpdate()
         {
-            Vector2 center = CenterFor((Vector2)target.position + offset, AreaOf(target.position), halfView);
+            Vector2 subject = Focus ?? target.position;
+            Vector2 center = CenterFor(subject + offset, AreaOf(subject), halfView);
             center += CameraShake.Offset();
             transform.position = new Vector3(center.x, center.y, transform.position.z);
         }

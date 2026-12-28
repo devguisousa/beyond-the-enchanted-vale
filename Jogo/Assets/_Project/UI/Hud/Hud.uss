@@ -299,3 +299,13 @@ Label { margin: 0; padding: 0; }
 #level-banner.showing { opacity: 1; translate: 0 0; }
 #level-title { font-size: 26px; margin-top: -3px; color: rgb(150, 72, 46); }
 #level-gains { font-size: 13px; margin-top: -2px; color: rgb(104, 76, 62); }
+
+/* cenas: duas faixas escuras fecham em cima e embaixo, e a interface some */
+.scene-bar { position: absolute; left: 0; right: 0; height: 38px; background-color: rgb(10, 12, 24); transition-property: translate; transition-duration: 0.5s; transition-timing-function: ease-in-out; }
+#scene-top { top: 0; translate: 0 -39px; }
+#scene-bottom { bottom: 0; translate: 0 39px; }
+.in-scene .scene-bar { translate: 0 0; }
+.in-scene #clock, .in-scene #purse, .in-scene #bottom, .in-scene #saved-note, .in-scene #notice { opacity: 0; }
+#place-title { position: absolute; left: 0; right: 0; top: 58px; align-items: center; opacity: 0; transition-property: opacity; transition-duration: 0.6s; }
+#place-title.showing { opacity: 1; }
+#place-name { font-size: 34px; color: rgb(255, 240, 204); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(40, 24, 34); }

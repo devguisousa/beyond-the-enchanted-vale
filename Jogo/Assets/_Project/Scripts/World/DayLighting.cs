@@ -15,7 +15,7 @@ namespace EnchantedVale.World
         [Header("Gruta")]
         [SerializeField] Transform viewer;
         [SerializeField] Rect[] caves;
-        [SerializeField] Color caveTint = new(0.33f, 0.34f, 0.48f);
+        [SerializeField] Color caveTint = new(0.27f, 0.28f, 0.43f);
         [Tooltip("Luz fraca que acompanha o herói debaixo da terra.")]
         [SerializeField] Light2D lamp;
 
@@ -46,6 +46,7 @@ namespace EnchantedVale.World
             }
             if (inside)
             {
+                lamp.shadowsEnabled = Settings.GameSettings.SunShadows;
                 ambient.color = caveTint.linear;
                 return;
             }

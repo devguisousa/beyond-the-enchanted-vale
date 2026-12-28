@@ -139,21 +139,26 @@ namespace EnchantedVale.Settings
         /// <summary>Marcas no chão depois do golpe.</summary>
         public static bool GroundMarks { get => IsOn("groundMarks"); set => Turn("groundMarks", value); }
 
+        /// <summary>Sombra que segue o sol, sombra de nuvem e a das colunas nas grutas.</summary>
+        public static bool SunShadows { get => IsOn("sunShadows"); set => Turn("sunShadows", value); }
+        /// <summary>Borboletas, folhas e vaga-lumes no ar.</summary>
+        public static bool AmbientLife { get => IsOn("ambientLife"); set => Turn("ambientLife", value); }
+
         /// <summary>O nível que corresponde às opções de agora. Personalizado: nenhum deles.</summary>
         public static GraphicsLevel Graphics
         {
-            get => (EffectLights, SpellTrails, GroundMarks) switch
+            get => (EffectLights, SpellTrails, GroundMarks, SunShadows, AmbientLife) switch
             {
-                (false, false, false) => GraphicsLevel.Low,
-                (true, false, true) => GraphicsLevel.Medium,
-                (true, true, true) => GraphicsLevel.High,
+                (false, false, false, false, false) => GraphicsLevel.Low,
+                (true, false, true, false, true) => GraphicsLevel.Medium,
+                (true, true, true, true, true) => GraphicsLevel.High,
                 _ => GraphicsLevel.Custom,
             };
             set
             {
                 if (value == GraphicsLevel.Custom) return;
-                EffectLights = GroundMarks = value != GraphicsLevel.Low;
-                SpellTrails = value == GraphicsLevel.High;
+                EffectLights = GroundMarks = AmbientLife = value != GraphicsLevel.Low;
+                SpellTrails = SunShadows = value == GraphicsLevel.High;
             }
         }
 
@@ -167,6 +172,8 @@ namespace EnchantedVale.Settings
 
         // ---------------------------------------------------------------- jogabilidade
         public static bool CameraShake { get => IsOn("cameraShake"); set => Turn("cameraShake", value); }
+        /// <summary>A abertura e a primeira chegada a cada região.</summary>
+        public static bool Scenes { get => IsOn("scenes"); set => Turn("scenes", value); }
         /// <summary>Animações de plantar e regar. Desligadas, a ação é imediata.</summary>
         public static bool ActionAnimations { get => IsOn("animateActions"); set => Turn("animateActions", value); }
     }

@@ -1,0 +1,291 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using EnchantedVale.NPCs;
+using EnchantedVale.Player;
+using EnchantedVale.Sound;
+using EnchantedVale.UI;
+using EnchantedVale.World;
+using UnityEditor;
+using UnityEngine;
+using UnityEngine.Rendering.Universal;
+
+namespace EnchantedVale.EditorTools
+{
+    /// <summary>O que se mexe sozinho ou reage a quem passa. Desenhos em Arte/pixellab/vida_vale.py e vida_gruta.py.</summary>
+    public static partial class ValleyRoadBuilder
+    {
+        const string LifeArt = Root + "/Art/Environments/Life";
+        static readonly string[] Birds = { "pardal", "azulao", "coleiro" };
+        static readonly HashSet<string> SoftPlants = new() { "capim1", "capim2", "capim3", "samambaia", "taboa", "flores1", "flores2", "flores3", "flores4" };
+        static readonly HashSet<string> TallTrees = new() { "arvore1", "arvore2", "arvore3", "arvore4", "arvore8" };
+
+        static Sprite[] LifeFrames(string art, float pivotX = 0.5f, float? pivotY = null) =>
+            Directory.GetFiles(LifeArt, art + "_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal).Select(f => ArtImporter.ImportSingle(f, pivotX, pivotY)).ToArray();
+
+        static SpriteRenderer LifeSprite(Transform parent, string name, Sprite sprite, int order, Vector3 position, bool shines = false)
+        {
+            var part = NewSprite(name, sprite, order);
+            part.transform.SetParent(parent, false);
+            part.transform.position = position;
+            if (shines) part.sharedMaterial = unlit;
+            return part;
+        }
+
+        static void SetNumbers(Component target, params (string field, float value)[] values)
+        {
+            var data = new SerializedObject(target);
+            foreach (var (field, value) in values) data.FindProperty(field).floatValue = value;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // ---------------------------------------------------------------- lado de fora
+        static Rect[] Outdoors()
+        {
+            var village = LoadLayout(VillageLayoutPath);
+            return new[] { new Rect(0f, 0f, layout.width / Ppu, layout.height / Ppu), new Rect(VillageOrigin, new Vector2(village.width, village.height) / Ppu) };
+        }
+
+        /// <summary>Depois de tudo montado: procura na cena as plantas, as sombras e os lampiões.</summary>
+        static void BuildLife(PlayerController hero, GameTime time)
+        {
+            var root = new GameObject("Life").transform;
+            var outdoors = Outdoors();
+            bool IsOutside(Component c) => outdoors.Any(o => o.Contains((Vector2)c.transform.position));
+
+            var undergrowth = root.gameObject.AddComponent<Undergrowth>();
+            SetReferences(undergrowth, ("hero", hero));
+            SetList(undergrowth, "plants", UnityEngine.Object.FindObjectsByType<SpriteLoop>(FindObjectsSortMode.None).Where(l => SoftPlants.Contains(l.name)));
+
+            var sun = root.gameObject.AddComponent<SunShadows>();
+            SetReferences(sun, ("time", time));
+            SetList(sun, "shadows", UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).Where(s => s.name == "Shadow" && IsOutside(s)));
+
+            var clouds = root.gameObject.AddComponent<CloudShadows>();
+            SetReferences(clouds, ("time", time));
+            SetList(clouds, "clouds", LifeFrames("nuvem").Select(s => LifeSprite(root, "Cloud Shadow", s, 40, Vector3.zero, true)));
+            SetRects(clouds, outdoors);
+            BuildAir(root, time, outdoors);
+
+            foreach (var lamp in UnityEngine.Object.FindObjectsByType<Light2D>(FindObjectsSortMode.None).Where(l => l.name == "Lamp" && l.transform.parent.name == "lampiao")) AddMoth(lamp.transform);
+
+            var people = root.gameObject.AddComponent<Smalltalk>();
+            SetList(people, "people", UnityEngine.Object.FindObjectsByType<NpcExpression>(FindObjectsSortMode.None).Where(e => e.name is not ("Lina" or "Morgana" or "Jonas")).OrderBy(e => e.name, StringComparer.Ordinal));
+
+            BuildGrounds(root, hero, time, LoadLayout(LayoutPath), Vector2.zero, 5);
+            BuildGrounds(root, hero, time, LoadLayout(VillageLayoutPath), VillageOrigin, 9);
+            BuildCinema(hero);
+        }
+
+        static void SetList(Component target, string field, IEnumerable<UnityEngine.Object> values)
+        {
+            var data = new SerializedObject(target);
+            SetArray(data.FindProperty(field), values.ToArray());
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void SetRects(Component target, Rect[] areas)
+        {
+            var data = new SerializedObject(target);
+            var list = data.FindProperty("outdoors");
+            list.arraySize = areas.Length;
+            for (int i = 0; i < areas.Length; i++) list.GetArrayElementAtIndex(i).rectValue = areas[i];
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Borboletas e folhas de dia, vaga-lumes à noite.</summary>
+        static void BuildAir(Transform root, GameTime time, Rect[] outdoors)
+        {
+            var air = root.gameObject.AddComponent<AmbientLife>();
+            SetReferences(air, ("time", time), ("lit", lit), ("unlit", unlit));
+            SetRects(air, outdoors);
+            var fireflies = Directory.GetFiles(TitleArt, "vagalume_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal).Select(f => ArtImporter.ImportSingle(f)).ToArray();
+            var kinds = new (string name, Sprite[] frames, int variants, int count, float fps, float speed, float wander, Vector2 drift, float darkness, bool blinks)[]
+            {
+                ("Butterfly", LifeFrames("borboleta"), 3, 5, 11f, 1.1f, 1.8f, Vector2.zero, 0f, false),
+                ("Leaf", LifeFrames("folha"), 3, 7, 7f, 0.35f, 1f, new Vector2(0.75f, -0.42f), 0.1f, false),
+                ("Firefly", fireflies, 1, 14, 5f, 0.6f, 1.6f, Vector2.zero, 1f, true),
+            };
+            var data = new SerializedObject(air);
+            var list = data.FindProperty("kinds");
+            list.arraySize = kinds.Length;
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                var item = list.GetArrayElementAtIndex(i);
+                item.FindPropertyRelative("name").stringValue = kinds[i].name;
+                SetArray(item.FindPropertyRelative("frames"), kinds[i].frames.ToArray<UnityEngine.Object>());
+                item.FindPropertyRelative("variants").intValue = kinds[i].variants;
+                item.FindPropertyRelative("count").intValue = kinds[i].count;
+                item.FindPropertyRelative("fps").floatValue = kinds[i].fps;
+                item.FindPropertyRelative("speed").floatValue = kinds[i].speed;
+                item.FindPropertyRelative("wander").floatValue = kinds[i].wander;
+                item.FindPropertyRelative("drift").vector2Value = kinds[i].drift;
+                item.FindPropertyRelative("darkness").floatValue = kinds[i].darkness;
+                item.FindPropertyRelative("blinks").boolValue = kinds[i].blinks;
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void AddMoth(Transform lamp)
+        {
+            var frames = Directory.GetFiles(TitleArt, "mariposa_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal).Select(f => ArtImporter.ImportSingle(f)).ToArray();
+            var moth = LifeSprite(lamp, "Moth", frames[0], 6, lamp.position + Vector3.up * 0.2f, true);
+            Animate(moth.gameObject, frames, 12f);
+            moth.gameObject.AddComponent<Orbit>();
+            SetReferences(moth.gameObject.AddComponent<NightGlow>(), ("sprite", moth));
+        }
+
+        /// <summary>Passarinhos em clareiras e raios de sol ao pé das árvores altas. O sorteio é sempre o mesmo.</summary>
+        static void BuildGrounds(Transform root, PlayerController hero, GameTime time, Layout map, Vector2 corner, int seed)
+        {
+            var random = new System.Random(seed);
+            Vector2 World(float px, float py) => corner + new Vector2(px, map.height - py) / Ppu;
+            var things = map.objects.Where(o => !SoftPlants.Contains(o.name)).ToArray();
+            bool IsClear(float px, float py) => things.All(o => Mathf.Abs(o.x - px) > 40f || Mathf.Abs(o.baseY - 20f - py) > 44f);
+            bool IsGrass(float px, float py)
+            {
+                int tile = map.tiles[(int)(py / map.tile) * map.columns + (int)(px / map.tile)];
+                return tile == map.fullGrass || tile is 16 or 17;
+            }
+            bool IsDry(float px, float py) => map.waterSolids == null || map.waterSolids.All(w => px < w.x - 30f || px > w.x + w.width + 30f || py < w.y - 30f || py > w.y + w.height + 30f);
+
+            var flocks = new List<Vector2>();
+            for (int i = 0; i < 4000 && flocks.Count < map.width / 150; i++)
+            {
+                float px = random.Next(200, map.width - 200), py = random.Next(180, map.height - 160);
+                if (!IsClear(px, py) || !IsGrass(px, py) || !IsDry(px, py) || flocks.Any(f => Vector2.Distance(f, new Vector2(px, py)) < 260f)) continue;
+                flocks.Add(new Vector2(px, py));
+                int size = 1 + random.Next(3), kind = random.Next(Birds.Length);
+                for (int k = 0; k < size; k++) AddFlier(root, Birds[kind], World(px + random.Next(-22, 23), py + random.Next(-14, 15)), time, 0, 2.1f, 3.4f, true, k % 2 == 1);
+            }
+
+            var rays = LifeFrames("raio", 0.3f, 10f);
+            var lit_ = new List<Vector2>();
+            foreach (var tree in map.objects.Where(o => TallTrees.Contains(o.name)).OrderBy(_ => random.Next()))
+            {
+                var place = new Vector2(tree.x + 34f, tree.baseY + 26f);
+                if (place.y > map.height - 60f || lit_.Any(p => Vector2.Distance(p, place) < 290f)) continue;
+                bool morning = lit_.Count % 2 == 0;
+                lit_.Add(place);
+                var ray = LifeSprite(root, "Sun Beam", rays[lit_.Count % rays.Length], 32, World(place.x, place.y), true);
+                ray.flipX = !morning;
+                var beam = ray.gameObject.AddComponent<SunBeam>();
+                SetReferences(beam, ("time", time));
+                SetNumbers(beam, ("hour", morning ? 8f : 16.9f), ("spread", 2.4f));
+                if (lit_.Count >= 16) break;
+            }
+        }
+
+        static void AddFlier(Transform parent, string art, Vector2 place, GameTime time, int order, float fear, float alert, bool byDay, bool mirrored)
+        {
+            bool bird = byDay;
+            var rest = bird ? LifeFrames("ave_" + art, 0.5f, 1f) : LifeFrames("morcego").Take(2).ToArray();
+            var fly = bird ? LifeFrames("ave_" + art + "_voo") : LifeFrames("morcego").Skip(2).ToArray();
+            var body = LifeSprite(parent, bird ? "Bird" : "Bat", rest[0], order, place);
+            body.flipX = mirrored;
+            var flier = body.gameObject.AddComponent<Skittish>();
+            SetReferences(flier, ("time", time));
+            SetList(flier, "rest", rest);
+            SetList(flier, "fly", fly);
+            SetNumbers(flier, ("fear", fear), ("alert", alert), ("speed", bird ? 5.2f : 4.4f));
+            var data = new SerializedObject(flier);
+            data.FindProperty("onlyByDay").boolValue = byDay;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // ---------------------------------------------------------------- grutas
+        static readonly Color MushroomLight = new(0.3f, 0.95f, 0.85f);
+
+        static void BuildCaveLife(Transform root, CaveLayout cave, GameTime time)
+        {
+            foreach (var spot in cave.life)
+            {
+                var place = PointIn(cave, spot.x, spot.baseY);
+                if (spot.name.StartsWith("cogluz")) AddGlowingMushrooms(root, spot.name, place);
+                else if (spot.name == "morcego") AddFlier(root, "morcego", place, time, 6, 2.3f, 3.8f, false, false);
+                else if (spot.name == "goteira") Animate(LifeSprite(root, "Drip", LifeFrames("goteira", 0.5f, 10f)[0], 0, place).gameObject, LifeFrames("goteira", 0.5f, 10f).Concat(Enumerable.Repeat(ArtImporter.ImportSingle(LifeArt + "/goteira_15.png", 0.5f, 10f), 22)).ToArray(), 14f);
+                else if (spot.name == "reflexo")
+                {
+                    var frames = LifeFrames("reflexo");
+                    Animate(LifeSprite(root, "Pool Shimmer", frames[0], -99, place, true).gameObject, frames, 7f);
+                    Glow(root, "Pool Light", place, new Color(0.35f, 0.72f, 0.85f), 0.7f, 3.6f).gameObject.AddComponent<FireFlicker>();
+                }
+                else if (spot.name == "cintila") Animate(LifeSprite(root, "Glint", LifeFrames("cintila")[0], 3, place, true).gameObject, LifeFrames("cintila"), 11f);
+            }
+            var mask = new GameObject("Mist Mask").AddComponent<SpriteMask>();
+            mask.transform.SetParent(root, false);
+            mask.transform.position = PointIn(cave, cave.width / 2f, cave.height / 2f);
+            mask.sprite = ArtImporter.ImportSingle($"{CaveArt}/{cave.name}_mascara.png");
+            var mists = LifeFrames("nevoa");
+            for (int i = 0; i < 4; i++)
+            {
+                var mist = LifeSprite(root, "Mist", mists[i % mists.Length], 14, PointIn(cave, cave.width / 2f - 160f, cave.height * (0.26f + 0.2f * i)));
+                mist.drawMode = SpriteDrawMode.Tiled;
+                mist.size = new Vector2(cave.width / Ppu + 20f, 3f);
+                mist.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
+                SetNumbers(mist.gameObject.AddComponent<Drift>(), ("speed", (i % 2 == 0 ? 0.22f : 0.34f)), ("span", 10f));
+            }
+        }
+
+        static void AddGlowingMushrooms(Transform root, string art, Vector3 place)
+        {
+            var frames = LifeFrames(art, 0.5f, 5f);
+            var plant = LifeSprite(root, "Glowing Mushrooms", frames[0], 0, place, true);
+            var sparks = LifeFrames("esporos_luz", 0.5f, 6f);
+            var dust = LifeSprite(plant.transform, "Spores", sparks[0], 7, place + Vector3.up * 0.2f, true);
+            Animate(dust.gameObject, sparks, 9f);
+            dust.enabled = false;
+            var glow = Glow(plant.transform, "Mushroom Light", place + Vector3.up * 0.4f, MushroomLight, 1f, 3.4f);
+            var near = plant.gameObject.AddComponent<NearGlow>();
+            SetReferences(near, ("glow", glow), ("sparks", dust));
+            SetList(near, "frames", frames);
+        }
+
+        /// <summary>Quem está de pé junto à parede barra a luz que o herói carrega: a sombra corre pela pedra quando ele anda.</summary>
+        static void AddCaster(SpriteRenderer thing)
+        {
+            var size = thing.sprite.rect.size / Ppu;
+            float half = size.x * 0.32f, top = size.y * 0.86f;
+            var caster = new GameObject("Shadow Caster");
+            caster.transform.SetParent(thing.transform, false);
+            var shape = new SerializedObject(caster.AddComponent<ShadowCaster2D>());
+            var path = shape.FindProperty("m_ShapePath");
+            var points = new[] { new Vector3(-half, 0f), new Vector3(half, 0f), new Vector3(half * 0.8f, top), new Vector3(-half * 0.8f, top) };
+            path.arraySize = points.Length;
+            for (int i = 0; i < points.Length; i++) path.GetArrayElementAtIndex(i).vector3Value = points[i];
+            shape.FindProperty("m_ShapePathHash").intValue = thing.name.GetHashCode() | 1;
+            shape.FindProperty("m_SelfShadows").boolValue = false;
+            shape.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        // ---------------------------------------------------------------- cenas de chegada
+        static void BuildCinema(PlayerController hero)
+        {
+            var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
+            var cinema = hud.gameObject.AddComponent<Cinema>();
+            SetReferences(cinema, ("player", hero), ("places", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()));
+            var caves = LoadCaves();
+            var village = LoadLayout(VillageLayoutPath);
+            Vector2 InVillage(float column, float row) => VillageOrigin + new Vector2(column * village.tile, village.height - row * village.tile) / Ppu;
+            var gate = layout.objects.First(o => o.name == "portao");
+            var data = new SerializedObject(cinema);
+            Scene(data.FindProperty("opening"), "vale", 7.5f, ToWorld(gate.x, gate.baseY + 40f), ToWorld((gate.x + 396f) / 2f + 120f, 560f));
+            var arrivals = data.FindProperty("arrivals");
+            arrivals.arraySize = 3;
+            Scene(arrivals.GetArrayElementAtIndex(0), "vila", 6f, InVillage(42f, 38.5f));
+            Scene(arrivals.GetArrayElementAtIndex(1), "gruta", 5.5f, PointIn(caves[0], 548f, 480f));
+            Scene(arrivals.GetArrayElementAtIndex(2), "ruina", 5.5f, PointIn(caves[1], 640f, 480f));
+            data.ApplyModifiedPropertiesWithoutUndo();
+
+            static void Scene(SerializedProperty target, string region, float seconds, params Vector2[] path)
+            {
+                target.FindPropertyRelative("region").stringValue = region;
+                target.FindPropertyRelative("seconds").floatValue = seconds;
+                var points = target.FindPropertyRelative("path");
+                points.arraySize = path.Length;
+                for (int i = 0; i < path.Length; i++) points.GetArrayElementAtIndex(i).vector2Value = path[i];
+            }
+        }
+    }
+}

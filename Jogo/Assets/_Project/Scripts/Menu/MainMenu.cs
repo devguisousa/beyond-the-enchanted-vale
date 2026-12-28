@@ -126,6 +126,7 @@ namespace EnchantedVale.Menu
         {
             if (leaving) return;
             GameSession.StartNew(heroName.value, chosen.Id, chosenSpace);
+            GameSession.IsBrandNew = true;
             StartCoroutine(Leave());
         }
 
