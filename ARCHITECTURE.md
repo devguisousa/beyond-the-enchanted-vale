@@ -89,7 +89,7 @@ RegionGate -> RegionLoader (carrega Region_id, teleporta, descarrega a anterior)
 - Construções próprias das regiões: `Arte/pixellab/ruinas.py`. `FICHAS` diz quadros, colisões, luz e altura que cobre o herói; `MUDA`, `APAGA` e `SOM` ligam a peça a `ChangesUnseen`, `BlowsOut` e `NearSound`. Peça nova: desenhar, pôr na ficha e usar em `objetos` de uma região. O quinto valor do objeto é a chave do texto em `Falas.txt`.
 - `Lurker` é o vulto da beira da tela: um por região, à noite; na Mata Calada, a qualquer hora.
 - Uma cena de região não guarda referência à principal. Componente que precisa do herói ou do relógio usa `WorldAnchor` quando o campo vem vazio.
-- Veio quebrado em região descarregada fica em `ResourceNode.Remembered`, que vai para o jogo salvo.
+- `Comeback` guarda o que foi quebrado ou vencido e quando, pelo relógio do jogo. Vale com a região descarregada, vai para o jogo salvo e é zerado em um jogo novo. Os tempos estão no topo dele.
 
 ## Cenas da história
 - `UI/Hud/Cenas.txt` tem falas, movimento, câmera e escolhas; o formato está explicado no topo. `SceneScript` lê e acusa erro com o número da linha, já na montagem. `SceneDirector` toca.

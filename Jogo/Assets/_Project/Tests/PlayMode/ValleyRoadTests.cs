@@ -901,7 +901,7 @@ namespace EnchantedVale.Tests
             yield return Cross("vale", "bosque");
             var node = ResourceNode.Standing.First(n => n.transform.position.x > 500f);
             string id = node.Id;
-            for (int i = 0; i < 12 && node.BrokenDay == 0; i++) node.Strike(2);
+            for (int i = 0; i < 12 && !node.IsBroken; i++) node.Strike(2);
             Vector2 place = player.transform.position;
             var saved = UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture();
             Assert.AreEqual("bosque", saved.place);
@@ -2233,21 +2233,49 @@ namespace EnchantedVale.Tests
             slime.TakeHit(999f, Vector2.zero);
             Assert.IsTrue(slime.IsDead);
             var home = (Vector2)slime.transform.position;
-            float speed = Time.timeScale;
-            Time.timeScale = 20f;
-            yield return new WaitForSeconds(Enemy.ReturnSeconds + 5f);
-            Time.timeScale = speed;
-            // na tela, ela não aparece do nada; fora dela, sim
+            player.GetComponent<HeroCombat>().Shelter(9999f);
+            var rock = ResourceNode.Standing.First(n => n.name == "minerio_cobre");
+            for (int i = 0; i < 12 && !rock.IsBroken; i++) rock.Strike(2);
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+
+            // sair e voltar logo em seguida não traz ninguém
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position);
+            yield return new WaitForSeconds(1.2f);
+            Assert.IsTrue(slime.IsDead, "saiu e voltou: ainda vencida");
+            time.Clock.ElapsedMinutes += (Comeback.CreatureHours - 1) * 60;
+            yield return null; yield return null;
+            Assert.IsTrue(slime.IsDead, "ainda não deu o tempo");
+            // o jogo salvo lembra
+            var saved = UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture();
+            Assert.IsTrue(saved.nodes.Any(n => n.id == slime.Id) && saved.nodes.Any(n => n.id == rock.Id));
+
             player.Teleport(home + Vector2.down * 1.5f);
+            yield return new WaitForSeconds(0.3f);
+            time.Clock.ElapsedMinutes += 61;
+            // na tela, ela não aparece do nada; fora dela, sim
             yield return null;
             yield return null;
             yield return null;
-            if (!slime.IsDead) Assert.Pass("voltou enquanto o herói estava longe");
-            player.Teleport(home + Vector2.left * 40f);
+            Assert.IsTrue(slime.IsDead, "nada aparece na frente do jogador");
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position);
+            yield return new WaitForSeconds(0.3f);
             yield return null;
             yield return null;
             yield return null;
             Assert.IsFalse(slime.IsDead);
+            Assert.IsTrue(rock.IsBroken, "o minério demora mais");
+            time.Clock.ElapsedMinutes += (Comeback.ResourceHours - Comeback.CreatureHours) * 60;
+            yield return null; yield return null;
+            Assert.IsFalse(rock.IsBroken, "o minério voltou");
+        }
+
+        /// <summary>O que foi quebrado em outra jornada não pode faltar em um jogo novo.</summary>
+        [Test]
+        public void JogoNovoComecaComTudoNoLugar()
+        {
+            Comeback.Leave("teste", 9000);
+            GameSession.StartNew("Ana");
+            Assert.AreEqual(0, Comeback.Gone.Count);
         }
 
         [UnityTest]

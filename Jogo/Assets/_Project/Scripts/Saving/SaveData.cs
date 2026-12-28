@@ -20,7 +20,8 @@ namespace EnchantedVale.Saving
         [Serializable] public struct Slot { public string item; public int count, wear, level; }
         [Serializable] public struct Plot { public string crop; public int grownDays; public bool watered; }
 
-        [Serializable] public struct Node { public string id; public int brokenDay; }
+        /// <summary>Minério ou criatura fora do lugar. brokenDay só existe em jogos salvos antigos.</summary>
+        [Serializable] public struct Node { public string id; public int brokenDay; public double minutes; }
 
         public int version = CurrentVersion;
         /// <summary>Muda a cada jogo novo: diz se dois arquivos são da mesma história.</summary>

@@ -207,14 +207,14 @@ Só personagens adultos elegíveis podem ter romance.
 | Lobisomem | Um ou dois saltos | Duas garras seguidas, avançando | Uivo que empurra e chama as criaturas por perto |
 | Mulher fantasma | Toque pelas costas | Lamento em anel, que a esquiva atravessa | Três pares de mãos que saem do chão e gelam |
 
-- As criaturas voltam quando o protagonista sai da gruta e entra de novo, 90 segundos depois de mortas, se ele estiver longe, e a cada novo dia.
+- Criatura vencida volta 8 horas do jogo depois (cerca de 5 minutos, ou uma noite de sono), sempre fora da vista. Sair e entrar não a traz de volta. Quem ficou vivo se refaz quando o protagonista sai.
 - Barra de especial: enche ao acertar (7), bloquear bem (24) e apanhar (5). Com ela cheia, R solta o especial da arma na mão. Um contra-ataque com a barra cheia vira especial.
 - Magias do cajado e dos grimórios: ataque rápido (9 de energia; no fogo, três estilhaços de meio dano cada), orbe carregada (28) e círculo de runas (36).
 - Escudo: segurar reduz 75% do dano e gasta energia. Erguer até 0,2 s antes do golpe anula o dano, abre o inimigo e faz o próximo golpe valer o dobro. Contra golpe forte, desequilibra por mais tempo.
 - Esquiva: 22 de energia, com um instante sem levar dano.
 - Comer colheita ou cogumelo recupera vida. Leva cerca de um segundo, e apanhar interrompe sem gastar a comida.
 - Sem vida, o protagonista cambaleia, cai de joelhos, tomba e acorda em casa no dia seguinte. Só perde o dia.
-- Gruta depois da ponte, para aprender e colher: slimes, que caçam aos pulos, fungos vivos, que fingem ser cogumelos, e veios de pedra, cobre e ferro, que voltam em 3 dias. À noite há menos criaturas, mais fortes e com mais itens. Um baú com 40 moedas e 5 cogumelos.
+- Gruta depois da ponte, para aprender e colher: slimes, que caçam aos pulos, fungos vivos, que fingem ser cogumelos, e veios de pedra, cobre e ferro, que voltam em 20 horas do jogo (cerca de 13 minutos, ou depois de dormir). À noite há menos criaturas, mais fortes e com mais itens. Um baú com 40 moedas e 5 cogumelos.
 - Ruína abaixo dela, só para teste, com as quatro criaturas novas:
   - Troll: lento, golpe em área com aviso longo.
   - Enraizado: finge ser uma árvore seca e defende o canto dele.

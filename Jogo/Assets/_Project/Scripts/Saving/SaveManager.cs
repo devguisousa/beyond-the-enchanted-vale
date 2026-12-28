@@ -167,7 +167,7 @@ namespace EnchantedVale.Saving
                 level = player.Growth.Level,
                 experience = player.Growth.Experience,
                 talents = player.Growth.Ranks,
-                nodes = ResourceNode.Remembered.Select(n => new SaveData.Node { id = n.Key, brokenDay = n.Value }).ToArray(),
+                nodes = Comeback.Gone.Select(n => new SaveData.Node { id = n.Key, minutes = n.Value }).ToArray(),
                 owed = owed.ToArray(),
                 story = player.Story.ToArray(),
                 relations = player.Relations.ToArray()
@@ -193,8 +193,9 @@ namespace EnchantedVale.Saving
             LastSaved = new DateTime(data.savedAt, DateTimeKind.Utc).ToLocalTime();
             for (int i = 0; i < garden.Plots.Count && i < data.garden.Length; i++)
                 garden.Plots[i].Load(catalog.Crop(data.garden[i].crop), data.garden[i].grownDays, data.garden[i].watered);
-            ResourceNode.Remember(data.nodes.Select(n => (n.id, n.brokenDay)));
-            foreach (var node in ResourceNode.All.ToArray()) node.Load(data.nodes.FirstOrDefault(n => n.id == node.Id).brokenDay);
+            Comeback.Load(data.nodes.Select(n => (n.id, n.brokenDay > 0 ? (n.brokenDay - 1) * 24 * 60 : n.minutes)));
+            foreach (var node in ResourceNode.All.ToArray()) node.Restore();
+            foreach (var enemy in FindObjectsByType<Enemy>(FindObjectsSortMode.None)) enemy.Restore();
             owed.Clear();
             owed.AddRange(data.owed);
             player.Story.Load(data.story);

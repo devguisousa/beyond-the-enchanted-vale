@@ -1,4 +1,5 @@
 using System;
+using EnchantedVale.World;
 using EnchantedVale.Player;
 using UnityEngine;
 
@@ -27,6 +28,7 @@ namespace EnchantedVale.Saving
 
         public static void StartNew(string heroName, string appearanceId = null, int space = 1, bool story = false, HeroLook look = default)
         {
+            Comeback.Clear(); // o que foi quebrado em outra jornada não falta nesta
             Look = look;
             Space = space;
             Journey = Guid.NewGuid().ToString("N");

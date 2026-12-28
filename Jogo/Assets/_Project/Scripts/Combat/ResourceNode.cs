@@ -8,11 +8,10 @@ using UnityEngine;
 
 namespace EnchantedVale.Combat
 {
-    /// <summary>Pedra ou veio de minério que se quebra a pancadas. Volta depois de alguns dias.</summary>
+    /// <summary>Pedra ou veio de minério que se quebra a pancadas. Volta depois de algumas horas do jogo, fora da vista do herói.</summary>
     [RequireComponent(typeof(SpriteRenderer), typeof(Collider2D))]
     public sealed class ResourceNode : MonoBehaviour, IInteractable
     {
-        const int DaysToReturn = 3;
         static readonly List<ResourceNode> standing = new();
         static readonly List<ResourceNode> all = new();
         public static IReadOnlyList<ResourceNode> Standing => standing;
@@ -32,7 +31,7 @@ namespace EnchantedVale.Combat
         SpriteRenderer image;
         Collider2D solid;
         Vector3 place;
-        int left, brokenDay;
+        int left;
         float shakeUntil;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -40,13 +39,11 @@ namespace EnchantedVale.Combat
         {
             standing.Clear();
             all.Clear();
-            remembered.Clear();
         }
 
         /// <summary>Estável: vem do minério e do lugar dele no mapa, e vai para o jogo salvo.</summary>
         public string Id { get; private set; }
-        /// <summary>O dia em que foi quebrado, ou zero se está inteiro.</summary>
-        public int BrokenDay => left > 0 ? 0 : brokenDay;
+        public bool IsBroken => left <= 0;
 
         void Awake()
         {
@@ -57,9 +54,7 @@ namespace EnchantedVale.Combat
             place = transform.position;
             if (prompt != null) prompt.enabled = false;
             Id = $"{item.Id}@{Mathf.RoundToInt(place.x * 32f)},{Mathf.RoundToInt(place.y * 32f)}";
-            // de volta a uma região: o que foi quebrado continua quebrado
-            if (remembered.TryGetValue(Id, out int day)) Load(day);
-            else Stand();
+            Restore();
         }
 
         public Vector2 Position => place;
@@ -73,51 +68,33 @@ namespace EnchantedVale.Combat
         public void Interact(PlayerController player)
         {
             if (!player.Inventory.Items.CanAdd(item, count)) return;
-            Break(time.Clock.Day);
+            Break();
             player.Inventory.Items.Add(item, count);
             player.Inventory.Announce(item, count);
             SoundPlayer.Play(Sfx.Pick);
         }
 
-        /// <summary>Quando cada veio de uma região descarregada foi quebrado.</summary>
-        static readonly Dictionary<string, int> remembered = new();
-        public static IReadOnlyDictionary<string, int> Remembered => remembered;
-
-        public static void Remember(IEnumerable<(string id, int day)> nodes)
-        {
-            remembered.Clear();
-            foreach (var (id, day) in nodes) remembered[id] = day;
-        }
-
-        void OnEnable()
-        {
-            time.DayStarted += StartDay;
-            all.Add(this);
-        }
+        void OnEnable() => all.Add(this);
 
         void OnDisable()
         {
-            time.DayStarted -= StartDay;
             standing.Remove(this);
             all.Remove(this);
         }
 
-        /// <summary>Ao carregar: volta ao estado de quando o jogo foi salvo.</summary>
-        public void Load(int day)
-        {
-            if (day <= 0 || time.Clock.Day - day >= DaysToReturn) Stand();
-            else Break(day);
-        }
+        bool IsAway => Comeback.IsAway(Id, time.Clock.ElapsedMinutes, Comeback.ResourceHours);
 
-        void StartDay(int day)
+        /// <summary>Ao carregar ou voltar a uma região: o que foi quebrado há pouco continua quebrado.</summary>
+        public void Restore()
         {
-            if (left <= 0 && day - brokenDay >= DaysToReturn) Stand();
+            if (IsAway) Vanish();
+            else Stand();
         }
 
         void Stand()
         {
             left = blows;
-            remembered.Remove(Id);
+            Comeback.Return(Id);
             image.enabled = solid.enabled = true;
             if (!byHand && !standing.Contains(this)) standing.Add(this);
         }
@@ -127,22 +104,29 @@ namespace EnchantedVale.Combat
             left -= force;
             shakeUntil = Time.time + 0.16f;
             if (left > 0) return;
-            Break(time.Clock.Day);
+            Break();
             SoundPlayer.PlayAt(Sfx.RockBreak, place);
             hero.Growth.Gain(experience);
             for (int i = 0; i < count; i++) Loot.Drop(item, place, hero, image.sharedMaterial);
         }
 
-        void Break(int day)
+        void Break()
+        {
+            Comeback.Leave(Id, time.Clock.ElapsedMinutes);
+            Vanish();
+        }
+
+        void Vanish()
         {
             left = 0;
-            brokenDay = day;
-            remembered[Id] = day;
             image.enabled = solid.enabled = false;
             standing.Remove(this);
         }
 
-        void Update() =>
+        void Update()
+        {
+            if (left <= 0 && !IsAway && !Enemy.IsOnScreen(place)) Stand();
             transform.position = Time.time < shakeUntil ? place + new Vector3(Mathf.Round(Mathf.Sin(Time.time * 90f)) / 32f, 0f) : place;
+        }
     }
 }

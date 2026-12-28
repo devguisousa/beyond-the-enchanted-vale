@@ -17,7 +17,7 @@ namespace EnchantedVale.Combat
 
     /// <summary>
     /// O que toda criatura tem: vida, dano, recuo, tontura, morte, itens, fraquezas e retorno.
-    /// Volta quando o herói sai da gruta, um tempo depois de morta ou no dia seguinte, sempre fora da vista dele.
+    /// Morta, volta depois de algumas horas do jogo (Comeback), sempre fora da vista do herói. Viva, se refaz quando ele sai.
     /// O jeito de cada uma fica nas classes que herdam daqui.
     /// </summary>
     [RequireComponent(typeof(Rigidbody2D), typeof(SpriteRenderer))]
@@ -25,8 +25,6 @@ namespace EnchantedVale.Combat
     {
         const float DeathSeconds = 0.9f, BarSeconds = 3f, WakeUpDistance = 16f;
         const float PainSeconds = 0.26f, PushSeconds = 0.14f, MarkEvery = 0.6f;
-        /// <summary>Morta, volta depois deste tempo, se o canto dela estiver fora da tela.</summary>
-        public const float ReturnSeconds = 90f;
         // metade da tela, em tiles, com folga para o maior corpo
         const float HalfViewWidth = 10f, HalfViewHeight = 5.7f, ViewMargin = 3f;
         // apanhar de longe: por um tempo ela persegue mesmo sem ver, e vai mais longe do que iria
@@ -138,7 +136,25 @@ namespace EnchantedVale.Combat
             Target = hero.GetComponent<HeroCombat>();
             Home = transform.position;
             present = BelongsNow;
+            Id = $"{data.name}/{presence}@{Mathf.RoundToInt(Home.x * 32f)},{Mathf.RoundToInt(Home.y * 32f)}";
+            Restore();
+        }
+
+        /// <summary>Estável: a espécie e o canto dela no mapa. Vai para o jogo salvo.</summary>
+        public string Id { get; private set; }
+        bool IsAway => Comeback.IsAway(Id, time.Clock.ElapsedMinutes, Comeback.CreatureHours);
+
+        /// <summary>Ao carregar ou voltar a uma região: quem foi vencido há pouco ainda não está lá.</summary>
+        public void Restore()
+        {
+            bool away = IsAway;
+            double since = away ? Comeback.Gone[Id] : 0;
             Revive();
+            if (!away) return;
+            Comeback.Leave(Id, since);
+            deathStart = Mathf.Max(0f, Time.time - DeathSeconds);
+            SetPresent(present);
+            image.enabled = shadow.enabled = false;
         }
 
         void OnEnable() => time.DayStarted += StartDay;
@@ -153,6 +169,7 @@ namespace EnchantedVale.Combat
 
         void Revive()
         {
+            Comeback.Return(Id);
             deathStart = -1f;
             health = fullHealth = data.Health * Power;
             transform.position = Home;
@@ -178,7 +195,7 @@ namespace EnchantedVale.Combat
             else if (!here) alive.Remove(this);
         }
 
-        static bool IsOnScreen(Vector2 place)
+        public static bool IsOnScreen(Vector2 place)
         {
             var camera = Camera.main;
             if (camera == null) return false;
@@ -192,8 +209,11 @@ namespace EnchantedVale.Combat
             bool heroHere = area.Contains((Vector2)hero.transform.position);
             bool left = heroWasHere && !heroHere;
             heroWasHere = heroHere;
-            bool isDue = isNewDay || IsDead && Time.time - deathStart > ReturnSeconds || present != BelongsNow;
-            if (left || isDue && !IsOnScreen(Home) && (IsDead || !IsOnScreen(transform.position))) Revive();
+            if (IsDead)
+            {
+                if (!IsAway && Time.time - deathStart > DeathSeconds && !IsOnScreen(Home)) Revive();
+            }
+            else if (left || (isNewDay || present != BelongsNow) && !IsOnScreen(Home) && !IsOnScreen(transform.position)) Revive();
         }
 
         // ---------------------------------------------------------------- a cada quadro
@@ -431,6 +451,7 @@ namespace EnchantedVale.Combat
         void Die()
         {
             deathStart = Time.time;
+            Comeback.Leave(Id, time.Clock.ElapsedMinutes);
             SoundPlayer.PlayAt(data.Death, transform.position);
             Body.linearVelocity = Vector2.zero;
             solid.enabled = false;
