@@ -119,7 +119,7 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
---- !u!1 &77483741
+--- !u!1 &768073580
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -127,8 +127,79 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 77483743}
-  - component: {fileID: 77483742}
+  - component: {fileID: 768073583}
+  - component: {fileID: 768073582}
+  - component: {fileID: 768073581}
+  m_Layer: 0
+  m_Name: Sound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &768073581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768073580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c18781f525eead16adb6de7ac0a56cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Sound.MusicDirector
+  zones: []
+  fight:
+    clip: {fileID: 8300000, guid: 838594fc2c0933254bf3815cb5c33c7e, type: 3}
+    volume: 0.528
+  fallback:
+    clip: {fileID: 8300000, guid: 17bfa384258b341f4bd551c0a81473f7, type: 3}
+    volume: 1
+  fallbackAmbience:
+    clip: {fileID: 8300000, guid: c0e1309bf93864dfdbc125e4ee070a98, type: 3}
+    volume: 0.4
+  hero: {fileID: 0}
+  time: {fileID: 0}
+--- !u!114 &768073582
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768073580}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d59992f7895270145abbd7123cbf9f40, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Sound.SoundPlayer
+  library: {fileID: 11400000, guid: 5cbd47415d8a0ca1c982c30a254ac7c4, type: 2}
+  listener: {fileID: 0}
+--- !u!4 &768073583
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768073580}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1055511742
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1055511744}
+  - component: {fileID: 1055511743}
   m_Layer: 0
   m_Name: Title Scene
   m_TagString: Untagged
@@ -136,13 +207,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &77483742
+--- !u!114 &1055511743
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 77483741}
+  m_GameObject: {fileID: 1055511742}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3d6856b9012512daeb4c3e30139c1302, type: 3}
@@ -206,13 +277,13 @@ MonoBehaviour:
   mist:
   - {fileID: 21300000, guid: d6ddd9b3f0e686bb1a8a59b405d4fcff, type: 3}
   - {fileID: 21300000, guid: 1719c6a252a9c82d5b6fcb43fb89c91b, type: 3}
---- !u!4 &77483743
+--- !u!4 &1055511744
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 77483741}
+  m_GameObject: {fileID: 1055511742}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -221,7 +292,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &723564006
+--- !u!1 &1141232025
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -229,11 +300,11 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 723564011}
-  - component: {fileID: 723564010}
-  - component: {fileID: 723564009}
-  - component: {fileID: 723564008}
-  - component: {fileID: 723564007}
+  - component: {fileID: 1141232030}
+  - component: {fileID: 1141232029}
+  - component: {fileID: 1141232028}
+  - component: {fileID: 1141232027}
+  - component: {fileID: 1141232026}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -241,13 +312,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &723564007
+--- !u!114 &1141232026
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 723564006}
+  m_GameObject: {fileID: 1141232025}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c88f5cead0c0b2a4eb05b5900433f8d1, type: 3}
@@ -265,13 +336,13 @@ MonoBehaviour:
   m_CropFrameX: 0
   m_CropFrameY: 0
   m_StretchFill: 0
---- !u!114 &723564008
+--- !u!114 &1141232027
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 723564006}
+  m_GameObject: {fileID: 1141232025}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
@@ -309,21 +380,21 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
---- !u!81 &723564009
+--- !u!81 &1141232028
 AudioListener:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 723564006}
+  m_GameObject: {fileID: 1141232025}
   m_Enabled: 1
---- !u!20 &723564010
+--- !u!20 &1141232029
 Camera:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 723564006}
+  m_GameObject: {fileID: 1141232025}
   m_Enabled: 1
   serializedVersion: 2
   m_ClearFlags: 2
@@ -368,13 +439,13 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
---- !u!4 &723564011
+--- !u!4 &1141232030
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 723564006}
+  m_GameObject: {fileID: 1141232025}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: -10}
@@ -383,7 +454,7 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1768195056
+--- !u!1 &1899400048
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -391,80 +462,9 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1768195059}
-  - component: {fileID: 1768195058}
-  - component: {fileID: 1768195057}
-  m_Layer: 0
-  m_Name: Sound
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1768195057
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1768195056}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8c18781f525eead16adb6de7ac0a56cf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Sound.MusicDirector
-  zones: []
-  fight:
-    clip: {fileID: 8300000, guid: 838594fc2c0933254bf3815cb5c33c7e, type: 3}
-    volume: 0.528
-  fallback:
-    clip: {fileID: 8300000, guid: 17bfa384258b341f4bd551c0a81473f7, type: 3}
-    volume: 1
-  fallbackAmbience:
-    clip: {fileID: 8300000, guid: c0e1309bf93864dfdbc125e4ee070a98, type: 3}
-    volume: 0.4
-  hero: {fileID: 0}
-  time: {fileID: 0}
---- !u!114 &1768195058
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1768195056}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d59992f7895270145abbd7123cbf9f40, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Sound.SoundPlayer
-  library: {fileID: 11400000, guid: 5cbd47415d8a0ca1c982c30a254ac7c4, type: 2}
-  listener: {fileID: 0}
---- !u!4 &1768195059
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1768195056}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1792461062
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1792461065}
-  - component: {fileID: 1792461064}
-  - component: {fileID: 1792461063}
+  - component: {fileID: 1899400051}
+  - component: {fileID: 1899400050}
+  - component: {fileID: 1899400049}
   m_Layer: 0
   m_Name: Main Menu
   m_TagString: Untagged
@@ -472,13 +472,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1792461063
+--- !u!114 &1899400049
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1792461062}
+  m_GameObject: {fileID: 1899400048}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6551bd311713e921d91b7f20cd3ad440, type: 3}
@@ -486,13 +486,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Menu.MainMenu
   catalog: {fileID: 11400000, guid: dc46d25a442108bc6ae8ed676fa4f735, type: 2}
   creditsText: {fileID: 4900000, guid: af085d792c1f3c030930e1d234f38c38, type: 3}
---- !u!114 &1792461064
+--- !u!114 &1899400050
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1792461062}
+  m_GameObject: {fileID: 1899400048}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
@@ -509,13 +509,13 @@ MonoBehaviour:
   m_PivotReferenceSize: 0
   m_Pivot: 0
   m_WorldSpaceCollider: {fileID: 0}
---- !u!4 &1792461065
+--- !u!4 &1899400051
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1792461062}
+  m_GameObject: {fileID: 1899400048}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -528,7 +528,7 @@ Transform:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 723564011}
-  - {fileID: 77483743}
-  - {fileID: 1792461065}
-  - {fileID: 1768195059}
+  - {fileID: 1141232030}
+  - {fileID: 1055511744}
+  - {fileID: 1899400051}
+  - {fileID: 768073583}

@@ -69,7 +69,7 @@ namespace EnchantedVale.EditorTools
                 part.transform.localPosition = new Vector3(pixels.x, pixels.y - sortLine) / Ppu;
                 Animate(part.gameObject, frames, framesPerSecond);
             }
-            var building = layout.buildings.FirstOrDefault(b => b.name == name);
+            var building = layout.buildings?.FirstOrDefault(b => b.name == name);
             if (building == null) return;
             if (name == "moinho") Part("pas", 12, 14f, new Vector2(0f, building.height - 66f), 1);
             if (building.hasSmoke) Part("fumaca", 16, 9f, new Vector2(building.smokeX + 4f, building.smokeY + 24f), 2);

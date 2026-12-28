@@ -91,7 +91,7 @@ comeca Cena:nome_comeco
   > Na Dalva. Era do pai, e pronto. | dalva
   > No Sebastião. Outra criança brincava com ele. | sebastiao
   > No Ambrose, do jeito dele. Quem não quer olhar já viu. | ambrose
-- Conversar com a Lina, em casa, sobre o destino do Fubá | Cena:nome_fim
+- Conversar com a Lina sobre o destino do Fubá | Cena:nome_fim
   Escrevi. Parece mais certo no papel do que na minha cabeça.
 fim O nome continua raspado. A Lina disse que, enquanto ninguém lembrar o certo, Fubá está valendo.
 
@@ -169,9 +169,19 @@ fim Todo ano ela encomenda uma boneca, e todo ano a boneca não chega. Ela não 
 
 [esconde] Pega-pega
 comeca Cena:esconde_pedido
-- Achar as crianças na praça ({feitos}/4) | Cena:esconde_clara, Cena:esconde_miguel, Cena:esconde_tomas, Cena:esconde_wren
-  Vale a praça toda. Menos lá. Perguntei onde era lá, e mudaram de assunto para a contagem.
+- Achar as crianças em volta da praça ({feitos}/4) | Cena:esconde_clara, Cena:esconde_miguel, Cena:esconde_tomas, Cena:esconde_wren
+  Vale a praça e em volta dela. Menos lá. Perguntei onde era lá, e mudaram de assunto. Ninguém consegue ficar quieto: de perto, dá para ouvir.
 fim Achei os quatro. O Miguel diz que não valeu. A mãe chamou com o sol ainda alto, e ninguém pediu mais cinco minutos.
+
+[dia_seguinte] O dia seguinte
+comeca Cena:cap2_manha
+- Pedir a tranca ao Garrick, na ferraria | Cena:cap2_garrick
+  {se Escolha:segredo=contar;Contei para uma pessoa só. De manhã, o Thorne já estava no portão.;Não contei para ninguém. De manhã, a Dalva veio perguntar da porta.} Querem que a gente tenha mais uma tranca.
+- Pegar a chave com o Rowan, no balanço | Cena:cap2_rowan
+  A tranca já estava pronta, na parede, com a poeira de umas semanas. Eu não cheguei a pedir.
+- Levar a tranca para casa | Cena:cap2_tranca
+  Amarraram o balanço no tronco. O Rowan disse que foi por causa do vento. Ele disse isso olhando para o chão.
+fim A porta tem duas trancas. {se Escolha:voltas=duas;Dei as duas voltas.;Dei uma volta só. A Lina pediu.}
 
 [encontros]
 @amanhece primeira_manha
@@ -251,9 +261,14 @@ fim Achei os quatro. O Miguel diz que não valeu. A mãe chamou com o sol ainda 
 @fala LostParcel > caixa_achada | Cena:caixa_pedido
 @fala CeciliaFirstMeeting > caixa_fim | Cena:caixa_achada
 @perto a:43.6,40.9 3.4 14.5-16.5 > esconde_pedido | Cena:pao_fim, !Cena:febre
-@perto a:47.3,33.7 1.6 0-24 > esconde_clara | Cena:esconde_pedido
-@perto a:42.2,35.75 1.6 0-24 > esconde_miguel | Cena:esconde_pedido
-@perto a:44.9,32.5 1.5 0-24 > esconde_wren | Cena:esconde_pedido
-@perto a:48.7,44.5 1.6 0-24 > esconde_tomas | Cena:esconde_pedido
+@perto a:51.2,39.5 1.6 0-24 > esconde_clara | Cena:esconde_pedido
+@perto a:37,33.75 1.2 0-24 > esconde_miguel | Cena:esconde_pedido
+@perto a:53.1,31.2 1.7 0-24 > esconde_wren | Cena:esconde_pedido
+@perto a:48.6,43 1.5 0-24 > esconde_tomas | Cena:esconde_pedido
 @fala RowanFirstMeeting > esconde_rowan | Cena:esconde_pedido, !Cena:esconde_fim
 @quando Cena:esconde_clara > esconde_fim | Cena:esconde_miguel, Cena:esconde_tomas, Cena:esconde_wren
+@perto House_Outside_Arrival 3.5 6-19 > cap2_manha | Capitulo:2
+@fala GarrickFirstMeeting > cap2_garrick | Cena:cap2_manha
+@perto a:34.4,43.6 3 0-24 > cap2_rowan | Cena:cap2_garrick
+@fala RowanFirstMeeting > cap2_rowan | Cena:cap2_garrick
+@perto House_Outside_Arrival 3.5 6-21 > cap2_tranca | Cena:cap2_rowan

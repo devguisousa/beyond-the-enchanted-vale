@@ -123,7 +123,7 @@ namespace EnchantedVale.Story
                 if (step.Actor == null || !placed.Add(step.Actor) || step.Kind == StepKind.Place) continue;
                 var npc = FindObjectsByType<NpcController>(FindObjectsSortMode.None).FirstOrDefault(n => string.Equals(n.name, step.Actor, StringComparison.OrdinalIgnoreCase));
                 // quem não tem rotina, como a Lina, está onde a história a deixou
-                if (npc == null || npc.Post != null) continue;
+                if (npc == null || npc.Post != null || npc.IsFamily) continue;
                 yield return npc;
             }
         }
@@ -275,6 +275,7 @@ namespace EnchantedVale.Story
                 return;
             }
             actor.Npc.IsPuppet = false;
+            if (actor.Npc.IsFamily && actor.Npc.Resume()) return;
             // quem veio de outro mapa não tem caminho a pé: some de cena e aparece onde estava
             if (Vector2.Distance(actor.Origin, actor.Body.position) > AnotherMap) Put(actor, actor.Origin);
             // quem tem rotina caminha de volta a ela; quem mora na cena, como a Lina, só volta se saiu do lugar dela
@@ -365,6 +366,7 @@ namespace EnchantedVale.Story
             actor.IsWalking = true;
             // conta o caminho por conta própria: se algo empurrar o corpo, ele ainda chega
             Vector2 here = actor.Body.position;
+            if (Vector2.Distance(here, goal) > AnotherMap) here = goal; // estava em outro mapa: não atravessa o vazio a pé
             while (!skipping && (here - goal).sqrMagnitude > 0.0004f)
             {
                 var way = goal - here;

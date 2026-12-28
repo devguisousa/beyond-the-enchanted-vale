@@ -9,7 +9,7 @@ namespace EnchantedVale.World
     /// </summary>
     public static class Comeback
     {
-        /// <summary>Horas do jogo até voltar. Uma hora são 40 segundos: cerca de 5 minutos para criaturas e 13 para minérios.</summary>
+        /// <summary>Horas do jogo até voltar. Uma hora são 30 segundos: cerca de 4 minutos para criaturas e 10 para minérios.</summary>
         public const double CreatureHours = 8, ResourceHours = 20;
 
         static readonly Dictionary<string, double> gone = new();

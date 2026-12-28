@@ -20,7 +20,7 @@ namespace EnchantedVale.Story
             public Sfx sound;
         }
 
-        const float Every = 3.2f, Hearing = 9f, SecondNote = 0.13f, Above = 1.3f;
+        const float Every = 3.2f, Hearing = 11f, Seeing = 5f, SecondNote = 0.13f, Above = 1.3f;
 
         [SerializeField] string from, until;
         [SerializeField] Hidden[] children;
@@ -49,7 +49,8 @@ namespace EnchantedVale.Story
             }
             if (nearest < 0) return;
             var child = children[nearest];
-            FloatingIcon.Show(child.balloon, (Vector2)child.who.transform.position + Vector2.up * Above);
+            // de longe, só se ouve. De perto, um balão entrega o lugar
+            if (best < Seeing) FloatingIcon.Show(child.balloon, (Vector2)child.who.transform.position + Vector2.up * Above);
             // quanto mais perto, mais alto. A risada são duas notas curtas, na voz da criança
             float volume = Mathf.Lerp(1f, 0.25f, best / Hearing), tone = child.who.Talker.Dialogue.Voice * 1.2f;
             SoundPlayer.Play(child.sound, volume, child.sound == Sfx.Talk ? tone : 1f);

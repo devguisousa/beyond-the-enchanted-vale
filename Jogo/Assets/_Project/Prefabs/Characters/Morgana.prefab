@@ -304,6 +304,8 @@ MonoBehaviour:
   routine: []
   roads: {fileID: 0}
   time: {fileID: 0}
+  routineFrom: 
+  routineUntil: 
   errands: []
 --- !u!1 &8086726847092353599
 GameObject:

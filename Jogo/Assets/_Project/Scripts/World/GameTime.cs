@@ -11,7 +11,7 @@ namespace EnchantedVale.World
     {
         [SerializeField] PlayerController player;
         [Tooltip("Segundos reais por hora de jogo.")]
-        [SerializeField] float secondsPerHour = 40f;
+        [SerializeField] float secondsPerHour = 30f;
         [SerializeField] float startHour = 8f;
 
         public GameClock Clock { get; private set; }

@@ -26,12 +26,14 @@ namespace EnchantedVale.Story
         [SerializeField] string from, until;
         [Tooltip("O que se ouve ao tentar dormir no meio disso.")]
         [SerializeField] string excuse;
+        [Tooltip("Falso: a pessoa só fica no lugar, e o dia segue.")]
+        [SerializeField] bool holdsClock = true;
         [SerializeField] Spot[] spots;
         [SerializeField] PlayerController player;
         [SerializeField] SceneDirector director;
         [SerializeField] GameTime time;
 
-        const float NoticeDistance = 1.7f;
+        const float NoticeDistance = 1.7f, Astray = 0.1f;
 
         CharacterView[] views;
         bool isOn;
@@ -48,8 +50,7 @@ namespace EnchantedVale.Story
             if (now != isOn)
             {
                 isOn = now;
-                time.IsHeld = now;
-                time.Excuse = excuse;
+                if (holdsClock) (time.IsHeld, time.Excuse) = (now, excuse);
                 if (!now) Release();
             }
             if (!isOn || director.IsPlaying) return;
@@ -57,7 +58,7 @@ namespace EnchantedVale.Story
             {
                 var spot = spots[i];
                 if (!string.IsNullOrEmpty(spot.moves) && player.Story.Has(spot.moves)) (spot.place, spot.look) = (spot.thenPlace, spot.thenLook);
-                if (!spot.who.IsPuppet) Settle(spot);
+                if (!spot.who.IsPuppet || Vector2.Distance(spot.who.transform.position, spot.place) > Astray) Settle(spot);
                 var toPlayer = (Vector2)player.transform.position - spot.place;
                 views[i].Tick(Vector2.zero, spot.who.IsTalking || toPlayer.magnitude < NoticeDistance ? toPlayer : spot.look, Time.deltaTime);
             }

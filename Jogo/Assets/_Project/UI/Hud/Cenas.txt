@@ -1991,7 +1991,7 @@ tomas: ...Eu posso?
 miguel: PODE! Agora a gente é quatro!
 @emocao tomas brilho
 @vira miguel heroi
-miguel: Vale a praça toda. Não vale dentro de casa. E tem que contar ALTO.
+miguel: Vale a praça e em volta dela. Não vale dentro de casa. E tem que contar ALTO.
 @vira clara heroi
 clara: E não vale lá.
 heroi: Lá onde?
@@ -2014,10 +2014,10 @@ clara: Shhh!
 @som StepGrass
 @espera 0.3
 @som StepGrass
-@poe clara a:47.3,33.7 sul
-@poe miguel a:42.2,35.75 sul
-@poe wren a:44.9,32.5 norte
-@poe tomas a:48.7,44.5 oeste
+@poe clara a:51.2,39.5 oeste
+@poe miguel a:37,33.75 sul
+@poe wren a:53.1,31.2 sul
+@poe tomas a:48.6,43 oeste
 @poe heroi a:43.4,42 sul
 heroi: ...vinte e nove, trinta. Lá vou eu!
 @claro
@@ -2032,27 +2032,29 @@ heroi: Foi o quê?
 clara: Que olhou pra cá. Ela não tira o olho.
 @espera 0.8
 clara: Eu contei até cem duas vezes. Você demora.
-@anda clara a:48.8,34 3.6
-@anda clara a:48.6,36.4 4
+@anda clara a:49.2,40.7 3.6
 @anda clara a:43.4,41.4 4.4
 @vira clara sul
 
 [esconde_wren]
 @segue heroi
 @vira heroi wren
-@vira wren norte
+@vira wren sul
 heroi: Achei você.
 @espera 1
-wren: Eu não tava escondida.
-heroi: Não?
+wren: Espera. Falta um parágrafo.
+@som Page
+@espera 1.6
 @vira wren heroi
-wren: Eu tava lendo o quadro. Ninguém olha pra quem tá lendo.
+wren: Pronto. Achou.
+heroi: Você veio se esconder pra ler?
+wren: Aqui atrás ninguém me chama.
 @espera 1
 heroi: ...Isso é muito bom.
 wren: Eu sei.
-@anda wren a:45,36.6 3
-@anda wren a:45.1,41.4 3.4
-@vira wren sul
+@escuro
+@poe wren a:45.1,41.4 sul
+@claro
 
 [esconde_tomas]
 @segue heroi
@@ -2083,6 +2085,7 @@ heroi: Achei você.
 miguel: Achar não vale! Tem que PEGAR!
 heroi: Isso é outra brincadeira.
 miguel: Agora é ESSA!
+@anda miguel a:39.1,33.7 4.4
 @jogo pega MiguelPego
 @se MiguelPego pego
 @espera 0.4
@@ -2145,7 +2148,7 @@ heroi: Ela vai querer contar.
 tomas: Toma. É da Pipoca. Ela divide.
 @da carrot 2
 @vira wren heroi
-wren: Da próxima vez eu fico mais perto. Você não vai ver.
+wren: Da próxima vez eu trago um livro mais comprido.
 @espera 0.8
 @&anda marina a:43.2,46.6 1.7
 @&anda clara a:42.6,45.6 1.9
@@ -2153,3 +2156,187 @@ wren: Da próxima vez eu fico mais perto. Você não vai ver.
 @&anda tomas a:47.6,40.6 1.8
 @anda wren a:44.8,37.6 1.8
 @espera 0.4
+
+# ------------------------------------------------------------ capítulo 2: O Despertar
+
+[cap2_manha]
+@segue heroi
+@se Escolha:segredo=contar contar
+@poe dalva v:19.8,22.4 oeste
+@titulo Capítulo 2: O Despertar
+@anda dalva v:14.8,21.4 1.4
+@vira dalva heroi
+@vira heroi dalva
+@conversa
+dalva: Bom dia, meu bem! Trouxe pão. Vocês não desceram pra tomar café.
+heroi: A gente dormiu até tarde.
+@baloes
+@espera 1.3
+@conversa
+dalva: Que bom. Que bom que dormiram.
+@da bread 2
+@lembra PaoDaDalva
+@baloes
+@espera 1
+@vira dalva norte
+@espera 1.1
+@conversa
+dalva: Essa porta fecha direitinho, de noite?
+heroi: Fecha. Por quê?
+dalva: Por nada. O vento tem andado forte.
+@baloes
+@vira dalva heroi
+@espera 0.9
+@conversa
+dalva: Passa no Garrick hoje e pede uma tranca. Fala que é pra cá. Ele sabe.
+@baloes
+@anda dalva v:20.5,22.6 1.4
+@vai fim
+:contar
+@poe thorne v:19.8,22.4 oeste
+@titulo Capítulo 2: O Despertar
+@anda thorne v:14.6,21.3 1.7
+@vira thorne heroi
+@vira heroi thorne
+thorne: A Dalva falou que a sua porta não fecha.
+heroi: Fecha, sim.
+thorne: Ela pediu pra pôr mais uma tranca.
+heroi: Já tem uma.
+@espera 1
+thorne: Duas é melhor.
+@espera 1.2
+thorne: Passa no Garrick e pega. Eu ponho hoje ainda.
+heroi: Ela contou por quê?
+@vira thorne oeste
+@espera 1.5
+thorne: Não perguntei.
+@anda thorne v:20.5,22.6 1.9
+:fim
+@poe lina v:12,20 sul
+@vira heroi lina
+@anda lina v:13.2,21.2 1.8
+@vira lina heroi
+@espera 0.5
+lina: Por que todo mundo gosta tanto de porta?
+@espera 1
+heroi: Vai pôr o sapato.
+@anda lina v:12,20 2.4
+@escuro
+@poe lina c:190,176 sul
+@claro
+
+[cap2_garrick]
+@segue heroi
+@vira heroi garrick
+@vira garrick heroi
+garrick: Veio pela tranca.
+heroi: Eu ainda não falei nada.
+@vira garrick norte
+@som Pick
+@espera 1
+@vira garrick heroi
+garrick: Tá aqui.
+@da door_lock 1
+heroi: Já tava pronta?
+@espera 1.2
+garrick: Fiz na semana que vocês chegaram.
+@espera 1.4
+heroi: Quanto é?
+garrick: Nada. Casa com criança eu não cobro.
+@espera 0.8
+garrick: A chave ficou com o Rowan. Ele tá na praça, amarrando uma coisa pra mim.
+heroi: Que coisa?
+@som Forge
+@vira garrick norte
+@espera 0.9
+garrick: Uma coisa que batia de noite.
+@lembra BalancoPreso
+@espera 0.6
+
+[cap2_rowan]
+@segue heroi
+@vira heroi rowan
+@vira rowan norte
+@som Rustle
+@espera 0.8
+@vira rowan heroi
+rowan: Não encosta. O nó ainda tá cedendo.
+heroi: Você amarrou o balanço?
+rowan: Meu pai mandou. Falou que o vento bate ele no tronco.
+@espera 1
+heroi: Não ventou essa noite.
+@vira rowan sul
+@espera 1.8
+rowan: Eu sei.
+@espera 0.8
+@vira rowan heroi
+rowan: Toma. É a chave da tranca.
+@som Pick
+@espera 0.6
+rowan: Ei. A sua irmã tá bem?
+@se Escolha:segredo=contar contou
+heroi: Por que não ia estar?
+@espera 1.2
+rowan: Por nada. Só perguntei.
+@vai fim
+:contou
+heroi: Tá. Quem te contou?
+@espera 1.2
+rowan: Ninguém contou. Só mandaram trazer corda.
+@vai fim
+:fim
+@espera 0.8
+
+[cap2_tranca]
+@segue heroi
+@escuro
+@poe heroi v:13.4,21.6 oeste
+@poe thorne v:12,20.3 norte
+@poe lina v:14.6,21.2 oeste
+@tira door_lock 1
+@som Block
+@espera 0.5
+@som Block
+@espera 0.7
+@claro
+@som Block
+@espera 0.6
+@vira thorne heroi
+thorne: Pronto. A de cima primeiro, depois a de baixo.
+@vira lina thorne
+lina: Eu não alcanço a de cima.
+@espera 1.3
+thorne: É.
+@espera 1
+lina: E se alguém bater?
+thorne: De noite, aqui, ninguém bate.
+@espera 1.6
+@vira thorne oeste
+thorne: Se bater, não é ninguém.
+@espera 0.8
+@anda thorne v:12.6,21.8 1.7
+@anda thorne v:20.5,22.6 1.9
+@vira lina heroi
+@vira heroi lina
+@espera 0.8
+lina: Você vai fechar as duas?
+@pergunta voltas
+> As duas. Toda noite. | duas
+> Uma só. A outra é enfeite. | uma
+:duas
+@espera 1
+lina: Então ela vai ter que chamar mais alto.
+@espera 1.6
+@vai fim
+:uma
+@emocao lina coracao
+lina: Obrigada.
+@espera 1
+heroi: Não é pra abrir pra ninguém, Lina.
+lina: Eu sei. É só pra não parecer que a gente não quer.
+@espera 1.4
+@vai fim
+:fim
+@escuro
+@poe lina c:190,176 sul
+@claro

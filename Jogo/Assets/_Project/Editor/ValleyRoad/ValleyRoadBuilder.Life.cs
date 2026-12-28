@@ -331,6 +331,8 @@ namespace EnchantedVale.EditorTools
             BuildFestival(hero, director);
             BuildLongNight(hero, director);
             BuildHideAndSeek(hero, director);
+            BuildDayAfter(hero, director);
+            BuildLinaDays();
             BuildQuests(hero, hud, director);
             return director;
         }
@@ -414,6 +416,57 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// <summary>
+        /// A Lina passa o dia no vilarejo e volta para casa no fim da tarde, sempre longe do balanço. Começa depois das boas-vindas,
+        /// e a marca LinaLevada interrompe tudo, no capítulo 7.
+        /// </summary>
+        static void BuildLinaDays()
+        {
+            var lina = GameObject.Find("Lina").GetComponent<NpcController>();
+            float top = VillageOrigin.y + LoadLayout(VillageLayoutPath).height / Ppu;
+            RoutineBlock Out(float hour, params (float x, float y, float wait)[] points) => new() { fromHour = hour, stops = points.Select(p => new PatrolStop { position = new Vector2(VillageOrigin.x + p.x, top - p.y), wait = p.wait }).ToArray() };
+            // entra pela porta de casa, e a rua dela termina no portão do vilarejo
+            var home = new RoutineBlock
+            {
+                fromHour = 16.5f, throughDoor = true, door = new Vector2(VillageOrigin.x + 42f, top - 51.4f),
+                stops = new[] { (208f, 246f, 1f), (176f, 200f, 0f), (200f, 150f, 3f), (240f, 146f, 0f), (258f, 124f, 4f), (240f, 146f, 0f), (176f, 200f, 3.5f) }.Select(p => new PatrolStop { position = InRoom(p.Item1, p.Item2), wait = p.Item3 }).ToArray(),
+            };
+            SetReferences(lina, ("roads", UnityEngine.Object.FindFirstObjectByType<RoadMap>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
+            SetRoutine(lina, new[] { Out(9.5f, (40.2f, 41.6f, 9f), (43f, 41.8f, 6f)), Out(12f, (36.2f, 36.6f, 8f), (39f, 38.4f, 6f)), Out(14f, (43.2f, 30.2f, 9f), (40.8f, 29.9f, 6f)), home });
+            var data = new SerializedObject(lina);
+            data.FindProperty("routineFrom").stringValue = "Cena:pao_fim";
+            data.FindProperty("routineUntil").stringValue = "LinaLevada";
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Capítulo 2, missão 1: o balanço amanhece amarrado, e o Rowan espera ao lado dele com a chave.</summary>
+        static void BuildDayAfter(PlayerController hero, SceneDirector director)
+        {
+            const string Tied = "BalancoPreso";
+            var swing = GameObject.Find("balanco");
+            var loose = Specs["balanco"];
+            var spec = new ObjectSpec { Art = VillageArt, Solids = loose.Solids, PromptHeight = loose.PromptHeight, HidesHero = loose.HidesHero, Shadow = loose.Shadow, Frames = 1 };
+            var tied = (GameObject)PrefabUtility.InstantiatePrefab(ObjectPrefab("balanco_preso", spec), swing.transform.parent);
+            tied.transform.position = swing.transform.position;
+            SetReferences(tied.GetComponent<DialogueTrigger>(), ("dialogue", TextFor("balanco_preso")), ("box", UnityEngine.Object.FindFirstObjectByType<DialogueBox>()));
+            During(swing, Tied, "", hides: true);
+            During(tied, Tied, "");
+
+            var wait = new GameObject("Rowan Waits").AddComponent<Gathering>();
+            SetReferences(wait, ("player", hero), ("director", director), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
+            var data = new SerializedObject(wait);
+            data.FindProperty("from").stringValue = "Cena:cap2_garrick";
+            data.FindProperty("until").stringValue = "Cena:cap2_rowan";
+            data.FindProperty("holdsClock").boolValue = false;
+            data.FindProperty("spots").arraySize = 1;
+            var spot = data.FindProperty("spots").GetArrayElementAtIndex(0);
+            float top = VillageOrigin.y + LoadLayout(VillageLayoutPath).height / Ppu;
+            spot.FindPropertyRelative("who").objectReferenceValue = GameObject.Find("Rowan").GetComponent<NpcController>();
+            spot.FindPropertyRelative("place").vector2Value = new Vector2(VillageOrigin.x + 33.5f, top - 43.1f);
+            spot.FindPropertyRelative("look").vector2Value = Vector2.up;
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         /// <summary>Pega-pega: onde cada criança se esconde e onde espera depois de achada. Ninguém fica perto do balanço.</summary>
         static void BuildHideAndSeek(PlayerController hero, SceneDirector director)
         {
@@ -422,8 +475,8 @@ namespace EnchantedVale.EditorTools
             Vector2 In(float x, float y) => new(VillageOrigin.x + x, top - y);
             var children = new (string who, Vector2 hides, Vector2 look, Vector2 waits, string balloon, Sfx sound)[]
             {
-                ("Clara", In(47.3f, 33.7f), Vector2.down, In(43.4f, 41.4f), "nota", Sfx.Talk), ("Miguel", In(42.2f, 35.75f), Vector2.down, In(42.6f, 41.7f), "exclama", Sfx.Talk),
-                ("Wren", In(44.9f, 32.5f), Vector2.up, In(45.1f, 41.4f), "reticencias", Sfx.Page), ("Tomas", In(48.7f, 44.5f), Vector2.left, In(44.2f, 41.7f), "gota", Sfx.Talk),
+                ("Clara", In(51.2f, 39.5f), Vector2.left, In(43.4f, 41.4f), "nota", Sfx.Talk), ("Miguel", In(37f, 33.75f), Vector2.down, In(42.6f, 41.7f), "exclama", Sfx.Talk),
+                ("Wren", In(53.1f, 31.2f), Vector2.down, In(45.1f, 41.4f), "reticencias", Sfx.Page), ("Tomas", In(48.6f, 43f), Vector2.left, In(44.2f, 41.7f), "gota", Sfx.Talk),
             };
             var game = new GameObject("Hide And Seek");
             var places = game.AddComponent<Gathering>();

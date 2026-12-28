@@ -74,6 +74,7 @@ namespace EnchantedVale.Tests
         {
             InputSystem.RemoveDevice(keyboard);
             Enemy.OnlyFirst = false;
+            Time.captureDeltaTime = 0f;
             NpcController.StaysPut = false;
             GameSettings.Detach(false);
             SaveFile.FolderOverride = null;
@@ -1690,6 +1691,77 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(1, Owned("iron_bar"));
         }
 
+        [UnityTest, Timeout(200000)]
+        public IEnumerator ALinaPassaODiaNoVilarejo()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            NpcController.StaysPut = false;
+            yield return BeginStory();
+            var lina = GameObject.Find("Lina").transform;
+            stageDirector.TryPoint("a:42,41", out var square);
+            stageDirector.TryPoint("a:34.4,42.3", out var swing);
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila" }) player.Story.Add(mark);
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position);
+            yield return new WaitForSeconds(0.5f);
+            Assert.Greater(Vector2.Distance(lina.position, square), 40f, "antes das boas-vindas, ela fica em casa");
+
+            // dentro de casa com ela, nada de sumir na frente do jogador
+            player.Teleport(GameObject.Find("House Inside Arrival").transform.position, Vector2.up);
+            yield return null;
+            player.Story.Add("Cena:pao_fim");
+            yield return new WaitForSeconds(0.5f);
+            Assert.Less(Vector2.Distance(lina.position, player.transform.position), 10f, "à vista, ela não some");
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position);
+            yield return new WaitForSeconds(0.5f);
+            foreach (float hour in new[] { 10.5f, 12.5f, 15f })
+            {
+                yield return SetHour(hour);
+                yield return new WaitForSeconds(0.3f);
+                Assert.Less(Vector2.Distance(lina.position, square), 20f, "no vilarejo às " + hour);
+                Assert.Greater(Vector2.Distance(lina.position, swing), 4f, "longe do balanço");
+            }
+            yield return SetHour(10.5f);
+            player.Teleport(square + Vector2.down * 2f, Vector2.up);
+            yield return new WaitForSeconds(8f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "lina_praca");
+            Assert.Less(Vector2.Distance(lina.position, square), 20f);
+
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position);
+            yield return SetHour(18f);
+            for (float limit = Time.time + 25f; Vector2.Distance(lina.position, square) < 40f && Time.time < limit;) yield return null;
+            Assert.Less(Vector2.Distance(lina.position, GameObject.Find("House Inside Arrival").transform.position), 10f, "de noite, em casa");
+
+            yield return SetHour(10.5f);
+            yield return new WaitForSeconds(0.5f);
+            Assert.Less(Vector2.Distance(lina.position, square), 20f);
+            player.Story.Add("LinaLevada");
+            yield return new WaitForSeconds(0.5f);
+            Assert.Greater(Vector2.Distance(lina.position, square), 40f, "levada, ela não anda pelo vilarejo");
+        }
+
+        /// <summary>Procurar com calma: um minuto depois, cada criança continua onde se escondeu. O Miguel escorregava para longe.</summary>
+        [UnityTest, Timeout(200000)]
+        public IEnumerator QuemSeEscondeFicaNoLugar()
+        {
+            NpcController.StaysPut = false;
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim" }) player.Story.Add(mark);
+            stageDirector.TryPoint("a:42.4,42.4", out var square);
+            yield return SetHour(15f);
+            // a 60 quadros por segundo, como em uma tela comum: mais rápido que isso, o defeito não aparece
+            Time.captureDeltaTime = 1f / 60f;
+            player.Teleport(square, Vector2.up);
+            yield return Scene("o Miguel chama para brincar");
+            yield return new WaitForSeconds(0.3f);
+            stageDirector.TryPoint("a:42,50", out var away);
+            player.Teleport(away, Vector2.up);
+            var children = new[] { "Clara", "Miguel", "Wren", "Tomas" }.Select(n => GameObject.Find(n).transform).ToArray();
+            var places = children.Select(c => (Vector2)c.position).ToArray();
+            for (float limit = Time.time + 60f; Time.time < limit;) yield return null;
+            Time.captureDeltaTime = 0f;
+            for (int i = 0; i < children.Length; i++) Assert.Less(Vector2.Distance(places[i], children[i].position), 0.1f, children[i].name + " saiu do esconderijo");
+        }
+
         [UnityTest, Timeout(300000)]
         public IEnumerator PegaPegaNaPraca()
         {
@@ -1705,8 +1777,8 @@ namespace EnchantedVale.Tests
             var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
             Assert.IsTrue(time.IsHeld, "a brincadeira não acaba por causa da hora");
             foreach (var child in new[] { "Clara", "Miguel", "Wren", "Tomas" })
-                Assert.Greater(Vector2.Distance(GameObject.Find(child).transform.position, At("a:34.4,42.3")), 9f, child + " não se esconde perto do balanço");
-            foreach (var (shot, place) in new[] { ("pega_esconde_norte", "a:44.6,38"), ("pega_esconde_sul", "a:45,46.6") })
+                Assert.Greater(Vector2.Distance(GameObject.Find(child).transform.position, At("a:34.4,42.3")), 8f, child + " não se esconde perto do balanço");
+            foreach (var (shot, place) in new[] { ("pega_esconde_norte", "a:47,37.6"), ("pega_esconde_sul", "a:45,45.8"), ("pega_esconde_oeste", "a:39.4,36.6"), ("pega_esconde_leste", "a:51.6,36") })
             {
                 player.Teleport(At(place), Vector2.up);
                 yield return new WaitForSeconds(3.4f);
@@ -1721,15 +1793,15 @@ namespace EnchantedVale.Tests
                 yield return Scene(scene, shot, line);
                 Assert.IsTrue(player.Story.Has("Cena:" + scene));
             }
-            yield return Find("a:45,33.2", "esconde_wren", "pega_wren", "Ninguém olha");
-            yield return Find("a:47.6,45.1", "esconde_tomas", "pega_tomas", "ido embora");
+            yield return Find("a:52,31.6", "esconde_wren", "pega_wren", "ninguém me chama");
+            yield return Find("a:47.5,43.2", "esconde_tomas", "pega_tomas", "ido embora");
             yield return new WaitForSeconds(0.3f);
             Assert.Less(Vector2.Distance(GameObject.Find("Tomas").transform.position, At("a:44.2,41.7")), 0.2f, "quem foi achado espera na praça");
             StringAssert.Contains("(2/4)", GoalNow("esconde"));
 
             // o Miguel foge de verdade, e o jogador tem os controles de volta
             var miguel = GameObject.Find("Miguel").transform;
-            player.Teleport(At("a:43.4,35.4"), Vector2.left);
+            player.Teleport(At("a:37.8,33.1"), Vector2.left);
             for (float limit = Time.time + 6f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
             for (float limit = Time.time + 40f; !player.CanAct && Time.time < limit;) yield return Tap(Key.E);
             Assert.IsTrue(player.CanAct && stageDirector.IsPlaying, "a perseguição começou");
@@ -1754,7 +1826,7 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(player.Story.Has("MiguelPego"));
             yield return Finish("pega_pego", "não tem cadarço");
 
-            yield return Find("a:48.4,33.6", "esconde_clara", "pega_clara", "duas vezes");
+            yield return Find("a:50.2,40", "esconde_clara", "pega_clara", "duas vezes");
             yield return Scene("acabou a brincadeira", "pega_fim", "Ainda tá");
             Assert.IsNull(GoalNow("esconde"));
             Assert.AreEqual(2, Owned("carrot"));
@@ -1782,6 +1854,42 @@ namespace EnchantedVale.Tests
 
         /// <summary>Troca o roteiro por um de teste.</summary>
         void StageScene(string script) => typeof(SceneDirector).GetField("scenes", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(stageDirector, SceneScript.Parse(script));
+
+        /// <summary>Quem estava andando quando a cena ou a escolha começou para ali mesmo.</summary>
+        [UnityTest, Timeout(200000)]
+        public IEnumerator QuemConversaNaoVaiEmbora()
+        {
+            NpcController.StaysPut = false;
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:roda_pronta", "GarrickFirstMeeting", "Cena:recado_pedido" }) player.Story.Add(mark);
+            Time.captureDeltaTime = 1f / 60f;
+            var garrick = GameObject.Find("Garrick").GetComponent<NpcController>();
+            var body = garrick.GetComponent<Rigidbody2D>();
+            player.Relations.Talk("GarrickFirstMeeting", 1);
+
+            // no meio de uma cena
+            player.Teleport(body.position + Vector2.down * 0.8f, Vector2.up);
+            yield return null;
+            body.linearVelocity = Vector2.right;
+            garrick.Talker.Interact(player);
+            Assert.IsTrue(stageDirector.IsPlaying);
+            var place = body.position;
+            for (int i = 0; i < 180; i++) yield return null;
+            Assert.Less(Vector2.Distance(place, body.position), 0.1f, "não sai andando no meio da fala");
+            yield return Finish();
+
+            // escolhendo um gesto
+            player.Teleport(body.position + Vector2.down * 0.8f, Vector2.up);
+            yield return null;
+            body.linearVelocity = Vector2.right;
+            garrick.GetComponent<GestureReceiver>().Ask(player);
+            yield return null; yield return null;
+            place = body.position;
+            for (int i = 0; i < 120; i++) yield return null;
+            Assert.IsTrue(player.IsLocked);
+            Assert.Less(Vector2.Distance(place, body.position), 0.1f, "espera o gesto");
+            Time.captureDeltaTime = 0f;
+        }
 
         [UnityTest, Timeout(200000)]
         public IEnumerator QuemFalaVemAteOHeroi()
@@ -1924,6 +2032,40 @@ namespace EnchantedVale.Tests
             Assert.Less(Vector2.Distance(garrick.transform.position, place), 0.05f, "e espera parado");
             yield return Finish();
             Assert.IsFalse(garrick.IsExtra, "depois, a vida segue");
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator CapituloDoisODiaSeguinte([Values("contar", "guardar")] string secret)
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            bool told = secret == "contar";
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:oito_horas", "Cena:balanco_lina", "GarrickFirstMeeting", "RowanFirstMeeting" }) player.Story.Add(mark);
+            var loose = GameObject.Find("balanco");
+            Assert.IsNotNull(loose);
+            player.Story.Add("Escolha:segredo=" + secret);
+            player.Story.Add("Capitulo:2");
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position, Vector2.down);
+            yield return Scene("alguém vem falar da porta", "cap2_" + secret, told ? "Duas é melhor" : "fecha direitinho");
+            Assert.AreEqual(told ? 0 : 2, Owned("bread"));
+            StringAssert.Contains("Garrick", GoalNow("dia_seguinte"));
+            yield return Use("Garrick", "cap2_garrick", "semana que vocês");
+            Assert.AreEqual(1, Owned("door_lock"));
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsFalse(loose.activeSelf, "o balanço foi amarrado");
+            Assert.IsNotNull(GameObject.Find("balanco_preso"));
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            Assert.IsFalse(time.IsHeld, "o Rowan espera, mas o dia segue");
+            stageDirector.TryPoint("a:34.6,44.6", out var swing);
+            Assert.Less(Vector2.Distance(GameObject.Find("Rowan").transform.position, swing), 2.5f);
+            player.Teleport(swing, Vector2.up);
+            yield return Scene("o Rowan e o nó", "cap2_rowan_" + secret, "Eu sei");
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position, Vector2.down);
+            yield return Scene("a tranca nova", "cap2_tranca", "não é ninguém");
+            Assert.AreEqual(0, Owned("door_lock"));
+            Assert.AreEqual("duas", stageDirector.AnswerTo("voltas"));
+            Assert.IsNull(GoalNow("dia_seguinte"));
+            Assert.IsTrue(player.CanAct);
         }
 
         [UnityTest, Timeout(200000)]

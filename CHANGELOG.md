@@ -1,6 +1,11 @@
 # Mudanças
 
 ## 2026-12-28
+- O dia passa mais depressa: 12 minutos em vez de 16.
+- Corrigido: morador que estava andando saía deslizando no meio da cena, da conversa ou da escolha de gesto.
+- A Lina passa o dia no vilarejo e volta para casa no fim da tarde.
+- Pega-pega: esconderijos novos, atrás das árvores, da ferraria e da banca. Corrigido o Miguel, que escorregava para longe e impedia de terminar a missão.
+- Começa o capítulo 2. Missão 1, O dia seguinte: a primeira manhã muda conforme o que se fez com o segredo do balanço.
 - Corrigido: um morador parado na frente impedia de chegar aonde a cena começa. Agora ele deixa passar quando empurrado, e a porta ou pessoa que a missão espera tem preferência no E.
 - Criaturas vencidas e minérios voltam pelo relógio do jogo: 8 horas para criaturas, 20 para minérios, galhos e pedras. Sair da gruta e entrar de novo não traz mais ninguém de volta.
 - Corrigido: minérios quebrados em um jogo faltavam ao começar outro.

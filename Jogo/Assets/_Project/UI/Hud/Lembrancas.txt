@@ -20,6 +20,7 @@ Lugar:vila | voz | Disse que a gente não chegou. A gente voltou.
 Cena:nome_dalva | cavalo | Disse que o cavalinho era do pai.
 Escolha:cavalinho=dalva | mao | Ficou com o Fubá. Passou o dedo no lugar do nome.
 Escolha:segredo=contar | chave | Contei do balanço. Ela mandou dar as duas voltas na chave.
+PaoDaDalva | pao | Trouxe pão e perguntou da porta. Eu não tinha contado nada.
 Cena:colcha_fim | mao | Costurou uma colcha para a gente. Deixou um pedaço em branco.
 
 [cecilia] CeciliaFirstMeeting
@@ -31,6 +32,7 @@ Cena:caixa_fim | presente | Todo ano encomenda uma boneca. Todo ano ela não che
 [garrick] GarrickFirstMeeting
 Cena:roda_garrick | roda | Achou a roda da carroça.
 Cena:roda_pronta | cavalo | Não perguntou onde eu achei o cavalinho.
+Cena:cap2_garrick | chave | A tranca já estava pronta. Não quis cobrar.
 Cena:recado_fim | roda | Discutiu com o Rowan se a peça estava torta. Estava.
 
 [hazel] HazelFirstMeeting
@@ -38,6 +40,7 @@ Cena:retalho_hazel | chave | Quando o Rowan nasceu, fizeram três trancas e uma 
 
 [rowan] RowanFirstMeeting
 Cena:roda | roda | Foi mandado à gruta. Veio me chamar.
+Cena:cap2_rowan | balanco | Amarrou o balanço. Sabia que não tinha ventado.
 Cena:recado_volta | voz | Mandou recado por mim, para não ter que falar.
 
 [marina] MarinaFirstMeeting
@@ -63,6 +66,7 @@ Corda:bom | corda | Disse que eu sou {bom|boa}. Ele nunca fala isso para ningué
 [thorne] ThorneFirstMeeting
 Cena:telhado_pago | telhado | Meus galhos passaram na inspeção. Quase todos.
 Cena:chave | chave | Achou a chave do pai em cima da viga.
+Cena:cap2_tranca | chave | De noite, aqui, ninguém bate.
 Cena:dizem_thorne | marco | Ele não conhece a mulher da mata. Conhece as pedras.
 
 [rosa] RosaFirstMeeting
@@ -98,7 +102,7 @@ Cena:dizem_edith | neblina | Nunca ficou para ouvir a neblina.
 Cena:esconde_tomas | voz | Saiu do esconderijo com medo de eu ter ido embora.
 
 [wren] WrenFirstMeeting
-Cena:esconde_wren | foto | Se escondeu lendo, no meio da praça.
+Cena:esconde_wren | foto | Se escondeu atrás da ferraria, para ler em paz.
 
 [orvell] OrvellFirstMeeting
 

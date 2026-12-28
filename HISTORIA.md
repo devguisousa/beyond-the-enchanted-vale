@@ -194,7 +194,6 @@ Fica para uma pergunta de cada vez, quando o capítulo precisar:
 - O destino da mãe e o que os irmãos dizem sobre ela no capítulo 1. A proposta é só uma menção curta, sem explicar.
 - Com que frequência Borius exige uma criança.
 - Quem foi a criança entregue no lugar do pai, e quem a entregou.
-- O que há no livro do capítulo 2.
 - O passado da Morgana e a história de cada chefe.
 
 ## 6. Como a história chega ao jogador (decisões 111 e 113)

@@ -16,7 +16,7 @@ namespace EnchantedVale.NPCs
     {
         const float ArriveDistance = 0.05f, Acceleration = 5f, MakeRoomSpeed = 2.2f, LongestErrand = 32f;
         // forçando a passagem por este tempo, o herói atravessa, e só volta a esbarrar depois de se afastar
-        const float PushSeconds = 0.3f, PushAngle = 65f, PastDistance = 0.9f;
+        const float PushSeconds = 0.3f, PushAngle = 65f, PastDistance = 0.9f, WithHero = 2.6f;
         const double JumpMinutes = 30; // dormir, carregar ou adiantar a hora
 
         [SerializeField] CharacterView view;
@@ -31,6 +31,8 @@ namespace EnchantedVale.NPCs
         [SerializeField] RoadMap roads;
         [SerializeField] GameTime time;
 
+        [Tooltip("Opcional: a rotina só vale entre estas duas marcas da história. Fora disso, fica no lugar de sempre, como a Lina em casa.")]
+        [SerializeField] string routineFrom, routineUntil;
         [Tooltip("O que sai para fazer no meio do dia, antes de voltar ao lugar dele.")]
         [SerializeField] Errand[] errands;
 
@@ -57,22 +59,35 @@ namespace EnchantedVale.NPCs
         public float NoticeDistance { get => noticeDistance; set => noticeDistance = value; }
         public DialogueTrigger Talker => talker;
         /// <summary>O lugar de quem não tem rotina, como a Lina em casa. Nulo para quem tem.</summary>
-        public Vector2? Post => day == null && stops.Length > 0 ? stops[0].position : null;
+        public Vector2? Post => !HasDay && stops.Length > 0 ? stops[0].position : null;
+        /// <summary>Mora com o herói: a rotina depende da história, e ela nunca some nem aparece à vista dele.</summary>
+        public bool IsFamily => !string.IsNullOrEmpty(routineFrom);
+        bool HasDay => day != null && (!IsFamily || Saving.GameSession.IsStory && player.Story.Has(routineFrom) && !player.Story.Has(routineUntil));
         public bool IsTravelling => path.Count > 0;
         public bool IsTalking => talker.IsOpen;
         /// <summary>Em uma cena: o roteiro manda no corpo, e a rotina espera.</summary>
-        public bool IsPuppet { get; set; }
+        public bool IsPuppet
+        {
+            get => isPuppet;
+            set
+            {
+                isPuppet = value;
+                // sem isto, o último passo que ele deu continuaria para sempre, e ele escorregaria para longe
+                if (value && body != null) body.linearVelocity = Vector2.zero;
+            }
+        }
+        bool isPuppet;
         /// <summary>Há uma cena, e ele não é dela: não passeia, e só anda para abrir espaço.</summary>
         public bool IsExtra { get; set; }
         /// <summary>Com quem está de prosa: fica parado, de frente para ele.</summary>
         public NpcController Partner { get; set; }
         /// <summary>Na rua ou em uma sala, sem o herói por perto e sem ir a lugar nenhum.</summary>
-        public bool IsFreeToTalk => day != null && !IsInside && !IsTravelling && !approaching && !returning && !NoticesPlayer;
+        public bool IsFreeToTalk => HasDay && block >= 0 && !IsInside && !IsTravelling && !approaching && !returning && !NoticesPlayer;
         public bool IsPaused => IsFreeToTalk && (errand != null || route.WaitingAt >= 0);
         /// <summary>Saiu para resolver alguma coisa e ainda não voltou.</summary>
         public bool IsOnErrand => errand != null;
         /// <summary>Parado no lugar de trabalho, sem ninguém por perto.</summary>
-        public bool IsWorking => day != null && !IsInside && !IsTravelling && routine[block].works && errand == null && Partner == null && route.WaitingAt == 0 && !NoticesPlayer && !returning;
+        public bool IsWorking => HasDay && block >= 0 && !IsInside && !IsTravelling && routine[block].works && errand == null && Partner == null && route.WaitingAt == 0 && !NoticesPlayer && !returning;
 
         void Awake()
         {
@@ -97,7 +112,8 @@ namespace EnchantedVale.NPCs
         void Update()
         {
             if (IsPuppet) return;
-            if (day != null) FollowRoutine();
+            if (HasDay) FollowRoutine();
+            else if (block >= 0) StayHome();
             if (!IsExtra && !talker.IsOpen) MindErrands();
             if (!IsInside) view.Tick(body.linearVelocity, NoticesPlayer && !approaching ? ToPlayer : Partner != null ? Partner.transform.position - transform.position : LookAround(), Time.deltaTime);
         }
@@ -112,7 +128,7 @@ namespace EnchantedVale.NPCs
                 return body.linearVelocity;
             }
             if (errand is { } here && !IsTravelling) return here.look;
-            if (day == null || Time.time < nextGlance) return glance;
+            if (!HasDay || Time.time < nextGlance) return glance;
             nextGlance = Time.time + Random.Range(3f, 8f);
             // quase sempre de frente ou de lado; de costas para a rua, só andando
             return glance = Random.value < 0.45f ? Vector2.down : Random.value < 0.5f ? Vector2.left : Vector2.right;
@@ -120,7 +136,7 @@ namespace EnchantedVale.NPCs
 
         void MindErrands()
         {
-            if (day == null || block < 0) return;
+            if (!HasDay || block < 0) return;
             if (errand != null)
             {
                 if (IsTravelling || returning || Time.time < errandEnd || Partner != null) return;
@@ -179,7 +195,8 @@ namespace EnchantedVale.NPCs
             Vector2 wanted;
             if (IsInside || talker.IsOpen || Partner != null) wanted = Vector2.zero;
             else if (approaching) wanted = StepTo(meetingPoint, ref approaching, IsExtra ? MakeRoomSpeed : speed);
-            else if (IsExtra) wanted = Vector2.zero;
+            // o herói está parado com ele: conversa, gesto, loja ou ferraria. Ninguém vai embora no meio
+            else if (IsExtra || player.IsLocked && ToPlayer.sqrMagnitude < WithHero * WithHero) wanted = Vector2.zero;
             else if (NoticesPlayer) wanted = Vector2.zero;
             else if (returning) wanted = StepTo(post, ref returning, speed);
             else if (IsTravelling) wanted = Travel();
@@ -245,7 +262,8 @@ namespace EnchantedVale.NPCs
             if (talker.IsOpen) return;
 
             int now = day.IndexAt(time.Clock.Hour);
-            if (now == block && !jumped) return;
+            if (now == block && (!jumped || IsFamily)) return;
+            if (IsFamily && (InSight(body.position) || block < 0 && InSight(routine[now].stops[0].position))) return;
             int before = block;
             block = now;
             var current = routine[block];
@@ -266,6 +284,36 @@ namespace EnchantedVale.NPCs
             foreach (var point in roads.Graph.FindPath(body.position, current.StreetEnd)) path.Enqueue(point);
         }
 
+        const float SightDistance = 13f, SameMap = 30f;
+        bool InSight(Vector2 place) => Vector2.Distance(place, player.transform.position) < SightDistance;
+
+        /// <summary>A história fechou a rotina: volta para casa, fora da vista.</summary>
+        void StayHome()
+        {
+            if (InSight(body.position) && Vector2.Distance(body.position, stops[0].position) > SameMap) return;
+            block = -1;
+            path.Clear();
+            route = new PatrolRoute(stops, speed);
+            if (Vector2.Distance(body.position, stops[0].position) > SameMap) MoveTo(stops[0].position);
+        }
+
+        /// <summary>Depois de uma cena, fica no mapa em que a cena a deixou. A rotina a leva embora quando o herói se afastar.</summary>
+        void StayAround()
+        {
+            errand = null;
+            path.Clear();
+            approaching = returning = false;
+            lastMinutes = time.Clock.ElapsedMinutes;
+            int here = -1;
+            for (int i = 0; i < routine.Length; i++)
+                if (Vector2.Distance(body.position, routine[i].stops[0].position) < SameMap && (here < 0 || i == day.IndexAt(time.Clock.Hour))) here = i;
+            block = here;
+            if (here < 0) return; // em um mapa que não é da rotina: espera o herói sair de perto
+            route = Wander(routine[here].stops);
+            if (routine[here].throughDoor) return;
+            foreach (var point in roads.Graph.FindPath(body.position, routine[here].StreetEnd)) path.Enqueue(point);
+        }
+
         /// <summary>Entrou em uma cena: se estava dentro de casa, aparece.</summary>
         public void StepOut()
         {
@@ -278,7 +326,12 @@ namespace EnchantedVale.NPCs
         /// <summary>A cena acabou: volta a pé para onde a rotina manda. Falso para quem não tem rotina.</summary>
         public bool Resume()
         {
-            if (day == null) return false;
+            if (!HasDay) return false;
+            if (IsFamily)
+            {
+                StayAround();
+                return true;
+            }
             block = day.IndexAt(time.Clock.Hour);
             lastMinutes = time.Clock.ElapsedMinutes;
             route = Wander(routine[block].stops);

@@ -101,7 +101,7 @@ RegionGate -> RegionLoader (carrega Region_id, teleporta, descarrega a anterior)
 - `DialogueTrigger.Interceptor` deixa a história responder no lugar do texto de sempre. `ResourceNode` com `byHand` é o que se apanha do chão. `StoryProp` mostra ou esconde alguém entre duas marcas.
 - `Gathering` segura cada pessoa em um lugar durante uma festa e para o relógio (`GameTime.IsHeld`). Um lugar pode mudar depois de uma marca (`moves`). `RopeGame` (pular corda) e `ChaseGame` (pega-pega, com o jogador no controle) são chamados por `@jogo` em `Cenas.txt`. `HidingNoise` faz quem está escondido soltar um barulho.
 - `UI/Hud/Lembrancas.txt` tem o que se viveu com cada pessoa. `MemoryBook` lê, e `PeoplePage` mostra.
-- `NpcController` cuida da rotina e das saídas (`Errand`, preenchidas em `ValleyRoadBuilder.Residents.cs`). Nos testes, `StaysPut` deixa todos no lugar.
+- `NpcController` cuida da rotina e das saídas (`Errand`, preenchidas em `ValleyRoadBuilder.Residents.cs`). Nos testes, `StaysPut` deixa todos no lugar. Com `routineFrom` e `routineUntil`, a rotina só vale em um trecho da história, como a da Lina.
 - `SceneDirector` traz quem fala até o herói (`WayFinder`) e tira os outros do caminho. Em cena, o corpo do herói fica cinemático, para ninguém o empurrar da marca. `CameraFollow` roda depois de todos: um quadro de atraso faz a imagem tremer.
 - `Editor/ValleyRoad/Gestos.txt` tem as respostas aos gestos; `GestureReceiver` escolhe qual vale.
 - Na história, `RegionGate` só leva a uma região depois da marca `Abre:região`.
