@@ -74,19 +74,19 @@ namespace EnchantedVale.EditorTools
             public bool Sways;                            // balança com o vento
         }
 
-        static readonly ObjectSpec Tree = new() { Shadow = new Vector2(14, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-60, 16, 120, 134) };
+// a área em que a árvore clareia foi medida no desenho: fora dela, menos de um quarto do herói fica tapado.
+        // desconta os pés dele, que também acionam o gatilho
+        static ObjectSpec TreeSpec(Vector2 shadow, float trunk, Rect hides) => new() { Shadow = shadow, Solids = new[] { new Rect(-trunk, 0, trunk * 2f, 12) }, HidesHero = hides };
         static readonly ObjectSpec Bush = new() { SortLine = 4, Shadow = new Vector2(3, 3), Solids = new[] { new Rect(-14, 0, 28, 9) } };
         static readonly ObjectSpec Stone = new() { SortLine = 4, Shadow = new Vector2(2, 2), Solids = new[] { new Rect(-9, 0, 18, 8) } };
         static readonly ObjectSpec Plant = new() { SortLine = 2, HasShadow = false, Frames = 8, Sways = true };
-        static readonly ObjectSpec Pine = new() { Shadow = new Vector2(8, 3), Solids = new[] { new Rect(-13, 0, 26, 12) }, HidesHero = new Rect(-40, 16, 80, 118) };
-        static readonly ObjectSpec LowTree = new() { Shadow = new Vector2(12, 3), Solids = new[] { new Rect(-15, 0, 30, 12) }, HidesHero = new Rect(-56, 16, 112, 106) };
-        static readonly ObjectSpec YoungTree = new() { Shadow = new Vector2(6, 2), Solids = new[] { new Rect(-7, 0, 14, 9) }, HidesHero = new Rect(-28, 14, 56, 60) };
 
         static readonly Dictionary<string, ObjectSpec> Specs = new()
         {
             ["casa"] = new ObjectSpec { SortLine = 12, Shadow = new Vector2(8, 8), Solids = new[] { new Rect(-104, 3, 206, 57), new Rect(-25, -3, 50, 13) }, HidesHero = new Rect(-100, 64, 200, 126), Lamp = (new Vector2(-56, 54), 0.55f, 2.0f), WindowGlow = true },
-            ["arvore1"] = Tree, ["arvore2"] = Tree,
-            ["arvore3"] = Pine, ["arvore4"] = Pine, ["arvore5"] = LowTree, ["arvore6"] = LowTree, ["arvore7"] = YoungTree, ["arvore8"] = Pine,
+            ["arvore1"] = TreeSpec(new(14, 3), 15f, new Rect(-58, 18, 118, 128)), ["arvore2"] = TreeSpec(new(14, 3), 15f, new Rect(-59, 18, 120, 130)),
+            ["arvore3"] = TreeSpec(new(8, 3), 13f, new Rect(-26, 18, 52, 120)), ["arvore4"] = TreeSpec(new(8, 3), 13f, new Rect(-34, 18, 70, 124)), ["arvore8"] = TreeSpec(new(8, 3), 13f, new Rect(-26, 18, 52, 96)),
+            ["arvore5"] = TreeSpec(new(12, 3), 15f, new Rect(-55, 18, 108, 102)), ["arvore6"] = TreeSpec(new(12, 3), 15f, new Rect(-55, 18, 108, 102)), ["arvore7"] = TreeSpec(new(6, 2), 7f, new Rect(-20, 18, 40, 50)),
             ["arbusto1"] = Bush, ["arbusto2"] = Bush, ["arbusto3"] = Bush, ["arbusto4"] = Bush, ["arbusto5"] = Bush,
             ["capim1"] = Plant, ["capim2"] = Plant, ["capim3"] = Plant, ["samambaia"] = Plant, ["taboa"] = Plant,
             ["cogumelos"] = new ObjectSpec { SortLine = 2, HasShadow = false },
@@ -115,6 +115,7 @@ namespace EnchantedVale.EditorTools
         public static void Build()
         {
             layout = LoadLayout(LayoutPath);
+            regionList = null;
             texts = null; // relê Falas.txt a cada construção
             lit = AssetDatabase.LoadAssetAtPath<Material>(Materials + "Sprite-Lit-Default.mat");
             unlit = AssetDatabase.LoadAssetAtPath<Material>(Materials + "Sprite-Unlit-Default.mat");
@@ -140,12 +141,15 @@ namespace EnchantedVale.EditorTools
             BuildAmbientLight(time);
             BuildSound(hero, time);
             BuildLife(hero, time);
+            BuildRegionLinks(hero, time, fader, saves);
+            BuildWorldMap(hero);
             SetReferences(saves, ("places", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()), ("hud", UnityEngine.Object.FindFirstObjectByType<Hud>()));
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
+            var regions = BuildRegions();
             BuildMainMenu();
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(MenuScenePath, true), new EditorBuildSettingsScene(ScenePath, true) };
+            EditorBuildSettings.scenes = new[] { MenuScenePath, ScenePath }.Concat(regions).Select(p => new EditorBuildSettingsScene(p, true)).ToArray();
             AssetDatabase.SaveAssets();
             Debug.Log("[Vale] Cena construída em " + ScenePath);
         }
@@ -208,7 +212,8 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("target").objectReferenceValue = hero;
             var areas = data.FindProperty("areas");
             var rooms = LoadRooms();
-            var caves = CaveAreas();
+            // as grutas e as regiões, cada uma com a própria beirada
+            var caves = CaveAreas().Concat(RegionAreas()).ToArray();
             areas.arraySize = 3 + rooms.Length + caves.Length;
             for (int i = 0; i < caves.Length; i++) areas.GetArrayElementAtIndex(3 + rooms.Length + i).rectValue = caves[i];
             for (int i = 0; i < rooms.Length; i++) areas.GetArrayElementAtIndex(3 + i).rectValue = new Rect(RoomPlaces[rooms[i].name], new Vector2(rooms[i].width, rooms[i].height) / Ppu);
@@ -220,11 +225,12 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        static void BuildGround()
+        /// <param name="art">Pasta com o chão. Cada região tem o seu.</param>
+        static void BuildGround(string art = TileArt, string tileFolder = TileArt)
         {
             var center = new Vector2(0.5f, 0.5f);
-            var tiles = ArtImporter.ImportSheet(TileArt + "/grama_terra.png", layout.tile, center).Select(TileFor).ToList();
-            tiles.Add(TileFor(ArtImporter.ImportSingle(TileArt + "/grama_lisa.png")));
+            var tiles = ArtImporter.ImportSheet(art + "/grama_terra.png", layout.tile, center).Select(s => TileFor(s, tileFolder)).ToList();
+            tiles.Add(TileFor(ArtImporter.ImportSingle(art + "/grama_lisa.png"), tileFolder));
 
             var grid = new GameObject("Ground").AddComponent<Grid>();
             grid.transform.position = new Vector3(origin.x, origin.y + layout.height / Ppu - layout.rows, 0f);
@@ -243,7 +249,7 @@ namespace EnchantedVale.EditorTools
             }
 
             // manchas largas de tom, para o gramado não parecer uma grade
-            var patches = NewSprite("Grass Patches", ArtImporter.ImportSingle(TileArt + "/manchas_grama.png"), -95);
+            var patches = NewSprite("Grass Patches", ArtImporter.ImportSingle(art + "/manchas_grama.png"), -95);
             patches.transform.SetParent(grid.transform, false);
             patches.transform.position = (Vector3)origin + new Vector3(layout.width, layout.height) / Ppu / 2f;
             patches.drawMode = SpriteDrawMode.Tiled;
@@ -254,7 +260,7 @@ namespace EnchantedVale.EditorTools
         {
             var parent = new GameObject(parentName).transform;
             var scenery = layout.objects.Where(o => o.name != PlotName).ToArray();
-            var prefabs = scenery.Select(o => PrefabFor(o.name)).Distinct().ToDictionary(n => n, ObjectPrefab);
+            var prefabs = scenery.Select(o => PrefabFor(o.name)).Distinct().ToDictionary(n => n, n => ObjectPrefab(n));
             foreach (var o in scenery)
             {
                 var type = PrefabFor(o.name);
@@ -264,9 +270,9 @@ namespace EnchantedVale.EditorTools
             }
         }
 
-        static GameObject ObjectPrefab(string name)
+        static GameObject ObjectPrefab(string name, ObjectSpec spec = null, string path = null)
         {
-            var spec = Specs[name];
+            spec ??= Specs[name];
             var frames = Enumerable.Range(0, spec.Frames).Select(i => ArtImporter.ImportSingle($"{spec.Art}/{name}_{i}.png", 0.5f, spec.SortLine)).ToArray();
             var root = NewSprite(name, spec.Frames > 0 ? frames[0] : ArtImporter.ImportSingle($"{spec.Art}/{name}.png", 0.5f, spec.SortLine), spec.Order).gameObject;
             if (spec.Frames > 0) Animate(root, frames, spec.Sways ? 6f : 8f, spec.Sways ? 0.7f : 0f);
@@ -301,7 +307,7 @@ namespace EnchantedVale.EditorTools
                 SetReferences(glow.gameObject.AddComponent<NightGlow>(), ("sprite", glow));
             }
             if (spec.PromptHeight.HasValue) AddDialogue(root, spec.PromptHeight.Value - spec.SortLine, name is "placa" or "quadro" ? "Ler" : "Examinar");
-            return SavePrefab(root, Root + "/Prefabs/Environment/" + name + ".prefab");
+            return SavePrefab(root, path ?? Root + "/Prefabs/Environment/" + name + ".prefab");
         }
 
         static BoxCollider2D AddBox(GameObject root, Rect pixels, float sortLine)
@@ -384,9 +390,9 @@ namespace EnchantedVale.EditorTools
             return light;
         }
 
-        static TileBase TileFor(Sprite sprite)
+        static TileBase TileFor(Sprite sprite, string folder)
         {
-            var tile = LoadOrCreate<Tile>($"{TileArt}/Tiles/{sprite.name}.asset");
+            var tile = LoadOrCreate<Tile>($"{folder}/Tiles/{sprite.name}.asset");
             tile.sprite = sprite;
             tile.colliderType = Tile.ColliderType.None;
             EditorUtility.SetDirty(tile);

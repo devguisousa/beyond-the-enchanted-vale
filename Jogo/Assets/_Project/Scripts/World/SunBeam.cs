@@ -16,6 +16,7 @@ namespace EnchantedVale.World
 
         void Awake()
         {
+            if (time == null) time = WorldAnchor.Time;
             image = GetComponent<SpriteRenderer>();
             seed = transform.position.x;
         }

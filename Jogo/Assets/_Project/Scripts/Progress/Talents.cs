@@ -40,7 +40,7 @@ namespace EnchantedVale.Progress
         public static readonly IReadOnlyList<TalentInfo> All = new[]
         {
             new TalentInfo(Talent.FirmHand, Branch.Blows, "Mão firme", "espada", 1.5f, 0, "Golpes de arma causam {0}% mais dano."),
-            new TalentInfo(Talent.LightArm, Branch.Blows, "Braço leve", "adagas", 0.5f, 0, "Golpes de arma gastam {0}% menos energia."),
+            new TalentInfo(Talent.LightArm, Branch.Blows, "Braço leve", "adagas", 0.45f, 0, "Golpes e tiros saem {0}% mais depressa."),
             new TalentInfo(Talent.KeenEye, Branch.Blows, "Olho clínico", "facas", 0.35f, SecondStep, "{0}% de chance de um golpe acertar em cheio."),
             new TalentInfo(Talent.LastWord, Branch.Blows, "Última palavra", "martelo", 1.2f, SecondStep, "O último golpe da sequência causa {0}% mais dano."),
             new TalentInfo(Talent.InnerFlame, Branch.Spells, "Chama de dentro", "cajado", 1.5f, 0, "Magias causam {0}% mais dano."),

@@ -87,7 +87,7 @@ namespace EnchantedVale.NPCs
 
         void LateUpdate()
         {
-            if (npc.IsInside)
+            if (npc.IsInside || npc.IsPuppet)
             {
                 bubble.enabled = false;
                 StopGesture();

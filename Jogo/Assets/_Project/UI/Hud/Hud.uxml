@@ -105,8 +105,20 @@
             <ui:Label name="item-name" picking-mode="Ignore" />
             <ui:VisualElement name="hotbar" picking-mode="Ignore" />
         </ui:VisualElement>
+        <ui:VisualElement name="world-map">
+            <ui:VisualElement name="world-sheet" picking-mode="Ignore" />
+            <ui:Label name="world-count" class="wood-tag" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="scene-top" class="scene-bar" picking-mode="Ignore" />
         <ui:VisualElement name="scene-bottom" class="scene-bar" picking-mode="Ignore" />
+        <ui:VisualElement name="scene-cover" picking-mode="Ignore" />
+        <ui:VisualElement name="speech-tail" picking-mode="Ignore" />
+        <ui:VisualElement name="speech" picking-mode="Ignore">
+            <ui:Label name="speech-name" picking-mode="Ignore" />
+            <ui:Label name="speech-text" picking-mode="Ignore" />
+            <ui:VisualElement name="speech-arrow" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="choices" />
         <ui:VisualElement name="place-title" picking-mode="Ignore">
             <ui:Label name="place-name" picking-mode="Ignore" />
         </ui:VisualElement>

@@ -47,7 +47,8 @@ namespace EnchantedVale.Progress
         public float MaxHealth => HealthAt(Level) + Bonus(Talent.ThickSkin);
         public float MaxEnergy => EnergyAt(Level) + Bonus(Talent.DeepLungs);
         public float DamageWith(ItemKind kind) => (1f + StrengthPerLevel * (Level - 1)) * (1f + Bonus(kind == ItemKind.Staff ? Talent.InnerFlame : Talent.FirmHand));
-        public float BlowCost => 1f - Bonus(Talent.LightArm);
+        /// <summary>Multiplica o tempo de cada golpe: menor é mais rápido.</summary>
+        public float BlowPace => 1f / (1f + Bonus(Talent.LightArm));
         public float SpellCost => 1f - Bonus(Talent.LongBreath);
         public float DodgeCost => 1f - Bonus(Talent.LightFeet);
         public float CriticalChance => Bonus(Talent.KeenEye);

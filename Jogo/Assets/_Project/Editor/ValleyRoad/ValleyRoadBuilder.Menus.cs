@@ -67,6 +67,28 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        static Wardrobe BuildWardrobe()
+        {
+            var asset = LoadOrCreate<Wardrobe>(Root + "/ScriptableObjects/Characters/Wardrobe.asset");
+            var data = new SerializedObject(asset);
+            data.FindProperty("file").objectReferenceValue = AssetDatabase.LoadAssetAtPath<TextAsset>(HeroArt + "/wardrobe.json");
+            data.ApplyModifiedPropertiesWithoutUndo(); // as listas de penteados e acessórios vêm do arquivo
+            var stamps = data.FindProperty("stamps");
+            var bodies = new[] { "heroi", "heroina" };
+            stamps.arraySize = bodies.Length;
+            for (int i = 0; i < bodies.Length; i++)
+            {
+                var item = stamps.GetArrayElementAtIndex(i);
+                item.FindPropertyRelative("body").stringValue = bodies[i];
+                Object[] Stamp(string kind, int count) => Enumerable.Range(0, count).Select(k => k == 0 ? null : (Object)ArtImporter.ImportReadable($"{HeroArt}/{bodies[i]}_{kind}_{k}.png")).ToArray();
+                SetArray(item.FindPropertyRelative("hairs"), Stamp("cabelo", asset.Hairs.Count));
+                SetArray(item.FindPropertyRelative("accessories"), Stamp("acessorio", asset.Accessories.Count));
+            }
+            data.ApplyModifiedPropertiesWithoutUndo();
+            EditorUtility.SetDirty(asset);
+            return asset;
+        }
+
         static SaveManager BuildSaves(PlayerController hero, GameTime time, Garden garden)
         {
             var catalog = LoadOrCreate<GameCatalog>(Root + "/ScriptableObjects/GameCatalog.asset");
@@ -74,6 +96,7 @@ namespace EnchantedVale.EditorTools
             SetArray(data.FindProperty("items"), AllItems());
             SetArray(data.FindProperty("crops"), AllCrops());
             SetArray(data.FindProperty("appearances"), Appearance("man", "Homem", false, "homem", "heroi", "HeroSprites"), Appearance("woman", "Mulher", true, "mulher", "heroina", "HeroineSprites"));
+            data.FindProperty("wardrobe").objectReferenceValue = BuildWardrobe();
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(catalog);
 

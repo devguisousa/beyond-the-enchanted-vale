@@ -40,28 +40,44 @@ Label { margin: 0; padding: 0; }
 }
 .menu-button:hover, .menu-button:focus { translate: -4px 0; }
 
-#appearance-row { flex-direction: row; flex-shrink: 0; justify-content: center; margin-bottom: 5px; }
+/* criação do protagonista */
+#naming { width: 480px; height: 340px; padding-top: 12px; padding-bottom: 10px; }
+#menu #naming { margin-right: 56px; }
+#naming-columns { flex-direction: row; flex-grow: 1; }
+#naming-left { width: 150px; flex-shrink: 0; align-items: stretch; margin-right: 12px; }
+#naming-right { flex-grow: 1; }
+#hero-turn { height: 196px; margin: 0 0 5px 0; padding: 0; overflow: hidden; border-width: 0; border-radius: 0; background-color: rgba(0, 0, 0, 0); background-image: url("../../Art/UI/Frames/espaco.png"); -unity-slice-left: 6; -unity-slice-right: 6; -unity-slice-top: 6; -unity-slice-bottom: 6; }
+#hero-turn:hover, #hero-turn:focus { background-image: url("../../Art/UI/Frames/espaco_escolhido.png"); }
+/* o quadro tem 80 px: três vezes maior, com a sobra cortada pela moldura */
+#hero-preview-picture { position: absolute; width: 240px; height: 240px; left: -45px; top: -14px; }
+#appearance-row { flex-direction: row; flex-shrink: 0; justify-content: space-between; }
+#name-row { flex-direction: row; align-items: center; margin-bottom: 4px; }
+.look-row { flex-direction: row; align-items: center; height: 25px; }
+.look-title { width: 84px; font-size: 16px; -unity-text-align: middle-left; color: rgb(196, 176, 150); }
+.look-arrow { width: 26px; height: 22px; padding: 0 0 2px 0; margin: 0; font-size: 15px; }
+.look-value { flex-grow: 1; flex-direction: row; align-items: center; justify-content: center; }
+.look-value > Label { font-size: 16px; color: rgb(255, 232, 168); }
+.look-swatch { width: 12px; height: 12px; margin-right: 6px; border-width: 1px; border-color: rgb(16, 12, 24); }
+#naming-buttons { flex-direction: row; justify-content: space-between; flex-shrink: 0; }
+#naming-buttons > Button { width: 130px; margin: 0; }
 
 .appearance {
-    width: 92px; height: 80px;
-    margin: 0 4px;
+    width: 72px; height: 24px;
+    margin: 0;
     padding: 0 0 2px 0;
     font-size: 15px;
     color: rgb(186, 164, 140);
-    -unity-text-align: lower-center;
+    -unity-text-align: middle-center;
     background-color: rgba(0, 0, 0, 0);
     background-image: url("../../Art/UI/Frames/espaco.png");
+    border-width: 0; border-radius: 0;
     -unity-slice-left: 6; -unity-slice-right: 6; -unity-slice-top: 6; -unity-slice-bottom: 6;
-    border-width: 0;
-    border-radius: 0;
 }
-
 .appearance:hover, .appearance:focus { color: rgb(244, 234, 210); }
 .appearance.chosen { color: rgb(255, 232, 168); background-image: url("../../Art/UI/Frames/espaco_escolhido.png"); }
-.appearance-picture { position: absolute; left: 50%; top: 5px; width: 44px; height: 54px; margin-left: -22px; }
-#name-label { flex-shrink: 0; font-size: 15px; margin: 0 0 1px 2px; color: rgb(196, 176, 150); }
+#name-label { width: 84px; flex-shrink: 0; font-size: 16px; -unity-text-align: middle-left; color: rgb(196, 176, 150); }
 
-#hero-name { margin: 0 0 6px 0; font-size: 18px; }
+#hero-name { margin: 0; flex-grow: 1; font-size: 18px; }
 #hero-name > .unity-text-field__input {
     height: 26px;
     padding: 0 7px;
@@ -177,3 +193,8 @@ Label { margin: 0; padding: 0; }
 #saves-question { width: 340px; font-size: 18px; white-space: normal; -unity-text-align: middle-center; margin-bottom: 14px; }
 #saves-answers { flex-direction: row; justify-content: center; }
 #saves-answers > Button { width: 130px; margin: 0 6px; }
+
+/* páginas dos jogos salvos: no pé, à direita. A nota fica à esquerda */
+#saves .pager { position: absolute; right: 20px; bottom: 11px; width: 104px; height: 24px; flex-direction: row; align-items: center; justify-content: space-between; }
+#saves .pager .wood-button { width: 28px; padding-left: 0; padding-right: 0; }
+#saves .pager .number { font-size: 16px; color: rgb(255, 232, 168); }

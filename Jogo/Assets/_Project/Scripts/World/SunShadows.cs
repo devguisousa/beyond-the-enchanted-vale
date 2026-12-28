@@ -21,6 +21,7 @@ namespace EnchantedVale.World
 
         void Awake()
         {
+            if (time == null) time = WorldAnchor.Time;
             places = new Vector3[shadows.Length];
             widths = new float[shadows.Length];
             for (int i = 0; i < shadows.Length; i++)

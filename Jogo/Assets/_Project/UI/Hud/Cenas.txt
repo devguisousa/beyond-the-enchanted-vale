@@ -1,0 +1,129 @@
+# As cenas da história. É aqui que se muda fala, movimento e ritmo.
+#
+# [nome da cena]
+# quem: fala                        balão sobre a cabeça de quem fala. {nome} e {o|a} funcionam como em Falas.txt
+# @poe quem lugar:x,y lado          coloca alguém em um ponto, olhando para norte, sul, leste ou oeste
+# @anda quem lugar:x,y ritmo        anda até lá. 1.5 é passo calmo, 2.8 é correndo
+# @vira quem lado                   ou o nome de outra pessoa, para olhar para ela
+# @espera segundos                  silêncio também conta história
+# @camera lugar:x,y segundos        leva a câmera. @segue quem  volta a acompanhar alguém
+# @som Nome                         um efeito de Audio/Sfx
+# @emocao quem balao                um balão de Art/UI/Emotes
+# @vislumbre Objeto segundos        algo que aparece só por um instante
+# @leva Objeto lugar:x,y            muda uma coisa de lugar, e ela fica lá
+# @escuro  @claro  @hora 16.5
+# @pergunta chave                   seguida das opções: > texto | destino. A resposta fica guardada
+# :destino                          para onde uma opção leva. @vai destino pula direto
+# @& antes de uma ação              começa e já passa para a linha seguinte
+#
+# lugares: v = vale, em tiles; c = dentro de casa, em pixels
+
+[chegada]
+@hora 16.4
+@poe heroi v:33.5,21 oeste
+@poe lina v:32.2,21.3 oeste
+@poe morgana v:26.3,19.4 sul
+@segue heroi
+@&anda heroi v:27.5,21 1.5
+@anda lina v:25,21 2.3
+@vira lina heroi
+lina: Anda, {nome}! Você anda igual gente velha!
+heroi: Eu tô carregando as suas malas. As duas.
+lina: Três. Tem a das pedras.
+heroi: Você trouxe uma mala de pedra?
+lina: De pedras. É diferente.
+@&anda lina v:17.5,22.7 2.8
+@anda heroi v:19.8,22.3 2
+@camera v:14,20.6 1.8
+@espera 0.5
+lina: É aquela. É aquela, né? Fala que é aquela.
+heroi: É. Igualzinha à foto.
+lina: Na foto ela tinha telhado.
+heroi: Detalhe.
+@anda lina v:12.8,21.2 2.2
+@vira lina norte
+@espera 0.8
+@vislumbre Environment/casa/Window_Glow 0.55
+@espera 1
+lina: {nome}... tinha alguém na janela.
+@segue heroi
+@anda heroi v:14.4,21.8 2.2
+@vira heroi norte
+heroi: A casa tá fechada faz anos, Lina. E a chave tá comigo.
+@vira lina heroi
+lina: Então alguém esqueceu de sair.
+@som FarCreak
+@emocao heroi gota
+@espera 0.9
+heroi: Vem. Quem chegar por último fica com a cama dura.
+lina: Não vale! Eu já tô na frente!
+@&anda lina v:12,19.6 3
+@anda heroi v:12.2,20.4 2.4
+@escuro
+@som Door
+@poe lina c:190,236 norte
+@poe heroi c:214,248 norte
+@segue heroi
+@claro
+@anda lina c:150,176 1.7
+@vira lina oeste
+lina: Tem duas camas. Certinho!
+@anda heroi c:176,196 1.5
+@vira heroi oeste
+lina: E o lençol tá limpinho. Olha. Tá até cheirando.
+@espera 1.1
+@pergunta lencois
+> Alguém do vilarejo deve ter arrumado pra gente. | gentileza
+> Não mexe em nada até eu olhar a casa toda. | cuidado
+> O pai devia ter um vizinho muito bom. | vizinho
+:gentileza
+lina: Então a gente tem que agradecer! Amanhã eu pergunto pra todo mundo quem foi.
+@vai fim
+:cuidado
+@vira lina heroi
+lina: Tá. Mas olha rápido, que eu tô com sono.
+@espera 0.5
+lina: ...E olha debaixo da minha também.
+@vai fim
+:vizinho
+@vira lina heroi
+lina: O pai nunca falou de vizinho nenhum.
+heroi: O pai nunca falou de muita coisa.
+@vai fim
+:fim
+@espera 0.5
+@vira lina sul
+lina: Eu gostei daqui.
+@emocao lina coracao
+@espera 0.8
+
+[primeira_noite]
+@escuro
+@hora 3.1
+@leva cadeira c:80,172
+@poe heroi c:80,206 leste
+@poe lina c:184,118 norte
+@segue heroi
+@espera 0.8
+@claro
+@espera 0.9
+@som Whisper
+@espera 1.2
+heroi: Lina?
+@anda heroi c:140,170 1.1
+heroi: São três da manhã. O que você tá fazendo aí?
+@espera 0.8
+lina: Ela pediu pra eu não te acordar.
+@espera 1.2
+heroi: Ela quem?
+@espera 1.6
+@vira lina heroi
+lina: Ela quem o quê?
+@espera 0.8
+heroi: ...Nada. Volta pra cama.
+@anda lina c:150,166 1.2
+@vira heroi oeste
+@camera c:90,150 2.2
+@espera 1.2
+@som Breath
+@espera 1.4

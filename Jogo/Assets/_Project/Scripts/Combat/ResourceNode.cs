@@ -36,6 +36,7 @@ namespace EnchantedVale.Combat
         {
             standing.Clear();
             all.Clear();
+            remembered.Clear();
         }
 
         /// <summary>Estável: vem do minério e do lugar dele no mapa, e vai para o jogo salvo.</summary>
@@ -45,11 +46,25 @@ namespace EnchantedVale.Combat
 
         void Awake()
         {
+            if (hero == null) hero = WorldAnchor.Hero;
+            if (time == null) time = WorldAnchor.Time;
             image = GetComponent<SpriteRenderer>();
             solid = GetComponent<Collider2D>();
             place = transform.position;
             Id = $"{item.Id}@{Mathf.RoundToInt(place.x * 32f)},{Mathf.RoundToInt(place.y * 32f)}";
-            Stand();
+            // de volta a uma região: o que foi quebrado continua quebrado
+            if (remembered.TryGetValue(Id, out int day)) Load(day);
+            else Stand();
+        }
+
+        /// <summary>Quando cada veio de uma região descarregada foi quebrado.</summary>
+        static readonly Dictionary<string, int> remembered = new();
+        public static IReadOnlyDictionary<string, int> Remembered => remembered;
+
+        public static void Remember(IEnumerable<(string id, int day)> nodes)
+        {
+            remembered.Clear();
+            foreach (var (id, day) in nodes) remembered[id] = day;
         }
 
         void OnEnable()
@@ -80,6 +95,7 @@ namespace EnchantedVale.Combat
         void Stand()
         {
             left = blows;
+            remembered.Remove(Id);
             image.enabled = solid.enabled = true;
             if (!standing.Contains(this)) standing.Add(this);
         }
@@ -99,6 +115,7 @@ namespace EnchantedVale.Combat
         {
             left = 0;
             brokenDay = day;
+            remembered[Id] = day;
             image.enabled = solid.enabled = false;
             standing.Remove(this);
         }

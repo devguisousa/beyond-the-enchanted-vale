@@ -132,7 +132,7 @@ namespace EnchantedVale.EditorTools
             AddBox(sprite.gameObject, new Rect(-half, 0f, half * 2f, 10f), sortLine);
             if (name.StartsWith("estatua") || name is "coluna1" or "coluna2" or "coluna3") AddCaster(sprite);
             if (name.StartsWith("minerio")) BuildNode(sprite.gameObject, name, hero, time);
-            if (name == "bau") BuildChest(root, sprite, position);
+            if (name == "bau") BuildChest(root, sprite, position, "CaveChest1", 40, MushroomItem(), 5);
         }
 
         static void BuildNode(GameObject rock, string name, PlayerController hero, GameTime time)
@@ -147,15 +147,16 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        static void BuildChest(Transform root, SpriteRenderer sprite, Vector3 position)
+        /// <param name="id">Estável: vai para o jogo salvo.</param>
+        static void BuildChest(Transform root, SpriteRenderer sprite, Vector3 position, string id, int coins, ItemData item, int count)
         {
             var reach = Spot(root, "Chest", position + Vector3.down * (3f / Ppu), new Vector2(34f, 22f));
             var chest = reach.AddComponent<TreasureChest>();
-            SetReferences(chest, ("item", MushroomItem()), ("image", sprite), ("opened", ArtImporter.ImportSingle(CaveArt + "/bau_aberto.png", 0.5f, 4f)), ("prompt", AddPrompt(reach, 46f)));
+            SetReferences(chest, ("item", item), ("image", sprite), ("opened", ArtImporter.ImportSingle(CaveArt + "/bau_aberto.png", 0.5f, 4f)), ("prompt", AddPrompt(reach, 46f)));
             var data = new SerializedObject(chest);
-            data.FindProperty("id").stringValue = "CaveChest1";
-            data.FindProperty("coins").intValue = 40;
-            data.FindProperty("count").intValue = 5;
+            data.FindProperty("id").stringValue = id;
+            data.FindProperty("coins").intValue = coins;
+            data.FindProperty("count").intValue = count;
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -195,7 +196,7 @@ namespace EnchantedVale.EditorTools
             enemy.FindProperty("stride").floatValue = sheet.stride;
         }
 
-        static void BuildMonster(Transform root, string name, Vector3 position, Rect area, PlayerController hero, GameTime time, EffectLibrary library, int index)
+        static Enemy BuildMonster(Transform root, string name, Vector3 position, Rect area, PlayerController hero, GameTime time, EffectLibrary library, int index)
         {
             var shape = Shapes[name];
             var sheet = SheetOf(name);
@@ -266,6 +267,7 @@ namespace EnchantedVale.EditorTools
             }
             data.ApplyModifiedPropertiesWithoutUndo();
             if (name == "fungo") AddSpores(go, enemy);
+            return enemy;
         }
 
         static void AddSpores(GameObject go, Enemy fungus)
@@ -434,18 +436,18 @@ namespace EnchantedVale.EditorTools
         }
 
         // ---------------------------------------------------------------- itens
-        static ItemData OldSword() => Weapon(Item("old_sword", "Espada velha", "espada", ItemKind.Weapon, "A lâmina tem uns dentes, mas ainda corta.", 1), WeaponStyle.Sword, DamageKind.Physical, 12f, 1.35f, 11f, 0.42f, 90);
+        static ItemData OldSword() => Weapon(Item("old_sword", "Espada velha", "espada", ItemKind.Weapon, "A lâmina tem uns dentes, mas ainda corta.", 1), WeaponStyle.Sword, DamageKind.Physical, 12f, 1.35f, 0f, 0.42f, 90);
         static ItemData OldStaff() => Weapon(Item("old_staff", "Cajado torto", "cajado", ItemKind.Staff, "Um galho com um cristal preso. Às vezes, ele esquenta sozinho.", 1), WeaponStyle.Staff, DamageKind.Magic, 11f, 0f, 0f, 0.42f);
 
-        /// <summary>As outras armas: uma de cada tipo, todas simples. As melhores virão da forja.</summary>
+        /// <summary>As outras armas: uma de cada tipo, todas simples. Só arco, besta e magia gastam energia. As melhores virão da forja.</summary>
         static ItemData[] MoreWeapons() => new[]
         {
-            Weapon(Item("twin_daggers", "Adagas gêmeas", "adagas", ItemKind.Weapon, "Leves e rápidas. É preciso chegar bem perto.", 1), WeaponStyle.Daggers, DamageKind.Physical, 9f, 1.05f, 7f, 0.3f, 130),
-            Weapon(Item("hunting_spear", "Lança de caça", "lanca", ItemKind.Weapon, "Alcança longe, mas só o que está bem na frente.", 1), WeaponStyle.Spear, DamageKind.Physical, 13f, 2.1f, 13f, 0.5f, 100),
-            Weapon(Item("war_hammer", "Marreta de guerra", "martelo", ItemKind.Weapon, "Demora a subir. Quando desce, não tem conversa.", 1), WeaponStyle.Hammer, DamageKind.Physical, 27f, 1.55f, 22f, 0.82f, 80),
-            Weapon(Item("yew_bow", "Arco de teixo", "arco", ItemKind.Weapon, "A corda é nova. O resto, nem tanto.", 1), WeaponStyle.Bow, DamageKind.Physical, 14f, 0f, 10f, 0.6f, 90),
-            Weapon(Item("iron_crossbow", "Besta de ferro", "besta", ItemKind.Weapon, "Um tiro forte, que atravessa. Depois, é recarregar.", 1), WeaponStyle.Crossbow, DamageKind.Physical, 25f, 0f, 16f, 1f, 70),
-            Weapon(Item("throwing_knives", "Facas de arremesso", "facas", ItemKind.Weapon, "Voam pouco, mas saem uma atrás da outra.", 1), WeaponStyle.Knives, DamageKind.Physical, 8f, 0f, 6f, 0.34f, 140),
+            Weapon(Item("twin_daggers", "Adagas gêmeas", "adagas", ItemKind.Weapon, "Leves e rápidas. É preciso chegar bem perto.", 1), WeaponStyle.Daggers, DamageKind.Physical, 9f, 1.05f, 0f, 0.3f, 130),
+            Weapon(Item("hunting_spear", "Lança de caça", "lanca", ItemKind.Weapon, "Alcança longe, mas só o que está bem na frente.", 1), WeaponStyle.Spear, DamageKind.Physical, 13f, 2.1f, 0f, 0.5f, 100),
+            Weapon(Item("war_hammer", "Marreta de guerra", "martelo", ItemKind.Weapon, "Demora a subir. Quando desce, não tem conversa.", 1), WeaponStyle.Hammer, DamageKind.Physical, 27f, 1.55f, 0f, 0.82f, 80),
+            Weapon(Item("yew_bow", "Arco de teixo", "arco", ItemKind.Weapon, "A corda é nova. O resto, nem tanto.", 1), WeaponStyle.Bow, DamageKind.Physical, 14f, 0f, 3f, 0.6f, 90),
+            Weapon(Item("iron_crossbow", "Besta de ferro", "besta", ItemKind.Weapon, "Um tiro forte, que atravessa. Depois, é recarregar.", 1), WeaponStyle.Crossbow, DamageKind.Physical, 25f, 0f, 5f, 1f, 70),
+            Weapon(Item("throwing_knives", "Facas de arremesso", "facas", ItemKind.Weapon, "Voam pouco, mas saem uma atrás da outra.", 1), WeaponStyle.Knives, DamageKind.Physical, 8f, 0f, 0f, 0.34f, 140),
             Weapon(Item("ember_grimoire", "Grimório das brasas", "grimorio", ItemKind.Staff, "As páginas são quentes. Magia de fogo.", 1), WeaponStyle.EmberGrimoire, DamageKind.Fire, 11f, 0f, 0f, 0.48f),
             Weapon(Item("tide_grimoire", "Grimório das marés", "grimorio_agua", ItemKind.Staff, "Nunca seca por completo. Magia de água.", 1), WeaponStyle.TideGrimoire, DamageKind.Water, 11f, 0f, 0f, 0.48f),
         };

@@ -19,7 +19,7 @@ namespace EnchantedVale.Menu
         static readonly (Command command, string name, string mouse)[] Commands =
         {
             (Command.Strike, "Golpear", "botão esquerdo"), (Command.Guard, "Defender", "botão direito"), (Command.Spell, "Feitiço de chão", null), (Command.Special, "Especial", null),
-            (Command.Dodge, "Esquivar", null), (Command.Eat, "Comer", null), (Command.Gift, "Presentear", null), (Command.Bag, "Mochila", null),
+            (Command.Dodge, "Esquivar", null), (Command.Eat, "Comer", null), (Command.Gift, "Presentear", null), (Command.Bag, "Mochila", null), (Command.Map, "Mapa", null),
         };
 
         readonly VisualElement root, page, tabs;

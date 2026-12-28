@@ -22,6 +22,7 @@ namespace EnchantedVale.World
             [Tooltip("Vento: soma à direção de cada um.")] public Vector2 drift;
             [Tooltip("0 = de dia, 1 = de noite.")] public float darkness;
             [Tooltip("Acende e apaga devagar.")] public bool blinks;
+            [Tooltip("A qualquer hora: neve e fuligem.")] public bool always;
         }
 
         sealed class Mote { public SpriteRenderer Image; public Kind Kind; public float Seed; public int Variant; public Vector2 Place; }
@@ -39,6 +40,7 @@ namespace EnchantedVale.World
 
         void Start()
         {
+            if (time == null) time = WorldAnchor.Time;
             view = Camera.main.transform;
             var all = new System.Collections.Generic.List<Mote>();
             foreach (var kind in kinds)
@@ -63,7 +65,7 @@ namespace EnchantedVale.World
             {
                 var kind = mote.Kind;
                 // cada um tem a própria hora de aparecer, para não surgirem todos juntos
-                float amount = open ? Mathf.Clamp01(1f - Mathf.Abs(dark - kind.darkness) * 2.4f - mote.Seed % 1f * 0.3f) : 0f;
+                float amount = !open ? 0f : kind.always ? 1f : Mathf.Clamp01(1f - Mathf.Abs(dark - kind.darkness) * 2.4f - mote.Seed % 1f * 0.3f);
                 mote.Image.enabled = amount > 0.02f;
                 if (!mote.Image.enabled) continue;
                 Visible++;

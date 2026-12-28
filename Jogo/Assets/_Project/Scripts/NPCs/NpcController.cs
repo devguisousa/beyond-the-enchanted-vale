@@ -44,6 +44,8 @@ namespace EnchantedVale.NPCs
         public DialogueTrigger Talker => talker;
         public bool IsTravelling => path.Count > 0;
         public bool IsTalking => talker.IsOpen;
+        /// <summary>Em uma cena: o roteiro manda no corpo, e a rotina espera.</summary>
+        public bool IsPuppet { get; set; }
         /// <summary>Com quem está de prosa: fica parado, de frente para ele.</summary>
         public NpcController Partner { get; set; }
         /// <summary>Na rua ou em uma sala, sem o herói por perto e sem ir a lugar nenhum.</summary>
@@ -73,12 +75,14 @@ namespace EnchantedVale.NPCs
 
         void Update()
         {
+            if (IsPuppet) return;
             if (day != null) FollowRoutine();
             if (!IsInside) view.Tick(body.linearVelocity, NoticesPlayer && !approaching ? ToPlayer : Partner != null ? Partner.transform.position - transform.position : body.linearVelocity, Time.deltaTime);
         }
 
         void FixedUpdate()
         {
+            if (IsPuppet) return;
             Vector2 wanted;
             if (IsInside || talker.IsOpen || Partner != null) wanted = Vector2.zero;
             else if (approaching) wanted = StepTo(meetingPoint, ref approaching);

@@ -14,8 +14,17 @@ namespace EnchantedVale.Saving
         [SerializeField] ItemData[] items;
         [SerializeField] CropData[] crops;
         [SerializeField] HeroAppearance[] appearances;
+        [SerializeField] Wardrobe wardrobe;
 
         public IReadOnlyList<HeroAppearance> Appearances => appearances;
+        public Wardrobe Wardrobe => wardrobe;
+
+        /// <summary>O corpo escolhido, já com cores, penteado e acessório. Quem pede uma cópia vestida deve chamar Discard no fim.</summary>
+        public HeroAppearance Dressed(string id, HeroLook look)
+        {
+            var body = Appearance(id);
+            return look.IsOriginal ? body : body.Dressed(new Tailor(wardrobe, body.Art, look));
+        }
 
         public ItemData Item(string id) => string.IsNullOrEmpty(id) ? null : items.FirstOrDefault(i => i.Id == id);
         public CropData Crop(string id) => string.IsNullOrEmpty(id) ? null : crops.FirstOrDefault(c => c.Id == id);

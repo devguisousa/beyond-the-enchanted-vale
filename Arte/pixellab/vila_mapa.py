@@ -48,6 +48,8 @@ CAMINHOS = [
 ]
 LARGURAS = [1.1, 1.0, .95, .95, .8, .8, .8, .8, .7, .6, .62, .6]
 SOLEIRA = [(PONTE_X, 7.6), (PONTE_X + .1, 5.1)]                         # a trilha entra na gruta; à parte, para não mudar o que cresce em volta
+# para a Mata Calada, as Colinas do Vento e a Serra Alta. À parte, para não mudar o que cresce em volta
+SAIDAS = [([(8.6, 35.2), (4, 35.5), (-1, 35.4)], .8), ([(74, 35.3), (79, 35.9), (85, 35.9)], .9), ([(36.2, 8), (40.5, 7.6), (46, 6.4), (50.4, 3.6), (51.5, -1)], .75)]
 PREDIOS = [("biblioteca", 42, 27.2), ("loja", 30.2, 33.9), ("moradia1", 21.2, 33.7), ("ferraria", 54.6, 33.9), ("clinica", 28.2, 46.1), ("moradia2", 55.8, 46.1),
            ("estalagem", 55.2, 24.2), ("sobrado", 30.6, 24.2), ("cabana", 21.2, 24.2), ("casa_pedra", 11.4, 24.2), ("moinho", 8.6, 42.6), ("casa_l", 66.4, 24.2), ("chale", 65.0, 33.8),
            ("carpintaria", 10.6, 33.8), ("celeiro", 74.6, 33.6), ("chale_alto", 17.6, 46.0), ("chale2", 66.6, 46.0)]
@@ -172,7 +174,7 @@ def cena():
     o += [("taboa", 19.6, 41.5), ("taboa", 20.2, 41.8), ("taboa", 24.3, 41.4), ("taboa", 24.8, 40.9)]
     o.append(("ponte", PONTE_X, (rio_centro(PONTE_X * T) + ponte_comp() / 2) / T))
     o = [q for q in o if q[0] in ("gruta", "ponte") or mapa.dist_segmento(q[1:], *SOLEIRA) > 1.1]
-    return {"linhas": tiles(), "objetos": sorted(o, key=lambda p: p[2])}
+    return mapa.abrir({"linhas": tiles(), "objetos": sorted(o, key=lambda p: p[2])}, SAIDAS)
 
 
 def ponte_comp():

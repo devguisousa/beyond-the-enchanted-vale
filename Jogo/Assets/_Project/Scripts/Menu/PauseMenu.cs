@@ -72,8 +72,8 @@ namespace EnchantedVale.Menu
             panel.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
             if (!show) return;
             bool danger = saves.IsInDanger;
-            root.Q<Button>("pause-save").SetEnabled(!danger);
-            status.text = (danger ? "Há perigo por perto: não dá para salvar agora.\n" : string.Empty) + LastSavedText(saves.LastSaved, DateTime.Now);
+            root.Q<Button>("pause-save").SetEnabled(!danger && GameSession.IsSaved);
+            status.text = !GameSession.IsSaved ? "O modo de teste não é salvo." : (danger ? "Há perigo por perto: não dá para salvar agora.\n" : string.Empty) + LastSavedText(saves.LastSaved, DateTime.Now);
             root.Q<Button>("pause-continue").Focus();
         }
 

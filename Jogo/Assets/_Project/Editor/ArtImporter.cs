@@ -12,6 +12,17 @@ namespace EnchantedVale.EditorTools
     {
         public const int PixelsPerUnit = 32;
 
+        /// <summary>Uma imagem que o jogo lê pixel a pixel: carimbos de penteado e acessório.</summary>
+        public static Texture2D ImportReadable(string path)
+        {
+            var importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            string before = EditorJsonUtility.ToJson(importer);
+            ApplyPixelArt(importer, SpriteImportMode.Single);
+            importer.isReadable = true;
+            if (EditorJsonUtility.ToJson(importer) != before) importer.SaveAndReimport();
+            return AssetDatabase.LoadAssetAtPath<Texture2D>(path);
+        }
+
         /// <summary>Importa uma imagem inteira como um sprite. Pivô em pixels a partir da base.</summary>
         public static Sprite ImportSingle(string path, float pivotX = 0.5f, float? pivotPixelsFromBottom = null)
         {

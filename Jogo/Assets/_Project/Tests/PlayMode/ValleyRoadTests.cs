@@ -19,6 +19,7 @@ using EnchantedVale.Saving;
 using EnchantedVale.Shop;
 using EnchantedVale.Sound;
 using EnchantedVale.Settings;
+using EnchantedVale.Story;
 using EnchantedVale.UI;
 using EnchantedVale.World;
 using NUnit.Framework;
@@ -155,14 +156,29 @@ namespace EnchantedVale.Tests
         [UnityTest]
         public IEnumerator ArvoreFicaTransparenteComOHeroiAtras()
         {
-            var tree = Array.Find(UnityEngine.Object.FindObjectsByType<FadeWhenCovering>(FindObjectsSortMode.None), f => f.name.StartsWith("arvore"));
-            var image = tree.GetComponent<SpriteRenderer>();
-            yield return Place(tree.transform.position.x, MapHeight - tree.transform.position.y - 2.5f);
-            yield return new WaitForSeconds(0.4f);
-            Assert.Less(image.color.a, 0.6f);
-            yield return Place(12.4f, 21.1f);
-            yield return new WaitForSeconds(0.4f);
-            Assert.AreEqual(1f, image.color.a, 0.01f);
+            // um exemplar de cada tipo: as mudas são baixas, e as grandes, altas
+            var kinds = UnityEngine.Object.FindObjectsByType<FadeWhenCovering>(FindObjectsSortMode.None).Where(f => f.name.StartsWith("arvore")).GroupBy(f => f.name).Select(g => g.First()).ToArray();
+            Assert.AreEqual(8, kinds.Length);
+            foreach (var tree in kinds)
+            {
+                var image = tree.GetComponent<SpriteRenderer>();
+                var area = tree.GetComponents<Collider2D>().First(c => c.isTrigger).bounds;
+                foreach (var spot in new[] { area.center, new Vector3(area.center.x, area.max.y), new Vector3(area.min.x, area.center.y), new Vector3(area.max.x, area.center.y) })
+                {
+                    player.Teleport(spot);
+                    yield return new WaitForSeconds(0.3f);
+                    Assert.AreEqual(0.42f, image.color.a, 0.01f, $"{tree.name} em {spot - tree.transform.position}");
+                    for (int i = 0; i < 20; i++)
+                    {
+                        yield return null;
+                        Assert.AreEqual(0.42f, image.color.a, 0.01f, tree.name + " não pode piscar com o herói parado");
+                    }
+                }
+                Assert.Less(tree.transform.position.y, player.transform.position.y, tree.name + ": o herói é desenhado atrás");
+                player.Teleport(new Vector2(area.center.x, area.max.y + 0.4f));
+                yield return new WaitForSeconds(0.3f);
+                Assert.AreEqual(1f, image.color.a, 0.01f, tree.name + " deveria voltar ao normal");
+            }
         }
 
         /// <summary>Em meio pixel, a placa de vídeo troca de coluna conforme a câmera anda: tracinhos correm pelo desenho.</summary>
@@ -217,7 +233,7 @@ namespace EnchantedVale.Tests
             yield return Approach(slime, 0.9f);
             yield return Tap(Key.J);
             Assert.IsTrue(combat.IsSwinging);
-            Assert.Less(combat.Vitals.Energy, combat.Vitals.MaxEnergy);
+            Assert.AreEqual(combat.Vitals.MaxEnergy, combat.Vitals.Energy, "espada não gasta energia");
             float limit = Time.time + 1f;
             while (slime.Health >= full && Time.time < limit) yield return null;
             Assert.Less(slime.Health, full, "o golpe deveria acertar");
@@ -605,6 +621,246 @@ namespace EnchantedVale.Tests
                 yield return new WaitForSeconds(1.2f);
                 if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "vida_" + name);
             }
+        }
+
+        /// <summary>Encosta no portão e espera a outra região abrir.</summary>
+        IEnumerator Cross(string here, string to)
+        {
+            var gate = RegionGate.Between(here, to);
+            Assert.IsNotNull(gate, $"falta o portão de {here} para {to}");
+            Vector2 edge = gate.transform.position;
+            player.Teleport(edge);
+            for (float limit = Time.time + 20f; Time.time < limit;)
+            {
+                yield return null;
+                if (player.CanAct && Vector2.Distance(player.transform.position, edge) > 3f) break;
+            }
+            Assert.IsTrue(player.CanAct && Vector2.Distance(player.transform.position, edge) > 3f, $"{here} para {to}: não chegou");
+            // o caminho de volta tem de estar logo ali
+            Assert.Less(Vector2.Distance(player.transform.position, RegionGate.Between(to, here).transform.position), 6f);
+        }
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator RegioesSeAbremELevamDeVolta()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            var map = UnityEngine.Object.FindFirstObjectByType<WorldMap>();
+            var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
+            player.GetComponent<HeroCombat>().Shelter(9999f);
+            yield return SetHour(9f);
+            yield return null;
+            Assert.IsTrue(map.Knows("vale"));
+            Assert.IsFalse(map.Knows("bosque"));
+            string here = "vale";
+            var opened = new HashSet<string>();
+            foreach (var to in new[] { "bosque", "mata", "vila", "colinas", "campo", "colinas", "vila", "serra", "vila" })
+            {
+                yield return Cross(here, to);
+                here = to;
+                Assert.IsTrue(map.Knows(to), to);
+                Assert.AreEqual(to == "vila" ? null : to, loader.Loaded);
+                if (to == "vila" || !opened.Add(to)) continue;
+                Vector2 door = player.transform.position;
+                Assert.Greater(Enemy.Alive.Count(e => e.transform.position.x > 500f), 5, to + ": deveria ter criaturas");
+                if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, $"regiao_{to}_1");
+                var chest = UnityEngine.Object.FindObjectsByType<TreasureChest>(FindObjectsSortMode.None).First(c => c.transform.position.x > 500f);
+                player.Teleport((Vector2)chest.transform.position + Vector2.down * 0.8f, Vector2.up);
+                yield return new WaitForSeconds(0.3f);
+                int coins = player.Inventory.Wallet.Coins;
+                yield return Tap(Key.E);
+                Assert.Greater(player.Inventory.Wallet.Coins, coins, to + ": o baú deveria abrir");
+                foreach (var (sign, i) in UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).Where(d => d.transform.position.x > 500f).OrderBy(d => d.name).Take(4).Select((d, i) => (d, i)).ToArray())
+                {
+                    player.Teleport((Vector2)sign.transform.position + Vector2.down * 1.6f, Vector2.up);
+                    yield return new WaitForSeconds(0.5f);
+                    if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, $"regiao_{to}_{i + 2}");
+                }
+                player.Teleport(door);
+                yield return new WaitForSeconds(0.2f);
+            }
+            yield return Tap(Key.M);
+            Assert.IsTrue(map.IsOpen);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "mapa_mundo");
+            yield return Tap(Key.M);
+            yield return null;
+            Assert.IsTrue(player.CanAct);
+        }
+
+        /// <summary>O que muda sem ninguém olhar, as velas que se apagam e quem fica na beira da tela.</summary>
+        [UnityTest, Timeout(400000)]
+        public IEnumerator OsLugaresAssustam()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            player.GetComponent<HeroCombat>().Shelter(9999f);
+            string here = "vale";
+            foreach (var to in new[] { "bosque", "mata", "vila", "colinas", "campo", "colinas", "vila", "serra" })
+            {
+                yield return SetHour(9f);
+                yield return Cross(here, to);
+                here = to;
+                if (to == "vila" || to == "colinas" && player.Story.Has("Visto:colinas")) continue;
+                player.Story.Add("Visto:" + to);
+                Vector2 door = player.transform.position;
+                var spots = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).Where(d => d.name.StartsWith(to + "_")).OrderBy(d => d.name).ToArray();
+                Assert.Greater(spots.Length, 8, to + ": cada região precisa de muitos lugares para olhar");
+                foreach (var spot in spots)
+                {
+                    player.Teleport((Vector2)spot.transform.position + Vector2.down * 0.7f, Vector2.up);
+                    yield return new WaitForSeconds(0.25f);
+                    if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "lugar_" + spot.name);
+                }
+                var change = UnityEngine.Object.FindObjectsByType<ChangesUnseen>(FindObjectsSortMode.None).OrderByDescending(c => Vector2.Distance(c.transform.position, door)).First();
+                player.Teleport((Vector2)change.transform.position + Vector2.down * 1.5f, Vector2.up);
+                yield return new WaitForSeconds(0.3f);
+                player.Teleport(door);
+                yield return new WaitForSeconds(5f);
+                Assert.IsTrue(change.HasChanged, to);
+                yield return SetHour(22f);
+                player.Teleport((Vector2)change.transform.position + Vector2.down * 1.5f, Vector2.up);
+                var lurker = UnityEngine.Object.FindFirstObjectByType<Lurker>();
+                Assert.IsTrue(lurker.IsHere || lurker.Appear(), to + ": sem lugar para o vulto");
+                yield return new WaitForSeconds(2.6f);
+                if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "vulto_" + to);
+                player.Teleport((Vector2)lurker.transform.position + Vector2.right * 2f);
+                yield return new WaitForSeconds(0.8f);
+                Assert.IsFalse(lurker.IsHere, "de perto, não há ninguém");
+                foreach (var candles in UnityEngine.Object.FindObjectsByType<BlowsOut>(FindObjectsSortMode.None).Take(1))
+                {
+                    player.Teleport((Vector2)candles.transform.position + Vector2.down * 5.5f, Vector2.up);
+                    yield return new WaitForSeconds(0.3f);
+                    Assert.IsFalse(candles.IsOut);
+                    if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "velas_" + to);
+                    player.Teleport((Vector2)candles.transform.position + Vector2.down * 1f, Vector2.up);
+                    yield return new WaitForSeconds(0.3f);
+                    Assert.IsTrue(candles.IsOut);
+                }
+                player.Teleport(door);
+                yield return new WaitForSeconds(0.2f);
+            }
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator SalvarEmUmaRegiaoVoltaParaEla()
+        {
+            player.GetComponent<HeroCombat>().Shelter(9999f);
+            yield return Cross("vale", "bosque");
+            var node = ResourceNode.Standing.First(n => n.transform.position.x > 500f);
+            string id = node.Id;
+            for (int i = 0; i < 12 && node.BrokenDay == 0; i++) node.Strike(2);
+            Vector2 place = player.transform.position;
+            var saved = UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture();
+            Assert.AreEqual("bosque", saved.place);
+            GameSession.Continue(saved);
+            yield return LoadValley();
+            for (float limit = Time.time + 20f; !player.CanAct && Time.time < limit;) yield return null;
+            Assert.IsTrue(player.CanAct);
+            Assert.AreEqual("bosque", UnityEngine.Object.FindFirstObjectByType<RegionLoader>().Loaded);
+            Assert.Less(Vector2.Distance(place, player.transform.position), 0.5f);
+            Assert.IsFalse(ResourceNode.Standing.Any(n => n.Id == id), "o veio quebrado continua quebrado");
+            // quem desmaia acorda em casa, e a região fica para trás
+            player.Teleport(GameObject.Find("House Inside Arrival").transform.position);
+            yield return new WaitForSeconds(1.5f);
+            Assert.IsNull(UnityEngine.Object.FindFirstObjectByType<RegionLoader>().Loaded);
+        }
+
+        [UnityTest]
+        public IEnumerator NaHistoriaAsRegioesEsperam()
+        {
+            GameSession.StartNew("Teste", story: true);
+            yield return LoadValley();
+            player.Teleport(RegionGate.Between("vale", "bosque").transform.position);
+            yield return new WaitForSeconds(0.8f);
+            Assert.IsTrue(player.CanAct);
+            Assert.IsNull(UnityEngine.Object.FindFirstObjectByType<RegionLoader>().Loaded);
+        }
+
+        /// <summary>Só magia, arco e besta gastam.</summary>
+        [Test]
+        public void SoArcoEBestaGastamEnergia()
+        {
+            foreach (var weapon in Resources.FindObjectsOfTypeAll<ItemData>().Where(i => i.Kind == ItemKind.Weapon))
+                if (weapon.Style is WeaponStyle.Bow or WeaponStyle.Crossbow) Assert.That(weapon.EnergyCost, Is.InRange(1f, 6f), weapon.DisplayName);
+                else Assert.AreEqual(0f, weapon.EnergyCost, weapon.DisplayName);
+        }
+
+        /// <summary>Joga uma cena do começo ao fim, adiantando as falas.</summary>
+        IEnumerator Watch(SceneDirector director, string folder, string name, params string[] picture)
+        {
+            string last = null;
+            for (float limit = Time.time + 150f; director.IsPlaying && Time.time < limit;)
+            {
+                if (director.IsAsking)
+                {
+                    if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, name + "_escolha");
+                    yield return Tap(Key.Digit2);
+                }
+                else if (director.Line.Length > 0 && director.Line != last)
+                {
+                    last = director.Line;
+                    int index = Array.FindIndex(picture, p => last.Contains(p));
+                    if (index >= 0 && !string.IsNullOrEmpty(folder))
+                    {
+                        yield return new WaitForSeconds(1.6f);
+                        yield return Shot(folder, $"{name}_{index}");
+                    }
+                }
+                else if (director.Line.Length > 0) yield return Tap(Key.E);
+                else yield return null;
+            }
+            Assert.IsFalse(director.IsPlaying, name + " não terminou");
+        }
+
+        [UnityTest, Timeout(400000)]
+        public IEnumerator ChegadaEPrimeiraNoiteContamHistoria()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            GameSettings.Scenes = true;
+            GameSession.StartNew("Ana", "woman", story: true);
+            GameSession.IsBrandNew = true;
+            yield return LoadValley();
+            yield return null;
+            yield return null;
+            var director = UnityEngine.Object.FindFirstObjectByType<SceneDirector>();
+            Assert.IsTrue(director.IsPlaying);
+            Assert.IsFalse(player.CanAct);
+            yield return Watch(director, folder, "chegada", "Tem a das pedras", "ela tinha telhado", "alguém na janela", "duas camas");
+            Assert.AreEqual("cuidado", director.AnswerTo("lencois"), "o jogo lembra a resposta");
+            Assert.IsTrue(player.CanAct);
+            var home = new Rect(100f, 25f, 13f, 9f);
+            Assert.IsTrue(home.Contains(player.transform.position) || player.transform.position.x is > 100f and < 113f, "termina dentro de casa");
+            Assert.IsFalse(GameObject.Find("Lina").GetComponent<NpcController>().IsPuppet, "a Lina volta à rotina");
+
+            var chair = GameObject.Find("cadeira").transform;
+            Vector3 before = chair.position;
+            yield return PlaceInRoom(80f, 150f);
+            UnityEngine.Object.FindFirstObjectByType<Bed>().Interact(player);
+            Assert.IsTrue(director.IsPlaying);
+            yield return Watch(director, folder, "noite", "não te acordar", "Volta pra cama");
+            Assert.Greater(Vector3.Distance(before, chair.position), 3f, "a cadeira mudou de lugar, e ninguém comenta");
+            for (float limit = Time.time + 8f; !player.CanAct && Time.time < limit;) yield return null;
+            Assert.AreEqual(2, UnityEngine.Object.FindFirstObjectByType<GameTime>().Clock.Day);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "noite_manha");
+        }
+
+        [UnityTest]
+        public IEnumerator PularACenaDeixaTudoNoLugar()
+        {
+            GameSettings.Scenes = true;
+            GameSession.StartNew("Teste", story: true);
+            GameSession.IsBrandNew = true;
+            yield return LoadValley();
+            yield return new WaitForSeconds(0.5f);
+            var director = UnityEngine.Object.FindFirstObjectByType<SceneDirector>();
+            yield return Tap(Key.Escape);
+            for (float limit = Time.time + 5f; !director.IsAsking && Time.time < limit;) yield return null;
+            Assert.IsTrue(director.IsAsking, "pular a cena não pula a escolha");
+            yield return Tap(Key.Digit1);
+            yield return new WaitForSeconds(0.3f);
+            yield return Tap(Key.Escape);
+            for (float limit = Time.time + 5f; director.IsPlaying && Time.time < limit;) yield return null;
+            Assert.IsTrue(player.CanAct);
+            Assert.AreEqual("gentileza", director.AnswerTo("lencois"));
+            Assert.That(player.transform.position.x, Is.InRange(100f, 113f));
         }
 
         /// <summary>O efeito acompanha o herói, e a faixa diz o que ele ganhou e depois sai.</summary>
@@ -1745,21 +2001,23 @@ namespace EnchantedVale.Tests
             yield return null;
             var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
             var root = menu.GetComponent<UIDocument>().rootVisualElement;
-            Assert.AreEqual("Continuar: Jogo4, dia 4", root.Q<Button>("continue").text);
+            Assert.AreEqual("Continuar: Jogo16, dia 16", root.Q<Button>("continue").text);
             Press(menu, "load");
-            Press(menu, "space-4-erase");
+            Press(menu, "space-16-erase");
             Press(menu, "saves-no");
-            Assert.IsTrue(SaveFile.IsTaken(4));
-            Press(menu, "space-4-erase");
+            Assert.IsTrue(SaveFile.IsTaken(16));
+            Press(menu, "space-16-erase");
             Press(menu, "saves-yes");
-            Assert.IsFalse(SaveFile.IsTaken(4));
+            Assert.IsFalse(SaveFile.IsTaken(16));
             Press(menu, "saves-back");
-            Assert.AreEqual("Continuar: Jogo3, dia 3", root.Q<Button>("continue").text);
+            Assert.AreEqual("Continuar: Jogo15, dia 15", root.Q<Button>("continue").text);
 
-            SaveFile.Write(new SaveData { heroName = "Jogo4", journey = "j4" }, 4);
+            SaveFile.Write(new SaveData { heroName = "Jogo16", journey = "j16" }, 16);
             Press(menu, "new-game");
             root.Q<TextField>("hero-name").value = "Ana";
             Press(menu, "start");
+            Assert.IsNull(root.Q("space-2"), "abre na página do jogo mais novo");
+            Press(menu, "saves-pager-next");
             Press(menu, "space-2");
             Press(menu, "saves-yes");
             yield return WaitForValley();
@@ -1767,6 +2025,49 @@ namespace EnchantedVale.Tests
             Assert.AreEqual("Jogo2", SaveFile.Read(2).heroName, "o antigo só sai quando o novo salvar");
             UnityEngine.Object.FindFirstObjectByType<SaveManager>().Save();
             Assert.AreEqual("Ana", SaveFile.Read(2).heroName);
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator PersonalizacaoValeEmTodasAsFolhasEFicaSalva()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            GameSettings.Scenes = false;
+            yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
+            var root = menu.GetComponent<UIDocument>().rootVisualElement;
+            Press(menu, "new-game");
+            yield return new WaitForSeconds(1.2f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "criar_1");
+            foreach (var (row, times) in new[] { ("skin", 4), ("hairstyle", 1), ("hair", 1), ("coat", 4), ("scarf", 3), ("trousers", 2), ("accessory", 1) })
+                for (int i = 0; i < times; i++) Press(menu, $"look-{row}-next");
+            yield return new WaitForSeconds(0.3f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "criar_2");
+            Press(menu, "appearance-woman");
+            Press(menu, "look-accessory-back");
+            Press(menu, "look-accessory-back");
+            Press(menu, "hero-turn");
+            yield return new WaitForSeconds(0.3f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "criar_3");
+            Press(menu, "look-accessory-next");
+            Press(menu, "look-accessory-next");
+            root.Q<TextField>("hero-name").value = "Ana";
+            Press(menu, "start");
+            yield return WaitForValley();
+            yield return new WaitForSeconds(1.5f);
+            var hero = UnityEngine.Object.FindFirstObjectByType<PlayerController>();
+            var look = GameSession.Look;
+            Assert.AreEqual((4, 1, 4, 1, 1), (look.skin, look.hair, look.coat, look.hairstyle, look.accessory));
+            Assert.AreEqual("woman", hero.Appearance.Id);
+            var catalog = Resources.FindObjectsOfTypeAll<GameCatalog>().First();
+            var plain = catalog.Appearance("woman");
+            Assert.AreNotSame(plain, hero.Appearance);
+            Assert.AreNotSame(plain.WeaponFrames(WeaponStyle.Sword)[0].texture, hero.Appearance.WeaponFrames(WeaponStyle.Sword)[0].texture);
+            Assert.AreEqual(plain.WeaponFrames(WeaponStyle.Sword)[9].pivot, hero.Appearance.WeaponFrames(WeaponStyle.Sword)[9].pivot, "a mesma folha, só com outra roupa");
+            Assert.AreEqual(plain.LifeFrames.Length, hero.Appearance.LifeFrames.Length);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "criar_jogo");
+            UnityEngine.Object.FindFirstObjectByType<SaveManager>().Save();
+            Assert.AreEqual(look, SaveFile.Latest().Data.look);
         }
 
         [UnityTest]
@@ -1815,6 +2116,12 @@ namespace EnchantedVale.Tests
             var bag = hero.Inventory.Items;
             CollectionAssert.Contains(Enumerable.Range(0, bag.Capacity).Where(i => !bag[i].IsEmpty).Select(i => bag[i].Item.Id), "tide_grimoire");
             Assert.IsNotNull(GameObject.Find("Ruin Stairs"));
+            Assert.IsFalse(UnityEngine.Object.FindFirstObjectByType<SaveManager>().Save(), "o teste não é salvo");
+            Assert.IsNull(SaveFile.Latest());
+            yield return Tap(Key.Escape);
+            var pause = UnityEngine.Object.FindFirstObjectByType<PauseMenu>().GetComponent<UIDocument>().rootVisualElement;
+            Assert.IsFalse(pause.Q<Button>("pause-save").enabledSelf);
+            StringAssert.Contains("não é salvo", pause.Q<Label>("pause-warning").text);
         }
 
         [UnityTest]

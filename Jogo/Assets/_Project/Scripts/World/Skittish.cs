@@ -36,6 +36,7 @@ namespace EnchantedVale.World
 
         void Awake()
         {
+            if (time == null) time = WorldAnchor.Time;
             image = GetComponent<SpriteRenderer>();
             home = transform.position;
             order = image.sortingOrder;

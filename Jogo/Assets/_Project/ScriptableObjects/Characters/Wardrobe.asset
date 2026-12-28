@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eba25dcd2b49397479d21c0ab33c6f8d, type: 3}
+  m_Name: Wardrobe
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Player.Wardrobe
+  file: {fileID: 4900000, guid: cf9a8337567e167c183bb07f9e83addf, type: 3}
+  stamps:
+  - body: heroi
+    hairs:
+    - {fileID: 0}
+    - {fileID: 2800000, guid: e645148e88e53a4d78fe60b7b122c99e, type: 3}
+    - {fileID: 2800000, guid: 269fc9b0781b505c7b6013980f165b18, type: 3}
+    - {fileID: 2800000, guid: d4fce0d62e2cf65868c6e648a572efea, type: 3}
+    - {fileID: 2800000, guid: f61e195bded521e45b00de9b5242676e, type: 3}
+    accessories:
+    - {fileID: 0}
+    - {fileID: 2800000, guid: 63bc44f9eb935956a95d5e84b3ac134d, type: 3}
+    - {fileID: 2800000, guid: 0f6b59d653a2101aa847827c68e121d9, type: 3}
+    - {fileID: 2800000, guid: 2e910fd5be0c805f4a076017ca6bdec7, type: 3}
+    - {fileID: 2800000, guid: adf8f01a88c03b21aa9d6705edd5f314, type: 3}
+    - {fileID: 2800000, guid: c7b739c9a23fec61093c390f1b1a9fb4, type: 3}
+    - {fileID: 2800000, guid: 92b76bc4636808d259d436341e89115c, type: 3}
+    - {fileID: 2800000, guid: 95cd18a390c59131a90bb4a42aff4d30, type: 3}
+    - {fileID: 2800000, guid: 5988387387363aee691db79f43806fd5, type: 3}
+    - {fileID: 2800000, guid: f34ea167721f7538ab17184a67a7bd94, type: 3}
+  - body: heroina
+    hairs:
+    - {fileID: 0}
+    - {fileID: 2800000, guid: ab99650d07deaa55f950bdc2e07faf25, type: 3}
+    - {fileID: 2800000, guid: 2af25063f7586c4358d81c0c49056054, type: 3}
+    - {fileID: 2800000, guid: 9af116a57e48c8a569389e69fa3ec11e, type: 3}
+    - {fileID: 2800000, guid: 27432d3b355374d8e96ec6757067b615, type: 3}
+    accessories:
+    - {fileID: 0}
+    - {fileID: 2800000, guid: d1b36dcdf58e7f00c98aec1dc49eec68, type: 3}
+    - {fileID: 2800000, guid: b542dabe16c97a451a25f80f5314af10, type: 3}
+    - {fileID: 2800000, guid: da237f38622fbdbe6ada941631bb962b, type: 3}
+    - {fileID: 2800000, guid: 9a591388b4c0f4cb9b0a54091802b0f6, type: 3}
+    - {fileID: 2800000, guid: 41c639b69781a7fa78527821eb00eb42, type: 3}
+    - {fileID: 2800000, guid: 1fb3db4dfc84b7baabdedf08ba6b2945, type: 3}
+    - {fileID: 2800000, guid: b7d6dc96dbd61881aa1cc7770c60a96b, type: 3}
+    - {fileID: 2800000, guid: dd30e34b26c71c7a1ae872633622de05, type: 3}
+    - {fileID: 2800000, guid: 843e98417dfa708b0ba6952b228be9b8, type: 3}

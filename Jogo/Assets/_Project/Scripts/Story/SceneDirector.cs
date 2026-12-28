@@ -1,0 +1,394 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using EnchantedVale.Characters;
+using EnchantedVale.Dialogue;
+using EnchantedVale.NPCs;
+using EnchantedVale.Player;
+using EnchantedVale.Sound;
+using EnchantedVale.UI;
+using EnchantedVale.World;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace EnchantedVale.Story
+{
+    /// <summary>
+    /// Toca as cenas de Cenas.txt: move as pessoas, a câmera e a luz, e mostra as falas em balões sobre a cabeça de quem fala.
+    /// Esc pula: o que ainda ia acontecer acontece de uma vez, para ninguém ficar fora do lugar.
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class SceneDirector : MonoBehaviour
+    {
+        const string ChoicePrefix = "Escolha:", HeroActor = "heroi";
+        const float LettersPerSecond = 38f, SyllableGap = 0.105f, BubbleGap = 8f, ScreenEdge = 8f, StepIn = 0.5f;
+        const int ReferenceWidth = 640, ReferenceHeight = 360;
+
+        [Serializable]
+        public struct Space
+        {
+            [Tooltip("A letra usada no roteiro.")] public string key;
+            [Tooltip("Canto de cima, à esquerda.")] public Vector2 corner;
+            [Tooltip("Quanto vale uma unidade do roteiro, em tiles.")] public float unit;
+        }
+
+        [SerializeField] TextAsset script;
+        [SerializeField] PlayerController player;
+        [SerializeField] CameraFollow view;
+        [SerializeField] GameTime time;
+        [SerializeField] Space[] spaces;
+        [SerializeField] Sprite[] emotes;
+
+        readonly Dictionary<string, Actor> actors = new();
+        SceneScript scenes;
+        VisualElement screen, bubble, tail, arrow, choices, cover;
+        Label speaker, text;
+        bool skipping, answered;
+        string answer;
+        int moving;
+        string followed;
+
+        public bool IsPlaying { get; private set; }
+        /// <summary>O que está escrito no balão agora, ou vazio.</summary>
+        public string Line { get; private set; } = string.Empty;
+        public string Speaker { get; private set; } = string.Empty;
+        public bool IsAsking => choices.style.display == DisplayStyle.Flex;
+
+        /// <summary>Uma pessoa em cena. O corpo é dela; quem manda agora é o roteiro.</summary>
+        sealed class Actor
+        {
+            public string Name;
+            public Transform Body;
+            public Rigidbody2D Physics;
+            public CharacterView View;
+            public NpcController Npc;
+            public float Voice, Head;
+            public Vector2 Look = Vector2.down;
+            public bool IsWalking;
+        }
+
+        void Awake() => scenes = SceneScript.Parse(script.text);
+
+        void Start()
+        {
+            screen = GetComponent<UIDocument>().rootVisualElement.Q("screen");
+            bubble = screen.Q("speech");
+            tail = screen.Q("speech-tail");
+            arrow = screen.Q("speech-arrow");
+            speaker = screen.Q<Label>("speech-name");
+            text = screen.Q<Label>("speech-text");
+            choices = screen.Q("choices");
+            cover = screen.Q("scene-cover");
+            Hide();
+        }
+
+        public bool Has(string scene) => scenes.Has(scene);
+
+        public void Play(string scene, Action done = null)
+        {
+            if (!IsPlaying) StartCoroutine(Run(scene, done));
+        }
+
+        /// <summary>A resposta dada em uma pergunta de cena, ou nulo.</summary>
+        public string AnswerTo(string question)
+        {
+            var start = ChoicePrefix + question + "=";
+            return player.Story.ToArray().FirstOrDefault(f => f.StartsWith(start))?[start.Length..];
+        }
+
+        IEnumerator Run(string scene, Action done)
+        {
+            IsPlaying = true;
+            skipping = false;
+            player.Lock();
+            screen.AddToClassList("in-scene");
+            var steps = scenes.StepsOf(scene);
+            for (int i = 0; i < steps.Count;)
+            {
+                var step = steps[i++];
+                if (step.Kind == StepKind.Jump) i = scenes.MarkOf(scene, step.Target);
+                else if (step.Kind == StepKind.Ask)
+                {
+                    yield return Ask(step);
+                    i = scenes.MarkOf(scene, answer);
+                }
+                else if (step.AtOnce) StartCoroutine(Perform(step));
+                else yield return Perform(step);
+            }
+            while (moving > 0) yield return null;
+            Hide();
+            view.Focus = null;
+            followed = null;
+            cover.style.opacity = 0f;
+            foreach (var actor in actors.Values) Free(actor);
+            actors.Clear();
+            screen.RemoveFromClassList("in-scene");
+            yield return new WaitForSeconds(skipping ? 0.1f : StepIn);
+            player.Unlock();
+            IsPlaying = false;
+            done?.Invoke();
+        }
+
+        void Update()
+        {
+            if (!IsPlaying) return;
+            skipping |= Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+            // parados, piscam e olham para onde o roteiro mandou; quem anda se anima no próprio passo
+            foreach (var actor in actors.Values) if (!actor.IsWalking) actor.View.Tick(Vector2.zero, actor.Look, Time.deltaTime);
+        }
+
+        void LateUpdate()
+        {
+            if (!IsPlaying) return;
+            if (followed != null) view.Focus = Find(followed).Body.position;
+            if (Line.Length > 0) PlaceBubble();
+        }
+
+        // ---------------------------------------------------------------- pessoas
+        Actor Find(string name)
+        {
+            if (actors.TryGetValue(name, out var known)) return known;
+            Actor actor;
+            if (name == HeroActor)
+            {
+                actor = new Actor { Name = player.HeroName, Body = player.transform, Physics = player.GetComponent<Rigidbody2D>(), View = player.GetComponent<CharacterView>(), Voice = player.Appearance.Feminine ? 1.16f : 0.92f, Head = 1.75f };
+                player.IsPuppet = true;
+            }
+            else
+            {
+                var npc = FindObjectsByType<NpcController>(FindObjectsSortMode.None).First(n => string.Equals(n.name, name, StringComparison.OrdinalIgnoreCase));
+                npc.IsPuppet = true;
+                var data = npc.Talker.Dialogue;
+                actor = new Actor { Name = data.SpeakerName, Body = npc.transform, Physics = npc.GetComponent<Rigidbody2D>(), View = npc.GetComponent<CharacterView>(), Npc = npc, Voice = data.Voice, Head = data.Voice > 1.4f ? 1.45f : 1.75f };
+            }
+            actor.Look = actor.View.Facing.Direction;
+            return actors[name] = actor;
+        }
+
+        void Free(Actor actor)
+        {
+            if (actor.Npc != null) actor.Npc.IsPuppet = false;
+            else player.IsPuppet = false;
+        }
+
+        Vector2 PointOf(SceneStep step)
+        {
+            var space = Array.Find(spaces, s => s.key == step.Space);
+            if (space.key == null) throw new InvalidOperationException($"Cenas.txt, linha {step.Line}: não conheço o lugar {step.Space}");
+            return space.corner + new Vector2(step.X, -step.Y) * space.unit;
+        }
+
+        static Vector2 LookOf(string side) => side switch
+        {
+            "norte" => Vector2.up, "leste" => Vector2.right, "oeste" => Vector2.left, "nordeste" => new Vector2(1f, 1f), "noroeste" => new Vector2(-1f, 1f), "sudeste" => new Vector2(1f, -1f), "sudoeste" => new Vector2(-1f, -1f), _ => Vector2.down
+        };
+
+        static void Put(Actor actor, Vector2 place)
+        {
+            actor.Body.position = place;
+            actor.Physics.position = place;
+            actor.Physics.linearVelocity = Vector2.zero;
+        }
+
+        // ---------------------------------------------------------------- ações
+        IEnumerator Perform(SceneStep step)
+        {
+            switch (step.Kind)
+            {
+                case StepKind.Say: yield return Say(step); break;
+                case StepKind.Place:
+                    Put(Find(step.Actor), PointOf(step));
+                    if (step.Target != null) Find(step.Actor).Look = LookOf(step.Target);
+                    break;
+                case StepKind.Walk: yield return Walk(Find(step.Actor), PointOf(step), step.Number); break;
+                case StepKind.Turn: Find(step.Actor).Look = step.Target is HeroActor || actors.ContainsKey(step.Target) ? (Vector2)(Find(step.Target).Body.position - Find(step.Actor).Body.position) : LookOf(step.Target); break;
+                case StepKind.Wait: yield return Pause(step.Number); break;
+                case StepKind.Camera: yield return Glide(PointOf(step), step.Number); break;
+                case StepKind.Follow: followed = step.Actor; break;
+                case StepKind.Sound: if (!skipping) SoundPlayer.Play((Sfx)Enum.Parse(typeof(Sfx), step.Target)); break;
+                case StepKind.Emote: if (!skipping) ShowEmote(Find(step.Actor), step.Target); break;
+                case StepKind.Glimpse: yield return Glimpse(step.Target, step.Number); break;
+                case StepKind.Dark: yield return Cover(1f); break;
+                case StepKind.Bright: yield return Cover(0f); break;
+                case StepKind.Hour: time.Clock.SetHour(step.Number); break;
+                case StepKind.Carry: GameObject.Find(step.Target.Replace('_', ' ')).transform.position = PointOf(step); break;
+                case StepKind.Remember: player.Story.Add(step.Target); break;
+            }
+        }
+
+        IEnumerator Pause(float seconds)
+        {
+            for (float t = 0f; t < seconds && !skipping; t += Time.deltaTime) yield return null;
+        }
+
+        IEnumerator Walk(Actor actor, Vector2 goal, float speed)
+        {
+            moving++;
+            actor.IsWalking = true;
+            while (!skipping && ((Vector2)actor.Body.position - goal).sqrMagnitude > 0.0004f)
+            {
+                Vector2 here = actor.Body.position, way = goal - here;
+                var next = Vector2.MoveTowards(here, goal, speed * Time.deltaTime);
+                actor.Look = way;
+                Put(actor, next);
+                actor.View.Tick(way.normalized * speed, way, Time.deltaTime);
+                yield return null;
+            }
+            Put(actor, goal);
+            actor.IsWalking = false;
+            moving--;
+        }
+
+        IEnumerator Glide(Vector2 goal, float seconds)
+        {
+            followed = null;
+            Vector2 from = view.Focus ?? player.transform.position;
+            for (float t = 0f; t < seconds && !skipping; t += Time.deltaTime)
+            {
+                view.Focus = Vector2.Lerp(from, goal, Mathf.SmoothStep(0f, 1f, t / seconds));
+                yield return null;
+            }
+            view.Focus = goal;
+        }
+
+        /// <summary>Algo que aparece só por um instante, como uma luz em uma janela vazia.</summary>
+        IEnumerator Glimpse(string what, float seconds)
+        {
+            var image = GameObject.Find(what.Replace('_', ' ')).GetComponent<SpriteRenderer>();
+            var before = image.color;
+            image.color = Color.white;
+            yield return Pause(seconds);
+            image.color = before;
+        }
+
+        IEnumerator Cover(float target)
+        {
+            float value = 1f - target;
+            while (!skipping && !Mathf.Approximately(value, target))
+            {
+                value = Mathf.MoveTowards(value, target, Time.deltaTime / 0.7f);
+                cover.style.opacity = value;
+                yield return null;
+            }
+            cover.style.opacity = target;
+        }
+
+        void ShowEmote(Actor actor, string emote)
+        {
+            var sprite = Array.Find(emotes, e => e.name == emote);
+            if (sprite != null) FloatingIcon.Show(sprite, (Vector2)actor.Body.position + Vector2.up * (actor.Head - 0.3f));
+        }
+
+        // ---------------------------------------------------------------- balões
+        static bool WantsNext() => Keyboard.current != null && (Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame) || Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+
+        IEnumerator Say(SceneStep step)
+        {
+            if (skipping) yield break;
+            var actor = Find(step.Actor);
+            current = actor;
+            Speaker = actor.Name;
+            Line = TextTokens.Fill(step.Text, player.HeroName, player.Appearance.Feminine);
+            speaker.text = actor.Name;
+            bubble.style.display = tail.style.display = DisplayStyle.Flex;
+            arrow.style.visibility = Visibility.Hidden;
+            float shown = 0f, nextSyllable = 0f;
+            int spoken = 0;
+            yield return null; // o aperto que fechou o balão anterior não pode adiantar este
+            while (!skipping && shown < Line.Length)
+            {
+                shown = WantsNext() ? Line.Length : shown + Time.deltaTime * LettersPerSecond * Settings.GameSettings.DialogueSpeedFactor;
+                int visible = Mathf.Min(Line.Length, (int)shown);
+                text.text = visible >= Line.Length ? Line : Line[..visible] + "<alpha=#00>" + Line[visible..];
+                if (visible < Line.Length && Time.time >= nextSyllable)
+                    for (int i = spoken; i < visible; i++)
+                    {
+                        if (!Speech.StartsSyllable(Line, i)) continue;
+                        nextSyllable = Time.time + SyllableGap;
+                        SoundPlayer.Play(Sfx.Talk, 1f, actor.Voice * Speech.ToneAt(Line, i));
+                        break;
+                    }
+                spoken = visible;
+                yield return null;
+            }
+            arrow.style.visibility = Visibility.Visible;
+            while (!skipping && !WantsNext()) yield return null;
+            HideBubble();
+        }
+
+        Actor current;
+
+        /// <summary>O balão fica sobre a cabeça e nunca sai da tela; a ponta continua apontando para quem fala.</summary>
+        void PlaceBubble()
+        {
+            Vector2 head = PanelPoint((Vector2)current.Body.position + Vector2.up * current.Head);
+            float width = bubble.resolvedStyle.width, height = bubble.resolvedStyle.height;
+            if (float.IsNaN(width) || width <= 0f) return;
+            float left = Mathf.Clamp(head.x - width / 2f, ScreenEdge, ReferenceWidth - ScreenEdge - width), top = Mathf.Max(44f, head.y - height - BubbleGap);
+            bubble.style.left = Mathf.Round(left);
+            bubble.style.top = Mathf.Round(top);
+            tail.style.left = Mathf.Round(Mathf.Clamp(head.x - 5f, left + 6f, left + width - 16f));
+            tail.style.top = Mathf.Round(top + height - 2f);
+        }
+
+        /// <summary>De um ponto do mundo para a tela. Refaz a conta da câmera de pixel, que amplia em passos inteiros.</summary>
+        Vector2 PanelPoint(Vector2 world)
+        {
+            var target = Camera.main.targetTexture;
+            float wide = target != null ? target.width : Screen.width, tall = target != null ? target.height : Screen.height;
+            float zoom = Mathf.Max(1, Mathf.Floor(Mathf.Min(wide / ReferenceWidth, tall / ReferenceHeight)));
+            Vector2 offset = (world - (Vector2)Camera.main.transform.position) * (32f * zoom);
+            float scale = Mathf.Min(wide / ReferenceWidth, tall / ReferenceHeight);
+            return new Vector2(ReferenceWidth / 2f + offset.x / scale, ReferenceHeight / 2f - offset.y / scale);
+        }
+
+        void HideBubble()
+        {
+            Line = Speaker = string.Empty;
+            bubble.style.display = tail.style.display = DisplayStyle.None;
+        }
+
+        void Hide()
+        {
+            HideBubble();
+            choices.style.display = DisplayStyle.None;
+        }
+
+        // ---------------------------------------------------------------- escolhas
+        IEnumerator Ask(SceneStep step)
+        {
+            answered = false;
+            answer = step.Options[0].target;
+            // quem pula a cena não pula a decisão
+            if (skipping) skipping = false;
+            choices.Clear();
+            for (int i = 0; i < step.Options.Count; i++)
+            {
+                var (words, target) = step.Options[i];
+                var button = new Button(() => Answer(target)) { name = "choice-" + (i + 1), text = $"{i + 1}. " + TextTokens.Fill(words, player.HeroName, player.Appearance.Feminine) };
+                button.AddToClassList("wood-button");
+                button.AddToClassList("choice");
+                choices.Add(button);
+            }
+            choices.style.display = DisplayStyle.Flex;
+            yield return null;
+            choices[0].Focus();
+            while (!answered)
+            {
+                for (int i = 0; i < step.Options.Count && Keyboard.current != null; i++)
+                    if (Keyboard.current[Key.Digit1 + i].wasPressedThisFrame) Answer(step.Options[i].target);
+                yield return null;
+            }
+            choices.style.display = DisplayStyle.None;
+            player.Story.Add(ChoicePrefix + step.Target + "=" + answer);
+        }
+
+        void Answer(string target)
+        {
+            answer = target;
+            answered = true;
+        }
+    }
+}

@@ -405,7 +405,36 @@ def marca(nome, feita):
     return im
 
 
-PECAS = {"janela_loja": janela_loja, "janela_ferraria": janela_ferraria, "gancho": gancho, "qualidade": lambda: estrela(True), "qualidade_vazia": lambda: estrela(False), "janela_mochila": janela_mochila, "caderno": caderno, "placa": lambda: placa(False), "placa_ativa": lambda: placa(True), "etiqueta": etiqueta, "cestinho": cestinho, "foco": foco, "balao_fala": balao_fala, "vitais": moldura_vitais, "vida_cheia": lambda: recheio("vida"), "energia_cheia": lambda: recheio("energia"), "especial_cheia": lambda: recheio("especial"), "coracao_cheio": lambda: coracaozinho(True), "coracao_vazio": lambda: coracaozinho(False),
+def balao_cena():
+    """Balão de fala das cenas: papel claro, contorno escuro e uma sombra fina embaixo. 24x24, em nove partes."""
+    im = tela(24, 24)
+    for y in range(24):
+        for x in range(24):
+            canto = min(x, 23 - x) + min(y, 23 - y)
+            if canto < 2:
+                continue
+            beira = canto == 2 or x in (0, 23) or y in (0, 23); im.putpixel((x, y), LINHA if beira else PAPEL[2] if y > 20 or x > 21 else PAPEL[0] if y < 3 else PAPEL[1] if y > 17 else PAPEL[0])
+    return im
+
+
+def balao_ponta():
+    """A ponta, um pouco torta, que encaixa por cima da beira de baixo."""
+    im = tela(12, 9)
+    for y, l in enumerate(("oooooooooooo", "kpppppppppk.", ".kpppppppk..", ".kppppppk...", "..kppppk....", "..kpppk.....", "...kpk......", "...kk.......", "............")):
+        for x, z in enumerate(l):
+            if z != ".":
+                im.putpixel((x, y), {"k": LINHA, "p": PAPEL[1], "o": PAPEL[1]}[z])
+    im.putpixel((0, 0), LINHA); im.putpixel((11, 0), LINHA); return im
+
+
+def balao_seta():
+    im = tela(7, 5)
+    for y, l in enumerate(("kkkkkkk", ".kkkkk.", "..kkk..", "...k...", ".......")):
+        [im.putpixel((x, y), c("#96482e")) for x, z in enumerate(l) if z == "k"]
+    return im
+
+
+PECAS = {"balao_cena": balao_cena, "balao_ponta": balao_ponta, "balao_seta": balao_seta, "janela_loja": janela_loja, "janela_ferraria": janela_ferraria, "gancho": gancho, "qualidade": lambda: estrela(True), "qualidade_vazia": lambda: estrela(False), "janela_mochila": janela_mochila, "caderno": caderno, "placa": lambda: placa(False), "placa_ativa": lambda: placa(True), "etiqueta": etiqueta, "cestinho": cestinho, "foco": foco, "balao_fala": balao_fala, "vitais": moldura_vitais, "vida_cheia": lambda: recheio("vida"), "energia_cheia": lambda: recheio("energia"), "especial_cheia": lambda: recheio("especial"), "coracao_cheio": lambda: coracaozinho(True), "coracao_vazio": lambda: coracaozinho(False),
          **{f"marca_{n}{f}": (lambda n=n, f=f: marca(n, not f)) for n in MARCAS for f in ("", "_vazia")}, "painel": painel, "papel": papel, "espaco": espaco, "espaco_escolhido": lambda: espaco(True), **{f"oferta_{e}": (lambda e=e: oferta(e)) for e in ("normal", "sobre", "escolhida")},
          **{f"botao_{e}": (lambda e=e: botao(e)) for e in ("normal", "sobre", "apertado", "apagado")}, "aba_ativa": lambda: aba(True), "aba": lambda: aba(False), "cesta": cesta, "prateleira": prateleira}
 

@@ -1,4 +1,3 @@
-using System.Collections;
 using EnchantedVale.Player;
 using UnityEngine;
 
@@ -12,7 +11,7 @@ namespace EnchantedVale.World
         const float Seconds = 0.18f;
 
         SpriteRenderer spriteRenderer;
-        Coroutine fade;
+        float goal = 1f;
 
         void Awake() => spriteRenderer = GetComponent<SpriteRenderer>();
 
@@ -28,21 +27,17 @@ namespace EnchantedVale.World
 
         void FadeTo(float alpha)
         {
-            if (!isActiveAndEnabled) return;
-            if (fade != null) StopCoroutine(fade);
-            fade = StartCoroutine(Fade(alpha));
+            goal = alpha;
+            enabled = true;
         }
 
-        IEnumerator Fade(float target)
+        // desligado, não gasta nada: há milhares de árvores. O gatilho continua avisando
+        void Update()
         {
             var color = spriteRenderer.color;
-            while (!Mathf.Approximately(color.a, target))
-            {
-                color.a = Mathf.MoveTowards(color.a, target, Time.deltaTime * (1f - FadedAlpha) / Seconds);
-                spriteRenderer.color = color;
-                yield return null;
-            }
-            fade = null;
+            color.a = Mathf.MoveTowards(color.a, goal, Time.deltaTime * (1f - FadedAlpha) / Seconds);
+            spriteRenderer.color = color;
+            if (Mathf.Approximately(color.a, goal)) enabled = false;
         }
     }
 }

@@ -23,7 +23,7 @@ namespace EnchantedVale.Saving
     /// </summary>
     public static class SaveFile
     {
-        public const int Spaces = 4;
+        public const int Spaces = 16;
 
         /// <summary>Os testes apontam para outra pasta, para não tocar no jogo do jogador.</summary>
         public static string FolderOverride { get; set; }

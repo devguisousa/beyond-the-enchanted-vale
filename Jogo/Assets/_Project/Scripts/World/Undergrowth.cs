@@ -23,6 +23,7 @@ namespace EnchantedVale.World
 
         void Start()
         {
+            if (hero == null) hero = WorldAnchor.Hero;
             last = hero.transform.position;
             foreach (var plant in plants)
             {

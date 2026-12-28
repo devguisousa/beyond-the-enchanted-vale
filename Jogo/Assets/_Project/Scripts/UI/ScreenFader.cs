@@ -36,6 +36,19 @@ namespace EnchantedVale.UI
         public void FadeThrough(Func<string> whileDark, Action done, bool quick = false) =>
             StartCoroutine(Run(whileDark, done, quick ? 0.2f : 0.6f, quick ? 0.1f : 1.3f));
 
+        /// <summary>Fica escuro até o trabalho acabar: carregar uma região.</summary>
+        public void FadeWhile(IEnumerator work, Action done) => StartCoroutine(RunWork(work, done));
+
+        IEnumerator RunWork(IEnumerator work, Action done)
+        {
+            message.text = string.Empty;
+            yield return FadeTo(1f, 0.25f);
+            yield return work;
+            yield return new WaitForSeconds(0.1f);
+            yield return FadeTo(0f, 0.35f);
+            done?.Invoke();
+        }
+
         IEnumerator Run(Func<string> whileDark, Action done, float seconds, float darkSeconds)
         {
             message.text = string.Empty;

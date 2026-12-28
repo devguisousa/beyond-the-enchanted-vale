@@ -61,7 +61,13 @@ namespace EnchantedVale.EditorTools
             Vector2 villageSize = new Vector2(village.width, village.height) / Ppu;
             var caves = LoadCaves().Select(c => new Zone { Name = c.name, Area = AreaOf(c), Day = c.name == "gruta" ? "caverna" : "ruina", AmbienceByDay = "gotas", Hard = true, Oddities = Below });
             var rooms = LoadRooms().Select(r => new Zone { Name = r.name, Area = new Rect(RoomPlaces[r.name], new Vector2(r.width, r.height) / Ppu), Day = "interior", Hard = true });
-            return caves.Concat(rooms).Concat(new[]
+            var regionAreas = RegionAreas();
+            var regions = Regions.Select((r, i) =>
+            {
+                var (day, night, wind) = r.id switch { "mata" => ("noite", "noite", "Night_1"), "campo" => ("ruina", "noite", "Night_1"), "serra" => ("caverna", "noite", ""), "colinas" => ("vila", "noite", "Birds_1"), _ => ("vale", "noite", "Birds_1") };
+                return new Zone { Name = r.id, Area = regionAreas[i], Day = day, Night = night, LateNight = "Deep_1", AmbienceByDay = wind, AmbienceByNight = "Night_1", Oddities = Outside };
+            });
+            return caves.Concat(rooms).Concat(regions).Concat(new[]
             {
                 new Zone { Name = "casa", Area = new Rect(RoomOrigin, RoomSize / Ppu), Day = "interior", Hard = true },
                 new Zone { Name = "rio", Area = new Rect(VillageOrigin.x, VillageOrigin.y + villageSize.y - RiverBottom, villageSize.x, RiverBottom - RiverTop), Day = "vila", Night = "noite", LateNight = "Deep_1", AmbienceByDay = "River_1", Oddities = Outside },

@@ -97,6 +97,8 @@ namespace EnchantedVale.Combat
 
         protected virtual void Awake()
         {
+            if (hero == null) hero = WorldAnchor.Hero;
+            if (time == null) time = WorldAnchor.Time;
             Body = GetComponent<Rigidbody2D>();
             image = GetComponent<SpriteRenderer>();
             solid = GetComponent<Collider2D>();

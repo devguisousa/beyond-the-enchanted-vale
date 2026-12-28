@@ -16,12 +16,27 @@
         </ui:VisualElement>
         <ui:VisualElement name="naming" class="wood-panel panel">
             <ui:Label text="Quem é você?" class="panel-title" />
-            <ui:VisualElement name="appearance-row" />
-            <ui:Label name="name-label" text="Nome" />
-            <ui:TextField name="hero-name" />
+            <ui:VisualElement name="naming-columns">
+                <ui:VisualElement name="naming-left">
+                    <ui:Button name="hero-turn" tooltip="Girar">
+                        <ui:VisualElement name="hero-preview-picture" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:VisualElement name="appearance-row" />
+                </ui:VisualElement>
+                <ui:VisualElement name="naming-right">
+                    <ui:VisualElement name="name-row">
+                        <ui:Label name="name-label" text="Nome" />
+                        <ui:TextField name="hero-name" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="look-rows" />
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:Label name="overwrite-warning" />
-            <ui:Button name="start" text="Começar" class="wood-button menu-button" />
-            <ui:Button name="naming-back" text="Voltar" class="wood-button menu-button" />
+            <ui:VisualElement name="naming-buttons">
+                <ui:Button name="naming-back" text="Voltar" class="wood-button" />
+                <ui:Button name="look-random" text="Surpresa" class="wood-button" />
+                <ui:Button name="start" text="Começar" class="wood-button" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:Instance template="Options" />
         <ui:Instance template="Saves" />

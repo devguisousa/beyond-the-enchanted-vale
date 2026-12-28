@@ -29,6 +29,7 @@ namespace EnchantedVale.Dialogue
 
         void Awake()
         {
+            if (box == null) box = FindFirstObjectByType<DialogueBox>();
             prompt.enabled = false;
             promptPlace = prompt.transform.localPosition;
         }

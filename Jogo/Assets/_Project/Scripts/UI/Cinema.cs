@@ -3,6 +3,7 @@ using EnchantedVale.Player;
 using EnchantedVale.Saving;
 using EnchantedVale.Settings;
 using EnchantedVale.Sound;
+using EnchantedVale.Story;
 using EnchantedVale.World;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -18,7 +19,7 @@ namespace EnchantedVale.UI
     public sealed class Cinema : MonoBehaviour
     {
         const string SeenPrefix = "Seen:";
-        const float BarSeconds = 0.55f, TitleFrom = 0.22f, TitleUntil = 0.8f, ThereAt = 0.4f, BackFrom = 0.62f;
+        const float BarSeconds = 0.55f, TitleFrom = 0.22f, TitleUntil = 0.8f, ThereAt = 0.4f, BackFrom = 0.62f, FarthestLook = 15f;
 
         [System.Serializable]
         public sealed class Arrival
@@ -31,6 +32,7 @@ namespace EnchantedVale.UI
         [SerializeField] PlayerController player;
         [SerializeField] MusicDirector places;
         [SerializeField] CameraFollow view;
+        [SerializeField] SceneDirector director;
         [SerializeField] Arrival[] arrivals;
         [SerializeField] Arrival opening;
 
@@ -50,7 +52,17 @@ namespace EnchantedVale.UI
             if (!GameSession.IsBrandNew) return;
             GameSession.IsBrandNew = false;
             player.Story.Add(SeenPrefix + region);
-            if (GameSettings.Scenes) StartCoroutine(Play(opening, null));
+            if (GameSettings.Scenes) StartCoroutine(Open());
+        }
+
+        /// <summary>Na história, a abertura é a chegada dos irmãos. Espera um quadro, para todos já estarem de pé.</summary>
+        IEnumerator Open()
+        {
+            IsPlaying = true;
+            player.Lock();
+            yield return null;
+            if (GameSession.IsStory) director.Play("chegada", () => IsPlaying = false);
+            else yield return Play(opening, null);
         }
 
         string RegionHere() => Places.RegionOf(places.PlaceAt(player.transform.position));
@@ -63,7 +75,7 @@ namespace EnchantedVale.UI
                 return;
             }
             var here = RegionHere();
-            if (here == null || here == region || !player.CanAct) return;
+            if (director.IsPlaying || here == null || here == region || !player.CanAct) return;
             region = here;
             if (!GameSettings.Scenes || player.Story.Has(SeenPrefix + here)) return;
             player.Story.Add(SeenPrefix + here);
@@ -83,7 +95,7 @@ namespace EnchantedVale.UI
                 float progress = t / scene.seconds;
                 Vector2 hero = player.transform.position;
                 // na abertura, a câmera chega até o herói; em uma região nova, sai dele, mostra o lugar e volta
-                view.Focus = name == null ? PointAt(scene.path, hero, Mathf.SmoothStep(0f, 1f, progress)) : Vector2.Lerp(hero, scene.path[0], AwayAt(progress));
+                view.Focus = name == null ? PointAt(scene.path, hero, Mathf.SmoothStep(0f, 1f, progress)) : hero + Vector2.ClampMagnitude(scene.path[0] - hero, FarthestLook) * AwayAt(progress);
                 title.EnableInClassList("showing", name != null && progress is > TitleFrom and < TitleUntil);
                 yield return null;
             }

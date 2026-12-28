@@ -24,8 +24,7 @@ namespace EnchantedVale.World
         void Awake()
         {
             image = GetComponent<SpriteRenderer>();
-            // soma inteira de ciclos, para o resto da divisão nunca ser negativo
-            offset = wave < 0f ? Random.value * frames.Length : frames.Length * 100 - transform.position.x * wave;
+            offset = wave < 0f ? Random.value * frames.Length : -transform.position.x * wave;
         }
 
         public void Stir(float direction)
@@ -51,7 +50,7 @@ namespace EnchantedVale.World
         void Update()
         {
             if (leaning) Lean();
-            int frame = (int)(((Time.time + hurry) * framesPerSecond + offset) % frames.Length);
+            int frame = Mathf.Min(frames.Length - 1, (int)Mathf.Repeat((Time.time + hurry) * framesPerSecond + offset, frames.Length));
             if (frame == shown) return;
             shown = frame;
             image.sprite = frames[frame];

@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 namespace EnchantedVale.Settings
 {
     /// <summary>O que o jogador faz por tecla. Andar, correr e interagir são fixos.</summary>
-    public enum Command { Strike, Guard, Spell, Dodge, Special, Eat, Gift, Bag }
+    public enum Command { Strike, Guard, Spell, Dodge, Special, Eat, Gift, Bag, Map }
 
     /// <summary>Que tecla faz o quê. As trocas valem para todos os jogos salvos.</summary>
     public static class KeyMap
@@ -15,7 +15,7 @@ namespace EnchantedVale.Settings
         static readonly Dictionary<Command, Key> Standard = new()
         {
             [Command.Strike] = Key.J, [Command.Guard] = Key.K, [Command.Spell] = Key.Q, [Command.Dodge] = Key.Space,
-            [Command.Special] = Key.R, [Command.Eat] = Key.F, [Command.Gift] = Key.G, [Command.Bag] = Key.Tab,
+            [Command.Special] = Key.R, [Command.Eat] = Key.F, [Command.Gift] = Key.G, [Command.Bag] = Key.Tab, [Command.Map] = Key.M,
         };
 
         // andar, correr, interagir, pausa e os números da barra

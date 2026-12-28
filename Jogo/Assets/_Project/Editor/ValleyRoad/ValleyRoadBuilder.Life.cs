@@ -5,6 +5,7 @@ using System.Linq;
 using EnchantedVale.NPCs;
 using EnchantedVale.Player;
 using EnchantedVale.Sound;
+using EnchantedVale.Story;
 using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEditor;
@@ -66,7 +67,8 @@ namespace EnchantedVale.EditorTools
             var clouds = root.gameObject.AddComponent<CloudShadows>();
             SetReferences(clouds, ("time", time));
             SetList(clouds, "clouds", LifeFrames("nuvem").Select(s => LifeSprite(root, "Cloud Shadow", s, 40, Vector3.zero, true)));
-            SetRects(clouds, outdoors);
+            // na mata não se vê o céu
+            SetRects(clouds, outdoors.Concat(RegionAreas().Where((_, i) => Regions[i].id != "mata")).ToArray());
             BuildAir(root, time, outdoors);
 
             foreach (var lamp in UnityEngine.Object.FindObjectsByType<Light2D>(FindObjectsSortMode.None).Where(l => l.name == "Lamp" && l.transform.parent.name == "lampiao")) AddMoth(lamp.transform);
@@ -98,32 +100,38 @@ namespace EnchantedVale.EditorTools
         /// <summary>Borboletas e folhas de dia, vaga-lumes à noite.</summary>
         static void BuildAir(Transform root, GameTime time, Rect[] outdoors)
         {
+            FillAir(root, time, outdoors, Air("Butterfly", LifeFrames("borboleta"), 3, 5, 11f, 1.1f, 1.8f, Vector2.zero, 0f), Air("Leaf", LifeFrames("folha"), 3, 7, 7f, 0.35f, 1f, new Vector2(0.75f, -0.42f), 0.1f), Air("Firefly", Fireflies(), 1, 14, 5f, 0.6f, 1.6f, Vector2.zero, 1f, blinks: true));
+        }
+
+        struct AirKind { public string Name; public Sprite[] Frames; public int Variants, Count; public float Fps, Speed, Wander, Darkness; public Vector2 Drift; public bool Blinks, Always; }
+
+        static AirKind Air(string name, Sprite[] frames, int variants, int count, float fps, float speed, float wander, Vector2 drift, float darkness, bool blinks = false, bool always = false) =>
+            new() { Name = name, Frames = frames, Variants = variants, Count = count, Fps = fps, Speed = speed, Wander = wander, Drift = drift, Darkness = darkness, Blinks = blinks, Always = always };
+
+        static Sprite[] Fireflies() => Directory.GetFiles(TitleArt, "vagalume_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal).Select(f => ArtImporter.ImportSingle(f)).ToArray();
+
+        static void FillAir(Transform root, GameTime time, Rect[] outdoors, params AirKind[] kinds)
+        {
             var air = root.gameObject.AddComponent<AmbientLife>();
             SetReferences(air, ("time", time), ("lit", lit), ("unlit", unlit));
             SetRects(air, outdoors);
-            var fireflies = Directory.GetFiles(TitleArt, "vagalume_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal).Select(f => ArtImporter.ImportSingle(f)).ToArray();
-            var kinds = new (string name, Sprite[] frames, int variants, int count, float fps, float speed, float wander, Vector2 drift, float darkness, bool blinks)[]
-            {
-                ("Butterfly", LifeFrames("borboleta"), 3, 5, 11f, 1.1f, 1.8f, Vector2.zero, 0f, false),
-                ("Leaf", LifeFrames("folha"), 3, 7, 7f, 0.35f, 1f, new Vector2(0.75f, -0.42f), 0.1f, false),
-                ("Firefly", fireflies, 1, 14, 5f, 0.6f, 1.6f, Vector2.zero, 1f, true),
-            };
             var data = new SerializedObject(air);
             var list = data.FindProperty("kinds");
             list.arraySize = kinds.Length;
             for (int i = 0; i < kinds.Length; i++)
             {
                 var item = list.GetArrayElementAtIndex(i);
-                item.FindPropertyRelative("name").stringValue = kinds[i].name;
-                SetArray(item.FindPropertyRelative("frames"), kinds[i].frames.ToArray<UnityEngine.Object>());
-                item.FindPropertyRelative("variants").intValue = kinds[i].variants;
-                item.FindPropertyRelative("count").intValue = kinds[i].count;
-                item.FindPropertyRelative("fps").floatValue = kinds[i].fps;
-                item.FindPropertyRelative("speed").floatValue = kinds[i].speed;
-                item.FindPropertyRelative("wander").floatValue = kinds[i].wander;
-                item.FindPropertyRelative("drift").vector2Value = kinds[i].drift;
-                item.FindPropertyRelative("darkness").floatValue = kinds[i].darkness;
-                item.FindPropertyRelative("blinks").boolValue = kinds[i].blinks;
+                item.FindPropertyRelative("name").stringValue = kinds[i].Name;
+                SetArray(item.FindPropertyRelative("frames"), kinds[i].Frames.ToArray<UnityEngine.Object>());
+                item.FindPropertyRelative("variants").intValue = kinds[i].Variants;
+                item.FindPropertyRelative("count").intValue = kinds[i].Count;
+                item.FindPropertyRelative("fps").floatValue = kinds[i].Fps;
+                item.FindPropertyRelative("speed").floatValue = kinds[i].Speed;
+                item.FindPropertyRelative("wander").floatValue = kinds[i].Wander;
+                item.FindPropertyRelative("drift").vector2Value = kinds[i].Drift;
+                item.FindPropertyRelative("darkness").floatValue = kinds[i].Darkness;
+                item.FindPropertyRelative("blinks").boolValue = kinds[i].Blinks;
+                item.FindPropertyRelative("always").boolValue = kinds[i].Always;
             }
             data.ApplyModifiedPropertiesWithoutUndo();
         }
@@ -261,11 +269,35 @@ namespace EnchantedVale.EditorTools
         }
 
         // ---------------------------------------------------------------- cenas de chegada
+        static SceneDirector BuildDirector(PlayerController hero, GameObject hud)
+        {
+            var script = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/UI/Hud/Cenas.txt");
+            SceneScript.Parse(script.text); // erro de roteiro aparece aqui, e não no meio do jogo
+            var director = hud.AddComponent<SceneDirector>();
+            SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
+            var data = new SerializedObject(director);
+            var spaces = data.FindProperty("spaces");
+            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu) };
+            spaces.arraySize = known.Length;
+            for (int i = 0; i < known.Length; i++)
+            {
+                var item = spaces.GetArrayElementAtIndex(i);
+                item.FindPropertyRelative("key").stringValue = known[i].key;
+                item.FindPropertyRelative("corner").vector2Value = known[i].corner;
+                item.FindPropertyRelative("unit").floatValue = known[i].unit;
+            }
+            SetArray(data.FindProperty("emotes"), Directory.GetFiles(Root + "/Art/UI/Emotes", "*.png").Select(f => (UnityEngine.Object)Emote(Path.GetFileNameWithoutExtension(f))).ToArray());
+            data.ApplyModifiedPropertiesWithoutUndo();
+            SetReferences(UnityEngine.Object.FindFirstObjectByType<Bed>(), ("director", director));
+            return director;
+        }
+
         static void BuildCinema(PlayerController hero)
         {
             var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
             var cinema = hud.gameObject.AddComponent<Cinema>();
             SetReferences(cinema, ("player", hero), ("places", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()));
+            SetReferences(cinema, ("director", BuildDirector(hero, hud.gameObject)));
             var caves = LoadCaves();
             var village = LoadLayout(VillageLayoutPath);
             Vector2 InVillage(float column, float row) => VillageOrigin + new Vector2(column * village.tile, village.height - row * village.tile) / Ppu;
@@ -273,7 +305,9 @@ namespace EnchantedVale.EditorTools
             var data = new SerializedObject(cinema);
             Scene(data.FindProperty("opening"), "vale", 7.5f, ToWorld(gate.x, gate.baseY + 40f), ToWorld((gate.x + 396f) / 2f + 120f, 560f));
             var arrivals = data.FindProperty("arrivals");
-            arrivals.arraySize = 3;
+            arrivals.arraySize = 3 + Regions.Length;
+            var areas = RegionAreas();
+            for (int i = 0; i < areas.Length; i++) Scene(arrivals.GetArrayElementAtIndex(3 + i), Regions[i].id, 5.5f, areas[i].center);
             Scene(arrivals.GetArrayElementAtIndex(0), "vila", 6f, InVillage(42f, 38.5f));
             Scene(arrivals.GetArrayElementAtIndex(1), "gruta", 5.5f, PointIn(caves[0], 548f, 480f));
             Scene(arrivals.GetArrayElementAtIndex(2), "ruina", 5.5f, PointIn(caves[1], 640f, 480f));

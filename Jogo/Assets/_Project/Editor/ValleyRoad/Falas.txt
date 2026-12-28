@@ -591,3 +591,337 @@
 [livro_aberto] LibraryOpenBook | Livro aberto
 - É sobre passarinhos. A Eleanor marcou a página com uma folha de couve.
 ~ Ainda na mesma página.
+
+# ---------------------------------------------------------------- regiões
+[placa_bosque] SignGoldenWood | Placa
+- Bosque Dourado.
+- Embaixo, a faca: "Serraria fechada. Não insista."
+
+[tronco_velho] OldTrunkStone | Pedra
+- Tem marcas de altura riscadas aqui. Param todas na mesma altura.
+
+[fogueira_fria] ColdCampfire | Fogueira
+- A cinza está fria, mas alguém varreu em volta.
+
+[vista_bosque] GoldenWoodBench | Banco
+- Dá pra ver a fumaça da sua casa daqui.
+* A casa sumiu no escuro. A luz da janela, não.
+
+[placa_colinas] SignWindyHills | Placa
+- Colinas do Vento. A leste, o Campo Raso.
+- Riscaram a segunda parte e escreveram de novo, com mais força.
+
+[vista_colinas] WindyHillsBench | Banco
+- O vento nunca para. O capim deita todo pro mesmo lado.
+
+[pedras_ruina] WindyHillsStones | Pedras
+- As pedras fazem um círculo quase certo. Falta uma, e a terra ali ainda está fofa.
+
+[aprisco_vazio] EmptySheepfold | Cerca
+- Lã velha presa na madeira. Nenhuma ovelha, e nenhum osso.
+
+[placa_campo] SignFallowRoad | Placa
+- Campo Raso. "Volte antes do escuro."
+- Não diz por quê.
+
+[placa_mata] SignSilentWood | Placa
+- Mata Calada.
+- Não tem um passarinho. Você só percebe agora.
+
+[circulo_pedras] SilentWoodCircle | Pedras
+- As pedras estão mornas. O chão em volta, gelado.
+* Agora é o contrário.
+
+[boca_fechada] SealedCave | Gruta
+- As pedras caíram e fecharam a passagem.
+- Lá no fundo, bem longe, um sino. Uma vez só.
+
+[porta_mata] SilentWoodDoor | Porta
+- Trancada. Tem ervas secando do lado de dentro da janela.
+- Cheira a alguém que saiu agora há pouco.
+
+[muro_velho] SilentWoodWall | Muro
+- É um pedaço de muro sem casa nenhuma por perto.
+
+[placa_raso] SignFallowField | Placa
+- "Campo Raso". O resto da placa foi queimado.
+
+[espantalho_raso] FallowScarecrow | Espantalho
+- O casaco dele é novo. O campo não é plantado faz anos.
+* Você tem quase certeza de que ele olhava pro outro lado.
+
+[forte_raso] FallowFort | Muro
+- As marcas de fogo estão do lado de dentro.
+
+[poco_raso] FallowWell | Poço
+- Você joga uma pedra. Espera. Continua esperando.
+
+[lapides_raso] FallowGraves | Pedras
+- Cinco pedras, sem nome. Alguém deixou uma flor na menor.
+
+[placa_serra] SignHighRange | Placa
+- Serra Alta. Quem subir, leve lenha.
+
+[casa_serra] HighRangeHouse | Porta
+- A neve na soleira está lisa. Ninguém entra aqui há muito tempo.
+* Tem uma cadeira virada pra janela. De tarde, ela estava virada pra parede.
+
+[carrinho_serra] HighRangeCart | Carroça
+- Pedra bruta, ainda por descarregar. Pararam no meio do serviço.
+
+[cume_serra] HighRangeSummit | Pedra
+- Daqui o vale cabe na palma da mão.
+
+[vista_serra] HighRangeBench | Banco
+- Longe, uma torre fina no alto de um morro. O sino deve vir de lá.
+
+# ---- construções e lugares das regiões
+[bosque_serraria] OldSawmill | Serraria
+- A serra parou no meio de uma tora. Ninguém desliga uma serra e vai embora assim.
+- Tem um casaco pendurado no prego. Tamanho de gente grande, com bilhete no bolso: "volto já".
+* A lâmina está quente.
+
+[bosque_casa] BoardedOrchardHouse | Porta
+- Pregaram as tábuas pelo lado de fora.
+- Quem prega por fora quer que alguém fique dentro.
+* Três batidas, bem devagar. Do lado de lá.
+
+[bosque_poco] SealedWell | Poço
+- Tábuas, corrente e cadeado. É muita coisa pra tampar água.
+* Dá pra ouvir alguém contando, lá embaixo. Para quando você chega perto.
+
+[bosque_bonecas] DollTree | Árvore
+- Bonecas de pano. Cada uma tem um nome bordado na barra do vestido.
+- Uma delas é nova. O nome ainda não foi terminado, e a agulha ficou presa no pano.
+
+[bosque_cova] FreshGrave | Buraco
+- Alguém cavou hoje. É curto demais pra um adulto.
+- Está vazio. Por enquanto, está vazio.
+
+[bosque_tenda] TornTent | Barraca
+- Cobertor dobrado, caneca limpa, uma vela pela metade. E um caderno.
+- "Dia 9. Hoje ele acenou de novo. Hoje eu acenei de volta."
+
+[bosque_gaiola] HangingCage | Gaiola
+- A porta foi forçada. De dentro.
+
+[bosque_plateia] StrawAudience | Banco
+- Três bonecos de palha, de roupa de domingo. Todos olham pra fogueira apagada.
+- Sobrou um lugar.
+* Você tinha contado três.
+
+[bosque_lapides] HillGraves | Lápides
+- Os nomes foram raspados com cuidado, um por um.
+- Quem fez isso não estava com raiva. Estava com medo de ler.
+
+[bosque_carruagem] OverturnedCoach | Carruagem
+- A porta está aberta pra cima. As malas ainda estão amarradas.
+- Tem marcas de unha no banco. Pequenas.
+
+[bosque_porta] LoneDoor | Porta
+- Uma porta em pé, sem casa. Dos dois lados é o mesmo bosque.
+- A maçaneta está gasta. Usam muito.
+* Trancada. Alguém gira a maçaneta pelo outro lado.
+
+[colinas_celeiro] OldBarn | Celeiro
+- Quarenta sinos de ovelha, pendurados em fila. Nenhuma ovelha.
+* Os sinos estão balançando. Todos, menos um.
+
+[colinas_queimada] BurntFarm | Casa queimada
+- O fogo foi há anos. O carvão ainda está morno.
+- Na parede que sobrou, riscos de altura de criança. O mais alto é o seu.
+
+[colinas_lapides] MillGraves | Lápides
+- "Aqui descansa o moleiro." Na outra: "Aqui descansa o moleiro." Na terceira também.
+
+[colinas_cova] MillPit | Buraco
+- A pá ainda tem a marca de uma mão molhada.
+
+[colinas_bonecas] WindDolls | Árvore
+- O vento sopra pra um lado. As bonecas balançam pro outro.
+
+[colinas_plateia] ShepherdAudience | Banco
+- Bonecos de palha vigiando o aprisco vazio.
+- No colo de um deles, uma lista de nomes. São todos do vilarejo. Dois estão riscados.
+
+[colinas_gaiola] FoldCage | Gaiola
+- Pequena demais pra um lobo.
+
+[colinas_altar] StoneAltar | Altar
+- A cera ainda está mole.
+- Era a pedra que faltava no círculo.
+
+[colinas_casa] ValleyHouse | Porta
+- "Não abra, nem se for a minha voz." Está escrito na madeira, com a letra tremida.
+* {nome}? {nome}, sou eu. Abre.
+
+[colinas_mesa] HillTable | Mesa
+- Mesa posta. A sopa ainda solta fumaça.
+- Tem um cartão em cada prato. O seu nome está certo, até o acento.
+
+[colinas_carruagem] RoadCoach | Carruagem
+- Não tem marca de roda na terra. Nem chegando, nem saindo.
+
+[colinas_anjo] HilltopAngel | Estátua
+- Ela cobre o rosto com as mãos. A placa diz: "Para que não precise ver".
+* As mãos estão mais baixas do que antes.
+
+[colinas_porta] HilltopDoor | Porta
+- Uma porta no alto do morro. O tapete diz "bem-vind{o|a}".
+
+[mata_altar] RingAltar | Altar
+- Oito velas. Uma pra cada pedra do círculo, e uma a mais.
+
+[mata_bonecas] CabinDolls | Árvore
+- De perto, os olhos são botões. Todos iguais, menos um par. Esse par parece vidro.
+
+[mata_cova] CabinPit | Buraco
+- Tem um degrau cavado na lateral. Isso não é pra pôr alguém. É pra alguém sair.
+
+[mata_mesa] SwampTable | Mesa
+- Sete lugares. Seis pratos usados.
+- O sétimo está limpo, com o guardanapo dobrado em forma de passarinho.
+
+[mata_gaiola] SwampCage | Gaiola
+- Riscaram os dias no ferro. Param no trinta e um.
+
+[mata_carruagem] ForestCoach | Carruagem
+- Dentro tem um brinquedo de corda. Ele ainda está girando.
+
+[mata_anjo] ForestAngel | Estátua
+- Quem traria uma estátua desse tamanho até aqui?
+* Você tem quase certeza de que ela estava virada pra estrada.
+
+[mata_capela] SunkenChapel | Capela
+- A porta está aberta só o bastante pra uma pessoa passar de lado.
+- Os bancos estão todos virados pra porta. Pra quem entra.
+* Alguém reza lá dentro. Uma voz só, respondendo a si mesma.
+
+[mata_lapides] ChapelGraves | Lápides
+- Dá pra contar dezenove. A última não tem nome, e a terra em volta foi varrida.
+
+[mata_anjo2] ChapelAngel | Estátua
+- Musgo por tudo, menos nas mãos. As mãos estão limpas.
+
+[mata_porta] ArchDoor | Porta
+- Uma porta entre as pedras. A tinta é nova.
+* Do outro lado, a voz de uma criança: "Já pode olhar?"
+
+[campo_torre] FortTower | Torre
+- Escada quebrada no terceiro degrau. Alguém passou a morar do lado de cima.
+
+[campo_portao] FortGate | Portão
+- A tranca fica do lado de fora. Isso nunca foi um forte.
+
+[campo_tenda] SoldierTent | Barraca
+- Botas engraxadas, em par, esperando. Pó de dez anos em volta delas. Nenhum em cima.
+
+[campo_forca] FortGallows | Forca
+- O chão embaixo está gasto. Teve fila.
+* A corda está parada. É a primeira vez que ela para.
+
+[campo_gaiola] FortCage | Gaiola
+- "Este aqui falou." É só o que a placa diz.
+
+[campo_acampamento] FieldCamp | Barraca
+- Uma carta, sem selo: "Mãe, disseram que a guerra acabou. Não achamos ninguém pra perguntar quem ganhou."
+
+[campo_plateia] CampAudience | Banco
+- Três bonecos de farda. Alguém costurou medalhas de verdade neles.
+
+[campo_casa] TrenchHouse | Casa queimada
+- A mesa sobreviveu. A cadeirinha de bebê também. Alguém ainda tira o pó das duas.
+
+[campo_covas] TrenchPits | Covas
+- Três covas abertas, em tamanhos de escada. Adulto, adulto, criança.
+
+[campo_tapada] BoardedFieldHouse | Porta
+- Espiaram muito por essa fresta: a madeira está lisa em volta dela.
+* Tem um olho na fresta. Pisca quando você pisca.
+
+[campo_altar] FieldAltar | Altar
+- Trigo trançado, dentes de leite e uma aliança.
+
+[campo_carruagem] BridgeCoach | Carruagem
+- Na porta, um brasão raspado. Na poeira do vidro, por dentro: "ainda não".
+
+[campo_porta] WheatDoor | Porta
+- No meio do trigo. A plantação foi feita em volta dela.
+
+[campo_cripta] FallowCrypt | Cripta
+- A laje foi empurrada. A poeira no chão mostra pés saindo. Não entrando.
+* Está frio perto da entrada. Um frio que respira.
+
+[campo_anjo] CryptAngel | Estátua
+- São duas, uma de cada lado. A da esquerda tem o seu tamanho.
+
+[campo_cova] CryptPit | Cova
+- A lápide já está pronta, encostada do lado. Falta só o nome.
+
+[campo_queimada] RazedHouse | Casa queimada
+- Na soleira ainda dá pra ler: "Entre sem bater".
+
+[campo_queimada2] RazedHouse2 | Casa queimada
+- O relógio derreteu às três e pouco.
+
+[campo_bonecas] AshDolls | Árvore
+- Tudo em volta queimou. As bonecas, não.
+
+[serra_casa2] SnowboundHouse | Porta
+- As tábuas estão cobertas de gelo por dentro também.
+* Tem fumaça saindo da neve no telhado. É uma respiração.
+
+[serra_casa3] FrozenHouse | Porta
+- A porta está aberta. A neve entrou e cobriu tudo: a mesa, as camas, quem estava nas camas.
+- Não. São só travesseiros. São só travesseiros.
+
+[serra_celeiro] HighBarn | Celeiro
+- Feno fresco. Nesta altura, nesta época do ano.
+
+[serra_poco] FrozenWell | Poço
+- O gelo está na altura das tábuas. Tem uma mão desenhada nele. Pelo lado de baixo.
+
+[serra_mesa] SnowTable | Mesa
+- A neve cai em volta da mesa, e nunca em cima dela.
+
+[serra_pegadas] BareFootprints | Pegadas
+- Pés descalços. Vêm da montanha e param aqui.
+- Não voltam. Não viram. Só param.
+
+[serra_mina] OldMine | Mina
+- As tábuas foram arrancadas de dentro pra fora.
+- "Turma da noite: 12 desceram. Subiram 13."
+* Lá do fundo, picaretas. No ritmo certo, todas juntas.
+
+[serra_vagonete] MineCart | Vagonete
+- Embaixo das pedras tem um lampião aceso. Quem carregou esse vagonete tinha pressa.
+
+[serra_gaiola] CanaryCage | Gaiola
+- Pra descer com um passarinho, dizem. Esta é grande demais pra passarinho.
+
+[serra_bonecas] PineDolls | Árvore
+- As bonecas usam gorro e luva. Alguém não quer que elas sintam frio.
+
+[serra_tenda] MapmakerTent | Barraca
+- Mapas da serra, um por cima do outro. Em cada um, a mesma casa muda de lugar.
+- Alguém corrigiu as legendas com outra tinta. Mais de uma vez.
+
+[serra_plateia] LakeAudience | Banco
+- Sentados de frente pro lago congelado. Esperando ele abrir.
+
+[serra_porta] SnowDoor | Porta
+- Não tem neve na soleira. O chão de lá é quente.
+
+[serra_lapide] LookoutGrave | Lápide
+- "Avisei que voltava." Sem nome.
+
+[serra_capela] PeakChapel | Capela
+- O sino toca sozinho com o vento. Hoje não tem vento.
+* Uma vela acesa na torre. A escada da torre caiu há muitos anos.
+
+[serra_anjo] PeakAngel | Estátua
+- Ela não está cobrindo o rosto de tristeza. Está contando.
+* ...dezoito. Dezenove. Vinte.
+
+[serra_torre] PassTower | Torre
+- Guardavam a passagem. O fogo de aviso ficava virado pro vilarejo, e não pra estrada.

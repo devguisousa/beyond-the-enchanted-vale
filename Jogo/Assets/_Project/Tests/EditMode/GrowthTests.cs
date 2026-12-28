@@ -94,7 +94,7 @@ namespace EnchantedVale.Tests
                 }
             }
             var top = At(200, Enumerable.Repeat(0, 12).Select((_, i) => i is 1 or 5 or 10 ? TalentInfo.MaxRank : 0).ToArray());
-            Assert.Greater(top.BlowCost, 0.3f, "golpear nunca fica de graça");
+            Assert.Greater(top.BlowPace, 0.6f, "o golpe ainda precisa ser visto");
             Assert.Greater(top.SpellCost, 0.3f);
             Assert.Greater(top.DodgeCost, 0.3f);
         }

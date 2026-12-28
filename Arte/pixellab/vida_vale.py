@@ -84,8 +84,17 @@ def raio_de_sol(sem, w=150, h=170):
     return im
 
 
+def grao_no_ar(tons, n=3):
+    """Floco de neve ou fuligem, em três tamanhos."""
+    L = []
+    for i in range(n):
+        im = Image.new("RGBA", (6, 6), (0, 0, 0, 0)); [im.putpixel((2 + u, 2 + v), c(tons[(u + v) % len(tons)])) for u, v in (((0, 0),), ((0, 0), (1, 0), (0, 1), (1, 1)), ((1, 0), (0, 1), (1, 1), (2, 1), (1, 2)))[i]]; L.append(im)
+    return L
+
+
 def exportar(pasta):
     os.makedirs(pasta, exist_ok=True); o = {}
+    o["neve"], o["fuligem"] = grao_no_ar(("#ffffff", "#dbe8f6")), grao_no_ar(("#3c3632", "#6a5e54"))
     for n in AVES:
         o[f"ave_{n}"] = [ave(n, l) for l in POSES]; o[f"ave_{n}_voo"] = [ave(n, VOO[i]) for i in (0, 1, 2, 1)]
     o["borboleta"] = [borboleta(k, i) for k in ASAS for i in range(4)]; o["folha"] = [folha_solta(k, i) for k in range(3) for i in range(6)]; o["nuvem"] = [nuvem(s) for s in (3, 11, 19)]; o["raio"] = [raio_de_sol(s) for s in (2, 7, 13)]

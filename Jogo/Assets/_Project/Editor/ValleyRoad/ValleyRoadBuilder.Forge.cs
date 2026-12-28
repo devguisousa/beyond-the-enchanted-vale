@@ -11,7 +11,7 @@ namespace EnchantedVale.EditorTools
     {
         static ItemData CopperBar() => Item("copper_bar", "Barra de cobre", "barra_cobre", ItemKind.Material, "Mole de bater. Boa para cabo, fio e remendo.", sellPrice: 20);
         static ItemData IronBar() => Item("iron_bar", "Barra de ferro", "barra_ferro", ItemKind.Material, "Três pedras feias viram isto aqui.", sellPrice: 36);
-        static ItemData IronSword() => Weapon(Item("iron_sword", "Espada de ferro", "espada_ferro", ItemKind.Weapon, "Reta, pesada e bem afiada. O Garrick caprichou.", 1), WeaponStyle.Sword, DamageKind.Physical, 17f, 1.4f, 11f, 0.42f, 160);
+        static ItemData IronSword() => Weapon(Item("iron_sword", "Espada de ferro", "espada_ferro", ItemKind.Weapon, "Reta, pesada e bem afiada. O Garrick caprichou.", 1), WeaponStyle.Sword, DamageKind.Physical, 17f, 1.4f, 0f, 0.42f, 160);
         static ItemData IronShield() => Weapon(Item("iron_shield", "Escudo de ferro", "escudo_ferro", ItemKind.Shield, "Aguenta bem mais pancada que o de madeira.", 1), WeaponStyle.None, DamageKind.Physical, 0f, 0f, 0f, 0f, 180);
 
         static ItemData[] ForgedItems() => new[] { CopperBar(), IronBar(), IronSword(), IronShield() };

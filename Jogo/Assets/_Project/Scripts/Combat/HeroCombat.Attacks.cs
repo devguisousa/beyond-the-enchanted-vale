@@ -27,7 +27,7 @@ namespace EnchantedVale.Combat
             }
             // com a barra cheia, o contra-ataque vira especial
             if (CanCounter && UseSpecial()) return true;
-            if (!Vitals.Spend(weapon.EnergyCost * player.Growth.BlowCost)) return false;
+            if (!Vitals.Spend(weapon.EnergyCost)) return false;
             if (direction != Vector2.zero) view.Tick(Vector2.zero, direction, 0f);
             aim = direction == Vector2.zero ? view.Facing.Direction : direction.normalized;
             StartCoroutine(Swing(weapon));
@@ -65,11 +65,11 @@ namespace EnchantedVale.Combat
                     }
                     else if (hit >= 0) Strike(weapon, move, direction, breaksRocks: hit == 0, isLast: moves.Length > 1 && combo == moves.Length - 1);
                     if (i >= 6 && queued) break;
-                    yield return new WaitForSeconds(move.SecondsOf(i, weapon.SwingSeconds));
+                    yield return new WaitForSeconds(move.SecondsOf(i, weapon.SwingSeconds) * player.Growth.BlowPace);
                 }
                 combo = (combo + 1) % moves.Length;
             }
-            while (queued && combo != 0 && !player.Inventory.Selected.IsBroken && Vitals.Spend(weapon.EnergyCost * player.Growth.BlowCost));
+            while (queued && combo != 0 && !player.Inventory.Selected.IsBroken && Vitals.Spend(weapon.EnergyCost));
             comboUntil = Time.time + ComboSeconds;
             FinishMove();
         }

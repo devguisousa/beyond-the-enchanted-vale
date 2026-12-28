@@ -1,4 +1,5 @@
 using System;
+using EnchantedVale.Player;
 using EnchantedVale.Items;
 using EnchantedVale.Relations;
 using UnityEngine;
@@ -33,6 +34,8 @@ namespace EnchantedVale.Saving
         public string place;
         public string heroName;
         public string appearance;
+        /// <summary>Tudo zero em jogos salvos antes da personalização: a aparência original.</summary>
+        public HeroLook look;
         public double elapsedMinutes;
         public int day;
         public Vector2 heroPosition;

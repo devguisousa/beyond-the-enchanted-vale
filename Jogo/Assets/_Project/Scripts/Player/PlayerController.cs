@@ -31,6 +31,8 @@ namespace EnchantedVale.Player
         /// <summary>Falso durante conversas, e no quadro em que uma termina.</summary>
         public bool CanAct => !locked && !Busy && Time.frameCount > unlockFrame;
         public bool IsLocked => locked;
+        /// <summary>Em uma cena, quem anima o corpo é o roteiro.</summary>
+        public bool IsPuppet { get; set; }
         /// <summary>No meio de um golpe: não anda nem interage, mas o tempo do jogo continua.</summary>
         public bool Busy { get; set; }
         /// <summary>Multiplica a velocidade: com o escudo erguido, anda devagar.</summary>
@@ -115,6 +117,7 @@ namespace EnchantedVale.Player
                 running = runAction.action.IsPressed();
             }
             if (Busy) input = Vector2.zero;
+            if (IsPuppet) return;
             // depois da física, a velocidade já desconta o que bateu em paredes
             view.Tick(body.linearVelocity, input, Time.deltaTime);
             SoundSteps();

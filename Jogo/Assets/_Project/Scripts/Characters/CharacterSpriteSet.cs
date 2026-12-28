@@ -38,6 +38,15 @@ namespace EnchantedVale.Characters
             return frames[row * FramesPerCycle + frame % FramesPerCycle];
         }
 
+        /// <summary>Uma cópia com outras imagens, no mesmo ritmo.</summary>
+        public CharacterSpriteSet Dressed(System.Func<Sprite[], Sprite[]> dress)
+        {
+            var copy = Instantiate(this);
+            copy.frames = dress(frames);
+            if (blink.Length > 0) copy.blink = dress(blink);
+            return copy;
+        }
+
 #if UNITY_EDITOR
         public void SetFrames(Sprite[] value) => frames = value;
         public void SetBlink(Sprite[] value) => blink = value;

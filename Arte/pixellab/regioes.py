@@ -1,0 +1,320 @@
+"""As regiões do mundo: clareiras ligadas por trilhas, com mata fechada no resto. Coordenadas em tiles de 32 px, origem no alto à esquerda.
+
+Cada região é uma cena da Unity, carregada só quando o herói entra. Aqui se diz o que há em cada uma; o que cresce em volta é sorteado,
+sempre do mesmo jeito. O gerador confere se todo lugar pode ser alcançado a pé.
+"""
+import colorsys
+import json
+import math
+import os
+import random
+import sys
+from collections import deque
+from PIL import Image
+
+sys.dont_write_bytecode = True
+import mapa  # noqa: E402
+import montar as m  # noqa: E402
+import ruinas  # noqa: E402
+
+T = 32
+PROJ = os.path.join(m.AQUI, "..", "..", "Jogo", "Assets", "_Project")
+VALE, VILA = f"{PROJ}/Art/Environments/Valley", f"{PROJ}/Art/Environments/Village"
+ARVORES = ("arvore1", "arvore2", "arvore3", "arvore4", "arvore5", "arvore6", "arvore7", "arvore8")
+MOITAS = ("arbusto1", "arbusto2", "arbusto3", "arbusto4", "arbusto5")
+PEDRAS = ("pedra1", "pedra2", "pedra3")
+RASTEIRAS = ("capim1", "capim2", "capim3", "samambaia", "flores1", "flores2", "flores3", "flores4")
+SOLTAS = ("cogumelos", "toco", "marco1", "marco2", "marco3", "placa", "lampiao", "cerca", "muro", "barril")
+
+# lugares: (x, y, raio x, raio y). trilhas: de, para, meia largura; com "s", é passagem secreta, sem terra no chão
+# saidas: para onde, lugar de onde sai, ponto na beira do mapa e lado
+REGIOES = {
+    "bosque": {
+        "nome": "Bosque Dourado", "tam": (128, 88), "sem": 11, "bioma": "outono", "nivel": (3, 6), "mata": (("arvore2", 5), ("arvore1", 4), ("arvore5", 1), ("arvore7", 1)),
+        "lugares": {"norte": (96, 12, 7, 5), "encruza": (84, 32, 6, 4), "serraria": (104, 46, 10, 7), "pomar": (58, 22, 11, 7), "ponto": (60, 48, 6, 4), "velho": (28, 18, 8, 6), "fogueira": (30, 46, 9, 6), "colina": (84, 68, 10, 7), "fundo": (52, 74, 9, 6), "toca": (18, 72, 8, 6), "cedro": (112, 74, 7, 6), "segredo1": (116, 22, 4, 3), "segredo2": (8, 34, 4, 3), "segredo3": (68, 82, 4, 2.6)},
+        "trilhas": [("norte", "encruza", 1), ("encruza", "serraria", 1), ("encruza", "pomar", .9), ("encruza", "ponto", .9), ("ponto", "pomar", .7), ("pomar", "velho", .8), ("velho", "fogueira", .7), ("fogueira", "ponto", .9), ("ponto", "colina", .8), ("colina", "serraria", .7), ("colina", "fundo", .8), ("fundo", "toca", .8), ("toca", "fogueira", .7), ("colina", "cedro", .7), ("norte", "segredo1", "s"), ("velho", "segredo2", "s"), ("fundo", "segredo3", "s")],
+        "saidas": [("vale", "norte", (96, 0), "norte"), ("mata", "velho", (22, 0), "norte")],
+        "objetos": [("serraria", "serraria", 0, -2.2, "bosque_serraria"), ("serraria", "pegadas", 2.5, 3), ("pomar", "casa_tapada", 3, -2.6, "bosque_casa"), ("ponto", "poco_tapado", 1.6, -1.2, "bosque_poco"), ("fundo", "arvore_bonecas", -1, -1, "bosque_bonecas"), ("fundo", "cova", 4.4, 1.6, "bosque_cova"), ("toca", "tenda", -2.6, -1.4, "bosque_tenda"), ("toca", "gaiola", 3.6, -1.2, "bosque_gaiola"), ("fogueira", "plateia", 0, -2.8, "bosque_plateia"), ("colina", "lapide1", 5, -1.6), ("colina", "lapide3", 6.6, -1.4, "bosque_lapides"), ("colina", "lapide2", 5.8, .4), ("colina", "carruagem", -5, 1, "bosque_carruagem"), ("serraria", "toras", -5, .6), ("serraria", "toras", 5.6, 1.2), ("serraria", "toras", -4, 3.4), ("serraria", "carroca", 4.6, 4), ("serraria", "toco", -7, -1.6), ("pomar", "caixote", -6, 1), ("pomar", "caixote", 5, 2.6), ("pomar", "feno", 7, -1), ("fogueira", "toco", 2.6, .6), ("velho", "marco1", 0, -1), ("velho", "marco3", 3.6, .4), ("colina", "banco", 0, -2), ("encruza", "placa", 3.2, -1.6), ("encruza", "lampiao", -3.4, -1.4), ("cedro", "porta_so", 0, -1.2, "bosque_porta"), ("cedro", "pegadas", -.2, 2.6)],
+        "textos": [("encruza", "placa_bosque", 3.2, -1.6), ("velho", "tronco_velho", 0, -1), ("fogueira", "fogueira_fria", 0, 1), ("colina", "vista_bosque", 0, -2)],
+        "monstros": [("slime", "pomar", 4), ("fungo", "velho", 3), ("slime", "fundo", 4), ("fungo", "toca", 4), ("slime", "cedro", 3), ("fungo", "colina", 2)],
+        "veios": [("minerio_pedra", "toca", 3, -2), ("minerio_pedra", "cedro", -3, 1), ("minerio_cobre", "toca", -4, 1), ("minerio_pedra", "velho", -5, 2)],
+        "baus": [("segredo1", 45, "carrot_seeds", 4), ("segredo2", 60, "cave_mushroom", 4), ("segredo3", 80, "copper_ore", 6), ("serraria", 55, "copper_ore", 5, 7.4, -2), ("toca", 50, "cave_mushroom", 5, -5, .6)],
+    },
+    "colinas": {
+        "nome": "Colinas do Vento", "tam": (136, 88), "sem": 23, "bioma": "vento", "nivel": (4, 8), "mata": (("arvore1", 3), ("arvore7", 3), ("arvore5", 2), ("arvore6", 1)),
+        "lugares": {"oeste": (10, 44, 6, 5), "campina": (34, 40, 13, 9), "moinho1": (36, 14, 10, 7), "moinho2": (74, 18, 10, 7), "aprisco": (32, 70, 12, 7), "cume": (76, 48, 12, 8), "ruina": (76, 76, 11, 7), "moinho3": (110, 22, 9, 6), "leste": (122, 46, 7, 5), "vale_": (108, 70, 12, 8), "segredo1": (54, 6, 4, 2.8), "segredo2": (128, 78, 4, 3), "segredo3": (8, 80, 4, 3)},
+        "trilhas": [("oeste", "campina", 1.1), ("campina", "moinho1", .9), ("campina", "aprisco", .9), ("campina", "cume", 1.1), ("moinho1", "moinho2", .8), ("moinho2", "cume", .9), ("moinho2", "moinho3", .9), ("cume", "leste", 1.1), ("cume", "ruina", .9), ("aprisco", "ruina", .8), ("ruina", "vale_", .8), ("vale_", "leste", .9), ("moinho3", "leste", .8), ("moinho1", "segredo1", "s"), ("vale_", "segredo2", "s"), ("aprisco", "segredo3", "s")],
+        "saidas": [("vila", "oeste", (0, 44), "oeste"), ("campo", "leste", (136, 46), "leste")],
+        "objetos": [("moinho1", "moinho", 0, -1), ("moinho2", "moinho", 1, -1), ("moinho3", "moinho", -1, -1), ("aprisco", "cerca", -6, -3), ("aprisco", "cerca", -2, -3.2), ("aprisco", "cerca", 6, -3), ("aprisco", "feno", 7, 1), ("aprisco", "feno", 8, 2.4), ("campina", "celeiro_velho", -5, -3.4, "colinas_celeiro"), ("campina", "casa_queimada", 6, -3.6, "colinas_queimada"), ("campina", "poco_tapado", 1.6, -2.4), ("moinho1", "lapide1", -5, 1), ("moinho1", "lapide1", -6.6, 1.2, "colinas_lapides"), ("moinho1", "lapide2", -5.8, 2.8), ("moinho2", "cova", -5.4, 1.4, "colinas_cova"), ("moinho3", "arvore_bonecas", 5, .6, "colinas_bonecas"), ("aprisco", "plateia", 0, 2.6, "colinas_plateia"), ("aprisco", "gaiola", -8, .4, "colinas_gaiola"), ("ruina", "altar", 0, .8, "colinas_altar"), ("vale_", "casa_tapada", -4, -2.8, "colinas_casa"), ("vale_", "mesa", 5, -1, "colinas_mesa"), ("vale_", "pegadas", -3.2, .6), ("leste", "carruagem", .6, 2.6, "colinas_carruagem"), ("cume", "anjo", 5.6, 1.4, "colinas_anjo"), ("cume", "porta_so", -7, 1.6, "colinas_porta"), ("ruina", "marco1", -4, -1), ("ruina", "marco2", 0, -2), ("ruina", "marco3", 4, -1), ("ruina", "marco1", 2, 2.4), ("cume", "banco", -3, -2), ("cume", "placa", 3.6, -2), ("leste", "placa", -3, -2), ("leste", "lampiao", 3, -2), ("vale_", "muro", -5, 4)],
+        "textos": [("cume", "placa_colinas", 3.6, -2), ("ruina", "pedras_ruina", 0, -2), ("leste", "placa_campo", -3, -2), ("aprisco", "aprisco_vazio", -2, -3.2), ("cume", "vista_colinas", -3, -2)],
+        "monstros": [("slime", "campina", 4), ("slime", "aprisco", 3), ("fungo", "ruina", 4), ("slime", "vale_", 5), ("fungo", "moinho3", 2), ("enraizado", "vale_", 1)],
+        "veios": [("minerio_pedra", "ruina", -7, 1), ("minerio_cobre", "ruina", 7, 1), ("minerio_pedra", "cume", 9, 2), ("minerio_cobre", "vale_", 7, 2), ("minerio_ferro", "segredo2", 2, 0)],
+        "baus": [("segredo1", 70, "kale_seeds", 5), ("segredo2", 110, "iron_ore", 5), ("segredo3", 60, "carrot", 6), ("campina", 70, "iron_ore", 3, -9.4, -2.6), ("vale_", 90, "iron_ore", 4, -8.6, -1)],
+    },
+    "mata": {
+        "nome": "Mata Calada", "tam": (128, 96), "sem": 37, "bioma": "sombra", "nivel": (8, 14), "mata": (("arvore3", 5), ("arvore4", 5), ("arvore8", 4), ("arvore1", 2)),
+        "lugares": {"entrada": (116, 50, 6, 4), "encruza": (94, 48, 5, 3.6), "circulo": (92, 24, 8, 6), "cabana": (54, 28, 9, 7), "arco": (72, 48, 6, 4), "brejo": (30, 56, 10, 7), "toca": (74, 72, 8, 5), "velha": (20, 24, 13, 9), "boca1": (106, 80, 5, 4), "boca2": (12, 80, 5, 4), "sul": (52, 86, 6, 5), "segredo1": (118, 14, 4, 3), "segredo2": (36, 8, 4, 3), "segredo3": (32, 88, 4, 3)},
+        "trilhas": [("entrada", "encruza", .9), ("encruza", "circulo", .8), ("encruza", "arco", .8), ("arco", "cabana", .7), ("circulo", "cabana", .6), ("arco", "toca", .7), ("encruza", "boca1", .7), ("arco", "brejo", .7), ("cabana", "velha", .6), ("velha", "brejo", .6), ("brejo", "boca2", .6), ("toca", "sul", .7), ("sul", "brejo", .6), ("toca", "boca1", .6), ("circulo", "segredo1", "s"), ("cabana", "segredo2", "s"), ("sul", "segredo3", "s")],
+        "saidas": [("vila", "entrada", (128, 50), "leste"), ("bosque", "sul", (52, 96), "sul")],
+        "objetos": [("cabana", "cabana", 0, -2), ("cabana", "barril", 4.6, -1.6), ("cabana", "floreira", -4.4, -1.4), ("circulo", "marco1", -4, -2), ("circulo", "marco2", 0, -3.4), ("circulo", "marco3", 4, -2), ("circulo", "marco3", -4.4, 1.6), ("circulo", "marco1", 4.4, 1.6), ("circulo", "marco2", 0, 3), ("circulo", "altar", 0, .2, "mata_altar"), ("cabana", "arvore_bonecas", -5.6, 2, "mata_bonecas"), ("cabana", "cova", 5, 2.4, "mata_cova"), ("brejo", "mesa", 0, -1.6, "mata_mesa"), ("brejo", "gaiola", 6, -.6, "mata_gaiola"), ("brejo", "pegadas", -4, 3), ("toca", "carruagem", -2, -1.2, "mata_carruagem"), ("sul", "anjo", 2.6, -1, "mata_anjo"), ("encruza", "pegadas", -1.6, 1.8), ("boca1", "gruta", 0, -1), ("boca2", "gruta", 0, -1), ("entrada", "placa", -2.4, -1.6), ("encruza", "lampiao", 2.6, -1.6), ("velha", "capela", 0, -2.6, "mata_capela"), ("velha", "muro", -8, 5), *[("velha", f"lapide{1 + (i * 2 + j) % 3}", -9 + i * 1.9 + j * .5, 1 + j * 1.9) for i in range(3) for j in range(2)], ("velha", "lapide3", 6, 1), ("velha", "lapide1", 8, 1.2, "mata_lapides"), ("velha", "lapide2", 7.2, 3.2), ("velha", "cova", 9.6, 3.4), ("velha", "cerca_ferro", -7, -.6), ("velha", "cerca_ferro", 8, -.6), ("velha", "anjo", 3.4, 4.6, "mata_anjo2"), ("arco", "marco2", -3, -1), ("arco", "marco1", 3, -1), ("arco", "porta_so", 0, -1.4, "mata_porta"), ("toca", "toras", 3, -2)],
+        "textos": [("entrada", "placa_mata", -2.4, -1.6), ("circulo", "circulo_pedras", 0, 3), ("boca1", "boca_fechada", 0, -1), ("boca2", "boca_fechada", 0, -1), ("cabana", "porta_mata", .6, -2), ("velha", "muro_velho", -8, 5)],
+        "monstros": [("lobisomem", "toca", 3), ("enraizado", "circulo", 2), ("fungo", "brejo", 5), ("enraizado", "brejo", 1), ("fantasma", "velha", 2), ("lobisomem", "boca1", 1), ("enraizado", "sul", 1), ("fungo", "arco", 2)],
+        "veios": [("minerio_ferro", "boca1", 3.4, 1), ("minerio_ferro", "boca2", 3.4, 1), ("minerio_cobre", "velha", 5, 1), ("minerio_pedra", "toca", -6, 1), ("minerio_ferro", "segredo3", 2, 0)],
+        "baus": [("segredo1", 140, "iron_bar", 2), ("segredo2", 120, "cave_mushroom", 8), ("segredo3", 160, "iron_ore", 6), ("velha", 180, "iron_bar", 3, -4.4, -2.2), ("toca", 110, "iron_ore", 5, 5.6, 1.6)],
+    },
+    "campo": {
+        "nome": "Campo Raso", "tam": (136, 88), "sem": 53, "bioma": "cinza", "nivel": (15, 21), "trigo": ("trigal", "queimada"), "mata": (("arvore7", 4), ("arvore5", 2), ("arvore4", 1)),
+        "lugares": {"oeste": (10, 46, 6, 5), "trigal": (38, 44, 15, 10), "forte": (78, 22, 17, 11), "acampamento": (76, 52, 11, 7), "trincheira": (40, 16, 12, 7), "poco": (42, 74, 10, 7), "ponte": (108, 46, 8, 6), "cemiterio": (113, 16, 13, 8), "queimada": (80, 76, 13, 7), "leste": (122, 72, 7, 5), "segredo1": (10, 12, 4, 3), "segredo2": (130, 34, 4, 3), "segredo3": (14, 80, 4, 3)},
+        "trilhas": [("oeste", "trigal", 1.1), ("trigal", "trincheira", .9), ("trigal", "acampamento", 1), ("trigal", "poco", .9), ("trincheira", "forte", .9), ("acampamento", "forte", 1), ("acampamento", "ponte", 1), ("acampamento", "queimada", .9), ("poco", "queimada", .8), ("ponte", "cemiterio", .8), ("forte", "cemiterio", .8), ("ponte", "leste", .9), ("queimada", "leste", .8), ("trincheira", "segredo1", "s"), ("ponte", "segredo2", "s"), ("poco", "segredo3", "s")],
+        "saidas": [("colinas", "oeste", (0, 46), "oeste")],
+        "objetos": [("trigal", "espantalho", 0, -1), ("trigal", "espantalho", -9, 2), ("trigal", "espantalho", 9, 3), ("trigal", "carroca", 7, -5), ("forte", "torre", -11.4, -3.4, "campo_torre"), ("forte", "muralha", -7, -4.4), ("forte", "muralha_rota", -2, -4.4), ("forte", "muralha", 3, -4.4), ("forte", "torre", 7.8, -3.8), ("forte", "muralha", -6.6, 6), ("forte", "portao_forte", 0, 6, "campo_portao"), ("forte", "muralha_rota", 6.6, 6), ("forte", "tenda2", -7, 0, "campo_tenda"), ("forte", "forca", 3.6, .4, "campo_forca"), ("forte", "gaiola", 9, 1.6, "campo_gaiola"), ("forte", "barril", -3, -3.4), ("forte", "barril", -1.8, -3.2), ("forte", "caixote", 6, -2.6), ("acampamento", "tenda", -5, -1.6, "campo_acampamento"), ("acampamento", "tenda2", 0, -2.8), ("acampamento", "tenda", 6.4, 1.6), ("acampamento", "plateia", -3, 3.4, "campo_plateia"), ("trincheira", "casa_queimada", -4, -2, "campo_casa"), ("trincheira", "cova", 4, -1), ("trincheira", "cova", 6.6, 1.2, "campo_covas"), ("trincheira", "cova", 3, 2.4), ("trincheira", "pegadas", .4, 1), ("poco", "casa_tapada", -5.4, -2, "campo_tapada"), ("poco", "altar", 5.4, 1, "campo_altar"), ("ponte", "carruagem", 1, -1.6, "campo_carruagem"), ("trigal", "porta_so", -8, -4.6, "campo_porta"), ("acampamento", "toco", -1, .6), ("acampamento", "caixote", 4, -2), ("acampamento", "caixote", 5, -1), ("poco", "poco", 0, -1), ("cemiterio", "cripta", 0, -3, "campo_cripta"), ("cemiterio", "anjo", -3.4, -2.4, "campo_anjo"), ("cemiterio", "anjo", 3.4, -2.4), ("cemiterio", "cerca_ferro", -7, -3.2), ("cemiterio", "cerca_ferro", 7, -3.2), *[("cemiterio", f"lapide{1 + (i * 2 + j) % 3}", x + (j % 2) * .6, -.6 + j * 1.9) for i, x in enumerate((-9, -7, -5, 4, 6, 8)) for j in range(3) if (i * 3 + j) % 7], ("cemiterio", "cova", 0, 3.6, "campo_cova"), ("queimada", "casa_queimada", -5.6, -2.4, "campo_queimada"), ("queimada", "casa_queimada", 5.6, -2, "campo_queimada2"), ("queimada", "arvore_bonecas", 0, 3, "campo_bonecas"), ("queimada", "cerca", -8, 3), ("leste", "gruta", 0, -2), ("oeste", "placa", 2.6, -2)],
+        "textos": [("oeste", "placa_raso", 2.6, -2), ("trigal", "espantalho_raso", 0, -1), ("forte", "forte_raso", -2, -4.4), ("poco", "poco_raso", 0, -1), ("cemiterio", "lapides_raso", 5, -.6), ("leste", "boca_fechada", 0, -2)],
+        "monstros": [("lobisomem", "trigal", 2), ("fantasma", "cemiterio", 4), ("troll", "forte", 1), ("lobisomem", "queimada", 3), ("enraizado", "poco", 2), ("fantasma", "trincheira", 2), ("lobisomem", "leste", 1)],
+        "veios": [("minerio_ferro", "forte", 11, 1), ("minerio_ferro", "queimada", -8, 2), ("minerio_ferro", "leste", 4, 2), ("minerio_cobre", "trincheira", 8, 1), ("minerio_pedra", "acampamento", -6, 2)],
+        "baus": [("segredo1", 220, "iron_bar", 4), ("segredo2", 260, "iron_ore", 10), ("segredo3", 200, "pumpkin_seeds", 6), ("forte", 280, "iron_bar", 5, -4, -2.6), ("cemiterio", 240, "iron_ore", 9, 10.6, -1.6), ("queimada", 180, "iron_ore", 6, 9.4, 1)],
+    },
+    "serra": {
+        "nome": "Serra Alta", "tam": (128, 96), "sem": 71, "bioma": "neve", "nivel": (18, 27), "mata": (("arvore3", 6), ("arvore4", 6), ("arvore8", 4)),
+        "lugares": {"sul": (62, 86, 7, 5), "vila_velha": (60, 62, 14, 9), "mina": (28, 60, 11, 7), "mirante": (94, 66, 9, 6), "passo": (62, 38, 8, 6), "lago_": (92, 38, 10, 7), "pinheiral": (28, 32, 10, 6), "cume": (64, 14, 12, 6), "gruta1": (18, 78, 5, 4), "gruta2": (110, 20, 6, 4), "segredo1": (10, 14, 4, 3), "segredo2": (120, 56, 4, 3), "segredo3": (100, 88, 4, 3)},
+        "trilhas": [("sul", "vila_velha", 1), ("vila_velha", "mina", .8), ("vila_velha", "mirante", .8), ("vila_velha", "passo", .9), ("mina", "gruta1", .7), ("mina", "pinheiral", .7), ("pinheiral", "passo", .7), ("passo", "lago_", .8), ("mirante", "lago_", .7), ("passo", "cume", .8), ("lago_", "gruta2", .7), ("cume", "gruta2", .6), ("pinheiral", "cume", .6), ("pinheiral", "segredo1", "s"), ("mirante", "segredo2", "s"), ("sul", "segredo3", "s")],
+        "saidas": [("vila", "sul", (62, 96), "sul")],
+        "objetos": [("vila_velha", "casa_neve", -7, -3), ("vila_velha", "casa_tapada", 0, -4.2, "serra_casa2"), ("vila_velha", "casa_neve", 7.4, -2.6, "serra_casa3"), ("vila_velha", "celeiro_velho", -8, 4.6, "serra_celeiro"), ("vila_velha", "poco_tapado", 1, 1, "serra_poco"), ("vila_velha", "mesa", 7, 3.4, "serra_mesa"), ("vila_velha", "barril", 3.4, -2), ("vila_velha", "lampiao", -2.4, .4), ("vila_velha", "pegadas", 3, 4.4, "serra_pegadas"), ("mina", "boca_mina", 0, -2.6, "serra_mina"), ("mina", "vagonete", -4, .4), ("mina", "vagonete", 4.4, 1.4, "serra_vagonete"), ("mina", "tenda", -6.6, 2.4), ("mina", "gaiola", 6.6, -1, "serra_gaiola"), ("mina", "caixote", 3.6, -2.4), ("pinheiral", "arvore_bonecas", -3, -1, "serra_bonecas"), ("pinheiral", "tenda2", 5, -.6, "serra_tenda"), ("lago_", "plateia", 0, 1, "serra_plateia"), ("lago_", "porta_so", -5.6, -1.4, "serra_porta"), ("mirante", "cova", 4.4, 1.6), ("mirante", "lapide3", -4, 0, "serra_lapide"), ("gruta1", "gruta", 0, -1), ("gruta2", "gruta", 0, -1), ("mirante", "banco", 0, -1), ("cume", "capela", -1, -1.4, "serra_capela"), ("cume", "anjo", -7, 1, "serra_anjo"), ("cume", "anjo", 5.4, 1), ("cume", "marco2", 8, -1), ("cume", "cova", 2.6, 3), ("sul", "placa", 3, -2), ("passo", "torre", -4.4, -1.4, "serra_torre"), ("passo", "muralha_rota", 3.8, -1.8)],
+        "textos": [("sul", "placa_serra", 3, -2), ("vila_velha", "casa_serra", -7, -3), ("mina", "carrinho_serra", -4, .4), ("gruta1", "boca_fechada", 0, -1), ("gruta2", "boca_fechada", 0, -1), ("cume", "cume_serra", 8, -1), ("mirante", "vista_serra", 0, -1)],
+        "monstros": [("troll", "mina", 2), ("troll", "passo", 1), ("lobisomem", "pinheiral", 4), ("troll", "gruta2", 1), ("fantasma", "vila_velha", 2), ("lobisomem", "lago_", 2), ("troll", "cume", 2)],
+        "veios": [("minerio_ferro", "mina", -7, 1), ("minerio_ferro", "mina", 7, 1), ("minerio_ferro", "mina", 6, -2), ("minerio_cobre", "mina", -6, -2), ("minerio_ferro", "gruta1", 3.4, 1), ("minerio_ferro", "gruta2", 4, 1), ("minerio_pedra", "mirante", 5, 1), ("minerio_ferro", "cume", 9, 1)],
+        "baus": [("segredo1", 300, "iron_bar", 6), ("segredo2", 260, "iron_ore", 12), ("segredo3", 240, "cave_mushroom", 12), ("mina", 260, "iron_bar", 4, 8, 2.6), ("cume", 320, "iron_bar", 6, -5, -.6), ("vila_velha", 200, "iron_ore", 8, 11, -1)],
+    },
+}
+RAIO = {"carpintaria": 4.4, "cabana": 4.0, "casa_pedra": 4.0, "moinho": 3.2, "gruta": 2.4, "carroca": 1.5, "toras": 1.5, "cerca": 2.2, "muro": 2.1, "poco": 1.4, "feno": 1.1, "banco": 1.0}
+GRANDES = ("carpintaria", "cabana", "casa_pedra", "moinho", "gruta")
+RUINAS = {n: f for n, f in ruinas.FICHAS.items()}
+RAIO.update({n: max([.6] + [w / 64 + .3 for _, _, w, _ in f[2]]) for n, f in RUINAS.items()})
+
+
+def curva(a, b, r, w):
+    """Trilha torta entre dois pontos."""
+    d = math.hypot(b[0] - a[0], b[1] - a[1]); n = max(2, int(d / 9)); nx, ny = -(b[1] - a[1]) / d, (b[0] - a[0]) / d; f, g = r.uniform(-.16, .16) * d, r.uniform(0, math.tau); P = []
+    for i in range(n + 1):
+        q = i / n; o = (f * math.sin(q * math.pi) + 1.6 * math.sin(q * 9 + g) * math.sin(q * math.pi)); P.append((a[0] + (b[0] - a[0]) * q + nx * o, a[1] + (b[1] - a[1]) * q + ny * o))
+    return P, w
+
+
+class Regiao:
+    def __init__(s, id_):
+        s.id, s.d = id_, REGIOES[id_]; s.C, s.L = s.d["tam"]; s.r = random.Random(s.d["sem"]); s.n1, s.n2 = m.base.ruido(s.d["sem"], 5), m.base.ruido(s.d["sem"] + 1, 2.3); lug = s.d["lugares"]
+        s.trilhas = [curva(lug[a][:2], lug[b_][:2], s.r, .55 if w == "s" else w) + (w == "s",) for a, b_, w in s.d["trilhas"]]
+        s.trilhas += [([lug[de][:2], (p[0], p[1])], 1.1, False) for _, de, p, _ in s.d["saidas"]]
+        s.segs = [(a, b_, w, sec) for P, w, sec in s.trilhas for a, b_ in zip(P, P[1:])]; s.memo = {}
+
+    def lugar(s, x, y):
+        return min(((math.hypot((x - a) / rx, (y - b_) / ry) - 1) * min(rx, ry) for a, b_, rx, ry in s.d["lugares"].values()))
+
+    def trilha(s, x, y, secretas=True):
+        return min(mapa.dist_segmento((x, y), a, b_) - w for a, b_, w, sec in s.segs if secretas or not sec)
+
+    def fora(s, x, y):
+        """Distância até onde se anda: negativa é chão livre."""
+        k = (round(x * 4), round(y * 4))
+        if k not in s.memo:
+            s.memo[k] = min(s.lugar(x, y) + (s.n1(x, y) - .5) * 2.2, s.trilha(x, y) - .7 + (s.n2(x, y) - .5) * .5)
+        return s.memo[k]
+
+    def terra(s, x, y):
+        return s.trilha(x, y, False) + (s.n2(x, y) - .5) * .5 < 0
+
+    def tiles(s):
+        r = random.Random(s.d["sem"] + 5); G = [[s.terra(i, j) for i in range(s.C + 1)] for j in range(s.L + 1)]; o = []
+        for j in range(s.L):
+            o.append([])
+            for i in range(s.C):
+                k = tuple(not G[j + b_][i + a] for a, b_ in ((0, 0), (1, 0), (0, 1), (1, 1))); o[-1].append((k, r.choices(("liso", "normal", "espelhado"), (6, 2, 2))[0] if all(k) else "normal"))
+        return o
+
+    def ponto(s, lugar, dx, dy):
+        x, y = s.d["lugares"][lugar][:2]; return x + dx, y + dy
+
+    def dentro(s, lugar, p):
+        """Onde aparece quem chega por uma saída: alguns passos para dentro, sobre a trilha."""
+        x, y = s.d["lugares"][lugar][:2]; d = math.hypot(x - p[0], y - p[1]); k = 4.2 / d; return p[0] + (x - p[0]) * k, p[1] + (y - p[1]) * k
+
+    def fixos(s):
+        return [(n, *s.ponto(l, dx, dy)) for l, n, dx, dy, *_ in s.d["objetos"]]
+
+    def textos(s):
+        return [(n, *s.ponto(l, dx, dy)) for l, n, dx, dy in s.d["textos"]] + [(t, *s.ponto(l, dx, dy)) for l, _, dx, dy, *q in s.d["objetos"] for t in q]
+
+    def gerar(s):
+        r = random.Random(s.d["sem"] + 9); F = s.fixos(); ocupado = [(x, y - .4, RAIO.get(n, .9)) for n, x, y in F]; o = list(F)
+        veios = [(n, *s.ponto(l, dx, dy)) for n, l, dx, dy in s.d["veios"]]; baus = [(*s.ponto(l, *(onde or (0, -.4))), c_, i_, q) for l, c_, i_, q, *onde in s.d["baus"]]; ocupado += [(x, y, 1.2) for _, x, y in veios] + [(b_[0], b_[1], 1.4) for b_ in baus]
+        livre = lambda x, y, q: all(math.hypot(x - a, (y - b_) * 1.3) > q + k * .8 for a, b_, k in ocupado)
+        def tapa(x, y, alto):                                           # a copa não cobre por onde se anda
+            return any(s.fora(x + dx, y - dy) < -.2 for dx in (-1.6, 0, 1.6) for dy in ([.8, 2, 3.2, 4.4] if alto else [.8, 1.8]))
+        nomes, pesos = zip(*s.d["mata"]); celas = {}
+        def cabe(x, y, e):
+            i, j = int(x // 4), int(y // 4)
+            return all(math.hypot(x - a, (y - b_) * 1.5) > e for u in (-1, 0, 1) for v in (-1, 0, 1) for a, b_ in celas.get((i + u, j + v), ()))
+        aberto = s.d["bioma"] in ("vento", "cinza")
+        for _ in range(int(s.C * s.L * 3.2)):                          # mata fechada
+            x, y = r.uniform(-1, s.C + 1), r.uniform(1, s.L + 4); f = s.fora(x, y)
+            if f < 1.0 or tapa(x, y, True) or not cabe(x, y, 2.5 if f < 6 else 3.0):
+                continue
+            o.append((r.choices(nomes, pesos)[0], x, y)); celas.setdefault((int(x // 4), int(y // 4)), []).append((x, y))
+        for _ in range(int(s.C * s.L * 1.6)):                          # a beira, onde árvore alta esconderia o caminho
+            x, y = r.uniform(.5, s.C - .5), r.uniform(1.5, s.L - .3); f = s.fora(x, y)
+            if not .35 < f < 5.5 or not cabe(x, y, 1.45) or not livre(x, y, .9):
+                continue
+            n = r.choices(MOITAS + PEDRAS + ("arvore7",), (6, 5, 5, 3, 4, 1, 1, 1, 0 if tapa(x, y, False) else 5))[0]; o.append((n, x, y)); celas.setdefault((int(x // 4), int(y // 4)), []).append((x, y))
+        for _ in range(int(s.C * s.L * (.03 if aberto else .018))):    # moitas e pedras soltas nas clareiras
+            x, y = r.uniform(1, s.C - 1), r.uniform(2, s.L - 1)
+            if -4 < s.lugar(x, y) < -.8 and s.trilha(x, y) > 1.2 and livre(x, y, 1.1) and cabe(x, y, 2.2):
+                o.append((r.choice(MOITAS[:3] + PEDRAS), x, y)); ocupado.append((x, y, .9)); celas.setdefault((int(x // 4), int(y // 4)), []).append((x, y))
+        rala = {"neve": .05, "cinza": .16, "vento": .20}.get(s.d["bioma"], .13); mancha = m.base.ruido(s.d["sem"] + 30, 4)
+        for _ in range(int(s.C * s.L * rala)):                         # capim e flores, em manchas
+            x, y = r.uniform(.6, s.C - .6), r.uniform(1.2, s.L - .4)
+            if s.fora(x, y) < 1.2 and s.trilha(x, y, False) > .5 and mancha(x, y) > .42 and livre(x, y, .35):
+                o.append((r.choices(RASTEIRAS, (7, 7, 5, 5 if s.d["bioma"] == "sombra" else 1, 2, 2, 2, 2) if s.d["bioma"] not in ("neve", "cinza") else (6, 7, 6, 0, 0, 0, 0, 0))[0], x, y))
+        for l in s.d.get("trigo", ()):                                 # fileiras de trigo seco, com falhas
+            a, b_, rx, ry = s.d["lugares"][l]
+            for j in range(int(-ry * .8 / .7), int(ry * .8 / .7) + 1):
+                for i in range(int(-rx * .8 / .62), int(rx * .8 / .62) + 1):
+                    x, y = a + i * .62 + r.uniform(-.12, .12), b_ + j * .7 + r.uniform(-.1, .1)
+                    if (i / (rx * .8 / .62)) ** 2 + (j / (ry * .8 / .7)) ** 2 < 1 and s.trilha(x, y) > .7 and mancha(x, y) > .34 and livre(x, y, .3):
+                        o.append((r.choice(("capim1", "capim2", "capim2")), x, y))
+        bichos = []
+        for nome, l, q in s.d["monstros"]:
+            a, b_, rx, ry = s.d["lugares"][l]; feitos = []
+            for _ in range(400):
+                t, e = r.uniform(0, math.tau), math.sqrt(r.random()) * .74; x, y = a + math.cos(t) * rx * e, b_ + math.sin(t) * ry * e
+                if len(feitos) < q and s.fora(x, y) < -1 and livre(x, y, 1.0) and all(math.hypot(x - i, y - j) > 2.4 for i, j in feitos + [(u, v) for _, u, v in bichos]):
+                    feitos.append((x, y))
+            bichos += [(nome, *p) for p in feitos]
+        bloqueio = s.paredes(); s.conferir(bloqueio, [(x, y) for _, x, y in bichos] + [(b_[0], b_[1] + 1.2) for b_ in baus] + [(x, y + 1) for _, x, y in veios]); return o, bichos, veios, baus, bloqueio
+
+    def paredes(s):
+        """Caixas que fecham a mata: linhas de tiles bloqueados, juntas quando se repetem embaixo."""
+        B = [[s.fora(i + .5, j + .5) > .9 for i in range(s.C)] for j in range(s.L)]; s.B = B; abertas, prontas = {}, []
+        for j in range(s.L + 1):
+            linhas = set()
+            if j < s.L:
+                i = 0
+                while i < s.C:
+                    if B[j][i]:
+                        k = i
+                        while k < s.C and B[j][k]:
+                            k += 1
+                        linhas.add((i, k)); i = k
+                    else:
+                        i += 1
+            for q in [q for q in abertas if q not in linhas]:
+                prontas.append((q[0], abertas.pop(q), q[1], j))
+            for q in linhas:
+                abertas.setdefault(q, j)
+        return [(x0 * T, y0 * T, (x1 - x0) * T, (y1 - y0) * T) for x0, y0, x1, y1 in prontas]
+
+    def conferir(s, _, pontos):
+        solidos = {(int(x + dx), int(y - .3)) for n, x, y in s.fixos() if n not in RUINAS for dx in ((-RAIO[n] * .6, 0, RAIO[n] * .6) if n in GRANDES else (0,))} | {(i, j) for n, x, y in s.fixos() if n in RUINAS for a, d, w, h in RUINAS[n][2] for i in range(int(x + a / T + .3), int(x + (a + w) / T - .3) + 1) for j in range(int(y - (d + h) / T + .2), int(y - d / T - .1) + 1)}; x, y = s.d["lugares"][s.d["saidas"][0][1]][:2]; fila, visto = deque([(int(x), int(y))]), {(int(x), int(y))}
+        while fila:
+            i, j = fila.popleft()
+            for u, v in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
+                if 0 <= u < s.C and 0 <= v < s.L and (u, v) not in visto and not s.B[v][u] and (u, v) not in solidos:
+                    visto.add((u, v)); fila.append((u, v))
+        perto = lambda x, y: any((int(x) + a, int(y) + b_) in visto for a in (-1, 0, 1) for b_ in (-1, 0, 1)); alvos = [(n, q[0], q[1]) for n, q in s.d["lugares"].items()] + [("saída " + d, min(s.C - 1, p[0]), min(s.L - 1, p[1])) for d, _, p, _ in s.d["saidas"]] + [("ponto", x, y) for x, y in pontos]
+        ruins = [a for a in alvos if not perto(a[1], a[2])]; assert not ruins, (s.id, ruins)
+
+
+# ------------------------------------------------------------------ biomas: a arte do vale, recolorida
+def recolorir(im, bioma, chao=False, neve=1):
+    im = im.convert("RGBA"); p = im.load(); w, h = im.size; memo = {}; a0 = im.copy().load()
+    for y in range(h):
+        for x in range(w):
+            k = p[x, y]
+            if not k[3]:
+                continue
+            verde_ = memo.get(k)
+            if verde_ is None:
+                H, S, V = colorsys.rgb_to_hsv(k[0] / 255, k[1] / 255, k[2] / 255); H *= 360; planta = 58 < H < 200 and S > .12; amarelo = 38 < H <= 58 and S > .3
+                if bioma == "outono":
+                    if planta: H, S, V = 18 + (H - 58) * -.02 + V * 26, min(1, S * .72 + .30), min(1, V * 1.12 + .04)
+                    if chao and planta: H, S, V = 62 - V * 10, .42, V * .98
+                elif bioma == "vento":
+                    if planta: H, S, V = 72 + (H - 90) * .22, S * .86, min(1, V * 1.08 + .03)
+                elif bioma == "sombra":
+                    if planta: H, S, V = 168 + (H - 110) * .22, min(1, S * .72), V * (.74 if chao else .70)
+                    else: S, V = S * .75, V * .80
+                elif bioma == "cinza":
+                    if planta: H, S, V = 42 + (H - 100) * .05, S * (.62 if chao else .48), V * (.92 if chao else .74)
+                    else: S, V = S * .8, V * .90
+                elif bioma == "neve":
+                    if chao and planta: H, S, V = 212, .05 + (1 - V) * .30, min(1, .80 + V * .22)
+                    elif planta: H, S, V = (205, .10 + (.9 - min(.9, V)) * .4, min(1, V * 1.28 + .16)) if V > .47 else (178, S * .60, V * .82)
+                    else: S, V = S * (.34 if chao else .55), min(1, V * (1.04 if chao else .94))
+                q = colorsys.hsv_to_rgb((H % 360) / 360, max(0, min(1, S)), max(0, min(1, V))); verde_ = memo[k] = tuple(round(c * 255) for c in q) + (k[3],)
+            p[x, y] = verde_
+    if bioma == "neve" and not chao:                                    # neve assentada em cima das coisas
+        n = m.base.ruido(5, 3)
+        for x in range(w):
+            y0 = next((y for y in range(h) if a0[x, y][3]), None)
+            if y0 is not None:
+                for j in range(1, 2 + int(4 * neve * n(x, 3))):
+                    if y0 + j < h and p[x, y0 + j][3]:
+                        p[x, y0 + j] = (236, 242, 250, 255) if j < 3 * neve else (196, 212, 232, 255)
+    return im
+
+
+def arte(pasta_regioes):
+    """Uma pasta por bioma, só com o que a região usa."""
+    from exportar_unity import sombra as fazer_sombra
+    for id_, d in REGIOES.items():
+        P = f"{pasta_regioes}/{id_}"; os.makedirs(P, exist_ok=True); usados = {n for n, _ in d["mata"]} | {n for _, n, *_ in d["objetos"] if n not in RUINAS} | set(MOITAS) | set(PEDRAS) | set(RASTEIRAS) | {"arvore7"}
+        for n in sorted({n for _, n, *_ in d["objetos"] if n in RUINAS} | {"vulto"}):
+            for q in (n, ruinas.MUDA.get(n), ruinas.APAGA.get(n)):
+                if q:
+                    ims, _ = ruinas.desenhar(q); [recolorir(im, d["bioma"], neve=3 if im.width > 120 and q not in ("mesa", "mesa_apagada", "plateia", "plateia2", "arvore_bonecas") else 1).save(f"{P}/{q}{f'_{i}' if RUINAS[q][1] else ''}.png") for i, im in enumerate(ims)]
+            if n not in ("vulto", "pegadas", "cova"):
+                fazer_sombra(ruinas.desenhar(n)[0][0].width * (.5 if n == "arvore_bonecas" else .3 if n == "gaiola" else .94), "casa" if ruinas.desenhar(n)[0][0].width > 100 else n).save(f"{P}/{n}_sombra.png")
+        for n in sorted(usados):
+            origem = VALE if os.path.exists(f"{VALE}/{n}.png") or os.path.exists(f"{VALE}/{n}_0.png") else VILA
+            for f in sorted(os.listdir(origem)):
+                if f.endswith(".png") and (f == n + ".png" or f == n + "_sombra.png" or f == n + "_janela_acesa.png" or f.startswith(n + "_") and f[len(n) + 1:-4].isdigit()):
+                    im = Image.open(f"{origem}/{f}"); (im if "_sombra" in f or "_janela" in f else recolorir(im, d["bioma"])).save(f"{P}/{f}")
+        chao = f"{PROJ}/Art/Tilesets/GrassDirt"
+        for f in ("grama_terra", "grama_lisa", "manchas_grama"):
+            recolorir(Image.open(f"{chao}/{f}.png"), d["bioma"], True).save(f"{P}/{f}.png")
+        if any(n == "moinho" for _, n, *_ in d["objetos"]):
+            [Image.open(f"{VILA}/pas_{i}.png").save(f"{P}/pas_{i}.png") for i in range(12)]
+
+
+def indice():
+    o = {}
+    for t in json.load(open(f"{m.ORI}/tileset/grama_terra.json"))["tileset_data"]["tiles"]:
+        b_, c_ = t["bounding_box"], t["corners"]; o[tuple(c_[i] == "upper" for i in ("NW", "NE", "SW", "SE"))] = b_["y"] // T * 4 + b_["x"] // T
+    return o
+
+
+def exportar(pasta_dados):
+    idx = indice(); lista = []
+    for id_ in REGIOES:
+        s = Regiao(id_); o, bichos, veios, baus, caixas = s.gerar(); d = s.d
+        lista.append({"id": id_, "title": d["nome"], "width": s.C * T, "height": s.L * T, "tile": T, "columns": s.C, "rows": s.L, "fullGrass": idx[(True,) * 4], "minLevel": d["nivel"][0], "maxLevel": d["nivel"][1], "tiles": [16 if v == "liso" else 17 if v == "espelhado" else idx[k] for l in s.tiles() for k, v in l],
+                      "objects": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in sorted(o, key=lambda q: q[2])], "monsters": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in bichos], "ores": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in veios],
+                      "chests": [{"x": round(x * T), "baseY": round(y * T), "coins": c_, "item": i_, "count": q} for x, y, c_, i_, q in baus], "texts": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in s.textos()],
+                      "solids": [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in caixas], "gates": [{"to": para, "x": round(p[0] * T), "y": round(p[1] * T), "side": lado, "insideX": round(q_[0] * T), "insideY": round(q_[1] * T)} for para, l, p, lado in d["saidas"] for q_ in [s.dentro(l, p)]]})
+        print(id_, (s.C, s.L), "objetos", len(o), "bichos", len(bichos), "caixas", len(caixas))
+    fichas = []
+    for n, (_, quadros, solidos, cobre, luz) in RUINAS.items():
+        ims, base = ruinas.desenhar(n); fichas.append({"name": n, "sort": ims[0].height - base, "frames": quadros, "covers": cobre, "height": ims[0].height, "width": ims[0].width, "solids": [dict(zip(("x", "y", "width", "height"), q)) for q in solidos], "lightX": luz[0] if luz else 0, "lightY": luz[1] if luz else 0, "light": luz[2] if luz else 0, "lightRadius": luz[3] if luz else 0, "changesTo": ruinas.MUDA.get(n, ""), "snuffsTo": ruinas.APAGA.get(n, ""), "sound": ruinas.SOM.get(n, "")})
+    json.dump({"regions": lista, "ruins": fichas}, open(f"{pasta_dados}/regions_layout.json", "w")); return lista
+
+
+def previa(q, pasta_arte, arq, zoom=4):
+    """O mapa inteiro da região, reduzido."""
+    P = f"{pasta_arte}/{q['id']}"; ts = Image.open(f"{P}/grama_terra.png").convert("RGBA"); im = Image.new("RGBA", (q["width"], q["height"])); liso = Image.open(f"{P}/grama_lisa.png").convert("RGBA")
+    for i, t in enumerate(q["tiles"]):
+        k = q["fullGrass"] if t == 17 else t; im.paste(liso if t == 16 else ts.crop((k % 4 * T, k // 4 * T, k % 4 * T + T, k // 4 * T + T)), (i % q["columns"] * T, i // q["columns"] * T))
+    for o in q["objects"] + [{**b_, "name": "@" + b_["name"]} for b_ in q["monsters"]] + [{**b_, "name": "#"} for b_ in q["chests"]]:
+        if o["name"][0] in "@#":
+            p = Image.new("RGBA", (40, 40), (220, 40, 40, 255) if o["name"][0] == "@" else (255, 220, 60, 255))
+        else:
+            f = f"{P}/{o['name']}.png"; p = Image.open(f if os.path.exists(f) else f"{P}/{o['name']}_0.png").convert("RGBA")
+        im.alpha_composite(p, (max(0, min(im.width - p.width, round(o["x"] - p.width / 2))), max(0, min(im.height - p.height, round(o["baseY"] - p.height))))) if p.width <= im.width else None
+    im.convert("RGB").resize((im.width // zoom, im.height // zoom), Image.LANCZOS).save(arq)

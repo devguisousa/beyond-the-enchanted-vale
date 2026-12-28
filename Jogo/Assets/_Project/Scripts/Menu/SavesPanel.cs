@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using EnchantedVale.Player;
 using EnchantedVale.Saving;
+using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -22,6 +23,8 @@ namespace EnchantedVale.Menu
         Action<SavedGame> load;
         Action<int> pick;
         Action closed, confirmed;
+        readonly Pager pager;
+        const int PerPage = 4;
         bool isSaving;
         int asked;
 
@@ -40,6 +43,7 @@ namespace EnchantedVale.Menu
             yes.clicked += () => confirmed?.Invoke();
             no.clicked += () => ShowList(asked);
             back.clicked += Close;
+            root.Add(pager = new Pager("saves-pager", page => ShowList(page * PerPage + 1)));
             root.style.display = DisplayStyle.None;
         }
 
@@ -106,7 +110,10 @@ namespace EnchantedVale.Menu
             root.RemoveFromClassList("asking");
             title.style.display = list.style.display = back.style.display = DisplayStyle.Flex;
             ask.style.display = DisplayStyle.None;
-            for (int space = 1; space <= SaveFile.Spaces; space++) list.Add(BuildSpace(space));
+            // quatro por página: o retrato de cada jogo precisa de tamanho para ser reconhecido
+            int page = (Math.Clamp(focus, 1, SaveFile.Spaces) - 1) / PerPage;
+            for (int space = page * PerPage + 1; space <= Math.Min((page + 1) * PerPage, SaveFile.Spaces); space++) list.Add(BuildSpace(space));
+            pager.Show(page, (SaveFile.Spaces + PerPage - 1) / PerPage);
             var target = list.Q<Button>("space-" + focus);
             (target is { enabledSelf: true } ? target : back).Focus();
         }
@@ -130,7 +137,7 @@ namespace EnchantedVale.Menu
             if (saved.Count == 0)
             {
                 bool broken = SaveFile.IsTaken(space);
-                open.text = broken ? "Não foi possível ler este jogo" : "Espaço vazio";
+                open.text = broken ? "Não foi possível ler este jogo" : $"Espaço {space}, vazio";
                 open.SetEnabled(pick != null);
                 open.clicked += () =>
                 {
@@ -237,6 +244,7 @@ namespace EnchantedVale.Menu
             question.text = text;
             yes.text = answer;
             note.text = string.Empty;
+            pager.style.display = DisplayStyle.None;
             root.AddToClassList("asking");
             title.style.display = list.style.display = back.style.display = DisplayStyle.None;
             ask.style.display = DisplayStyle.Flex;

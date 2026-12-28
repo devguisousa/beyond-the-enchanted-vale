@@ -14,6 +14,15 @@ namespace EnchantedVale.World
             "ruina" => "Ruína",
             "estalagem" => "Estalagem",
             "biblioteca" => "Biblioteca",
+            "bosque" => "Bosque Dourado",
+            "colinas" => "Colinas do Vento",
+            "mata" => "Mata Calada",
+            "campo" => "Campo Raso",
+            "serra" => "Serra Alta",
+            "lago" => "Lago Fundo",
+            "charco" => "Charco dos Lampiões",
+            "costa" => "Costa Partida",
+            "mosteiro" => "Mosteiro do Sino",
             _ => string.Empty
         };
 
@@ -21,7 +30,7 @@ namespace EnchantedVale.World
         public static string RegionOf(string id) => id switch
         {
             "rio" => "vila",
-            "vale" or "vila" or "gruta" or "ruina" => id,
+            "vale" or "vila" or "gruta" or "ruina" or "bosque" or "colinas" or "mata" or "campo" or "serra" => id,
             _ => null
         };
     }

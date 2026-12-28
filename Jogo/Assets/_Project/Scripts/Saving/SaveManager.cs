@@ -26,6 +26,7 @@ namespace EnchantedVale.Saving
         [SerializeField] Garden garden;
         [SerializeField] MusicDirector places;
         [SerializeField] Hud hud;
+        [SerializeField] RegionLoader regions;
 
         const float DangerRange = 10f, ShelterSeconds = 3f, HeadRoom = 0.8f;
 
@@ -43,7 +44,9 @@ namespace EnchantedVale.Saving
         void Start()
         {
             player.HeroName = GameSession.HeroName;
-            player.SetAppearance(catalog.Appearance(GameSession.AppearanceId));
+            var appearance = catalog.Dressed(GameSession.AppearanceId, GameSession.Look);
+            player.SetAppearance(appearance);
+            StartCoroutine(appearance.DressAll());
             if (GameSession.Loaded != null) Apply(GameSession.Loaded);
             player.Inventory.Items.Changed += DeliverOwed;
             time.DayStarted += ExpectSave;
@@ -69,12 +72,14 @@ namespace EnchantedVale.Saving
         void SaveAlone()
         {
             isDue = false;
+            if (!GameSession.IsSaved) return;
             // se falhar, tenta de novo na próxima região: avisar no meio da andança só atrapalharia
             if (Write(auto: true)) hud.ShowSaved();
         }
 
         void OnDestroy()
         {
+            if (player != null && player.Appearance != null) player.Appearance.Discard();
             if (player != null) player.Inventory.Items.Changed -= DeliverOwed;
             time.DayStarted -= ExpectSave;
         }
@@ -101,6 +106,7 @@ namespace EnchantedVale.Saving
         /// <summary>Salva em outro espaço, e a jornada continua nele.</summary>
         public bool SaveIn(int space)
         {
+            if (!GameSession.IsSaved) return false;
             int before = GameSession.Space;
             GameSession.Space = space;
             if (Save()) return true;
@@ -110,6 +116,7 @@ namespace EnchantedVale.Saving
 
         bool Write(bool auto)
         {
+            if (!GameSession.IsSaved) return false;
             var data = Capture();
             if (!SaveFile.Write(data, GameSession.Space, auto, SavePicture.Take(player.transform.position + Vector3.up * HeadRoom))) return false;
             LastSaved = DateTime.Now;
@@ -131,6 +138,7 @@ namespace EnchantedVale.Saving
                 special = combat.Special.Value,
                 heroName = player.HeroName,
                 appearance = player.Appearance.Id,
+                look = GameSession.Look,
                 elapsedMinutes = time.Clock.ElapsedMinutes,
                 day = time.Clock.Day,
                 heroPosition = player.transform.position,
@@ -141,7 +149,7 @@ namespace EnchantedVale.Saving
                 level = player.Growth.Level,
                 experience = player.Growth.Experience,
                 talents = player.Growth.Ranks,
-                nodes = ResourceNode.All.Where(n => n.BrokenDay > 0).Select(n => new SaveData.Node { id = n.Id, brokenDay = n.BrokenDay }).ToArray(),
+                nodes = ResourceNode.Remembered.Select(n => new SaveData.Node { id = n.Key, brokenDay = n.Value }).ToArray(),
                 owed = owed.ToArray(),
                 story = player.Story.ToArray(),
                 relations = player.Relations.ToArray()
@@ -152,6 +160,7 @@ namespace EnchantedVale.Saving
         {
             time.Clock.ElapsedMinutes = data.elapsedMinutes;
             player.Teleport(data.heroPosition);
+            regions.Restore();
             // item que não existe mais no jogo vira espaço vazio, em vez de impedir o carregamento
             player.Inventory.Items.Load(data.inventory.Select(s => new ItemStack(catalog.Item(s.item), s.count, s.wear, s.level)).ToArray());
             player.Inventory.Select(data.selectedSlot);
@@ -166,6 +175,7 @@ namespace EnchantedVale.Saving
             LastSaved = new DateTime(data.savedAt, DateTimeKind.Utc).ToLocalTime();
             for (int i = 0; i < garden.Plots.Count && i < data.garden.Length; i++)
                 garden.Plots[i].Load(catalog.Crop(data.garden[i].crop), data.garden[i].grownDays, data.garden[i].watered);
+            ResourceNode.Remember(data.nodes.Select(n => (n.id, n.brokenDay)));
             foreach (var node in ResourceNode.All.ToArray()) node.Load(data.nodes.FirstOrDefault(n => n.id == node.Id).brokenDay);
             owed.Clear();
             owed.AddRange(data.owed);

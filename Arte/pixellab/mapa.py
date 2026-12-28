@@ -103,6 +103,34 @@ def objetos():
     return o + arvores
 
 
+def abrir(c, saidas):
+    """Abre uma saída no mapa pronto: tira o que cresce no caminho e põe terra. O resto não muda de lugar."""
+    def dist(x, y):
+        return min(dist_segmento((x, y), a, b) - w for P, w in saidas for a, b in zip(P, P[1:]))
+    n = m.base.ruido(91, 2.3); L = c["linhas"]; lin, col = len(L), len(L[0]); grama = {}
+    for j, l in enumerate(L):
+        for i, (k, _) in enumerate(l):
+            for q, (a, b) in enumerate(((0, 0), (1, 0), (0, 1), (1, 1))):
+                grama[i + a, j + b] = grama.get((i + a, j + b), True) and k[q]
+    nova = {q for q in grama if grama[q] and dist(*q) + (n(*q) - .5) * .5 < 0}
+    for q in nova:
+        grama[q] = False
+    for j in range(lin):
+        for i in range(col):
+            k = tuple(grama[i + a, j + b] for a, b in ((0, 0), (1, 0), (0, 1), (1, 1)))
+            if k != L[j][i][0]:
+                L[j][i] = (k, "normal")
+    def fica(q):
+        nome, x, y = q
+        if nome.startswith("arvore"):                                    # nem o tronco nem a copa por cima da passagem
+            return min(dist(x + dx, y - dy) for dx in (-1.7, 0, 1.7) for dy in (0, 1.2, 2.4, 3.6, 4.6)) > .5
+        return not nome.startswith(("arbusto", "pedra", "flores", "capim", "samambaia", "cogumelos", "taboa")) or dist(x, y - .2) > .55
+    return {**c, "linhas": L, "objetos": [q for q in c["objetos"] if fica(q)]}
+
+
+SAIDAS = [([(8.6, 26.6), (8.2, 30), (7.6, 34.5)], .8)]                 # para o Bosque Dourado
+
+
 def cena():
     o = vegetacao.variar(objetos(), 11)
     fixos = [(x, y, {"casa": 3.6, "portao": 2.6, "canteiro": .8, "cerca": 2.0, "muro": 1.9}.get(n, .7)) for n, x, y in o if not n.startswith(("arvore", "arbusto", "flores", "pedra"))]
@@ -111,7 +139,7 @@ def cena():
         return dist_caminho((x, y)) > .75 and all(abs(x - a) > c + .2 or not -.5 < b - y + .4 < (6.8 if c > 3 else 1.1) for a, b, c in fixos)
     o = [q for q in o if not q[0].startswith("flores") or pode(q[1], q[2])]
     o += vegetacao.semear(230, COLUNAS, LINHAS, pode, 12)
-    return {"linhas": tiles(), "objetos": sorted(o, key=lambda p: p[2])}
+    return abrir({"linhas": tiles(), "objetos": sorted(o, key=lambda p: p[2])}, SAIDAS)
 
 
 def previa(c, arq):

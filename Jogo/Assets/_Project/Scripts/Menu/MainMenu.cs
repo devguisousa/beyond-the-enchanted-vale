@@ -28,7 +28,7 @@ namespace EnchantedVale.Menu
         CreditsPanel credits;
         SavedGame saved;
         int space;
-        HeroAppearance chosen;
+        HeroEditor editor;
         bool leaving, story;
 
         void Start()
@@ -52,23 +52,7 @@ namespace EnchantedVale.Menu
             resume.clicked += () => Resume(saved);
             load.clicked += () => { Show(null); spaces.OpenToLoad(Resume, () => Show(home)); };
 
-            var choices = root.Q("appearance-row");
-            foreach (var appearance in catalog.Appearances)
-            {
-                var button = new Button { name = "appearance-" + appearance.Id, text = appearance.DisplayName };
-                button.AddToClassList("appearance");
-                var picture = new VisualElement { pickingMode = PickingMode.Ignore };
-                picture.AddToClassList("appearance-picture");
-                picture.style.backgroundImage = new StyleBackground(appearance.Picture);
-                button.Add(picture);
-                button.clicked += () =>
-                {
-                    Choose(choices, button, appearance);
-                    heroName.Focus(); // para digitar o nome sem precisar clicar no campo
-                };
-                choices.Add(button);
-                if (chosen == null) Choose(choices, button, appearance);
-            }
+            editor = new HeroEditor(root, catalog, heroName.Focus); // para digitar o nome sem precisar clicar no campo
 
             heroName.maxLength = GameSession.MaxNameLength;
             root.Q<Button>("new-game").clicked += () => OpenNaming(story: true);
@@ -114,6 +98,11 @@ namespace EnchantedVale.Menu
 
         void StartNew()
         {
+            if (!story)
+            {
+                StartIn(0);
+                return;
+            }
             if (space > 0)
             {
                 StartIn(space);
@@ -126,7 +115,7 @@ namespace EnchantedVale.Menu
         void StartIn(int chosenSpace)
         {
             if (leaving) return;
-            GameSession.StartNew(heroName.value, chosen.Id, chosenSpace, story);
+            GameSession.StartNew(heroName.value, editor.Body.Id, chosenSpace, story, editor.Look);
             // no teste, direto ao ponto: sem abertura
             GameSession.IsBrandNew = story;
             StartCoroutine(Leave());
@@ -137,7 +126,7 @@ namespace EnchantedVale.Menu
             this.story = story;
             naming.Q<Label>(className: "panel-title").text = story ? "Quem é você?" : "Modo de teste";
             space = SaveFile.FirstFree();
-            warning.text = (story ? string.Empty : "Todas as armas e a ruína, para experimentar.\n") + (space > 0 ? $"Este jogo vai ficar no espaço {space}." : "Todos os espaços estão ocupados. No próximo passo, você escolhe qual dá lugar a este.");
+            warning.text = !story ? "Todas as armas e o mapa aberto, para experimentar.\nNada aqui é salvo." : space > 0 ? $"Este jogo vai ficar no espaço {space}." : "Todos os espaços estão ocupados. No próximo passo, você escolhe qual dá lugar a este.";
             Show(naming);
             heroName.Focus();
         }
@@ -158,11 +147,7 @@ namespace EnchantedVale.Menu
             resume.text = saved == null ? "Continuar" : $"Continuar: {GameSession.CleanName(saved.Data.heroName)}, dia {saved.Data.day}";
         }
 
-        void Choose(VisualElement row, Button button, HeroAppearance appearance)
-        {
-            chosen = appearance;
-            foreach (var other in row.Children()) other.EnableInClassList("chosen", other == button);
-        }
+        void OnDestroy() => editor?.Discard();
 
         void Show(VisualElement panel)
         {

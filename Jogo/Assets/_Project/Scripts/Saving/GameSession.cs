@@ -1,4 +1,5 @@
 using System;
+using EnchantedVale.Player;
 using UnityEngine;
 
 namespace EnchantedVale.Saving
@@ -13,16 +14,20 @@ namespace EnchantedVale.Saving
         public static string HeroName { get; private set; } = DefaultName;
 
         public static string AppearanceId { get; private set; }
-        /// <summary>O espaço em que esta jornada é gravada.</summary>
+        public static HeroLook Look { get; private set; }
+        /// <summary>O espaço em que esta jornada é gravada. Zero: modo de teste, que não é salvo.</summary>
         public static int Space { get; set; } = 1;
         public static string Journey { get; private set; }
         /// <summary>Jogo da história. Falso: o modo de teste, com todas as armas e a ruína aberta.</summary>
         public static bool IsStory { get; private set; }
+        /// <summary>Um teste novo some ao sair. Jogos salvos antes de a história existir continuam sendo salvos.</summary>
+        public static bool IsSaved => Space > 0;
         /// <summary>Acabou de ser criado no menu: a cena abre com a abertura, uma vez.</summary>
         public static bool IsBrandNew { get; set; }
 
-        public static void StartNew(string heroName, string appearanceId = null, int space = 1, bool story = false)
+        public static void StartNew(string heroName, string appearanceId = null, int space = 1, bool story = false, HeroLook look = default)
         {
+            Look = look;
             Space = space;
             Journey = Guid.NewGuid().ToString("N");
             AppearanceId = appearanceId;
@@ -38,6 +43,7 @@ namespace EnchantedVale.Saving
             Loaded = data;
             IsStory = data.isStory;
             AppearanceId = data.appearance;
+            Look = data.look;
             HeroName = CleanName(data.heroName);
         }
 
@@ -56,6 +62,7 @@ namespace EnchantedVale.Saving
             Loaded = null;
             HeroName = DefaultName;
             AppearanceId = null;
+            Look = default;
             Space = 1;
             IsBrandNew = IsStory = false;
             Journey = Guid.NewGuid().ToString("N");

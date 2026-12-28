@@ -1,3 +1,5 @@
+using EnchantedVale.Story;
+using EnchantedVale.Settings;
 using EnchantedVale.Combat;
 using EnchantedVale.Interaction;
 using EnchantedVale.Player;
@@ -14,6 +16,9 @@ namespace EnchantedVale.World
         [SerializeField] ScreenFader fader;
         [SerializeField] SaveManager saves;
         [SerializeField] SpriteRenderer prompt;
+        [SerializeField] SceneDirector director;
+
+        const string FirstNight = "primeira_noite", Seen = "Cena:";
 
         public Vector2 Position => transform.position;
 
@@ -24,11 +29,24 @@ namespace EnchantedVale.World
 
         public void Interact(PlayerController player)
         {
+            // na história, a primeira noite na casa não passa em branco
+            if (GameSession.IsStory && GameSettings.Scenes && !player.Story.Has(Seen + FirstNight))
+            {
+                player.Story.Add(Seen + FirstNight);
+                director.Play(FirstNight, () => Sleep(player));
+                return;
+            }
+            Sleep(player);
+        }
+
+        void Sleep(PlayerController player)
+        {
             player.Lock();
             fader.FadeThrough(() =>
             {
                 time.SleepUntilMorning();
                 player.GetComponent<HeroCombat>().Vitals.Restore();
+                if (!GameSession.IsSaved) return $"Dia {time.Clock.Day}";
                 bool saved = saves.Save();
                 return $"Dia {time.Clock.Day}\n" + (saved ? "Jogo salvo" : "Não foi possível salvar");
             }, player.Unlock);

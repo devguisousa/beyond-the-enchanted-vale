@@ -26,8 +26,11 @@ import interface  # noqa: E402
 import interior  # noqa: E402
 import lina  # noqa: E402
 import mapa  # noqa: E402
+import personalizar  # noqa: E402
+import mapa_mundo  # noqa: E402
 import moradores  # noqa: E402
 import pecas  # noqa: E402
+import regioes  # noqa: E402
 import rosto  # noqa: E402
 import salas  # noqa: E402
 import tela_inicial  # noqa: E402
@@ -96,24 +99,36 @@ def tecla(letra):
     return im
 
 
+def disposicoes():
+    """Onde fica cada coisa no vale, no vilarejo e nas regiões, em JSON, para o construtor da cena."""
+    # grade do chão: 0 a 15 = tile da folha; 16 = grama lisa; 17 = grama com tufos espelhada
+    indice, T, aldeia = regioes.indice(), mapa.T, pasta("Environments", "Village"); aguas, caixas = vila_mapa.aguas()
+
+    def disposicao(mod, dados):
+        tiles = [16 if v == "liso" else 17 if v == "espelhado" else indice[k] for l in dados["linhas"] for k, v in l]
+        return {"width": mod.COLUNAS * T, "height": mod.LINHAS * T, "tile": T, "columns": mod.COLUNAS, "rows": mod.LINHAS, "fullGrass": indice[(True,) * 4], "tiles": tiles,
+                "objects": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in dados["objetos"]]}
+
+    mapa_vale = mapa.cena()
+    ed = os.path.join(PROJ, "Editor", "ValleyRoad")
+    os.makedirs(ed, exist_ok=True)
+    json.dump(disposicao(mapa, mapa_vale), open(f"{ed}/valley_road_layout.json", "w"))
+    aldeia_mapa = disposicao(vila_mapa, vila_mapa.cena())
+    aldeia_mapa["buildings"] = [{"name": n, "wall": w, "door": d, "window": j or 0, "hasWindow": j is not None, "hasSmoke": f is not None, "smokeX": f[0] if f else 0, "smokeY": f[1] if f else 0,
+                                 "height": Image.open(f"{aldeia}/{n}.png").height} for n, (w, d, j, f) in vila.DADOS.items()]
+    aldeia_mapa["objects"] = [o for o in aldeia_mapa["objects"] if o["name"] != "lago"]
+    aldeia_mapa["water"] = [{"art": n, "x": x, "y": y, "frames": len(q)} for n, q, x, y in aguas]
+    aldeia_mapa["waterSolids"] = [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in caixas]
+    json.dump(aldeia_mapa, open(f"{ed}/village_layout.json", "w")); regioes.arte(pasta("Environments", "Regions")); regioes.exportar(ed); return ed
+
+
 def main():
     heroina.folha().save(f"{m.SAIDA}/heroina.png")
-    # os arquivos em png/ guardam os olhos originais, que servem de guia; os do jogo saem pintados
-    guia = Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA")
-    for n, iris in (("heroi", (70, 118, 150)), ("heroina", (74, 140, 110))):
-        base = Image.open(f"{m.SAIDA}/{n}.png").convert("RGBA")
-        if n == "heroi":
-            base = heroina.pentear_folha(base)
-        olhos = rosto.folha_olhos(base, guia, iris); d = pasta("Characters", "Hero")
-        olhos.save(f"{d}/{n}.png"); rosto.piscar(olhos, guia).save(f"{d}/{n}_piscar.png")
-        corpo, manga = heroina.corpo_do(n, iris); acoes.folha(corpo, manga).save(f"{d}/{n}_acoes.png")
-        for arma, folha in golpes.folhas(corpo, manga).items():
-            folha.save(f"{d}/{n}_{arma}.png")
+    # os arquivos em png/ guardam os olhos originais, que servem de guia; os do jogo saem pintados e com as partes marcadas
+    guia = Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA"); personalizar.exportar(pasta("Characters", "Hero"), pasta("UI"), pasta("Characters", "Hero"))
     for arma in ("flecha", "virote", "faca"):
         for k in range(16):
             golpes.projetil(arma, k).save(f"{pasta('Characters', 'Hero')}/{arma}_{k:02}.png")
-    for n, folha in (("homem", "heroi"), ("mulher", "heroina")):
-        Image.open(f"{pasta('Characters', 'Hero')}/{folha}.png").crop((18, 13, 62, 67)).save(f"{pasta('UI')}/escolha_{n}.png")
     lina.folha().save(f"{m.SAIDA}/lina.png")
     shutil.copy(f"{m.SAIDA}/lina.png", pasta("Characters", "Lina"))
     rosto.piscar(Image.open(f"{m.SAIDA}/lina.png"), guia, len(lina.FILEIRAS)).save(f"{pasta('Characters', 'Lina')}/lina_piscar.png")
@@ -178,33 +193,12 @@ def main():
     shutil.copy(f"{m.SAIDA}/tile_grama_lisa.png", f"{chao}/grama_lisa.png")
     shutil.copy(f"{m.SAIDA}/manchas_grama.png", f"{chao}/manchas_grama.png")
 
-    # grade do chão: 0 a 15 = tile da folha; 16 = grama lisa; 17 = grama com tufos espelhada
-    indice = {}
-    for t in json.load(open(f"{m.ORI}/tileset/grama_terra.json"))["tileset_data"]["tiles"]:
-        b, c = t["bounding_box"], t["corners"]
-        indice[tuple(c[i] == "upper" for i in ("NW", "NE", "SW", "SE"))] = b["y"] // m.T * 4 + b["x"] // m.T
-    T = mapa.T
-
-    def disposicao(mod, dados):
-        tiles = [16 if v == "liso" else 17 if v == "espelhado" else indice[k] for l in dados["linhas"] for k, v in l]
-        return {"width": mod.COLUNAS * T, "height": mod.LINHAS * T, "tile": T, "columns": mod.COLUNAS, "rows": mod.LINHAS, "fullGrass": indice[(True,) * 4], "tiles": tiles,
-                "objects": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in dados["objetos"]]}
-
-    mapa_vale = mapa.cena()
-    ed = os.path.join(PROJ, "Editor", "ValleyRoad")
-    os.makedirs(ed, exist_ok=True)
-    json.dump(disposicao(mapa, mapa_vale), open(f"{ed}/valley_road_layout.json", "w"))
-    aldeia_mapa = disposicao(vila_mapa, vila_mapa.cena())
-    aldeia_mapa["buildings"] = [{"name": n, "wall": w, "door": d, "window": j or 0, "hasWindow": j is not None, "hasSmoke": f is not None, "smokeX": f[0] if f else 0, "smokeY": f[1] if f else 0,
-                                 "height": Image.open(f"{aldeia}/{n}.png").height} for n, (w, d, j, f) in vila.DADOS.items()]
-    aldeia_mapa["objects"] = [o for o in aldeia_mapa["objects"] if o["name"] != "lago"]
-    aldeia_mapa["water"] = [{"art": n, "x": x, "y": y, "frames": len(q)} for n, q, x, y in aguas]
-    aldeia_mapa["waterSolids"] = [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in caixas]
+    ed = disposicoes()
     salas.exportar(pasta("Environments", "Rooms"))
     caverna.exportar(pasta("Environments", "Cave"), f"{ed}/cave_layout.json")
     json.dump({"rooms": [{"name": n, "width": w, "height": h, "furniture": [{"name": p, "x": x, "baseY": y, "width": a, "depth": d} for p, x, y, a, d in mob]} for n, (w, h, mob) in salas.MOBILIA.items()]}, open(f"{ed}/rooms_layout.json", "w"))
-    json.dump(aldeia_mapa, open(f"{ed}/village_layout.json", "w"))
     tela_inicial.exportar(pasta("UI", "Title"))
+    mapa_mundo.exportar(pasta("UI", "World"))
     vida_gruta.exportar(pasta("Environments", "Life")); vida_vale.exportar(pasta("Environments", "Life"))
     print("exportado:", sum(len(f) for _, _, f in os.walk(ART)), "imagens")
 

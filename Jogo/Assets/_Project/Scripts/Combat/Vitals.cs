@@ -40,6 +40,8 @@ namespace EnchantedVale.Combat
         /// <summary>Sem energia suficiente, não gasta nada.</summary>
         public bool Spend(float energy)
         {
+            // o que não custa nada também não atrasa a volta da energia
+            if (energy <= 0f) return true;
             if (Energy < energy) return false;
             Drain(energy);
             return true;

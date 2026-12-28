@@ -310,3 +310,21 @@ Label { margin: 0; padding: 0; }
 #place-title { position: absolute; left: 0; right: 0; top: 58px; align-items: center; opacity: 0; transition-property: opacity; transition-duration: 0.6s; }
 #place-title.showing { opacity: 1; }
 #place-name { font-size: 34px; color: rgb(255, 240, 204); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(40, 24, 34); }
+
+/* mapa do mundo: papel a carvão, com um pedaço em tinta por região visitada */
+#world-map { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(14, 10, 18, 0.72); }
+#world-sheet { position: absolute; left: 16px; top: 8px; width: 608px; height: 344px; }
+.world-ink { position: absolute; left: 0; top: 0; width: 608px; height: 344px; }
+.world-name { position: absolute; width: 160px; font-size: 16px; -unity-text-align: upper-center; color: rgb(51, 32, 42); text-shadow: 1px 1px 0 rgb(240, 226, 190); }
+#world-pin { position: absolute; width: 12px; height: 16px; }
+#world-count { position: absolute; right: 30px; bottom: 12px; padding: 0 8px 2px 8px; font-size: 14px; color: rgb(222, 196, 158); }
+
+/* cenas da história: balões sobre a cabeça e escolhas embaixo */
+#scene-cover { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(6, 7, 14); opacity: 0; }
+#speech { position: absolute; max-width: 214px; min-width: 60px; padding: 5px 13px 8px 10px; background-image: url("../../Art/UI/Frames/balao_cena.png"); -unity-slice-left: 8; -unity-slice-right: 8; -unity-slice-top: 8; -unity-slice-bottom: 8; }
+#speech-tail { position: absolute; width: 12px; height: 9px; background-image: url("../../Art/UI/Frames/balao_ponta.png"); }
+#speech-name { font-size: 13px; color: rgb(150, 72, 46); margin-bottom: -1px; }
+#speech-text { font-size: 16px; color: rgb(62, 38, 40); white-space: normal; }
+#speech-arrow { position: absolute; right: 5px; bottom: 4px; width: 7px; height: 5px; background-image: url("../../Art/UI/Frames/balao_seta.png"); }
+#choices { position: absolute; left: 120px; right: 120px; bottom: 46px; align-items: stretch; }
+.choice { height: 26px; margin-bottom: 4px; font-size: 16px; -unity-text-align: middle-left; }

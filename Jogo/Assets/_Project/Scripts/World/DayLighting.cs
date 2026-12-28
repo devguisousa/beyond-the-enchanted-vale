@@ -31,8 +31,15 @@ namespace EnchantedVale.World
 
         void Start()
         {
-            glows = FindObjectsByType<NightGlow>(FindObjectsSortMode.None);
+            FindGlows();
             lamp.enabled = false;
+        }
+
+        /// <summary>Uma região entrou ou saiu: os lampiões dela precisam saber que horas são.</summary>
+        public void FindGlows()
+        {
+            glows = FindObjectsByType<NightGlow>(FindObjectsSortMode.None);
+            applied = -1f;
         }
 
         void Update()
