@@ -151,3 +151,64 @@ Fica para uma pergunta de cada vez, quando o capítulo precisar:
 - Quem foi a criança entregue no lugar do pai, e quem a entregou.
 - O que há no livro do capítulo 2.
 - O passado da Morgana e a história de cada chefe.
+
+## 6. Como a história chega ao jogador (decisões 111 e 113)
+Nada de seta nem de lista que surge do nada. Uma missão começa porque alguém quis.
+
+| Meio | Como funciona | Exemplo no capítulo 1 |
+|---|---|---|
+| Alguém vem até você | A pessoa muda a rotina, anda até onde você está e fala em balão | O Thorne aparece no portão: "Vi que seu telhado tá com quatro buracos. Cinco, se contar o de hoje." |
+| Carta ou bilhete | Debaixo da porta, dentro de um livro, no bolso de um casaco | Um papel dobrado no baú do pai, com metade queimada |
+| Mural da praça | Avisos de verdade, que envelhecem, e alguém às vezes arranca um | "Procuro retalhos. Qualquer cor. Dalva" |
+| Ouvir sem querer | Dois vizinhos conversam, e mudam de assunto quando você chega | Hazel e Teresa, perto do poço |
+| O lugar mudou | Uma porta aberta, uma luz onde não havia | A luz do moinho, de madrugada |
+
+O diário guarda o que o protagonista *acha* que precisa fazer, com as palavras dele, e pode estar errado.
+
+### Eventos (proposta)
+| Evento | Quando | O que acontece |
+|---|---|---|
+| Feira de estrada | A cada cinco dias | Barracas, um vendedor de longe e um jogo |
+| Noite de neblina | Sem aviso | Ninguém sai. Alguém bate à porta, e não há ninguém |
+| Chuva forte | Sem aviso | O rio sobe, as ervas do Orvell se abrem, e um caminho fecha |
+| Aniversário | Um por morador | Quem é amigo é convidado. Faltar tem peso |
+| Alguém sumiu | A partir do capítulo 3 | Uma busca com hora para acabar. O vilarejo todo procura, menos uma pessoa |
+| Colheita, Lanternas e Silêncio | Três festas no ano | A terceira ninguém explica para você |
+
+### Gente fora do vilarejo (proposta)
+| Onde | Quem | O que quer |
+|---|---|---|
+| Bosque Dourado | Um lenhador que mora na serraria fechada | Que ninguém pergunte por que ele parou |
+| Colinas do Vento | Uma pastora sem ovelhas | Continua contando o rebanho toda noite |
+| Mata Calada | Uma criança que só aparece na neblina | Trocar um brinquedo por outro |
+| Campo Raso | Um soldado velho no forte | Avisar que a guerra acabou. Ele não sabe para quem |
+| Serra Alta | Uma cartógrafa presa pela neve | Terminar o mapa que o seu pai começou |
+| Estrada | Um vendedor que muda de rosto | Isso é com você descobrir |
+
+## 7. O segredo dos brinquedos (decisão 112)
+**A fadinha:** aparece na primeira noite em que você acha um brinquedo sem querer. Fala demais, mente um pouco e se ofende se você demora. Conta que, longe dali, existe alguém que guarda tudo o que as crianças perderam e ninguém voltou para buscar. (Texto e nome dela são proposta.)
+
+**Os 24 brinquedos:** dois por região, um difícil e um muito difícil, com um versinho de pista por região. Cada um traz uma lembrança de uma linha.
+
+| Jeito de esconder | Exemplo |
+|---|---|
+| Só em uma hora | No balanço, à meia-noite em ponto |
+| Só no tempo certo | Na poça que a chuva forma no forte |
+| Só para quem espera | Fique parado um minuto no círculo de pedras |
+| Só de um lado | Atrás de uma cachoeira de folhas, visível por um pixel |
+| Só para quem desiste | Dê as costas para a gruta fechada e olhe de novo |
+
+**O lugar secreto:** um salão enorme e vazio. No meio, pequenininho, um boneco laranja de chapéu de mago, com uma varinha. Ele pisca. A luta começa com música de chefe de verdade.
+
+**A luta:** vida infinita, e a barra nunca desce. Três golpes derrubam qualquer um, em qualquer nível. Ele não persegue: aplaude quando você acerta.
+
+**Perder:** sem castigo. A cena mostra você acordando na grama, do lado de fora. A porta não está mais lá. Na sua mão, a **Varinha Torta**: cada golpe solta um feitiço sorteado, do inútil ao absurdo.
+
+## 8. Guardado, fora do jogo
+Textos escritos sem aprovação. Saíram do jogo em 28/12/2026 e só voltam se o diretor quiser. Não são parte da história. Para devolver um, troque o texto da chave em `Jogo/Assets/_Project/Editor/ValleyRoad/Falas.txt` e monte a cena de novo. Nenhum outro sistema depende deles.
+
+| Chave | Onde ficava | Texto original | O que sugeria | No lugar, hoje |
+|---|---|---|---|---|
+| `serra_tenda` | Serra Alta, barraca no pinheiral | "A letra das legendas é a do seu pai." | O pai esteve na serra e procurava uma casa que muda de lugar | "Alguém corrigiu as legendas com outra tinta. Mais de uma vez." |
+| `bosque_bonecas` | Bosque Dourado, árvore das bonecas | "Uma delas é nova. O nome ainda não foi terminado: começa com L." | A Lina já estaria marcada | "Uma delas é nova. O nome ainda não foi terminado, e a agulha ficou presa no pano." |
+| `mata_lapides` | Mata Calada, cemitério da capela | "Dá pra contar dezenove. A última não tem data de morte." e "A data de nascimento é a sua." | O protagonista teria um túmulo pronto | "Dá pra contar dezenove. A última não tem nome, e a terra em volta foi varrida." |

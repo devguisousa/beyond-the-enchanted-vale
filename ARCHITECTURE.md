@@ -74,6 +74,30 @@ Bed, pausa, região nova ou amanhecer -> SaveManager.Capture -> SaveData -> Save
 - `Jogo/testar.sh [filtro]` monta a cena e roda os testes. As capturas ficam em `Jogo/Logs/testes/shots`.
 - `ArtImporter` só reimporta a imagem cujas opções mudaram.
 
+## Regiões
+```
+RegionGate -> RegionLoader (carrega Region_id, teleporta, descarrega a anterior) -> WorldAnchor (herói, relógio e tela para quem vive na região)
+```
+- Cada região é uma cena, montada por `ValleyRoadBuilder.Regions.cs` a partir de `regions_layout.json`, que sai de `Arte/pixellab/regioes.py`. Lá se escrevem lugares, trilhas, saídas, criaturas, veios, baús e textos; a mata é sorteada, e o gerador recusa mapa com lugar inalcançável.
+- A arte é a do vale recolorida por bioma (`recolorir`). Região nova: incluir em `REGIOES`, em `Places`, em `MapPlaces` e em `mapa_mundo.py`.
+- Construções próprias das regiões: `Arte/pixellab/ruinas.py`. `FICHAS` diz quadros, colisões, luz e altura que cobre o herói; `MUDA`, `APAGA` e `SOM` ligam a peça a `ChangesUnseen`, `BlowsOut` e `NearSound`. Peça nova: desenhar, pôr na ficha e usar em `objetos` de uma região. O quinto valor do objeto é a chave do texto em `Falas.txt`.
+- `Lurker` é o vulto da beira da tela: um por região, à noite; na Mata Calada, a qualquer hora.
+- Uma cena de região não guarda referência à principal. Componente que precisa do herói ou do relógio usa `WorldAnchor` quando o campo vem vazio.
+- Veio quebrado em região descarregada fica em `ResourceNode.Remembered`, que vai para o jogo salvo.
+
+## Cenas da história
+- `UI/Hud/Cenas.txt` tem falas, movimento, câmera e escolhas; o formato está explicado no topo. `SceneScript` lê e acusa erro com o número da linha, já na montagem. `SceneDirector` toca.
+- Em cena, `IsPuppet` entrega o corpo ao roteiro. Esc pula, mas para nas escolhas, e o que faltava acontecer acontece de uma vez.
+- As respostas ficam em `StoryFlags`, como `Escolha:pergunta=resposta`, e se leem com `AnswerTo`.
+
+## Personalização do protagonista
+```
+HeroEditor (menu) -> HeroLook -> GameSession / SaveData -> GameCatalog.Dressed -> Tailor -> HeroAppearance vestida
+```
+- `Arte/pixellab/personalizar.py` marca cada parte do corpo com tons só dela (último bit de cada canal) e exporta `wardrobe.json`: tons, opções e onde está a cabeça em cada quadro. Cor nova: incluir em `CORES`, com o original sempre em primeiro. Acessório ou penteado novo: uma função que desenha sobre o corpo parado.
+- `Tailor` gera folhas novas em memória; as originais não mudam. Cada folha é vestida quando alguém precisa, e `DressAll` adianta o resto. Quem pede uma aparência vestida chama `Discard` no fim.
+- O que não tem cor do corpo está na frente dele, como arma e escudo, e o carimbo não passa por cima.
+
 ## Vida do cenário
 - `ValleyRoadBuilder.Life.cs` monta tudo o que se mexe sozinho ou reage. Os desenhos saem de `vida_vale.py` e `vida_gruta.py`, e os lugares das grutas, da lista `vida` em `caverna.py`.
 - `Skittish` foge e volta (pássaros e morcegos), `Undergrowth` mexe as plantas por onde o herói passa, `NearGlow` acende de perto, `AmbientLife` mantém poucos bichos em volta da câmera.

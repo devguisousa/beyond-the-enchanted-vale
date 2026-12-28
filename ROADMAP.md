@@ -1,25 +1,23 @@
 # Caminho até o jogo completo
 
-Ordem aprovada na decisão 060. A atualização visual e de interfaces entra agora, intercalada com o combate (decisão 073, detalhes em `PLANO_ATUALIZACAO.md`). Depois dela, a ordem abaixo continua. A história de cada capítulo é apresentada para aprovação antes de entrar no jogo.
+Uma fase por vez (decisão 117). Cada uma é detalhada e aprovada antes de começar. A ordem abaixo foi apresentada ao diretor em 28/12/2026; só a fase 0 está aprovada.
 
-## Pronto
-Mapa inicial, casa, vilarejo, tempo, horta, loja, salvamento, 29 moradores com rotina, relações, estalagem, biblioteca e combate com dez armas, magia de três elementos e seis criaturas.
+| Fase | O que entra | Depende de | Complexidade | Prioridade | Pronta quando | Estado |
+|---|---|---|---|---|---|---|
+| 0 | Fechar o que está aberto | | Baixa | Essencial | Testes passam, tudo enviado e jogo gerado | Em andamento |
+| 1 | Missões, diário e escolhas, por pessoas, cartas e mural (113) | 0 | Alta | Essencial | Uma missão vai do começo ao fim e continua após salvar | Não começou |
+| 2 | As cinco habilidades que decidem os finais (007, 031) | 1 | Média | Essencial | Cada uma sobe por ações e aparece na tela | Não começou |
+| 3 | Capítulo 1: oito missões, colcha de memórias (107), gestos (108) e festa | 1 e 2 | Alta | Essencial | De 3 a 4 horas de jogo sem o modo Teste | Duas cenas prontas |
+| 4 | Equilíbrio de níveis e economia | 3 | Média | Essencial | A curva acompanha o conteúdo real | Não começou |
+| 5 | Capítulos 2 a 5, primeira caverna e Metrius | 3 e 4 | Muito alta | Essencial | Caverna e chefe completos servem de modelo | Não começou |
+| 6 | Clima, eventos, interiores e moradores de fora | 3 | Média | Importante | Cada região tem atividade própria | Não começou |
+| 6b | Estruturas exploráveis: interiores, andares, segredos e puzzles, em quatro escalas (regras em `CLAUDE.md`) | 1 e 5 | Muito alta | Importante | Uma estrutura de cada escala serve de modelo, aprovada antes de repetir | Não começou |
+| 7 | Demais capítulos, regiões, chefes e finais | 5 | Muito alta | Essencial | A história termina | Não começou |
+| 8 | Segredo dos brinquedos (112), pesca, culinária e romance | 5 | Média | Importante | Cada um serve à progressão | Não começou |
+| 9 | Bestiário e decoração da casa | 7 | Baixa | Opcional | Aprovação do diretor | Não começou |
 
-## Onde estamos
-O capítulo 1 está aprovado, em `HISTORIA.md`. A ordem é: missões e diário, colcha de memórias com gestos e perguntas, capítulo 1 com as cenas, a volta marcada e os sinos na primeira gruta, e então as regiões e cavernas, uma por vez. A roda de feitiços e as armas novas entram pelo modo de teste, entre uma parte e outra.
-
-## A construir
-| Ordem | Etapa | O que entra |
-|---|---|---|
-| 0 | Terminar o combate | **Em andamento.** Ferraria do Garrick, com desgaste e qualidade, e monstros redesenhados |
-| 1 | Nível e evolução | O protagonista começa fraco e com pouca vida. Vida, energia, armas, feitiços, golpes e monstros crescem na mesma régua |
-| 2 | Esqueleto da história | O que acontece em cada capítulo, onde, e qual chefe. Só texto, para aprovação |
-| 3 | Mapa inteiro, simples | Todas as regiões, estradas e entradas das 8 cavernas, com caminho de ponta a ponta e sem enfeite |
-| 4 | Atividades e trilhas gerais | Mineração, plantação, pesca e construção, ligadas às cinco habilidades. Trilhas principal, dia, noite, caverna e combate |
-| 5 | Primeira região completa | Cenário, monstros, chefe, missões, cenas e trilha do chefe, com o capítulo 1 do começo ao fim |
-| 6 | Outras regiões | Uma por vez, no mesmo molde |
-| 7 | Borius e desfechos | Capítulos finais, todos os finais e Novo Jogo+ |
-| 8 | Secundárias e acabamento | Missões secundárias que faltarem, equilíbrio, desempenho e revisão visual |
+## Proposta: congelar por enquanto
+As quatro regiões que faltam, as armas 12 a 30, a roda de feitiços e os monstros novos. Continuam aprovados, mas não aproximam a história de ficar pronta.
 
 ## Para depois, sem data
 Aniversários e cenas de coração, interiores das outras casas, mais presentes e nome do vilarejo.

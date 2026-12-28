@@ -135,7 +135,6 @@ Só personagens adultos elegíveis podem ter romance.
 - Roxo saturado reservado para Morgana e para a magia.
 - Personalização por camadas, com muitas cores e poucas formas.
 - Primeira versão jogável: casa, trecho do vilarejo, uma caverna, 3 NPCs, 2 monstros e 1 arma.
-- Repositório privado `beyond-the-enchanted-vale`.
 
 - Nome da irmã: Lina.
 - Visual da protagonista: cabelo ruivo comprido, casaco vinho e cachecol verde-azulado.
@@ -159,7 +158,7 @@ Só personagens adultos elegíveis podem ter romance.
 - Experiência para sair de um nível: 50 + 30n + 6n², com n = nível - 1. Contra criaturas do mesmo nível, são cerca de 4 lutas no começo e dezenas no fim.
 - Experiência: vencer criaturas, quebrar minério e colher. Criatura mais de 4 níveis abaixo ensina um quarto. Faltam as missões.
 - Talentos em três caminhos, com 25 graus cada. Os dois últimos de cada caminho pedem 10 pontos gastos nele. São 300 graus para 199 pontos, e os primeiros graus rendem mais que os últimos:
-  - Golpes: Mão firme (dano), Braço leve (energia), Olho clínico (acertar em cheio, 1,6 vez), Última palavra (fim da sequência).
+  - Golpes: Mão firme (dano), Braço leve (golpes e tiros mais rápidos), Olho clínico (acertar em cheio, 1,6 vez), Última palavra (fim da sequência).
   - Feitiços: Chama de dentro (dano), Palavra curta (energia), Mãos rápidas (carga da orbe), Roda larga (círculo).
   - Resistência: Casca grossa (vida), Fôlego (energia), Pé leve (esquiva), Bom de garfo (comida).
 - Criaturas têm nível, ao lado da barra de vida, em vermelho quando estão 3 ou mais acima. Cada nível soma 12% de vida e dano. Gruta: 1 a 3. Ruína de teste: 7 a 10.
@@ -167,13 +166,13 @@ Só personagens adultos elegíveis podem ter romance.
 
 | Arma | Dano | Energia | Jeito | Especial |
 |---|---|---|---|---|
-| Espada velha | 12 | 11 | Corte, volta e batida com salto | Junta fogo, gira duas vezes, salta e racha o chão em brasa (fogo) |
-| Adagas gêmeas | 9 | 7 | Muito rápidas, de perto, com giro no fim | Três avanços, cada um atrás da criatura mais próxima |
-| Lança de caça | 13 | 13 | Alcance longo e estreito, varrida e salto | Investida que atravessa todos |
-| Marreta de guerra | 27 | 22 | Lenta e forte. Quebra pedra em dobro | Salto e três ondas de tremor |
-| Arco de teixo | 14 | 10 | Longe, uma flecha por vez | Três leques de cinco flechas |
-| Besta de ferro | 25 | 16 | Tiro forte que atravessa uma criatura, e recarga demorada | Virote em brasa que atravessa todos (fogo) |
-| Facas de arremesso | 8 | 6 | Curta distância, uma atrás da outra | Giro com facas para todos os lados |
+| Espada velha | 12 | não gasta | Corte, volta e batida com salto | Junta fogo, gira duas vezes, salta e racha o chão em brasa (fogo) |
+| Adagas gêmeas | 9 | não gasta | Muito rápidas, de perto, com giro no fim | Três avanços, cada um atrás da criatura mais próxima |
+| Lança de caça | 13 | não gasta | Alcance longo e estreito, varrida e salto | Investida que atravessa todos |
+| Marreta de guerra | 27 | não gasta | Lenta e forte. Quebra pedra em dobro | Salto e três ondas de tremor |
+| Arco de teixo | 14 | 3 | Longe, uma flecha por vez | Três leques de cinco flechas |
+| Besta de ferro | 25 | 5 | Tiro forte que atravessa uma criatura, e recarga demorada | Virote em brasa que atravessa todos (fogo) |
+| Facas de arremesso | 8 | não gasta | Curta distância, uma atrás da outra | Giro com facas para todos os lados |
 | Cajado torto | 11 | por magia | Magia arcana | Eclipse |
 | Grimório das brasas | 11 | por magia | Magia de fogo | Três círculos de runas |
 | Grimório das marés | 11 | por magia | Magia de água | Três círculos de runas |
@@ -184,7 +183,7 @@ Só personagens adultos elegíveis podem ter romance.
   - Melhorar: três níveis de qualidade, Reforçada, Temperada e Obra-prima. O dano vai a 1,2, 1,45 e 1,75 vez, e a resistência, a 1,25, 1,6 e 2 vezes.
   - Consertar: até 24 moedas, conforme o desgaste e a qualidade, e 1 barra de cobre se passou da metade.
 - Armas físicas e escudos gastam ao acertar, atirar ou segurar uma pancada. No fim, deixam de servir, mas não somem. Cajado e grimórios não gastam.
-- Flechas, virotes e facas não acabam: gastam só energia. Munição ainda não foi decidida.
+- Só magia, arco e besta gastam energia, além do escudo e da esquiva. Flechas, virotes e facas não acabam. Munição ainda não foi decidida.
 - Quatro tipos de dano: físico, magia, fogo e água. Cada criatura tem uma fraqueza e uma resistência, e um sinal sobe dela quando o golpe pega em uma das duas:
 
 | Criatura | Fraqueza | Resistência |
@@ -214,7 +213,6 @@ Só personagens adultos elegíveis podem ter romance.
 
 ## 3. Questões em aberto
 - Com que frequência o demônio exige uma criança?
-- Por que Borius escolhe a irmã?
 - O que há no livro do capítulo 2, agora que Borius já está solto?
 - Como morreram os pais da Lívia, e o que houve com a criança escolhida?
 - Por qual lado da família o Davi é tio da Lívia?
@@ -222,34 +220,35 @@ Só personagens adultos elegíveis podem ter romance.
 - Quem é o pai da Wren?
 - Detalhes do ritual e dos fragmentos.
 - História e poderes dos cinco chefes. Nomes e traços iniciais estão em `ROTEIRO.md`.
-- Quantidade de regiões principais.
-- Quantos jogos salvos ao mesmo tempo. Hoje é um.
 
-## 4. Sistemas implementados
-- Movimento do herói: 8 direções, andar, correr e colisão.
-- Animação de personagens: parado, andar e correr.
-- Relógio com dia, hora e luz automática. Dormir na porta da casa leva à manhã seguinte.
-- Horta: plantar, regar e colher, com crescimento só em dias regados.
-- Inventário com pilhas e barra rápida.
-- Menu inicial, pausa e configurações. O jogador escolhe o nome do protagonista, com até 12 letras.
-- Salvamento ao dormir, com um único jogo salvo.
-- Animações de plantar e regar, opcionais.
-- Interior da casa, com cama para dormir, objetos para examinar e a irmã, que passeia e conversa.
-- Escolha entre protagonista homem e mulher, com todas as animações.
-- NPC que passeia por uma rota, para e olha para o herói quando ele chega perto.
-- Conversa com caixa de diálogo, letras aparecendo aos poucos e fala diferente no segundo encontro.
-- Mapa da casa até a entrada do vilarejo, com câmera que segue o herói.
-- Vilarejo depois do portão, com praça, 17 construções por fora, 29 moradores com rotina, plantações, lago, moinho que gira, fumaça nas chaminés e galinhas.
-- Placas e objetos que podem ser lidos.
-- Loja da Cecília, das 7h30 às 17h, com moedas salvas no jogo.
-- Dez corações por pessoa, salvos no jogo, com conversa, companhia, presentes, retribuição e página de pessoas na mochila.
-- Reação, distância e falas próprias conforme os corações.
-- Combate com dez armas, escudo, esquiva, especiais e magia de três elementos, contra seis criaturas com fraquezas, com itens caídos, minérios e um baú.
-- Clique na barra rápida para escolher o item, além dos números e da roda do mouse.
-- Loja com prateleira, cartão do produto, quantidade e cesta. Mochila com cartão do item.
-- Gestos de trabalho, reações e balões de emoção dos moradores.
-- Árvores e casas ficam transparentes quando o herói passa atrás.
-- Interior da estalagem e da biblioteca, com horário de funcionamento.
+## 4. O que existe hoje
+Conferido no código em 28/12/2026.
 
-## 5. Sistemas não implementados
-Todos os demais, entre eles: escolhas de diálogo, troca de regiões, outras armas, durabilidade, pesca, construção, magia, relacionamentos, missões, necessidades, comércio e mais opções de aparência.
+**Funciona**
+- Movimento em 8 direções, corrida, câmera, relógio de 16 minutos por dia, luz e noite.
+- Criação do protagonista: corpo, pele, penteado, cores, roupa e acessórios. Roupas e armaduras achadas no jogo ainda não mudam o visual.
+- Combate com dez armas, escudo, esquiva, especiais, magia de três elementos, fraquezas e seis criaturas.
+- Nível até 200, 12 talentos, desgaste, quatro qualidades e ferraria.
+- Horta, mineração, loja, mochila, presentes e páginas de pessoas.
+- Vilarejo com 29 moradores com rotina. Interiores: casa, estalagem e biblioteca.
+- Gruta de aprender, ruína de teste e cinco regiões, estas só no modo Teste.
+- Mapa do mundo, 16 espaços de salvamento, menu, configurações, música por lugar e hora.
+
+**Incompleto**
+- Relações: ainda por dez corações. A colcha (107) e os gestos (108) não foram feitos.
+- Cenas da história: duas, a chegada e a primeira noite. Só dentro delas há escolhas.
+- Roda de feitiços: as regras existem e têm testes, mas nada no jogo as usa.
+
+**Não existe**
+- Missões, diário, as cinco habilidades dos finais, chefes, as oito cavernas, clima, eventos, romance, pesca, culinária, bestiário, finais e Novo Jogo+.
+
+## 5. Problemas conhecidos
+| Problema | Detalhe | Tratado na fase |
+|---|---|---|
+| Nível 200 sem conteúdo | As regiões vão até o nível 27, 0,3% da experiência total. No 200, criaturas ficam 25 vezes mais fortes e a força do herói, 7 vezes, sem armas e talentos | 4 |
+| Terror cedo demais | Mais de 60 textos sombrios nas regiões, contra a regra de um detalhe por dia. Rever quando cada região entrar na história | 3 e 6 |
+| Construções sem interior | Não se entra em nenhuma construção das regiões | 6 |
+| Retratos | São recortes do boneco, sem expressão | A definir |
+| Desempenho não medido | Cada região tem cerca de 2.500 imagens. Falta medir quadros por segundo | 4 |
+| Sons não conferidos | O agente não ouve. Falta o diretor aprovar as vozes e os efeitos | A definir |
+| Unity trava ao abrir | Acontece às vezes nos testes. Encerrar o processo e repetir | |
