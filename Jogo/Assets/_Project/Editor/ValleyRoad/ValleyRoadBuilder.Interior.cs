@@ -56,6 +56,12 @@ namespace EnchantedVale.EditorTools
             fireLight.gameObject.AddComponent<FireFlicker>();
             var candle = RoomLight(room, "Table Light", 312, 172, warm, 0.7f, 8f);
             SetReferences(candle.gameObject.AddComponent<NightGlow>(), ("lamp", candle));
+            // à noite, o clarão da lareira se espalha pelo cômodo: aconchego perto do fogo, sombra nos cantos
+            foreach (var (name, x, y, strength, radius) in new[] { ("Hearth Glow", 316f, 150f, 0.75f, 11f), ("Far Glow", 120f, 170f, 0.42f, 8f) })
+            {
+                var glow = RoomLight(room, name, x, y, warm, strength, radius);
+                SetReferences(glow.gameObject.AddComponent<NightGlow>(), ("lamp", glow));
+            }
 
             var bed = Spot(room, "Hero Bed", InRoom(42, 128), new Vector2(46f, 66f));
             SetReferences(bed.AddComponent<Bed>(), ("time", time), ("fader", fader), ("saves", saves), ("prompt", AddPrompt(bed, 48f)));

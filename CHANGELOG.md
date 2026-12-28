@@ -1,6 +1,9 @@
 # Mudanças
 
 ## 2026-12-28
+- Rastros da espada, da marreta, da lança, das adagas e das varridas no mesmo traço da magia: faixas rasgadas e contorno escuro.
+- À noite, a lareira ilumina a casa, e a biblioteca e a estalagem ganham mais luz. Os cantos continuam escuros.
+- O nome do item na mão e o aviso do que foi ganho aparecem em plaquinhas de madeira, legíveis também na neve. A barra de experiência ganhou moldura.
 - Cinco penteados novos para o protagonista: franja reta, topete, coque baixo, trança e maria-chiquinha.
 - Corrigidos: linha da cor antiga dividindo o cabelo tingido, têmpora sem cabelo de três quartos, bolsinha da cor da pele que parecia uma terceira mão, xale e frasco da Edith, dentes na borda do avental e entrada funda demais na gruta.
 - As quatro primeiras missões da história: A casa do pai, Boas-vindas, Terra boa e Goteira, com cenas próprias. Dá para salvar no meio e fazer fora de ordem.

@@ -61,6 +61,7 @@ namespace EnchantedVale.EditorTools
             foreach (var (x, y) in new[] { (120f, 180f), (232f, 204f), (368f, 190f), (308f, 100f) })
                 NightLight(innRoot, PointIn(inn, x, y), warm, 0.6f, 5f);
             Glow(libraryRoot, "Desk Light", PointIn(library, 262, 130), warm, 0.45f, 6f).gameObject.AddComponent<FireFlicker>();
+            foreach (var (x, y) in new[] { (150f, 200f), (370f, 190f) }) NightLight(libraryRoot, PointIn(library, x, y), warm, 0.5f, 6f);
 
             Examine(innRoot, "livro_hospedes", PointIn(inn, 246, 140), 30f, 46f, "Ler");
             Examine(innRoot, "escada_quartos", PointIn(inn, 56, 124), 50f, 60f);

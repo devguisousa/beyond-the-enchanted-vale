@@ -44,7 +44,7 @@ def sem_frasco(q, vestido):
 def vestida(q, cabelo, xale, vestido, iris=(108, 76, 60), d=None):
     """Troca as cores da Morgana: cabelo, xale e vestido. Os olhos azuis são só dela."""
     q = sem_frasco(q, vestido) if d == 2 else q
-    o = q.copy(); px = o.load(); topo = q.getbbox()[1]
+    o = q.copy(); px = o.load(); topo = q.getbbox()[1]; pe = q.getbbox()[3] - 4      # dali para baixo é bota
     tom4 = lambda v, lims, tons: next((k for lim, k in zip(lims, tons) if v > lim), tons[-1]) + (255,)
     for y in range(Q):
         for x in range(Q):
@@ -58,7 +58,7 @@ def vestida(q, cabelo, xale, vestido, iris=(108, 76, 60), d=None):
                 px[x, y] = (iris if v > 96 else tuple(int(k * .62) for k in iris)) + (255,)
             elif g > r and g > b and y < topo + 32:
                 px[x, y] = tom4(v, (78, 56, 36), xale)
-            elif ss < .28 and 26 < v < 92 and y > topo + 15:
+            elif ss < .28 and 26 < v < 92 and topo + 15 < y < pe:
                 px[x, y] = tom4(v, (66, 50, 38), vestido)
     return o
 
@@ -744,6 +744,12 @@ def edith(q, d, i, a):
                         r.putpixel((x, y), xale[2] + (255,))             # vão entre o lenço e o xale
                     elif d == 1 and 5 < k < 19 and x > fx + fr - 1.4 and p[3] and (p[:3] in GRISALHO or sum(p[:3]) < 110):
                         r.putpixel((x, y), (0, 0, 0, 0))                 # mecha que sobrava do lado do rosto
+        if d == 1:                                                     # contorno solto, sem nada do lado de dentro
+            for y in range(topo + 5, topo + 20):
+                for x in range(int(cx + 6), int(cx + 16)):
+                    p = r.getpixel((x, y))
+                    if p[3] and sum(p[:3]) < 110 and not any(r.getpixel((x - i, y))[3] and sum(r.getpixel((x - i, y))[:3]) >= 110 for i in (1,)):
+                        r.putpixel((x, y), (0, 0, 0, 0))
         contornar_cabeca(r, topo, 32 if d in (1, 2, 3) else fim)
     return preso(vestida(q, GRISALHO, xale, vest, d=d), q, d, topo, GRISALHO, xale, vest, atras)
 

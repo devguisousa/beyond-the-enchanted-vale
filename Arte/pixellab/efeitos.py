@@ -115,7 +115,9 @@ def efeitos():
     for n, tons in (("acerto_agua", grao.MARE), ("acerto_magia", grao.ARCANO)):
         o[n] = grao.assentar(o[n], tons)
     import ataques
-    o.update(feiticos.novos()); o.update(carga.todas()); o.update(marcas()); o.update(ataques.todos()); return o
+    o.update(feiticos.novos()); o.update(carga.todas()); o.update(marcas()); o.update(ataques.todos())
+    import rastros                                                      # as armas no mesmo traço da magia
+    o.update({n: [rastros.rasgar(q, n in rastros.RETO) for q in o[n]] for n in rastros.GIRO + rastros.RETO}); return o
 
 
 def exportar(pasta):

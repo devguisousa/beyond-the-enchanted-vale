@@ -394,6 +394,7 @@ namespace EnchantedVale.UI
             for (int i = 0; i < bag.Length; i++) bag[i].Show(inventory.Items[i], i == picked);
             var shown = IsBagOpen && picked >= 0 ? inventory.Items[picked] : inventory.Selected;
             itemName.text = shown.Name;
+            itemName.style.display = string.IsNullOrEmpty(shown.Name) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
         sealed class SlotView : VisualElement

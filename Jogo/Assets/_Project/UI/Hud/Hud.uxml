@@ -29,7 +29,7 @@
             </ui:VisualElement>
             <ui:Label name="special-hint" class="hint-key" text="R" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:Label name="notice" picking-mode="Ignore" />
+        <ui:Label name="notice" class="wood-tag" picking-mode="Ignore" />
         <ui:VisualElement name="level-banner" picking-mode="Ignore">
             <ui:Label name="level-title" picking-mode="Ignore" />
             <ui:Label name="level-gains" picking-mode="Ignore" />
@@ -107,7 +107,7 @@
                     <ui:Label text="Comer" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Label name="item-name" picking-mode="Ignore" />
+            <ui:Label name="item-name" class="wood-tag" picking-mode="Ignore" />
             <ui:VisualElement name="hotbar" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="world-map">
