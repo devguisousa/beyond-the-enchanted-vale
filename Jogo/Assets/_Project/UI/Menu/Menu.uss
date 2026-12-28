@@ -77,12 +77,12 @@ Label { margin: 0; padding: 0; }
 #overwrite-warning, #pause-warning { font-size: 14px; white-space: normal; margin: 0 0 6px 0; color: rgb(196, 176, 150); -unity-text-align: middle-center; }
 
 /* ---------------------------------------------------------------- configurações */
-#options { width: 452px; height: 292px; transition-property: opacity, translate; transition-duration: 0.14s; }
+#options { width: 452px; height: 300px; transition-property: opacity, translate; transition-duration: 0.14s; }
 #options.arriving { opacity: 0; translate: 0 8px; }
 #menu #options { margin-right: 68px; }
-#option-body { flex-direction: row; flex-grow: 1; }
+#option-body { flex-direction: row; flex-grow: 1; min-height: 172px; }
 #option-tabs { width: 92px; margin-right: 12px; }
-.option-tab { margin: 0 0 3px 0; color: rgb(226, 200, 164); }
+.option-tab { margin: 0 0 3px 0; }
 .option-tab.active { color: rgb(255, 232, 168); background-image: url("../../Art/UI/Frames/botao_apertado.png"); translate: 5px 0; }
 #option-page { flex-grow: 1; flex-shrink: 1; }
 
@@ -100,15 +100,15 @@ Label { margin: 0; padding: 0; }
     background-color: rgba(0, 0, 0, 0);
     color: rgb(244, 234, 210);
 }
-.option-row.tight { height: 21px; margin-bottom: 0; }
+.option-row.tight { height: 18px; margin-bottom: 0; padding-bottom: 0; font-size: 15px; }
 .option-row:hover, .option-row:focus { background-color: rgba(166, 120, 78, 0.3); border-color: rgb(232, 192, 105); }
 .option-row.listening { background-color: rgba(150, 72, 46, 0.55); }
 .option-value { color: rgb(255, 224, 150); -unity-text-align: middle-right; }
 .option-value.off { color: rgb(168, 146, 132); }
 .option-slide > Label { width: 88px; }
 .option-slide > .option-value { width: 40px; }
-.option-reset { height: 22px; margin-top: 5px; }
-#option-note { height: 32px; margin: 2px 0 4px 104px; font-size: 14px; white-space: normal; color: rgb(196, 176, 150); -unity-text-align: middle-left; }
+.option-reset { height: 22px; margin-top: 4px; flex-shrink: 0; }
+#option-note { height: 32px; flex-shrink: 0; margin: 2px 0 4px 104px; font-size: 14px; white-space: normal; color: rgb(196, 176, 150); -unity-text-align: middle-left; }
 #option-back { align-self: center; width: 120px; }
 
 .option-slide SliderInt { flex-grow: 1; margin: 0 8px; }

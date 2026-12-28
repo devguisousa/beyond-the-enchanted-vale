@@ -94,8 +94,8 @@ namespace EnchantedVale.Menu
         {
             home.style.display = panel == home ? DisplayStyle.Flex : DisplayStyle.None;
             naming.style.display = panel == naming ? DisplayStyle.Flex : DisplayStyle.None;
-            // a escolha do protagonista precisa da altura toda
-            title.style.display = panel == naming ? DisplayStyle.None : DisplayStyle.Flex;
+            // as outras telas precisam da altura toda
+            title.style.display = panel == home ? DisplayStyle.Flex : DisplayStyle.None;
             if (panel == home) (saved != null ? resume : home.Q<Button>("new-game")).Focus();
         }
     }

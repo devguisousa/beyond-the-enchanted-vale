@@ -23,8 +23,8 @@ def tela(w, h):
 
 def painel():
     """Quatro ripas pregadas. 48x48, cantos de 16."""
-    im = tela(48, 48); b.ret(im, 4, 4, 40, 40, AZUL); perfil = [LINHA, MAD[0], MAD[1], MAD[1], MAD[2], MAD[2], MAD[3], LINHA]
-    b.ret(im, 9, 9, 30, 2, FUNDO); b.ret(im, 9, 9, 2, 30, FUNDO)
+    im = tela(48, 48); b.ret(im, 4, 4, 40, 40, c("#2b1c22")); perfil = [LINHA, MAD[0], MAD[1], MAD[1], MAD[2], MAD[2], MAD[3], LINHA]
+    b.ret(im, 9, 9, 30, 2, c("#1a1016")); b.ret(im, 9, 9, 2, 30, c("#1a1016"))
     for y0 in (2, 38):                                              # ripas deitadas
         for j, k in enumerate(perfil):
             b.ret(im, 0, y0 + j, 48, 1, k)
