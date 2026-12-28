@@ -1,6 +1,12 @@
 # Mudanças
 
 ## 2026-12-28
+- Cinco penteados novos para o protagonista: franja reta, topete, coque baixo, trança e maria-chiquinha.
+- Corrigidos: linha da cor antiga dividindo o cabelo tingido, têmpora sem cabelo de três quartos, bolsinha da cor da pele que parecia uma terceira mão, xale e frasco da Edith, dentes na borda do avental e entrada funda demais na gruta.
+- As quatro primeiras missões da história: A casa do pai, Boas-vindas, Terra boa e Goteira, com cenas próprias. Dá para salvar no meio e fazer fora de ordem.
+- Diário na mochila, com as palavras do protagonista, e um objetivo que aparece na tela quando algo muda.
+- Galhos e pedras soltas para apanhar com a mão, pão da Cecília, barril e baú do pai.
+- A história começa só com sementes na mochila.
 - Cortes de cabelo refeitos em todos os moradores e no protagonista: cabeça redonda, laterais que acompanham o pescoço, sombra que segue as mechas e pontas desiguais. Ondulado, espetado e coque redesenhados.
 - Corrigidas as mãos duplicadas nos gestos, a bolsa que parecia uma mão, as mãos pintadas com a cor da roupa e as sobras de cabelo e cachecol misturadas ao casaco.
 - Tela inicial nova: a casa à noite, com luz que treme, fumaça, neblina, vaga-lumes, mariposas no lampião e olhos na mata, que se fecham quando o mouse chega perto.

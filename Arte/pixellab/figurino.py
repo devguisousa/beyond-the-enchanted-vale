@@ -404,6 +404,12 @@ def por_cabelo(o, q, d, topo, meio, tras, frente):
     from PIL import Image
     ax, guarda = int(meio), olhos_de(q, d); r = Image.new("RGBA", o.size, (0, 0, 0, 0)); dentro = lambda p: 0 <= p[0] < Q and 0 <= p[1] < Q
     fundo = {(x + ax, y + topo): n for (x, y), n in tras.items() if dentro((x + ax, y + topo)) and not (d == 2 and x > -1 and y > 8)}; px = {(x + ax, y + topo): n for (x, y), n in frente.items() if (x + ax, y + topo) not in guarda and not (d in LIVRE and 10 <= y < (19 if d == 2 else 15) and LIVRE[d][0] + (y == 10) <= x <= LIVRE[d][1] - (y == 10)) and dentro((x + ax, y + topo))}
+    if d == 1:                                                         # de três quartos, o cabelo contorna a têmpora do lado de lá
+        for y in range(2, 11):
+            for x in range(5 if y < 8 else 6, 9):
+                p = (x + ax, y + topo)
+                if dentro(p) and p not in px and p not in guarda and (p in fundo or o.getpixel(p)[3]) and (x < 7 or p in fundo):
+                    px[p] = fundo.get(p, 3)
     for p, n in fundo.items():
         r.putpixel(p, h.FIO[n] + (255,))
     r.alpha_composite(o); usadas = sorted({c[:3] for _, c in o.getcolors(Q * Q) if c[3] and sum(c[:3]) > 90 and c[:3] not in h.FIO}); escuras = {}
@@ -441,6 +447,14 @@ def fio(px, x, y, comp, larg, puxa=0.0, curva=0.0, onda=0.0, fase=0.0, tom=2, ba
     return px
 
 
+def e_fio(c):
+    """É cor de cabelo? No protagonista, o último bit de cada canal guarda a parte do corpo e não conta."""
+    return tuple(v & ~1 for v in c[:3]) in FIOS
+
+
+FIOS = {tuple(v & ~1 for v in k) for k in h.FIO}
+
+
 def soltar(o, px, atras=False, emenda=0):
     """Cola mechas em posição absoluta, com contorno contra o fundo e sombra sobre o que estiver embaixo.
     emenda: linhas do começo que nascem do cabelo, sem divisão escura."""
@@ -450,7 +464,7 @@ def soltar(o, px, atras=False, emenda=0):
     for x, y in px:
         for p in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
             if p not in px and 0 <= p[0] < Q and 0 <= p[1] < Q:
-                c = r.getpixel(p); fio_ = c[:3] in h.FIO
+                c = r.getpixel(p); fio_ = c[3] and e_fio(c)
                 if fio_ and y < raiz:
                     continue
                 r.putpixel(p, LINHA if not c[3] else h.FIO[4] + (255,) if fio_ else c if sum(c[:3]) < 120 else tuple(int(v * .66) for v in c[:3]) + (255,))
@@ -467,7 +481,7 @@ ESPETOS = [mecha(fi, k, w, abre=a, sobe=sb, vira=vi, ponta=.8, cima=c) for fi, k
 def espetado(o, topo, x0, x1, d):
     """Pontas para cima, que nascem do próprio cabelo: refaz o alto da cabeça e deixa a franja e a nuca como estão."""
     ax = int((x0 + x1 + 1) / 2); px = {(x + ax, y + topo): n for p in tecer(d, ESPETOS, nuca=0, alto=-.6) for (x, y), n in p.items() if y < 6 + (x * 3 % 4 == 0)}
-    dentro = {p: n for p, n in px.items() if p[1] < topo + 3 or 0 <= p[0] < Q and o.getpixel(p)[:3] in h.FIO}; return soltar(o, dentro, emenda=99)
+    dentro = {p: n for p, n in px.items() if p[1] < topo + 3 or 0 <= p[0] < Q and e_fio(o.getpixel(p))}; return soltar(o, dentro, emenda=99)
 
 
 def rabo(o, q, d, s, v, topo, x0, x1, alt, larg=6, alto=8, fita=None):
@@ -480,7 +494,7 @@ def rabo(o, q, d, s, v, topo, x0, x1, alt, larg=6, alto=8, fita=None):
         for i in range(-w + 1, w):
             for j, k in ((0, 1), (1, .7)):
                 p = (int(x) + i, int(y) + j)
-                if d > 1 or not o.getpixel(p)[3] or o.getpixel(p)[:3] in h.FIO:
+                if d > 1 or not o.getpixel(p)[3] or e_fio(o.getpixel(p)):
                     o.putpixel(p, tuple(int(c * k) for c in fita) + (255,))
     return o
 

@@ -77,7 +77,7 @@ def cabelo(o, des, x, y, balanco=0.0, inclina=0.0, espelho=False):
             if p in px or not (0 <= p[0] < Q and 0 <= p[1] < Q) or b == y and j == 0:
                 continue
             q = o.getpixel(p)
-            o.putpixel(p, LINHA if not q[3] else q if sum(q[:3]) < 120 else tuple(int(v * .62) for v in q[:3]) + (255,))
+            o.putpixel(p, LINHA if not q[3] else h.FIO[4] + (255,) if tuple(v & ~1 for v in q[:3]) in {tuple(v & ~1 for v in k) for k in h.FIO} else q if sum(q[:3]) < 120 else tuple(int(v * .62) for v in q[:3]) + (255,))
     for p, cor in px.items():
         if 0 <= p[0] < Q and 0 <= p[1] < Q:
             o.putpixel(p, cor + (255,))

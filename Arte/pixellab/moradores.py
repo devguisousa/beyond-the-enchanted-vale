@@ -23,8 +23,27 @@ JOVEM = (37, 41, 45, 50, 54, 58, 61)                                # fileiras r
 CRIANCA = lina.FILEIRAS                                              # crianças: 40 px, como a Lina
 
 
-def vestida(q, cabelo, xale, vestido, iris=(108, 76, 60)):
+def sem_frasco(q, vestido):
+    """De lado, o frasco roxo da Morgana saía da barriga. É dela, e não dos moradores."""
+    o = q.copy(); topo = q.getbbox()[1]; beira = lambda k: max((x for x in range(Q) if q.getpixel((x, topo + k))[3]), default=0)
+    if any(b > r + 24 and max(r, g, b) > 90 and x >= beira(22) - 1 for x in range(Q) for r, g, b, a in (q.getpixel((x, topo + 28)), q.getpixel((x, topo + 29))) if a):
+        frente = q.getbbox()[0] + (q.getbbox()[2] - q.getbbox()[0]) * .55 // 1      # só na frente do corpo: atrás, o roxo é cabelo
+        lim = max(beira(22), beira(35))
+        for y in range(topo + 23, topo + 34):
+            for x in range(Q):
+                r, g, b, a = q.getpixel((x, y))
+                if a and x > lim:
+                    o.putpixel((x, y), (0, 0, 0, 0))
+                elif a and x > frente and b > r + 24 and max(r, g, b) > 90:
+                    o.putpixel((x, y), (52, 50, 60, 255))                # o tom do vestido no desenho-base
+            if o.getpixel((lim, y))[3]:
+                o.putpixel((lim, y), LINHA)
+    return o
+
+
+def vestida(q, cabelo, xale, vestido, iris=(108, 76, 60), d=None):
     """Troca as cores da Morgana: cabelo, xale e vestido. Os olhos azuis são só dela."""
+    q = sem_frasco(q, vestido) if d == 2 else q
     o = q.copy(); px = o.load(); topo = q.getbbox()[1]
     tom4 = lambda v, lims, tons: next((k for lim, k in zip(lims, tons) if v > lim), tons[-1]) + (255,)
     for y in range(Q):
@@ -47,7 +66,7 @@ def vestida(q, cabelo, xale, vestido, iris=(108, 76, 60)):
 def dalva(q, d, i, a):
     """Cabelo branco, xale cor de areia e vestido azul-petróleo, com os olhos escuros."""
     tons = [(244, 238, 226), (214, 206, 200), (172, 162, 166), (122, 112, 124), (78, 70, 86)]
-    return mechas_nas_costas(vestida(q, tons, [(214, 180, 136), (180, 142, 104), (132, 98, 78), (84, 60, 56)], [(78, 122, 126), (56, 94, 104), (40, 70, 84), (28, 48, 62)], (104, 138, 118)), q, d, tons, ONDAS_DALVA)
+    return mechas_nas_costas(vestida(q, tons, [(214, 180, 136), (180, 142, 104), (132, 98, 78), (84, 60, 56)], [(78, 122, 126), (56, 94, 104), (40, 70, 84), (28, 48, 62)], (104, 138, 118), d), q, d, tons, ONDAS_DALVA)
 
 
 def mechas_nas_costas(o, q, d, tons, mechas, ate=99):
@@ -197,6 +216,8 @@ def pessoa(cabelo, roupa, penteado=None, depois=None, barba=None, jovem=False, f
         o = o if isinstance(penteado, str) else h.pentear(o, q, d)
         if roupa.get("sobre"):
             roupa["sobre"](o, seg, topo, meio, d)
+            if d == 1:
+                aparar(o, topo)
         if isinstance(penteado, str):
             o = arrumar(penteado, o, q, seg, d, s, v, topo, x0, x1, roupa.get("pele", PELE))
         elif penteado:
@@ -209,6 +230,17 @@ def pessoa(cabelo, roupa, penteado=None, depois=None, barba=None, jovem=False, f
         afinar(o, topo)
         return lina.encurtar(o, round(meio), jovem) if jovem else o
     return montar
+
+
+def aparar(o, topo):
+    """O avental cobre o braço de lá, mas herdava os dentes do contorno dele."""
+    beira = {y: max((x for x in range(Q) if o.getpixel((x, y))[3]), default=0) for y in range(topo + 16, topo + 42)}
+    for y in range(topo + 20, topo + 38):
+        lim = sorted(beira[y + j] for j in range(-4, 5))[4]; borda = [o.getpixel((x, y))[:3] for x in range(lim, beira[y] + 1)]
+        if 0 < beira[y] - lim < 4 and not any(r > 150 and r > g * 1.2 and g > b for r, g, b in borda):
+            for x in range(lim + 1, beira[y] + 1):
+                o.putpixel((x, y), (0, 0, 0, 0))
+            o.putpixel((lim, y), LINHA)
 
 
 def sem_ponta(o, seg, topo):
@@ -385,7 +417,7 @@ def lenco_ysla(o, d, s, v, topo, ax):
 # mechas: a forma do cabelo. O resto são ajustes do crânio: vol (largura), alto (altura), polo (de onde saem os fios).
 PENTES = {
     # ferreiro: curto, jogado para trás, com entradas
-    "garrick": dict(mechas=A_(95, 265, 7, 13.6, 5, var=1.7, ponta=.6) + f.camada(4, 8.8, 14, 4, 5.8) + [M_(-84, 13.5, 4.6), M_(84, 13.5, 4.6)] + [M_(-58, 9, 5, vira=-10), M_(-30, 7.4, 4.8, sobe=1.4, vira=-20, cima=.5), M_(-4, 8, 5, sobe=2.4, vira=14, cima=1), M_(26, 7.2, 5, sobe=1.6, vira=18, cima=.6), M_(58, 9.2, 5, vira=10)], alto=.4, nuca=11, brilho=(3, 6)),
+    "garrick": dict(mechas=A_(95, 265, 7, 13.6, 5, var=1.7, ponta=.6) + f.camada(4, 8.8, 14, 4, 5.8) + [M_(-84, 13.5, 4.6), M_(84, 13.5, 4.6)] + [M_(-60, 11, 5, vira=-6), M_(-32, 9, 5, sobe=.6, vira=-10, cima=.5), M_(-4, 9.2, 5.2, sobe=1.2, vira=14, cima=1), M_(26, 9, 5, sobe=.6, vira=14, cima=.6), M_(58, 11, 5, vira=8)], alto=.4, nuca=11, brilho=(3, 6)),
     # taverneira: coque alto, franja aberta e dois fios compridos junto do rosto
     "cecilia": dict(mechas=A_(95, 265, 8, 15, 3, var=.8) + [M_(-86, 13, 5), M_(86, 13, 5), M_(-70, 18, 2.8, 1, cima=.8, ponta=.7), M_(72, 17, 2.8, 1, cima=.8, ponta=.7), M_(-14, 10.6, 5.4, vira=-46, cima=1.2), M_(10, 10.2, 5.2, vira=44, cima=1), M_(-44, 10.6, 4.6, vira=-24), M_(46, 10.8, 4.6, vira=24)], polo=(0, 1), extra=coque_alto),
     # carpinteiro: loiro na altura da orelha, franja jogada, toco de rabo
@@ -427,7 +459,7 @@ PENTES = {
     # cozinheira: coque desfeito na nuca, franja leve e fios soltos
     "rosa": dict(mechas=A_(95, 265, 8, 14.8, 11, var=.8) + [M_(-84, 14, 5, .6), M_(84, 14, 5, .6), M_(-72, 17, 2.6, 1.6, cima=.8, ponta=.7, onda=.6), M_(-36, 11.8, 5.2, vira=-26, cima=.7), M_(-10, 11, 5.4, vira=-30, cima=1), M_(18, 11.2, 5.4, vira=34, cima=1.2), M_(48, 12.4, 4.8, vira=24, cima=.7)], polo=(.8, .8), vol=.4, alto=.3, extra=coque_baixo),
     # pescador: molhado para trás, comprido na nuca, bico na testa
-    "otavio": dict(mechas=A_(95, 265, 7, 17, 13, var=2.4, abre=.8, ponta=.7, larg=4.8) + f.camada(5, 11.4, 14, 4, 5.4) + [M_(-84, 15.2, 4.4, .8, ponta=.65), M_(84, 14.6, 4.4, .8, ponta=.65), M_(-54, 8.6, 4.8, vira=-10), M_(-26, 7, 5, sobe=1), M_(0, 8.6, 4.6, cima=.6), M_(26, 7.2, 5, sobe=1), M_(56, 9, 4.8, vira=10)], alto=.1, junta=.2, brilho=(3, 6.4)),
+    "otavio": dict(mechas=A_(95, 265, 7, 17, 13, var=2.4, abre=.8, ponta=.7, larg=4.8) + f.camada(5, 11.4, 14, 4, 5.4) + [M_(-84, 15.2, 4.4, .8, ponta=.65), M_(84, 14.6, 4.4, .8, ponta=.65), M_(-56, 10.6, 5, vira=-6), M_(-28, 8.8, 5, sobe=.5), M_(0, 9.4, 4.8, cima=.6), M_(28, 8.8, 5, sobe=.5), M_(56, 10.8, 5, vira=6)], alto=.1, junta=.2, brilho=(3, 6.4)),
     # costureira: ondas largas até o ombro, risca de lado
     "teresa": dict(mechas=A_(95, 265, 7, 20.6, 7, var=1.8, abre=.7, onda=.9, larg=5.6, ponta=.55) + f.camada(9, 12.6, 14, 3, 5.6, onda=.7) + [M_(-88, 19.6, 5, 1.3, onda=1, fase=.6, cima=.5, ponta=.55), M_(88, 18.4, 4.8, 1.2, onda=1, fase=3, cima=.5, ponta=.55), M_(-66, 15.4, 3.8, .6, onda=.7, fase=1.6, cima=.9, ponta=.55), M_(66, 14.8, 3.8, .6, onda=.7, fase=4, cima=.9, ponta=.55), M_(26, 12, 5.4, vira=36, cima=1), M_(2, 11.8, 5.6, vira=-48, cima=1.3), M_(-32, 12.4, 5.2, vira=-34, cima=1)], polo=(2.6, .6), vol=.1),
     # moleira: crespo solto, preso por um lenço amarrado na frente
@@ -657,7 +689,7 @@ def maelis(q, d, i, a):
                     r.putpixel((x, y), (228, 164, 160, 255))
                 if d < 2 and p[:3] in vest and abs(x - meio + .5 - d) < 5 and y > topo + 29:
                     r.putpixel((x, y), LINHO[1 if x < meio + 2 else 2] + (255,))
-    return preso(vestida(q, tons, xale, vest), q, d, q.getbbox()[1], tons, xale, vest, atras)
+    return preso(vestida(q, tons, xale, vest, d=d), q, d, q.getbbox()[1], tons, xale, vest, atras)
 
 
 def edith(q, d, i, a):
@@ -701,8 +733,19 @@ def edith(q, d, i, a):
                 for g, k in enumerate(l):
                     if k != ".":
                         r.putpixel((qx - 3 + g, topo + 15 + i_), P[int(k)] + (255,))
-        contornar_cabeca(r, topo, fim)
-    return preso(vestida(q, GRISALHO, xale, vest), q, d, topo, GRISALHO, xale, vest, atras)
+        if d in (1, 2, 3):                                             # o xale acompanha as costas, em vez de sair quadrado como uma mochila
+            for y in range(topo + 4, topo + 30):
+                k = y - topo; lim = cx - 6.4 - min(2.2, max(0, k - 15) * .32)
+                for x in range(0, int(cx + 16)):
+                    p = r.getpixel((x, y))
+                    if x < lim and k > 14 and p[3] and k < 26:
+                        r.putpixel((x, y), (0, 0, 0, 0))
+                    elif not p[3] and lim <= x < cx + 4 and 11 < k < 21 and any(r.getpixel((x, y - j))[3] for j in (1, 2, 3)) and any(r.getpixel((x, y + j))[3] for j in (1, 2, 3)):
+                        r.putpixel((x, y), xale[2] + (255,))             # vão entre o lenço e o xale
+                    elif d == 1 and 5 < k < 19 and x > fx + fr - 1.4 and p[3] and (p[:3] in GRISALHO or sum(p[:3]) < 110):
+                        r.putpixel((x, y), (0, 0, 0, 0))                 # mecha que sobrava do lado do rosto
+        contornar_cabeca(r, topo, 32 if d in (1, 2, 3) else fim)
+    return preso(vestida(q, GRISALHO, xale, vest, d=d), q, d, topo, GRISALHO, xale, vest, atras)
 
 
 def eleanor(q, d, i, a):

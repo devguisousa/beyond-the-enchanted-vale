@@ -54,7 +54,7 @@ namespace EnchantedVale.EditorTools
 
             var mouth = layout.objects.First(o => o.name == "gruta");
             var (first, deep) = (caves[0], caves[1]);
-            ConnectCave(null, "Cave Entrance", ToWorld(mouth.x, mouth.baseY - 4), new Vector2(34f, 14f), 60f, "Entrar na gruta", ToWorld(mouth.x, mouth.baseY + 14), first, "Sair da gruta", fader);
+            ConnectCave(null, "Cave Entrance", ToWorld(mouth.x, mouth.baseY - 4), new Vector2(34f, 14f), 68f, "Entrar na gruta", ToWorld(mouth.x, mouth.baseY + 14), first, "Sair da gruta", fader);
             // por enquanto, a ruína serve só para testar as criaturas grandes
             var stairs = first.objects.First(o => o.name == "escada");
             var top = PointIn(first, stairs.x, stairs.baseY);
@@ -153,7 +153,7 @@ namespace EnchantedVale.EditorTools
             foreach (var place in places)
             {
                 var piece = NewSprite("chao_" + art, ArtImporter.ImportSingle($"{FarmingArt}/chao_{art}.png", 0.5f, 2f), 0);
-                piece.transform.position = place;
+                piece.transform.position = Snap(place);
                 var reach = piece.gameObject.AddComponent<BoxCollider2D>();
                 reach.isTrigger = true;
                 reach.size = new Vector2(0.8f, 0.5f);

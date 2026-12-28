@@ -207,7 +207,7 @@ def main():
     os.makedirs(SAIDA, exist_ok=True)
     import estavel
     estavel.folha(personagem("heroi", ("andar", "correr"))).save(f"{SAIDA}/heroi.png")
-    personagem("morgana", ("andar",), ajuste=realcar_roxo).save(f"{SAIDA}/morgana.png")
+    bolsa_de_couro(personagem("morgana", ("andar",), ajuste=realcar_roxo)).save(f"{SAIDA}/morgana.png")
     ch = chao()
     ob = {n: objeto(n) for n in ("casa", "arvore1", "arvore2", "muro", "cerca", "barril", "toco", "lampiao")}
     ordem = []
@@ -235,6 +235,25 @@ def main():
             cena.paste(ob[o["n"]], (o["x"], o["y"]), ob[o["n"]])
     cena.convert("RGB").save(f"{SAIDA}/cena_dia.png")
     print({n: i.size for n, i in ob.items()}, [(o["n"], o["x"], o["y"], o["b"]) for o in ordem])
+
+
+def bolsa_de_couro(im):
+    """De lado, andando, a bolsinha do cinto tinha a cor da pele e parecia uma terceira mão."""
+    o = im.copy()
+    for c in range(8):
+        q = im.crop((c * 80, 7 * 80, c * 80 + 80, 8 * 80)); topo = q.getbbox()[1]
+        falta = {(x, y) for y in range(topo + 26, topo + 38) for x in range(80) for r, g, b, a in (q.getpixel((x, y)),) if a and r > 140 and r > g * 1.15 and b > 70 and r - b > 30}
+        while falta:
+            fila, grupo = [falta.pop()], []
+            while fila:
+                x, y = fila.pop(); grupo.append((x, y))
+                for v in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if v in falta:
+                        falta.discard(v); fila.append(v)
+            if min(x for x, _ in grupo) in (36, 37) and sum(q.getpixel(k)[1] for k in grupo) / len(grupo) < 184:
+                for x, y in grupo:
+                    o.putpixel((x + c * 80, y + 7 * 80), (150, 104, 66, 255) if q.getpixel((x, y))[1] > 160 else (116, 76, 54, 255))
+    return o
 
 
 if __name__ == "__main__":

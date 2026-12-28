@@ -1160,9 +1160,10 @@ namespace EnchantedVale.Tests
 
             var ground = ResourceNode.All.Where(n => n.HintFor(player) == "Pegar").ToArray();
             Assert.GreaterOrEqual(ground.Length, 15);
+            var stuck = ground.Where(p => Physics2D.OverlapCircleAll(p.Position, 0.2f).Any(c => !c.isTrigger && c.GetComponentInParent<Rigidbody2D>() == null)).Select(p => p.Id).ToArray();
+            Assert.IsEmpty(stuck, "dentro de alguma coisa: " + string.Join(", ", stuck));
             foreach (var piece in ground)
             {
-                Assert.IsFalse(Physics2D.OverlapCircleAll(piece.Position, 0.2f).Any(c => !c.isTrigger && c.GetComponentInParent<Rigidbody2D>() == null), $"{piece.Id} está dentro de alguma coisa");
                 if (shots && piece == ground[0])
                 {
                     player.Teleport(piece.Position + Vector2.down * 0.6f, Vector2.up);

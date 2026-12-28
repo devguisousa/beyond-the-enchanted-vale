@@ -44,6 +44,8 @@ def marcar(q, d, guia=None):
             r, g, b = p[:3]; k = seg.get((x, y)); parte = DE.get(k, "nada"); alto = y - topo
             if p[:3] in fios and (k == "cabelo" or guia is None or guia.getpixel((x, y)) != p):       # os fios vão por cima de tudo. O que já estava no desenho com essa cor é roupa
                 parte = "cabelo"
+            elif k in ("rosto", "linha") and alto < 15 and 48 < r < 150 and r > g * 1.35 and r > b + 8 and any(seg.get((x + i, y + j)) == "cabelo" for i in (-1, 0, 1) for j in (-1, 0, 1)):
+                parte = "cabelo"                                         # sombra da franja: escura demais para o separador, mas é fio
             elif k == "ponta" and (d == 2 and x > meio and alto > 19 or d == 1 and x < meio + 3 and alto > 20 or d == 0 and x < meio + 1 and alto > 20):
                 parte = "bota"                                           # a bolsa e a alça têm a cor do cachecol
             elif parte == "cachecol" and alto < 15 and seg.get((x, y + 1)) in ("pele", "rosto"):
@@ -226,7 +228,37 @@ def ondulado(o, d, topo, x0, x1):
     return f.soltar(f.soltar(o, atras, True), fora, emenda=8)
 
 
-PENTEADOS = [("Natural", None), ("Ondulado", lambda o, q, d, s: ondulado(o, d, *s[1:])), ("Espetado", lambda o, q, d, s: f.espetado(o, *s[1:], d)), ("Coque", lambda o, q, d, s: coque(o, q, d, *s[1:])), ("Rabo de cavalo", lambda o, q, d, s: f.rabo(o, q, d, 0, 0, *s[1:], 17))]
+FRANJA = f.anel(-62, 62, 5, 10.6, 6, var=.5, larg=5, ponta=.35)
+TOPETE = [f.mecha(fi, k, w, abre=.3, sobe=sb, vira=vi, ponta=.7, cima=c) for fi, k, w, sb, vi, c in ((-34, 6.6, 5.2, 4, 22, 1), (-8, 6.4, 5.6, 5.4, 26, 1.4), (20, 6.6, 5.2, 4.6, 24, 1.2), (46, 7, 4.8, 2.6, 14, .8))]
+
+
+def franja_reta(o, q, d, topo, x0, x1):
+    """Franja cheia e reta, logo acima dos olhos."""
+    if d > 2:
+        return o
+    ax = int((x0 + x1 + 1) / 2); olhos = f.olhos_de(q, d); frente = f.tecer(d, FRANJA, nuca=0, vol=-.2)[1]
+    px = {(x + ax, y + topo): n for (x, y), n in frente.items() if 1 < y < 10 and (x + ax, y + topo) not in olhos and o.getpixel((x + ax, y + topo))[3]}
+    return f.soltar(o, px, emenda=8)
+
+
+def topete(o, q, d, topo, x0, x1):
+    """A frente do cabelo penteada para cima e para o lado."""
+    if d > 2:                                                          # de costas não aparece
+        return o
+    ax = int((x0 + x1 + 1) / 2); px = {(x + ax, y + topo): n for p in f.tecer(d, TOPETE, nuca=0, alto=-.4) for (x, y), n in p.items() if y < 4}
+    return f.soltar(o, {p: n for p, n in px.items() if p[1] < topo + 2 or f.e_fio(o.getpixel(p))}, emenda=99)
+
+
+def do_vilarejo(nome, *a):
+    """Peças de cabelo que os moradores já usam."""
+    def por(o, q, d, s):
+        import moradores as mo
+        peca = getattr(mo, nome); peca = peca(*a) if a else peca; return peca(o, d, 0, 0, s[1], int((s[2] + s[3] + 1) / 2))
+    return por
+
+
+PENTEADOS = [("Natural", None), ("Ondulado", lambda o, q, d, s: ondulado(o, d, *s[1:])), ("Espetado", lambda o, q, d, s: f.espetado(o, *s[1:], d)), ("Coque", lambda o, q, d, s: coque(o, q, d, *s[1:])), ("Rabo de cavalo", lambda o, q, d, s: f.rabo(o, q, d, 0, 0, *s[1:], 17)),
+             ("Franja reta", lambda o, q, d, s: franja_reta(o, q, d, *s[1:])), ("Topete", lambda o, q, d, s: topete(o, q, d, *s[1:])), ("Coque baixo", do_vilarejo("coque_baixo")), ("Trança", do_vilarejo("tranca_no_ombro", -1, 13)), ("Maria-chiquinha", do_vilarejo("maria_chiquinha"))]
 
 
 def carimbo(antes, depois, topo, meio):
