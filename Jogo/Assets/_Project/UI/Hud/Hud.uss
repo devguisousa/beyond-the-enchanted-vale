@@ -293,3 +293,9 @@ Label { margin: 0; padding: 0; }
 /* o jogo salvou sozinho: aparece no canto e some, sem pedir atenção */
 #saved-note { position: absolute; right: 8px; top: 56px; padding: 0 7px 1px 7px; font-size: 14px; color: rgb(222, 196, 158); opacity: 0; transition-property: opacity; transition-duration: 0.35s; }
 #saved-note.showing { opacity: 1; }
+
+/* subiu de nível: a faixa desce no alto da tela, depois do estouro do efeito */
+#level-banner { position: absolute; left: 202px; top: 6px; width: 236px; height: 62px; align-items: center; justify-content: center; background-image: url("../../Art/UI/Frames/faixa_nivel.png"); opacity: 0; translate: 0 -26px; transition-property: opacity, translate; transition-duration: 0.3s, 0.38s; transition-timing-function: ease-out, ease-out-back; }
+#level-banner.showing { opacity: 1; translate: 0 0; }
+#level-title { font-size: 26px; margin-top: -3px; color: rgb(150, 72, 46); }
+#level-gains { font-size: 13px; margin-top: -2px; color: rgb(104, 76, 62); }

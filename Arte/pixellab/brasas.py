@@ -17,6 +17,8 @@ ROCHA = [c(x) for x in ("#0e0707", "#20100e", "#3a1d17", "#5c3224")]
 
 class Tela:
     """Junta as chamas em um mapa de calor e só depois pinta: línguas que se tocam viram um corpo só, sem risco no meio."""
+    trama = .5                                                         # o ruído vale por dois pixels, para a chama não ficar serrilhada
+
     def __init__(s, w, h, sem=1):
         s.w, s.h, s.im, s.calor = w, h, Image.new("RGBA", (w, h), (0, 0, 0, 0)), {}; s.px = s.im.load(); s.n1, s.n2, s.n3 = (m.base.ruido(sem * 7 + k, e) for k, e in ((1, 9), (2, 4), (3, 2)))
 
@@ -66,7 +68,7 @@ class Tela:
                 s.px[x, y] = quente[0 if v < .13 else 1 if v < .32 else 2 if v < .54 else 3 if v < .72 else 4 if v < .88 else 5]
         s.calor = {}
 
-    def fogueira(s, x, y, ang, larg, alt, dentes, quente=CHAMA, tons=6, bloco=2, fundo=.34, morde=.10, desl=0, gasto=0.):
+    def fogueira(s, x, y, ang, larg, alt, dentes, quente=CHAMA, tons=6, bloco=1, fundo=.34, morde=.10, desl=0, gasto=0.):
         """Uma massa de fogo com dentes no topo. Cada tom é o mesmo contorno, encolhido para dentro do anterior.
 
         ang: para onde o fogo aponta. dentes: (posição de -1 a 1, meia largura, altura de 0 a 1, inclinação)."""
@@ -84,7 +86,7 @@ class Tela:
                 px, py = (bx + .5) * bloco - x, (by + .5) * bloco - y; h, u = (px * fx + py * fy) / alt, (px * lx + py * ly) / larg
                 if not (-fundo - .05 < h < 1.08 and -1.25 < u < 1.25):
                     continue
-                e = 1 + (s.n3(bx, by + desl) - .5) * morde * 2 + gasto; k = -1
+                e = 1 + (s.n3(bx * bloco * s.trama, by * bloco * s.trama + desl) - .5) * morde * 2 + gasto; k = -1
                 for i, (g, q) in enumerate(escalas):
                     if dentro(u * e / g, h * e / q if h > 0 else h * e / g):
                         k = i

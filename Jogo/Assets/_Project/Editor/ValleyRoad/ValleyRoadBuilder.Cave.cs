@@ -356,7 +356,8 @@ namespace EnchantedVale.EditorTools
             Clip("shot", "disparo", 26f, Color.black, 0f);
             Clip("gather", "preparo", 18f, fire, 4.5f);
             Clip("fall", "queda", 18f, fire, 9f);
-            Clip("levelUp", "nivel", 18f, new Color(1f, 0.86f, 0.46f), 7f);
+            Clip("levelUpBehind", "nivel_atras", 17f, new Color(1f, 0.86f, 0.46f), 5.5f);
+            Clip("levelUpFront", "nivel_frente", 17f, Color.black, 0f);
             data.FindProperty("criticalMark").objectReferenceValue = ArtImporter.ImportSingle(MonsterArt + "/sinal_critico.png");
             SetArray(data.FindProperty("digits"), Enumerable.Range(0, 10).Select(i => ArtImporter.ImportSingle($"{MonsterArt}/nivel_{i}.png")).ToArray<UnityEngine.Object>());
             Clip("arrow", "flecha", 1f, Color.black, 0f, HeroArt);
@@ -418,7 +419,7 @@ namespace EnchantedVale.EditorTools
                 var files = Directory.GetFiles(folder, art + "_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal);
                 var clip = data.FindProperty(field);
                 // altura do chão no desenho, para os efeitos que nascem dele
-                float? pivot = art == "circulo" || art.StartsWith("redemoinho") ? 68f : art.StartsWith("muralha") ? 22f : art == "meteoro" ? 68f : art == "gigante" ? 94f : art == "leviata" ? 54f : art.Contains("_chao") ? 44f : art == "nivel" ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
+                float? pivot = art == "circulo" || art.StartsWith("redemoinho") ? 68f : art.StartsWith("muralha") ? 22f : art == "meteoro" ? 68f : art == "gigante" ? 94f : art == "leviata" ? 54f : art.Contains("_chao") ? 44f : art.StartsWith("nivel") ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
                 SetArray(clip.FindPropertyRelative("frames"), files.Select(f => ArtImporter.ImportSingle(f, 0.5f, pivot)).ToArray<UnityEngine.Object>());
                 clip.FindPropertyRelative("fps").floatValue = fps;
                 clip.FindPropertyRelative("light").colorValue = light;

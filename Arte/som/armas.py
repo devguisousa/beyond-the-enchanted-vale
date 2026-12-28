@@ -91,13 +91,19 @@ def queda(k):
 
 
 def fala(k):
-    """Um pedacinho de vogal por vez: a altura de cada pessoa é dada no jogo."""
-    r = random.Random(1040 + k); a, b = ((AA, OO), (OO, UU), (UU, AA))[k]; d = .085; return firme(garganta(d, lambda t: 205 + 14 * k - 60 * t, vogal(a, b, d), arco(d, .8), r, .06, .25), 1.0)
+    """Uma sílaba murmurada, redonda e curta, como uma nota de kalimba cantada de boca fechada.
+
+    Vogal inteira, com cordas vocais, vira robô quando se repete dez vezes por segundo. Aqui há só o tom e um sopro."""
+    r = random.Random(1040 + k); f0 = 220 * 2 ** ((0, 1.5, -1.5, 3)[k] / 12); d = .15; fase = 0.0; o = []; ar_ = 0.0
+    for i in range(n_de(d)):
+        t = i / T; fase += TAU * f0 * (1 + .05 * math.exp(-t / .016) - .10 * t) / T; env = math.sin(math.pi / 2 * min(1, t / .011)) ** 2 * math.exp(-max(0, t - .02) / .036) * min(1, (d - t) / .03)
+        ar_ += .22 * (r.uniform(-1, 1) - ar_); o.append(env * (math.sin(fase) + .30 * math.exp(-t / .03) * math.sin(2 * fase + .4) + .10 * math.exp(-t / .014) * math.sin(3 * fase) + .05 * ar_))
+    return o
 
 
 SONS = {
     "Swing": (corte, 4, .42), "HeavySwing": (corte_pesado, 3, .6), "Hit": (acerto, 4, .62), "HeavyHit": (acerto_pesado, 3, .84), "Critical": (critico, 2, .78), "Block": (defesa, 3, .7), "PerfectBlock": (defesa_perfeita, 3, .66),
-    "Bow": (arco_, 2, .6), "Crossbow": (besta, 2, .72), "Knife": (faca, 3, .44), "Slam": (pancada_no_chao, 3, .92), "Dodge": (esquiva, 3, .36), "HeroHurt": (ferido, 3, .64), "HeroFall": (queda, 1, .74), "Talk": (fala, 3, .3),
+    "Bow": (arco_, 2, .6), "Crossbow": (besta, 2, .72), "Knife": (faca, 3, .44), "Slam": (pancada_no_chao, 3, .92), "Dodge": (esquiva, 3, .36), "HeroHurt": (ferido, 3, .64), "HeroFall": (queda, 1, .74), "Talk": (fala, 4, .26),
 }
 
 

@@ -35,12 +35,15 @@ namespace EnchantedVale.Dialogue
         [SerializeField] RelationLevel startingRelation;
         [Tooltip("Até onde a relação pode ir neste ponto da história.")]
         [SerializeField] RelationLevel relationLimit = RelationLevel.Close;
+        [Tooltip("Altura da voz. 1: o tom de base; crianças acima, homens mais velhos abaixo.")]
+        [SerializeField] float voice = 1f;
         [SerializeField] TimedLines[] timed = Array.Empty<TimedLines>();
 
         public string Id => id;
         public string SpeakerName => speakerName;
         public Sprite Portrait => portrait;
         public bool IsPerson => isPerson;
+        public float Voice => voice;
         public RelationLevel StartingRelation => startingRelation;
         public RelationLevel RelationLimit => relationLimit;
 

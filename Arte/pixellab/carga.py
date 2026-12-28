@@ -3,7 +3,7 @@
 arcano: sete runas acendem em volta dos pés, uma a uma, e um risco torto as liga. Fechou, está pronto.
 brasas: o chão racha a partir dos pés, e o fogo sobe pelas rachaduras.
 marés: uma poça se abre, as gotas chovem para cima e, no fim, a água se ergue em três braços.
-Tudo é desenhado na metade do tamanho e dobrado, no mesmo grão de 2x2 dos outros feitiços (grao.py).
+Tudo é desenhado na metade do tamanho e dobrado sem degraus, com o acabamento dos outros feitiços (grao.py).
 """
 import math
 import random
@@ -12,6 +12,7 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import brasas as br  # noqa: E402
+import grao  # noqa: E402
 import magia  # noqa: E402
 
 c, TAU = br.c, br.TAU
@@ -19,6 +20,8 @@ c, TAU = br.c, br.TAU
 
 class Tela(br.Tela):
     """A tela das brasas com o ruído mais miúdo, porque aqui o desenho dobra de tamanho no fim."""
+    trama = 1
+
     def __init__(s, w, h, sem=1):
         super().__init__(w, h, sem); s.n1, s.n2 = br.m.base.ruido(sem * 7 + 1, 5), br.m.base.ruido(sem * 7 + 2, 2)
 
@@ -34,8 +37,8 @@ L_, O_ = 72, 36                                                      # ponta do 
 RUNAS = [(.35, 1.0), (1.22, .92), (2.02, 1.06), (2.95, .95), (3.72, 1.08), (4.63, .90), (5.58, 1.04)]
 
 
-def dobrar(T):
-    return T.im.resize((T.w * 2, T.h * 2), 0)
+def dobrar(T, linha=None):
+    im = grao.dobrar(T.im); return grao.contornar(im, linha) if linha else im
 
 
 def contorno(T, k, so=None):
@@ -132,7 +135,7 @@ def arcano_chao(fase):
                 x, y = OX + math.cos(a) * 26 * d, OY + math.sin(a) * 13 * d; T.ponto(x, y, NOITE[0]); T.ponto(x + 1, y, NOITE[0]); lasca(T, x, y - sobe, tam, ARCO, fase != "junta" and int(v * 8 + z * 8) % 8 == 0)
         if fase != "junta" and i % 8 in (2, 3):                         # descarga entre duas runas que não são vizinhas
             a, b = lugar((i // 8) * 3 % 7), lugar(((i // 8) * 3 + 3) % 7); risco(T, *a, *b, ARCO[5 if i % 8 == 2 else 3], 90 + i // 8, 4.5)
-        L.append(dobrar(T))
+        L.append(dobrar(T, NOITE[0]))
     return L
 
 
@@ -147,7 +150,7 @@ def arcano_ponta(fase):
         pedra(T, O_, O_, R, (0 if fase == "junta" else 0) + (i // 2) * TAU / 7 * (1 if fase == "junta" else 7 / 8 * 1), ARCO, NOITE, 7 if fase == "junta" else 7, 4)
         if fase != "junta" and i % 8 < 3:
             T.raio(O_, O_, (40, 205)[i // 8] + i % 8 * 6, 15, 30 + i // 8, 5 if i % 8 < 2 else 3, 1, ARCO, False)
-        contorno(T, NOITE[0]); L.append(dobrar(T))
+        L.append(dobrar(T, NOITE[0]))
     return L
 
 
@@ -189,7 +192,7 @@ def brasa_chao(fase):
             q = (z + v * (1 if fase != "junta" else 2)) % 1
             if q < t:
                 a, b = OX + x * (1 - .25 * q) + 1.5 * math.sin(TAU * (q + z)), OY + y - alto * q; T.ponto(a, b, br.CHAMA[5 if q < .3 else 3 if q < .65 else 1]); T.ponto(a + 1, b, br.CHAMA[3 if q < .4 else 1]) if k == 0 else None
-        L.append(dobrar(T))
+        L.append(dobrar(T, br.CARVAO[0]))
     return L
 
 
@@ -204,7 +207,7 @@ def brasa_ponta(fase):
             T.fogueira(O_ + x * g, O_ + 3 * g, a, R * l, (3 + 9 * g) * h * (.93 + .1 * math.sin(TAU * v * 2 + s)), br.dentes(s + 80, 3, v if fase != "junta" else v * 2, 1, 2.0, .85), br.CHAMA, 6 if s == 3 else 5, 1, .34, .10, i * 3 % 48)
         if fase != "junta" and i % 8 < 3:
             T.raio(O_, O_, (148, 28)[i // 8] - i % 8 * 5, 13, 44 + i // 8, 5 if i % 8 < 2 else 3, 1, br.CHAMA, False)
-        contorno(T, br.CARVAO[1]); L.append(dobrar(T))
+        L.append(dobrar(T, br.CARVAO[1]))
     return L
 
 
@@ -272,7 +275,7 @@ def mare_chao(fase):
                     T.ponto(a, b + j, AGUA[4 if j == 0 else 3 if j == 1 else 2])
                 if q < .16:
                     T.ponto(a - 1, OY + 1 + y * 11 * t ** .7, AGUA[3]); T.ponto(a + 1, OY + 1 + y * 11 * t ** .7, AGUA[3])
-        L.append(dobrar(T))
+        L.append(dobrar(T, FUNDO[0]))
     return L
 
 
@@ -301,7 +304,7 @@ def mare_ponta(fase):
                 T.ponto(O_ + a * R, O_ + b * R, AGUA[5 if b < 0 else 3])
         if t > .5:
             fita(T, R, v, True)
-        contorno(T, FUNDO[0]); L.append(dobrar(T))
+        L.append(dobrar(T, FUNDO[0]))
     return L
 
 

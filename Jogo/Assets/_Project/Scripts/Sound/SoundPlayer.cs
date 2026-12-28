@@ -11,7 +11,7 @@ namespace EnchantedVale.Sound
     public sealed class SoundPlayer : MonoBehaviour
     {
         const int Voices = 16;
-        const float HearingRange = 13f, PanWidth = 14f, PitchVariation = 0.07f, SameSoundGap = 0.04f;
+        const float HearingRange = 13f, PanWidth = 14f, PitchVariation = 0.07f, TalkVariation = 0.018f, SameSoundGap = 0.04f;
 
         static SoundPlayer current;
 
@@ -122,7 +122,9 @@ namespace EnchantedVale.Sound
             voice.clip = clips[pick];
             voice.volume = volume * VolumeOf(id);
             voice.panStereo = pan;
-            voice.pitch = pitch + Random.Range(-PitchVariation, PitchVariation);
+            // a voz de cada pessoa é sempre a mesma: varia só um fio
+            float variation = id == Sfx.Talk ? TalkVariation : PitchVariation;
+            voice.pitch = pitch * (1f + Random.Range(-variation, variation));
             voice.Play();
         }
     }

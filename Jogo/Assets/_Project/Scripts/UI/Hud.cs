@@ -4,6 +4,7 @@ using EnchantedVale.Forge;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Progress;
 using EnchantedVale.Shop;
 using EnchantedVale.Sound;
 using EnchantedVale.World;
@@ -41,7 +42,11 @@ namespace EnchantedVale.UI
         DialogueBox talk;
         ShopWindow shop;
         ForgeWindow forge;
-        float noticeUntil, savedUntil;
+        const float BannerDelay = 0.8f, BannerSeconds = 3.6f;
+
+        float noticeUntil, savedUntil, bannerFrom = -99f;
+        VisualElement banner;
+        Label bannerTitle, bannerGains;
         Label saved;
         Label clock, hint, itemName, coins;
         PlayerInventory inventory;
@@ -83,6 +88,10 @@ namespace EnchantedVale.UI
             notice = root.Q<Label>("notice");
             notice.text = string.Empty;
             saved = root.Q<Label>("saved-note");
+            banner = root.Q("level-banner");
+            bannerTitle = root.Q<Label>("level-title");
+            bannerGains = root.Q<Label>("level-gains");
+            player.Growth.LeveledUp += AnnounceLevel;
             eatRow = root.Q("eat-row");
             eatRow.style.display = DisplayStyle.None;
             inventory.Received += ShowNotice;
@@ -155,6 +164,7 @@ namespace EnchantedVale.UI
             inventory.Wallet.Changed -= RefreshCoins;
             inventory.Received -= ShowNotice;
             inventory.Warned -= ShowWarning;
+            player.Growth.LeveledUp -= AnnounceLevel;
         }
 
         /// <summary>As barras aparecem com a espada na mão ou quando falta vida ou energia.</summary>
@@ -181,7 +191,16 @@ namespace EnchantedVale.UI
             eatRow.style.display = !held.IsEmpty && held.Item.Healing > 0 && state.Health < state.MaxHealth && player.CanAct ? DisplayStyle.Flex : DisplayStyle.None;
             if (notice.text.Length > 0 && Time.time > noticeUntil) notice.text = string.Empty;
             saved.EnableInClassList("showing", Time.time < savedUntil);
+            banner.EnableInClassList("showing", Time.time >= bannerFrom && Time.time < bannerFrom + BannerSeconds && !player.IsLocked);
             notice.style.display = notice.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>A faixa do nível espera o efeito estourar antes de descer.</summary>
+        void AnnounceLevel(int levels)
+        {
+            bannerFrom = Time.time + BannerDelay;
+            bannerTitle.text = $"Nível {player.Growth.Level}";
+            bannerGains.text = $"+{HeroGrowth.HealthPerLevel * levels:0} de vida    +{HeroGrowth.EnergyPerLevel * levels:0} de energia    {(levels == 1 ? "1 talento" : levels + " talentos")}";
         }
 
         void ShowNotice(ItemData item, int count, int coins)

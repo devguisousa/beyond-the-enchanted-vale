@@ -1,7 +1,7 @@
-"""Grão da magia: todo feitiço é desenhado em blocos de 2x2, com poucos tons chapados e borda dura.
+"""Acabamento da magia: o mesmo pixel, os mesmos tons chapados e o mesmo contorno escuro dos personagens.
 
-Os originais têm riscos de um pixel só. Reduzir por média os borraria, e por maioria os apagaria:
-aqui cada bloco escolhe um tom da escala, e o claro vence o escuro quando o risco é fino.
+Os originais têm degradê e pontinhos soltos. Aqui cada pixel cai em um tom da escala, o que ficou sozinho
+se junta à mancha em volta, e uma linha escura de um pixel separa o feitiço do chão.
 """
 import sys
 from PIL import Image
@@ -13,11 +13,8 @@ c = m.base.c
 ARCANO = [c(x) for x in ("#0f0620", "#26104d", "#47208a", "#7f2ee6", "#b257f7", "#e88cff", "#ffdcf6", "#ffffff")]
 MARE = [c(x) for x in ("#04101f", "#0a2a4a", "#0f4f80", "#1a86bd", "#3fbfe0", "#94e6f2", "#e6fdfb")]
 ORBE = ARCANO + [c("#5e1238"), c("#b32a55"), c("#ff6a78")]          # as foices vermelhas em volta da orbe
-BLOCO = 2
-
-
-def luz(k):
-    return k[0] * .3 + k[1] * .55 + k[2] * .15
+VOLTA = ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, -1), (1, -1), (-1, 1))
+MANCHA = 12                                                          # menor que isto é fagulha: não leva contorno
 
 
 def perto(k, tons, memo):
@@ -27,47 +24,63 @@ def perto(k, tons, memo):
     return memo[k]
 
 
-def engrossar(L, tons=None, corte=60, vidro=False, fino=3):
-    """Devolve os quadros no grão de 2x2.
+def assentar(L, tons=None, corte=60, vidro=False, linha=None):
+    """Devolve os quadros com o acabamento do jogo.
 
     tons: a escala em que tudo cai. None guarda as cores do original. vidro: mantém o que era transparente.
-    fino: quantos degraus o risco de um pixel só perde, para a linha clara não engordar com o bloco."""
+    linha: a cor do contorno. Sem ela, o tom mais escuro da escala; sem escala, nenhum contorno."""
     memo, o = {}, []
     for q in L:
-        w, h = q.size; q = q.convert("RGBA"); px = q.load(); n = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = n.load()
-        for y in range(0, h - 1, BLOCO):
-            for x in range(0, w - 1, BLOCO):
-                V = [k for k in (px[x, y], px[x + 1, y], px[x, y + 1], px[x + 1, y + 1]) if k[3] >= corte]
-                if not V or len(V) == 1 and luz(V[0]) < 110:
-                    continue
-                if tons:
-                    I = sorted(perto(k, tons, memo) for k in V); i = I[len(I) // 2]
-                    if I[-1] - i > 1:                                  # um claro só, no meio do escuro
-                        i = max(i, I[-1] - fino)
-                    elif len(V) < 3:
-                        i = max(0, i - 1)
-                    k = tons[i]
-                else:
-                    V.sort(key=luz); k = V[len(V) // 2]
-                a = 255 if not vidro else min(255, sum(z[3] for z in V) // len(V) // 40 * 40 + 15) if max(z[3] for z in V) < 250 else 255
-                for j in range(BLOCO):
-                    for i in range(BLOCO):
-                        d[x + i, y + j] = k[:3] + (a,)
-        o.append(limpar(n))
+        q = q.convert("RGBA"); px = q.load(); w, h = q.size; I = {}
+        for y in range(h):
+            for x in range(w):
+                k = px[x, y]
+                if k[3] >= corte:
+                    I[x, y] = tons[perto(k, tons, memo)][:3] if tons else k[:3]
+        for _ in range(2 if tons else 0):
+            J = dict(I)
+            for (x, y), v in I.items():
+                V = [z for z in (I.get((x + i, y + j)) for i, j in VOLTA) if z is not None]
+                if len(V) >= 5 and V.count(v) < 2:
+                    J[x, y] = max(set(V), key=V.count)
+            I = J
+        n = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = n.load()
+        for (x, y), v in I.items():
+            d[x, y] = v + (px[x, y][3] // 40 * 40 + 15 if vidro and px[x, y][3] < 250 else 255,)
+        cor = linha or (tons[0] if tons else None); o.append(contornar(n, cor) if cor else n)
     return o
 
 
-def limpar(im, minimo=1):
-    """Tira blocos escuros soltos, que viram sujeira na grama. Os claros são fagulhas e ficam."""
-    px = im.load(); w, h = im.size; fora = []
-    for y in range(0, h - 1, BLOCO):
-        for x in range(0, w - 1, BLOCO):
-            if px[x, y][3] and luz(px[x, y]) < 90:
-                v = sum(1 for i in (-2, 0, 2) for j in (-2, 0, 2) if (i or j) and 0 <= x + i < w and 0 <= y + j < h and px[x + i, y + j][3])
-                if v <= minimo:
-                    fora.append((x, y))
-    for x, y in fora:
-        for j in range(BLOCO):
-            for i in range(BLOCO):
-                px[x + i, y + j] = (0, 0, 0, 0)
+def contornar(im, cor):
+    """Um pixel escuro em volta de cada mancha. Fagulhas e riscos curtos ficam sem, para continuarem leves."""
+    px = im.load(); w, h = im.size; vistos, novos = set(), set()
+    for y in range(h):
+        for x in range(w):
+            if (x, y) in vistos or not px[x, y][3]:
+                continue
+            vistos.add((x, y)); pilha, mancha = [(x, y)], []
+            while pilha:
+                a, b = pilha.pop(); mancha.append((a, b))
+                for i, j in VOLTA:
+                    q = (a + i, b + j)
+                    if 0 <= q[0] < w and 0 <= q[1] < h and q not in vistos and px[q][3]:
+                        vistos.add(q); pilha.append(q)
+            if len(mancha) >= MANCHA:
+                novos.update((a + i, b + j) for a, b in mancha for i, j in VOLTA[:4] if 0 <= a + i < w and 0 <= b + j < h and not px[a + i, b + j][3])
+    for q in novos:
+        px[q] = cor[:3] + (255,)
     return im
+
+
+def dobrar(im):
+    """Dobra o desenho sem degraus: a diagonal de blocos vira diagonal de pixels, com as mesmas cores."""
+    w, h = im.size; p = im.load(); o = Image.new("RGBA", (w * 2, h * 2)); q = o.load(); nada = (0, 0, 0, 0)
+    g = lambda x, y: p[x, y] if 0 <= x < w and 0 <= y < h else nada
+    for y in range(h):
+        for x in range(w):
+            k, cima, dir_, esq, baixo = p[x, y], g(x, y - 1), g(x + 1, y), g(x - 1, y), g(x, y + 1)
+            q[2 * x, 2 * y] = cima if esq == cima and esq != baixo and cima != dir_ else k
+            q[2 * x + 1, 2 * y] = dir_ if cima == dir_ and cima != esq and dir_ != baixo else k
+            q[2 * x, 2 * y + 1] = esq if baixo == esq and baixo != dir_ and esq != cima else k
+            q[2 * x + 1, 2 * y + 1] = baixo if dir_ == baixo and dir_ != cima and baixo != esq else k
+    return o

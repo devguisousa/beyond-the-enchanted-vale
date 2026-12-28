@@ -29,6 +29,7 @@ MonoBehaviour:
   isPerson: 1
   startingRelation: 0
   relationLimit: 3
+  voice: 1.13
   timed:
   - fromHour: 17
     toHour: 6

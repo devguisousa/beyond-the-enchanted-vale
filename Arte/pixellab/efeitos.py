@@ -84,8 +84,8 @@ def marcas():
     for nome, arquivo in (("marca_fisico", "rachadura"), ("marca_magia", "marca_magia"), ("marca_fogo", "marca_fogo"), ("marca_agua", "marca_agua")):
         for n, a, w, h in ((nome, arquivo, 136, 88), (nome.replace("marca", "marquinha"), {"rachadura": "rachadurinha"}.get(arquivo, arquivo.replace("marca", "marquinha")), 72, 48)):
             L = recorte(a, 80, 56, w, h)
-            if nome != "marca_fisico":                                     # o que a magia deixa tem o grão dela
-                L = grao.engrossar(L, vidro=True)
+            if nome != "marca_fisico":                                     # o que a magia deixa tem o acabamento dela
+                L = grao.assentar(L, vidro=True)
             while not L[-1].getbbox():
                 L.pop()
             if nome == "marca_fogo":                                       # a brasa do chão acompanha o fogo de fluidos.py
@@ -105,14 +105,15 @@ def efeitos():
     for nome, (e, d), sentido in (("adaga", par(88, 264, 88), 0), ("lanca", par(440, 616, 88), 0), ("varrida", par(88, 264, 264), 1), ("marreta", par(440, 616, 264), 1), ("disparo", par(88, 264, 440), 0)):
         o[nome] = [q for k in por_direcao(e, d, sentido) for q in k]
     o["disparo"] = tingir(o["disparo"], VERDE, ACO)                    # flecha e virote saem em tom de aço, como as lâminas
-    o["preparo"] = quadros("especial_carga"); o["queda"] = quadros("especial_queda")[:20]; o["nivel"] = quadros("nivel")[:20]; o["especial_espada"] = quadros("especial_espada")[1:14]; o["dardo"] = recorte("orbes", 36, 56, 40); o["orbe"] = recorte("orbes", 140, 56, 112); o["impacto"] = esvair(quadros("impacto")[:9], 2, 2); o["circulo"] = quadros("circulo")[1:]
+    o["preparo"] = quadros("especial_carga"); o["queda"] = quadros("especial_queda")[:20]; o["especial_espada"] = quadros("especial_espada")[1:14]; o["dardo"] = recorte("orbes", 36, 56, 40); o["orbe"] = recorte("orbes", 140, 56, 112); o["impacto"] = esvair(quadros("impacto")[:9], 2, 2); o["circulo"] = quadros("circulo")[1:]
     o["acerto"] = recorte("acertos", 48, 72, 96)[:6]; o["garra"] = recorte("acertos", 148, 72, 144)[:7]; o["tremor"] = recorte("acertos", 312, 72, 160, 144)
     for t in ("agua", "magia"):
         o["acerto_" + t] = tingir(o["acerto"], BRASA, TINTAS[t])
+    import nivel; o["nivel_atras"], o["nivel_frente"] = nivel.quadros()
     import carga, feiticos, grao                                       # feiticos usa este módulo: importa só na hora
-    o["orbe"], o["circulo"] = grao.engrossar(o["orbe"], grao.ORBE), carga.runas_no_circulo(grao.engrossar(o["circulo"], grao.ORBE))
+    o["orbe"], o["circulo"] = grao.assentar(o["orbe"], grao.ORBE), carga.runas_no_circulo(grao.assentar(o["circulo"], grao.ORBE))
     for n, tons in (("acerto_agua", grao.MARE), ("acerto_magia", grao.ARCANO)):
-        o[n] = grao.engrossar(o[n], tons)
+        o[n] = grao.assentar(o[n], tons)
     o.update(feiticos.novos()); o.update(carga.todas()); o.update(marcas()); return o
 
 

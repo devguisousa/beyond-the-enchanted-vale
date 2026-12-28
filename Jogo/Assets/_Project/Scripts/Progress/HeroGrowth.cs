@@ -11,7 +11,8 @@ namespace EnchantedVale.Progress
     public sealed class HeroGrowth
     {
         public const int MaxLevel = 30;
-        const float FirstHealth = 40f, HealthPerLevel = 6f, FirstEnergy = 60f, EnergyPerLevel = 3f, StrengthPerLevel = 0.03f;
+        public const float HealthPerLevel = 6f, EnergyPerLevel = 3f;
+        const float FirstHealth = 40f, FirstEnergy = 60f, StrengthPerLevel = 0.03f;
         // criatura muito abaixo do herói ensina pouco
         const int EasyGap = 4;
         const float EasyShare = 0.25f;
@@ -28,7 +29,8 @@ namespace EnchantedVale.Progress
         public int[] Ranks => (int[])ranks.Clone();
 
         public event Action Changed;
-        public event Action LeveledUp;
+        /// <summary>Quantos níveis subiu de uma vez.</summary>
+        public event Action<int> LeveledUp;
 
         /// <summary>Experiência para sair de um nível: sobe devagar no começo e pesa no fim.</summary>
         public static int NeededAt(int level) => 40 + 20 * (level - 1) + 5 * (level - 1) * (level - 1);
@@ -64,7 +66,7 @@ namespace EnchantedVale.Progress
             }
             if (IsAtTop) Experience = 0;
             Changed?.Invoke();
-            if (Level > before) LeveledUp?.Invoke();
+            if (Level > before) LeveledUp?.Invoke(Level - before);
         }
 
         /// <summary>Experiência por vencer uma criatura, conforme a diferença de nível.</summary>

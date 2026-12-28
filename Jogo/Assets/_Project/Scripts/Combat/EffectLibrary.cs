@@ -90,7 +90,8 @@ namespace EnchantedVale.Combat
         public Sprite criticalMark;
         [Tooltip("Números de 0 a 9, para o nível das criaturas.")] public Sprite[] digits;
         [Header("Evolução")]
-        public EffectClip levelUp;
+        [Tooltip("Atrás e na frente do corpo, tocados juntos.")] public EffectClip levelUpBehind;
+        public EffectClip levelUpFront;
 
         public Material material;
 

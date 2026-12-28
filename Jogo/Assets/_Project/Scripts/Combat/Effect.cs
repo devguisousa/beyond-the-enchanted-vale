@@ -16,6 +16,7 @@ namespace EnchantedVale.Combat
         float start;
         bool loop;
         float progress = -1f;
+        Transform followed;
 
         public float Elapsed => Time.time - start;
 
@@ -44,6 +45,19 @@ namespace EnchantedVale.Combat
         /// <summary>Quem chama diz em que ponto o efeito está, de 0 a 1. Ele não anda sozinho nem termina.</summary>
         public void Guide(float value) => progress = Mathf.Clamp01(value);
         bool IsGuided => progress >= 0f;
+
+        /// <summary>Acompanha alguém enquanto toca.</summary>
+        public Effect Follow(Transform target)
+        {
+            followed = target;
+            return this;
+        }
+
+        // depois de todos andarem, para não ficar um quadro atrás
+        void LateUpdate()
+        {
+            if (followed != null) transform.position = followed.position;
+        }
 
         void AddLight()
         {

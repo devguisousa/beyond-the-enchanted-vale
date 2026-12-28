@@ -87,7 +87,8 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 ## Golpes e magia
 - Feitos na oficina de efeitos do PixelLab, que é gratuita. Originais em `Arte/pixellab/original/efeitos/`, recorte em `efeitos.py`.
 - Espada: brasa, do vinho ao branco, com borda magenta. Magia: roxo vivo, com toques de rosa e laranja. Cada elemento tem o próprio desenho: fogo em `brasas.py`, água em `elementos.py` e `fluidos.py`, carregamento em `carga.py`.
-- Toda magia passa por `grao.py`: blocos de 2x2, poucos tons e borda dura.
+- Toda magia passa por `grao.assentar`: o mesmo pixel dos personagens, poucos tons chapados e contorno escuro de um pixel. Fagulhas ficam sem contorno.
+- Conferir efeito novo com o protagonista ao lado, na mesma escala. Efeito em volta do corpo tem duas camadas, atrás e na frente, e deixa o rosto livre.
 - O corpo acompanha o golpe: recolhe, gira o tronco, avança com as pernas abertas e volta. Cada arma tem os próprios movimentos, em `golpes.py`.
 - Todo golpe forte tem clarão, fagulhas que ficam no ar e um tremor curto da câmera.
 

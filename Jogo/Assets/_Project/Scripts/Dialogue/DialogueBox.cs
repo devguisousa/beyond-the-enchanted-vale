@@ -23,13 +23,14 @@ namespace EnchantedVale.Dialogue
         VisualElement root, portrait, arrow;
         HeartRow hearts;
         Label speaker, text;
-        const int LettersPerSound = 3;
+        // mais juntas que isto, as sílabas se embolam
+        const float SyllableGap = 0.105f;
 
         DialogueSession session;
         bool speaks;
         Action closed;
         int openedFrame, spoken;
-        float voice = 1f;
+        float voice = 1f, nextSyllable;
         VisualElement frame;
 
         public bool IsOpen => session != null;
@@ -65,8 +66,8 @@ namespace EnchantedVale.Dialogue
             var lines = rawLines.Select(l => TextTokens.Fill(l, player.HeroName, feminine)).ToArray();
             session = new DialogueSession(lines, lettersPerSecond * GameSettings.DialogueSpeedFactor);
             spoken = 0;
-            // cada pessoa tem a própria altura de voz, sempre a mesma
-            voice = 0.78f + data.Id.Sum(c => c) % 13 * 0.045f;
+            voice = data.Voice;
+            nextSyllable = 0f;
             speaks = data.IsPerson;
             text.EnableInClassList("large", GameSettings.LargeText);
             closed = onClosed;
@@ -103,13 +104,20 @@ namespace EnchantedVale.Dialogue
             arrow.style.visibility = session.LineComplete ? Visibility.Visible : Visibility.Hidden;
         }
 
-        /// <summary>A voz acompanha as letras, e se cala nas pausas.</summary>
+        /// <summary>Uma nota por sílaba, com a melodia da frase. Cala nas pausas e quando a fala é adiantada.</summary>
         void Speak(string line, int visible)
         {
             if (visible < spoken) spoken = 0;
-            if (!speaks || visible < spoken + LettersPerSound || visible > line.Length) return;
+            int from = spoken;
             spoken = visible;
-            if (visible > 0 && char.IsLetter(line[visible - 1])) SoundPlayer.Play(Sfx.Talk, 1f, voice);
+            if (!speaks || visible >= line.Length || Time.unscaledTime < nextSyllable) return;
+            for (int i = from; i < visible; i++)
+            {
+                if (!Speech.StartsSyllable(line, i)) continue;
+                nextSyllable = Time.unscaledTime + SyllableGap;
+                SoundPlayer.Play(Sfx.Talk, 1f, voice * Speech.ToneAt(line, i));
+                return;
+            }
         }
 
         void Close()

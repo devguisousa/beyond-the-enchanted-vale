@@ -76,6 +76,7 @@ def exportar(icones, monstros, molduras):
     for i in range(10):
         digito(i).save(f"{monstros}/nivel_{i}.png")
     critico().save(f"{monstros}/sinal_critico.png"); pagina().save(f"{molduras}/caderno_talentos.png")
+    import nivel; nivel.faixa().save(f"{molduras}/faixa_nivel.png")
 
 
 if __name__ == "__main__":

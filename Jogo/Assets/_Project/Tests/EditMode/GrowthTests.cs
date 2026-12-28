@@ -22,7 +22,7 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(40f, hero.MaxHealth);
             Assert.AreEqual(0, hero.Points);
             int leveled = 0;
-            hero.LeveledUp += () => leveled++;
+            hero.LeveledUp += levels => leveled += levels;
             hero.Gain(hero.Needed - 1);
             Assert.AreEqual(1, hero.Level);
             hero.Gain(1);

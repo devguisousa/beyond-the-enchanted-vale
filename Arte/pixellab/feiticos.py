@@ -60,16 +60,16 @@ def novos():
     o["clarao_fogo"], o["rastro_fogo"], o["clarao_agua"], o["rastro_agua"] = br.clarao(), br.rastro(), el.clarao(), el.rastro()
     a = lambda nome, w: [q for q in (q.crop((0, 0, w, w)) for q in ef.quadros(nome)) if q.getbbox()]; d = ef.quadros("lanca_arcana"); m = d[0].width // 2
     o["impacto"], o["clarao"], o["rastro"], o["dardo"] = em_volta(ef.quadros("impacto_magia"), 88, 88, 176, 176), a("clarao", 96), a("rastros", 32), oito([q.crop((0, 0, m, q.height)) for q in d], [q.crop((m, 0, m * 2, q.height)) for q in d], 96); 
-    import grao                                                         # o grão de 2x2 vale para todo ataque de magia
+    import grao                                                         # o mesmo acabamento em todo ataque de magia
     for n in ("dardo", "impacto", "clarao", "rastro"):
-        o[n] = grao.engrossar(o[n], grao.ARCANO)
+        o[n] = grao.assentar(o[n], grao.ARCANO)
     for n in ("lua", "bolha_estoura", "redemoinho_nasce", "redemoinho", "redemoinho_seca", "impacto_agua", "clarao_agua", "rastro_agua"):
-        o[n] = grao.engrossar(o[n], grao.MARE)
+        o[n] = grao.assentar(o[n], grao.MARE)
     for n in ("sopro", "ave", "muralha_nasce", "muralha", "muralha_apaga", "impacto_fogo", "clarao_fogo", "rastro_fogo"):
-        o[n] = grao.engrossar(o[n], br.CARVAO + br.CHAMA)
+        o[n] = grao.assentar(o[n], br.CARVAO + br.CHAMA)
     for n in ("meteoro", "gigante", "bolha"):                           # a sombra no chão e o vidro da bolha são transparentes
-        o[n] = grao.engrossar(o[n], vidro=True)
-    o["eclipse"] = grao.engrossar(o["eclipse"]); return o
+        o[n] = grao.assentar(o[n], vidro=True)
+    o["eclipse"] = grao.assentar(o["eclipse"]); return o
 
 
 # ------------------------------------------------------------------ o leviatã
@@ -88,8 +88,8 @@ def caminho(s):
 
 def leviata(n=29):
     import fluidos
-    import grao                                                         # só a água engrossa: a serpente tem o traço das criaturas
-    J = [grao.engrossar(fluidos.explosao_agua(n, 16, 208, t, 5, 130), grao.MARE) for t in (.85, 1.3)]; L = []
+    import grao                                                         # só a água: a serpente já tem o traço das criaturas
+    J = [grao.assentar(fluidos.explosao_agua(n, 16, 208, t, 5, 130), grao.MARE) for t in (.85, 1.3)]; L = []
     for i in range(n):
         t = Cena(320, 224, CHAO); u = i / 19; cab = -.02 + 1.12 * (u / .62) ** 1.15; fim = cab - .78; S = [fim + (cab - fim) * j / 13 for j in range(14)]; P = [(*caminho(min(1.04, max(-.02, s))), s) for s in S]; vivo = fim < 1
         if vivo:

@@ -73,12 +73,12 @@ namespace EnchantedVale.Combat
         void FollowGrowth() => Vitals.Resize(player.Growth.MaxHealth, player.Growth.MaxEnergy);
 
         /// <summary>Subir de nível recupera tudo.</summary>
-        void Celebrate()
+        void Celebrate(int levels)
         {
             Vitals.Restore();
             SoundPlayer.Play(Sfx.LevelUp);
-            Effect.Play(effects, effects.levelUp, transform.position, 19);
-            player.Inventory.Warn($"Nível {player.Growth.Level}!\nVocê ganhou um ponto de talento.");
+            Effect.Play(effects, effects.levelUpBehind, transform.position, -1).Follow(transform);
+            Effect.Play(effects, effects.levelUpFront, transform.position, 1).Follow(transform);
         }
 
         void Update()

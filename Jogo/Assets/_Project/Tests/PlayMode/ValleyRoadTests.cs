@@ -509,6 +509,42 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(player.CanAct);
         }
 
+        /// <summary>O efeito acompanha o herói, e a faixa diz o que ele ganhou e depois sai.</summary>
+        [UnityTest]
+        public IEnumerator SubirDeNivelTemFesta()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            var banner = UnityEngine.Object.FindFirstObjectByType<Hud>().GetComponent<UIDocument>().rootVisualElement.Q("level-banner");
+            Assert.IsFalse(banner.ClassListContains("showing"));
+            player.Growth.Gain(player.Growth.Needed);
+            Hold(Key.D);
+            yield return new WaitForSeconds(0.5f);
+            Hold();
+            var party = UnityEngine.Object.FindObjectsByType<Effect>(FindObjectsSortMode.None);
+            Assert.AreEqual(2, party.Length, "uma camada atrás e outra na frente");
+            foreach (var layer in party) Assert.Less(Vector2.Distance(layer.transform.position, player.transform.position), 0.15f, "acompanha quem anda");
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "nivel_0");
+            yield return new WaitForSeconds(0.4f);
+            Assert.IsTrue(banner.ClassListContains("showing"));
+            Assert.AreEqual("Nível 2", banner.Q<Label>("level-title").text);
+            StringAssert.Contains("+6 de vida", banner.Q<Label>("level-gains").text);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "nivel_1");
+            yield return new WaitForSeconds(0.45f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "nivel_2");
+            yield return new WaitForSeconds(3.8f);
+            Assert.IsFalse(banner.ClassListContains("showing"), "a faixa não fica na frente do jogo");
+        }
+
+        /// <summary>Criança fala mais agudo que adulto, e ninguém fica sem voz.</summary>
+        [Test]
+        public void CadaPessoaFalaNoProprioTom()
+        {
+            var people = Resources.FindObjectsOfTypeAll<DialogueData>().Where(d => d.IsPerson).ToDictionary(d => d.SpeakerName);
+            Assert.Greater(people["Lina"].Voice, people["Morgana"].Voice);
+            Assert.Greater(people["Morgana"].Voice, people["Garrick"].Voice);
+            foreach (var person in people.Values) Assert.AreNotEqual(1f, person.Voice == 1f && person.SpeakerName != "Edith" ? 1f : 0f, person.SpeakerName + " ficou com a voz de fábrica");
+        }
+
         [UnityTest]
         public IEnumerator CadaLivroTemFeiticosProprios([Values("ember_grimoire", "tide_grimoire")] string book)
         {
