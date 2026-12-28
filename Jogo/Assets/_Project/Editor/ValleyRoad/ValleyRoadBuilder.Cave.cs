@@ -7,6 +7,7 @@ using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.Sound;
 using EnchantedVale.UI;
+using EnchantedVale.Story;
 using EnchantedVale.World;
 using UnityEditor;
 using UnityEngine;
@@ -51,6 +52,17 @@ namespace EnchantedVale.EditorTools
                 for (int i = 0; i < cave.beams.Length; i++) BuildBeam(root, $"feixe_{cave.name}_{i}", PointIn(cave, cave.beams[i].x, cave.beams[i].baseY));
                 for (int i = 0; i < cave.monsters.Length; i++) BuildMonster(root, cave.monsters[i].name, PointIn(cave, cave.monsters[i].x, cave.monsters[i].baseY), AreaOf(cave), hero, time, library, i);
             }
+
+            // o brinquedo da missão 5, entre as velas do salão da esquerda
+            var horse = Spot(GameObject.Find("Cave gruta").transform, "cavalinho", PointIn(caves[0], 209f, 392f), new Vector2(30f, 14f));
+            var toy = NewSprite("Toy", ArtImporter.ImportSingle(FarmingArt + "/chao_cavalinho.png", 0.5f, 1f), 0);
+            toy.transform.SetParent(horse.transform, false);
+            SetReferences(AddDialogue(horse, 30f, "Olhar"), ("dialogue", TextFor("cavalinho")));
+            var prop = horse.AddComponent<StoryProp>();
+            SetReferences(prop, ("player", hero));
+            var untilTaken = new SerializedObject(prop);
+            untilTaken.FindProperty("until").stringValue = "Cavalinho";
+            untilTaken.ApplyModifiedPropertiesWithoutUndo();
 
             var mouth = layout.objects.First(o => o.name == "gruta");
             var (first, deep) = (caves[0], caves[1]);

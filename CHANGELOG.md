@@ -1,6 +1,8 @@
 # Mudanças
 
 ## 2026-12-28
+- Missão 5, Depois da ponte: a roda da carroça, o cobre, a primeira gruta e um brinquedo com o nome raspado, com sete cenas e uma ilustração.
+- Cenas novas: a foto do pai, a manhã seguinte, a primeira semente e a primeira colheita.
 - Rastros da espada, da marreta, da lança, das adagas e das varridas no mesmo traço da magia: faixas rasgadas e contorno escuro.
 - À noite, a lareira ilumina a casa, e a biblioteca e a estalagem ganham mais luz. Os cantos continuam escuros.
 - O nome do item na mão e o aviso do que foi ganho aparecem em plaquinhas de madeira, legíveis também na neve. A barra de experiência ganhou moldura.

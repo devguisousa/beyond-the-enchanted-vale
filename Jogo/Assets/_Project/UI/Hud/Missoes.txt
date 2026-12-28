@@ -14,7 +14,9 @@
 # Encontros: tocam uma cena de Cenas.txt, uma vez só.
 # @fala NomeDoArquivo > cena | marcas | itens        ao conversar, bater ou examinar, no lugar do texto de sempre
 # @sempre NomeDoArquivo > cena | marcas              o mesmo, mas toda vez
-# @perto Objeto 4 7-18 > cena | marcas               ao chegar perto de um ponto, entre duas horas
+# @perto Objeto 4 7-18 > cena | marcas               ao chegar perto de um ponto, entre duas horas. O ponto também pode ser a:36,15.5
+# @quando Marca > cena | marcas                      assim que a marca existir e o jogador estiver livre
+# nas marcas de um encontro, !Marca quer dizer que ela ainda não pode existir
 # @amanhece marca | marcas                           ao começar um dia, se as outras marcas já existem
 
 [casa] A casa do pai
@@ -61,8 +63,24 @@ comeca Cena:goteira
   Ele achou uma chave em cima da viga. Pequena demais para uma porta. O baú do quarto está trancado desde que chegamos.
 fim Uma espada, um escudo e uma foto. O pai nunca me contou de nenhuma das três coisas.
 
+[ponte] Depois da ponte
+comeca Cena:roda
+- Falar com o Garrick, na ferraria, de dia | Cena:roda_garrick
+  O Garrick achou a roda da carroça. O Rowan veio avisar, e quase correu quando a Lina falou em gruta.
+- Ir à gruta, depois da ponte, ao norte do vilarejo | Cena:gruta_dentro
+  Ele precisa de quatro pedaços de cobre. Disse para ir de dia e voltar de dia. Não disse por quê.
+- Procurar cobre ({item:copper_ore/4}) e ir até o fundo da gruta | Cena:brinquedo
+  Tem cobre nas paredes, e dá para quebrar com a espada. Tem também umas coisas verdes que pulam.
+- Levar 4 minérios de cobre ({item:copper_ore/4}) ao Garrick | Cena:roda_pronta
+  No fundo tinha um cavalinho de madeira, no meio de umas velas. O nome foi raspado. As velas estavam acesas.
+fim A roda vai ficar boa. O Garrick nem perguntou onde eu achei o cavalinho.
+
 [encontros]
 @amanhece primeira_manha
+@fala FatherPhoto > foto_parede | inicio
+@perto House_Outside_Arrival 3.5 6-18 > manha | primeira_manha, !Lugar:vila
+@quando Plantou > primeira_semente | primeira_manha, !Colheu
+@quando Colheu > primeira_colheita | primeira_manha
 @fala CeciliaFirstMeeting > pao_pedido | primeira_manha, Lugar:vila
 @fala DoorCottage > pao_bento | Cena:pao_pedido
 @fala DoorWideCottage > pao_maelis | Cena:pao_pedido
@@ -76,3 +94,11 @@ fim Uma espada, um escudo e uma foto. O pai nunca me contou de nenhuma das três
 @perto House_Outside_Arrival 3.5 6-18 > chave | telhado_pronto
 @fala FatherChest > bau | Cena:chave
 @sempre FatherChest > bau_vazio | Cena:bau
+@amanhece dia_da_roda | Cena:bau
+@perto House_Outside_Arrival 3.5 6-17 > roda | dia_da_roda
+@fala GarrickFirstMeeting > roda_garrick | Cena:roda
+@perto a:36,15.5 2.6 6-17 > ponte | Cena:roda_garrick
+@perto g:544,660 2.6 0-24 > gruta_dentro | Cena:roda_garrick
+@perto g:540,470 3 0-24 > cantiga | Cena:gruta_dentro
+@fala ToyHorse > brinquedo | Cena:gruta_dentro
+@fala GarrickFirstMeeting > roda_pronta | Cena:brinquedo | copper_ore 4

@@ -29,7 +29,7 @@ namespace EnchantedVale.Story
         }
     }
 
-    public enum MeetingKind { Talk, Always, Near, Dawn }
+    public enum MeetingKind { Talk, Always, Near, Dawn, When }
 
     /// <summary>Quando uma cena toca. Dawn não toca nada: só guarda a marca.</summary>
     public sealed class Meeting
@@ -40,6 +40,9 @@ namespace EnchantedVale.Story
         public string[] Needs = Array.Empty<string>();
         public (string item, int count)[] Items = Array.Empty<(string, int)>();
         public int Line;
+
+        /// <summary>As marcas pedidas existem, e as proibidas (!Marca), não.</summary>
+        public bool Allows(Func<string, bool> has) => Needs.All(n => n[0] == '!' ? !has(n[1..]) : has(n));
     }
 
     /// <summary>
@@ -109,6 +112,7 @@ namespace EnchantedVale.Story
             {
                 case "@fala": meeting.Kind = MeetingKind.Talk; break;
                 case "@sempre": meeting.Kind = MeetingKind.Always; break;
+                case "@quando": meeting.Kind = MeetingKind.When; meeting.Target = At(1); break;
                 case "@amanhece": meeting.Kind = MeetingKind.Dawn; meeting.Target = At(1); break;
                 case "@perto":
                     meeting.Kind = MeetingKind.Near;

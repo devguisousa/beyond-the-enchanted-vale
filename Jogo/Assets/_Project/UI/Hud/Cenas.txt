@@ -21,7 +21,7 @@
 # @quadro balanco                   o mesmo, com uma ilustração: Art/UI/Portraits/quadro_balanco_0.png em diante
 # @baloes                           volta aos balões
 #
-# lugares: v = vale, em tiles; a = vilarejo, em tiles; c = dentro de casa, em pixels
+# lugares: v = vale, em tiles; a = vilarejo, em tiles; c = dentro de casa, em pixels; g = primeira gruta, em pixels
 # quem só existe em lembrança, como "menino", está em SceneFaces (ValleyRoadBuilder.Life.cs)
 
 [chegada]
@@ -424,3 +424,295 @@ ninguem: Alguém riscou um dos rostos. Com força, e mais de uma vez.
 [bau_vazio]
 @segue heroi
 heroi: Vazio. Só o cheiro de madeira velha.
+
+[foto_parede]
+@segue heroi
+@vira heroi norte
+@anda lina c:206,134 1.9
+@vira lina norte
+@espera 0.5
+lina: Esse é o pai?
+heroi: É. Mais novo do que eu.
+@espera 0.6
+lina: Ele tá rindo.
+heroi: Tá.
+@espera 0.8
+lina: Eu nunca vi ele rir com dente.
+@espera 1.1
+heroi: Nem eu.
+@vira lina heroi
+@espera 0.4
+lina: Deixa ele aí. Ele gosta daqui.
+@lembra FatherPhoto
+
+[manha]
+@segue heroi
+@poe lina v:14,21.4 oeste
+@vira heroi lina
+@vira lina heroi
+@emocao lina exclama
+lina: Até que enfim! Eu já contei as janelas, os degraus e as telhas que caíram.
+lina: São três.
+heroi: Três telhas?
+lina: Três degraus. Telha eu parei no trinta.
+@&anda lina v:9,22.3 2.6
+@camera v:7.5,22 1.8
+@vira lina oeste
+@espera 0.4
+lina: E tem uma HORTA! Olha! Tá toda dormindo.
+heroi: Abandonada, você quer dizer.
+lina: Dormindo. A gente acorda ela.
+@segue heroi
+@vira lina heroi
+lina: Mas primeiro o vilarejo. Eu vi fumaça subindo. Fumaça é gente.
+heroi: Às vezes fumaça é incêndio.
+@espera 0.7
+lina: Incêndio também tem gente.
+@espera 0.6
+heroi: ...Tá. Pega o casaco.
+@emocao lina coracao
+@anda lina v:12,20.2 3
+@escuro
+@poe lina c:190,176 sul
+@claro
+
+[primeira_semente]
+@segue heroi
+@poe lina v:9.4,20.6 oeste
+@anda lina v:8.8,21.6 2.4
+@vira heroi lina
+lina: E agora?
+heroi: Agora rega. Depois espera.
+lina: Espera quanto?
+heroi: Uns dias.
+@espera 0.9
+lina: Tá. Eu vou sentar aqui.
+heroi: Uns DIAS, Lina.
+@vira lina oeste
+@espera 0.6
+lina: Eu ouvi.
+@espera 0.8
+
+[primeira_colheita]
+@segue heroi
+@poe lina v:10.4,20.8 oeste
+@anda lina v:8.8,21.6 3
+@vira heroi lina
+@emocao lina exclama
+lina: É a nossa? É a nossa MESMO? Posso?
+heroi: Pode. Mas tem que lavar pri...
+@som Eat
+@espera 0.9
+lina: Já foi.
+@espera 0.7
+heroi: Tinha terra nisso aí.
+lina: Tinha. Terra boa.
+@emocao lina coracao
+@espera 0.8
+
+[roda]
+@segue heroi
+@lembra RowanFirstMeeting
+@poe lina v:10.4,21.6 leste
+@poe rowan v:19.8,22.4 oeste
+@anda rowan v:14.8,21.4 1.5
+@vira heroi rowan
+@vira rowan heroi
+rowan: Fala. Meu pai achou a roda da sua carroça.
+heroi: Que bom! Dá pra consertar?
+rowan: Dá. Só que falta cobre pra remendar o aro. Tem na gruta, depois da ponte.
+rowan: Ele me mandou ir lá buscar.
+@espera 1
+heroi: E você não foi.
+rowan: Eu vim falar com você, não vim?
+@anda lina v:13,21.6 2.4
+@vira lina rowan
+lina: Você tem medo de gruta?
+@vira rowan lina
+@emocao rowan gota
+rowan: Eu tenho juízo.
+lina: Eu não tenho medo de gruta.
+@vira heroi lina
+heroi: Você também não vai.
+@emocao lina raiva
+lina: Eu nem falei nada!
+@espera 0.7
+@vira rowan heroi
+rowan: ...Ela ia falar.
+rowan: Passa na ferraria antes. Do jeito que você segura essa espada, quem vai se cortar é você.
+@anda rowan v:20.5,22.6 1.7
+@espera 0.4
+@vira lina heroi
+lina: Eu gostei dele.
+@escuro
+@poe lina c:190,176 sul
+@claro
+
+[roda_garrick]
+@segue heroi
+@lembra GarrickFirstMeeting
+@som Forge
+@espera 0.5
+@vira garrick heroi
+@vira heroi garrick
+@conversa
+garrick: Então ele foi te chamar. Eu tinha mandado ele ir buscar.
+heroi: Ele disse que você mandou.
+garrick: ...Esse menino vai longe. Só não vai perto.
+garrick: A roda é fácil. O aro é que partiu, e remendo bom é de cobre. Quatro pedaços dão.
+garrick: Deixa eu ver essa espada.
+@baloes
+@som Block
+@espera 1
+@conversa
+garrick: Cega. Mas pra quebrar pedra serve. E pro que mais tiver lá dentro.
+heroi: O que mais tem lá dentro?
+garrick: Umas gosmas. Não são ruins, são teimosas. Bate e sai de perto. Escudo na frente.
+@baloes
+@vira garrick norte
+@espera 0.6
+@conversa
+garrick: Vai de dia. E volta de dia.
+@baloes
+@som Forge
+@espera 0.6
+
+[ponte]
+@segue heroi
+@poe otavio a:33,12.35 norte
+@poe lina a:35.4,20.6 norte
+@anda heroi a:36,14.4 1.4
+@som Rustle
+@espera 0.5
+@vira heroi sul
+@espera 0.9
+heroi: Lina.
+@espera 1.2
+heroi: Lina, eu tô vendo a sua trança.
+@anda lina a:36.2,16.4 1.7
+@vira lina heroi
+lina: Trança não conta.
+heroi: Eu falei que você não vinha.
+lina: Você falou que eu não ia na GRUTA. Isso aqui é uma ponte.
+@vira otavio leste
+otavio: A menina tem razão.
+@emocao heroi gota
+@pergunta lina_ponte
+> Então fica aqui com o Otávio. E não sai daqui. | fica
+> Volta pra praça, Lina. Agora. | volta
+> Se eu demorar, você chama o Garrick. Combinado? | combinado
+:fica
+@vira lina otavio
+lina: Posso segurar a vara?
+otavio: Pode segurar o balde.
+@vai fim
+:volta
+@espera 0.9
+lina: ...Tá.
+@anda lina a:36,18.6 1.2
+lina: Tô voltando BEM devagar!
+@vai fim
+:combinado
+lina: Quanto é demorar?
+heroi: Quando o sol encostar naquela árvore.
+lina: Qual árvore?
+@espera 0.8
+otavio: Eu mostro pra ela.
+@vai fim
+:fim
+@espera 0.4
+@vira lina heroi
+lina: {nome}! Traz uma pedra de lá pra mim!
+@emocao lina coracao
+@espera 0.6
+@escuro
+@poe lina c:190,176 sul
+@poe heroi a:36,8.2 norte
+@claro
+
+[gruta_dentro]
+@segue heroi
+@anda heroi g:544,640 1.1
+@som StepStone
+@espera 1.2
+heroi: Tá. Quatro pedaços de cobre, e eu vou embora.
+@camera g:480,540 1.6
+@som SlimeVoice
+@espera 1.1
+@segue heroi
+heroi: ...E aquilo deve ser a gosma.
+@emocao heroi gota
+@espera 0.6
+
+[cantiga]
+@segue heroi
+@som MusicBox
+@espera 1.8
+@vira heroi oeste
+@camera g:260,430 2.8
+@espera 1.6
+@segue heroi
+@espera 0.8
+heroi: Lina?
+@espera 1.9
+heroi: ...Não. Ela não ia conseguir ficar quieta tanto tempo.
+@espera 0.5
+
+[brinquedo]
+@segue heroi
+@vira heroi norte
+@espera 0.8
+heroi: Tem uma coisa aqui.
+@som Pick
+@lembra Cavalinho
+@quadro cavalinho
+@espera 1.2
+heroi: Um cavalinho. De rodinha.
+heroi: Tinha um nome na barriga. Alguém raspou.
+@espera 1.2
+heroi: Raspou fundo.
+@baloes
+@da wooden_horse 1
+@espera 0.9
+@som MusicBox
+@vira heroi sul
+@espera 1.6
+heroi: Tem alguém aí?
+@espera 2
+heroi: ...Vamos embora.
+
+[roda_pronta]
+@segue heroi
+@vira garrick heroi
+@vira heroi garrick
+@conversa
+garrick: Voltou inteir{o|a}. Cadê?
+@tira copper_ore 4
+garrick: Esse é bom. Esse também. Dá e sobra. Amanhã essa roda tá no lugar.
+@moedas 40
+garrick: Pelo serviço. E nem começa a discutir.
+@baloes
+@espera 0.5
+heroi: Garrick, eu achei uma coisa lá no fundo.
+@espera 0.8
+heroi: Um cavalinho.
+@espera 1.8
+@vira garrick norte
+@som Forge
+@espera 1.1
+@conversa
+garrick: ...Criança perde tudo.
+heroi: Tinha um nome nele. Rasparam.
+@baloes
+@som Forge
+@espera 0.9
+@som Forge
+@espera 1.3
+@conversa
+garrick: Fecha a porta quando sair.
+@baloes
+@espera 1.2
+heroi: A gente tá na rua.
+@espera 1.4
+@som Forge
+@espera 0.7

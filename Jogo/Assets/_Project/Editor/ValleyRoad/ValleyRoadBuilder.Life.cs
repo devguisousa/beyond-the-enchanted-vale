@@ -287,7 +287,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("bag", UnityEngine.Object.FindFirstObjectByType<SaveManager>()));
             var data = new SerializedObject(director);
             var spaces = data.FindProperty("spaces");
-            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f) };
+            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu) };
             spaces.arraySize = known.Length;
             for (int i = 0; i < known.Length; i++)
             {
@@ -337,7 +337,7 @@ namespace EnchantedVale.EditorTools
             {
                 string wrong = meeting.Kind != MeetingKind.Dawn && !scenes.Has(meeting.Scene) ? "a cena " + meeting.Scene
                     : meeting.Kind is MeetingKind.Talk or MeetingKind.Always && !talks.Contains(meeting.Target) ? "a fala " + meeting.Target
-                    : meeting.Kind == MeetingKind.Near && GameObject.Find(meeting.Target) == null ? "o lugar " + meeting.Target
+                    : meeting.Kind == MeetingKind.Near && !director.TryPoint(meeting.Target, out _) && GameObject.Find(meeting.Target) == null ? "o lugar " + meeting.Target
                     : meeting.Items.FirstOrDefault(i => !items.Contains(i.item)).item;
                 if (wrong != null) throw new ArgumentException($"Missoes.txt, linha {meeting.Line}: não existe {wrong}");
             }

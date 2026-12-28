@@ -38,6 +38,16 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(MeetingKind.Dawn, meetings[2].Kind);
         }
 
+        [Test]
+        public void EncontroPodeEsperarUmaMarcaEProibirOutra()
+        {
+            var meeting = QuestBook.Parse("[encontros]\n@quando Plantou > semente | dia, !Colheu\n@perto a:36,15.5 2 6-17 > ponte").Meetings[0];
+            Assert.AreEqual(MeetingKind.When, meeting.Kind);
+            Assert.IsFalse(meeting.Allows(new HashSet<string>().Contains));
+            Assert.IsTrue(meeting.Allows(new HashSet<string> { "dia" }.Contains));
+            Assert.IsFalse(meeting.Allows(new HashSet<string> { "dia", "Colheu" }.Contains));
+        }
+
         [TestCase("- solto | a")]
         [TestCase("[a] Uma\ncomeca x\n- sem marcas")]
         [TestCase("[a] Uma\ncomeca x\n- p | a\n  nota")]

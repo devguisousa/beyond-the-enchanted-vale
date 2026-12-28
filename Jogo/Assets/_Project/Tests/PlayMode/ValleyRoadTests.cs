@@ -1063,7 +1063,17 @@ namespace EnchantedVale.Tests
             }
             // cena: só espera. Apertar E no fim dela puxaria conversa de novo, e a da Cecília abre a loja
             if (stageDirector.IsPlaying) yield return Tap(Key.Escape);
-            for (float limit = Time.time + 20f; stageDirector.IsPlaying && Time.time < limit;) yield return null;
+            var choices = stageDirector.GetComponent<UIDocument>().rootVisualElement.Q("choices");
+            for (float limit = Time.time + 20f; stageDirector.IsPlaying && Time.time < limit;)
+            {
+                // pular a cena não pula a decisão: responde a primeira e segue pulando
+                if (choices.resolvedStyle.display == DisplayStyle.Flex)
+                {
+                    yield return Tap(Key.Digit1);
+                    yield return Tap(Key.Escape);
+                }
+                yield return null;
+            }
             yield return null;
             for (float limit = Time.time + 12f; !player.CanAct && Time.time < limit;) yield return Tap(Key.E);
             Assert.IsTrue(player.CanAct, "o controle deveria voltar");
@@ -1210,6 +1220,75 @@ namespace EnchantedVale.Tests
             Assert.IsNull(GoalNow("goteira"));
             yield return Use("bau_pai");
             Assert.AreEqual(1, Owned("old_sword"), "o baú só dá uma vez");
+        }
+
+        /// <summary>Espera a próxima cena e passa por ela.</summary>
+        IEnumerator Scene(string why, string shot = null, string line = null)
+        {
+            for (float limit = Time.time + 6f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+            Assert.IsTrue(stageDirector.IsPlaying, why);
+            yield return Finish(shot, line);
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator CenasAbremAsMissoesEAHorta()
+        {
+            yield return BeginStory();
+            yield return Use("foto", "cena_foto", "rir com dente");
+            Assert.IsTrue(player.Story.Has("FatherPhoto"));
+            yield return SleepAtHome();
+            yield return SetHour(9f);
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position, Vector2.down);
+            yield return Scene("a manhã começa com a Lina no portão", "cena_manha", "HORTA");
+            player.Story.Add("Plantou");
+            yield return Scene("a primeira semente", "cena_semente", "sentar aqui");
+            player.Story.Add("Colheu");
+            yield return Scene("a primeira colheita", "cena_colheita", "Já foi");
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator DepoisDaPonteDoComecoAoFim()
+        {
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:goteira", "Cena:chave", "Cena:bau" }) player.Story.Add(mark);
+            player.Teleport(GameObject.Find("House Inside Arrival").transform.position, Vector2.up);
+            yield return SleepAtHome();
+            yield return SetHour(9f);
+            Assert.IsNull(GoalNow("ponte"));
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position, Vector2.down);
+            yield return Scene("o Rowan vem até a casa", "ponte_rowan", "Eu tenho juízo");
+            StringAssert.Contains("Garrick", GoalNow("ponte"));
+            Assert.Greater(GameObject.Find("Rowan").transform.position.y, 100f, "ele volta para o vilarejo");
+
+            yield return SetHour(9f);
+            yield return Use("Garrick", "ponte_garrick", "quebrar pedra");
+            StringAssert.Contains("gruta", GoalNow("ponte"));
+            stageDirector.TryPoint("a:36,15.5", out var bridge);
+            player.Teleport(bridge, Vector2.up);
+            yield return Scene("a Lina veio atrás", "ponte_lina", "Isso aqui é uma ponte");
+            stageDirector.TryPoint("a:36,8.2", out var across);
+            Assert.Less(Vector2.Distance(across, player.transform.position), 1.5f, "a cena termina do outro lado");
+            Assert.IsNotNull(stageDirector.AnswerTo("lina_ponte"));
+
+            stageDirector.TryPoint("g:544,690", out var entrance);
+            player.Teleport(entrance, Vector2.up);
+            yield return Scene("a gruta se apresenta", "ponte_gruta", "deve ser a gosma");
+            StringAssert.Contains("(0/4)", GoalNow("ponte"));
+            stageDirector.TryPoint("g:540,470", out var hall);
+            player.Teleport(hall, Vector2.up);
+            yield return Scene("a cantiga", "ponte_cantiga", "ficar quieta");
+            var horse = GameObject.Find("cavalinho");
+            yield return Use("cavalinho", "ponte_cavalinho", "Alguém raspou");
+            Assert.AreEqual(1, Owned("wooden_horse"));
+            Assert.IsFalse(horse.activeSelf, "ninguém pega o mesmo cavalinho duas vezes");
+
+            StringAssert.Contains("Levar", GoalNow("ponte"));
+            UnityEngine.Object.FindFirstObjectByType<SaveManager>().Deliver("copper_ore", 5);
+            int coins = player.Inventory.Wallet.Coins;
+            yield return Use("Garrick", "ponte_roda", "Criança perde tudo");
+            Assert.AreEqual(1, Owned("copper_ore"));
+            Assert.AreEqual(coins + 40, player.Inventory.Wallet.Coins);
+            Assert.IsNull(GoalNow("ponte"));
         }
 
         [UnityTest, Timeout(200000)]

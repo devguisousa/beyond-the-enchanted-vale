@@ -68,7 +68,7 @@ namespace EnchantedVale.Story
         /// <summary>Uma marca por vez dependeria da ordem do arquivo: primeiro vê quais valem, depois guarda todas.</summary>
         void Dawn(int day)
         {
-            foreach (var meeting in book.Meetings.Where(m => m.Kind == MeetingKind.Dawn && m.Needs.All(Has)).ToArray()) player.Story.Add(meeting.Target);
+            foreach (var meeting in book.Meetings.Where(m => m.Kind == MeetingKind.Dawn && m.Allows(Has)).ToArray()) player.Story.Add(meeting.Target);
         }
 
         bool TryMeet(DialogueTrigger trigger, PlayerController hero)
@@ -84,7 +84,7 @@ namespace EnchantedVale.Story
         }
 
         bool IsReady(Meeting meeting) =>
-            (meeting.Kind == MeetingKind.Always || !Has(QuestBook.ScenePrefix + meeting.Scene)) && meeting.Needs.All(Has) && meeting.Items.All(i => CountOf(i.item) >= i.count);
+            (meeting.Kind == MeetingKind.Always || !Has(QuestBook.ScenePrefix + meeting.Scene)) && meeting.Allows(Has) && meeting.Items.All(i => CountOf(i.item) >= i.count);
 
         void Play(Meeting meeting)
         {
@@ -106,12 +106,19 @@ namespace EnchantedVale.Story
             float hour = time.Clock.Hour;
             foreach (var meeting in book.Meetings)
             {
+                if (meeting.Kind == MeetingKind.When && Has(meeting.Target) && IsReady(meeting))
+                {
+                    Play(meeting);
+                    return;
+                }
                 if (meeting.Kind != MeetingKind.Near || hour < meeting.FromHour || hour >= meeting.ToHour || !IsReady(meeting)) continue;
-                if (Vector2.Distance(SpotOf(meeting.Target).position, player.transform.position) > meeting.Radius) continue;
+                if (Vector2.Distance(PlaceOf(meeting.Target), player.transform.position) > meeting.Radius) continue;
                 Play(meeting);
                 return;
             }
         }
+
+        Vector2 PlaceOf(string target) => director.TryPoint(target, out var point) ? point : SpotOf(target).position;
 
         Transform SpotOf(string name)
         {

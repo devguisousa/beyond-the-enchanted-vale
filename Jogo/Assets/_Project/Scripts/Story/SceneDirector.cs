@@ -202,6 +202,19 @@ namespace EnchantedVale.Story
             return space.corner + new Vector2(step.X, -step.Y) * space.unit;
         }
 
+        /// <summary>Entende um ponto escrito como a:36,15.5. Falso quando é o nome de um objeto.</summary>
+        public bool TryPoint(string text, out Vector2 point)
+        {
+            point = default;
+            var parts = text.Split(':', ',');
+            if (parts.Length != 3) return false;
+            var space = Array.Find(spaces, s => s.key == parts[0]);
+            if (space.key == null) return false;
+            var culture = System.Globalization.CultureInfo.InvariantCulture;
+            point = space.corner + new Vector2(float.Parse(parts[1], culture), -float.Parse(parts[2], culture)) * space.unit;
+            return true;
+        }
+
         static Vector2 LookOf(string side) => side switch
         {
             "norte" => Vector2.up, "leste" => Vector2.right, "oeste" => Vector2.left, "nordeste" => new Vector2(1f, 1f), "noroeste" => new Vector2(-1f, 1f), "sudeste" => new Vector2(1f, -1f), "sudoeste" => new Vector2(-1f, -1f), _ => Vector2.down
