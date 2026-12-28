@@ -7,6 +7,7 @@ using EnchantedVale.Player;
 using EnchantedVale.Progress;
 using EnchantedVale.Shop;
 using EnchantedVale.Sound;
+using EnchantedVale.Story;
 using EnchantedVale.World;
 using EnchantedVale.Settings;
 using UnityEngine;
@@ -22,6 +23,7 @@ namespace EnchantedVale.UI
         [SerializeField] PlayerController player;
         [SerializeField] PlayerInteractor interactor;
         [SerializeField] GameTime time;
+        [SerializeField] QuestLog quests;
         [Tooltip("Todas as pessoas do jogo, para a página de relações.")]
         [SerializeField] DialogueData[] people;
         [Tooltip("Desenho de cada talento, na ordem de Talent.")]
@@ -30,12 +32,19 @@ namespace EnchantedVale.UI
         readonly SlotView[] hotbar = new SlotView[PlayerInventory.HotbarSize];
         readonly SlotView[] bag = new SlotView[PlayerInventory.Capacity];
         VisualElement hintRow, giftRow, window, bagPage, notebook, heroNotes, experience;
-        Button bagTab, peopleTab, heroTab;
+        Button bagTab, peopleTab, heroTab, diaryTab;
+        VisualElement diaryNotes;
+        DiaryPage diaryPage;
+        Label goal;
+        const float GoalSeconds = 7f;
+        float goalLeft;
+        string goalOwner;
+        readonly System.Collections.Generic.List<(string quest, string text)> goals = new();
         Label level;
         PeoplePage peoplePage;
         HeroPage heroPage;
 
-        enum Page { Bag, Hero, People }
+        enum Page { Bag, Hero, People, Diary }
         Label gift, notice;
         VisualElement root, bottom, vitals, health, energy, special, specialHint, eatRow, hints;
         HeroCombat combat;
@@ -114,6 +123,12 @@ namespace EnchantedVale.UI
             (bagTab = root.Q<Button>("tab-bag")).clicked += () => ShowPage(Page.Bag);
             (peopleTab = root.Q<Button>("tab-people")).clicked += () => ShowPage(Page.People);
             (heroTab = root.Q<Button>("tab-hero")).clicked += () => ShowPage(Page.Hero);
+            (diaryTab = root.Q<Button>("tab-diary")).clicked += () => ShowPage(Page.Diary);
+            diaryNotes = root.Q("diary-notes");
+            diaryPage = new DiaryPage(root.Q<ScrollView>("diary"));
+            diaryTab.style.display = quests.enabled ? DisplayStyle.Flex : DisplayStyle.None;
+            goal = root.Q<Label>("goal");
+            quests.GoalChanged += AnnounceGoal;
             heroNotes = root.Q("hero-notes");
             heroPage = new HeroPage(heroNotes, talentIcons);
             level = root.Q<Label>("level");
@@ -158,6 +173,7 @@ namespace EnchantedVale.UI
         void OnDestroy()
         {
             KeyMap.Changed -= NameKeys;
+            if (quests != null) quests.GoalChanged -= AnnounceGoal;
             if (inventory == null) return;
             inventory.Items.Changed -= RefreshItems;
             inventory.SelectionChanged -= RefreshItems;
@@ -195,6 +211,42 @@ namespace EnchantedVale.UI
             notice.style.display = notice.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
+        void AnnounceGoal(string quest, string text)
+        {
+            diaryTab.AddToClassList("news");
+            // acabou: o objetivo antigo não pode continuar na tela nem na fila
+            if (text == null)
+            {
+                goals.RemoveAll(g => g.quest == quest);
+                if (goalOwner == quest) goalLeft = 0f;
+                return;
+            }
+            // a mesma missão de novo, como ao juntar galhos: troca o texto em vez de entrar na fila
+            if (goalLeft > 0f && goalOwner == quest)
+            {
+                goal.text = text;
+                goalLeft = GoalSeconds * 0.6f;
+                return;
+            }
+            goals.RemoveAll(g => g.quest == quest);
+            goals.Add((quest, text));
+        }
+
+        /// <summary>O objetivo aparece no canto e some. Só conta o tempo em que dá para ler: não durante uma cena.</summary>
+        void RefreshGoal()
+        {
+            bool canShow = !player.IsLocked && !IsBagOpen;
+            if (goalLeft <= 0f && canShow && goals.Count > 0)
+            {
+                (goalOwner, goal.text) = goals[0];
+                goals.RemoveAt(0);
+                // objetivos seguidos passam mais depressa, para não formar fila
+                goalLeft = goals.Count > 0 ? GoalSeconds * 0.6f : GoalSeconds;
+            }
+            if (canShow && goalLeft > 0f) goalLeft -= Time.deltaTime;
+            goal.EnableInClassList("showing", canShow && goalLeft > 0f);
+        }
+
         /// <summary>A faixa do nível espera o efeito estourar antes de descer.</summary>
         void AnnounceLevel(int levels)
         {
@@ -224,6 +276,7 @@ namespace EnchantedVale.UI
             ReadInput();
             RefreshGiftHint();
             RefreshVitals();
+            RefreshGoal();
             // conversas, a banca e a ferraria ocupam a parte de baixo da tela
             bottom.style.display = talk.IsOpen || shop.IsOpen || forge.IsOpen ? DisplayStyle.None : DisplayStyle.Flex;
 
@@ -250,10 +303,17 @@ namespace EnchantedVale.UI
             if (page != Page.Bag) SoundPlayer.Play(Sfx.Page);
             bagPage.style.display = page == Page.Bag ? DisplayStyle.Flex : DisplayStyle.None;
             notebook.style.display = page == Page.People ? DisplayStyle.Flex : DisplayStyle.None;
+            diaryNotes.style.display = page == Page.Diary ? DisplayStyle.Flex : DisplayStyle.None;
             heroNotes.style.display = page == Page.Hero ? DisplayStyle.Flex : DisplayStyle.None;
             bagTab.EnableInClassList("active", page == Page.Bag);
             peopleTab.EnableInClassList("active", page == Page.People);
             heroTab.EnableInClassList("active", page == Page.Hero);
+            diaryTab.EnableInClassList("active", page == Page.Diary);
+            if (page == Page.Diary)
+            {
+                diaryTab.RemoveFromClassList("news");
+                diaryPage.Refresh(quests, player);
+            }
             if (page == Page.People) peoplePage.Refresh(player, time.Clock.Day);
             if (page == Page.Hero) heroPage.Show(player.Growth, player.HeroName, player.Appearance.Picture);
         }

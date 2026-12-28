@@ -147,6 +147,25 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// <summary>Galhos e pedras soltas, para apanhar com a mão. Voltam depois de alguns dias, então o conserto do telhado nunca fica impossível.</summary>
+        static void Gather(PlayerController hero, GameTime time, string art, ItemData item, params Vector3[] places)
+        {
+            foreach (var place in places)
+            {
+                var piece = NewSprite("chao_" + art, ArtImporter.ImportSingle($"{FarmingArt}/chao_{art}.png", 0.5f, 2f), 0);
+                piece.transform.position = place;
+                var reach = piece.gameObject.AddComponent<BoxCollider2D>();
+                reach.isTrigger = true;
+                reach.size = new Vector2(0.8f, 0.5f);
+                var node = piece.gameObject.AddComponent<ResourceNode>();
+                SetReferences(node, ("item", item), ("hero", hero), ("time", time), ("prompt", AddPrompt(piece.gameObject, 26f)));
+                var data = new SerializedObject(node);
+                data.FindProperty("count").intValue = 1;
+                data.FindProperty("byHand").boolValue = true;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
+        }
+
         /// <param name="id">Estável: vai para o jogo salvo.</param>
         static void BuildChest(Transform root, SpriteRenderer sprite, Vector3 position, string id, int coins, ItemData item, int count)
         {

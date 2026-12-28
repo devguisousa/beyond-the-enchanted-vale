@@ -12,6 +12,8 @@
 # @vislumbre Objeto segundos        algo que aparece só por um instante
 # @leva Objeto lugar:x,y            muda uma coisa de lugar, e ela fica lá
 # @escuro  @claro  @hora 16.5
+# @da item 3  @tira item 3  @moedas 20   põe ou tira da mochila. O que não couber chega quando houver espaço
+# @lembra Marca                     guarda uma marca da história, que Missoes.txt pode usar
 # @pergunta chave                   seguida das opções: > texto | destino. A resposta fica guardada
 # :destino                          para onde uma opção leva. @vai destino pula direto
 # @& antes de uma ação              começa e já passa para a linha seguinte
@@ -240,7 +242,166 @@ heroi: Até escurecer.
 @anda lina a:43.8,42.4 2.6
 @espera 0.5
 
-[foto_balanco]
+[pao_pedido]
+@segue heroi
+@vira cecilia heroi
+@lembra CeciliaFirstMeeting
+@conversa
+cecilia: Veio! Olha, eu não tava brincando. São três pães, e eu não posso largar a banca.
+heroi: É só entregar?
+cecilia: Só entregar. Mas aqui ninguém usa número de porta, então presta atenção.
+cecilia: Um é da casa colada no celeiro. O capacho diz "Volte sempre". Eles nunca atendem de primeira. Insiste.
+cecilia: Outro é na rua de baixo, lá na ponta. Você vai ouvir alguém cantando. Se doer o ouvido, é ali.
+cecilia: E o último é na clínica. O bilhete da porta manda gritar. Grita.
+heroi: Grito o quê?
+cecilia: "Pão." O Miguel aparece antes da mãe.
+@da bread 3
+cecilia: Vai, que esfria. Na volta a gente acerta.
+@baloes
+
+[pao_bento]
+@segue heroi
+heroi: Pão da Cecília!
+@espera 0.9
+heroi: ...É PÃO!
+@escuro
+@som Door
+@poe heroi a:65.85,35.7 norte
+@poe rosa a:65.85,34.6 sul
+@claro
+rosa: Ai, até que enfim! Bento, chegou o pão! ...Ele não escuta. Nunca escuta.
+@tira bread 1
+@espera 0.4
+rosa: Peraí. Você é {o filho|a filha} do menino da casa velha. Olha esse queixo.
+@emocao heroi gota
+rosa: O seu pai nasceu numa noite de chuva. Chorou tão alto que o galo cantou.
+@espera 0.7
+rosa: Bom! Brigada, viu? Quando vier de visita, limpa o pé.
+
+[pao_maelis]
+@segue heroi
+@espera 0.5
+heroi: ...É aqui.
+@escuro
+@som Door
+@poe heroi a:66.75,47.5 norte
+@poe maelis a:66.75,46.7 sul
+@claro
+maelis: Entra, meu bem, entra! Não, não entra, que eu passei pano.
+heroi: Pão da Cecília. A senhora canta... bem.
+maelis: Canto nada. Mas o bolo cresce do mesmo jeito.
+@tira bread 1
+@emocao maelis nota
+@espera 0.5
+maelis: E você eu já sei de quem é. O seu pai nasceu numa noite de chuva. Chorou tão alto que o galo cantou.
+@espera 0.9
+maelis: Domingo tem bolo de fubá. Traz a pequena.
+
+[pao_marina]
+@segue heroi
+heroi: PÃO!
+@escuro
+@som Door
+@poe heroi a:28.2,47.7 norte
+@poe miguel a:28.2,46.8 sul
+@claro
+miguel: PÃO! Mãe, é PÃO!
+@poe marina a:27.3,46.8 sul
+marina: Miguel, não precisa gritar.
+@vira miguel marina
+miguel: {Ele|Ela} gritou primeiro!
+@tira bread 1
+@vira marina heroi
+marina: Desculpa a bagunça. Marina. Cortou, caiu, deu febre, é aqui.
+@vira miguel heroi
+miguel: Você é {o irmão|a irmã} da Lina! Ela sabe assobiar com quatro dedos, sabia?
+@espera 0.4
+marina: Minha mãe falava muito do seu pai. Ele nasceu numa noite de chuva. Chorou tão alto que o galo cantou.
+@espera 1.1
+marina: ...Obrigada pelo pão.
+
+[pao_fim]
+@segue heroi
+@vira cecilia heroi
+@conversa
+cecilia: Já? Eu apostei com o Garrick que você ia se perder.
+heroi: Apostou contra mim?
+cecilia: Contra. E perdi, então toma. Esse aqui é seu.
+@moedas 30
+cecilia: Leva também umas sementes de tomate. Eu vi a horta de vocês quando passei. Dá até dó.
+@da tomato_seeds 3
+cecilia: Ah, e olha o telhado daquela casa antes de chover. O Thorne conserta. Fala pouco e cobra em madeira, mas conserta.
+@baloes
+
+[barril]
+@segue heroi
+heroi: Água de chuva, até a metade.
+@som Water
+@espera 0.9
+heroi: ...Tem uma coisa no fundo.
+@da watering_can 1
+heroi: Um regador. Amassado, mas não vaza.
+
+[goteira]
+@segue heroi
+@lembra ThorneFirstMeeting
+@poe thorne v:19.8,22.4 oeste
+@anda thorne v:14.6,21.3 1.7
+@vira heroi thorne
+@vira thorne heroi
+thorne: O seu telhado tá com quatro buracos.
+@espera 0.9
+thorne: Cinco, se contar o de hoje.
+heroi: Bom dia.
+thorne: Bom dia. Thorne. Carpintaria.
+thorne: Eu conserto. Dinheiro não precisa, precisa material. Seis galhos secos e seis pedras, pra calçar a viga.
+heroi: E onde eu acho isso?
+thorne: No chão.
+@espera 0.6
+thorne: Leva lá na oficina. É na ponta da rua, pro lado do moinho.
+@anda thorne v:20.5,22.6 1.9
+@espera 0.4
+heroi: ...Ele é simpático.
+
+[telhado_pago]
+@segue heroi
+@vira thorne heroi
+thorne: Deixa eu ver.
+@tira wood 6
+@tira stone 6
+@espera 0.8
+thorne: Esse serve. Esse serve. Isso aqui é um galho ou um palito?
+heroi: Eu contei seis.
+thorne: Contou certo. Amanhã cedo tá pronto. Se ouvir martelo, sou eu.
+
+[chave]
+@segue heroi
+@poe thorne v:14.8,21.2 oeste
+@vira heroi thorne
+thorne: Pronto. Pode chover.
+heroi: Já? Eu nem ouvi o martelo.
+thorne: A sua irmã ouviu. Ficou contando os pregos comigo. Ela conta bem.
+@espera 0.5
+thorne: Achei isso em cima da viga, enrolado num pano.
+@som Pick
+heroi: Uma chave.
+thorne: Pequena. De porta não é.
+@espera 0.4
+thorne: Bom. Já vou.
+@anda thorne v:20.5,22.6 1.9
+
+[bau]
+@segue heroi
+@espera 0.4
+@som Chest
+@espera 0.9
+heroi: Uma espada. E um escudo de madeira.
+@da old_sword 1
+@da wooden_shield 1
+@espera 0.7
+heroi: ...O pai nunca falou de espada nenhuma.
+@espera 0.6
+heroi: Tem mais uma coisa embaixo. Uma foto.
 @som Page
 @quadro balanco
 @espera 1.6
@@ -259,3 +420,7 @@ menino: Seguro.
 ninguem: Alguém riscou um dos rostos. Com força, e mais de uma vez.
 @baloes
 @espera 0.5
+
+[bau_vazio]
+@segue heroi
+heroi: Vazio. Só o cheiro de madeira velha.

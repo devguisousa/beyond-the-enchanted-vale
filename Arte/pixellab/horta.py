@@ -38,6 +38,8 @@ ICONES = {
     "tomate": ("................", "......G.G.......", ".....kGVGk......", "...kkGgVgGkk....", "..kRRRVRRRRRk...", "..kRqRRRRRRrk...", ".kRqqRRRRRRrrk..", ".kRqRRRRRRRrrk..", ".kRRRRRRRRRrrk..", ".kRRRRRRRRrrrk..", "..kRRRRRRrrrk...", "..krRRRRrrrrk...", "...kkrrrrrkk....", ".....kkkkk......"),
     "abobora": ("........VV......", ".......VgV......", "....kkkVVkkk....", "..kkYOkOOOkOkk..", ".kYOOoOYOOoOOok.", ".kYOoOOYOOOoOok.", "kYOOoOYYOOOoOook", "kYOOoOYOOOOoOook", "kYOOoOYOOOOoOook", "kOOOoOOOOOOoOook", ".kOOoOOOOOOoook.", ".kkOoOOOOOOookk.", "...kkooooookk...", ".....kkkkkk....."),
     "moeda": ("................", ".....kkkkkk.....", "...kkxxZZZZkk...", "..kxxZZZZZZZzk..", ".kxxZZzzzzZZZzk.", ".kxZZzxxZZzZZzk.", "kxxZzxZZZZZzZZzk", "kxZZzxZkkZZzZZzk", "kxZZzZZkkZZzZZzk", "kxZZzZZZZZZzZzzk", ".kZZZzZZZZzZZzk.", ".kZZZZzzzzZZzzk.", "..kZZZZZZZZzzk..", "...kkzzzzzzkk...", ".....kkkkkk....."),
+    "pao": ("................", "................", "......kkkkk.....", "....kkTTTTSkk...", "...kTTkTTSSSSk..", "..kTTTkTSkSSZSk.", ".kTTSTTTSkSSZZk.", ".kTSSTkSSSSkZZk.", ".kSSSSkSSZSkZzk.", ".kZSSSSSZZZZzzk.", ".kzZZSZZZZZzzk..", "..kzzZZZzzzzk...", "...kkzzzzzkk....", ".....kkkkk......"),
+    "galho": ("............kk..", "..........kkSk..", "....kk...kSTk...", "....kSk.kSTsk...", ".....kSkSTsk....", ".....kSSTsk.kk..", "......kTSskkSk..", ".....kTSsSSSk...", "....kTSskkkk....", "...kTSsk........", "..kTSsk.........", ".kTSsk..........", ".kSsk...........", "..kk............"),
     "gota": (".......k........", "......kBk.......", "......kBk.......", ".....kBAAk......", ".....kBAAk......", "....kBAAAak.....", "....kBAAAak.....", "....kAAAaak.....", ".....kAaak......", "......kkk......."),
 }
 
@@ -107,8 +109,16 @@ def selecao():
     return im
 
 
+CHAO = {  # soltos no chão, para apanhar com a mão
+    "galho": ("...k..........kk....", "..kSk...kk...kTk....", "...kSkkkTTkkkTsk....", "....kTTTSSTTSskkkk..", ".kkkSSSsskSSSTTTTSk.", "kSTSsskkk.kkkssSSsk.", ".kkkk........kkkkk.."),
+    "seixos": ("......kkkk......", ".....kNNNMk.....", "...kkNNMMMmk....", "..kNNkMMMmmk.kk.", ".kNNMMkmmmkkkNMk", ".kNMMMmkkk.kNMmk", "..kkkkk.....kkk."),
+}
+
+
 def exportar(pasta):
     os.makedirs(pasta, exist_ok=True)
+    for n, l in CHAO.items():
+        desenho(l).save(f"{pasta}/chao_{n}.png")
     for n in PLANTAS:
         folha_plantas(n).save(f"{pasta}/planta_{n}.png")
     canteiro(False).save(f"{pasta}/canteiro_seco.png"); canteiro(True).save(f"{pasta}/canteiro_molhado.png"); selecao().save(f"{pasta}/canteiro_selecao.png")

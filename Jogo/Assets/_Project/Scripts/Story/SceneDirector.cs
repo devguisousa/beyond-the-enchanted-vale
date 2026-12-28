@@ -6,6 +6,7 @@ using EnchantedVale.Characters;
 using EnchantedVale.Dialogue;
 using EnchantedVale.NPCs;
 using EnchantedVale.Player;
+using EnchantedVale.Saving;
 using EnchantedVale.Sound;
 using EnchantedVale.UI;
 using EnchantedVale.World;
@@ -23,7 +24,7 @@ namespace EnchantedVale.Story
     public sealed class SceneDirector : MonoBehaviour
     {
         const string ChoicePrefix = "Escolha:", HeroActor = "heroi";
-        const float LettersPerSecond = 38f, SyllableGap = 0.105f, BubbleGap = 8f, ScreenEdge = 8f, StepIn = 0.5f, FarFromHome = 15f;
+        const float LettersPerSecond = 38f, SyllableGap = 0.105f, BubbleGap = 8f, ScreenEdge = 8f, StepIn = 0.5f, FarFromHome = 15f, AnotherMap = 45f;
         const int ReferenceWidth = 640, ReferenceHeight = 360;
 
         [Serializable]
@@ -38,6 +39,7 @@ namespace EnchantedVale.Story
         [SerializeField] PlayerController player;
         [SerializeField] CameraFollow view;
         [SerializeField] GameTime time;
+        [SerializeField] SaveManager bag;
         [SerializeField] Space[] spaces;
         [SerializeField] Sprite[] emotes;
         [SerializeField] SceneStage.Face[] faces;
@@ -187,6 +189,8 @@ namespace EnchantedVale.Story
                 return;
             }
             actor.Npc.IsPuppet = false;
+            // quem veio de outro mapa não tem caminho a pé: some de cena e aparece onde estava
+            if (Vector2.Distance(actor.Origin, actor.Body.position) > AnotherMap) Put(actor, actor.Origin);
             // quem tem rotina caminha de volta a ela; quem mora na cena, como a Lina, só volta se saiu do lugar dela
             if (!actor.Npc.Resume() && Vector2.Distance(actor.Origin, actor.Body.position) > FarFromHome) Put(actor, actor.Origin);
         }
@@ -232,6 +236,9 @@ namespace EnchantedVale.Story
                 case StepKind.Bright: yield return Cover(0f); break;
                 case StepKind.Hour: time.Clock.SetHour(step.Number); break;
                 case StepKind.Carry: GameObject.Find(step.Target.Replace('_', ' ')).transform.position = PointOf(step); break;
+                case StepKind.Give: bag.Deliver(step.Target, (int)step.Number); break;
+                case StepKind.Take: bag.TakeAway(step.Target, (int)step.Number); break;
+                case StepKind.Pay: player.Inventory.Wallet.Add((int)step.Number); SoundPlayer.Play(Sfx.Coins); break;
                 case StepKind.Remember: player.Story.Add(step.Target); break;
                 case StepKind.Stage: if (!skipping || step.Target.Length == 0) stage.Open(step.Target); break;
             }

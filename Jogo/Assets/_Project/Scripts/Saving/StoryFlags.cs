@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -9,8 +10,14 @@ namespace EnchantedVale.Saving
         readonly HashSet<string> flags = new();
 
         public bool Has(string id) => flags.Contains(id);
-        public void Add(string id) => flags.Add(id);
-        public string[] ToArray() => flags.OrderBy(f => f, System.StringComparer.Ordinal).ToArray();
+        /// <summary>Algo novo aconteceu. Carregar um jogo não avisa.</summary>
+        public event Action Changed;
+
+        public void Add(string id)
+        {
+            if (flags.Add(id)) Changed?.Invoke();
+        }
+        public string[] ToArray() => flags.OrderBy(f => f, StringComparer.Ordinal).ToArray();
 
         public void Load(IEnumerable<string> ids)
         {

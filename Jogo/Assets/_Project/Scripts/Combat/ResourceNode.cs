@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.Sound;
@@ -9,7 +10,7 @@ namespace EnchantedVale.Combat
 {
     /// <summary>Pedra ou veio de minério que se quebra a pancadas. Volta depois de alguns dias.</summary>
     [RequireComponent(typeof(SpriteRenderer), typeof(Collider2D))]
-    public sealed class ResourceNode : MonoBehaviour
+    public sealed class ResourceNode : MonoBehaviour, IInteractable
     {
         const int DaysToReturn = 3;
         static readonly List<ResourceNode> standing = new();
@@ -22,6 +23,9 @@ namespace EnchantedVale.Combat
         [SerializeField] int count = 2;
         [SerializeField] int blows = 3;
         [SerializeField] int experience = 3;
+        [Tooltip("Está solto no chão: apanha-se com a mão, sem bater.")]
+        [SerializeField] bool byHand;
+        [SerializeField] SpriteRenderer prompt;
         [SerializeField] PlayerController hero;
         [SerializeField] GameTime time;
 
@@ -51,10 +55,28 @@ namespace EnchantedVale.Combat
             image = GetComponent<SpriteRenderer>();
             solid = GetComponent<Collider2D>();
             place = transform.position;
+            if (prompt != null) prompt.enabled = false;
             Id = $"{item.Id}@{Mathf.RoundToInt(place.x * 32f)},{Mathf.RoundToInt(place.y * 32f)}";
             // de volta a uma região: o que foi quebrado continua quebrado
             if (remembered.TryGetValue(Id, out int day)) Load(day);
             else Stand();
+        }
+
+        public Vector2 Position => place;
+        public string HintFor(PlayerController player) => !byHand || left <= 0 ? null : player.Inventory.Items.CanAdd(item, count) ? "Pegar" : "Mochila cheia";
+
+        public void SetHighlighted(bool highlighted)
+        {
+            if (prompt != null) prompt.enabled = highlighted;
+        }
+
+        public void Interact(PlayerController player)
+        {
+            if (!player.Inventory.Items.CanAdd(item, count)) return;
+            Break(time.Clock.Day);
+            player.Inventory.Items.Add(item, count);
+            player.Inventory.Announce(item, count);
+            SoundPlayer.Play(Sfx.Pick);
         }
 
         /// <summary>Quando cada veio de uma região descarregada foi quebrado.</summary>
@@ -97,7 +119,7 @@ namespace EnchantedVale.Combat
             left = blows;
             remembered.Remove(Id);
             image.enabled = solid.enabled = true;
-            if (!standing.Contains(this)) standing.Add(this);
+            if (!byHand && !standing.Contains(this)) standing.Add(this);
         }
 
         public void Strike(int force = 1)

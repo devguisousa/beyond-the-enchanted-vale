@@ -52,6 +52,7 @@ namespace EnchantedVale.Farming
                     player.Actions.Play(HeroAction.Plant, Position, () =>
                     {
                         State.Plant(seed);
+                        player.Story.Add("Plantou");
                         SoundPlayer.Play(Sfx.Plant);
                         inventory.Items.RemoveAt(slot);
                         Refresh();
@@ -61,6 +62,7 @@ namespace EnchantedVale.Farming
                     player.Actions.Play(HeroAction.Water, Position, () =>
                     {
                         State.Water();
+                        player.Story.Add("Regou");
                         SoundPlayer.Play(Sfx.Water);
                         // com a animação ligada, a água já aparece no desenho
                         if (!GameSettings.ActionAnimations) FloatingIcon.Show(waterIcon, Position, falls: true);
@@ -69,6 +71,7 @@ namespace EnchantedVale.Farming
                     break;
                 case Action.Harvest:
                     var crop = State.TakeHarvest();
+                    player.Story.Add("Colheu");
                     inventory.Items.Add(crop.Harvest, crop.HarvestCount);
                     if (crop.SeedsReturned > 0) inventory.Items.Add(crop.Seed, crop.SeedsReturned);
                     FloatingIcon.Show(crop.Harvest.Icon, Position);

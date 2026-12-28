@@ -13,6 +13,8 @@ MonoBehaviour:
   m_Name: GameCatalog
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Saving.GameCatalog
   items:
+  - {fileID: 11400000, guid: 3512496c2e02c022cb98fa63fcec4104, type: 2}
+  - {fileID: 11400000, guid: f45378febdb81e9d0a02aba75af2af30, type: 2}
   - {fileID: 11400000, guid: 47046f7eac2185328a2c03fc566f2ac5, type: 2}
   - {fileID: 11400000, guid: 020f3d5416f523d65bb838b49be41b2f, type: 2}
   - {fileID: 11400000, guid: 27018f27e96b90ecc9ff9b1288e02171, type: 2}
