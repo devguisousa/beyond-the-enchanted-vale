@@ -172,6 +172,15 @@ def anel(de, ate, n, fim, semente, larg=5, var=1.2, **k):
     return [mecha(de + passo * (i + .5) + r.uniform(-.24, .24) * passo, fim + r.uniform(-var, var), larg + r.uniform(-.7, .7), fase=r.uniform(0, 6) if fase is None else fase + i * .9, **k) for i in range(n)]
 
 
+def afinar(mechas, queda=8, fecha=2.4, meio=180):
+    """Cabelo comprido que afina até a ponta: de costas, as mechas dos lados são mais curtas e fecham para o meio."""
+    r = []
+    for c in mechas:
+        longe = min(1, abs(c["fi"] - meio) / 85) ** 1.4 if 92 < c["fi"] < 268 else 0
+        r.append(dict(c, fim=c["fim"] - queda * longe, abre=c["abre"] - fecha * longe))
+    return r
+
+
 def limpar(px):
     """Tira o chuvisco: tom que não tem companhia assume o dos vizinhos."""
     novo = {}
