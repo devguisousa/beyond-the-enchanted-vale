@@ -29,6 +29,9 @@ namespace EnchantedVale.World
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Clear() => all.Clear();
 
+        /// <summary>Voltar para casa sempre pode. Ir mais longe depende de a história ter aberto o caminho.</summary>
+        bool IsOpenInStory => to is "vale" or "vila" || inside.Story.Has("Abre:" + to);
+
         void OnEnable() => all.Add(this);
         void OnDisable() => all.Remove(this);
 
@@ -48,7 +51,7 @@ namespace EnchantedVale.World
         {
             if (inside == null || !inside.CanAct) return;
             // na história, as regiões se abrem com os capítulos
-            if (GameSession.IsStory)
+            if (GameSession.IsStory && !IsOpenInStory)
             {
                 if (Time.time < nextReminder) return;
                 nextReminder = Time.time + RemindEvery;

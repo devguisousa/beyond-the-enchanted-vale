@@ -145,10 +145,12 @@ namespace EnchantedVale.Story
         static float Number(string text, int line) => float.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out float value) ? value : throw Wrong(line, text + " não é número");
         static FormatException Wrong(int line, string why) => new($"Missoes.txt, linha {line}: {why}");
 
-        static readonly Regex ItemToken = new(@"\{item:(\w+)/(\d+)\}");
+        static readonly Regex ItemToken = new(@"\{item:(\w+)/(\d+)\}"), IfToken = new(@"\{se ([^;{}]+);([^;{}]*);([^{}]*)\}");
 
         /// <summary>O objetivo com os números de agora.</summary>
         public static string Fill(QuestStep step, Func<string, bool> has, Func<string, int> countOf) =>
-            ItemToken.Replace(step.Goal.Replace("{feitos}", step.Marks.Count(has).ToString()), m => $"{Math.Min(countOf(m.Groups[1].Value), int.Parse(m.Groups[2].Value))}/{m.Groups[2].Value}");
+            IfToken.Replace(
+                ItemToken.Replace(step.Goal.Replace("{feitos}", step.Marks.Count(has).ToString()), m => $"{Math.Min(countOf(m.Groups[1].Value), int.Parse(m.Groups[2].Value))}/{m.Groups[2].Value}"),
+                m => has(m.Groups[1].Value.Trim()) ? m.Groups[2].Value : m.Groups[3].Value);
     }
 }

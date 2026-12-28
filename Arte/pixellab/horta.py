@@ -39,6 +39,8 @@ ICONES = {
     "abobora": ("........VV......", ".......VgV......", "....kkkVVkkk....", "..kkYOkOOOkOkk..", ".kYOOoOYOOoOOok.", ".kYOoOOYOOOoOok.", "kYOOoOYYOOOoOook", "kYOOoOYOOOOoOook", "kYOOoOYOOOOoOook", "kOOOoOOOOOOoOook", ".kOOoOOOOOOoook.", ".kkOoOOOOOOookk.", "...kkooooookk...", ".....kkkkkk....."),
     "moeda": ("................", ".....kkkkkk.....", "...kkxxZZZZkk...", "..kxxZZZZZZZzk..", ".kxxZZzzzzZZZzk.", ".kxZZzxxZZzZZzk.", "kxxZzxZZZZZzZZzk", "kxZZzxZkkZZzZZzk", "kxZZzZZkkZZzZZzk", "kxZZzZZZZZZzZzzk", ".kZZZzZZZZzZZzk.", ".kZZZZzzzzZZzzk.", "..kZZZZZZZZzzk..", "...kkzzzzzzkk...", ".....kkkkkk....."),
     "pao": ("................", "................", "......kkkkk.....", "....kkTTTTSkk...", "...kTTkTTSSSSk..", "..kTTTkTSkSSZSk.", ".kTTSTTTSkSSZZk.", ".kTSSTkSSSSkZZk.", ".kSSSSkSSZSkZzk.", ".kZSSSSSZZZZzzk.", ".kzZZSZZZZZzzk..", "..kzzZZZzzzzk...", "...kkzzzzzkk....", ".....kkkkk......"),
+    "geada": ("................", ".....kk..kk.....", "....kNNkkNNk....", "....kNBNNBNk....", ".....kNxxNk.....", "...kkNBxxBNkk...", "..kNNBNNNNBNNk..", "...kkkNBBNkkk...", ".....kkNNkk.....", ".......kGk......", "...kk..kGk......", "..kVGk.kGkkk....", "...kGGkkGGVk....", "....kkkkGkk....."),
+    "lua": ("................", "......kkkk......", "....kkBBBAkk....", "...kBBNBBAAAk...", "..kBNNBBBAAaak..", "..kBBBBNBAAaak..", ".kABBBBBAAAaaak.", ".kkaaaaaaaaaakk.", "...kkNNMNNkk....", ".....kNNMk......", ".....kNNMk......", ".....kNNMk......", "....kNNMMMk.....", ".....kkkkk......"),
     "galho": ("............kk..", "..........kkSk..", "....kk...kSTk...", "....kSk.kSTsk...", ".....kSkSTsk....", ".....kSSTsk.kk..", "......kTSskkSk..", ".....kTSsSSSk...", "....kTSskkkk....", "...kTSsk........", "..kTSsk.........", ".kTSsk..........", ".kSsk...........", "..kk............"),
     "gota": (".......k........", "......kBk.......", "......kBk.......", ".....kBAAk......", ".....kBAAk......", "....kBAAAak.....", "....kBAAAak.....", "....kAAAaak.....", ".....kAaak......", "......kkk......."),
 }
@@ -110,6 +112,7 @@ def selecao():
 
 
 CHAO = {  # soltos no chão, para apanhar com a mão
+    "lua": ("................", "......kkkk......", "....kkBBBAkk....", "...kBBNBBAAAk...", "..kBNNBBBAAaak..", "..kBBBBNBAAaak..", ".kABBBBBAAAaaak.", ".kkaaaaaaaaaakk.", "...kkNNMNNkk....", ".....kNNMk......", ".....kNNMk......", ".....kNNMk......", "....kNNMMMk.....", ".....kkkkk......"),
     "galho": ("...k..........kk....", "..kSk...kk...kTk....", "...kSkkkTTkkkTsk....", "....kTTTSSTTSskkkk..", ".kkkSSSsskSSSTTTTSk.", "kSTSsskkk.kkkssSSsk.", ".kkkk........kkkkk.."),
     "seixos": ("......kkkk......", ".....kNNNMk.....", "...kkNNMMMmk....", "..kNNkMMMmmk.kk.", ".kNNMMkmmmkkkNMk", ".kNMMMmkkk.kNMmk", "..kkkkk.....kkk."),
 }

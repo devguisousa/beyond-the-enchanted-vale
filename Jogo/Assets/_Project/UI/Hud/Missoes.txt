@@ -11,6 +11,9 @@
 #
 # no objetivo: {feitos} conta quantas marcas do passo já existem; {item:stone/6} mostra quantas pedras há na mochila
 #
+# {se Marca;um texto;outro texto}   escolhe o texto conforme a marca existe ou não
+#
+# Abre:mata libera a passagem para uma região, que na história começa fechada.
 # Marcas que o jogo põe sozinho: inicio, Lugar:vila ao chegar em uma região, Plantou, Regou, Colheu,
 # Cena:nome quando um encontro acontece, e o NomeDoArquivo de cada texto lido ou pessoa conhecida.
 #
@@ -91,6 +94,32 @@ comeca Cena:nome_comeco
   Escrevi. Parece mais certo no papel do que na minha cabeça.
 fim O nome continua raspado. A Lina disse que, enquanto ninguém lembrar o certo, Fubá está valendo.
 
+[febre] Febre na casa ao lado
+comeca Cena:febre
+- Ir à clínica, na rua de baixo do vilarejo | Cena:clinica
+  A Clara veio sozinha, correndo. O Miguel não levantou para pular corda. Ele nunca não pula corda.
+- Achar a flor-de-geada para o Miguel | Cena:cura
+  A febre não desce. A Marina disse o nome de uma erva, olhou para os dois lados e depois disse que não tinha dito.
+fim O Miguel voltou a contar, do quarenta e um. Se perguntarem, foi chá.
+
+[dizem] O que dizem dela
+comeca Cena:clinica
+- Perguntar quem planta na mata ({feitos}/3): à Edith, ao Thorne e à Cecília | Cena:dizem_edith, Cena:dizem_thorne, Cena:dizem_cecilia
+  Alguém planta a flor-de-geada na mata. Todo mundo sabe quem é, e ninguém sabe quem é.
+- Seguir a rua do moinho até o fim, a oeste | Cena:trilha
+  A Edith tem medo. O Thorne deve alguma coisa. A Cecília só tem tomate. Juntando os três: fim da rua do moinho, seguir as pedras em pé, ir de manhã.
+fim O Otávio estava me esperando na saída. Ele não quer saber o nome dela. Só quer que o filho volte a contar.
+
+[casa_mata] A casa na mata
+comeca Cena:trilha
+- Seguir as pedras em pé pela mata até a casa, de dia | Cena:encontro
+  O Thorne disse que são marcos. Quando acabar pedra, é lá.
+- Juntar {se Escolha:preco=cerca;4 galhos ({item:wood/4}) em volta da casa;3 chapéus-de-lua ({item:moon_cap/3}) na beira da trilha} e voltar à Morgana | Erva
+  Ela se chama Morgana. Ouve o Miguel contar quando o vento vem do vilarejo. Fazia três dias que não ouvia.
+- Levar a flor-de-geada à Marina, na clínica | Cena:cura
+  Três pétalas na água quente, uma vez só. Repeti isso o caminho inteiro.
+fim O vilarejo inteiro sabe que ela existe. Queria entender por que ninguém diz.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -124,3 +153,16 @@ fim O nome continua raspado. A Lina disse que, enquanto ninguém lembrar o certo
 @fala SebastiaoFirstMeeting > nome_sebastiao | Cena:nome_comeco
 @fala AmbroseFirstMeeting > nome_ambrose | Cena:nome_comeco
 @fala LinaFirstMeeting > nome_fim | Acredita
+@amanhece dia_da_febre | Cena:nome_fim
+@perto House_Outside_Arrival 3.5 6-18 > febre | dia_da_febre
+@fala DoorClinic > clinica | Cena:febre
+@fala EdithFirstMeeting > dizem_edith | Cena:clinica
+@fala ThorneFirstMeeting > dizem_thorne | Cena:clinica
+@fala CeciliaFirstMeeting > dizem_cecilia | Cena:clinica
+@perto a:5,35.4 3.5 0-24 > trilha | Cena:dizem_edith, Cena:dizem_thorne, Cena:dizem_cecilia
+@perto m:3930,1600 4 0-24 > mata_entrada | Cena:trilha
+@perto m:1728,930 5 5-18 > encontro | Cena:trilha
+@fala MorganaFirstMeeting > encontro | Cena:trilha
+@fala MorganaFirstMeeting > preco_cerca | Escolha:preco=cerca | wood 4
+@fala MorganaFirstMeeting > preco_mata | Escolha:preco=mata | moon_cap 3
+@fala DoorClinic > cura | Erva | frost_flower 1

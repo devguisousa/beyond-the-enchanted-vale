@@ -58,11 +58,7 @@ namespace EnchantedVale.EditorTools
             var toy = NewSprite("Toy", ArtImporter.ImportSingle(FarmingArt + "/chao_cavalinho.png", 0.5f, 1f), 0);
             toy.transform.SetParent(horse.transform, false);
             SetReferences(AddDialogue(horse, 30f, "Olhar"), ("dialogue", TextFor("cavalinho")));
-            var prop = horse.AddComponent<StoryProp>();
-            SetReferences(prop, ("player", hero));
-            var untilTaken = new SerializedObject(prop);
-            untilTaken.FindProperty("until").stringValue = "Cavalinho";
-            untilTaken.ApplyModifiedPropertiesWithoutUndo();
+            During(horse, string.Empty, "Cavalinho");
 
             var mouth = layout.objects.First(o => o.name == "gruta");
             var (first, deep) = (caves[0], caves[1]);
@@ -160,12 +156,17 @@ namespace EnchantedVale.EditorTools
         }
 
         /// <summary>Galhos e pedras soltas, para apanhar com a mão. Voltam depois de alguns dias, então o conserto do telhado nunca fica impossível.</summary>
-        static void Gather(PlayerController hero, GameTime time, string art, ItemData item, params Vector3[] places)
+        static void Gather(PlayerController hero, GameTime time, string art, ItemData item, params Vector3[] places) => Gather(null, null, hero, time, art, item, places);
+
+        /// <param name="glow">Cor da luzinha de quem brilha no escuro.</param>
+        static void Gather(Transform root, Color? glow, PlayerController hero, GameTime time, string art, ItemData item, params Vector3[] places)
         {
             foreach (var place in places)
             {
                 var piece = NewSprite("chao_" + art, ArtImporter.ImportSingle($"{FarmingArt}/chao_{art}.png", 0.5f, 2f), 0);
+                piece.transform.SetParent(root, false);
                 piece.transform.position = Snap(place);
+                if (glow is { } shine) Glow(piece.transform, "Shine", piece.transform.position + Vector3.up * 0.3f, shine, 0.8f, 2.2f);
                 var reach = piece.gameObject.AddComponent<BoxCollider2D>();
                 reach.isTrigger = true;
                 reach.size = new Vector2(0.8f, 0.5f);

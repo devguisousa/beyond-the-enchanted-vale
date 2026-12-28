@@ -287,7 +287,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("bag", UnityEngine.Object.FindFirstObjectByType<SaveManager>()));
             var data = new SerializedObject(director);
             var spaces = data.FindProperty("spaces");
-            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu) };
+            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu) };
             spaces.arraySize = known.Length;
             for (int i = 0; i < known.Length; i++)
             {
@@ -321,8 +321,20 @@ namespace EnchantedVale.EditorTools
             SetArray(data.FindProperty("emotes"), Directory.GetFiles(Root + "/Art/UI/Emotes", "*.png").Select(f => (UnityEngine.Object)Emote(Path.GetFileNameWithoutExtension(f))).ToArray());
             data.ApplyModifiedPropertiesWithoutUndo();
             SetReferences(UnityEngine.Object.FindFirstObjectByType<Bed>(), ("director", director));
+            // com febre, o Miguel não está na praça
+            During(GameObject.Find("Miguel"), "Cena:febre", "Cena:cura", hides: true);
             BuildQuests(hero, hud, director);
             return director;
+        }
+
+        /// <summary>Só existe entre duas marcas da história. Com hides, some durante esse trecho.</summary>
+        static void During(GameObject who, string from, string until, bool hides = false)
+        {
+            var data = new SerializedObject(who.AddComponent<StoryProp>());
+            data.FindProperty("from").stringValue = from;
+            data.FindProperty("until").stringValue = until;
+            data.FindProperty("hides").boolValue = data.FindProperty("alsoInTest").boolValue = hides;
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>As missões, conferidas já na montagem: cena, item e lugar que não existem aparecem aqui, e não no meio do jogo.</summary>

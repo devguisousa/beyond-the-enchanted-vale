@@ -1,6 +1,8 @@
 # Mudanças
 
 ## 2026-12-28
+- Missões 7, 8 e 9: a febre do Miguel, os boatos sobre a mulher da mata e o encontro com a Morgana, com doze cenas, dois itens novos e uma escolha que o jogo lembra.
+- A Mata Calada se abre na história.
 - Missão 6, O nome no brinquedo: três pessoas, três respostas, e o diário pergunta em quem você acredita. O jogo lembra a resposta e o destino do cavalinho.
 - Missão 5, Depois da ponte: a roda da carroça, o cobre, a primeira gruta e um brinquedo com o nome raspado, com sete cenas e uma ilustração.
 - Cenas novas: a foto do pai, a manhã seguinte, a primeira semente e a primeira colheita.

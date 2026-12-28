@@ -48,6 +48,14 @@ namespace EnchantedVale.Tests
         }
 
         [Test]
+        public void ObjetivoMudaConformeAEscolha()
+        {
+            var step = QuestBook.Parse("[a] Uma\ncomeca x\n- Juntar {se Escolha:p=um;4 galhos ({item:wood/4});3 luas} | m\n  N\nfim F").Quests[0].Steps[0];
+            Assert.AreEqual("Juntar 4 galhos (2/4)", QuestBook.Fill(step, m => m == "Escolha:p=um", _ => 2));
+            Assert.AreEqual("Juntar 3 luas", QuestBook.Fill(step, _ => false, _ => 2));
+        }
+
+        [Test]
         public void EncontroPodeEsperarUmaMarcaEProibirOutra()
         {
             var meeting = QuestBook.Parse("[encontros]\n@quando Plantou > semente | dia, !Colheu\n@perto a:36,15.5 2 6-17 > ponte").Meetings[0];

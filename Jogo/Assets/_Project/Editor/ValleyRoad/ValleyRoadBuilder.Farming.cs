@@ -123,9 +123,11 @@ namespace EnchantedVale.EditorTools
 
         static ItemData BreadItem() => Item("bread", "Pão da Cecília", "pao", ItemKind.Material, "Ainda quente. Não é para você.");
         static ItemData WoodenHorse() => Item("wooden_horse", "Cavalinho de madeira", "cavalinho", ItemKind.Material, "Tinha um nome na barriga. Alguém raspou.", 1);
+        static ItemData FrostFlower() => Item("frost_flower", "Flor-de-geada", "geada", ItemKind.Material, "Gelada, mesmo no sol. Três pétalas na água quente, uma vez só.", 5);
+        static ItemData MoonCap() => Item("moon_cap", "Chapéu-de-lua", "lua", ItemKind.Material, "Um cogumelo azul. Às vezes pisca. Melhor não comentar.");
         static ItemData WoodItem() => Item("wood", "Galho seco", "galho", ItemKind.Material, "Seco e firme. O Thorne ia gostar.");
 
-        static Object[] AllItems() => new Object[] { BreadItem(), WoodenHorse(), WoodItem(), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
+        static Object[] AllItems() => new Object[] { BreadItem(), WoodenHorse(), WoodItem(), FrostFlower(), MoonCap(), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
 
         static Object[] AllCrops() => new Object[]
         {

@@ -21,7 +21,7 @@
 # @quadro balanco                   o mesmo, com uma ilustração: Art/UI/Portraits/quadro_balanco_0.png em diante
 # @baloes                           volta aos balões
 #
-# lugares: v = vale, em tiles; a = vilarejo, em tiles; c = dentro de casa, em pixels; g = primeira gruta, em pixels
+# lugares: v = vale, em tiles; a = vilarejo, em tiles; c = dentro de casa, em pixels; g = primeira gruta, e m = Mata Calada, em pixels
 # quem só existe em lembrança, como "menino", está em SceneFaces (ValleyRoadBuilder.Life.cs)
 
 [chegada]
@@ -879,3 +879,346 @@ lina: ...Então leva um pedaço de bolo também.
 @vai fim
 :fim
 @espera 0.5
+
+[febre]
+@segue heroi
+@poe lina v:9.2,21.2 leste
+@poe clara v:19.8,22.4 oeste
+@anda clara v:14.6,21.4 3
+@vira heroi clara
+@vira clara heroi
+@espera 0.6
+clara: A Lina tá aí?
+lina: Tô! Cadê o Miguel?
+@espera 1.1
+clara: Ele não levantou pra pular corda.
+@espera 1.2
+lina: Ele nunca não pula corda.
+clara: Minha mãe falou que é só febre. Ela fala "é só" quando não é só.
+@espera 1.2
+@vira heroi lina
+heroi: Lina, você espera aqui.
+lina: Não.
+@espera 0.9
+heroi: ...Tá. Vem.
+@&anda lina v:19.6,22.8 2.8
+@anda clara v:20.6,22.4 2.8
+@escuro
+@poe lina c:190,176 sul
+@claro
+
+[clinica]
+@segue heroi
+@escuro
+@som Door
+@poe heroi a:28.2,49.3 norte
+@poe lina a:26.2,49.1 norte
+@poe marina a:28.2,46.9 sul
+@claro
+marina: Shhh. Ele pegou no sono agora.
+heroi: É grave?
+@espera 0.9
+marina: É uma febre que não desce. Já dei tudo o que tinha no armário.
+@espera 0.5
+lina: Ele contou até quanto ontem?
+@espera 1
+marina: ...Sessenta e dois.
+lina: Então ele vai querer contar o resto.
+@espera 1.3
+@emocao marina gota
+marina: Entra, meu bem. Segura a mão dele um pouquinho pra mim? Ele ia gostar.
+@anda lina a:28,47.2 1.6
+@som Door
+@poe lina c:190,176 sul
+@espera 0.7
+@anda marina a:28.2,47.4 1
+marina: Tem uma erva. Flor-de-geada. Baixa qualquer febre em uma noite.
+heroi: Onde eu acho?
+@vira marina leste
+@espera 0.8
+@vira marina oeste
+@espera 0.8
+@vira marina heroi
+marina: Só uma pessoa planta. Lá na mata.
+heroi: Quem?
+@espera 1
+marina: Eu não disse isso. Tá? Eu não disse nada.
+marina: Pergunta por aí. Mas não fala que fui eu que mandei.
+@anda marina a:28.2,46.9 1.4
+@som Door
+@espera 1
+heroi: ...Ninguém me mandou.
+@espera 0.5
+
+[dizem_edith]
+@segue heroi
+@vira edith heroi
+@vira heroi edith
+heroi: Dona Edith, a senhora conhece alguém que planta erva na mata?
+@emocao edith exclama
+@espera 1
+edith: Fala baixo.
+@vira edith leste
+@espera 0.8
+@vira edith heroi
+edith: Não vai lá, querid{o|a}. A gente não vai lá.
+heroi: É pro Miguel.
+@espera 1.4
+edith: ...O da corda.
+@espera 1
+edith: No fim da rua do moinho começa uma trilha. Eu não te falei isso.
+edith: Dizem que a neblina chama a gente pelo nome.
+heroi: E chama?
+@espera 1.5
+edith: Nunca fiquei pra ouvir.
+@espera 0.6
+
+[dizem_thorne]
+@segue heroi
+@vira thorne heroi
+@vira heroi thorne
+heroi: Thorne, você conhece a mulher que mora na mata?
+thorne: Não.
+@espera 1.4
+thorne: Quebrei essa mão aqui. Na serra.
+heroi: E?
+thorne: E tá boa.
+@espera 1.3
+thorne: Tem umas pedras em pé na trilha. São marcos. Segue os marcos. Quando acabar pedra, é lá.
+heroi: Então você conhece.
+@vira thorne sul
+@espera 0.6
+thorne: Eu conheço as pedras.
+@espera 0.6
+
+[dizem_cecilia]
+@segue heroi
+@vira cecilia heroi
+@vira heroi cecilia
+@conversa
+heroi: Cecília, você vende flor-de-geada?
+cecilia: Flor de quê? Tenho louro, hortelã, alho. Alho é ótimo pra tudo. Leva um alho!
+heroi: É da mulher da mata.
+@baloes
+@espera 1.5
+@vira cecilia sul
+@som Rustle
+@espera 0.8
+@vira cecilia heroi
+@conversa
+cecilia: Que mulher? Aqui só tem tomate.
+cecilia: E ela nem atende de tarde.
+heroi: Quem não atende de tarde?
+cecilia: Eu! Eu não atendo de tarde! Tô até fechando, olha!
+@baloes
+@emocao heroi reticencias
+@espera 1
+
+[trilha]
+@segue heroi
+@poe otavio a:2.8,35.2 leste
+@anda heroi a:5,35.4 1.5
+@vira heroi otavio
+@vira otavio heroi
+otavio: Eu vi você perguntando por aí.
+heroi: Eu só...
+@espera 0.8
+otavio: Ele tava contando. Dormindo. Contando a corda.
+@espera 1.6
+otavio: Parou no quarenta.
+@espera 1.8
+otavio: Eu não quero saber o nome dela. Se ela pedir dinheiro, eu arrumo. Se pedir peixe... hoje não tá pra peixe.
+@espera 0.8
+otavio: Só traz.
+@anda otavio a:3.2,33.8 1
+@vira otavio heroi
+@lembra Abre:mata
+@espera 0.8
+heroi: Eu trago.
+@espera 0.6
+
+[mata_entrada]
+@segue heroi
+@anda heroi m:3820,1590 1.2
+@espera 1.2
+heroi: Ficou quieto.
+@espera 1.6
+@camera m:3560,1540 2
+@espera 1
+@segue heroi
+heroi: ...Quieto é só quieto. Anda, {nome}.
+@espera 0.5
+
+[encontro]
+@segue heroi
+@lembra MorganaFirstMeeting
+@poe morgana m:1619,880 norte
+@anda heroi m:1760,985 1.3
+@camera m:1670,900 1.8
+@espera 1
+heroi: Com licença...
+@vira morgana sul
+@emocao morgana exclama
+@espera 0.8
+@segue heroi
+@vira heroi morgana
+morgana: ...Você pisou na sálvia.
+heroi: Eu...
+morgana: Não, no outro pé. Isso. Agora não se mexe.
+@anda morgana m:1728,858 2.1
+@som Door
+@vira morgana sul
+@vira heroi norte
+@espera 0.5
+@conversa
+morgana: Remédio é com o Orvell, lá no vilarejo. Se era curiosidade, pronto. Já viu.
+heroi: É flor-de-geada. É pra um menino. Ele tá com febre faz dias, ele pula corda, e...
+@baloes
+@espera 1.6
+@conversa
+morgana: O que conta alto.
+heroi: Você conhece ele?
+morgana: Quando o vento vem de lá, dá pra ouvir daqui. Parou faz três dias.
+@baloes
+@espera 1.8
+@conversa
+morgana: Flor-de-geada eu tenho. De graça, eu não dou.
+heroi: Quanto é?
+morgana: Moeda aqui não serve pra nada. Escolhe.
+@pergunta preco
+> Eu conserto a sua horta. Vi que o cercado caiu. | cerca
+> Eu busco alguma coisa que falta pra você. | mata
+> Cobra o que quiser depois. Ele não pode esperar. | pressa
+:cerca
+morgana: Quatro galhos retos. Reto é reto. Tem uns caídos aqui em volta.
+@baloes
+@vai fim
+:mata
+morgana: Três chapéus-de-lua. É um cogumelo azul, na beira da trilha. Se ele piscar pra você, finge que não viu.
+@baloes
+@vai fim
+:pressa
+@baloes
+@espera 1.6
+@conversa
+morgana: Nunca diga isso pra quem tá vendendo.
+@baloes
+@som Door
+@poe morgana m:1728,846 norte
+@espera 1.6
+@som Door
+@poe morgana m:1728,858 sul
+@conversa
+morgana: Toma. Três pétalas na água quente, uma vez só.
+@baloes
+@da frost_flower 1
+@lembra Erva
+@espera 0.6
+@conversa
+morgana: Você me deve. Eu não cobro duas vezes, mas eu cobro.
+@baloes
+:fim
+@espera 0.5
+
+[preco_cerca]
+@segue heroi
+@vira morgana heroi
+@vira heroi morgana
+heroi: Quatro galhos. Retos.
+@espera 1
+morgana: Esse aqui tá torto.
+@tira wood 4
+heroi: Reto é uma questão de opinião.
+@escuro
+@som Mine
+@espera 0.7
+@som Mine
+@espera 0.9
+@som Mine
+@poe morgana m:1700,880 sul
+@poe heroi m:1660,905 leste
+@claro
+@espera 0.8
+morgana: ...Ficou melhor do que era.
+@espera 0.8
+@conversa
+morgana: Toma. Três pétalas na água quente, uma vez só. Se ele reclamar do gosto, é porque tá melhorando.
+@baloes
+@da frost_flower 1
+@lembra Erva
+heroi: Obrigad{o|a}. De verdade.
+@espera 1
+@vira morgana norte
+morgana: Vai. Ele já perdeu três dias de conta.
+@anda morgana m:1728,858 1.7
+@som Door
+@espera 0.6
+
+[preco_mata]
+@segue heroi
+@vira morgana heroi
+@vira heroi morgana
+heroi: Três chapéus-de-lua. Um deles piscou pra mim.
+@espera 1
+morgana: E você?
+heroi: Fingi que não vi.
+@tira moon_cap 3
+@espera 1.2
+morgana: Hum. Você aprende rápido.
+@conversa
+morgana: Toma. Três pétalas na água quente, uma vez só. Se ele reclamar do gosto, é porque tá melhorando.
+@baloes
+@da frost_flower 1
+@lembra Erva
+heroi: Obrigad{o|a}. De verdade.
+@espera 1
+@vira morgana norte
+morgana: Vai. Ele já perdeu três dias de conta.
+@anda morgana m:1728,858 1.7
+@som Door
+@espera 0.6
+
+[cura]
+@segue heroi
+@escuro
+@som Door
+@poe heroi a:28.2,49.3 norte
+@poe marina a:28.2,46.9 sul
+@claro
+marina: Você demorou. Não. Desculpa. Você não demorou nada.
+@tira frost_flower 1
+@espera 0.6
+marina: Três pétalas?
+heroi: Na água quente. Uma vez só.
+@espera 1.2
+marina: ...É. Eu lembro.
+@som Door
+@escuro
+@espera 1.8
+@poe marina a:30.4,47.6 oeste
+@poe lina a:25.4,48.6 leste
+@poe heroi a:28.2,49.8 norte
+@claro
+@espera 1.2
+@som Door
+@poe miguel a:28.2,46.9 sul
+@espera 1
+miguel: Quarenta e um.
+@espera 1.3
+miguel: Quarenta e dois.
+@emocao lina exclama
+lina: ELE TÁ CONTANDO!
+@&anda lina a:26.8,47.6 3
+@emocao marina coracao
+@espera 1.4
+@vira marina heroi
+marina: {nome}. Se perguntarem, foi chá.
+@espera 0.9
+heroi: Foi chá.
+marina: Obrigada.
+@espera 0.8
+miguel: Quarenta e três. Mãe, esse chá é HORRÍVEL.
+@espera 1.2
+@escuro
+@poe lina c:190,176 sul
+@claro

@@ -1327,6 +1327,57 @@ namespace EnchantedVale.Tests
             Assert.IsNull(GoalNow("nome"));
         }
 
+        [UnityTest, Timeout(400000)]
+        public IEnumerator FebreBoatosEACasaNaMata()
+        {
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:goteira", "Cena:chave", "Cena:bau", "Cena:roda", "Cena:roda_garrick", "Cena:ponte", "Cena:brinquedo", "Cavalinho", "Cena:roda_pronta", "Cena:nome_comeco", "Acredita", "Cena:nome_fim", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim" }) player.Story.Add(mark);
+            player.GetComponent<HeroCombat>().Shelter(9999f);
+            var miguel = GameObject.Find("Miguel");
+            player.Teleport(GameObject.Find("House Inside Arrival").transform.position, Vector2.up);
+            yield return SleepAtHome();
+            yield return SetHour(9f);
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position, Vector2.down);
+            yield return Scene("a Clara vem correndo", "febre_clara", "nunca não pula");
+            Assert.IsFalse(miguel.activeSelf, "doente, ele não está na praça");
+            StringAssert.Contains("clínica", GoalNow("febre"));
+            yield return Use("porta_clinica", "febre_clinica", "Só uma pessoa planta");
+
+            stageDirector.TryPoint("a:5,35.4", out var exit);
+            Assert.IsFalse(player.Story.Has("Abre:mata"));
+            yield return SetHour(10f);
+            yield return Use("Edith", "febre_edith", "neblina chama");
+            yield return Use("Thorne", "febre_thorne", "E tá boa");
+            yield return Use("Cecilia", "febre_cecilia", "só tem tomate");
+            player.Teleport(exit, Vector2.left);
+            yield return Scene("o Otávio espera na saída", "febre_otavio", "Parou no quarenta");
+            Assert.IsTrue(player.Story.Has("Abre:mata"));
+
+            player.Teleport(RegionGate.Between("vila", "mata").transform.position);
+            for (float limit = Time.time + 20f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+            yield return Scene("a mata está quieta", "mata_entrada", "Ficou quieto");
+            Assert.IsFalse(Enemy.Alive.Any(e => { stageDirector.TryPoint("m:2283,1560", out var path); return Vector2.Distance(e.transform.position, path) < 5f; }), "na primeira visita, a trilha está livre");
+            yield return SetHour(10f);
+            stageDirector.TryPoint("m:1760,1000", out var yard);
+            player.Teleport(yard, Vector2.up);
+            yield return Scene("o encontro com a Morgana", "mata_encontro", "O que conta alto");
+            Assert.AreEqual("cerca", stageDirector.AnswerTo("preco"));
+            StringAssert.Contains("galhos (0/4)", GoalNow("casa_mata"));
+            foreach (var piece in ResourceNode.All.Where(n => n.Id.StartsWith("wood") && n.Position.x > 500f).ToArray()) piece.Interact(player);
+            Assert.GreaterOrEqual(Owned("wood"), 4);
+            yield return Use("Morgana", "mata_preco", "melhor do que era");
+            Assert.AreEqual(1, Owned("frost_flower"));
+            StringAssert.Contains("Marina", GoalNow("casa_mata"));
+
+            player.Teleport(RegionGate.Between("mata", "vila").transform.position);
+            for (float limit = Time.time + 20f; (!player.CanAct || player.transform.position.x > 500f) && Time.time < limit;) yield return null;
+            Assert.Less(player.transform.position.x, 200f, "voltar para o vilarejo sempre pode");
+            yield return Use("porta_clinica", "febre_cura", "ELE TÁ CONTANDO");
+            Assert.IsTrue(miguel.activeSelf, "ele voltou");
+            Assert.AreEqual(0, Owned("frost_flower"));
+            foreach (var quest in new[] { "febre", "dizem", "casa_mata" }) Assert.IsNull(GoalNow(quest), quest);
+        }
+
         [UnityTest, Timeout(200000)]
         public IEnumerator MissaoContinuaDepoisDeCarregar()
         {
