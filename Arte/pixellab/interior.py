@@ -5,6 +5,7 @@ sem redimensionar. Assim, o lado de dentro tem o mesmo traço, paleta e desgaste
 de fora. Só tecidos, papéis e objetos pequenos são desenhados aqui, com as cores da casa
 e dos personagens.
 """
+import math
 import os
 import random
 import sys
@@ -176,25 +177,83 @@ def pano(im, x0, y0, w, h, cores, sem):
         n = 2 + (x * 3 // 5) % 3; b.ret(im, x, y0 + h - n, 1, n, cores[2]); b.ponto(im, x, y0 + h - 1, cores[3])
 
 
-def cama(cores, remendo, sem):
-    im = tela(46, 76); r = random.Random(sem)
-    b.ret(im, 1, 14, 44, 56, LINHA)
-    q = c("#cdbb99"); b.ret(im, 5, 16, 36, 22, q); b.ret(im, 36, 16, 5, 22, c("#94805f"))
-    b.ret(im, 8, 17, 30, 14, LINHA); b.ret(im, 9, 18, 28, 12, c("#d9cba9")); b.ret(im, 10, 18, 24, 3, c("#efe3c2")); b.ret(im, 9, 27, 28, 3, c("#a8967a"))
-    for x, y, w in ((15, 23, 9), (17, 24, 5), (28, 22, 5), (12, 26, 4)):
-        b.ret(im, x, y, w, 1, c("#a8967a"))
-    pano(im, 4, 34, 38, 34, cores, sem); b.ret(im, 4, 33, 38, 1, LINHA); b.ret(im, 4, 34, 38, 4, cores[0])
-    for x in range(4, 42):
-        if x * 7 % 5 < 2:
-            b.ret(im, x, 37, 1, 2, cores[1])
-    for x, y, w, h in ((9, 45, 9, 8), (25, 53, 10, 8)):                # remendos costurados
-        b.ret(im, x, y, w, h, c(remendo[0])); b.ret(im, x, y + h - 2, w, 2, c(remendo[1])); b.ret(im, x + w - 2, y, 2, h, c(remendo[1]))
-        for i in range(0, w, 3):
-            b.ponto(im, x + i, y - 1, LINHA); b.ponto(im, x + i, y + h, LINHA)
-    for y, h, s in ((1, 14, 7), (65, 10, 9)):                          # cabeceira e pés
-        b.ret(im, 0, y - 1, 46, h + 2, LINHA); im.paste(madeira(44, h, sem + s), (1, y)); v = viga(h)
-        for x in (1, 39):
-            b.ret(im, x - 1, y - 1, 8, h + 2, LINHA); im.paste(v, (x, y))
+def cama(cores, retalhos, sem, boneca=False):
+    """Cama de tábuas, travesseiro afundado e colcha de retalhos que escorrega pelos lados. 50x84."""
+    im, r, n = tela(50, 84), random.Random(sem), b.ruido(sem + 20, 6)
+    lencol, luz_l, som_l, esc_l = c("#d9cba9"), c("#efe3c2"), c("#a8967a"), c("#7a6a58")
+    q = madeira(38, 26, sem + 7)                                      # cabeceira: tábuas serradas em curva, gastas em cima
+    for x in range(38):
+        topo = 4 + int(((x - 18.5) / 8) ** 2) + (1 if n(x, 3) > .62 else 0)
+        b.ret(im, x + 6, topo - 1, 1, 30 - topo, LINHA)
+        for y in range(topo, 28):
+            p = q.getpixel((x, y - 2)); im.putpixel((x + 6, y), tuple(min(255, int(v * (1.22 if y == topo else 1))) for v in p[:3]) + (255,))
+    def poste(x, y0, y1):
+        b.ret(im, x - 1, y0 + 3, 8, y1 - y0 - 2, LINHA); im.paste(viga(y1 - y0 - 4), (x, y0 + 4))
+        b.ret(im, x, y0 - 1, 6, 1, LINHA); b.ret(im, x - 1, y0, 8, 4, LINHA); b.ret(im, x, y0, 6, 4, MAD[3]); b.ret(im, x + 1, y0, 3, 1, MAD[5]); b.ret(im, x, y0 + 1, 2, 2, MAD[4]); b.ret(im, x, y0 + 3, 6, 1, MAD[1])
+    poste(1, 6, 34); poste(43, 5, 34)
+    b.ret(im, 4, 26, 42, 48, LINHA); b.ret(im, 5, 26, 40, 46, lencol); b.ret(im, 42, 26, 3, 46, som_l); b.ret(im, 5, 26, 40, 2, esc_l)
+    linhas = {20: (13, 36), 21: (10, 39), 22: (9, 40), 23: (8, 41), 33: (8, 41), 34: (9, 40), 35: (11, 38), 36: (14, 31)}
+    for y in range(20, 37):                                          # travesseiro fofo, com a marca da cabeça
+        x0, x1 = linhas.get(y, (7, 42))
+        b.ret(im, x0 - 1, y, x1 - x0 + 3, 1, LINHA)
+        for x in range(x0, x1 + 1):
+            fundo_ = math.hypot((x - 23) / 9.5, (y - 28) / 4.2); k = lencol
+            if y < 24 or x < x0 + 3:
+                k = luz_l
+            if y > 32 or x > x1 - 3:
+                k = som_l
+            if fundo_ < 1:
+                k = som_l if (x - 23) * .5 + (y - 28) < -1.2 else luz_l if (x - 23) * .3 + (y - 28) > 2 else lencol
+            im.putpixel((x, y), k)
+    b.ret(im, 14, 19, 22, 1, LINHA); b.ret(im, 14, 37, 18, 1, LINHA)
+    for x, y, w in ((10, 25, 3), (11, 26, 2), (36, 30, 4), (35, 31, 2), (33, 24, 3)):
+        b.ret(im, x, y, w, 1, som_l)
+    esq = lambda y: 3 - (1 if n(y, 9) > .5 else 0) - (1 if 52 < y < 66 else 0)
+    dir_ = lambda y: 46 + (1 if n(y, 31) > .45 else 0) + (1 if 44 < y < 57 else 0)
+    topo = lambda x: 40 + round(1.6 * math.sin(x * .21 + sem)) + (2 if x > 34 else 0)
+    barra = lambda x: 73 + round(1.5 * math.sin(x * .33 + sem * 2)) + (5 if 27 < x < 39 else 0) - (1 if x < 9 else 0)
+    poste(1, 63, 83); poste(43, 62, 83)                              # pés: baixos, atrás do pano que cai
+    b.ret(im, 7, 69, 36, 14, LINHA); im.paste(tom(madeira(36, 11, sem + 12), .92), (7, 71)); b.ret(im, 7, 70, 36, 1, MAD[5])
+    cel = lambda x, y: ((x + round(2 * n(y, 2)) + sem) // 10, (y + round(3 * n(x, 5))) // 9)
+    for x in range(0, 50):
+        for y in range(36, 82):
+            if not (esq(y) <= x <= dir_(y) and topo(x) <= y <= barra(x)):
+                continue
+            if (y >= 66) and (x < 7 or x > 42):                       # o pano passa por dentro dos postes
+                continue
+            a = cel(x, y); t = retalhos[(a[0] * 7 + a[1] * 5 + (a[0] ^ a[1])) % len(retalhos)]
+            corpo_ = abs(x - 24) / 23                                 # o colchão arredonda o pano
+            k = 1 if corpo_ < .82 else 2
+            dobra = n(x * .55 + y * .5, y * .16)
+            if dobra > .68 and corpo_ < .8:
+                k = 0
+            elif dobra < .30:
+                k = 2
+            if x >= dir_(y) - 1 or y >= barra(x) - 1 or corpo_ > .95 and x > 24:
+                k = 3
+            if y > 70 and k < 2:
+                k = 2
+            im.putpixel((x, y), t[k])
+            if cel(x + 1, y) != a and (y + a[0]) % 3 and k < 3:         # costura à mão, com pontos falhados
+                im.putpixel((x, y), t[3] if (x + y) % 2 else t[2])
+            elif cel(x, y + 1) != a and (x + a[1]) % 3 and k < 3:
+                im.putpixel((x, y), t[3] if (x + y) % 2 else t[2])
+    px = im.load()
+    for x in range(0, 50):                                           # contorno do pano, só onde ele termina
+        y = barra(x) + 1
+        if 7 <= x <= 42:
+            px[x, y] = LINHA
+    for y in range(41, 66):
+        px[max(0, esq(y) - 1), y] = LINHA; px[min(49, dir_(y) + 1), y] = LINHA
+    for x in range(4, 46):                                           # dobra do lençol por cima da colcha
+        y0 = topo(x) - 2; h = 4 + (1 if n(x, 14) > .55 else 0)
+        b.ret(im, x, y0 - 1, 1, 1, esc_l); b.ret(im, x, y0, 1, h, lencol); b.ponto(im, x, y0, luz_l); b.ponto(im, x, y0 + h - 1, som_l); b.ponto(im, x, y0 + h, cores[3])
+        if x % 9 in (3, 4) and h > 4:
+            b.ponto(im, x, y0 + 2, som_l)
+    if boneca:                                                       # boneca de pano da Lina, encostada no travesseiro
+        cab, pele, vest = c("#7a4a2c"), c("#d8b088"), c("#8a4338")
+        b.ret(im, 32, 28, 8, 14, LINHA); b.ret(im, 31, 30, 10, 3, LINHA); b.ret(im, 33, 29, 6, 5, pele); b.ret(im, 32, 29, 7, 2, cab); b.ret(im, 32, 31, 1, 3, cab); b.ret(im, 39, 30, 1, 4, cab)
+        b.ponto(im, 34, 32, LINHA); b.ponto(im, 37, 32, LINHA); b.ret(im, 33, 34, 6, 6, vest); b.ret(im, 34, 34, 2, 5, c("#b0604a")); b.ret(im, 31, 35, 2, 2, pele); b.ret(im, 39, 36, 2, 2, pele); b.ret(im, 33, 40, 2, 2, pele); b.ret(im, 37, 40, 2, 2, pele)
     return im
 
 
@@ -217,16 +276,23 @@ def fogao():
     return im
 
 
+def fogos():
+    """Fogo da oficina do PixelLab, em repetição, aparado pela boca de pedra. 16 quadros de 68x98."""
+    import json
+    folha = Image.open(f"{m.ORI}/efeitos/lareira.png").convert("RGBA"); o = []
+    arco = {59: 11, 60: 13, 61: 14, 62: 15, 63: 16}
+    for f in json.load(open(f"{m.ORI}/efeitos/lareira.json"))["frames"]:
+        k = f["frame"]; q = folha.crop((k["x"], k["y"], k["x"] + k["w"], k["y"] + k["h"])); im = tela(68, 98); im.alpha_composite(q, (34 - 24, 87 - 43)); px = im.load()
+        for y in range(98):
+            for x in range(68):
+                if px[x, y][3] and (y < 59 or abs(x + .5 - 34) > arco.get(y, 17)):
+                    px[x, y] = (0, 0, 0, 0)
+        o.append(im)
+    return o
+
+
 def fogo():
-    im = tela(68, 98)
-    linguas = ((22, 5), (24, 9), (26, 8), (28, 14), (30, 18), (32, 16), (34, 21), (36, 15), (38, 17), (40, 10), (42, 12), (44, 6))
-    for x, h in linguas:
-        for j in range(h):
-            f = j / h; k = "#ffe7a0" if f < .3 and 26 < x < 42 else "#ffb545" if f < .55 else "#ee7b2e" if f < .82 else "#b8402a"
-            b.ret(im, x + (1 if j % 5 > 2 else 0), 86 - j, 2, 1, c(k))
-    for x, y in ((25, 72), (39, 66), (31, 63)):
-        b.ponto(im, x, y, c("#ee7b2e"))
-    return im
+    return fogos()[0]
 
 
 def mesa():
@@ -309,8 +375,11 @@ def tapete():
 
 AZUL = [c(x) for x in ("#4f8296", "#33586c", "#24405a", "#1a2740")]
 AMARELO = [c(x) for x in ("#d9a441", "#b07c34", "#80552d", "#4f3129")]
-PECAS = {"interior_fundo": fundo, "cama_heroi": lambda: cama(AZUL, ("#7d6a68", "#5e4c50"), 1), "cama_lina": lambda: cama(AMARELO, ("#8a4338", "#5e2f33"), 4),
-         "fogao": fogao, "fogao_fogo": fogo, "mesa": mesa, "cadeira": cadeira, "estante": estante, "bau": bau, "tapete": tapete}
+MUSGO = [c(x) for x in ("#6f8a5c", "#4d6a4a", "#35503f", "#223430")]
+CINZA = [c(x) for x in ("#94847c", "#75655f", "#584a4c", "#3a3038")]
+TIJOLO = [c(x) for x in ("#b0604a", "#8a4338", "#5e2f33", "#3f2028")]
+PECAS = {"interior_fundo": fundo, "cama_heroi": lambda: cama(AZUL, (AZUL, AZUL, MUSGO, AZUL, CINZA), 1), "cama_lina": lambda: cama(AMARELO, (AMARELO, AMARELO, TIJOLO, AMARELO, MUSGO), 4, True),
+         "fogao": fogao, "mesa": mesa, "cadeira": cadeira, "estante": estante, "bau": bau, "tapete": tapete}
 # nome, centro x e base y, em pixels da sala
 POSICOES = [("tapete", 208, 210), ("cama_heroi", 42, 160), ("cama_lina", 118, 160), ("bau", 168, 116), ("fogao", 370, 118), ("estante", 270, 108), ("mesa", 312, 206), ("cadeira", 262, 200)]
 
@@ -319,6 +388,8 @@ def exportar(pasta):
     os.makedirs(pasta, exist_ok=True)
     for n, f in PECAS.items():
         f().save(f"{pasta}/{n}.png")
+    for i, q in enumerate(fogos()):
+        q.save(f"{pasta}/fogao_fogo_{i:02}.png")
 
 
 def previa(arq):

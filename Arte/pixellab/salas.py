@@ -210,7 +210,7 @@ def pilha(sem):
     return contorno(t)
 
 
-PECAS = {"estalagem_fundo": estalagem, "balcao": balcao, "mesa_redonda1": lambda: mesa_redonda(1), "mesa_redonda2": lambda: mesa_redonda(4), "banquinho": banquinho, "escada": escada, "barris": barris, "lareira": it.fogao, "lareira_fogo": it.fogo, "tapete": it.tapete,
+PECAS = {"estalagem_fundo": estalagem, "balcao": balcao, "mesa_redonda1": lambda: mesa_redonda(1), "mesa_redonda2": lambda: mesa_redonda(4), "banquinho": banquinho, "escada": escada, "barris": barris, "lareira": it.fogao, "tapete": it.tapete,
          "biblioteca_fundo": biblioteca, "estante1": lambda: estante_alta(1), "estante2": lambda: estante_alta(2), "estante3": lambda: estante_alta(5), "estante_falha": lambda: estante_alta(3, True), "escadinha": escadinha, "escrivaninha": escrivaninha, "fichario": fichario, "poltrona": poltrona, "globo": globo, "pilha1": lambda: pilha(1), "pilha2": lambda: pilha(6)}
 # nome, centro x, base y e área sólida (largura, altura) — em pixels da sala
 MOBILIA = {
@@ -225,6 +225,8 @@ def exportar(pasta):
     os.makedirs(pasta, exist_ok=True)
     for n, f in PECAS.items():
         f().save(f"{pasta}/{n}.png")
+    for i, q in enumerate(it.fogos()):
+        q.save(f"{pasta}/lareira_fogo_{i:02}.png")
 
 
 if __name__ == "__main__":
@@ -234,5 +236,5 @@ if __name__ == "__main__":
         for p, x, y, _, _ in sorted(mob, key=lambda e: e[2]):
             im.alpha_composite(q[p], (round(x - q[p].width / 2), y - q[p].height))
             if p == "lareira":
-                im.alpha_composite(q["lareira_fogo"], (round(x - q[p].width / 2), y - q[p].height))
+                im.alpha_composite(it.fogo(), (round(x - q[p].width / 2), y - q[p].height))
         g = Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA").crop((0, 0, 80, 80)); im.alpha_composite(g, (w // 2 - 40, h - 130)); im.convert("RGB").resize((w * 2, h * 2), 0).save(f"{sys.argv[1]}_{n}.png")

@@ -59,7 +59,7 @@ ARCANA = ("#160a33", "#3d1478", "#7f2ee6", "#c45cff", "#ff8ae6", "#ffdcf6", "#ff
 BRASA = ("#2b0a22", "#6a0f36", "#b51d3c", "#ea4630", "#ff8b3a", "#ffcf74", "#fff7e0")
 VERDE, ACO = ("#12302a", "#2c6a50", "#6cc088", "#c4f4b8", "#ffffff"), ("#1c2438", "#5c6a7e", "#9fb0bc", "#dfe8ea", "#ffffff")
 TINTAS = {"fogo": BRASA, "agua": ("#071633", "#0d3b78", "#1f7fd0", "#43c3f0", "#8fe8ff", "#dcfaff", "#ffffff"), "magia": ARCANA}
-MAGIAS = ("dardo", "orbe", "impacto", "circulo", "rastro", "junta_chao", "junta_cristal", "carga_chao", "carga_cristal")
+MAGIAS = ("impacto", "rastro", "junta_chao", "junta_cristal", "carga_chao", "carga_cristal")
 
 
 def tingir(L, de, para):
@@ -75,6 +75,18 @@ def tingir(L, de, para):
                         memo[r, g, z] = para[min(range(len(de)), key=lambda i: sum((u - v) ** 2 for u, v in zip((r, g, z), de[i])))]
                     px[x, y] = memo[r, g, z] + (a,)
         o.append(q)
+    return o
+
+
+def marcas():
+    """O que cada feitiço deixa no chão: acende, esfria e se desfaz. A grande e a pequena de cada tipo, sem os quadros vazios do fim."""
+    o = {}
+    for nome, arquivo in (("marca_fisico", "rachadura"), ("marca_magia", "marca_magia"), ("marca_fogo", "marca_fogo"), ("marca_agua", "marca_agua")):
+        for n, a, w, h in ((nome, arquivo, 136, 88), (nome.replace("marca", "marquinha"), {"rachadura": "rachadurinha"}.get(arquivo, arquivo.replace("marca", "marquinha")), 72, 48)):
+            L = recorte(a, 80, 56, w, h)
+            while not L[-1].getbbox():
+                L.pop()
+            o[n] = L
     return o
 
 
@@ -98,7 +110,7 @@ def efeitos():
     for t in ("agua", "magia"):
         o["acerto_" + t] = tingir(o["acerto"], BRASA, TINTAS[t])
     import feiticos                                                    # feiticos usa este módulo: importa só na hora
-    o.update(feiticos.novos()); return o
+    o.update(feiticos.novos()); o.update(marcas()); return o
 
 
 def exportar(pasta):
