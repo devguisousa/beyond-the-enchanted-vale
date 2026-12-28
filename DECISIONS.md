@@ -85,3 +85,4 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 079 | 2026-12-27 | Armas lendárias | Uma por chefe. Ele a deixa adormecida, e uma missão ligada ao passado dele desperta o poder completo | Nomes, poderes e missões são proposta e passam por aprovação. |
 | 080 | 2026-12-27 | Monstros novos | Entram a besta corcunda de crânio, o espectro de fogo azul, o morcego de asas vermelhas e a fera de galhos azuis, e outros para variar | Pedido do diretor. Os extras são proposta. |
 | 081 | 2026-12-27 | Mapa do mundo | Papel velho da família. O que não foi visitado aparece em rascunho a carvão e ganha tinta e detalhe com a visita | Não revela segredos da história. |
+| 082 | 2026-12-27 | Feitiços | Cada elemento tem explosão, rastro e som próprios: arcano rasga e sussurra, fogo queima e estala, água levanta e borbulha | Pedido do diretor. Sons gerados por código, para ele aprovar ouvindo. |

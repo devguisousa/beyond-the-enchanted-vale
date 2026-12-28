@@ -366,7 +366,7 @@ namespace EnchantedVale.EditorTools
             Clip("wallRise", "muralha_nasce", 18f, fire, 4f);
             Clip("wall", "muralha", 14f, fire, 4.6f);
             Clip("wallFade", "muralha_apaga", 16f, fire, 3f);
-            Clip("meteor", "meteoro", 18f, fire, 5f);
+            Clip("meteor", "meteoro", 20f, fire, 5.5f);
             Clip("moon", "lua", 16f, sea, 3.4f);
             Clip("bubble", "bolha", 12f, sea, 3f);
             Clip("bubbleBurst", "bolha_estoura", 18f, sea, 4.4f);
@@ -390,8 +390,9 @@ namespace EnchantedVale.EditorTools
 
             void Magic(string set, string tint, Color light, string hit)
             {
-                Clip(set + ".trail", "rastro" + tint, 16f, Color.black, 0f);
-                Clip(set + ".impact", "impacto" + tint, 22f, light, 4.6f);
+                Clip(set + ".release", "clarao" + tint, 22f, light, 2.8f);
+                Clip(set + ".trail", "rastro" + tint, 18f, Color.black, 0f);
+                Clip(set + ".impact", "impacto" + tint, 20f, light, 4.6f);
                 Clip(set + ".gatherGround", "junta_chao" + tint, 24f, light, 3f);
                 Clip(set + ".gatherCrystal", "junta_cristal" + tint, 24f, light, 2.4f);
                 Clip(set + ".readyGround", "carga_chao" + tint, 16f, light, 4.6f);
@@ -404,7 +405,7 @@ namespace EnchantedVale.EditorTools
                 var files = Directory.GetFiles(folder, art + "_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, StringComparer.Ordinal);
                 var clip = data.FindProperty(field);
                 // altura do chão no desenho, para os efeitos que nascem dele
-                float? pivot = art == "circulo" || art.StartsWith("redemoinho") ? 68f : art.StartsWith("muralha") ? 20f : art == "meteoro" ? 26f : art == "leviata" ? 54f : art.Contains("_chao") ? 44f : art == "nivel" ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
+                float? pivot = art == "circulo" || art.StartsWith("redemoinho") ? 68f : art.StartsWith("muralha") ? 22f : art == "meteoro" ? 68f : art == "leviata" ? 54f : art.Contains("_chao") ? 44f : art == "nivel" ? 44f : art == "preparo" ? 58f : art == "queda" ? 104f : art == "especial_espada" ? 108f : null;
                 SetArray(clip.FindPropertyRelative("frames"), files.Select(f => ArtImporter.ImportSingle(f, 0.5f, pivot)).ToArray<UnityEngine.Object>());
                 clip.FindPropertyRelative("fps").floatValue = fps;
                 clip.FindPropertyRelative("light").colorValue = light;

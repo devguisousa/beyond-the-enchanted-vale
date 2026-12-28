@@ -28,7 +28,7 @@ namespace EnchantedVale.Combat
             Vector2 ground = prey.transform.position;
             bubble.Stop();
             Effect.Play(library, library.bubbleBurst, ground + Vector2.up * Height, 22);
-            SoundPlayer.PlayAt(Sfx.ImpactWater, ground);
+            SoundPlayer.PlayAt(Sfx.BubblePop, ground);
             CameraShake.Kick(4f);
             caster.HitAround(ground, BurstRadius, damage, DamageKind.Water);
             Destroy(gameObject);

@@ -24,6 +24,7 @@ namespace EnchantedVale.Combat
         [Tooltip("Juntando energia: uma vez, no chão e no cristal.")] public EffectClip gatherGround, gatherCrystal;
         [Tooltip("Carregado: repete até soltar.")] public EffectClip readyGround, readyCrystal;
         public EffectClip hit;
+        [Tooltip("Clarão na mão, no instante em que o feitiço sai.")] public EffectClip release;
     }
 
     /// <summary>As marcas que um tipo de dano deixa no chão.</summary>

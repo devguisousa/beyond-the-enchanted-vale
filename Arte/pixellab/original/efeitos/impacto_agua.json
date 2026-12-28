@@ -1,0 +1,495 @@
+{
+ "frames": [
+  {
+   "filename": "explosao-de-agua 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 1.png",
+   "frame": {
+    "x": 176,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 2.png",
+   "frame": {
+    "x": 352,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 3.png",
+   "frame": {
+    "x": 528,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 4.png",
+   "frame": {
+    "x": 704,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 5.png",
+   "frame": {
+    "x": 0,
+    "y": 176,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 6.png",
+   "frame": {
+    "x": 176,
+    "y": 176,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 7.png",
+   "frame": {
+    "x": 352,
+    "y": 176,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 8.png",
+   "frame": {
+    "x": 528,
+    "y": 176,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 9.png",
+   "frame": {
+    "x": 704,
+    "y": 176,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 10.png",
+   "frame": {
+    "x": 0,
+    "y": 352,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 11.png",
+   "frame": {
+    "x": 176,
+    "y": 352,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 12.png",
+   "frame": {
+    "x": 352,
+    "y": 352,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 13.png",
+   "frame": {
+    "x": 528,
+    "y": 352,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 14.png",
+   "frame": {
+    "x": 704,
+    "y": 352,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 15.png",
+   "frame": {
+    "x": 0,
+    "y": 528,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 16.png",
+   "frame": {
+    "x": 176,
+    "y": 528,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  },
+  {
+   "filename": "explosao-de-agua 17.png",
+   "frame": {
+    "x": 352,
+    "y": 528,
+    "w": 176,
+    "h": 176
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 176,
+    "h": 176
+   },
+   "sourceSize": {
+    "w": 176,
+    "h": 176
+   },
+   "pivot": {
+    "x": 0.5,
+    "y": 0.5454545454545454
+   },
+   "duration": 50
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "explosao-de-agua.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 880,
+   "h": 704
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 88,
+   "y": 96
+  },
+  "frameTags": [
+   {
+    "name": "explosao-de-agua",
+    "from": 0,
+    "to": 17,
+    "direction": "forward"
+   }
+  ]
+ }
+}

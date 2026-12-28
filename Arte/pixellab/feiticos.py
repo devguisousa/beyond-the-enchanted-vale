@@ -65,10 +65,15 @@ def crescer(L, n, de_baixo=True, sem=4):
 
 def novos():
     """Nome -> quadros, para entrar junto com os de efeitos.py."""
-    o = {}; s = ef.quadros("sopro"); e, d = [q.crop((0, 0, 176, 176)) for q in s], [q.crop((176, 0, 352, 176)) for q in s]
-    o["sopro"] = [q for v in ef.por_direcao(ef.esvair(e[:11], 3, 1), ef.esvair(d[:11], 3, 1), 0) for q in v]; o["ave"] = oito("ave", 112); o["lua"] = oito("lua", 96)
-    m = ef.quadros("muralha"); o["muralha_nasce"] = crescer(m, 5); o["muralha"] = m; o["muralha_apaga"] = ef.esvair(m[:3], 3, 3); o["meteoro"] = [q.crop((-25, 0, 151, 172)) for q in ef.quadros("meteoro")][:17]
+    o = {}; s = ef.quadros("sopro"); e, d = [q.crop((0, 0, 208, 208)) for q in s], [q.crop((208, 0, 416, 208)) for q in s]
+    o["sopro"] = [q for v in ef.por_direcao(e, d, 0) for q in v]; o["ave"] = oito("ave", 112); o["lua"] = oito("lua", 96); o["dardo"] = oito("lanca_arcana", 96)
+    m = ef.quadros("muralha"); o["muralha_nasce"] = crescer(m, 5); o["muralha"] = m; o["muralha_apaga"] = ef.esvair(m[:3], 3, 3); o["meteoro"] = [q.crop((-10, 0, 206, 232)) for q in ef.quadros("meteoro")][:21]
     w = ef.quadros("redemoinho"); o["redemoinho_nasce"] = crescer(w, 6, False); o["redemoinho"] = w; o["redemoinho_seca"] = ef.esvair(w[:3], 3, 4)
+    for t, y in (("magia", 88), ("fogo", 96), ("agua", 96)):           # cada elemento explode do seu jeito
+        L = em_volta(ef.quadros("impacto_" + t), 88, y, 176, 176); o["impacto" + ("" if t == "magia" else "_" + t)] = [q for q in L if q.getbbox()]
+    for i, t in enumerate(("", "_fogo", "_agua")):
+        for n, arquivo, w in (("rastro", "rastros", 32), ("clarao", "clarao", 96)):
+            o[n + t] = [q for q in (q.crop((i * w, 0, i * w + w, w)) for q in ef.quadros(arquivo)) if q.getbbox()]
     o["bolha"] = ef.quadros("bolha"); o["bolha_estoura"] = em_volta(ef.quadros("bolha_estoura"), 56, 57, 128, 176); o["leviata"] = leviata(); return o
 
 

@@ -15,11 +15,13 @@ namespace EnchantedVale.Combat
         float radius, pullUntil;
         bool special;
         DamageKind kind;
+        Sfx impact;
 
         /// <param name="special">Não enche a barra de especial de novo.</param>
         /// <param name="pulls">Arrasta as criaturas para o centro até o primeiro golpe.</param>
+        /// <param name="impact">O som de cada golpe. None: o efeito já traz o próprio.</param>
         /// <param name="blows">Quando cada golpe acontece, em segundos, e o dano.</param>
-        public static void Play(HeroCombat caster, EffectLibrary library, EffectClip clip, Vector2 point, float radius, DamageKind kind, bool pulls, bool special, params (float time, float damage)[] blows)
+        public static void Play(HeroCombat caster, EffectLibrary library, EffectClip clip, Vector2 point, float radius, DamageKind kind, bool pulls, bool special, Sfx impact, params (float time, float damage)[] blows)
         {
             Effect.Play(library, clip, point, 19);
             var spell = new GameObject("Area Spell").AddComponent<AreaSpell>();
@@ -29,6 +31,7 @@ namespace EnchantedVale.Combat
             spell.radius = radius;
             spell.kind = kind;
             spell.special = special;
+            spell.impact = impact;
             spell.pullUntil = pulls ? Time.time + blows[0].time : 0f;
             spell.StartCoroutine(spell.Run(blows));
         }
@@ -39,8 +42,8 @@ namespace EnchantedVale.Combat
             foreach (var (time, damage) in blows)
             {
                 while (Time.time - start < time) yield return null;
-                // o eclipse traz a própria explosão
-                if (pullUntil <= 0f) SoundPlayer.PlayAt(HeroMagic.ImpactSound(kind), transform.position);
+                // os golpes seguintes são eco do primeiro
+                SoundPlayer.PlayAt(impact, transform.position, time == blows[0].time ? 1f : 0.55f);
                 caster.HitAround(transform.position, radius, damage, kind, fills: !special);
                 CameraShake.Kick(damage > 40f ? 7f : 3f);
                 if (time == blows[0].time) GroundScar.Leave(library, kind, transform.position, radius);

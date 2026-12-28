@@ -23,7 +23,7 @@ namespace EnchantedVale.Combat
         const float CircleRadius = 2.7f, EclipseRadius = 4.2f, CastReach = 6f;
         const float BreathReach = 2.5f, BreathArc = 42f, WallRadius = 1.5f, WallSeconds = 4f, WhirlRadius = 2.9f, WhirlSeconds = 2.6f;
         const int Meteors = 7;
-        const float MeteorFall = 0.39f, MeteorEvery = 0.17f, MeteorSpread = 2.6f, MeteorRadius = 1.5f;
+        const float MeteorFall = 0.4f, MeteorEvery = 0.17f, MeteorSpread = 2.6f, MeteorRadius = 1.5f;
         // o leviatã sai da água à esquerda do ponto e mergulha à direita, em segundos e em tiles
         const float LeviathanRise = 0.25f, LeviathanDive = 0.74f, LeviathanSpan = 1.94f, LeviathanRadius = 2.4f;
         // movimentos da folha: lançar, canalizar e o corpo do especial
@@ -86,7 +86,7 @@ namespace EnchantedVale.Combat
             view.Override(Frame(ChannelMove, (int)(time * ChannelFps) % Frames));
             if (ground == null) ShowEnergy(Clips.gatherGround, Clips.gatherCrystal, loop: false);
             // o zumbido sobe com a carga e firma quando a orbe está pronta
-            SoundPlayer.StartLoop(Sfx.Charge);
+            SoundPlayer.StartLoop(ChargeSound(Staff.Element));
             SoundPlayer.LoopPitch(ready ? 1.25f : Mathf.Lerp(0.7f, 1.15f, time / ChargeTime));
             if (!ready && time >= ChargeTime)
             {
@@ -94,10 +94,16 @@ namespace EnchantedVale.Combat
                 ShowEnergy(Clips.readyGround, Clips.readyCrystal, loop: true);
                 CameraShake.Kick(2f);
             }
-            Vector2 place = (Staff.Style == WeaponStyle.Staff ? CrystalPlaces : BookPlaces)[(int)view.Facing.View] / 32f;
-            if (view.Facing.Mirrored) place.x = -place.x;
             ground.transform.position = transform.position;
-            crystal.transform.position = (Vector2)transform.position + place;
+            crystal.transform.position = CastingPlace(Staff);
+        }
+
+        /// <summary>De onde a energia sai: o cristal do cajado ou as páginas do livro.</summary>
+        Vector2 CastingPlace(ItemData staff)
+        {
+            Vector2 place = (staff.Style == WeaponStyle.Staff ? CrystalPlaces : BookPlaces)[(int)view.Facing.View] / 32f;
+            if (view.Facing.Mirrored) place.x = -place.x;
+            return (Vector2)transform.position + place;
         }
 
         void ShowEnergy(EffectClip below, EffectClip above, bool loop)
@@ -120,8 +126,8 @@ namespace EnchantedVale.Combat
             bool charged = Time.time - chargeStart >= ChargeTime;
             StopCharging();
             Vector2 direction = combat.AimDirection();
-            if (charged && Spend(HoldEnergy)) StartCoroutine(Cast(direction, HoldSpell));
-            else if (Spend(TapEnergy)) StartCoroutine(Cast(direction, TapSpell));
+            if (charged && Spend(HoldEnergy)) StartCoroutine(Cast(direction, HoldSpell, HoldSound(Staff.Style)));
+            else if (Spend(TapEnergy)) StartCoroutine(Cast(direction, TapSpell, CastSound(Staff.Element)));
         }
 
         /// <summary>O escudo subiu no meio da carga.</summary>
@@ -149,7 +155,7 @@ namespace EnchantedVale.Combat
                 case WeaponStyle.EmberGrimoire: Breathe(power); break;
                 // atravessa todos, mas vai devagar e não vai longe
                 case WeaponStyle.TideGrimoire: Shoot(new Shot { Clip = effects.moon, Angles = 8, Speed = 7.5f, Damage = 0.95f * power, Radius = 0.6f, Seconds = 0.75f, Pierce = 99 }); break;
-                default: Shoot(new Shot { Clip = effects.bolt, Speed = 11f, Damage = power, Radius = 0.28f, Splash = 0.7f, Seconds = 1.6f }); break;
+                default: Shoot(new Shot { Clip = effects.bolt, Angles = 8, Speed = 11f, Damage = power, Radius = 0.28f, Splash = 0.7f, Seconds = 1.6f }); break;
             }
         }
 
@@ -171,7 +177,8 @@ namespace EnchantedVale.Combat
             Vector2 way = lastDirection == Vector2.zero ? view.Facing.Direction : lastDirection;
             shot.Damage *= combat.Edge;
             shot.Kind = Staff.Element;
-            shot.Impact = Clips.impact;
+            // o tamanho do estouro acompanha o alcance: só o feitiço carregado explode grande
+            shot.Impact = shot.Splash >= 1f ? Clips.impact : Clips.release;
             shot.Trail ??= Clips.trail;
             Projectile.Launch(combat, effects, shot, (Vector2)transform.position + way.normalized * 0.7f, way);
         }
@@ -212,12 +219,12 @@ namespace EnchantedVale.Combat
                     FieldSpell.Play(combat, effects, new FieldSpell.Field { Rise = effects.whirlRise, Stay = effects.whirl, Fade = effects.whirlFade, Seconds = WhirlSeconds, Radius = WhirlRadius * size, Damage = damage * 0.45f, TickSeconds = 0.4f, Pull = 3.2f, Kind = DamageKind.Water }, point);
                     break;
                 default:
-                    AreaSpell.Play(combat, effects, effects.runeCircle, point, CircleRadius * size, Staff.Element, false, false, (0.52f, damage * 1.6f), (0.64f, damage * 0.8f), (0.76f, damage * 0.8f));
+                    AreaSpell.Play(combat, effects, effects.runeCircle, point, CircleRadius * size, Staff.Element, false, false, ImpactSound(Staff.Element), (0.52f, damage * 1.6f), (0.64f, damage * 0.8f), (0.76f, damage * 0.8f));
                     break;
             }
         }
 
-        IEnumerator Cast(Vector2 direction, Action release)
+        IEnumerator Cast(Vector2 direction, Action release, Sfx sound)
         {
             lastDirection = direction;
             var staff = Staff;
@@ -229,7 +236,8 @@ namespace EnchantedVale.Combat
                 if (i == ReleaseFrame && Staff == staff)
                 {
                     release();
-                    SoundPlayer.Play(CastSound(staff.Element));
+                    Effect.Play(effects, effects.MagicOf(staff.Element).release, CastingPlace(staff), 21);
+                    SoundPlayer.Play(sound);
                 }
                 yield return new WaitForSeconds(staff.SwingSeconds * CastRhythm[i] / CastWeight);
             }
@@ -238,13 +246,16 @@ namespace EnchantedVale.Combat
         }
 
         static Sfx CastSound(DamageKind kind) => kind switch { DamageKind.Fire => Sfx.CastFire, DamageKind.Water => Sfx.CastWater, _ => Sfx.Cast };
+        static Sfx ChargeSound(DamageKind kind) => kind switch { DamageKind.Fire => Sfx.ChargeFire, DamageKind.Water => Sfx.ChargeWater, _ => Sfx.Charge };
+        static Sfx HoldSound(WeaponStyle style) => style switch { WeaponStyle.EmberGrimoire => Sfx.CastBird, WeaponStyle.TideGrimoire => Sfx.CastBubble, _ => Sfx.CastOrb };
+        static Sfx GroundSound(WeaponStyle style) => style switch { WeaponStyle.EmberGrimoire => Sfx.FireWall, WeaponStyle.TideGrimoire => Sfx.Whirlpool, _ => Sfx.CastRune };
         public static Sfx ImpactSound(DamageKind kind) => kind switch { DamageKind.Fire => Sfx.ImpactFire, DamageKind.Water => Sfx.ImpactWater, _ => Sfx.Impact };
 
         // ---------------------------------------------------------------- chão e especiais
         public bool CastCircle(Vector2 point)
         {
             if (Staff == null || !combat.IsFree || !Spend(GroundEnergy)) return false;
-            StartCoroutine(Cast(point - (Vector2)transform.position, () => GroundSpell(point)));
+            StartCoroutine(Cast(point - (Vector2)transform.position, () => GroundSpell(point), GroundSound(Staff.Style)));
             return true;
         }
 
@@ -267,7 +278,7 @@ namespace EnchantedVale.Combat
             view.Tick(Vector2.zero, point - (Vector2)transform.position, 0f);
             ShowEnergy(Clips.readyGround, Clips.readyCrystal, loop: true);
             crystal.transform.position = (Vector2)transform.position + Vector2.up * 2.3f;
-            AreaSpell.Play(combat, effects, effects.eclipse, point, EclipseRadius, staff.Element, true, true, (blowAt, damage * 5f), (blowAt + 0.25f, damage));
+            AreaSpell.Play(combat, effects, effects.eclipse, point, EclipseRadius, staff.Element, true, true, Sfx.None, (blowAt, damage * 5f), (blowAt + 0.25f, damage));
             float start = Time.time;
             while (Time.time - start < holdUntil)
             {
@@ -296,7 +307,8 @@ namespace EnchantedVale.Combat
             {
                 // o primeiro cai no alvo; os outros, espalhados e em desordem
                 Vector2 place = i == 0 ? point : point + UnityEngine.Random.insideUnitCircle * MeteorSpread;
-                AreaSpell.Play(combat, effects, effects.meteor, place, MeteorRadius, DamageKind.Fire, false, true, (MeteorFall, damage * 1.9f));
+                SoundPlayer.PlayAt(Sfx.MeteorFall, place);
+                AreaSpell.Play(combat, effects, effects.meteor, place, MeteorRadius, DamageKind.Fire, false, true, Sfx.MeteorHit, (MeteorFall, damage * 1.9f));
                 yield return Body(4 + i % 2, MeteorEvery);
             }
             yield return Body(6, 0.12f);
@@ -312,7 +324,7 @@ namespace EnchantedVale.Combat
             for (int i = 0; i < 4; i++) yield return Body(i, 0.09f);
             bool flip = view.Facing.Mirrored;
             Vector2 side = Vector2.right * (flip ? -LeviathanSpan : LeviathanSpan);
-            SoundPlayer.Play(Sfx.ImpactWater);
+            SoundPlayer.Play(Sfx.LeviathanRoar);
             Effect.Play(effects, effects.leviathan, point, 19, flip);
             StartCoroutine(Splash(point - side, LeviathanRise, damage * 2.4f));
             StartCoroutine(Splash(point + side, LeviathanDive, damage * 3.4f));

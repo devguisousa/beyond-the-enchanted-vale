@@ -1,0 +1,235 @@
+{
+ "frames": [
+  {
+   "filename": "clarao-na-mao 0.png",
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 96
+   },
+   "pivot": {
+    "x": 0.16666666666666666,
+    "y": 0.5
+   },
+   "duration": 45
+  },
+  {
+   "filename": "clarao-na-mao 1.png",
+   "frame": {
+    "x": 288,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 96
+   },
+   "pivot": {
+    "x": 0.16666666666666666,
+    "y": 0.5
+   },
+   "duration": 45
+  },
+  {
+   "filename": "clarao-na-mao 2.png",
+   "frame": {
+    "x": 576,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 96
+   },
+   "pivot": {
+    "x": 0.16666666666666666,
+    "y": 0.5
+   },
+   "duration": 45
+  },
+  {
+   "filename": "clarao-na-mao 3.png",
+   "frame": {
+    "x": 0,
+    "y": 96,
+    "w": 288,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 96
+   },
+   "pivot": {
+    "x": 0.16666666666666666,
+    "y": 0.5
+   },
+   "duration": 45
+  },
+  {
+   "filename": "clarao-na-mao 4.png",
+   "frame": {
+    "x": 288,
+    "y": 96,
+    "w": 288,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 96
+   },
+   "pivot": {
+    "x": 0.16666666666666666,
+    "y": 0.5
+   },
+   "duration": 45
+  },
+  {
+   "filename": "clarao-na-mao 5.png",
+   "frame": {
+    "x": 576,
+    "y": 96,
+    "w": 288,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 96
+   },
+   "pivot": {
+    "x": 0.16666666666666666,
+    "y": 0.5
+   },
+   "duration": 45
+  },
+  {
+   "filename": "clarao-na-mao 6.png",
+   "frame": {
+    "x": 0,
+    "y": 192,
+    "w": 288,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 96
+   },
+   "pivot": {
+    "x": 0.16666666666666666,
+    "y": 0.5
+   },
+   "duration": 45
+  },
+  {
+   "filename": "clarao-na-mao 7.png",
+   "frame": {
+    "x": 288,
+    "y": 192,
+    "w": 288,
+    "h": 96
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 288,
+    "h": 96
+   },
+   "sourceSize": {
+    "w": 288,
+    "h": 96
+   },
+   "pivot": {
+    "x": 0.16666666666666666,
+    "y": 0.5
+   },
+   "duration": 45
+  }
+ ],
+ "meta": {
+  "app": "PixelLab VFX Creator",
+  "image": "clarao-na-mao.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 864,
+   "h": 288
+  },
+  "scale": "1",
+  "anchor": {
+   "kind": "origin",
+   "x": 48,
+   "y": 48
+  },
+  "frameTags": [
+   {
+    "name": "clarao-na-mao",
+    "from": 0,
+    "to": 7,
+    "direction": "forward"
+   }
+  ]
+ }
+}

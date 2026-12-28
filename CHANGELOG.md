@@ -1,6 +1,8 @@
 # Mudanças
 
 ## 2026-12-27
+- Feitiços redesenhados: lança arcana, fênix, muralha, meteoro, sopro, uma explosão para cada elemento, rastros e clarão na mão.
+- Cada feitiço com o próprio som, em 20 sons novos com variações.
 - Marcas no chão onde feitiços e pancadas acertam: runa partida, queimado, poça e rachadura, que esfriam e somem.
 - Camas redesenhadas, com colcha de retalhos, e fogo animado na lareira de casa e da estalagem.
 - Criaturas mais fortes.
