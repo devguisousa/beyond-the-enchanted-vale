@@ -59,6 +59,7 @@ Bed, pausa, região nova ou amanhecer -> SaveManager.Capture -> SaveData -> Save
 - `TitleScene` anima a casa à noite atrás do menu. As camadas saem de `Arte/pixellab/tela_inicial.py`, e as posições em pixels são as mesmas nos dois arquivos.
 - `CreditsPanel` mostra `UI/Menu/Creditos.txt`. Quem entrar em `CREDITOS.md` entra ali também.
 - O menu escurece antes de trocar de cena e pede ao `ScreenFader` que abra o jogo a partir do escuro.
+- `GameSession.IsStory` separa a história do modo de teste. O que só existe no teste leva `OnlyInTest` ou entra em `testItems`.
 - `SavesPanel` é a mesma tela para carregar, salvar e abrir lugar para um jogo novo.
 - Campo novo com valor inicial que serve para jogos antigos não muda a versão. Mudou o sentido de um campo: aumentar `SaveData.CurrentVersion` e tratar a versão antiga.
 - Canteiros são salvos pela ordem. Novos canteiros entram sempre no fim da lista.
@@ -68,6 +69,10 @@ Bed, pausa, região nova ou amanhecer -> SaveManager.Capture -> SaveData -> Save
 - Testes chamam `GameSettings.Detach(true)`, para não tocar nas preferências de quem testa.
 - `UI/Common/Common.uss` tem o que todas as telas dividem: letra, moldura de madeira, botões e placas. Tela nova começa por ele.
 - `HeroActions` toca plantar e regar. O efeito acontece no meio do gesto, ou na hora se a animação estiver desligada.
+
+## Montagem e testes
+- `Jogo/testar.sh [filtro]` monta a cena e roda os testes. As capturas ficam em `Jogo/Logs/testes/shots`.
+- `ArtImporter` só reimporta a imagem cujas opções mudaram.
 
 ## Vida do cenário
 - `ValleyRoadBuilder.Life.cs` monta tudo o que se mexe sozinho ou reage. Os desenhos saem de `vida_vale.py` e `vida_gruta.py`, e os lugares das grutas, da lista `vida` em `caverna.py`.

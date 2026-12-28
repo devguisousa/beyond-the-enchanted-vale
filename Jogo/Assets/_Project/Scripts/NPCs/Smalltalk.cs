@@ -28,14 +28,14 @@ namespace EnchantedVale.NPCs
             nextLook = Time.time + LookEvery;
             for (int a = 0; a < people.Length; a++)
                 for (int b = a + 1; b < people.Length; b++)
-                    if (CanStart(people[a]) && CanStart(people[b]) && Near(people[a], people[b])) Start(people[a], people[b]);
+                    if (CanStart(people[a]) && CanStart(people[b]) && Near(people[a], people[b])) Begin(people[a], people[b]);
         }
 
         static bool Near(NpcExpression a, NpcExpression b) => ((Vector2)(a.transform.position - b.transform.position)).sqrMagnitude < Reach * Reach;
 
         bool CanStart(NpcExpression who) => who.Npc.Partner == null && who.Npc.IsPaused && !(tiredUntil.TryGetValue(who, out float until) && Time.time < until);
 
-        void Start(NpcExpression a, NpcExpression b)
+        void Begin(NpcExpression a, NpcExpression b)
         {
             a.Npc.Partner = b.Npc;
             b.Npc.Partner = a.Npc;

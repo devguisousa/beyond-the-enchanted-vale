@@ -123,6 +123,7 @@ namespace EnchantedVale.Saving
             return new SaveData
             {
                 journey = GameSession.Journey,
+                isStory = GameSession.IsStory,
                 playedSeconds = played,
                 place = places.PlaceAt(player.transform.position),
                 health = combat.Vitals.Health,

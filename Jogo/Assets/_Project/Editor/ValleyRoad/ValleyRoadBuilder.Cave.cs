@@ -59,6 +59,7 @@ namespace EnchantedVale.EditorTools
             var stairs = first.objects.First(o => o.name == "escada");
             var top = PointIn(first, stairs.x, stairs.baseY);
             ConnectCave(null, "Ruin Stairs", top + Vector3.up * (13f / Ppu), new Vector2(46f, 40f), 44f, "Descer", top + Vector3.down * 0.7f, deep, "Subir", fader);
+            foreach (var part in new[] { GameObject.Find("Ruin Stairs"), GameObject.Find("Cave gruta").transform.Find("escada").gameObject }) part.AddComponent<OnlyInTest>();
 
             SetReferences(hero.GetComponent<HeroCombat>(), ("time", time), ("fader", fader), ("wakePlace", GameObject.Find("House Inside Arrival").transform));
             var lamp = Glow(hero.transform, "Cave Lamp", hero.transform.position + Vector3.up * 0.8f, new Color(1f, 0.8f, 0.56f), 0.8f, 5.5f);
@@ -251,7 +252,7 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("area").rectValue = area;
             // os pequenos variam de nível, para a gruta não ser toda igual
             data.FindProperty("level").intValue = KindOf(name).Level + (name is "slime" or "fungo" ? index % 2 : 0);
-            SetArray(data.FindProperty("levelDigits"), Digit(-17f), Digit(-13f));
+            SetArray(data.FindProperty("levelDigits"), Digit(-21f), Digit(-17f), Digit(-13f));
             // um em cada três pequenos some à noite
             data.FindProperty("presence").enumValueIndex = (int)(name is "slime" or "fungo" && index % 3 == 2 ? Presence.Day : Presence.Always);
             if (name == "enraizado") data.FindProperty("disguised").boolValue = true;

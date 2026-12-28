@@ -42,7 +42,9 @@ namespace EnchantedVale.UI
             }
             title = Write(root, "talent-title");
             text = Write(root, "talent-text");
-            root.Add(learn = new Button(Learn) { name = "talent-learn", text = "Aprender" });
+            root.Add(learn = new Button { name = "talent-learn", text = "Aprender" });
+            // segurar continua gastando pontos, para não clicar dezenas de vezes
+            learn.clickable = new Clickable(Learn, 420, 90);
             learn.AddToClassList("wood-button");
         }
 
@@ -80,8 +82,10 @@ namespace EnchantedVale.UI
                 button.EnableInClassList("chosen", talent == chosen);
                 button.EnableInClassList("locked", growth.SpentIn(info.Branch) < info.Needs && growth.RankOf(talent) == 0);
                 button.EnableInClassList("ready", growth.CanLearn(talent));
-                var pips = button.Q("pips");
-                for (int i = 0; i < pips.childCount; i++) pips[i].EnableInClassList("full", i < growth.RankOf(talent));
+                int rank = growth.RankOf(talent);
+                button.Q("rank-fill").style.width = Length.Percent(rank * 100f / TalentInfo.MaxRank);
+                button.EnableInClassList("complete", rank == TalentInfo.MaxRank);
+                button.Q<Label>("rank").text = rank > 0 ? rank.ToString() : string.Empty;
             }
             ShowChosen();
         }
@@ -90,7 +94,7 @@ namespace EnchantedVale.UI
         {
             var info = TalentInfo.Of(chosen);
             int rank = growth.RankOf(chosen), missing = info.Needs - growth.SpentIn(info.Branch);
-            title.text = $"{info.Name}   {rank}/{TalentInfo.MaxRank}";
+            title.text = $"{info.Name}   {rank}/{TalentInfo.MaxRank}" + (rank > 0 ? $"   agora {info.Amount(rank)}" : string.Empty);
             text.text = rank == TalentInfo.MaxRank ? info.Describe(rank)
                 : missing > 0 ? $"{info.Describe(rank + 1)} Faltam {missing} {(missing == 1 ? "ponto" : "pontos")} em {TalentInfo.NameOf(info.Branch)}."
                 : (rank > 0 ? "Próximo: " : string.Empty) + info.Describe(rank + 1);
@@ -105,15 +109,10 @@ namespace EnchantedVale.UI
             picture.AddToClassList("talent-icon");
             picture.style.backgroundImage = new StyleBackground(icon);
             button.Add(picture);
-            var pips = new VisualElement { name = "pips", pickingMode = PickingMode.Ignore };
-            pips.AddToClassList("pips");
-            for (int i = 0; i < TalentInfo.MaxRank; i++)
-            {
-                var pip = new VisualElement { pickingMode = PickingMode.Ignore };
-                pip.AddToClassList("pip");
-                pips.Add(pip);
-            }
-            button.Add(pips);
+            var track = Add(button, null);
+            track.AddToClassList("rank-track");
+            Add(track, "rank-fill");
+            Write(button, "rank");
             return button;
         }
 

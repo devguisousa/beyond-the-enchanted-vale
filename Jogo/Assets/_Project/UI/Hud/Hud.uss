@@ -228,9 +228,10 @@ Label { margin: 0; padding: 0; }
 .talent-icon { width: 32px; height: 32px; }
 .talent.locked .talent-icon { opacity: 0.35; }
 .talent.chosen { background-color: rgba(200, 140, 70, 0.4); }
-.pips { flex-direction: row; margin-top: 2px; }
-.pip { width: 7px; height: 7px; margin: 0 1px; background-image: url("../../Art/UI/Frames/qualidade_vazia.png"); }
-.pip.full { background-image: url("../../Art/UI/Frames/qualidade.png"); }
+.rank-track { width: 32px; height: 6px; margin-top: 2px; padding: 1px; background-color: rgb(74, 48, 50); }
+#rank-fill { height: 4px; background-color: rgb(232, 170, 66); }
+.talent.complete #rank-fill { background-color: rgb(140, 176, 84); }
+#rank { position: absolute; right: 2px; top: 22px; font-size: 14px; color: rgb(255, 246, 224); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(60, 30, 34); }
 #talent-title { position: absolute; left: 130px; top: 134px; font-size: 15px; color: rgb(74, 42, 38); }
 #talent-text { position: absolute; left: 130px; top: 149px; width: 208px; font-size: 13px; white-space: normal; color: rgb(104, 76, 62); }
 #talent-learn { position: absolute; left: 346px; top: 148px; width: 72px; }
@@ -304,7 +305,7 @@ Label { margin: 0; padding: 0; }
 .scene-bar { position: absolute; left: 0; right: 0; height: 38px; background-color: rgb(10, 12, 24); transition-property: translate; transition-duration: 0.5s; transition-timing-function: ease-in-out; }
 #scene-top { top: 0; translate: 0 -39px; }
 #scene-bottom { bottom: 0; translate: 0 39px; }
-.in-scene .scene-bar { translate: 0 0; }
+.in-scene #scene-top, .in-scene #scene-bottom { translate: 0 0; }
 .in-scene #clock, .in-scene #purse, .in-scene #bottom, .in-scene #saved-note, .in-scene #notice { opacity: 0; }
 #place-title { position: absolute; left: 0; right: 0; top: 58px; align-items: center; opacity: 0; transition-property: opacity; transition-duration: 0.6s; }
 #place-title.showing { opacity: 1; }

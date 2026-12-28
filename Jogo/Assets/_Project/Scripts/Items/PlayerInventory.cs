@@ -1,4 +1,5 @@
 using System;
+using EnchantedVale.Saving;
 using UnityEngine;
 
 namespace EnchantedVale.Items
@@ -12,6 +13,8 @@ namespace EnchantedVale.Items
         [Serializable] struct StartingItem { public ItemData item; public int count; }
 
         [SerializeField] StartingItem[] startingItems;
+        [Tooltip("Só no modo de teste: o que na história ainda vai ser encontrado.")]
+        [SerializeField] StartingItem[] testItems;
 
         public Inventory Items { get; } = new(Capacity);
         public Wallet Wallet { get; } = new();
@@ -26,6 +29,8 @@ namespace EnchantedVale.Items
         void Awake()
         {
             foreach (var s in startingItems) Items.Add(s.item, s.count);
+            if (GameSession.IsStory) return;
+            foreach (var s in testItems) Items.Add(s.item, s.count);
         }
 
         public void Warn(string message) => Warned?.Invoke(message);

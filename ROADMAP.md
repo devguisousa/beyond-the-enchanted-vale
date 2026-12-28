@@ -5,6 +5,9 @@ Ordem aprovada na decisão 060. A atualização visual e de interfaces entra ago
 ## Pronto
 Mapa inicial, casa, vilarejo, tempo, horta, loja, salvamento, 29 moradores com rotina, relações, estalagem, biblioteca e combate com dez armas, magia de três elementos e seis criaturas.
 
+## Onde estamos
+O capítulo 1 está aprovado, em `HISTORIA.md`. A ordem é: missões e diário, colcha de memórias com gestos e perguntas, capítulo 1 com as cenas, a volta marcada e os sinos na primeira gruta, e então as regiões e cavernas, uma por vez. A roda de feitiços e as armas novas entram pelo modo de teste, entre uma parte e outra.
+
 ## A construir
 | Ordem | Etapa | O que entra |
 |---|---|---|

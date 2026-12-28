@@ -190,7 +190,7 @@ namespace EnchantedVale.Menu
             name.AddToClassList("space-name");
             lines.Add(name);
             lines.Add(new Label(Join($"Dia {data.day}, {HourOf(data)}", Places.NameOf(data.place), PlayedText(data.playedSeconds))) { pickingMode = PickingMode.Ignore });
-            lines.Add(new Label(Join(WhenText(saved.SavedAt, DateTime.Now), saved.IsAuto ? "automático" : "salvo por você")) { pickingMode = PickingMode.Ignore });
+            lines.Add(new Label(Join(WhenText(saved.SavedAt, DateTime.Now), saved.IsAuto ? "automático" : "salvo por você", data.isStory ? string.Empty : "teste")) { pickingMode = PickingMode.Ignore });
             return lines;
         }
 

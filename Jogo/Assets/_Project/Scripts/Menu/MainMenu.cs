@@ -29,7 +29,7 @@ namespace EnchantedVale.Menu
         SavedGame saved;
         int space;
         HeroAppearance chosen;
-        bool leaving;
+        bool leaving, story;
 
         void Start()
         {
@@ -71,7 +71,8 @@ namespace EnchantedVale.Menu
             }
 
             heroName.maxLength = GameSession.MaxNameLength;
-            root.Q<Button>("new-game").clicked += OpenNaming;
+            root.Q<Button>("new-game").clicked += () => OpenNaming(story: true);
+            root.Q<Button>("test-game").clicked += () => OpenNaming(story: false);
             start.clicked += StartNew;
             heroName.RegisterCallback<KeyDownEvent>(e =>
             {
@@ -125,15 +126,18 @@ namespace EnchantedVale.Menu
         void StartIn(int chosenSpace)
         {
             if (leaving) return;
-            GameSession.StartNew(heroName.value, chosen.Id, chosenSpace);
-            GameSession.IsBrandNew = true;
+            GameSession.StartNew(heroName.value, chosen.Id, chosenSpace, story);
+            // no teste, direto ao ponto: sem abertura
+            GameSession.IsBrandNew = story;
             StartCoroutine(Leave());
         }
 
-        void OpenNaming()
+        void OpenNaming(bool story)
         {
+            this.story = story;
+            naming.Q<Label>(className: "panel-title").text = story ? "Quem é você?" : "Modo de teste";
             space = SaveFile.FirstFree();
-            warning.text = space > 0 ? $"Este jogo vai ficar no espaço {space}." : "Todos os espaços estão ocupados. No próximo passo, você escolhe qual dá lugar a este.";
+            warning.text = (story ? string.Empty : "Todas as armas e a ruína, para experimentar.\n") + (space > 0 ? $"Este jogo vai ficar no espaço {space}." : "Todos os espaços estão ocupados. No próximo passo, você escolhe qual dá lugar a este.");
             Show(naming);
             heroName.Focus();
         }

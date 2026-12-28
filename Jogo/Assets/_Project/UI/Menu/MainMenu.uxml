@@ -9,6 +9,7 @@
             <ui:Button name="continue" class="wood-button menu-button" />
             <ui:Button name="load" text="Carregar jogo" class="wood-button menu-button" />
             <ui:Button name="new-game" text="Novo jogo" class="wood-button menu-button" />
+            <ui:Button name="test-game" text="Teste" class="wood-button menu-button" />
             <ui:Button name="settings" text="Configurações" class="wood-button menu-button" />
             <ui:Button name="open-credits" text="Créditos" class="wood-button menu-button" />
             <ui:Button name="quit" text="Sair" class="wood-button menu-button" />

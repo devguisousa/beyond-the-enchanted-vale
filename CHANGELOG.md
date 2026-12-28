@@ -10,6 +10,7 @@
 - Vizinhos param para conversar entre si, e Garrick, Thorne e Davi passam o começo da noite na estalagem.
 - Cenas curtas: a abertura de um jogo novo e a primeira chegada ao vilarejo, à gruta e à ruína. Qualquer tecla pula.
 - Na derrota, o protagonista fecha os olhos ao cair.
+- Botão "Teste" no menu, com todas as armas e a ruína. "Novo jogo" passa a ser a história.
 - Nível máximo 200, com experiência que pesa mais a cada nível, e talentos com 25 graus cada um.
 - Subida de nível nova: dois ramos de luz sobem em volta do protagonista, abrem folhas e estouram, e uma faixa mostra o que ele ganhou.
 - Voz nova nas conversas: uma nota suave por sílaba, que sobe nas perguntas, com o tom de cada pessoa pela idade.

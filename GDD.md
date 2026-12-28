@@ -155,14 +155,15 @@ Só personagens adultos elegíveis podem ter romance.
 - Falas e respostas a presentes dos moradores novos, e respostas a presentes de todos, em `Falas.txt`.
 - Falas de amigo e de próximo para os 18 moradores, em `Falas.txt`.
 - Combate: a energia volta depois de 0,6 s sem gastar.
-- Nível, de 1 a 30. O protagonista começa com 40 de vida e 60 de energia. Cada nível traz 6 de vida, 3 de energia, 3% de força, cura completa e 1 ponto de talento.
+- Nível, de 1 a 200. O protagonista começa com 40 de vida e 60 de energia. Cada nível traz 6 de vida, 3 de energia (1 a partir do nível 30), 3% de força, cura completa e 1 ponto de talento.
+- Experiência para sair de um nível: 50 + 30n + 6n², com n = nível - 1. Contra criaturas do mesmo nível, são cerca de 4 lutas no começo e dezenas no fim.
 - Experiência: vencer criaturas, quebrar minério e colher. Criatura mais de 4 níveis abaixo ensina um quarto. Faltam as missões.
-- Talentos em três caminhos, com 3 graus cada. Os dois últimos de cada caminho pedem 3 pontos gastos nele. São 36 graus para 29 pontos:
+- Talentos em três caminhos, com 25 graus cada. Os dois últimos de cada caminho pedem 10 pontos gastos nele. São 300 graus para 199 pontos, e os primeiros graus rendem mais que os últimos:
   - Golpes: Mão firme (dano), Braço leve (energia), Olho clínico (acertar em cheio, 1,6 vez), Última palavra (fim da sequência).
   - Feitiços: Chama de dentro (dano), Palavra curta (energia), Mãos rápidas (carga da orbe), Roda larga (círculo).
   - Resistência: Casca grossa (vida), Fôlego (energia), Pé leve (esquiva), Bom de garfo (comida).
 - Criaturas têm nível, ao lado da barra de vida, em vermelho quando estão 3 ou mais acima. Cada nível soma 12% de vida e dano. Gruta: 1 a 3. Ruína de teste: 7 a 10.
-- Dez armas, uma de cada tipo, todas na mochila desde o começo por enquanto, para teste. Cada uma tem movimentos, ritmo e especial próprios:
+- Dez armas, uma de cada tipo, todas na mochila só no modo de teste. Cada uma tem movimentos, ritmo e especial próprios:
 
 | Arma | Dano | Energia | Jeito | Especial |
 |---|---|---|---|---|

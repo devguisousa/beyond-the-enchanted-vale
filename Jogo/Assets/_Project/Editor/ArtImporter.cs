@@ -17,6 +17,7 @@ namespace EnchantedVale.EditorTools
         {
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            string before = EditorJsonUtility.ToJson(importer);
             ApplyPixelArt(importer, SpriteImportMode.Single);
 
             var settings = new TextureImporterSettings();
@@ -27,7 +28,8 @@ namespace EnchantedVale.EditorTools
             settings.spritePivot = new Vector2(Mathf.Floor(width * pivotX) / width, (pivotPixelsFromBottom ?? Mathf.Floor(height / 2f)) / height);
             settings.spriteMeshType = SpriteMeshType.FullRect;
             importer.SetTextureSettings(settings);
-            importer.SaveAndReimport();
+            // reimportar é lento, e a montagem da cena passa por todas as imagens: só vale quando algo mudou
+            if (EditorJsonUtility.ToJson(importer) != before) importer.SaveAndReimport();
             return AssetDatabase.LoadAssetAtPath<Sprite>(path);
         }
 
@@ -37,10 +39,12 @@ namespace EnchantedVale.EditorTools
             int tall = cellHeight ?? cell;
             var importer = (TextureImporter)AssetImporter.GetAtPath(path);
             importer.GetSourceTextureWidthAndHeight(out int width, out int height);
+            int columns = width / cell, rows = height / tall;
+            string before = EditorJsonUtility.ToJson(importer);
             ApplyPixelArt(importer, SpriteImportMode.Multiple);
+            if (EditorJsonUtility.ToJson(importer) == before && IsCut(path, columns * rows, cell, tall, pivot, out var ready)) return ready;
             importer.SaveAndReimport();
 
-            int columns = width / cell, rows = height / tall;
             var factory = new SpriteDataProviderFactories();
             factory.Init();
             var provider = factory.GetSpriteEditorDataProviderFromObject(importer);
@@ -72,6 +76,14 @@ namespace EnchantedVale.EditorTools
             if (sprites.Length != columns * rows)
                 throw new InvalidOperationException($"{path}: esperava {columns * rows} sprites, vieram {sprites.Length}.");
             return sprites;
+        }
+
+        /// <summary>A folha já está cortada como se pede: nada a refazer.</summary>
+        static bool IsCut(string path, int count, int cell, int tall, Vector2 pivot, out Sprite[] sprites)
+        {
+            sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().OrderBy(s => s.name, StringComparer.Ordinal).ToArray();
+            var wanted = new Vector2(pivot.x * cell, pivot.y * tall);
+            return sprites.Length == count && sprites.All(s => s.rect.width == cell && s.rect.height == tall && Vector2.Distance(s.pivot, wanted) < 0.01f);
         }
 
         static void ApplyPixelArt(TextureImporter importer, SpriteImportMode mode)

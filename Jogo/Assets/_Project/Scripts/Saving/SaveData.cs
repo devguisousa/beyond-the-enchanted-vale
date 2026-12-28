@@ -24,6 +24,8 @@ namespace EnchantedVale.Saving
         public int version = CurrentVersion;
         /// <summary>Muda a cada jogo novo: diz se dois arquivos são da mesma história.</summary>
         public string journey;
+        /// <summary>Falso no modo de teste, e em tudo o que foi salvo antes de a história existir.</summary>
+        public bool isStory;
         /// <summary>Quando foi gravado, em UTC, e quanto tempo de jogo havia.</summary>
         public long savedAt;
         public double playedSeconds;

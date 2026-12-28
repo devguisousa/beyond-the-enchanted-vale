@@ -166,17 +166,21 @@ namespace EnchantedVale.EditorTools
         static void SetStartingItems(PlayerInventory inventory)
         {
             var data = new SerializedObject(inventory);
-            var list = data.FindProperty("startingItems");
-            var items = new (ItemData item, int count)[] { (WateringCan(), 1), (CarrotSeeds(), 9), (KaleSeeds(), 6), (OldSword(), 1), (WoodenShield(), 1), (OldStaff(), 1) };
-            // por enquanto, todas as armas já vêm na mochila, para testar
-            items = items.Concat(MoreWeapons().Select(w => (w, 1))).ToArray();
-            list.arraySize = items.Length;
-            for (int i = 0; i < items.Length; i++)
-            {
-                list.GetArrayElementAtIndex(i).FindPropertyRelative("item").objectReferenceValue = items[i].item;
-                list.GetArrayElementAtIndex(i).FindPropertyRelative("count").intValue = items[i].count;
-            }
+            Fill("startingItems", (WateringCan(), 1), (CarrotSeeds(), 9), (KaleSeeds(), 6), (OldSword(), 1), (WoodenShield(), 1));
+            // no teste, todas as armas já vêm na mochila
+            Fill("testItems", MoreWeapons().Prepend(OldStaff()).Select(w => (w, 1)).ToArray());
             data.ApplyModifiedPropertiesWithoutUndo();
+
+            void Fill(string field, params (ItemData item, int count)[] items)
+            {
+                var list = data.FindProperty(field);
+                list.arraySize = items.Length;
+                for (int i = 0; i < items.Length; i++)
+                {
+                    list.GetArrayElementAtIndex(i).FindPropertyRelative("item").objectReferenceValue = items[i].item;
+                    list.GetArrayElementAtIndex(i).FindPropertyRelative("count").intValue = items[i].count;
+                }
+            }
         }
 
         static void SetArray(SerializedProperty array, params Object[] values)

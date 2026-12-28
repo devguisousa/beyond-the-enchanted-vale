@@ -10,8 +10,10 @@ namespace EnchantedVale.Progress
     /// </summary>
     public sealed class HeroGrowth
     {
-        public const int MaxLevel = 30;
-        public const float HealthPerLevel = 6f, EnergyPerLevel = 3f;
+        public const int MaxLevel = 200;
+        const float HealthPerLevel = 6f, EnergyPerLevel = 3f, LateEnergyPerLevel = 1f;
+        // daqui em diante a energia cresce devagar: os custos não mudam com o nível, e ela viraria infinita
+        const int EnergySlowsAt = 30;
         const float FirstHealth = 40f, FirstEnergy = 60f, StrengthPerLevel = 0.03f;
         // criatura muito abaixo do herói ensina pouco
         const int EasyGap = 4;
@@ -32,15 +34,18 @@ namespace EnchantedVale.Progress
         /// <summary>Quantos níveis subiu de uma vez.</summary>
         public event Action<int> LeveledUp;
 
-        /// <summary>Experiência para sair de um nível: sobe devagar no começo e pesa no fim.</summary>
-        public static int NeededAt(int level) => 40 + 20 * (level - 1) + 5 * (level - 1) * (level - 1);
+        /// <summary>Experiência para sair de um nível. Cresce mais depressa que a das criaturas: cada nível pede mais lutas que o anterior.</summary>
+        public static int NeededAt(int level) => 50 + 30 * (level - 1) + 6 * (level - 1) * (level - 1);
+
+        public static float HealthAt(int level) => FirstHealth + HealthPerLevel * (level - 1);
+        public static float EnergyAt(int level) => FirstEnergy + EnergyPerLevel * (Math.Min(level, EnergySlowsAt) - 1) + LateEnergyPerLevel * Math.Max(0, level - EnergySlowsAt);
 
         public int RankOf(Talent talent) => ranks[(int)talent];
         public int SpentIn(Branch branch) => TalentInfo.All.Where(t => t.Branch == branch).Sum(t => RankOf(t.Id));
 
         // ---------------------------------------------------------------- o que o combate usa
-        public float MaxHealth => FirstHealth + HealthPerLevel * (Level - 1) + Bonus(Talent.ThickSkin);
-        public float MaxEnergy => FirstEnergy + EnergyPerLevel * (Level - 1) + Bonus(Talent.DeepLungs);
+        public float MaxHealth => HealthAt(Level) + Bonus(Talent.ThickSkin);
+        public float MaxEnergy => EnergyAt(Level) + Bonus(Talent.DeepLungs);
         public float DamageWith(ItemKind kind) => (1f + StrengthPerLevel * (Level - 1)) * (1f + Bonus(kind == ItemKind.Staff ? Talent.InnerFlame : Talent.FirmHand));
         public float BlowCost => 1f - Bonus(Talent.LightArm);
         public float SpellCost => 1f - Bonus(Talent.LongBreath);
@@ -51,7 +56,7 @@ namespace EnchantedVale.Progress
         public float CircleSize => 1f + Bonus(Talent.WideCircle);
         public float FoodPower => 1f + Bonus(Talent.GoodStomach);
 
-        float Bonus(Talent talent) => TalentInfo.Of(talent).PerRank * RankOf(talent);
+        float Bonus(Talent talent) => TalentInfo.Of(talent).At(RankOf(talent));
 
         // ---------------------------------------------------------------- aprender
         public void Gain(int experience)

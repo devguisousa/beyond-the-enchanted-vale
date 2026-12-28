@@ -28,7 +28,8 @@ namespace EnchantedVale.EditorTools
         {
             var part = NewSprite(name, sprite, order);
             part.transform.SetParent(parent, false);
-            part.transform.position = position;
+            // sempre em pixel inteiro: fora da grade, o desenho treme quando a câmera anda
+            part.transform.position = new Vector3(Mathf.Round(position.x * Ppu) / Ppu, Mathf.Round(position.y * Ppu) / Ppu);
             if (shines) part.sharedMaterial = unlit;
             return part;
         }

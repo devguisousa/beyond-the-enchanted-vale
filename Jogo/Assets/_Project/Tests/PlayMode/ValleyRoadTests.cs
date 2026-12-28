@@ -586,6 +586,8 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(cinema.IsPlaying);
             Assert.IsFalse(player.CanAct);
             yield return new WaitForSeconds(3f);
+            var bar = cinema.GetComponent<UIDocument>().rootVisualElement.Q("scene-top");
+            Assert.AreEqual(0f, bar.worldBound.yMin, 0.5f, "a faixa de cima deveria ter fechado");
             Assert.Greater(Camera.main.transform.position.y - player.transform.position.y, 5f, "a câmera mostra a praça");
             if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "cena_vila");
             yield return Tap(Key.Space);
@@ -1787,6 +1789,32 @@ namespace EnchantedVale.Tests
             yield return WaitForValley();
             Assert.AreEqual("woman", UnityEngine.Object.FindFirstObjectByType<PlayerController>().Appearance.Id);
             Assert.AreEqual("Ana", UnityEngine.Object.FindFirstObjectByType<PlayerController>().HeroName);
+            Assert.IsTrue(GameSession.IsStory);
+            var bag = UnityEngine.Object.FindFirstObjectByType<PlayerController>().Inventory.Items;
+            var owned = Enumerable.Range(0, bag.Capacity).Where(i => !bag[i].IsEmpty).Select(i => bag[i].Item.Id).ToArray();
+            CollectionAssert.Contains(owned, "old_sword");
+            CollectionAssert.DoesNotContain(owned, "old_staff", "na história, a magia ainda vai ser encontrada");
+            Assert.IsNull(GameObject.Find("Ruin Stairs"), "a ruína é só do teste");
+            Assert.IsTrue(UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture().isStory);
+        }
+
+        [UnityTest]
+        public IEnumerator MenuTesteAbreComTudo()
+        {
+            yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return new WaitForSecondsRealtime(1.6f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "menu_teste");
+            Press(menu, "test-game");
+            Press(menu, "start");
+            yield return WaitForValley();
+            Assert.IsFalse(GameSession.IsStory);
+            var hero = UnityEngine.Object.FindFirstObjectByType<PlayerController>();
+            var bag = hero.Inventory.Items;
+            CollectionAssert.Contains(Enumerable.Range(0, bag.Capacity).Where(i => !bag[i].IsEmpty).Select(i => bag[i].Item.Id), "tide_grimoire");
+            Assert.IsNotNull(GameObject.Find("Ruin Stairs"));
         }
 
         [UnityTest]

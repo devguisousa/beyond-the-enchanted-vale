@@ -39,7 +39,7 @@ namespace EnchantedVale.Tests
             hero.Gain(HeroGrowth.NeededAt(1) + HeroGrowth.NeededAt(2) + 5);
             Assert.AreEqual(3, hero.Level);
             Assert.AreEqual(5, hero.Experience);
-            hero.Gain(10_000_000);
+            hero.Gain(100_000_000);
             Assert.AreEqual(HeroGrowth.MaxLevel, hero.Level);
             hero.Gain(100);
             Assert.AreEqual(0, hero.Experience);
@@ -48,11 +48,12 @@ namespace EnchantedVale.Tests
         [Test]
         public void TalentosPedemPontosECaminho()
         {
-            var hero = At(6);
+            var hero = At(3 + TalentInfo.MaxRank);
             Assert.IsFalse(hero.Learn(Talent.KeenEye), "o segundo passo do caminho espera o primeiro");
             for (int i = 0; i < TalentInfo.MaxRank; i++) Assert.IsTrue(hero.Learn(Talent.FirmHand));
             Assert.IsFalse(hero.Learn(Talent.FirmHand), "já está completo");
             Assert.IsTrue(hero.Learn(Talent.KeenEye));
+            Assert.AreEqual(1, hero.Points);
             Assert.IsTrue(hero.Learn(Talent.ThickSkin));
             Assert.AreEqual(0, hero.Points);
             Assert.IsFalse(hero.Learn(Talent.ThickSkin), "sem pontos, não aprende");
@@ -69,6 +70,34 @@ namespace EnchantedVale.Tests
 
         [Test]
         public void NinguemAprendeTudo() => Assert.Less(HeroGrowth.MaxLevel - 1, TalentInfo.All.Count * TalentInfo.MaxRank, "sobrar talento é o que faz a escolha valer");
+
+        [Test]
+        public void CadaNivelPedeMaisLutasQueOAnterior()
+        {
+            Assert.AreEqual(200, HeroGrowth.MaxLevel);
+            // uma criatura do nível do herói também ensina mais a cada nível: a conta é em lutas, e não em pontos
+            double Fights(int level) => HeroGrowth.NeededAt(level) / (12.0 * (1.0 + EnemyData.PowerPerLevel * (level - 1)));
+            for (int level = 2; level < HeroGrowth.MaxLevel; level++) Assert.Greater(Fights(level), Fights(level - 1), $"nível {level}");
+        }
+
+        [Test]
+        public void TodoGrauAcrescentaENenhumPassaDoTotal()
+        {
+            foreach (var talent in TalentInfo.All)
+            {
+                Assert.AreEqual(0f, talent.At(0));
+                Assert.AreEqual(talent.Full, talent.At(TalentInfo.MaxRank), 0.001f);
+                for (int rank = 1; rank <= TalentInfo.MaxRank; rank++)
+                {
+                    Assert.Greater(talent.At(rank), talent.At(rank - 1), talent.Name);
+                    Assert.AreNotEqual(talent.Describe(rank - 1), talent.Describe(rank), $"{talent.Name}, grau {rank}: o texto deveria mudar");
+                }
+            }
+            var top = At(200, Enumerable.Repeat(0, 12).Select((_, i) => i is 1 or 5 or 10 ? TalentInfo.MaxRank : 0).ToArray());
+            Assert.Greater(top.BlowCost, 0.3f, "golpear nunca fica de graça");
+            Assert.Greater(top.SpellCost, 0.3f);
+            Assert.Greater(top.DodgeCost, 0.3f);
+        }
 
         [Test]
         public void ListaSegueAOrdemDoJogoSalvo()

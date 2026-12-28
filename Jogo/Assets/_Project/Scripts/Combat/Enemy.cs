@@ -52,7 +52,7 @@ namespace EnchantedVale.Combat
         [SerializeField] Rect area;
         [Tooltip("Zero: o nível da espécie.")]
         [SerializeField, Min(0)] int level;
-        [Tooltip("Dezena e unidade do nível, ao lado da barra de vida.")]
+        [Tooltip("Centena, dezena e unidade do nível, ao lado da barra de vida.")]
         [SerializeField] SpriteRenderer[] levelDigits;
 
         protected Rigidbody2D Body { get; private set; }
@@ -373,8 +373,8 @@ namespace EnchantedVale.Combat
             var color = Level - hero.Growth.Level >= 3 ? new Color(1f, 0.42f, 0.36f) : Color.white;
             for (int i = 0; i < levelDigits.Length; i++)
             {
-                int digit = i == 0 ? Level / 10 : Level % 10;
-                levelDigits[i].enabled = visible && (i > 0 || digit > 0);
+                int place = levelDigits.Length - 1 - i, unit = place == 2 ? 100 : place == 1 ? 10 : 1, digit = Level / unit % 10;
+                levelDigits[i].enabled = visible && (place == 0 || Level >= unit);
                 if (!levelDigits[i].enabled) continue;
                 levelDigits[i].sprite = effects.digits[digit];
                 levelDigits[i].color = color;

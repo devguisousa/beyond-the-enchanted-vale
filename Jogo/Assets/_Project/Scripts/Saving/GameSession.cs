@@ -16,15 +16,18 @@ namespace EnchantedVale.Saving
         /// <summary>O espaço em que esta jornada é gravada.</summary>
         public static int Space { get; set; } = 1;
         public static string Journey { get; private set; }
+        /// <summary>Jogo da história. Falso: o modo de teste, com todas as armas e a ruína aberta.</summary>
+        public static bool IsStory { get; private set; }
         /// <summary>Acabou de ser criado no menu: a cena abre com a abertura, uma vez.</summary>
         public static bool IsBrandNew { get; set; }
 
-        public static void StartNew(string heroName, string appearanceId = null, int space = 1)
+        public static void StartNew(string heroName, string appearanceId = null, int space = 1, bool story = false)
         {
             Space = space;
             Journey = Guid.NewGuid().ToString("N");
             AppearanceId = appearanceId;
             Loaded = null;
+            IsStory = story;
             HeroName = CleanName(heroName);
         }
 
@@ -33,6 +36,7 @@ namespace EnchantedVale.Saving
             Space = space;
             Journey = data.journey;
             Loaded = data;
+            IsStory = data.isStory;
             AppearanceId = data.appearance;
             HeroName = CleanName(data.heroName);
         }
@@ -53,7 +57,7 @@ namespace EnchantedVale.Saving
             HeroName = DefaultName;
             AppearanceId = null;
             Space = 1;
-            IsBrandNew = false;
+            IsBrandNew = IsStory = false;
             Journey = Guid.NewGuid().ToString("N");
         }
     }
