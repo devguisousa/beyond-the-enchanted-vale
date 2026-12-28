@@ -1,5 +1,6 @@
-using EnchantedVale.Combat;
+using System.Collections.Generic;
 using System.Linq;
+using EnchantedVale.Combat;
 using EnchantedVale.Farming;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
@@ -18,11 +19,31 @@ namespace EnchantedVale.Saving
         [SerializeField] GameTime time;
         [SerializeField] Garden garden;
 
+        readonly List<string> owed = new();
+
         void Start()
         {
             player.HeroName = GameSession.HeroName;
             player.SetAppearance(catalog.Appearance(GameSession.AppearanceId));
             if (GameSession.Loaded != null) Apply(GameSession.Loaded);
+            player.Inventory.Items.Changed += DeliverOwed;
+        }
+
+        void OnDestroy()
+        {
+            if (player != null) player.Inventory.Items.Changed -= DeliverOwed;
+        }
+
+        /// <summary>Entrega, um por um, o que ficou devendo por falta de espaço.</summary>
+        void DeliverOwed()
+        {
+            if (owed.Count == 0) return;
+            var item = catalog.Item(owed[0]);
+            if (item != null && !player.Inventory.Items.CanAdd(item, 1)) return;
+            owed.RemoveAt(0);
+            if (item == null) return;
+            player.Inventory.Items.Add(item, 1); // avisa a mudança, que entrega o próximo
+            player.Inventory.Announce(item, 1);
         }
 
         public bool Save() => SaveFile.Write(Capture());
@@ -44,6 +65,8 @@ namespace EnchantedVale.Saving
                 level = player.Growth.Level,
                 experience = player.Growth.Experience,
                 talents = player.Growth.Ranks,
+                nodes = ResourceNode.All.Where(n => n.BrokenDay > 0).Select(n => new SaveData.Node { id = n.Id, brokenDay = n.BrokenDay }).ToArray(),
+                owed = owed.ToArray(),
                 story = player.Story.ToArray(),
                 relations = player.Relations.ToArray()
             };
@@ -61,6 +84,9 @@ namespace EnchantedVale.Saving
             player.GetComponent<HeroCombat>().Vitals.Restore();
             for (int i = 0; i < garden.Plots.Count && i < data.garden.Length; i++)
                 garden.Plots[i].Load(catalog.Crop(data.garden[i].crop), data.garden[i].grownDays, data.garden[i].watered);
+            foreach (var node in ResourceNode.All.ToArray()) node.Load(data.nodes.FirstOrDefault(n => n.id == node.Id).brokenDay);
+            owed.Clear();
+            owed.AddRange(data.owed);
             player.Story.Load(data.story);
             player.Relations.Load(data.relations);
             // jogos salvos antes das relações: quem já conversou vira conhecido

@@ -1,3 +1,4 @@
+using EnchantedVale.Combat;
 using EnchantedVale.Interaction;
 using EnchantedVale.Player;
 using EnchantedVale.Saving;
@@ -6,7 +7,7 @@ using UnityEngine;
 
 namespace EnchantedVale.World
 {
-    /// <summary>Dormir leva à manhã seguinte e salva o jogo.</summary>
+    /// <summary>Dormir leva à manhã seguinte, devolve vida e energia e salva o jogo.</summary>
     public sealed class Bed : MonoBehaviour, IInteractable
     {
         [SerializeField] GameTime time;
@@ -27,6 +28,7 @@ namespace EnchantedVale.World
             fader.FadeThrough(() =>
             {
                 time.SleepUntilMorning();
+                player.GetComponent<HeroCombat>().Vitals.Restore();
                 bool saved = saves.Save();
                 return $"Dia {time.Clock.Day}\n" + (saved ? "Jogo salvo" : "Não foi possível salvar");
             }, player.Unlock);

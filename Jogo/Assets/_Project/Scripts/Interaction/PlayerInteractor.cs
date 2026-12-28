@@ -19,6 +19,8 @@ namespace EnchantedVale.Interaction
         PlayerController player;
         IInteractable target;
 
+        /// <summary>Onde está o que o botão usaria agora, ou nulo.</summary>
+        public Vector2? TargetPosition => target?.Position;
         /// <summary>Texto da ação disponível, ou nulo.</summary>
         public string Hint { get; private set; }
         /// <summary>Texto para presentear quem está à frente com o item da mão, ou nulo.</summary>

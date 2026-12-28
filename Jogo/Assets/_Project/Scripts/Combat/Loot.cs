@@ -14,6 +14,7 @@ namespace EnchantedVale.Combat
         PlayerController hero;
         Vector2 from, to;
         float start;
+        bool warned;
 
         public static void Drop(ItemData item, Vector2 position, PlayerController hero, Material material)
         {
@@ -40,7 +41,18 @@ namespace EnchantedVale.Combat
                 return;
             }
             transform.position = to;
-            if (hero.IsLocked || Vector2.Distance(hero.transform.position, to) > PickDistance || !hero.Inventory.Items.CanAdd(item, 1)) return;
+            if (hero.IsLocked) return;
+            if (Vector2.Distance(hero.transform.position, to) > PickDistance)
+            {
+                warned = false;
+                return;
+            }
+            if (!hero.Inventory.Items.CanAdd(item, 1))
+            {
+                if (!warned) hero.Inventory.Warn("Mochila cheia.");
+                warned = true; // um aviso a cada vez que chega perto
+                return;
+            }
             hero.Inventory.Items.Add(item, 1);
             hero.Inventory.Announce(item, 1);
             SoundPlayer.Play(Sfx.Pick);

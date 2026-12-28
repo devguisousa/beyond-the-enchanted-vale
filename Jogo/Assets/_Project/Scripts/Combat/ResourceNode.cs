@@ -13,7 +13,10 @@ namespace EnchantedVale.Combat
     {
         const int DaysToReturn = 3;
         static readonly List<ResourceNode> standing = new();
+        static readonly List<ResourceNode> all = new();
         public static IReadOnlyList<ResourceNode> Standing => standing;
+        /// <summary>Inteiros e quebrados, para salvar e carregar.</summary>
+        public static IReadOnlyList<ResourceNode> All => all;
 
         [SerializeField] ItemData item;
         [SerializeField] int count = 2;
@@ -29,22 +32,44 @@ namespace EnchantedVale.Combat
         float shakeUntil;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Clear() => standing.Clear();
+        static void Clear()
+        {
+            standing.Clear();
+            all.Clear();
+        }
+
+        /// <summary>Estável: vem do minério e do lugar dele no mapa, e vai para o jogo salvo.</summary>
+        public string Id { get; private set; }
+        /// <summary>O dia em que foi quebrado, ou zero se está inteiro.</summary>
+        public int BrokenDay => left > 0 ? 0 : brokenDay;
 
         void Awake()
         {
             image = GetComponent<SpriteRenderer>();
             solid = GetComponent<Collider2D>();
             place = transform.position;
+            Id = $"{item.Id}@{Mathf.RoundToInt(place.x * 32f)},{Mathf.RoundToInt(place.y * 32f)}";
             Stand();
         }
 
-        void OnEnable() => time.DayStarted += StartDay;
+        void OnEnable()
+        {
+            time.DayStarted += StartDay;
+            all.Add(this);
+        }
 
         void OnDisable()
         {
             time.DayStarted -= StartDay;
             standing.Remove(this);
+            all.Remove(this);
+        }
+
+        /// <summary>Ao carregar: volta ao estado de quando o jogo foi salvo.</summary>
+        public void Load(int day)
+        {
+            if (day <= 0 || time.Clock.Day - day >= DaysToReturn) Stand();
+            else Break(day);
         }
 
         void StartDay(int day)
@@ -64,12 +89,18 @@ namespace EnchantedVale.Combat
             left -= force;
             shakeUntil = Time.time + 0.16f;
             if (left > 0) return;
-            brokenDay = time.Clock.Day;
+            Break(time.Clock.Day);
             SoundPlayer.PlayAt(Sfx.RockBreak, place);
             hero.Growth.Gain(experience);
+            for (int i = 0; i < count; i++) Loot.Drop(item, place, hero, image.sharedMaterial);
+        }
+
+        void Break(int day)
+        {
+            left = 0;
+            brokenDay = day;
             image.enabled = solid.enabled = false;
             standing.Remove(this);
-            for (int i = 0; i < count; i++) Loot.Drop(item, place, hero, image.sharedMaterial);
         }
 
         void Update() =>

@@ -354,15 +354,16 @@ def escada():
 
 
 def feixe():
-    """Luz que desce em diagonal por uma fresta do teto. 190x230, transparente."""
-    t = tela(190, 230); n = b.ruido(90, 30); ouro = c("#f0c878")
-    for y in range(230):
-        f = y / 230
-        for a, w, forca in ((118, 26, 46), (84, 12, 34), (152, 9, 26)):
-            x0 = a - y * .36; lar = w * (.75 + .55 * f)
-            for x in range(int(x0 - lar), int(x0 + lar) + 1):
-                if 0 <= x < 190:
-                    e = abs(x - x0) / lar; k = int(forca * (1 if e < .7 else .55) * (1 - f ** 2.2) * min(1, f * 3.2) * (.7 + .6 * n(x, y))) // 7 * 7; p = t.getpixel((x, y))[3]; t.putpixel((x, y), ouro[:3] + (min(90, p + k),))
+    """Luz que desce em diagonal por uma fresta do teto. 190x230, transparente. No alto, nasce estreita e esfiapada."""
+    t = tela(190, 230); n, fio = b.ruido(90, 30), b.ruido(91, 3.2); ouro = c("#f0c878")
+    for a, w, forca in ((118, 26, 46), (84, 12, 34), (152, 9, 26)):
+        for y in range(230):
+            f = y / 230; x0 = a - y * .36; abre = min(1, .18 + f * 2.6); lar = w * (.75 + .55 * f) * abre
+            for x in range(int(x0 - lar) - 2, int(x0 + lar) + 3):
+                u = (x - x0) / max(1, lar); e = abs(u) + (fio(x + y * .36, y * .22) - .5) * .5 * (1.2 - f)
+                if not 0 <= x < 190 or e > 1:
+                    continue
+                nasce = min(1, max(0, f * 3.4 - .85 * fio(x + y * .36 + 40, 2) - .06)); k = int(forca * (1 if e < .7 else .55) * (1 - f ** 2.2) * nasce * (.7 + .6 * n(x, y))) // 7 * 7; p = t.getpixel((x, y))[3]; t.putpixel((x, y), ouro[:3] + (min(90, p + k),))
     return t
 
 

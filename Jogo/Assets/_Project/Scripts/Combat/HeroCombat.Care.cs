@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using EnchantedVale.Items;
 using EnchantedVale.Sound;
 using UnityEngine;
@@ -10,8 +11,12 @@ namespace EnchantedVale.Combat
     {
         const int EatFrames = 10, SwallowFrame = 7, DefeatStart = 12, DefeatFrames = 12, FirstBite = 3;
         const float EatFrameSeconds = 0.11f;
-        // onde a comida fica em cada quadro, em pixels a partir dos pés: sai de golpes.mao_ao_comer
-        static readonly Vector2[] FoodPlaces = { new(-9, 16), new(-3, 17), new(-1, 33), new(-1, 32), new(-1, 33), new(-1, 32), new(-1, 33), new(-1, 32), new(0, 19), new(-9, 16) };
+        // onde a comida fica em cada quadro, em pixels a partir dos pés: sai de golpes.mao_ao_comer,
+        // cinco pixels abaixo quando chega à boca, para não tapar os olhos
+        static readonly Vector2[] FoodPlaces = { new(-9, 16), new(-3, 17), new(-1, 28), new(-1, 27), new(-1, 28), new(-1, 27), new(-1, 28), new(-1, 27), new(0, 19), new(-9, 16) };
+
+        // cada mordida de cada comida é recortada uma vez só
+        static readonly Dictionary<(Sprite, int), Sprite> bitten = new();
 
         SpriteRenderer food;
 
@@ -38,11 +43,11 @@ namespace EnchantedVale.Combat
             {
                 view.Override(player.Appearance.LifeFrames[i], false);
                 food.transform.position = transform.position + (Vector3)FoodPlaces[i] / 32f;
-                // some em três mordidas
+                // some em três mordidas; à boca vai só um pedaço, para uma abóbora não esconder o rosto
                 int bites = Mathf.Max(0, (i - FirstBite) / 2 + (i >= FirstBite ? 1 : 0));
                 food.enabled = bites < 3;
                 if (i is 3 or 5 or 7) SoundPlayer.Play(Sfx.Eat);
-                if (food.enabled) food.sprite = Bitten(item.Icon, bites);
+                if (food.enabled) food.sprite = Bitten(item.Icon, bites + (i >= FirstBite - 1 ? 1 : 0));
                 if (i == SwallowFrame && player.Inventory.Items.Remove(item, 1)) Vitals.Heal(item.Healing * player.Growth.FoodPower);
                 yield return new WaitForSeconds(EatFrameSeconds);
             }
@@ -51,9 +56,11 @@ namespace EnchantedVale.Combat
 
         static Sprite Bitten(Sprite icon, int bites)
         {
+            // parar o jogo no editor destrói os recortes, mas não esta lista
+            if (bitten.TryGetValue((icon, bites), out var piece) && piece != null) return piece;
             var whole = icon.rect;
-            float left = Mathf.Round(whole.width * bites / 3f);
-            return Sprite.Create(icon.texture, new Rect(whole.x, whole.y, whole.width - left, whole.height), new Vector2(0.5f, 0.5f), 32f);
+            float left = Mathf.Round(whole.width * bites / 4f);
+            return bitten[(icon, bites)] = Sprite.Create(icon.texture, new Rect(whole.x, whole.y, whole.width - left, whole.height), new Vector2(0.5f, 0.5f), 32f);
         }
 
         void StopEating()

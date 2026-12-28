@@ -37,7 +37,7 @@ namespace EnchantedVale.Farming
             Action.Plant => "Plantar " + garden.CropForSeed(player.Inventory.Selected.Item).Harvest.DisplayName.ToLower(),
             Action.Water => "Regar",
             Action.Harvest => "Colher " + State.Crop.Harvest.DisplayName.ToLower(),
-            Action.BagFull => "Inventário cheio",
+            Action.BagFull => "Mochila cheia",
             _ => null
         };
 
@@ -94,11 +94,18 @@ namespace EnchantedVale.Farming
         Action ActionFor(PlayerInventory inventory)
         {
             if (State.IsMature)
-                return inventory.Items.CanAdd(State.Crop.Harvest, State.Crop.HarvestCount) ? Action.Harvest : Action.BagFull;
+                return Fits(inventory.Items, State.Crop) ? Action.Harvest : Action.BagFull;
             var held = inventory.Selected;
             if (held.IsEmpty) return Action.None;
             if (State.IsEmpty) return held.Item.Kind == ItemKind.Seed && garden.CropForSeed(held.Item) != null ? Action.Plant : Action.None;
             return State.NeedsWater && held.Item.Kind == ItemKind.WateringCan ? Action.Water : Action.None;
+        }
+
+        /// <summary>Se cabem o legume e a semente que volta, os dois juntos.</summary>
+        static bool Fits(Inventory bag, CropData crop)
+        {
+            var test = bag.Copy();
+            return test.Add(crop.Harvest, crop.HarvestCount) == 0 && (crop.SeedsReturned <= 0 || test.Add(crop.Seed, crop.SeedsReturned) == 0);
         }
 
         void Refresh()

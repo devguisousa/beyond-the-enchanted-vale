@@ -56,6 +56,7 @@ namespace EnchantedVale.Saving
                 {
                     int free = Array.FindIndex(data.inventory, s => string.IsNullOrEmpty(s.item));
                     if (free >= 0) data.inventory[free] = new SaveData.Slot { item = id, count = 1 };
+                    else data.owed = data.owed.Append(id).ToArray();
                 }
             data.version = SaveData.CurrentVersion;
             return data;

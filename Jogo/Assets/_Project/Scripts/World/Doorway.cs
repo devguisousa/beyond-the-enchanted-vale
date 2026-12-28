@@ -23,6 +23,8 @@ namespace EnchantedVale.World
         [Tooltip("O que se lê quando está fechada.")]
         [SerializeField] DialogueTrigger closedText;
 
+        bool highlighted;
+
         bool IsOpen => time == null || (time.Clock.Hour >= opensAt && time.Clock.Hour < closesAt);
 
         public Vector2 Position => transform.position;
@@ -30,7 +32,15 @@ namespace EnchantedVale.World
         void Awake() => prompt.enabled = false;
 
         public string HintFor(PlayerController player) => IsOpen ? hint : closedText.HintFor(player);
-        public void SetHighlighted(bool highlighted) => prompt.enabled = highlighted;
+        public void SetHighlighted(bool highlighted) => prompt.enabled = this.highlighted = highlighted;
+
+        /// <summary>Na beira de baixo da tela, a dica já mostra a tecla: a do mundo ficaria por baixo dela.</summary>
+        void LateUpdate()
+        {
+            if (!highlighted) return;
+            var place = Camera.main.WorldToViewportPoint(prompt.transform.position);
+            prompt.enabled = place.y > 0.22f || Mathf.Abs(place.x - 0.5f) > 0.25f;
+        }
 
         public void Interact(PlayerController player)
         {

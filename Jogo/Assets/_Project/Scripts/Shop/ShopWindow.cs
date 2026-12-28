@@ -26,6 +26,7 @@ namespace EnchantedVale.Shop
         Label title, message, amount, total, addText, addPrice;
         Button buyTab, sellTab, minus, plus, max, add, checkout;
         ItemCard card;
+        Pager pager;
         ShopData shop;
         PlayerController player;
         readonly Basket buying = new(), selling = new();
@@ -63,6 +64,7 @@ namespace EnchantedVale.Shop
             add.Add(addText = Text(string.Empty, "add-text"));
             add.Add(addCoin = Coin());
             add.Add(addPrice = Text(string.Empty, "number"));
+            root.Add(pager = new Pager("shop-pager", page => Choose(Products().ElementAt(page * MaxOffers).item)));
             root.style.display = DisplayStyle.None;
         }
 
@@ -164,14 +166,17 @@ namespace EnchantedVale.Shop
 
             shelf.Clear();
             var products = Products().ToArray();
-            for (int i = 0; i < products.Length && i < MaxOffers; i++)
+            int page = Mathf.Max(0, Array.FindIndex(products, p => p.item == chosen)) / MaxOffers;
+            pager.Show(page, (products.Length + MaxOffers - 1) / MaxOffers);
+            for (int i = 0; i < MaxOffers && page * MaxOffers + i < products.Length; i++)
             {
-                var offer = Offer(products[i].item, products[i].price);
+                var (item, price) = products[page * MaxOffers + i];
+                var offer = Offer(item, price);
                 offer.style.left = i % PerShelf * OfferWidth;
                 offer.style.top = i / PerShelf * ShelfHeight;
                 shelf.Add(offer);
             }
-            if (products.Length == 0) shelf.Add(Text("Nada da horta por enquanto. Volte depois da colheita!", "shop-empty"));
+            if (products.Length == 0) shelf.Add(Text("Nada pra vender por enquanto.", "shop-empty"));
 
             basketRow.Clear();
             foreach (var line in Current.Lines) basketRow.Add(InBasket(line));

@@ -269,10 +269,15 @@ def pescar(b, i):
     a = L((0, 0, 1, 0, 0, -3, -5, -2), i); v = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); px, py = meio + 20 + a * .4, topo - 4 - a; mx, my = meio + 9, topo + 24 + a * .4
     for t in range(60):
         u = t / 59; x, y = mx + (px - mx) * u, my + (py - my) * u ** .85; ponto(v, x, y, "n"); ponto(v, x, y + 1, "M")
-    bx, by = meio + 27, topo + 2 + (1 if i % 4 < 2 else 0) + (2 if a < -2 else 0)
-    for t in range(14):                                                # a linha cai adiante dele, dentro do rio
-        u = t / 13; ponto(v, px + (bx - px) * u, py + (by - py) * u + 2 * math.sin(u * math.pi), "f")
-    ponto(v, bx, by, "r"); ponto(v, bx, by + 1, "p"); q = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); q.alpha_composite(v); q.alpha_composite(o); b.braco(q, 1, (11, 25), (9, 24 + a * .4)); return q
+    bx, by = meio + 33, topo + 17 + (1 if i % 4 < 2 else 0) + (2 if a < -2 else 0)
+    for t in range(44):                                                # a linha cai adiante dele e entra no rio
+        u = t / 43; ponto(v, px + (bx - px) * u ** 1.5, py + (by - py) * u - 2.5 * math.sin(u * math.pi), "f")
+    anel = (i * .5) % 4                                                # a boia, meio afundada, e o anel que se abre na água
+    for k in range(28):
+        g = k / 28 * 2 * math.pi; r = 2.6 + anel * 1.1
+        if (k + int(anel)) % (2 + int(anel)) == 0:
+            v.putpixel((min(Q - 1, int(bx + math.cos(g) * r)), int(by + 1 + math.sin(g) * r * .45)), (165, 205, 201, 255))
+    ponto(v, bx, by - 2, "r"); ponto(v, bx + 1, by - 2, "r"); ponto(v, bx, by - 1, "r"); ponto(v, bx + 1, by - 1, "R"); ponto(v, bx, by, "p"); ponto(v, bx + 1, by, "p"); q = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); q.alpha_composite(v); q.alpha_composite(o); b.braco(q, 1, (11, 25), (9, 24 + a * .4)); return q
 
 
 def polir(b, i):

@@ -22,18 +22,27 @@ namespace EnchantedVale.Combat
 
         void Awake() => prompt.enabled = false;
 
+        /// <summary>Depois de carregar: o que já foi aberto aparece aberto.</summary>
+        void Start()
+        {
+            var player = FindFirstObjectByType<PlayerController>();
+            if (player.Story.Has(id)) image.sprite = opened;
+        }
+
         public string HintFor(PlayerController player)
         {
-            if (!player.Story.Has(id)) return "Abrir";
-            image.sprite = opened;
-            return null;
+            return player.Story.Has(id) ? null : "Abrir";
         }
 
         public void SetHighlighted(bool highlighted) => prompt.enabled = highlighted;
 
         public void Interact(PlayerController player)
         {
-            if (!player.Inventory.Items.CanAdd(item, count)) return;
+            if (!player.Inventory.Items.CanAdd(item, count))
+            {
+                player.Inventory.Warn("Mochila cheia.");
+                return;
+            }
             player.Story.Add(id);
             image.sprite = opened;
             SoundPlayer.Play(Sfx.Chest);

@@ -1,4 +1,5 @@
 using EnchantedVale.Characters;
+using EnchantedVale.Interaction;
 using EnchantedVale.Player;
 using EnchantedVale.Relations;
 using EnchantedVale.World;
@@ -34,6 +35,7 @@ namespace EnchantedVale.NPCs
         [SerializeField] Sprite[] thoughts;
 
         NpcController npc;
+        PlayerInteractor interactor;
         Vector3 bubblePlace;
         float reactionStart = -1f, bubbleUntil, bubbleStart, nextGreeting, nextThought, touching, workPhase;
         bool wasNear, gesturing;
@@ -58,7 +60,19 @@ namespace EnchantedVale.NPCs
 
         void OnDestroy() => npc.Talker.GotCloser -= CelebrateSoon;
 
-        void Start() => player.Relations.Ensure(npc.Talker.Dialogue.Id, npc.Talker.Dialogue.StartingRelation);
+        void Start()
+        {
+            interactor = player.GetComponent<PlayerInteractor>();
+            player.Relations.Ensure(npc.Talker.Dialogue.Id, npc.Talker.Dialogue.StartingRelation);
+        }
+
+        /// <summary>A tecla de uma porta ou de um objeto ao lado fica legível: o balão espera.</summary>
+        bool CoversKey()
+        {
+            if (interactor.TargetPosition is not { } target || (target - npc.Talker.Position).sqrMagnitude < 0.01f) return false;
+            Vector2 offset = (Vector2)transform.position + (Vector2)bubblePlace - target;
+            return Mathf.Abs(offset.x) < 1.1f && offset.y is > 0.3f and < 3f;
+        }
 
         void CelebrateSoon() => Say(gotCloser);
 
@@ -123,7 +137,7 @@ namespace EnchantedVale.NPCs
 
         void ShowBubble()
         {
-            bubble.enabled = Time.time < bubbleUntil && !npc.IsTalking;
+            bubble.enabled = Time.time < bubbleUntil && !npc.IsTalking && !CoversKey();
             if (!bubble.enabled) return;
             // sobe dois pixels ao aparecer
             float rise = Mathf.Min(1f, (Time.time - bubbleStart) / 0.15f);

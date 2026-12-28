@@ -17,6 +17,8 @@ namespace EnchantedVale.Saving
         [Serializable] public struct Slot { public string item; public int count, wear, level; }
         [Serializable] public struct Plot { public string crop; public int grownDays; public bool watered; }
 
+        [Serializable] public struct Node { public string id; public int brokenDay; }
+
         public int version = CurrentVersion;
         public string heroName;
         public string appearance;
@@ -31,6 +33,10 @@ namespace EnchantedVale.Saving
         public int coins = Wallet.StartingCoins;
         public Slot[] inventory = Array.Empty<Slot>();
         public Plot[] garden = Array.Empty<Plot>();
+        /// <summary>Veios quebrados que ainda não voltaram.</summary>
+        public Node[] nodes = Array.Empty<Node>();
+        /// <summary>Itens a entregar que não couberam na mochila. Entram assim que houver espaço.</summary>
+        public string[] owed = Array.Empty<string>();
         public string[] story = Array.Empty<string>();
         public RelationRecord[] relations = Array.Empty<RelationRecord>();
     }

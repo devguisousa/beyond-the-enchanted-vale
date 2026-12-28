@@ -304,6 +304,9 @@ Label { margin: 0; padding: 0; }
 .heart { width: 9px; height: 8px; margin-right: 1px; background-image: url("../../Art/UI/Frames/coracao_vazio.png"); }
 .heart.full { background-image: url("../../Art/UI/Frames/coracao_cheio.png"); }
 
+.pager { position: absolute; left: 118px; top: 234px; width: 104px; height: 22px; flex-direction: row; align-items: center; justify-content: space-between; }
+.pager .wood-button { width: 26px; padding-left: 0; padding-right: 0; }
+
 #fader { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(10, 12, 24); align-items: center; justify-content: center; }
 #fader-message { -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf"); font-size: 22px; -unity-text-align: middle-center; }
 

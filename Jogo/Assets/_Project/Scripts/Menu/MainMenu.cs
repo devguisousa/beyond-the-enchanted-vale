@@ -37,7 +37,13 @@ namespace EnchantedVale.Menu
 
             saved = SaveFile.Read();
             resume.SetEnabled(saved != null);
-            resume.text = saved == null ? "Continuar" : $"Continuar: {GameSession.CleanName(saved.heroName)}, dia {saved.day}";
+            resume.text = saved == null ? "Continuar" : string.Empty;
+            if (saved != null)
+            {
+                // o número vai à parte, na fonte em que o 5 não parece um S
+                resume.Add(new Label($"Continuar: {GameSession.CleanName(saved.heroName)}, dia") { pickingMode = PickingMode.Ignore });
+                resume.Add(new Label(saved.day.ToString()) { name = "saved-day", pickingMode = PickingMode.Ignore });
+            }
             resume.clicked += () => { GameSession.Continue(saved); SceneManager.LoadScene(GameScene); };
 
             var choices = root.Q("appearance-row");

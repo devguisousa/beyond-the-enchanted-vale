@@ -22,7 +22,7 @@ namespace EnchantedVale.Combat
             if (weapon == null || !IsFree || IsGuarding) return false;
             if (player.Inventory.Selected.IsBroken)
             {
-                player.Inventory.Warn($"{weapon.DisplayName}: gasta demais.\nLeve ao Garrick.");
+                player.Inventory.Warn($"{weapon.DisplayName}: não aguenta mais.\nO Garrick conserta.");
                 return false;
             }
             // com a barra cheia, o contra-ataque vira especial

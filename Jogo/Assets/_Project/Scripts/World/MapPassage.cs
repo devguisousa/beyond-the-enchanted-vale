@@ -13,9 +13,24 @@ namespace EnchantedVale.World
         [SerializeField] Vector2 arrivalLook = Vector2.up;
         [SerializeField] ScreenFader fader;
 
+        PlayerController inside;
+
         void OnTriggerEnter2D(Collider2D other)
         {
-            if (!other.TryGetComponent(out PlayerController player) || !player.CanAct) return;
+            if (other.TryGetComponent(out PlayerController player)) inside = player;
+        }
+
+        void OnTriggerExit2D(Collider2D other)
+        {
+            if (inside != null && other.gameObject == inside.gameObject) inside = null;
+        }
+
+        /// <summary>Quem entrou no meio de um golpe atravessa assim que ele acaba.</summary>
+        void Update()
+        {
+            if (inside == null || !inside.CanAct) return;
+            var player = inside;
+            inside = null;
             player.Lock();
             fader.FadeThrough(() =>
             {

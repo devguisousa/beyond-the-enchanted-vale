@@ -130,6 +130,7 @@ namespace EnchantedVale.NPCs
             {
                 MoveTo(destination);
                 SetInside(current.indoors);
+                if (current.throughDoor) FaceRoom();
                 return;
             }
             SetInside(false);
@@ -145,9 +146,16 @@ namespace EnchantedVale.NPCs
             path.Dequeue();
             if (path.Count > 0) return Vector2.zero;
             if (routine[block].indoors) SetInside(true);
-            if (routine[block].throughDoor) MoveTo(routine[block].stops[0].position);
+            if (routine[block].throughDoor)
+            {
+                MoveTo(routine[block].stops[0].position);
+                FaceRoom();
+            }
             return Vector2.zero;
         }
+
+        /// <summary>Dentro de uma sala, começa de frente para ela, e não para a parede.</summary>
+        void FaceRoom() => view.Tick(Vector2.zero, Vector2.down, 0f);
 
         void MoveTo(Vector2 point)
         {

@@ -54,6 +54,10 @@
 .menu-button:hover, .menu-button:focus { background-color: rgb(54, 83, 92); border-color: rgb(232, 192, 105); }
 .menu-button:disabled { opacity: 0.45; }
 
+#continue { flex-direction: row; align-items: center; justify-content: center; }
+#continue Label { margin: 0; padding: 0; }
+#continue #saved-day { margin-left: 4px; font-size: 18px; -unity-font-definition: url("../../Art/Fonts/Jersey10/Jersey10-Regular.ttf"); }
+
 #appearance-row { flex-direction: row; flex-shrink: 0; justify-content: center; margin-bottom: 5px; }
 
 .appearance {

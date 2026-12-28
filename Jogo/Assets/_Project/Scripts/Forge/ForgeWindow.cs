@@ -47,6 +47,7 @@ namespace EnchantedVale.Forge
         VisualElement coin;
         readonly Button[] tabs = new Button[4];
         ItemCard card;
+        Pager pager;
         ForgeData forge;
         PlayerController player;
         Job job;
@@ -78,6 +79,7 @@ namespace EnchantedVale.Forge
             action.Add(coin = new VisualElement { pickingMode = PickingMode.Ignore });
             coin.AddToClassList("coin");
             action.Add(price = Text(string.Empty, "number"));
+            root.Add(pager = new Pager("forge-pager", page => Choose(page * MaxPieces)));
             root.style.display = DisplayStyle.None;
         }
 
@@ -150,12 +152,14 @@ namespace EnchantedVale.Forge
         void Refresh()
         {
             for (int i = 0; i < tabs.Length; i++) tabs[i].EnableInClassList("active", i == (int)job);
-            pieces = Pieces().Take(MaxPieces).ToArray();
+            pieces = Pieces().ToArray();
             chosen = Mathf.Clamp(chosen, 0, Mathf.Max(0, pieces.Length - 1));
             wall.Clear();
-            for (int i = 0; i < pieces.Length; i++)
+            int page = chosen / MaxPieces;
+            pager.Show(page, (pieces.Length + MaxPieces - 1) / MaxPieces);
+            for (int i = 0; i < MaxPieces && page * MaxPieces + i < pieces.Length; i++)
             {
-                var hung = Hang(i);
+                var hung = Hang(page * MaxPieces + i);
                 hung.style.left = i % PerRow * PieceWidth;
                 hung.style.top = i / PerRow * RowHeight;
                 wall.Add(hung);
@@ -191,21 +195,23 @@ namespace EnchantedVale.Forge
             {
                 var better = new ItemStack(item, 1, 0, stack.Level + 1);
                 string hits = $"Resistência {stack.Endurance} > {better.Endurance}";
-                return $"Vira: {Quality.Name(better.Level)}\n" + (item.Damage > 0f ? $"Dano {stack.Damage:0} > {better.Damage:0}\n" : string.Empty) + hits;
+                return $"Qualidade: {Quality.Name(better.Level)}\n" + (item.Damage > 0f ? $"Dano {stack.Damage:0} > {better.Damage:0}\n" : string.Empty) + hits;
             }
             if (item.Endurance == 0) return $"{item.Description}\nVocê tem {Bag.CountOf(item)}.";
             return (item.Damage > 0f ? $"Dano {item.Damage:0}. " : string.Empty) + $"Resistência {item.Endurance}.\n{item.Description}";
         }
 
+        void Choose(int index)
+        {
+            chosen = index;
+            Refresh();
+            root.Q<Button>("piece-" + index)?.Focus();
+        }
+
         Button Hang(int index)
         {
             var piece = pieces[index];
-            var hung = new Button(() =>
-            {
-                chosen = index;
-                Refresh();
-                root.Q<Button>("piece-" + index)?.Focus();
-            }) { name = "piece-" + index };
+            var hung = new Button(() => Choose(index)) { name = "piece-" + index };
             hung.AddToClassList("piece");
             hung.EnableInClassList("chosen", index == chosen);
             hung.EnableInClassList("lacking", Smithing.Check(Bag, Wallet, piece.Cost) != ForgeResult.Done);

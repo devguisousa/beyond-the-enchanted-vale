@@ -1,8 +1,10 @@
 using EnchantedVale.Combat;
 using EnchantedVale.Dialogue;
+using EnchantedVale.Forge;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Shop;
 using EnchantedVale.Sound;
 using EnchantedVale.World;
 using UnityEngine;
@@ -33,8 +35,11 @@ namespace EnchantedVale.UI
 
         enum Page { Bag, Hero, People }
         Label gift, notice;
-        VisualElement root, vitals, health, energy, special, specialHint, eatRow;
+        VisualElement root, bottom, vitals, health, energy, special, specialHint, eatRow;
         HeroCombat combat;
+        DialogueBox talk;
+        ShopWindow shop;
+        ForgeWindow forge;
         float noticeUntil;
         Label clock, hint, itemName, coins;
         PlayerInventory inventory;
@@ -64,6 +69,10 @@ namespace EnchantedVale.UI
             combat = player.GetComponent<HeroCombat>();
             inventory = player.Inventory;
             root = GetComponent<UIDocument>().rootVisualElement;
+            bottom = root.Q("bottom");
+            talk = FindFirstObjectByType<DialogueBox>();
+            shop = FindFirstObjectByType<ShopWindow>();
+            forge = FindFirstObjectByType<ForgeWindow>();
             vitals = root.Q("vitals");
             health = root.Q("health-fill");
             energy = root.Q("energy-fill");
@@ -177,6 +186,8 @@ namespace EnchantedVale.UI
             ReadInput();
             RefreshGiftHint();
             RefreshVitals();
+            // conversas, a banca e a ferraria ocupam a parte de baixo da tela
+            bottom.style.display = talk.IsOpen || shop.IsOpen || forge.IsOpen ? DisplayStyle.None : DisplayStyle.Flex;
 
             // o relógio muda de 10 em 10 minutos
             int now = time.Clock.Day * 144 + (int)(time.Clock.Hour * 6f);
@@ -254,7 +265,11 @@ namespace EnchantedVale.UI
         void ShowCard(int index)
         {
             var stack = inventory.Items[index];
-            if (stack.IsEmpty) return;
+            if (stack.IsEmpty)
+            {
+                card.Show(null, string.Empty);
+                return;
+            }
             string wear = stack.Endurance > 0 ? $"Resistência {stack.Endurance - stack.Wear}/{stack.Endurance}" : string.Empty;
             card.Show(stack.Item, stack.Name, stack.Item.Description, stack.Item.Damage > 0f ? $"Dano {stack.Damage:0}   {wear}" : wear.Length > 0 ? wear : stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
         }

@@ -47,6 +47,7 @@ CAMINHOS = [
     [(72, 35.4), (72.4, 38), (72.4, 45.4)],                                  # entre as plantações
 ]
 LARGURAS = [1.1, 1.0, .95, .95, .8, .8, .8, .8, .7, .6, .62, .6]
+SOLEIRA = [(PONTE_X, 7.6), (PONTE_X + .1, 5.1)]                         # a trilha entra na gruta; à parte, para não mudar o que cresce em volta
 PREDIOS = [("biblioteca", 42, 27.2), ("loja", 30.2, 33.9), ("moradia1", 21.2, 33.7), ("ferraria", 54.6, 33.9), ("clinica", 28.2, 46.1), ("moradia2", 55.8, 46.1),
            ("estalagem", 55.2, 24.2), ("sobrado", 30.6, 24.2), ("cabana", 21.2, 24.2), ("casa_pedra", 11.4, 24.2), ("moinho", 8.6, 42.6), ("casa_l", 66.4, 24.2), ("chale", 65.0, 33.8),
            ("carpintaria", 10.6, 33.8), ("celeiro", 74.6, 33.6), ("chale_alto", 17.6, 46.0), ("chale2", 66.6, 46.0)]
@@ -78,6 +79,7 @@ def tiles():
     r, n = random.Random(21), m.base.ruido(41, 2.3)
     terra = {(i, j) for i in range(COLUNAS + 1) for j in range(LINHAS + 1) if dist_caminho((i, j)) + (n(i, j) - .5) * .5 < 0
              and not any(abs(i - x) < meia(n_) - .3 and y - 4 < j < y - .5 for n_, x, y in PREDIOS)}
+    terra |= {(i, j) for i in range(int(PONTE_X) - 2, int(PONTE_X) + 3) for j in range(4, 9) if mapa.dist_segmento((i, j), *SOLEIRA) - 1.05 + (n(i, j) - .5) * .4 < 0}
     linhas = []
     for j in range(LINHAS):
         linhas.append([])
@@ -161,6 +163,7 @@ def cena():
         return (dist_caminho((x, y)) > .75 and dist_rio(x, y) > .25 and all(abs(x - a) > c + .2 or not -.5 < b - y + .4 < d for a, b, c, d in fixos)
                 and not any(abs(x - a) < meia(n) + .3 and b - 2.2 < y < b + .7 for n, a, b in PREDIOS) and all(math.hypot(x - a, y - b) > .5 for a, b in RESERVADOS))
     o = [q for q in o if not q[0].startswith("flores") or pode(q[1], q[2])]
+    x, y, _, _ = PRACA; o = [(n, x + 7.7, y - 3.0) if (n, a, b) == ("lampiao", x + 5.2, y - 3.7) else (n, a, b) for n, a, b in o]      # longe da moita e do toldo da banca
     o += vegetacao.semear(330, COLUNAS, LINHAS, pode, 24)
     for _ in range(46):                                              # taboas nas margens do rio
         x = r.uniform(1, COLUNAS - 1); sul = r.random() < .6
@@ -168,6 +171,7 @@ def cena():
             o.append(("taboa", x, (rio_centro(x * T) + (rio_meia(x * T) + 5 if sul else 9 - rio_meia(x * T))) / T))
     o += [("taboa", 19.6, 41.5), ("taboa", 20.2, 41.8), ("taboa", 24.3, 41.4), ("taboa", 24.8, 40.9)]
     o.append(("ponte", PONTE_X, (rio_centro(PONTE_X * T) + ponte_comp() / 2) / T))
+    o = [q for q in o if q[0] in ("gruta", "ponte") or mapa.dist_segmento(q[1:], *SOLEIRA) > 1.1]
     return {"linhas": tiles(), "objetos": sorted(o, key=lambda p: p[2])}
 
 
