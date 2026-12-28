@@ -1,6 +1,6 @@
 # Caminho até o jogo completo
 
-Ordem aprovada na decisão 060. Primeiro o jogo inteiro funcionando, depois o acabamento visual (decisão 047). A história de cada capítulo é apresentada para aprovação antes de entrar no jogo.
+Ordem aprovada na decisão 060. A atualização visual e de interfaces entra agora, intercalada com o combate (decisão 073, detalhes em `PLANO_ATUALIZACAO.md`). Depois dela, a ordem abaixo continua. A história de cada capítulo é apresentada para aprovação antes de entrar no jogo.
 
 ## Pronto
 Mapa inicial, casa, vilarejo, tempo, horta, loja, salvamento, 29 moradores com rotina, relações, estalagem, biblioteca e combate com dez armas, magia de três elementos e seis criaturas.
