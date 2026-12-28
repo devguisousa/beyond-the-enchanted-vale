@@ -26,6 +26,7 @@ namespace EnchantedVale.UI
         [SerializeField] QuestLog quests;
         [Tooltip("Todas as pessoas do jogo, para a página de relações.")]
         [SerializeField] DialogueData[] people;
+        [SerializeField] QuiltArt quiltArt;
         [Tooltip("Desenho de cada talento, na ordem de Talent.")]
         [SerializeField] Sprite[] talentIcons;
 
@@ -42,6 +43,7 @@ namespace EnchantedVale.UI
         readonly System.Collections.Generic.List<(string quest, string text)> goals = new();
         Label level;
         PeoplePage peoplePage;
+        int embroidered = -1;
         HeroPage heroPage;
 
         enum Page { Bag, Hero, People, Diary }
@@ -119,7 +121,7 @@ namespace EnchantedVale.UI
             giftRow.style.display = DisplayStyle.None;
             bagPage = root.Q("bag-page");
             notebook = root.Q("notebook");
-            peoplePage = new PeoplePage(root.Q<ScrollView>("people"), people);
+            peoplePage = new PeoplePage(root.Q("quilt"), root.Q("quilt-card"), people, quiltArt);
             (bagTab = root.Q<Button>("tab-bag")).clicked += () => ShowPage(Page.Bag);
             (peopleTab = root.Q<Button>("tab-people")).clicked += () => ShowPage(Page.People);
             (heroTab = root.Q<Button>("tab-hero")).clicked += () => ShowPage(Page.Hero);
@@ -277,6 +279,10 @@ namespace EnchantedVale.UI
             RefreshGiftHint();
             RefreshVitals();
             RefreshGoal();
+            int stitched = peoplePage.CountOf(player);
+            // a primeira conta é o que já veio do jogo salvo
+            if (embroidered >= 0 && stitched > embroidered) peopleTab.AddToClassList("news");
+            embroidered = stitched;
             // conversas, a banca e a ferraria ocupam a parte de baixo da tela
             bottom.style.display = talk.IsOpen || shop.IsOpen || forge.IsOpen ? DisplayStyle.None : DisplayStyle.Flex;
 
@@ -314,7 +320,11 @@ namespace EnchantedVale.UI
                 diaryTab.RemoveFromClassList("news");
                 diaryPage.Refresh(quests, player);
             }
-            if (page == Page.People) peoplePage.Refresh(player, time.Clock.Day);
+            if (page == Page.People)
+            {
+                peopleTab.RemoveFromClassList("news");
+                peoplePage.Refresh(player, time.Clock.Day);
+            }
             if (page == Page.Hero) heroPage.Show(player.Growth, player.HeroName, player.Appearance.Picture);
         }
 

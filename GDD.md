@@ -246,12 +246,12 @@ Conferido no código em 28/12/2026.
 - Mapa do mundo, 16 espaços de salvamento, menu, configurações, música por lugar e hora.
 
 **Incompleto**
-- Relações: ainda por dez corações. A colcha (107) e os gestos (108) não foram feitos.
+- Relações: a colcha de memórias (107) está na tela. Por dentro, a confiança continua contada como antes. Os gestos (108) não foram feitos.
 - Cenas da história: duas, a chegada e a primeira noite. Só dentro delas há escolhas.
 - Roda de feitiços: as regras existem e têm testes, mas nada no jogo as usa.
 
 **Não existe**
-- Missões secundárias do capítulo 1, cartas e mural, as cinco habilidades dos finais, chefes, as oito cavernas, clima, eventos, romance, pesca, culinária, bestiário, finais e Novo Jogo+.
+- Cinco missões secundárias do capítulo 1, cartas e mural, as cinco habilidades dos finais, chefes, as oito cavernas, clima, eventos, romance, pesca, culinária, bestiário, finais e Novo Jogo+.
 
 ## 5. Problemas conhecidos
 | Problema | Detalhe | Tratado na fase |

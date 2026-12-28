@@ -1630,3 +1630,146 @@ lina: Ela pediu a mesma coisa.
 @poe heroi c:168,188 sul
 @lembra Capitulo:2
 @claro
+
+[colcha_pedido]
+@segue heroi
+@vira dalva heroi
+dalva: {nome}! Vem cá, meu bem. Abre os braços.
+@vira heroi dalva
+heroi: Assim?
+@espera 0.8
+dalva: Sete palmos. E a pequena, uns cinco.
+heroi: A senhora tá me medindo?
+@conversa
+dalva: O frio vem cedo este ano, e naquela casa não tem uma coberta que preste.
+heroi: Tem duas.
+dalva: Tem duas FINAS.
+dalva: Costurar eu costuro. O que eu não tenho é pano. Mas cada casa daqui tem um retalho guardado. Pede. Ninguém nega pano.
+heroi: Só pano?
+dalva: Pede a história junto. Pano sem história não esquenta.
+@baloes
+@emocao dalva nota
+@espera 0.6
+
+[retalho_hazel]
+@segue heroi
+@vira hazel heroi
+@vira heroi hazel
+heroi: Oi, Hazel. A Dalva tá juntando retalho.
+hazel: Pra colcha? Segura esse novelo, que eu pego.
+@espera 1
+hazel: Esse aqui sobrou da primeira manta do Rowan.
+@da cloth_scrap 1
+hazel: Quando ele nasceu, o Garrick fez três trancas pra porta. Eu fiz uma manta. Cada um faz o que sabe.
+heroi: Três trancas?
+@espera 1.2
+@vira hazel sul
+hazel: ...Era inverno. Ventava muito.
+@espera 0.7
+
+[retalho_teresa]
+@segue heroi
+@vira teresa heroi
+@vira heroi teresa
+teresa: Retalho? Você pediu pra pessoa certa. Eu tenho uma gaveta. Eu tenho DUAS gavetas.
+@espera 0.7
+teresa: Leva esse. É da primeira calça comprida do Caio. Ele rasgou no mesmo dia, correndo.
+@da cloth_scrap 1
+heroi: Correndo de quê?
+teresa: De nada, ué.
+@espera 1.4
+teresa: Toda vez que ele chega correndo, eu pergunto isso. E toda vez eu torço pra ser de nada.
+@espera 0.7
+
+[retalho_maelis]
+@segue heroi
+@vira maelis heroi
+@vira heroi maelis
+maelis: Um retalho? Deixa eu ver... Ó. Pano de prato serve?
+heroi: Serve.
+maelis: Era da minha mãe. Já enxugou prato de gente que eu nem lembro mais.
+@da cloth_scrap 1
+@espera 1.2
+heroi: A senhora não lembra mesmo?
+@espera 1.6
+maelis: Lembro. Mas com um pano na mão eu finjo melhor.
+@espera 1.2
+maelis: Vai, vai, que o bolo queima.
+@espera 0.5
+
+[retalho_bento]
+@segue heroi
+@vira bento heroi
+@vira heroi bento
+heroi: Bento, o senhor tem um retalho?
+bento: Atalho? Tem um por trás do celeiro!
+heroi: RETALHO!
+bento: Ah! Então é melhor ir pela rua!
+@emocao heroi gota
+@espera 0.8
+heroi: PANO!
+bento: PANO! Por que não falou antes? Toma. Era a fita do meu chapéu velho.
+@da cloth_scrap 1
+@espera 0.8
+bento: A criançada trocava de chapéu comigo, pra confundir a galinha. Dava certo, viu?
+@espera 1.4
+heroi: Que criançada?
+bento: Hein?
+@espera 1.2
+bento: Atalho é por trás do celeiro!
+@espera 0.6
+
+[retalho_eleanor]
+@segue heroi
+@vira eleanor heroi
+@vira heroi eleanor
+eleanor: Um retalho? Espera. Tem uma fita marcando um livro que ninguém pega.
+@espera 0.5
+eleanor: Aqui. É de veludo.
+@da cloth_scrap 1
+heroi: Mas aí a senhora perde a página.
+@espera 1.2
+eleanor: Não perco, não. A página não tá mais lá.
+@espera 1.4
+eleanor: Alguém arrancou. Bem direitinho, rente à costura. Eu só deixei a fita pra não esquecer que faltava.
+@espera 0.8
+
+[colcha_costura]
+@segue heroi
+@vira dalva heroi
+@vira heroi dalva
+@tira cloth_scrap 5
+@conversa
+dalva: Deixa eu ver. Esse é da Hazel. Esse é do Caio, coitado do joelho. Esse... ah. A Maelis ainda tinha isso.
+heroi: A senhora conhece todos?
+dalva: Pano eu não esqueço.
+@baloes
+@espera 1.2
+@conversa
+dalva: Amanhã você passa aqui. De noite eu costuro melhor.
+@baloes
+@espera 0.5
+
+[colcha_fim]
+@segue heroi
+@vira dalva heroi
+@vira heroi dalva
+@conversa
+dalva: Olha. Não é bonita?
+heroi: É linda.
+@baloes
+@espera 0.9
+heroi: Ficou faltando um pedaço. Aqui, no canto.
+@espera 1.6
+@vira dalva oeste
+@espera 1
+@vira dalva heroi
+@conversa
+dalva: Não faltou, não. Esse eu sempre deixo em branco.
+heroi: Pra quem?
+@baloes
+@espera 2
+@conversa
+dalva: Põe na cama da pequena primeiro. Ela sente mais frio.
+@baloes
+@espera 0.8

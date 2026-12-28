@@ -21,7 +21,6 @@ namespace EnchantedVale.Dialogue
         [SerializeField] float lettersPerSecond = 45f;
 
         VisualElement root, portrait, arrow;
-        HeartRow hearts;
         Label speaker, text;
         // mais juntas que isto, as sílabas se embolam
         const float SyllableGap = 0.105f;
@@ -44,7 +43,6 @@ namespace EnchantedVale.Dialogue
             frame = document.Q("frame");
             portrait = document.Q("portrait");
             arrow = document.Q("arrow");
-            document.Q("heading").Add(hearts = new HeartRow());
             speaker = document.Q<Label>("speaker");
             text = document.Q<Label>("text");
             root.style.display = DisplayStyle.None;
@@ -73,8 +71,6 @@ namespace EnchantedVale.Dialogue
             closed = onClosed;
             openedFrame = Time.frameCount;
             speaker.text = data.SpeakerName;
-            hearts.style.display = data.IsPerson ? DisplayStyle.Flex : DisplayStyle.None;
-            hearts.Show(player.Relations.Hearts(data.Id));
             portrait.style.display = data.Portrait != null ? DisplayStyle.Flex : DisplayStyle.None;
             portrait.style.backgroundImage = new StyleBackground(data.Portrait);
             root.EnableInClassList("on-top", Camera.main.WorldToViewportPoint(speakerPosition).y < 0.5f);

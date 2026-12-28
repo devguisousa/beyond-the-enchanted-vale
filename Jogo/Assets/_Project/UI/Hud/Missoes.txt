@@ -137,6 +137,18 @@ comeca Cena:cama_vazia
   São três da manhã. A cama da Lina está vazia, e a porta de casa está aberta.
 fim Ela perguntou o nome da menina. A menina disse que tiraram. A Lina já voltou a dormir, e eu não.
 
+[colcha] Colcha para o frio
+comeca Cena:colcha_pedido
+- Pedir um retalho em cinco casas ({feitos}/5): Hazel, Teresa, Maelis, Bento e Eleanor | Cena:retalho_hazel, Cena:retalho_teresa, Cena:retalho_maelis, Cena:retalho_bento, Cena:retalho_eleanor
+  A Dalva quer fazer uma colcha para a gente. Falta pano. Ela disse para pedir a história junto.
+- Levar os retalhos à Dalva, na praça | Cena:colcha_costura
+  Cinco panos e cinco histórias. Todas param no mesmo lugar: na hora de dizer o nome de alguém.
+- Esperar até amanhã | colcha_pronta
+  Ela reconheceu cada pano só de passar a mão. Disse que pano ela não esquece.
+- Falar com a Dalva, na praça | Cena:colcha_fim
+  Hoje a colcha deve estar pronta.
+fim A colcha está na cama da Lina. No canto tem um pedaço em branco. A Dalva sempre deixa um.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -197,3 +209,12 @@ fim Ela perguntou o nome da menina. A menina disse que tiraram. A Lina já volto
 @perto v:47,9.5 4 0-6 > estrada_noite | Cena:cama_vazia, !Cena:praca_noite
 @perto a:42,46 4 0-6 > praca_noite | Cena:cama_vazia, !Cena:balanco_lina
 @perto a:35,43.2 3 0-6 > balanco_lina | Cena:cama_vazia
+@perto a:39.6,41.2 2.6 8-17 > colcha_pedido | Cena:telhado_pago, !Cena:festa_convite
+@fala HazelFirstMeeting > retalho_hazel | Cena:colcha_pedido
+@fala TeresaFirstMeeting > retalho_teresa | Cena:colcha_pedido
+@fala MaelisFirstMeeting > retalho_maelis | Cena:colcha_pedido
+@fala BentoFirstMeeting > retalho_bento | Cena:colcha_pedido
+@fala EleanorFirstMeeting > retalho_eleanor | Cena:colcha_pedido
+@fala DalvaFirstMeeting > colcha_costura | Cena:retalho_hazel, Cena:retalho_teresa, Cena:retalho_maelis, Cena:retalho_bento, Cena:retalho_eleanor
+@amanhece colcha_pronta | Cena:colcha_costura
+@fala DalvaFirstMeeting > colcha_fim | colcha_pronta

@@ -236,21 +236,31 @@ Label { margin: 0; padding: 0; }
 #talent-text { position: absolute; left: 130px; top: 149px; width: 208px; font-size: 13px; white-space: normal; color: rgb(104, 76, 62); }
 #talent-learn { position: absolute; left: 346px; top: 148px; width: 72px; }
 
-#people-legend { position: absolute; left: 12px; top: 6px; flex-direction: row; align-items: center; }
-#people-legend Label { margin-right: 8px; font-size: 13px; color: rgb(140, 104, 80); }
-#people { position: absolute; left: 10px; right: 6px; top: 24px; bottom: 9px; }
-#people .unity-scroll-view__content-container { flex-direction: row; flex-wrap: wrap; }
-#people .unity-scroller--vertical, #diary .unity-scroller--vertical { width: 8px; border-width: 0; background-color: rgba(0, 0, 0, 0); }
-#people .unity-scroller__low-button, #people .unity-scroller__high-button, #diary .unity-scroller__low-button, #diary .unity-scroller__high-button { display: none; }
-#people .unity-base-slider__tracker, #diary .unity-base-slider__tracker { border-width: 0; background-color: rgba(122, 90, 68, 0.25); }
-#people .unity-base-slider__dragger, #diary .unity-base-slider__dragger { left: 1px; width: 6px; border-width: 0; border-radius: 0; background-color: rgb(150, 98, 62); }
-#people .unity-slider, #diary .unity-slider { margin: 0; padding: 0; }
+/* colcha de memórias: os retalhos têm 34 px, como em colcha.py */
+#quilt { position: absolute; left: 4px; top: 3px; width: 250px; height: 182px; padding: 6px; flex-direction: row; flex-wrap: wrap; align-content: flex-start; background-image: url("../../Art/UI/Quilt/forro.png"); }
+.patch { width: 34px; height: 34px; margin: 0; padding: 0; border-width: 0; border-radius: 0; background-color: rgba(0, 0, 0, 0); }
+.patch:hover, .patch:focus { translate: 0 -1px; }
+.patch.chosen { translate: 0 -2px; -unity-background-image-tint-color: rgb(255, 246, 214); }
+.patch-seam { position: absolute; left: 0; top: 0; width: 34px; height: 34px; }
+.patch-badges { position: absolute; left: 3px; right: 3px; top: 3px; bottom: 3px; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; align-content: center; }
+.badge { width: 13px; height: 13px; flex-shrink: 0; }
+#quilt-card { position: absolute; left: 264px; right: 10px; top: 9px; bottom: 9px; }
+.quilt-head { flex-direction: row; align-items: center; margin-bottom: 3px; }
+.quilt-title { font-size: 16px; flex-grow: 1; color: rgb(150, 72, 46); }
+.quilt-seam { font-size: 13px; white-space: normal; color: rgb(140, 104, 80); margin-bottom: 4px; }
+.quilt-note { font-size: 13px; white-space: normal; color: rgb(110, 78, 62); }
+#quilt-memories { flex-grow: 1; }
+.memory { flex-direction: row; align-items: flex-start; margin-bottom: 4px; }
+.memory .badge { margin: 1px 5px 0 0; }
+.memory-text { flex-shrink: 1; font-size: 13px; white-space: normal; color: rgb(74, 42, 38); }
+#quilt-memories .unity-scroller--vertical, #diary .unity-scroller--vertical { width: 8px; border-width: 0; background-color: rgba(0, 0, 0, 0); }
+#quilt-memories .unity-scroller__low-button, #quilt-memories .unity-scroller__high-button, #diary .unity-scroller__low-button, #diary .unity-scroller__high-button { display: none; }
+#quilt-memories .unity-base-slider__tracker, #diary .unity-base-slider__tracker { border-width: 0; background-color: rgba(122, 90, 68, 0.25); }
+#quilt-memories .unity-base-slider__dragger, #diary .unity-base-slider__dragger { left: 1px; width: 6px; border-width: 0; border-radius: 0; background-color: rgb(150, 98, 62); }
+#quilt-memories .unity-slider, #diary .unity-slider { margin: 0; padding: 0; }
+#tab-people.news { color: rgb(255, 214, 110); }
 
-.person { width: 200px; height: 32px; margin: 0 3px 3px 0; flex-direction: row; align-items: center; }
 .person-face { width: 28px; height: 28px; margin-right: 6px; flex-shrink: 0; background-color: rgb(94, 122, 120); border-width: 1px; border-color: rgb(110, 76, 60); }
-.person-text { flex-grow: 1; }
-.person-name { font-size: 14px; color: rgb(74, 42, 38); }
-.person-text .hearts { margin: 1px 0 0 0; }
 .person-marks { flex-direction: row; align-items: center; }
 .mark { width: 11px; height: 10px; margin-right: 2px; }
 .mark.talk { background-image: url("../../Art/UI/Frames/marca_conversa_vazia.png"); }
@@ -259,11 +269,7 @@ Label { margin: 0; padding: 0; }
 .mark.company.done { background-image: url("../../Art/UI/Frames/marca_companhia.png"); }
 .mark.gift { background-image: url("../../Art/UI/Frames/marca_presente_vazia.png"); }
 .mark.gift.done { background-image: url("../../Art/UI/Frames/marca_presente.png"); }
-.people-note { width: 400px; margin-top: 4px; font-size: 14px; color: rgb(140, 104, 80); }
 
-.hearts { flex-direction: row; }
-.heart { width: 9px; height: 8px; margin-right: 1px; background-image: url("../../Art/UI/Frames/coracao_vazio.png"); }
-.heart.full { background-image: url("../../Art/UI/Frames/coracao_cheio.png"); }
 
 .pager { position: absolute; left: 118px; top: 234px; width: 104px; height: 22px; flex-direction: row; align-items: center; justify-content: space-between; }
 .pager .wood-button { width: 26px; padding-left: 0; padding-right: 0; }

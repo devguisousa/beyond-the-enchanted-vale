@@ -32,9 +32,6 @@
 #content { flex-grow: 1; flex-shrink: 1; }
 
 #heading { flex-direction: row; align-items: center; }
-.hearts { flex-direction: row; margin-left: 8px; }
-.heart { width: 9px; height: 8px; margin-right: 1px; background-image: url("../../Art/UI/Frames/coracao_vazio.png"); }
-.heart.full { background-image: url("../../Art/UI/Frames/coracao_cheio.png"); }
 
 #speaker, #text {
     margin: 0;

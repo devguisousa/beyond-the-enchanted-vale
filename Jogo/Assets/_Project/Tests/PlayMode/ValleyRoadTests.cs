@@ -1472,6 +1472,57 @@ namespace EnchantedVale.Tests
             Assert.Less(Vector2.Distance(player.transform.position, GameObject.Find("Lina").transform.position), 4f, "os dois em casa");
         }
 
+        [UnityTest]
+        public IEnumerator AColchaGuardaOQueFoiVivido()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
+            var root = hud.GetComponent<UIDocument>().rootVisualElement;
+            yield return null;
+            Assert.IsFalse(root.Q("tab-people").ClassListContains("news"));
+            foreach (var person in new[] { "LinaFirstMeeting", "DalvaFirstMeeting", "CeciliaFirstMeeting", "GarrickFirstMeeting", "RowanFirstMeeting", "MiguelFirstMeeting", "MaelisFirstMeeting", "ThorneFirstMeeting", "SebastiaoFirstMeeting", "MorganaFirstMeeting" }) player.Relations.Talk(person, 1);
+            player.Relations.Ensure("DalvaFirstMeeting", RelationLevel.Friend);
+            player.Relations.Ensure("LinaFirstMeeting", RelationLevel.Close);
+            foreach (var mark in new[] { "FatherPhoto", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_fim", "Cena:roda_garrick", "Cena:roda", "Cena:cura", "Corda:bom", "Cena:pao_maelis", "Cena:festa_torta", "Cena:telhado_pago", "Cena:chave", "Cena:nome_dalva", "Cena:nome_sebastiao", "Cena:encontro", "Cena:nome_comeco" }) player.Story.Add(mark);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(root.Q("tab-people").ClassListContains("news"), "bordado novo avisa na aba");
+            yield return Tap(Key.Tab);
+            Press(hud, "tab-people");
+            yield return null;
+            Press(hud, "person-DalvaFirstMeeting");
+            yield return new WaitForSeconds(0.3f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "colcha");
+            Assert.AreEqual(2, root.Query(className: "memory").ToList().Count);
+            StringAssert.Contains("firme", root.Q("quilt-card").Q<Label>(className: "quilt-seam").text);
+            Assert.AreEqual(0, root.Query(className: "heart").ToList().Count, "sem corações");
+            Assert.Less(root.Q("quilt").Children().Max(c => c.worldBound.yMax), root.Q("quilt").worldBound.yMax + 0.5f, "a colcha inteira cabe na página");
+            Press(hud, "person-BentoFirstMeeting");
+            yield return null;
+            Assert.AreEqual("Dalva", root.Q("quilt-card").Q<Label>(className: "quilt-title").text, "quem não se conhece é só um risco de giz");
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator ColchaParaOFrio()
+        {
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:goteira", "Cena:telhado_pago", "Cena:chave", "Cena:bau", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim" }) player.Story.Add(mark);
+            stageDirector.TryPoint("a:39.6,42", out var square);
+            player.Teleport(square, Vector2.up);
+            yield return Scene("a Dalva chama", "colcha_pedido", "Pano sem história");
+            StringAssert.Contains("(0/5)", GoalNow("colcha"));
+            foreach (var (who, line) in new[] { ("Hazel", "Cada um faz"), ("Teresa", "ser de nada"), ("Maelis", "finjo melhor"), ("Bento", "RETALHO"), ("Eleanor", "não tá mais lá") }) yield return Use(who, "retalho_" + who.ToLowerInvariant(), line);
+            Assert.AreEqual(5, Owned("cloth_scrap"));
+            yield return Use("Dalva", "colcha_costura", "eu não esqueço");
+            Assert.AreEqual(0, Owned("cloth_scrap"));
+            player.Teleport(GameObject.Find("House Inside Arrival").transform.position, Vector2.up);
+            yield return SleepAtHome();
+            yield return SetHour(10f);
+            yield return Use("Dalva", "colcha_fim", "deixo em branco");
+            Assert.IsNull(GoalNow("colcha"));
+        }
+
         [UnityTest, Timeout(200000)]
         public IEnumerator MissaoContinuaDepoisDeCarregar()
         {

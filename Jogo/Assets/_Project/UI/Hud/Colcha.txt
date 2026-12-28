@@ -1,0 +1,117 @@
+# A colcha de memórias: um retalho por pessoa, na ordem em que aparecem costurados.
+#
+# [retalho] NomeDoArquivo          o tecido (Arte/pixellab/colcha.py) e a pessoa, como em Falas.txt
+# marca | bordado | lembrança      quando a marca existe, o bordado aparece, com as palavras do protagonista
+#
+# bordados: pao, cavalo, corda, flor, roda, telhado, balanco, torta, neblina, marco, foto, voz, chave, fogo, semente, mao, presente
+# {o|a} funciona como nas falas. Sem número e sem barra (decisão 107).
+
+[lina] LinaFirstMeeting
+FatherPhoto | foto | Disse que nunca viu o pai rir com dente.
+Cena:primeira_colheita | semente | Comeu a primeira colheita sem lavar.
+Cena:ponte | mao | Veio atrás de mim até a ponte. Trança não conta.
+Cena:nome_comeco | cavalo | Batizou o cavalinho de Fubá.
+Escolha:cavalinho=guarda | cavalo | O Fubá dorme na janela dela, virado para dentro.
+Cena:cura | corda | Ouviu o Miguel contar antes de todo mundo.
+Cena:balanco_lina | balanco | Estava no balanço, às três da manhã.
+
+[dalva] DalvaFirstMeeting
+Lugar:vila | voz | Disse que a gente não chegou. A gente voltou.
+Cena:nome_dalva | cavalo | Disse que o cavalinho era do pai.
+Escolha:cavalinho=dalva | mao | Ficou com o Fubá. Passou o dedo no lugar do nome.
+Escolha:segredo=contar | chave | Contei do balanço. Ela mandou dar as duas voltas na chave.
+Cena:colcha_fim | mao | Costurou uma colcha para a gente. Deixou um pedaço em branco.
+
+[cecilia] CeciliaFirstMeeting
+Cena:pao_pedido | pao | Me deu três pães e nenhum endereço.
+Cena:pao_fim | pao | Apostou contra mim. Perdeu.
+Cena:dizem_cecilia | neblina | Que mulher? Aqui só tem tomate.
+
+[garrick] GarrickFirstMeeting
+Cena:roda_garrick | roda | Achou a roda da carroça.
+Cena:roda_pronta | cavalo | Não perguntou onde eu achei o cavalinho.
+
+[hazel] HazelFirstMeeting
+Cena:retalho_hazel | chave | Quando o Rowan nasceu, fizeram três trancas e uma manta.
+
+[rowan] RowanFirstMeeting
+Cena:roda | roda | Foi mandado à gruta. Veio me chamar.
+
+[marina] MarinaFirstMeeting
+Cena:pao_marina | pao | Miguel, não precisa gritar.
+Cena:clinica | flor | Disse o nome da erva e desdisse.
+Cena:cura | flor | Se perguntarem, foi chá.
+
+[otavio] OtavioFirstMeeting
+Cena:ponte | mao | Achou que a Lina tinha razão.
+Cena:trilha | marco | Não quis saber o nome dela. Só pediu para trazer.
+
+[clara] ClaraFirstMeeting
+Cena:febre | voz | Veio sozinha, correndo, pedir ajuda.
+Cena:festa_corda | corda | Bateu a corda para mim.
+
+[miguel] MiguelFirstMeeting
+Cena:pao_marina | pao | PÃO!
+Cena:cura | corda | Voltou a contar, do quarenta e um.
+Corda:bom | corda | Disse que eu sou {bom|boa}. Ele nunca fala isso para ninguém.
+
+[thorne] ThorneFirstMeeting
+Cena:telhado_pago | telhado | Meus galhos passaram na inspeção. Quase todos.
+Cena:chave | chave | Achou a chave do pai em cima da viga.
+Cena:dizem_thorne | marco | Ele não conhece a mulher da mata. Conhece as pedras.
+
+[rosa] RosaFirstMeeting
+Cena:pao_bento | pao | Reconheceu o queixo do meu pai.
+
+[bento] BentoFirstMeeting
+Cena:pao_bento | pao | Não escuta. Nunca escuta.
+Cena:retalho_bento | voz | Atalho é por trás do celeiro.
+
+[teresa] TeresaFirstMeeting
+Cena:retalho_teresa | mao | Torce para o Caio estar correndo de nada.
+
+[caio] CaioFirstMeeting
+
+[sebastiao] SebastiaoFirstMeeting
+Cena:nome_sebastiao | cavalo | Quem o quê?
+Cena:festa_sebastiao | fogo | Contou cinco crianças. Fazia tempo que não dava cinco.
+
+[maelis] MaelisFirstMeeting
+Cena:pao_maelis | pao | Não me deixou entrar, que ela tinha passado pano.
+Cena:festa_torta | torta | Falta açúcar. Mas hoje podia faltar.
+Cena:retalho_maelis | mao | Lembra de tudo. Com um pano na mão, finge melhor.
+
+[nyra] NyraFirstMeeting
+
+[ambrose] AmbroseFirstMeeting
+Cena:nome_ambrose | cavalo | Nunca viu, e nem precisou olhar.
+
+[edith] EdithFirstMeeting
+Cena:dizem_edith | neblina | Nunca ficou para ouvir a neblina.
+
+[tomas] TomasFirstMeeting
+
+[wren] WrenFirstMeeting
+
+[orvell] OrvellFirstMeeting
+
+[eleanor] EleanorFirstMeeting
+Cena:retalho_eleanor | foto | Guarda a marca de uma página que alguém arrancou.
+
+[livia] LiviaFirstMeeting
+
+[ysla] YslaFirstMeeting
+
+[vessa] VessaFirstMeeting
+
+[davi] DaviFirstMeeting
+
+[jonas] JonasFirstMeeting
+
+[naevra] NaevraFirstMeeting
+
+[morgana] MorganaFirstMeeting
+Cena:encontro | flor | Pisei na sálvia. No outro pé.
+Escolha:preco=cerca | telhado | Consertei o cercado dela. Um dos galhos era torto.
+Escolha:preco=mata | neblina | O cogumelo piscou para mim. Fingi que não vi.
+Escolha:preco=pressa | presente | Fiquei devendo. Ela não esquece.

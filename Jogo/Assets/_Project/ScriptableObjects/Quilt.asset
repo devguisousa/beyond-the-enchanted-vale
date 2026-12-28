@@ -1,0 +1,122 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88a0679956566e6f8a82f5fdd2cb4f97, type: 3}
+  m_Name: Quilt
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.UI.QuiltArt
+  script: {fileID: 4900000, guid: afd9981cc4c9edeeab313742e47293c7, type: 3}
+  pieces:
+  - name: bordado_balanco
+    sprite: {fileID: 21300000, guid: 9ceb4357ee9886d8b9938831617bcc64, type: 3}
+  - name: bordado_cavalo
+    sprite: {fileID: 21300000, guid: 0fb8ed69c37403f50afe02d05dd977e2, type: 3}
+  - name: bordado_chave
+    sprite: {fileID: 21300000, guid: 0e2149c49e5b0419e83111b9cccaa190, type: 3}
+  - name: bordado_corda
+    sprite: {fileID: 21300000, guid: d1cb5f5e7b2be817ba4561269e8e6beb, type: 3}
+  - name: bordado_flor
+    sprite: {fileID: 21300000, guid: 67ebbe6f611b4f2ffa0179224f54f6b2, type: 3}
+  - name: bordado_fogo
+    sprite: {fileID: 21300000, guid: 1e65cd08deb37f7d4995d7d4a25fc6c1, type: 3}
+  - name: bordado_foto
+    sprite: {fileID: 21300000, guid: 813c56e7a67b320138df537ba6b8b8cc, type: 3}
+  - name: bordado_mao
+    sprite: {fileID: 21300000, guid: 0ece6ac99f0833199baa6f986b0b6b91, type: 3}
+  - name: bordado_marco
+    sprite: {fileID: 21300000, guid: c8e9cd2b664f5efb1862e73881501ef2, type: 3}
+  - name: bordado_neblina
+    sprite: {fileID: 21300000, guid: 696df99770b5949e180237b927f3d9cb, type: 3}
+  - name: bordado_pao
+    sprite: {fileID: 21300000, guid: 115613b331093089abed47a9964074fc, type: 3}
+  - name: bordado_presente
+    sprite: {fileID: 21300000, guid: d79eeef7b9d69ebf29ff657cddfc5c03, type: 3}
+  - name: bordado_roda
+    sprite: {fileID: 21300000, guid: 9bd68683a9a5d588caa8388f6090626e, type: 3}
+  - name: bordado_semente
+    sprite: {fileID: 21300000, guid: ed5b85d9565a3bff594838b1ad0db3dc, type: 3}
+  - name: bordado_telhado
+    sprite: {fileID: 21300000, guid: 6ea75959cbd7f67f8a8efc0fb2b4163e, type: 3}
+  - name: bordado_torta
+    sprite: {fileID: 21300000, guid: bef5d1dd96b53115b81741ed1f145c73, type: 3}
+  - name: bordado_voz
+    sprite: {fileID: 21300000, guid: 5e2a0100d99731bcd95d2f6bb30c52ba, type: 3}
+  - name: costura_alinhavo
+    sprite: {fileID: 21300000, guid: 03857ae28e3182e7d8d745e542a45fbd, type: 3}
+  - name: costura_dourada
+    sprite: {fileID: 21300000, guid: 2bfe78fc9f21e01f083a94c07cc6c9d7, type: 3}
+  - name: costura_firme
+    sprite: {fileID: 21300000, guid: 9b6e69d8824be8c0a974e9d4a30eaf3d, type: 3}
+  - name: costura_vazio
+    sprite: {fileID: 21300000, guid: 2d77369e221b53099a29c2f264c53db2, type: 3}
+  - name: forro
+    sprite: {fileID: 21300000, guid: 9036cf9d5b56d74e98a1f8fa2925f0e1, type: 3}
+  - name: retalho_ambrose
+    sprite: {fileID: 21300000, guid: 17e91d423970e8b29bd040cf92b4bf89, type: 3}
+  - name: retalho_bento
+    sprite: {fileID: 21300000, guid: 15c61703357489b6c94ef27b3d35fc5f, type: 3}
+  - name: retalho_caio
+    sprite: {fileID: 21300000, guid: fdab76e4f9ecc67eaa9dbaf27864570a, type: 3}
+  - name: retalho_cecilia
+    sprite: {fileID: 21300000, guid: 411a7b3dbc59e225da67f3323fd44792, type: 3}
+  - name: retalho_clara
+    sprite: {fileID: 21300000, guid: 8c6f5a74a33b30169ad2759b564f7c23, type: 3}
+  - name: retalho_dalva
+    sprite: {fileID: 21300000, guid: 3475cba5d45aa562a88f6662ff44f0b2, type: 3}
+  - name: retalho_davi
+    sprite: {fileID: 21300000, guid: 29801b39467a2306081a181733b38f02, type: 3}
+  - name: retalho_edith
+    sprite: {fileID: 21300000, guid: 622561b37abdaeecb98ed12b84c7dd35, type: 3}
+  - name: retalho_eleanor
+    sprite: {fileID: 21300000, guid: 77393dad96c5c724d8d387f161d3ff7a, type: 3}
+  - name: retalho_garrick
+    sprite: {fileID: 21300000, guid: 5ba41f1e6fddec14794148f9c7d9dc1c, type: 3}
+  - name: retalho_hazel
+    sprite: {fileID: 21300000, guid: 213c20aa9ca941d90910f82208e540f8, type: 3}
+  - name: retalho_jonas
+    sprite: {fileID: 21300000, guid: 12602a33e40195a049112805a95bfddf, type: 3}
+  - name: retalho_lina
+    sprite: {fileID: 21300000, guid: e073f6edde7967c168d2e3c5ef03d4c5, type: 3}
+  - name: retalho_livia
+    sprite: {fileID: 21300000, guid: e3bad3bfb428c535bb7c3aef152dc5bc, type: 3}
+  - name: retalho_maelis
+    sprite: {fileID: 21300000, guid: f54fe2ddb6b77da6597f9aa8bc27a47a, type: 3}
+  - name: retalho_marina
+    sprite: {fileID: 21300000, guid: 176ec6d0498c1bcd8899169150c694de, type: 3}
+  - name: retalho_miguel
+    sprite: {fileID: 21300000, guid: 3b04c7780adcbd5da81a160c744dee66, type: 3}
+  - name: retalho_morgana
+    sprite: {fileID: 21300000, guid: 1f972f302e20f48009b9be5c60327b5d, type: 3}
+  - name: retalho_naevra
+    sprite: {fileID: 21300000, guid: 0b5fa1543e7b2353e89989ca8c03b50c, type: 3}
+  - name: retalho_nyra
+    sprite: {fileID: 21300000, guid: 60aee725502c352f8a7696a9d19dda38, type: 3}
+  - name: retalho_orvell
+    sprite: {fileID: 21300000, guid: 4bd36262f90990a4198ee8b9c4fa6067, type: 3}
+  - name: retalho_otavio
+    sprite: {fileID: 21300000, guid: 5a7fad1696e115762bcb37b8f1e1c48c, type: 3}
+  - name: retalho_rosa
+    sprite: {fileID: 21300000, guid: c6fbd9e708440d194aee2578774a64f2, type: 3}
+  - name: retalho_rowan
+    sprite: {fileID: 21300000, guid: c2813bcbe7fb45faeb5456fb9bb2a15a, type: 3}
+  - name: retalho_sebastiao
+    sprite: {fileID: 21300000, guid: e453c418655c9eb80ad203e1c3a830a6, type: 3}
+  - name: retalho_teresa
+    sprite: {fileID: 21300000, guid: 774250a8413830f49baf1c0d738d5e6a, type: 3}
+  - name: retalho_thorne
+    sprite: {fileID: 21300000, guid: 00670650b9e4826559465e98e7139410, type: 3}
+  - name: retalho_tomas
+    sprite: {fileID: 21300000, guid: 1279f970fdd57d31cb650b1b5f34a39f, type: 3}
+  - name: retalho_vessa
+    sprite: {fileID: 21300000, guid: c65e7e20a49777baea9d74898f40943b, type: 3}
+  - name: retalho_wren
+    sprite: {fileID: 21300000, guid: 87b58be8cced51e998ceb3832714ea3c, type: 3}
+  - name: retalho_ysla
+    sprite: {fileID: 21300000, guid: 4e1a18f866de25fb1a70ce85fd878f9e, type: 3}
