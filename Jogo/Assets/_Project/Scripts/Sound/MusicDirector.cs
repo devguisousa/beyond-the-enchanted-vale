@@ -42,6 +42,7 @@ namespace EnchantedVale.Sound
         [SerializeField] Track fight;
         [Tooltip("Usada quando não há lugar, como no menu.")]
         [SerializeField] Track fallback;
+        [Tooltip("O ambiente do menu.")] [SerializeField] Track fallbackAmbience;
         [SerializeField] HeroCombat hero;
         [SerializeField] GameTime time;
 
@@ -100,7 +101,7 @@ namespace EnchantedVale.Sound
 
         void Update()
         {
-            Track wanted = fallback, around = default;
+            Track wanted = fallback, around = hero == null ? fallbackAmbience : default;
             fighting = hero != null && IsFighting();
             if (hero != null && TryFind(hero.transform.position, out var zone))
             {
@@ -154,6 +155,6 @@ namespace EnchantedVale.Sound
         }
 
         // quem está saindo pode ter sido música ou ambiente
-        float VolumeOf(Voice voice) => Array.Exists(zones, z => z.ambienceByDay.clip == voice.Track.clip || z.ambienceByNight.clip == voice.Track.clip) ? GameSettings.MasterVolume * GameSettings.AmbienceVolume : GameSettings.MasterVolume * GameSettings.MusicVolume;
+        float VolumeOf(Voice voice) => voice.Track.clip == fallbackAmbience.clip || Array.Exists(zones, z => z.ambienceByDay.clip == voice.Track.clip || z.ambienceByNight.clip == voice.Track.clip) ? GameSettings.MasterVolume * GameSettings.AmbienceVolume : GameSettings.MasterVolume * GameSettings.MusicVolume;
     }
 }

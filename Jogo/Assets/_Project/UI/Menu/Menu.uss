@@ -9,24 +9,26 @@
 Label { margin: 0; padding: 0; }
 
 #menu {
-    background-image: url("../../Art/UI/fundo_menu.png");
-    background-size: cover;
     align-items: flex-end;
     padding-right: 26px;
 }
 #pause { background-color: rgba(10, 8, 16, 0.6); }
 #pause-panel { width: 280px; }
 
-#title {
-    width: 250px;
-    font-size: 42px;
-    margin: 0 0 14px 0;
-    -unity-text-align: middle-center;
-    text-shadow: 2px 2px 0 rgb(14, 16, 30);
-}
+/* o nome do jogo, desenhado em Arte/pixellab/tela_inicial.py */
+#title { width: 296px; height: 112px; margin: 0 -16px 8px 0; flex-shrink: 0; background-image: url("../../Art/UI/Title/titulo.png"); }
+
+/* o escuro que abre a cena e a fecha na hora de jogar */
+#veil { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgb(4, 6, 14); opacity: 0; transition-property: opacity; transition-duration: 0.8s; }
+#veil.closed { opacity: 1; }
+#veil.leaving { transition-duration: 0.35s; }
+
+/* os botões chegam um depois do outro */
+#home > Button { transition-property: translate, opacity; transition-duration: 0.09s, 0.3s; }
 
 .panel { width: 260px; align-items: stretch; }
 .panel.plain { width: 230px; }
+#menu .panel.plain { margin-right: 18px; }
 .panel-title { font-size: 22px; color: rgb(232, 192, 105); -unity-text-align: middle-center; margin: 0 0 6px 0; text-shadow: 1px 1px 0 rgb(14, 10, 20); }
 
 .menu-button {
@@ -121,6 +123,19 @@ Label { margin: 0; padding: 0; }
     -unity-slice-left: 4; -unity-slice-right: 4; -unity-slice-top: 5; -unity-slice-bottom: 6;
 }
 .option-slide SliderInt:hover .unity-base-slider__dragger, .option-slide SliderInt:focus .unity-base-slider__dragger { background-image: url("../../Art/UI/Frames/botao_sobre.png"); }
+
+/* ---------------------------------------------------------------- créditos */
+#credits { width: 420px; height: 300px; }
+#menu #credits { margin-right: 84px; }
+#credits-window { flex-grow: 1; overflow: hidden; margin-bottom: 8px; }
+/* fora do fluxo: assim a lista tem a altura que precisa, e a janela corta */
+#credits-roll { position: absolute; left: 0; right: 0; top: 0; }
+#credits-roll > * { flex-shrink: 0; }
+.credits-heading { font-size: 18px; color: rgb(232, 192, 105); -unity-text-align: middle-center; margin: 14px 0 4px 0; }
+.credits-line { -unity-text-align: middle-center; margin-bottom: 3px; white-space: normal; }
+.credits-row { flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 3px; padding: 0 6px; }
+.credits-author { color: rgb(196, 176, 150); -unity-text-align: middle-right; }
+#credits-back { align-self: center; width: 120px; flex-shrink: 0; }
 
 /* ---------------------------------------------------------------- jogos salvos */
 #saves { width: 468px; height: 332px; padding-top: 13px; padding-bottom: 11px; }

@@ -177,9 +177,9 @@ namespace EnchantedVale.EditorTools
         }
 
         // ------------------------------------------------------------ cena
-        static void BuildCamera(Transform hero)
+        /// <summary>A câmera de 640x360, ampliada em passos inteiros. O menu e o jogo usam a mesma.</summary>
+        static void SetView(GameObject go)
         {
-            var go = new GameObject("Main Camera") { tag = "MainCamera" };
             go.transform.position = new Vector3(0f, 0f, -10f);
             var camera = go.AddComponent<Camera>();
             camera.orthographic = true;
@@ -195,6 +195,12 @@ namespace EnchantedVale.EditorTools
             pixelPerfect.refResolutionY = ViewHeight;
             pixelPerfect.gridSnapping = PixelPerfectCamera.GridSnapping.UpscaleRenderTexture;
             pixelPerfect.cropFrame = PixelPerfectCamera.CropFrame.Windowbox;
+        }
+
+        static void BuildCamera(Transform hero)
+        {
+            var go = new GameObject("Main Camera") { tag = "MainCamera" };
+            SetView(go);
 
             var follow = go.AddComponent<CameraFollow>();
             var data = new SerializedObject(follow);

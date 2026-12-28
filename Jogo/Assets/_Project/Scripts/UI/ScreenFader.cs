@@ -9,15 +9,26 @@ namespace EnchantedVale.UI
     [RequireComponent(typeof(UIDocument))]
     public sealed class ScreenFader : MonoBehaviour
     {
+        const float OpenSeconds = 0.8f;
+
+        /// <summary>O menu escureceu a tela antes de entrar: a cena se abre a partir do escuro, uma vez.</summary>
+        public static bool OpenFromDark;
 
         VisualElement cover;
         Label message;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Clear() => OpenFromDark = false;
 
         void OnEnable()
         {
             cover = GetComponent<UIDocument>().rootVisualElement.Q("fader");
             message = cover.Q<Label>("fader-message");
             cover.style.opacity = 0f;
+            if (!OpenFromDark) return;
+            OpenFromDark = false;
+            cover.style.opacity = 1f;
+            StartCoroutine(FadeTo(0f, OpenSeconds));
         }
 
         /// <param name="whileDark">Roda com a tela escura e devolve o texto a mostrar.</param>

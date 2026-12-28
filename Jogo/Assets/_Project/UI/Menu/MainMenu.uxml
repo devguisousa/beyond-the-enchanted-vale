@@ -4,12 +4,13 @@
     <Style src="../Common/Common.uss" />
     <Style src="Menu.uss" />
     <ui:VisualElement name="menu" class="menu-screen screen-font">
-        <ui:Label name="title" text="Beyond the&#10;Enchanted Vale" />
+        <ui:VisualElement name="title" picking-mode="Ignore" />
         <ui:VisualElement name="home" class="panel plain">
             <ui:Button name="continue" class="wood-button menu-button" />
             <ui:Button name="load" text="Carregar jogo" class="wood-button menu-button" />
             <ui:Button name="new-game" text="Novo jogo" class="wood-button menu-button" />
             <ui:Button name="settings" text="Configurações" class="wood-button menu-button" />
+            <ui:Button name="open-credits" text="Créditos" class="wood-button menu-button" />
             <ui:Button name="quit" text="Sair" class="wood-button menu-button" />
         </ui:VisualElement>
         <ui:VisualElement name="naming" class="wood-panel panel">
@@ -23,5 +24,13 @@
         </ui:VisualElement>
         <ui:Instance template="Options" />
         <ui:Instance template="Saves" />
+        <ui:VisualElement name="credits" class="wood-panel">
+            <ui:Label text="Créditos" class="panel-title" />
+            <ui:VisualElement name="credits-window">
+                <ui:VisualElement name="credits-roll" />
+            </ui:VisualElement>
+            <ui:Button name="credits-back" text="Voltar" class="wood-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="veil" picking-mode="Ignore" class="closed" />
     </ui:VisualElement>
 </ui:UXML>

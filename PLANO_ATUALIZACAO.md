@@ -35,7 +35,7 @@ Cada etapa termina com testes, página com o visual, versão para jogar e resumo
 |---|---|
 | 2A. Base das interfaces (feita) | Molduras, letras, botões e transições em um conjunto único. Configurações por categoria, com cinco volumes. Sons novos de armas e monstros e trilha mais sombria, já pedidos |
 | 2B. Salvamento (feita) | Quatro espaços com retrato, automático ao mudar de região e ao amanhecer, manual na pausa, apagar e trocar com confirmação |
-| 2C. Tela inicial | A casa à noite, logo, carregar e créditos |
+| 2C. Tela inicial (feita) | A casa à noite, com vida própria, nome do jogo desenhado, carregar, créditos e transições |
 | Combate 1 | Roda com oito feitiços, armas 12 a 16 e os quatro monstros escolhidos |
 | 3. Exploração | Mapa de papel, minimapa opcional e diário |
 | Combate 2 | Armas 17 a 21 e mais três monstros |

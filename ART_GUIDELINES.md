@@ -86,7 +86,8 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 
 ## Golpes e magia
 - Feitos na oficina de efeitos do PixelLab, que é gratuita. Originais em `Arte/pixellab/original/efeitos/`, recorte em `efeitos.py`.
-- Espada: brasa, do vinho ao branco, com borda magenta. Magia: roxo vivo, com toques de rosa e laranja. Fogo e água usam os mesmos desenhos, com a escala de cores trocada em `efeitos.py`.
+- Espada: brasa, do vinho ao branco, com borda magenta. Magia: roxo vivo, com toques de rosa e laranja. Cada elemento tem o próprio desenho: fogo em `brasas.py`, água em `elementos.py` e `fluidos.py`, carregamento em `carga.py`.
+- Toda magia passa por `grao.py`: blocos de 2x2, poucos tons e borda dura.
 - O corpo acompanha o golpe: recolhe, gira o tronco, avança com as pernas abertas e volta. Cada arma tem os próprios movimentos, em `golpes.py`.
 - Todo golpe forte tem clarão, fagulhas que ficam no ar e um tremor curto da câmera.
 
@@ -102,7 +103,7 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 - Aprovados: herói, Morgana, casa, árvores, objetos e chão em `Arte/pixellab/png/`.
 - Aprovados, feitos por código em `Arte/pixellab/pecas.py`: portão, placa, pedras antigas, arbustos e pedras.
 - Aprovados: canteiros, plantas e ícones, em `Arte/pixellab/horta.py`.
-- Aprovados: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e fundo do menu.
+- Aprovados: animações de plantar e regar, em `Arte/pixellab/acoes.py`, e a escolha da casa à noite para a tela inicial.
 - Aprovados: Lina (`lina.py`) e interior da casa (`interior.py`).
 - Aprovados: olhos e barbas (`rosto.py`), vegetação (`vegetacao.py`), água e ponte (`agua.py`) e onze moradores novos. Visual anterior na etiqueta `arte-v1`.
 - Aguardando aprovação: objetos à mão livre (`objetos_vila.py`), figurinos (`figurino.py`, `moradores.py`), gestos e balões (`gestos.py`), tranças da Lina e ícones da loja.

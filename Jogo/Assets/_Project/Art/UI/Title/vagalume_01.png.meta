@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 86bc4a437914a01aaa54695c004ec03e
+guid: 6c953a467d0b25484a4d06eb403b1e05
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5249791876946353176
-    second: fundo_menu_0
+      213: -2770111123577773989
+    second: vagalume_01_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: fundo_menu_0
+      name: vagalume_01_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 0
-        width: 640
-        height: 360
+        x: 1
+        y: 1
+        width: 8
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 8e3a1ed3a1ef427b0800000000000000
-      internalID: -5249791876946353176
+      spriteID: b50e9ca1c969e89d0800000000000000
+      internalID: -2770111123577773989
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      fundo_menu_0: -5249791876946353176
+      vagalume_01_0: -2770111123577773989
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

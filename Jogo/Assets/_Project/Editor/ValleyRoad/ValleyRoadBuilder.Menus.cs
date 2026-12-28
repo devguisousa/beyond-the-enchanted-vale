@@ -1,3 +1,4 @@
+using System.IO;
 using System.Linq;
 using EnchantedVale.Characters;
 using EnchantedVale.Farming;
@@ -16,7 +17,7 @@ namespace EnchantedVale.EditorTools
     /// <summary>Parte do construtor que cuida de menus, salvamento e ações do herói.</summary>
     public static partial class ValleyRoadBuilder
     {
-        const string MenuUi = Root + "/UI/Menu";
+        const string MenuUi = Root + "/UI/Menu", TitleArt = Root + "/Art/UI/Title";
         const string MenuScenePath = Root + "/Scenes/MainMenu.unity";
 
         static readonly (WeaponStyle style, string art)[] WeaponSheets =
@@ -89,18 +90,26 @@ namespace EnchantedVale.EditorTools
 
         static void BuildMainMenu()
         {
-            ArtImporter.ImportSingle(Root + "/Art/UI/fundo_menu.png");
+            ArtImporter.ImportSingle(TitleArt + "/titulo.png");
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             var go = new GameObject("Main Camera") { tag = "MainCamera" };
-            var camera = go.AddComponent<Camera>();
-            camera.orthographic = true;
-            camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = Color.black;
-            go.AddComponent<AudioListener>();
+            SetView(go);
+            BuildTitleScene();
             SetReferences(NewDocument("Main Menu", MenuUi + "/MainMenu.uxml", 0).gameObject.AddComponent<MainMenu>(),
-                ("catalog", AssetDatabase.LoadAssetAtPath<GameCatalog>(Root + "/ScriptableObjects/GameCatalog.asset")));
+                ("catalog", AssetDatabase.LoadAssetAtPath<GameCatalog>(Root + "/ScriptableObjects/GameCatalog.asset")), ("creditsText", AssetDatabase.LoadAssetAtPath<TextAsset>(MenuUi + "/Creditos.txt")));
             BuildSound(null, null);
             EditorSceneManager.SaveScene(scene, MenuScenePath);
+        }
+
+        /// <summary>A casa à noite, em camadas desenhadas por Arte/pixellab/tela_inicial.py.</summary>
+        static void BuildTitleScene()
+        {
+            var scene = new GameObject("Title Scene").AddComponent<TitleScene>();
+            SetReferences(scene, ("material", unlit), ("night", ArtImporter.ImportSingle(TitleArt + "/noite.png")));
+            var data = new SerializedObject(scene);
+            foreach (var (field, art) in new[] { ("lights", "luz"), ("smoke", "fumaca"), ("eyes", "olhos"), ("firefly", "vagalume"), ("moth", "mariposa"), ("mist", "neblina") })
+                SetArray(data.FindProperty(field), Directory.GetFiles(TitleArt, art + "_??.png").Select(f => f.Replace('\\', '/')).OrderBy(f => f, System.StringComparer.Ordinal).Select(f => ArtImporter.ImportSingle(f)).ToArray<Object>());
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         static UIDocument NewDocument(string name, string uxml, int order)

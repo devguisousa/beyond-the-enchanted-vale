@@ -1,29 +1,35 @@
+using System.Collections;
 using System.Linq;
 using EnchantedVale.Player;
 using EnchantedVale.Saving;
+using EnchantedVale.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 namespace EnchantedVale.Menu
 {
-    /// <summary>Menu inicial: continuar, carregar, jogo novo com nome, configurações e sair.</summary>
+    /// <summary>Menu inicial: continuar, carregar, jogo novo com nome, configurações, créditos e sair.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class MainMenu : MonoBehaviour
     {
         const string GameScene = "ValleyRoad";
+        const float LeaveSeconds = 0.4f, ArriveEvery = 0.07f;
 
         [SerializeField] GameCatalog catalog;
+        [SerializeField] TextAsset creditsText;
 
-        VisualElement home, naming, title;
+        VisualElement home, naming, title, veil;
         Button resume, load, start;
         TextField heroName;
         Label warning;
         OptionsPanel options;
         SavesPanel spaces;
+        CreditsPanel credits;
         SavedGame saved;
         int space;
         HeroAppearance chosen;
+        bool leaving;
 
         void Start()
         {
@@ -32,6 +38,7 @@ namespace EnchantedVale.Menu
             home = root.Q("home");
             naming = root.Q("naming");
             title = root.Q("title");
+            veil = root.Q("veil");
             resume = root.Q<Button>("continue");
             start = root.Q<Button>("start");
             heroName = root.Q<TextField>("hero-name");
@@ -39,6 +46,8 @@ namespace EnchantedVale.Menu
             options = new OptionsPanel(root);
 
             spaces = new SavesPanel(root, catalog);
+            credits = new CreditsPanel(root, creditsText);
+            root.Q<Button>("open-credits").clicked += () => { Show(null); credits.Open(() => Show(home)); };
             load = root.Q<Button>("load");
             resume.clicked += () => Resume(saved);
             load.clicked += () => { Show(null); spaces.OpenToLoad(Resume, () => Show(home)); };
@@ -72,6 +81,34 @@ namespace EnchantedVale.Menu
             root.Q<Button>("settings").clicked += () => { Show(null); options.Open(() => Show(home)); };
             root.Q<Button>("quit").clicked += Application.Quit;
             Show(home);
+            StartCoroutine(Arrive());
+        }
+
+        /// <summary>A noite se abre, e os botões aparecem um depois do outro. Eles já funcionam desde o começo.</summary>
+        IEnumerator Arrive()
+        {
+            var buttons = home.Query<Button>().ToList();
+            foreach (var button in buttons) button.style.opacity = 0f;
+            yield return null;
+            yield return null;
+            if (!leaving) veil.RemoveFromClassList("closed");
+            foreach (var button in buttons)
+            {
+                yield return new WaitForSecondsRealtime(ArriveEvery);
+                button.style.opacity = StyleKeyword.Null;
+            }
+        }
+
+        /// <summary>Escurece e entra no jogo.</summary>
+        IEnumerator Leave()
+        {
+            leaving = true;
+            veil.pickingMode = PickingMode.Position;
+            veil.AddToClassList("leaving");
+            veil.AddToClassList("closed");
+            yield return new WaitForSecondsRealtime(LeaveSeconds);
+            ScreenFader.OpenFromDark = true;
+            SceneManager.LoadScene(GameScene);
         }
 
         void StartNew()
@@ -87,8 +124,9 @@ namespace EnchantedVale.Menu
 
         void StartIn(int chosenSpace)
         {
+            if (leaving) return;
             GameSession.StartNew(heroName.value, chosen.Id, chosenSpace);
-            SceneManager.LoadScene(GameScene);
+            StartCoroutine(Leave());
         }
 
         void OpenNaming()
@@ -99,10 +137,11 @@ namespace EnchantedVale.Menu
             heroName.Focus();
         }
 
-        static void Resume(SavedGame game)
+        void Resume(SavedGame game)
         {
+            if (leaving) return;
             GameSession.Continue(game.Data, game.Space);
-            SceneManager.LoadScene(GameScene);
+            StartCoroutine(Leave());
         }
 
         /// <summary>O último jogo salvo, de qualquer espaço. Muda se alguém apagar um deles.</summary>

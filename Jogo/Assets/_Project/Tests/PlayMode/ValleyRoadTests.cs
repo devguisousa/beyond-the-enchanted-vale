@@ -1628,8 +1628,7 @@ namespace EnchantedVale.Tests
             Press(menu, "start");
             Press(menu, "space-2");
             Press(menu, "saves-yes");
-            yield return null;
-            yield return null;
+            yield return WaitForValley();
             Assert.AreEqual(2, GameSession.Space);
             Assert.AreEqual("Jogo2", SaveFile.Read(2).heroName, "o antigo só sai quando o novo salvar");
             UnityEngine.Object.FindFirstObjectByType<SaveManager>().Save();
@@ -1652,8 +1651,8 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(focused != null && (focused == nameField || nameField.Contains(focused)), "deveria dar para digitar o nome logo depois da escolha");
             nameField.value = "Ana";
             Press(menu, "start");
-            yield return null;
-            yield return null;
+            Press(menu, "start");
+            yield return WaitForValley();
             Assert.AreEqual("woman", UnityEngine.Object.FindFirstObjectByType<PlayerController>().Appearance.Id);
             Assert.AreEqual("Ana", UnityEngine.Object.FindFirstObjectByType<PlayerController>().HeroName);
         }
@@ -1709,6 +1708,53 @@ namespace EnchantedVale.Tests
             InputSystem.QueueStateEvent(mouse, new MouseState { position = position });
             yield return null;
             yield return null;
+        }
+
+        /// <summary>O menu escurece antes de entrar no jogo.</summary>
+        static IEnumerator WaitForValley()
+        {
+            float limit = Time.realtimeSinceStartup + 10f;
+            while (UnityEngine.Object.FindFirstObjectByType<PlayerController>() == null && Time.realtimeSinceStartup < limit) yield return null;
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator TelaInicialTemVidaEOlhosQueSeFecham()
+        {
+            yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            var scene = UnityEngine.Object.FindFirstObjectByType<TitleScene>();
+            var smoke = scene.transform.Find("Smoke").GetComponent<SpriteRenderer>();
+            var before = smoke.sprite;
+            yield return new WaitForSecondsRealtime(0.4f);
+            Assert.AreNotEqual(before, smoke.sprite, "a fumaça sobe");
+            scene.Peek(1);
+            yield return null;
+            Assert.IsTrue(scene.IsWatched);
+            yield return new WaitForSecondsRealtime(6f);
+            var veil = UnityEngine.Object.FindFirstObjectByType<MainMenu>().GetComponent<UIDocument>().rootVisualElement.Q("veil");
+            Assert.AreEqual(0f, veil.resolvedStyle.opacity, 0.01f, "a noite abriu por completo");
+            Assert.AreEqual(PickingMode.Ignore, veil.pickingMode, "e o escuro não segura o clique");
+        }
+
+        [UnityTest]
+        public IEnumerator CreditosAbremSobemEVoltam()
+        {
+            yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
+            var root = menu.GetComponent<UIDocument>().rootVisualElement;
+            Press(menu, "open-credits");
+            Assert.AreEqual(DisplayStyle.None, root.Q("home").style.display.value);
+            Assert.Greater(root.Q("credits-roll").childCount, 15);
+            yield return new WaitForSecondsRealtime(1f);
+            var lines = root.Q("credits-roll").Children().ToList();
+            for (int i = 1; i < lines.Count; i++) Assert.GreaterOrEqual(lines[i].layout.yMin, lines[i - 1].layout.yMax - 0.5f, "nenhuma linha por cima da outra");
+            Assert.IsTrue(lines.All(l => l.layout.height > 10f), "cada linha com a altura da letra");
+            Assert.Less(root.Q("credits-roll").resolvedStyle.translate.y, -5f, "o texto sobe sozinho");
+            Press(menu, "credits-back");
+            Assert.AreEqual(DisplayStyle.None, root.Q("credits").style.display.value);
+            Assert.AreEqual(DisplayStyle.Flex, root.Q("home").style.display.value);
         }
 
         static void Press(Component owner, string buttonName)
@@ -1781,7 +1827,8 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(player.CanAct, "deveria ter acordado");
         }
 
-        [UnityTest]
+        // passa por quase todas as telas: em máquina ocupada, vai além dos 3 minutos de costume
+        [UnityTest, Timeout(600000)]
         public IEnumerator CapturasParaRevisao()
         {
             var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
@@ -2099,7 +2146,14 @@ namespace EnchantedVale.Tests
             yield return SceneManager.LoadSceneAsync("MainMenu");
             yield return null;
             var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
+            var titleScene = UnityEngine.Object.FindFirstObjectByType<TitleScene>();
+            yield return new WaitForSecondsRealtime(1.6f);
+            titleScene.Peek(0);
             yield return Shot(folder, "menu");
+            Press(menu, "open-credits");
+            yield return new WaitForSecondsRealtime(1.5f);
+            yield return Shot(folder, "creditos");
+            Press(menu, "credits-back");
             Press(menu, "load");
             yield return Shot(folder, "carregar");
             Press(menu, "saves-back");

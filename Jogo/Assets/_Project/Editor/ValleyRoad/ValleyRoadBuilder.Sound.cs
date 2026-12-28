@@ -39,6 +39,7 @@ namespace EnchantedVale.EditorTools
             }
             var data = new SerializedObject(director);
             SetTrack(data.FindProperty("fallback"), "tema", volumes.tema);
+            if (hero == null) SetTrack(data.FindProperty("fallbackAmbience"), "Night_1", VolumeOf("Night_1"));
             SetTrack(data.FindProperty("fight"), "combate", volumes.combate);
             var zones = hero == null ? Array.Empty<Zone>() : Zones();
             var list = data.FindProperty("zones");

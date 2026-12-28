@@ -56,6 +56,9 @@ Bed, pausa, região nova ou amanhecer -> SaveManager.Capture -> SaveData -> Save
 - `SaveFile` grava em arquivo temporário antes de trocar e mantém a versão anterior. Se o arquivo estiver danificado, usa a cópia.
 - Cada espaço tem dois arquivos, `saveN.json` (à mão ou ao dormir) e `saveN_auto.json`, com um retrato `.png` ao lado. O espaço 1 é `save.json`, o nome de quando só havia um jogo. `journey` diz se os dois são da mesma história: gravar outra jornada no espaço apaga a anterior.
 - `SaveManager` salva sozinho quando a região muda (`Places.RegionOf`) ou o dia começa, e espera o herói estar livre e fora de perigo. Lugar novo: dar nome e região em `Places`.
+- `TitleScene` anima a casa à noite atrás do menu. As camadas saem de `Arte/pixellab/tela_inicial.py`, e as posições em pixels são as mesmas nos dois arquivos.
+- `CreditsPanel` mostra `UI/Menu/Creditos.txt`. Quem entrar em `CREDITOS.md` entra ali também.
+- O menu escurece antes de trocar de cena e pede ao `ScreenFader` que abra o jogo a partir do escuro.
 - `SavesPanel` é a mesma tela para carregar, salvar e abrir lugar para um jogo novo.
 - Campo novo com valor inicial que serve para jogos antigos não muda a versão. Mudou o sentido de um campo: aumentar `SaveData.CurrentVersion` e tratar a versão antiga.
 - Canteiros são salvos pela ordem. Novos canteiros entram sempre no fim da lista.
@@ -124,7 +127,7 @@ Enemy (vida, recuo, tontura, morte, itens) -> Slime, LivingFungus, Brute, Werewo
 - `ItemData.Element` e `EnemyData.FactorFor` decidem quanto do dano passa.
 - Toda folha de criatura termina com quatro quadros de dano: clarão, recuo, tranco e volta. Criaturas grandes sentem a dor, mas não param o próprio golpe.
 - `Enemy.area` é a gruta onde a criatura vive. Quando o herói sai dela, a criatura se refaz.
-- `EffectLibrary` reúne os efeitos. `Effect.Play` toca um deles, com luz própria.
+- `EffectLibrary` reúne os efeitos. `Effect.Play` toca um deles, com luz própria. `Effect.Guide` deixa quem chamou escolher o ponto da animação: é assim que o carregamento de magia mostra quanto falta.
 - `PlayerController.Busy` impede andar e agir sem parar o relógio. `Lock` para tudo.
 - Gruta nova: acrescentar em `MAPAS`, de `caverna.py`, e em `CavePlaces`. Paredes, colisão e luz saem do desenho.
 
