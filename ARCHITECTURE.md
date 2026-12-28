@@ -170,7 +170,7 @@ Arte/pixellab/mapa.py -> valley_road_layout.json -> ValleyRoadBuilder -> ValleyR
 - Trabalho novo em um ramo por funcionalidade.
 
 ## Efeitos e sons
-- Fogo e água dos feitiços são simulados em `Arte/pixellab/fluidos.py` (motor) e `elementos.py` (cada feitiço). A magia arcana e as marcas no chão vêm da oficina do PixelLab.
+- O fogo dos feitiços é desenhado em `Arte/pixellab/brasas.py`, na mesma língua do arcano. A água é simulada em `fluidos.py` (motor) e `elementos.py` (cada feitiço e o eclipse). A magia arcana e as marcas no chão vêm da oficina do PixelLab.
 - `GroundScar.Leave` deixa a marca de um golpe no chão. Quem é atingido em cheio não gera marca.
 - `Arte/som/feiticos.py`, `monstros.py` e `armas.py` geram os sons por código, com variações. O nome do arquivo é o do enum `Sfx`, seguido de um número.
 - Cada `EnemyData` tem presença, aviso, golpe, dor, morte e, se for pesado, passo.

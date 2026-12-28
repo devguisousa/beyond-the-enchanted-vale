@@ -1,7 +1,7 @@
 # Mudanças
 
 ## 2026-12-27
-- Feitiços redesenhados. Fogo e água agora são simulados, com corrente, peso e calor, e cada elemento tem explosão própria. Eclipse, chuva de meteoros e leviatã refeitos, com um meteoro gigante no fim da chuva.
+- Feitiços redesenhados. O fogo segue a língua do feitiço arcano, em carvão rasgado, chamas em degraus e rachaduras, e a água é simulada, com corrente e peso. Eclipse, chuva de meteoros e leviatã refeitos, com um meteoro gigante no fim da chuva.
 - Cada feitiço com o próprio som, em 20 sons novos com variações.
 - Configurações por categoria: cinco volumes, tela e quadros, efeitos dos feitiços, conversas, tremor de câmera e teclas trocáveis.
 - Menu, pausa, conversas e relógio passam a usar a mesma madeira e papel da mochila, da loja e da ferraria, com letra mais legível.

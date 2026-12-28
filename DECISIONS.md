@@ -87,3 +87,4 @@ Só entram aqui decisões aprovadas pelo diretor do projeto. Sugestões ficam em
 | 081 | 2026-12-27 | Mapa do mundo | Papel velho da família. O que não foi visitado aparece em rascunho a carvão e ganha tinta e detalhe com a visita | Não revela segredos da história. |
 | 082 | 2026-12-27 | Feitiços | Cada elemento tem explosão, rastro e som próprios: arcano rasga e sussurra, fogo queima e estala, água levanta e borbulha | Pedido do diretor. Sons gerados por código, para ele aprovar ouvindo. |
 | 083 | 2026-12-27 | Vozes dos monstros | Cada criatura tem cinco sons próprios: presença, aviso antes do golpe, golpe, dor e morte | Pedido do diretor. O aviso permite reagir de ouvido. Sons gerados por código, para ele aprovar ouvindo. |
+| 084 | 2026-12-28 | Estilo dos efeitos | O feitiço arcano é a referência: poucos tons chapados, borda dura e quebrada, corpo escuro, rachaduras e cacos | Pedido do diretor, que rejeitou o fogo com degradê liso. |

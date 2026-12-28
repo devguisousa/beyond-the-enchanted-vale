@@ -1,22 +1,10 @@
 fileFormatVersion: 2
-guid: d088e15f53e71139ebdef486624daf56
+guid: 37b75673cd5831616a9912e44abac624
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 1543200551770223577
-    second: impacto_fogo_19_0
-  - first:
-      213: -3876548988697983949
-    second: impacto_fogo_19_1
-  - first:
-      213: 3528897217128253505
-    second: impacto_fogo_19_2
-  - first:
-      213: -753643718900123227
-    second: impacto_fogo_19_3
-  - first:
-      213: 8835956467226540559
-    second: impacto_fogo_19_4
+      213: 1262464890595011017
+    second: rastro_fogo_06_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -112,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: impacto_fogo_19_0
+      name: rastro_fogo_06_0
       rect:
         serializedVersion: 2
-        x: 118
-        y: 130
-        width: 17
-        height: 11
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -127,96 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9d37371c9bc8a6510800000000000000
-      internalID: 1543200551770223577
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: impacto_fogo_19_1
-      rect:
-        serializedVersion: 2
-        x: 52
-        y: 96
-        width: 14
-        height: 20
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 334c14ecb3bb33ac0800000000000000
-      internalID: -3876548988697983949
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: impacto_fogo_19_2
-      rect:
-        serializedVersion: 2
-        x: 89
-        y: 97
-        width: 15
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1484bc3725929f030800000000000000
-      internalID: 3528897217128253505
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: impacto_fogo_19_3
-      rect:
-        serializedVersion: 2
-        x: 88
-        y: 69
-        width: 11
-        height: 16
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5a9f0c7d7058a85f0800000000000000
-      internalID: -753643718900123227
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: impacto_fogo_19_4
-      rect:
-        serializedVersion: 2
-        x: 112
-        y: 40
-        width: 9
-        height: 6
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: f0a7adf879f9f9a70800000000000000
-      internalID: 8835956467226540559
+      spriteID: 9c96151112d258110800000000000000
+      internalID: 1262464890595011017
       vertices: []
       indices: 
       edges: []
@@ -235,11 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      impacto_fogo_19_0: 1543200551770223577
-      impacto_fogo_19_1: -3876548988697983949
-      impacto_fogo_19_2: 3528897217128253505
-      impacto_fogo_19_3: -753643718900123227
-      impacto_fogo_19_4: 8835956467226540559
+      rastro_fogo_06_0: 1262464890595011017
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,4 +1,4 @@
-"""Fogo e água simulados: partículas com peso, corrente e calor, fundidas em um corpo só e pintadas em poucos tons.
+"""Água simulada: partículas com peso e corrente, fundidas em um corpo só e pintadas em poucos tons.
 
 O mundo tem chão (x, y) e altura z. Na tela, a profundidade do chão achata para 0,62, como no resto do jogo.
 Nos laços, tudo o que muda com o tempo se repete em um número inteiro de voltas: o último quadro emenda no primeiro.
@@ -13,7 +13,6 @@ import montar as m  # noqa: E402
 
 c, TAU, ACHATA = m.base.c, 2 * math.pi, .62
 FOGO = [c(x) for x in ("#2a0a06", "#5c1408", "#94260a", "#c9420c", "#ee6a12", "#fd9722", "#ffc245", "#ffe07c", "#fff3c2", "#fffdf0")]
-FUMO = [c(x) for x in ("#120c0c", "#1e1514", "#2e211e", "#43312b", "#5a4338")]
 AGUA = [c(x) for x in ("#06182c", "#0a2c4c", "#0e4872", "#146a99", "#1f90bd", "#3db6d6", "#74d6e8", "#aeeef2", "#dffaf8", "#ffffff")]
 VAZIO = [c(x) for x in ("#07030f", "#130726", "#260d49", "#431778", "#6b24b0", "#9a3fe0", "#c86cf5", "#eaa4ff", "#fbdcff", "#ffffff")]
 
@@ -115,16 +114,6 @@ def fogo(D, H, w, h, tons=FOGO, corte=.20, forca=1.0):
     return im
 
 
-def fumo(D, H, w, h, tons=FUMO, corte=.42, opaco=.86):
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); px = im.load(); n = len(tons) - 1
-    for y in range(1, h - 1):
-        for x in range(1, w - 1):
-            i = y * w + x; d = D[i]
-            if d >= corte:
-                luz = (D[i + w] - D[i - w]) * .9 + (D[i + 1] - D[i - 1]) * .4; px[x, y] = tons[max(0, min(n, int((.34 + luz * .9 + .08 * d) * n + .5)))][:3] + (int(255 * opaco),)
-    return im
-
-
 def pingos(im, bando, ox, oy, tons, tipos=(5,), rastro=.022):
     """Fagulhas e respingos: um risco curto de pixels, na direção em que vão."""
     px = im.load()
@@ -167,30 +156,6 @@ def juntar(*camadas):
 
 
 # ------------------------------------------------------------------ explosões
-def explosao_fogo(quadros=20, fps=20, lado=176, tam=1.0, sem=3, chao=112):
-    r = random.Random(sem); cor = Corrente(sem, 27 * tam, 118 * tam)
-    def nascer(t0, t1):
-        o = []
-        if t0 <= 0 < t1:
-            for i in range(int(84 * tam)):                             # a bola: sai para todo lado, mais para cima
-                a = r.uniform(0, TAU); e = math.asin(r.uniform(-.12, 1)); v = r.uniform(50, 215) * tam; o.append(P(math.cos(a) * 4, math.sin(a) * 4, 8 + r.uniform(-4, 6), math.cos(a) * math.cos(e) * v, math.sin(a) * math.cos(e) * v, math.sin(e) * v, r.uniform(8, 13) * tam, 3.5, r.uniform(.3, .86), r.uniform(.5, 1.0)))
-            for i in range(46):
-                a, e, v = r.uniform(0, TAU), r.uniform(-.1, 1.4), r.uniform(120, 330) * tam; o.append(P(0, 0, 8, math.cos(a) * math.cos(e) * v, math.sin(a) * math.cos(e) * v, math.sin(e) * v, r.choice((1, 1, 2)), 1, r.uniform(.3, .8), 1, 5))
-        if 0 <= t0 < .34:                                              # línguas que continuam subindo do meio
-            for _ in range(3):
-                a, d = r.uniform(0, TAU), 34 * tam * r.random() ** .7; o.append(P(math.cos(a) * d, math.sin(a) * d, 2, 0, 0, r.uniform(40, 120) * tam, r.uniform(6, 10) * tam, 1.5, r.uniform(.3, .6), .8))
-        if .10 <= t0 < .5:                        # a fumaça vem depois, e fica
-            for _ in range(3):
-                a, d = r.uniform(0, TAU), 40 * tam * r.random() ** .6; o.append(P(math.cos(a) * d, math.sin(a) * d, r.uniform(6, 52) * tam, 0, 0, r.uniform(16, 46), r.uniform(5, 9) * tam, r.uniform(1, 12) * tam, r.uniform(.3, .6), 0, 3))
-        return o
-    L = []
-    for i, B in enumerate(simular(quadros, fps, nascer, cor, 0, 150 * tam, 4.6)):
-        t = i / fps; ox, oy = lado // 2, chao; S = campo(B, lado, lado, ox, oy, .004, filtro=(3,)); F = campo(B, lado, lado, ox, oy, .013, lambda u, q: q * (1.3 - 1.05 * u), (0,), teto=2.2)
-        im = Image.new("RGBA", (lado, lado), (0, 0, 0, 0)); ondas(im, ox, oy + 2, [((14 + 150 * (1 - math.exp(-t * 3.4)) * .62) * tam, 1.0 - t * 2.1)], FOGO, sem)
-        im = juntar(im, fumo(*S, lado, lado), fogo(*F, lado, lado, forca=1.05)); L.append(pingos(im, B, ox, oy, FOGO))
-    return L
-
-
 def explosao_agua(quadros=20, fps=20, lado=176, tam=1.0, sem=5, chao=116):
     r = random.Random(sem); dedos = [(r.uniform(0, TAU), r.uniform(.75, 1.25)) for _ in range(9)]; cor = Corrente(sem, 40, 16)
     def cai(p):
@@ -227,4 +192,4 @@ def folha(nomes, arq, zoom=2, por=8):
 
 
 if __name__ == "__main__":
-    folha([explosao_fogo(), explosao_agua()], sys.argv[1], 2, 8)
+    folha([explosao_agua()], sys.argv[1], 2, 8)

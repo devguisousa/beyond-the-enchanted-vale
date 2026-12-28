@@ -3,8 +3,8 @@
 Cajado torto: magia arcana, já em efeitos.py (dardo, orbe, círculo e eclipse).
 Grimório das brasas: sopro, ave de brasas, muralha de chamas e chuva de meteoros.
 Grimório das marés: lua d'água, bolha que prende, redemoinho e o leviatã.
-A magia arcana vem da oficina de efeitos do PixelLab. Fogo, água e especiais são simulados em fluidos.py e
-elementos.py, e o leviatã é desenhado com o motor de corpo.py.
+A magia arcana vem da oficina de efeitos do PixelLab. O fogo é desenhado em brasas.py, na mesma
+língua dela. A água é simulada em fluidos.py e elementos.py, e o leviatã é desenhado com o motor de corpo.py.
 """
 import math
 import random
@@ -52,13 +52,12 @@ def oito(E, D, lado):
 
 def novos():
     """Nome -> quadros, para entrar junto com os de efeitos.py."""
-    import elementos as el, fluidos                                    # importam a base: só na hora
-    o = {"sopro": [q for v in ef.por_direcao(el.sopro(0), el.sopro(45), 0) for q in v], "ave": oito(el.fenix(0), el.fenix(45), 128), "lua": oito(el.lua(0), el.lua(45), 96), "eclipse": el.eclipse(), "leviata": leviata()}
-    o["muralha_nasce"], o["muralha"], o["muralha_apaga"] = el.muralha("nasce", 5), el.muralha(), ef.esvair(el.muralha("apaga", 6), 2, 2); o["meteoro"], o["gigante"] = el.meteoro(), el.meteoro(1.75, 25, 20, 320, 330, .55, 236, 9)
+    import brasas as br, elementos as el, fluidos                     # importam a base: só na hora
+    o = {"sopro": [q for v in ef.por_direcao(br.sopro(0), br.sopro(45), 0) for q in v], "ave": oito(br.fenix(0), br.fenix(45), 128), "lua": oito(el.lua(0), el.lua(45), 96), "eclipse": el.eclipse(), "leviata": leviata()}
+    o["muralha_nasce"], o["muralha"], o["muralha_apaga"] = br.muralha("nasce", 5), br.muralha(), br.muralha("apaga", 6); o["meteoro"], o["gigante"] = br.meteoro(), br.meteoro(1.75, 25, 20, 320, 330, .55, 236, 9)
     o["redemoinho_nasce"], o["redemoinho"], o["redemoinho_seca"] = el.redemoinho(lambda i: .25 + .15 * i, 5), el.redemoinho(), el.redemoinho(lambda i: max(.12, 1 - .16 * i), 6); o["bolha"], o["bolha_estoura"] = el.bolha(), el.estouro()
-    o["impacto_fogo"], o["impacto_agua"] = fluidos.explosao_fogo(), [q for q in fluidos.explosao_agua() if q.getbbox()]
-    for t in ("fogo", "agua"):
-        o["clarao_" + t], o["rastro_" + t] = el.pequeno(t), el.rastro(t)
+    o["impacto_fogo"], o["impacto_agua"] = br.explosao(), [q for q in fluidos.explosao_agua() if q.getbbox()]
+    o["clarao_fogo"], o["rastro_fogo"], o["clarao_agua"], o["rastro_agua"] = br.clarao(), br.rastro(), el.clarao(), el.rastro()
     a = lambda nome, w: [q for q in (q.crop((0, 0, w, w)) for q in ef.quadros(nome)) if q.getbbox()]; d = ef.quadros("lanca_arcana"); m = d[0].width // 2
     o["impacto"], o["clarao"], o["rastro"], o["dardo"] = em_volta(ef.quadros("impacto_magia"), 88, 88, 176, 176), a("clarao", 96), a("rastros", 32), oito([q.crop((0, 0, m, q.height)) for q in d], [q.crop((m, 0, m * 2, q.height)) for q in d], 96); return o
 

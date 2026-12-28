@@ -1,4 +1,4 @@
-"""Feitiços de fogo e água e os três especiais, pintados com o motor de fluidos.py.
+"""Feitiços de água e o eclipse, pintados com o motor de fluidos.py. O fogo fica em brasas.py.
 
 Laços: a emissão depende só da fase dentro da volta, então o último quadro emenda no primeiro.
 """
@@ -9,7 +9,7 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import fluidos as f  # noqa: E402
-from fluidos import P, TAU, ACHATA, AGUA, FOGO, VAZIO  # noqa: E402
+from fluidos import P, TAU, ACHATA, AGUA, VAZIO  # noqa: E402
 
 c = f.c
 
@@ -26,148 +26,6 @@ def girado(ang):
 def sorte(t, volta, sem):
     """Sorteio que se repete a cada volta."""
     return random.Random(int((t % volta) * 3000 + .5) * 131 + sem)
-
-
-# ------------------------------------------------------------------ fogo
-def sopro(ang, n=14, fps=20, lado=208):
-    v = girado(ang); r = random.Random(4); cor = f.Corrente(8, 26, 105)
-    def nascer(t0, t1):
-        o = []
-        if t0 < .36:
-            for _ in range(7):
-                a = math.radians(r.gauss(0, 15)); q = r.uniform(170, 330); x, z = v(12, r.uniform(-3, 3)); vx, vz = v(math.cos(a) * q, math.sin(a) * q); o.append(P(x, 0, z, vx, 0, vz, r.uniform(4, 7), r.uniform(8, 13), r.uniform(.22, .46), r.uniform(.6, 1)))
-            a, q = math.radians(r.gauss(0, 20)), r.uniform(240, 460); vx, vz = v(math.cos(a) * q, math.sin(a) * q); o.append(P(*[(p, 0, s) for p, s in [v(14, 0)]][0], vx, 0, vz, 1, 1, r.uniform(.25, .55), 1, 5))
-        if .14 < t0 < .5:
-            q = r.uniform(30, 84); x, z = v(q, r.uniform(-.34, .34) * q); vx, vz = v(60, 0); o.append(P(x, 0, z, vx, 0, vz + 26, r.uniform(5, 8), r.uniform(1, 9), r.uniform(.2, .36), 0, 3))
-        return o
-    L = []
-    for B in f.simular(n, fps, nascer, cor, 0, 60, 3.2, antes=.05):
-        S, F = f.campo(B, lado, lado, lado // 2, lado // 2, .004, filtro=(3,)), f.campo(B, lado, lado, lado // 2, lado // 2, .011, lambda u, q: q * (1.35 - 1.2 * u), (0,), teto=2)
-        L.append(f.pingos(f.juntar(f.fumo(*S, lado, lado, opaco=.7), f.fogo(*F, lado, lado)), B, lado // 2, lado // 2, FOGO))
-    return L
-
-
-def muralha(fase="fica", n=12, fps=14, w=144, h=128):
-    volta = 12 / fps; cor = f.Corrente(12, 30, 92, volta, 90); r0 = random.Random(2); bocas = [(-50 + 100 * (i + r0.uniform(-.3, .3)) / 12, r0.uniform(-7, 9), r0.uniform(.62, 1.25)) for i in range(13)]; ox, oy = w // 2, 106
-    def nascer(t0, t1):
-        if fase == "apaga" and t0 > 0:
-            return []
-        r = sorte(t0, volta, 9); o = []
-        for i, (x, y, alto) in enumerate(bocas):
-            alto *= 1 + .28 * math.sin(TAU * (t0 / volta) + i * 1.9)
-            if r.random() < .62:
-                o.append(P(x + r.uniform(-4, 4), y, 0, r.uniform(-10, 10), 0, r.uniform(66, 120) * alto, r.uniform(7, 10.5), 2.5, r.uniform(.42, .74) * alto ** .5, r.uniform(.55, .95)))
-        if r.random() < .5:
-            o.append(P(r.uniform(-50, 50), r.uniform(-5, 8), r.uniform(6, 30), r.uniform(-14, 14), 0, r.uniform(60, 130), 1, 1, r.uniform(.4, .8), 1, 5))
-        if r.random() < .5:
-            o.append(P(r.uniform(-40, 40), 0, r.uniform(46, 66), 6, 0, r.uniform(20, 40), r.uniform(5, 8), r.uniform(1, 5), r.uniform(.35, .6), 0, 3))
-        return o
-    B = f.simular(n, fps, nascer, cor, 0, 95, .8, antes=0 if fase == "nasce" else volta * 2); L = []; ruido = f.m.base.ruido(5, 6); tons = [c(x) for x in ("#0e0909", "#1a0f0c", "#2c150e", "#5c1c0a")]
-    for i, b in enumerate(B):
-        im = vazio(w, h); px = im.load()
-        for y in range(oy - 14, oy + 15):                               # chão queimado, com brasa na beira
-            for x in range(8, w - 8):
-                d = math.hypot((x - ox) / 60, (y - oy - 1) / 12.5) + (ruido(x, y) - .5) * .5
-                if d < .92:
-                    px[x, y] = tons[0 if d < .5 else 1 if d < .72 else 3 if (x * 3 + y * 5 + i // 2) % 9 < 2 else 2]
-        S, F = f.campo(b, w, h, ox, oy, .004, filtro=(3,)), f.campo(b, w, h, ox, oy, .012, lambda u, q: q * (1.3 - 1.12 * u), (0,), teto=1.9)
-        L.append(f.pingos(f.juntar(im, f.fumo(*S, w, h, opaco=.55), f.fogo(*F, w, h, forca=.8)), b, ox, oy, FOGO))
-    return L
-
-
-ROCHA = [c(x) for x in ("#120a0a", "#22120f", "#3a1f18", "#563024", "#7c4a34")]
-
-
-def rocha(im, cx, cy, raio, giro, sem=3):
-    """Pedra lascada, com veias acesas."""
-    r = random.Random(sem); lados = [r.uniform(.78, 1.12) for _ in range(11)]; veias = [(r.uniform(0, TAU), r.uniform(-.5, .5)) for _ in range(3)]; px = im.load()
-    for y in range(int(cy - raio * 1.2), int(cy + raio * 1.2) + 1):
-        for x in range(int(cx - raio * 1.2), int(cx + raio * 1.2) + 1):
-            if not (0 <= x < im.width and 0 <= y < im.height):
-                continue
-            dx, dy = x + .5 - cx, y + .5 - cy; d = math.hypot(dx, dy) / raio; a = (math.atan2(dy, dx) + giro) % TAU; q = a / TAU * 11; i = int(q); lim = lados[i % 11] * (1 - (q - i)) + lados[(i + 1) % 11] * (q - i)
-            if d > lim:
-                continue
-            u, v = math.cos(a) * d, math.sin(a) * d; veia = min(abs(math.sin(k) * u + math.cos(k) * v + o + .10 * math.sin(u * 9 + k * 5)) for k, o in veias); luz = (-dx * .5 - dy * .7) / raio + .22 * math.sin(i * 2.7)
-            px[x, y] = FOGO[7 if veia < .026 else 5] if veia < .062 else ROCHA[max(0, min(4, int(2.1 + luz * 2.4)))]
-
-
-def meteoro(tam=1.0, n=21, fps=20, w=216, h=232, cai=.4, chao=164, sem=6):
-    ox = w // 2; r = random.Random(sem); x1, z1 = 84 * tam, (chao - 12) / 1.0; bate = round(cai * fps); cor = f.Corrente(sem, 24, 70); raio = 14 * tam
-    onde = lambda t: (x1 * (1 - t / cai), z1 * (1 - t / cai) + raio * .6)
-    def nascer(t0, t1):
-        if t0 >= cai:
-            return []
-        x, z = onde(t0); o = []
-        for _ in range(int(7 * tam) + 2):
-            a = r.uniform(0, TAU); d = raio * r.uniform(.3, 1.1); o.append(P(x + math.cos(a) * d, 0, z + math.sin(a) * d, x1 / cai * .22, 0, z1 / cai * .22, r.uniform(6, 10) * tam, 1.5, r.uniform(.14, .34), r.uniform(.6, 1)))
-        o.append(P(x, 0, z, r.uniform(-60, 90), 0, r.uniform(-20, 150), 1, 1, r.uniform(.2, .45), 1, 5)); return o
-    B = f.simular(n, fps, nascer, cor, 0, 20, 1.5); boom = f.explosao_fogo(n - bate, fps, max(w, 176), 1.02 * tam, sem, h - (h - chao)); L = []; pedras = [(r.uniform(0, TAU), r.uniform(.5, 1.4), r.uniform(60, 190), r.choice((1, 2, 2, 3))) for _ in range(int(22 * tam))]
-    for i, b in enumerate(B):
-        im = vazio(w, h); t = i / fps
-        if i < bate:
-            s = t / cai; px = im.load()
-            for y in range(-18, 19):                                    # a sombra avisa onde vai cair
-                for x in range(-56, 57):
-                    if math.hypot(x / (6 + 22 * s * tam), y / (3 + 6 * s * tam)) < 1 and 0 <= ox + x < w:
-                        px[ox + x, chao + y] = (10, 6, 10, 130)
-        F = f.campo(b, w, h, ox, chao, .009, lambda u, q: q * (1.3 - 1.1 * u), (0,), teto=2); im = f.juntar(im, f.fogo(*F, w, h, forca=1.0))
-        if i < bate:
-            x, z = onde(t); rocha(im, ox + x, chao - z, raio, t * 7, sem)
-        else:
-            q = boom[i - bate]; im = f.juntar(im, q.crop(((q.width - w) // 2, 0, (q.width - w) // 2 + w, min(q.height, h)))) if q.height >= h else f.juntar(im, colar(q, w, h, (w - q.width) // 2, 0)); T = t - cai; px = im.load()
-            for a, e, v, l in pedras:
-                X, Y, Z = math.cos(a) * math.cos(e) * v * T, math.sin(a) * math.cos(e) * v * T, max(0, math.sin(e) * v * T * 1.25 - 230 * T * T); k = 1 if T < .5 or (i + l) % 2 else 0
-                if math.hypot(X, Y - Z) < 26 * tam:                     # as que ainda estão dentro do clarão não aparecem
-                    continue
-                for u in range(l * k):
-                    for g in range(l):
-                        a_, b_ = int(ox + X + u), int(chao + Y * ACHATA - Z + g)
-                        if 0 <= a_ < w and 0 <= b_ < h:
-                            px[a_, b_] = ROCHA[3 if g == 0 else 1] if T > .12 else FOGO[5]
-        L.append(f.pingos(im, b, ox, chao, FOGO))
-    return L
-
-
-def colar(q, w, h, x, y):
-    o = vazio(w, h); o.paste(q, (x, y)); return o
-
-
-def fenix(ang, n=8, fps=16, lado=128):
-    """O corpo é brasa quase branca. As asas batem e largam fogo, e a cauda são três fitas que ondulam."""
-    volta = n / fps; v = girado(ang); cor = f.Corrente(21, 22, 40, volta, 30); meio = lado // 2
-    def asa(t, lado_):
-        """Pontos da asa, do ombro à ponta, e as penas que saem deles."""
-        b = math.sin(TAU * t / volta + (.35 if lado_ else 0)); o = []
-        for i in range(25):
-            s = i / 24; alto = (30 if lado_ else 36) * s ** .85; x = 5 - 6 * s - 20 * s * s + (6 if lado_ else 0); z = alto * (b * .95 + .25) - 7 * math.sin(s * math.pi) * (b < 0); o.append((x, z, s))
-        return o
-    def nascer(t0, t1):
-        r = sorte(t0, volta, 33); o = []
-        for lado_ in (0, 1):
-            for x, z, s in asa(t0, lado_):
-                if r.random() < .13:
-                    a, b_ = v(x + r.uniform(-3, 1), z); vx, vz = v(-r.uniform(70, 150), r.uniform(-12, 12)); o.append(P(a, 0, b_, vx, 0, vz, r.uniform(4, 6.4) * (1.1 - .35 * s), 1, r.uniform(.12, .26), .62 if lado_ else .85))
-        if r.random() < .6:
-            a, b_ = v(r.uniform(-30, 0), r.uniform(-14, 18)); vx, vz = v(-r.uniform(90, 190), r.uniform(-30, 30)); o.append(P(a, 0, b_, vx, 0, vz, 1, 1, r.uniform(.15, .32), 1, 5))
-        return o
-    L = []
-    for i, B in enumerate(f.simular(n, fps, nascer, cor, antes=volta)):
-        t = i / fps; corpo = []; tras = []
-        for lado_, onde in ((1, tras), (0, corpo)):
-            pts = asa(t, lado_)
-            for j, (x, z, s) in enumerate(pts):                         # braço da asa e as penas, compridas para trás
-                a, b_ = v(x, z); onde.append((a, 0, b_, 0, 0, 0, 4.6 - 2 * s, 0, .30 if lado_ else .46, 0)); pena = 8 + 13 * math.sin(math.pi * min(1, s * 1.12)) + (0, 3, 6, 2)[j % 4]
-                for q in range(6):
-                    a, b_ = v(x - pena * (q + 1) / 6, z - (2 + 6 * s) * (q + 1) / 6 * (1 if z > 0 else -1)); vx, vz = v(-120, -20); onde.append((a, 0, b_, vx, 0, vz, 3.9 - .42 * q, 0, ((.24 if lado_ else .36) - .035 * q) * (1.25 if j % 4 == 2 else .9), 0))
-        for s, x, z, raio in ((0, 28, 2, 1.6), (0, 26.4, 2.3, 1.9), (0, 24.6, 2.7, 2.4), (0, 22.4, 3.1, 3.2), (0, 20, 3.2, 3.7), (0, 17, 2.6, 4.2), (0, 14, 1.8, 4.3), (0, 11, 1, 4.4), (0, 4, 0, 6), (0, -3, -.5, 6.2), (0, -10, 0, 4.8), (0, -16, .5, 3.4), (0, 16, 8, 1.8), (0, 13, 10, 1.4)):
-            corpo.append((*v(x, z)[:1], 0, v(x, z)[1], 0, 0, 0, raio, 0, 1.25, 0))
-        for k in (-1, 0, 1):
-            for j in range(44):
-                s = j / 43; a, b_ = v(-16 - 40 * s, k * 9 * s + 7 * s * math.sin(TAU * (t / volta - s * .9) + k * 1.3)); vx, vz = v(-90, 0); corpo.append((a, 0, b_, vx, 0, vz, 3.2 - 1.8 * s + (1.4 if j > 40 else 0), 0, .5 - .22 * s, 0))
-        F = lambda b: f.fogo(*f.campo(b, lado, lado, meio, meio, .009, lambda u, q: q * (1.2 - u), (0,)), lado, lado, forca=1.3)
-        im = f.juntar(F(tras), F(B), F(corpo)); x, z = v(20, 4.6); im.putpixel((int(meio + x), int(meio - z)), FOGO[0]); L.append(f.pingos(im, B, meio, meio, FOGO))
-    return L
 
 
 # ------------------------------------------------------------------ água
@@ -270,29 +128,25 @@ def redemoinho(cresce=lambda i: 1.0, n=12, w=192, h=144):
     return L
 
 
-def pequeno(quem, n=8, fps=22, lado=96):
-    """Clarão na mão e estouro do toque: a mesma física, em miniatura."""
-    r = random.Random(3 if quem == "fogo" else 7); fogo_ = quem == "fogo"; cor = f.Corrente(4, 16, 60 if fogo_ else 12)
+def clarao(n=8, fps=22, lado=96):
+    """Clarão na mão e estouro do toque: a mesma física da explosão, em miniatura."""
+    r = random.Random(7)
     def nascer(t0, t1):
         if not t0 <= 0 < t1:
             return []
         o = []
         for i in range(44):
-            a, v = r.uniform(0, TAU), r.uniform(20, 150 if fogo_ else 110); o.append(P(math.cos(a) * 3, 0, math.sin(a) * 3, math.cos(a) * v, 0, math.sin(a) * v + (20 if fogo_ else 34), r.uniform(4, 7), 1.4, r.uniform(.16, .36), r.uniform(.5, 1)))
+            a, v = r.uniform(0, TAU), r.uniform(20, 110); o.append(P(math.cos(a) * 3, 0, math.sin(a) * 3, math.cos(a) * v, 0, math.sin(a) * v + 34, r.uniform(4, 7), 1.4, r.uniform(.16, .36), r.uniform(.5, 1)))
         for i in range(24):
             a, v = r.uniform(0, TAU), r.uniform(90, 230); o.append(P(0, 0, 0, math.cos(a) * v, 0, math.sin(a) * v + 20, r.choice((1, 1, 2)), 1, r.uniform(.16, .36), 1, 5))
         return o
-    L = []
-    for B in f.simular(n, fps, nascer, cor, 0 if fogo_ else 260, 110 if fogo_ else 0, 4 if fogo_ else 1.5, antes=.02):
-        C = f.campo(B, lado, lado, lado // 2, lado // 2, .012, (lambda u, q: q * (1.3 - 1.1 * u)) if fogo_ else (lambda u, q: q), (0,)); L.append(f.pingos(f.fogo(*C, lado, lado) if fogo_ else f.agua(*C, lado, lado), B, lado // 2, lado // 2, FOGO if fogo_ else AGUA[4:]))
+    m_ = lado // 2; L = [f.pingos(f.agua(*f.campo(B, lado, lado, m_, m_, .012, filtro=(0,)), lado, lado), B, m_, m_, AGUA[4:]) for B in f.simular(n, fps, nascer, f.Corrente(4, 16, 12), 260, 0, 1.5, antes=.02)]
     return [q for q in L if q.getbbox()]
 
 
-def rastro(quem, n=8, fps=18, lado=32):
-    r = random.Random(5); fogo_ = quem == "fogo"; o = [P(r.uniform(-3, 3), 0, r.uniform(-3, 3), r.uniform(-14, 14), 0, r.uniform(-6, 26) if fogo_ else r.uniform(-10, 22), r.uniform(3, 5), .8, r.uniform(.2, .42), r.uniform(.5, .9)) for _ in range(9)] + [P(r.uniform(-4, 4), 0, 0, r.uniform(-30, 30), 0, r.uniform(-10, 46), 1, 1, r.uniform(.2, .42), 1, 5) for _ in range(4)]
-    B = f.simular(n, fps, lambda a, b: o if a <= 0 < b else [], f.Corrente(2, 14, 30 if fogo_ else 8), 0 if fogo_ else 120, 60 if fogo_ else 0, 1); L = []
-    for b in B:
-        C = f.campo(b, lado, lado, 16, 14, .012, (lambda u, q: q * (1.2 - u)) if fogo_ else (lambda u, q: q), (0,)); L.append(f.pingos(f.fogo(*C, lado, lado) if fogo_ else f.agua(*C, lado, lado), b, 16, 14, FOGO if fogo_ else AGUA[4:]))
+def rastro(n=8, fps=18, lado=32):
+    r = random.Random(5); o = [P(r.uniform(-3, 3), 0, r.uniform(-3, 3), r.uniform(-14, 14), 0, r.uniform(-10, 22), r.uniform(3, 5), .8, r.uniform(.2, .42), r.uniform(.5, .9)) for _ in range(9)] + [P(r.uniform(-4, 4), 0, 0, r.uniform(-30, 30), 0, r.uniform(-10, 46), 1, 1, r.uniform(.2, .42), 1, 5) for _ in range(4)]
+    L = [f.pingos(f.agua(*f.campo(b, lado, lado, 16, 14, .012, filtro=(0,)), lado, lado), b, 16, 14, AGUA[4:]) for b in f.simular(n, fps, lambda a, b: o if a <= 0 < b else [], f.Corrente(2, 14, 8), 120, 0, 1)]
     return [q for q in L if q.getbbox()]
 
 
@@ -303,7 +157,8 @@ DISCO = [c(x) for x in ("#0b0416", "#22083f", "#4a1178", "#8a1f9c", "#cf3f8e", "
 def eclipse(n=35, fps=18, w=288, h=272, cai=1.22):
     """Um sol negro: o disco gira mais claro do lado que vem, a luz do fundo dobra por cima, e tudo some em um ponto antes de explodir."""
     ox, oy = w // 2, h // 2; r = random.Random(12); quebra = round(cai * fps); L = []; puxa = [(r.uniform(0, TAU), r.random(), r.uniform(.7, 1.3)) for _ in range(70)]
-    boom = f.explosao_fogo(n - quebra, fps, w, 1.62, 17, oy + 30); troca = {a[:3]: b for a, b in zip(FOGO, VAZIO)}; fumo_ = {a[:3]: b for a, b in zip(f.FUMO, [c(x) for x in ("#0b0516", "#150a26", "#22103a", "#331a52", "#4a2870")])}
+    import brasas
+    boom = brasas.explosao(n - quebra, w, 1.5, 17, oy + 26, [c(x) for x in ("#080310", "#130726", "#220c42", "#35145f")], VAZIO[3:9])
     for i in range(n):
         im = vazio(w, h); t = i / fps
         if i < quebra:
@@ -331,12 +186,7 @@ def eclipse(n=35, fps=18, w=288, h=272, cai=1.22):
                     if 0 <= x < w and 0 <= y < h:
                         px[x, y] = VAZIO[8 if j < 2 else 6 if j < 5 else 4]
         else:
-            q = boom[i - quebra]; T = t - cai; base = vazio(w, h); f.ondas(base, ox, oy + 30, [(20 + 150 * (1 - math.exp(-T * 4)), 1.1 - T * 1.2), (150 * (1 - math.exp(-max(0, T - .1) * 3)), 1 - T * 1.1)], VAZIO[2:], 4); o = vazio(w, h); a_, b_ = q.load(), o.load()
-            for y in range(min(h, q.height)):
-                for x in range(w):
-                    p = a_[x, y]
-                    if p[3]:
-                        k = troca.get(p[:3]) or fumo_.get(p[:3]) or p; b_[x, y] = k[:3] + (p[3],)
+            q = boom[i - quebra]; T = t - cai; base = vazio(w, h); f.ondas(base, ox, oy + 30, [(20 + 150 * (1 - math.exp(-T * 4)), 1.1 - T * 1.2), (150 * (1 - math.exp(-max(0, T - .1) * 3)), 1 - T * 1.1)], VAZIO[2:], 4); o = vazio(w, h); o.paste(q, (0, 0))
             pilar = vazio(w, h); px = pilar.load(); larg = 23 * math.exp(-T * 4.6) * min(1, T / .06 + .3)                              # a coluna que fura o teto
             for y in range(0, oy + 34):
                 for x in range(-40, 41):
@@ -357,10 +207,7 @@ def eclipse(n=35, fps=18, w=288, h=272, cai=1.22):
 
 
 # ------------------------------------------------------------------ conferência
-TODOS = {
-    "sopro": lambda: sopro(0), "muralha": muralha, "muralha_nasce": lambda: muralha("nasce", 5), "muralha_apaga": lambda: muralha("apaga", 6), "meteoro": meteoro, "gigante": lambda: meteoro(1.75, 25, 20, 320, 330, .55, 236, 9), "ave": lambda: fenix(0), "ave45": lambda: fenix(45),
-    "lua": lambda: lua(0), "bolha": bolha, "estouro": estouro, "redemoinho": redemoinho, "clarao_fogo": lambda: pequeno("fogo"), "clarao_agua": lambda: pequeno("agua"), "rastro_fogo": lambda: rastro("fogo"), "rastro_agua": lambda: rastro("agua"), "eclipse": eclipse,
-}
+TODOS = {"lua": lambda: lua(0), "bolha": bolha, "estouro": estouro, "redemoinho": redemoinho, "clarao": clarao, "rastro": rastro, "eclipse": eclipse}
 
 if __name__ == "__main__":
     import time
