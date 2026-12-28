@@ -383,7 +383,8 @@ namespace EnchantedVale.UI
                 card.Show(null, string.Empty);
                 return;
             }
-            string wear = stack.Endurance > 0 ? $"Resistência {stack.Endurance - stack.Wear}/{stack.Endurance}" : string.Empty;
+            string wear = stack.Endurance > 0 ? $"Resistência {stack.Endurance - stack.Wear}/{stack.Endurance}" : stack.Item.IsForged ? "Não quebra" : string.Empty;
+            if (stack.Item.Tier > 0) wear = $"Força {stack.Item.Tier}   {wear}".TrimEnd();
             card.Show(stack.Item, stack.Name, stack.Item.Description, stack.Item.Damage > 0f ? $"Dano {stack.Damage:0}   {wear}" : wear.Length > 0 ? wear : stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
         }
 

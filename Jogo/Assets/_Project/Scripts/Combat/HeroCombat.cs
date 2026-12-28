@@ -165,7 +165,8 @@ namespace EnchantedVale.Combat
             if (IsSafe || player.IsLocked || Vitals.IsDown) return 0f;
             Vector2 toward = from - (Vector2)transform.position;
             bool facing = Vector2.Angle(view.Facing.Direction, toward) < 80f;
-            var result = Guard.Resolve(IsGuarding, facing, Time.time - guardSince, heavy, damage, Vitals.Energy);
+            int shield = player.Inventory.FindUsable(ItemKind.Shield), tier = shield < 0 ? 1 : player.Inventory.Items[shield].Item.Tier;
+            var result = Guard.Resolve(IsGuarding, facing, Time.time - guardSince, heavy, damage, Vitals.Energy, tier);
             switch (result)
             {
                 case GuardResult.Precise or GuardResult.Impact:
@@ -176,7 +177,7 @@ namespace EnchantedVale.Combat
                     CameraShake.Kick(2f);
                     break;
                 case GuardResult.Held:
-                    Vitals.Drain(Guard.EnergyCost(damage));
+                    Vitals.Drain(Guard.EnergyCost(damage, tier));
                     break;
                 case GuardResult.Broken:
                     Vitals.Drain(Vitals.MaxEnergy);
@@ -184,10 +185,10 @@ namespace EnchantedVale.Combat
                     break;
             }
             // o escudo só gasta quando segura a pancada; no momento certo, desvia
-            if (result is GuardResult.Held or GuardResult.Broken) WearOut(player.Inventory.FindUsable(ItemKind.Shield), result == GuardResult.Broken ? 3 : 1);
+            if (result is GuardResult.Held or GuardResult.Broken) WearOut(shield, result == GuardResult.Broken ? 3 : 1);
             LastFight = Time.time;
             SoundPlayer.Play(result switch { GuardResult.Precise or GuardResult.Impact => Sfx.PerfectBlock, GuardResult.Held or GuardResult.Broken => Sfx.Block, _ => Sfx.HeroHurt });
-            float taken = Guard.DamageAfter(result, damage);
+            float taken = Guard.DamageAfter(result, damage, tier);
             Vitals.Hurt(taken);
             if (result != GuardResult.None) Guarded?.Invoke(result);
             safeUntil = Time.time + (result is GuardResult.None or GuardResult.Broken ? HurtSafeSeconds : 0.25f);

@@ -28,6 +28,8 @@ namespace EnchantedVale.Items
         [SerializeField] float swingSeconds = 0.36f;
         [Tooltip("Quantos golpes ou bloqueios aguenta. Zero: não gasta.")]
         [SerializeField, Min(0)] int endurance;
+        [Tooltip("O degrau na hierarquia: 1 é o que se tem no começo. Mais alto, mais dano ou mais defesa.")]
+        [SerializeField, Min(0)] int tier;
 
         public string Id => id;
         public string DisplayName => displayName;
@@ -44,5 +46,8 @@ namespace EnchantedVale.Items
         public float EnergyCost => energyCost;
         public float SwingSeconds => swingSeconds;
         public int Endurance => endurance;
+        public int Tier => tier;
+        /// <summary>Arma física ou escudo: o que o Garrick sabe fazer e melhorar.</summary>
+        public bool IsForged => kind is ItemKind.Weapon or ItemKind.Shield;
     }
 }

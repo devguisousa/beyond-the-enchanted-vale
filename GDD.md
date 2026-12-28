@@ -164,25 +164,26 @@ Só personagens adultos elegíveis podem ter romance.
 - Criaturas têm nível, ao lado da barra de vida, em vermelho quando estão 3 ou mais acima. Cada nível soma 12% de vida e dano. Gruta: 1 a 3. Ruína de teste: 7 a 10.
 - Dez armas, uma de cada tipo, todas na mochila só no modo de teste. Cada uma tem movimentos, ritmo e especial próprios:
 
-| Arma | Dano | Energia | Jeito | Especial |
-|---|---|---|---|---|
-| Espada velha | 12 | não gasta | Corte, volta e batida com salto | Junta fogo, gira duas vezes, salta e racha o chão em brasa (fogo) |
-| Adagas gêmeas | 9 | não gasta | Muito rápidas, de perto, com giro no fim | Três avanços, cada um atrás da criatura mais próxima |
-| Lança de caça | 13 | não gasta | Alcance longo e estreito, varrida e salto | Investida que atravessa todos |
-| Marreta de guerra | 27 | não gasta | Lenta e forte. Quebra pedra em dobro | Salto e três ondas de tremor |
-| Arco de teixo | 14 | 3 | Longe, uma flecha por vez | Três leques de cinco flechas |
-| Besta de ferro | 25 | 5 | Tiro forte que atravessa uma criatura, e recarga demorada | Virote em brasa que atravessa todos (fogo) |
-| Facas de arremesso | 8 | não gasta | Curta distância, uma atrás da outra | Giro com facas para todos os lados |
-| Cajado torto | 11 | por magia | Magia arcana | Eclipse |
-| Grimório das brasas | 11 | por magia | Magia de fogo | Três círculos de runas |
-| Grimório das marés | 11 | por magia | Magia de água | Três círculos de runas |
+| Arma | Força | Dano | Energia | Jeito | Especial |
+|---|---|---|---|---|---|
+| Espada velha | 1 | 12 | não gasta | Corte, volta e batida com salto | Junta fogo, gira duas vezes, salta e racha o chão em brasa (fogo) |
+| Adagas gêmeas | 3 | 14 | não gasta | Muito rápidas, de perto, com giro no fim | Três avanços, cada um atrás da criatura mais próxima |
+| Lança de caça | 2 | 18 | não gasta | Alcance longo e estreito, varrida e salto | Investida que atravessa todos |
+| Marreta de guerra | 3 | 40 | não gasta | Lenta e forte. Quebra pedra em dobro | Salto e três ondas de tremor |
+| Arco de teixo | 2 | 19 | 3 | Longe, uma flecha por vez | Três leques de cinco flechas |
+| Besta de ferro | 3 | 42 | 5 | Tiro forte que atravessa uma criatura, e recarga demorada | Virote em brasa que atravessa todos (fogo) |
+| Facas de arremesso | 2 | 13 | não gasta | Curta distância, uma atrás da outra | Giro com facas para todos os lados |
+| Cajado torto | 1 | 11 | por magia | Magia arcana | Eclipse |
+| Grimório das brasas | 2 | 15 | por magia | Magia de fogo | Três círculos de runas |
+| Grimório das marés | 2 | 15 | por magia | Magia de água | Três círculos de runas |
 
 - Ferraria do Garrick, depois de conversar com ele perto da bigorna, de dia:
   - Derreter: 3 minérios viram 1 barra, por 2 moedas (cobre) ou 4 (ferro).
-  - Fabricar: seis armas físicas, com barras, pedra e gosma, mais a espada de ferro (dano 17) e o escudo de ferro (resistência 180).
+  - Fabricar: seis armas físicas, com barras, pedra e gosma, mais a espada de ferro (força 3, dano 20) e o escudo de ferro (força 3, resistência 180), que deixa passar 13% da pancada em vez de 25%.
   - Melhorar: três níveis de qualidade, Reforçada, Temperada e Obra-prima. O dano vai a 1,2, 1,45 e 1,75 vez, e a resistência, a 1,25, 1,6 e 2 vezes.
   - Consertar: até 24 moedas, conforme o desgaste e a qualidade, e 1 barra de cobre se passou da metade.
-- Armas físicas e escudos gastam ao acertar, atirar ou segurar uma pancada. No fim, deixam de servir, mas não somem. Cajado e grimórios não gastam.
+- Hierarquia (148): força 1 é o que se tem no começo e nunca quebra; 2, cobre e madeira; 3, ferro. Cada degrau rende mais dano por segundo que o anterior. No mesmo degrau, a mais lenta bate mais forte por golpe.
+- Armas físicas e escudos, menos os do começo, gastam ao acertar, atirar ou segurar uma pancada. No fim, deixam de servir, mas não somem. Cajado e grimórios não gastam.
 - Só magia, arco e besta gastam energia, além do escudo e da esquiva. Flechas, virotes e facas não acabam. Munição ainda não foi decidida.
 - Quatro tipos de dano: físico, magia, fogo e água. Cada criatura tem uma fraqueza e uma resistência, e um sinal sobe dela quando o golpe pega em uma das duas:
 

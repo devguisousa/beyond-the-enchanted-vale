@@ -475,29 +475,33 @@ namespace EnchantedVale.EditorTools
         }
 
         // ---------------------------------------------------------------- itens
-        static ItemData OldSword() => Weapon(Item("old_sword", "Espada velha", "espada", ItemKind.Weapon, "A lâmina tem uns dentes, mas ainda corta.", 1), WeaponStyle.Sword, DamageKind.Physical, 12f, 1.35f, 0f, 0.42f, 90);
+        static ItemData OldSword() => Weapon(Item("old_sword", "Espada velha", "espada", ItemKind.Weapon, "A lâmina tem uns dentes, mas ainda corta. Já aguentou coisa pior.", 1), WeaponStyle.Sword, DamageKind.Physical, 12f, 1.35f, 0f, 0.42f);
         static ItemData OldStaff() => Weapon(Item("old_staff", "Cajado torto", "cajado", ItemKind.Staff, "Um galho com um cristal preso. Às vezes, ele esquenta sozinho.", 1), WeaponStyle.Staff, DamageKind.Magic, 11f, 0f, 0f, 0.42f);
 
-        /// <summary>As outras armas: uma de cada tipo, todas simples. Só arco, besta e magia gastam energia. As melhores virão da forja.</summary>
+        /// <summary>
+        /// As outras armas, uma de cada tipo. O último número é o degrau: 1, o que se tem no começo e nunca quebra; 2, cobre e madeira; 3, ferro.
+        /// Subir um degrau sempre rende mais dano por segundo. No mesmo degrau, a mais lenta bate mais forte por golpe.
+        /// Só arco, besta e magia gastam energia.
+        /// </summary>
         static ItemData[] MoreWeapons() => new[]
         {
-            Weapon(Item("twin_daggers", "Adagas gêmeas", "adagas", ItemKind.Weapon, "Leves e rápidas. É preciso chegar bem perto.", 1), WeaponStyle.Daggers, DamageKind.Physical, 9f, 1.05f, 0f, 0.3f, 130),
-            Weapon(Item("hunting_spear", "Lança de caça", "lanca", ItemKind.Weapon, "Alcança longe, mas só o que está bem na frente.", 1), WeaponStyle.Spear, DamageKind.Physical, 13f, 2.1f, 0f, 0.5f, 100),
-            Weapon(Item("war_hammer", "Marreta de guerra", "martelo", ItemKind.Weapon, "Demora a subir. Quando desce, não tem conversa.", 1), WeaponStyle.Hammer, DamageKind.Physical, 27f, 1.55f, 0f, 0.82f, 80),
-            Weapon(Item("yew_bow", "Arco de teixo", "arco", ItemKind.Weapon, "A corda é nova. O resto, nem tanto.", 1), WeaponStyle.Bow, DamageKind.Physical, 14f, 0f, 3f, 0.6f, 90),
-            Weapon(Item("iron_crossbow", "Besta de ferro", "besta", ItemKind.Weapon, "Um tiro forte, que atravessa. Depois, é recarregar.", 1), WeaponStyle.Crossbow, DamageKind.Physical, 25f, 0f, 5f, 1f, 70),
-            Weapon(Item("throwing_knives", "Facas de arremesso", "facas", ItemKind.Weapon, "Voam pouco, mas saem uma atrás da outra.", 1), WeaponStyle.Knives, DamageKind.Physical, 8f, 0f, 0f, 0.34f, 140),
-            Weapon(Item("ember_grimoire", "Grimório das brasas", "grimorio", ItemKind.Staff, "As páginas são quentes. Magia de fogo.", 1), WeaponStyle.EmberGrimoire, DamageKind.Fire, 11f, 0f, 0f, 0.48f),
-            Weapon(Item("tide_grimoire", "Grimório das marés", "grimorio_agua", ItemKind.Staff, "Nunca seca por completo. Magia de água.", 1), WeaponStyle.TideGrimoire, DamageKind.Water, 11f, 0f, 0f, 0.48f),
+            Weapon(Item("twin_daggers", "Adagas gêmeas", "adagas", ItemKind.Weapon, "Leves e rápidas. É preciso chegar bem perto.", 1), WeaponStyle.Daggers, DamageKind.Physical, 14f, 1.05f, 0f, 0.3f, 130, 3),
+            Weapon(Item("hunting_spear", "Lança de caça", "lanca", ItemKind.Weapon, "Alcança longe, mas só o que está bem na frente.", 1), WeaponStyle.Spear, DamageKind.Physical, 18f, 2.1f, 0f, 0.5f, 100, 2),
+            Weapon(Item("war_hammer", "Marreta de guerra", "martelo", ItemKind.Weapon, "Demora a subir. Quando desce, não tem conversa.", 1), WeaponStyle.Hammer, DamageKind.Physical, 40f, 1.55f, 0f, 0.82f, 80, 3),
+            Weapon(Item("yew_bow", "Arco de teixo", "arco", ItemKind.Weapon, "A corda é nova. O resto, nem tanto.", 1), WeaponStyle.Bow, DamageKind.Physical, 19f, 0f, 3f, 0.6f, 90, 2),
+            Weapon(Item("iron_crossbow", "Besta de ferro", "besta", ItemKind.Weapon, "Um tiro forte, que atravessa. Depois, é recarregar.", 1), WeaponStyle.Crossbow, DamageKind.Physical, 42f, 0f, 5f, 1f, 70, 3),
+            Weapon(Item("throwing_knives", "Facas de arremesso", "facas", ItemKind.Weapon, "Voam pouco, mas saem uma atrás da outra.", 1), WeaponStyle.Knives, DamageKind.Physical, 13f, 0f, 0f, 0.34f, 140, 2),
+            Weapon(Item("ember_grimoire", "Grimório das brasas", "grimorio", ItemKind.Staff, "As páginas são quentes. Magia de fogo.", 1), WeaponStyle.EmberGrimoire, DamageKind.Fire, 15f, 0f, 0f, 0.48f, 0, 2),
+            Weapon(Item("tide_grimoire", "Grimório das marés", "grimorio_agua", ItemKind.Staff, "Nunca seca por completo. Magia de água.", 1), WeaponStyle.TideGrimoire, DamageKind.Water, 15f, 0f, 0f, 0.48f, 0, 2),
         };
         static ItemData StoneItem() => Item("stone", "Pedra", "pedra", ItemKind.Material, "Pesada e sem graça. O Thorne sempre quer mais.", sellPrice: 2);
         static ItemData CopperOre() => Item("copper_ore", "Minério de cobre", "cobre", ItemKind.Material, "Brilha um pouco no escuro. O Garrick sabe o que fazer.", sellPrice: 6);
         static ItemData IronOre() => Item("iron_ore", "Minério de ferro", "ferro", ItemKind.Material, "Duro de tirar da parede. Vale o esforço.", sellPrice: 11);
-        static ItemData WoodenShield() => Weapon(Item("wooden_shield", "Escudo de madeira", "escudo", ItemKind.Shield, "Basta estar na mochila. Segure o botão direito para se defender.", 1), WeaponStyle.None, DamageKind.Physical, 0f, 0f, 0f, 0f, 60);
+        static ItemData WoodenShield() => Weapon(Item("wooden_shield", "Escudo de madeira", "escudo", ItemKind.Shield, "Basta estar na mochila. Segure o botão direito para se defender.", 1), WeaponStyle.None, DamageKind.Physical, 0f, 0f, 0f, 0f);
         static ItemData SlimeGoo() => Item("slime_goo", "Gosma", "gosma", ItemKind.Material, "Gruda em tudo. O Orvell diz que serve para alguma coisa.", sellPrice: 4);
         static ItemData MushroomItem() => Food(Item("cave_mushroom", "Cogumelo da gruta", "cogumelo", ItemKind.Material, "Este não estava vivo. Provavelmente.", sellPrice: 7), 15);
 
-        static ItemData Weapon(ItemData item, WeaponStyle style, DamageKind element, float damage, float reach, float energy, float seconds, int endurance = 0)
+        static ItemData Weapon(ItemData item, WeaponStyle style, DamageKind element, float damage, float reach, float energy, float seconds, int endurance = 0, int tier = 1)
         {
             var data = new SerializedObject(item);
             data.FindProperty("style").enumValueIndex = (int)style;
@@ -507,6 +511,7 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("energyCost").floatValue = energy;
             data.FindProperty("swingSeconds").floatValue = seconds;
             data.FindProperty("endurance").intValue = endurance;
+            data.FindProperty("tier").intValue = tier;
             data.ApplyModifiedPropertiesWithoutUndo();
             return item;
         }

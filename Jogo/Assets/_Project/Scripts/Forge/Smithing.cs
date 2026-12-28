@@ -10,7 +10,7 @@ namespace EnchantedVale.Forge
     {
         const float WornOut = 0.5f;
 
-        public static bool CanWorkOn(ItemStack stack) => !stack.IsEmpty && stack.Item.Endurance > 0;
+        public static bool CanWorkOn(ItemStack stack) => !stack.IsEmpty && stack.Item.IsForged;
 
         public static ForgeResult Check(Inventory bag, Wallet wallet, ForgeCost cost)
         {
@@ -58,7 +58,7 @@ namespace EnchantedVale.Forge
         public static ForgeResult Repair(Inventory bag, Wallet wallet, int index, ForgeData forge)
         {
             var stack = bag[index];
-            if (!CanWorkOn(stack) || stack.Wear == 0) return ForgeResult.NotNeeded;
+            if (!CanWorkOn(stack) || stack.Endurance == 0 || stack.Wear == 0) return ForgeResult.NotNeeded;
             var cost = RepairCost(stack, forge);
             var result = Check(bag, wallet, cost);
             if (result != ForgeResult.Done) return result;

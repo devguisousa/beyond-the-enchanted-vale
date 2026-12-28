@@ -2422,6 +2422,10 @@ namespace EnchantedVale.Tests
             Press(forge, "forge-action");
             Assert.AreEqual(1, Count("iron_sword"));
 
+            Assert.IsFalse(bag.Items.WearOut(sword, 999), "a espada do começo nunca quebra");
+            Assert.IsFalse(bag.Items[sword].IsBroken);
+            sword = Enumerable.Range(0, bag.Items.Capacity).First(i => !bag.Items[i].IsEmpty && bag.Items[i].Item.Id == "iron_sword");
+            bag.Items.Replace(sword, new ItemStack(bag.Items[sword].Item, 1, 0, 1));
             bag.Items.WearOut(sword, 999);
             Assert.IsTrue(bag.Items[sword].IsBroken);
             Give("copper_bar", 1);
@@ -2440,7 +2444,7 @@ namespace EnchantedVale.Tests
         public IEnumerator ArmaGastaNaoGolpeia()
         {
             yield return EnterCave();
-            HoldItem("old_sword");
+            HoldItem("twin_daggers");
             var combat = player.GetComponent<HeroCombat>();
             var bag = player.Inventory;
             var slime = Enemy.Alive.First(e => e is Slime);

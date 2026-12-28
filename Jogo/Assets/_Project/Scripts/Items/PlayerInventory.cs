@@ -43,12 +43,13 @@ namespace EnchantedVale.Items
         public void Warn(string message) => Warned?.Invoke(message);
         public void Announce(ItemData item, int count, int coins = 0) => Received?.Invoke(item, count, coins);
 
-        /// <summary>O primeiro item de um tipo que ainda serve, ou -1.</summary>
+        /// <summary>O melhor item de um tipo que ainda serve, ou -1. Empatados, vale o primeiro.</summary>
         public int FindUsable(ItemKind kind)
         {
+            int best = -1;
             for (int i = 0; i < Items.Capacity; i++)
-                if (!Items[i].IsEmpty && Items[i].Item.Kind == kind && !Items[i].IsBroken) return i;
-            return -1;
+                if (!Items[i].IsEmpty && Items[i].Item.Kind == kind && !Items[i].IsBroken && (best < 0 || Items[i].Item.Tier > Items[best].Item.Tier)) best = i;
+            return best;
         }
 
         public void Select(int index)

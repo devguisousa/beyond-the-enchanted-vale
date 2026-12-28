@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Items.ItemData
   id: old_sword
   displayName: Espada velha
-  description: "A l\xE2mina tem uns dentes, mas ainda corta."
+  description: "A l\xE2mina tem uns dentes, mas ainda corta. J\xE1 aguentou coisa
+    pior."
   icon: {fileID: 21300000, guid: 73764494d97b3c16e9f751a3091ccb2c, type: 3}
   kind: 3
   maxStack: 1
@@ -26,4 +27,5 @@ MonoBehaviour:
   reach: 1.35
   energyCost: 0
   swingSeconds: 0.42
-  endurance: 90
+  endurance: 0
+  tier: 1

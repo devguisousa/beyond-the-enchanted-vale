@@ -1,6 +1,7 @@
 # Mudanças
 
 ## 2026-12-28
+- Hierarquia das armas: cada uma tem uma força, e subir de força sempre rende mais dano. A espada velha e o escudo de madeira não quebram mais. O escudo de ferro defende melhor que o de madeira.
 - Missão secundária Pega-pega: quatro crianças escondidas na praça, risadinhas que entregam quem está perto, e o Miguel, que só vale se for pego na corrida.
 - Página Pessoas no lugar da colcha: rosto, uma palavra para a relação, gostos descobertos e lembranças.
 - Moradores saem para resolver coisas e voltam, em vez de andar entre dois pontos.

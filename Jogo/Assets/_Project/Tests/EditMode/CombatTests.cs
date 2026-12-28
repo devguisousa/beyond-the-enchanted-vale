@@ -1,3 +1,4 @@
+using System.Linq;
 using EnchantedVale.Combat;
 using EnchantedVale.Items;
 using EnchantedVale.Saving;
@@ -72,6 +73,34 @@ namespace EnchantedVale.Tests
         [TestCase(0f, 1f, 12)]
         [TestCase(1f, 0.05f, 0)]
         public void ProjetilApontaParaOndeVoa(float x, float y, int expected) => Assert.AreEqual(expected, Projectile.PartFor(new UnityEngine.Vector2(x, y), 16));
+
+        [Test]
+        public void EscudoMelhorDefendeMelhor()
+        {
+            for (int tier = 2; tier <= 4; tier++)
+            {
+                Assert.Less(Guard.DamageAfter(GuardResult.Held, 20f, tier), Guard.DamageAfter(GuardResult.Held, 20f, tier - 1));
+                Assert.Less(Guard.EnergyCost(20f, tier), Guard.EnergyCost(20f, tier - 1));
+            }
+        }
+
+        /// <summary>Lê as armas do jogo: degrau acima sempre bate mais do que o de baixo, comparando perto com perto e longe com longe.</summary>
+        [Test]
+        public void ArmaMaisForteDaMaisDano()
+        {
+            var arms = UnityEditor.AssetDatabase.FindAssets("t:ItemData", new[] { "Assets/_Project/ScriptableObjects/Items" })
+                .Select(g => UnityEditor.AssetDatabase.LoadAssetAtPath<ItemData>(UnityEditor.AssetDatabase.GUIDToAssetPath(g))).Where(i => i.Damage > 0f).ToArray();
+            Assert.GreaterOrEqual(arms.Length, 11);
+            int RangeOf(ItemData a) => a.Kind == ItemKind.Staff ? 2 : a.Reach > 0f ? 0 : 1;
+            foreach (var strong in arms)
+            {
+                Assert.GreaterOrEqual(strong.Tier, 1, strong.Id);
+                Assert.AreEqual(strong.Kind == ItemKind.Weapon && strong.Tier > 1, strong.Endurance > 0, strong.Id + ": só o que se tem no começo não quebra");
+                foreach (var weak in arms.Where(w => w.Tier < strong.Tier && RangeOf(w) == RangeOf(strong)))
+                    Assert.Greater(strong.Damage / strong.SwingSeconds, weak.Damage / weak.SwingSeconds, $"{strong.Id} precisa bater mais que {weak.Id}");
+                if (strong.Tier > 1) Assert.Greater(strong.Damage, arms.First(a => a.Id == "old_sword").Damage, strong.Id + ": até no golpe, passa da espada velha");
+            }
+        }
 
         [Test]
         public void QualidadeAumentaDanoEResistencia()

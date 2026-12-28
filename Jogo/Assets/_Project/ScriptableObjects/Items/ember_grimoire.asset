@@ -22,8 +22,9 @@ MonoBehaviour:
   healing: 0
   style: 9
   element: 2
-  damage: 11
+  damage: 15
   reach: 0
   energyCost: 0
   swingSeconds: 0.48
   endurance: 0
+  tier: 2

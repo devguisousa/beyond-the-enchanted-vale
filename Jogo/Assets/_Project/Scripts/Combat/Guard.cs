@@ -18,21 +18,22 @@ namespace EnchantedVale.Combat
     public static class Guard
     {
         public const float PreciseSeconds = 0.2f;
-        const float DamageLet = 0.25f, EnergyPerDamage = 1.1f;
+        // cada degrau do escudo deixa passar menos e cansa menos
+        const float DamageLet = 0.25f, LessPerTier = 0.06f, LeastLet = 0.05f, EnergyPerDamage = 1.1f, EasierPerTier = 0.12f;
 
-        public static GuardResult Resolve(bool raised, bool facing, float raisedSeconds, bool heavy, float damage, float energy)
+        public static GuardResult Resolve(bool raised, bool facing, float raisedSeconds, bool heavy, float damage, float energy, int tier = 1)
         {
             if (!raised || !facing) return GuardResult.None;
             if (raisedSeconds <= PreciseSeconds) return heavy ? GuardResult.Impact : GuardResult.Precise;
-            return energy >= EnergyCost(damage) ? GuardResult.Held : GuardResult.Broken;
+            return energy >= EnergyCost(damage, tier) ? GuardResult.Held : GuardResult.Broken;
         }
 
-        public static float EnergyCost(float damage) => damage * EnergyPerDamage;
+        public static float EnergyCost(float damage, int tier = 1) => damage * EnergyPerDamage * (1f - EasierPerTier * (tier - 1));
 
-        public static float DamageAfter(GuardResult result, float damage) => result switch
+        public static float DamageAfter(GuardResult result, float damage, int tier = 1) => result switch
         {
             GuardResult.Precise or GuardResult.Impact => 0f,
-            GuardResult.Held => damage * DamageLet,
+            GuardResult.Held => damage * System.Math.Max(LeastLet, DamageLet - LessPerTier * (tier - 1)),
             _ => damage
         };
 

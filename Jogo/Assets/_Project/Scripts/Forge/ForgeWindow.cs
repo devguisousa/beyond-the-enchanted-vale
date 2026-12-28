@@ -124,7 +124,7 @@ namespace EnchantedVale.Forge
             var mine = Enumerable.Range(0, Bag.Capacity).Where(i => Smithing.CanWorkOn(Bag[i]));
             return job == Job.Improve
                 ? mine.Where(i => Bag[i].Level < Quality.Max).Select(i => new Piece(Bag[i], forge.Upgrades[Bag[i].Level], i))
-                : mine.Where(i => Bag[i].Wear > 0).Select(i => new Piece(Bag[i], Smithing.RepairCost(Bag[i], forge), i));
+                : mine.Where(i => Bag[i].Endurance > 0 && Bag[i].Wear > 0).Select(i => new Piece(Bag[i], Smithing.RepairCost(Bag[i], forge), i));
         }
 
         void Work()
@@ -195,11 +195,11 @@ namespace EnchantedVale.Forge
             if (job == Job.Improve)
             {
                 var better = new ItemStack(item, 1, 0, stack.Level + 1);
-                string hits = $"Resistência {stack.Endurance} > {better.Endurance}";
+                string hits = stack.Endurance == 0 ? "Não quebra" : $"Resistência {stack.Endurance} > {better.Endurance}";
                 return $"Qualidade: {Quality.Name(better.Level)}\n" + (item.Damage > 0f ? $"Dano {stack.Damage:0} > {better.Damage:0}\n" : string.Empty) + hits;
             }
-            if (item.Endurance == 0) return $"{item.Description}\nVocê tem {Bag.CountOf(item)}.";
-            return (item.Damage > 0f ? $"Dano {item.Damage:0}. " : string.Empty) + $"Resistência {item.Endurance}.\n{item.Description}";
+            if (!item.IsForged) return $"{item.Description}\nVocê tem {Bag.CountOf(item)}.";
+            return (item.Damage > 0f ? $"Dano {item.Damage:0}. " : string.Empty) + $"Força {item.Tier}. Resistência {item.Endurance}.\n{item.Description}";
         }
 
         void Choose(int index)
