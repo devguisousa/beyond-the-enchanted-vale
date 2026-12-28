@@ -181,6 +181,12 @@ def afinar(mechas, queda=8, fecha=2.4, meio=180):
     return r
 
 
+def camada(semente, fim=9.5, vira=16, n=5, larg=4.8, **k):
+    """Camada curta por cima da nuca: as costas ganham mechas com ponta, cada uma varrida para um lado."""
+    r = random.Random(semente * 17 + 3); passo = 150 / n
+    return [mecha(105 + passo * (i + .5) + r.uniform(-7, 7), fim + r.uniform(-1.8, 1.8), larg + r.uniform(-.6, .8), vira=vira * r.uniform(.4, 1.3) * (1 if r.random() < .7 else -1), cima=.9 + r.uniform(0, .5), ponta=.62, **k) for i in range(n)]
+
+
 def limpar(px):
     """Tira o chuvisco: tom que não tem companhia assume o dos vizinhos."""
     novo = {}
@@ -237,7 +243,9 @@ def projetar(d, mechas, s=0.0, v=0.0, vol=0.0, alto=0.0, polo=(0, -1.5), brilho=
         if c["onda"] and a > 6:                                         # dobra da onda: luz na barriga, sombra no fundo
             dobra = math.cos(a * .62 + c["fase"]); tom += -1 if dobra > .55 and e < .2 and nx < .5 and tom >= 1 else 1 if dobra < -.6 and e > -.25 else 0
         corte = viz and viz[1] != n and a > (0 if risca and abs(c["fi"]) < 20 else 3.2 + jit)                    # divisão entre duas mechas
-        if corte and (forca > .25 or a < 11 + jit * 2 or t > .72):          # algumas divisões somem no meio do caminho
+        if d > 2 and t > .9 and a > 6 and e > -.2:                       # de costas, a ponta escurece e separa uma camada da outra
+            tom += 1
+        if corte and (forca > .25 or d > 2 or a < 11 + jit * 2 or t > .72):          # algumas divisões somem no meio do caminho
             tom = max(tom + 1, 2 + (forca > .6 and a > 9))
         if z < -1 and a > 6:
             tom = 3 + (bool(corte) or nx > .3)
@@ -246,7 +254,7 @@ def projetar(d, mechas, s=0.0, v=0.0, vol=0.0, alto=0.0, polo=(0, -1.5), brilho=
         for y in range(8, nuca + 1):
             for x in range(NUCA[d][0] + (y > 12), NUCA[d][1] + 1 - (y > 12)):
                 if (x, y) not in frente and (x, y) not in tras:
-                    tras[x, y] = 3 if x < 0 and y < nuca else 4
+                    tras[x, y] = 3 if x < 0 and y < nuca - 2 else 4
     return limpar(tras), limpar(frente)
 
 

@@ -160,7 +160,9 @@ namespace EnchantedVale.Tests
         public IEnumerator ArvoreFicaTransparenteComOHeroiAtras()
         {
             // um exemplar de cada tipo: as mudas são baixas, e as grandes, altas
-            var kinds = UnityEngine.Object.FindObjectsByType<FadeWhenCovering>(FindObjectsSortMode.None).Where(f => f.name.StartsWith("arvore")).GroupBy(f => f.name).Select(g => g.First()).ToArray();
+            var kinds = UnityEngine.Object.FindObjectsByType<FadeWhenCovering>(FindObjectsSortMode.None).Where(f => f.name.StartsWith("arvore"))
+                // sempre as mesmas: as mais perto de casa, longe das paredes e das passagens de região
+                .OrderBy(f => (f.transform.position - player.transform.position).sqrMagnitude).GroupBy(f => f.name).Select(g => g.First()).ToArray();
             Assert.AreEqual(8, kinds.Length);
             int seen = 0;
             foreach (var tree in kinds)
@@ -171,8 +173,8 @@ namespace EnchantedVale.Tests
                 {
                     player.Teleport(spot);
                     yield return new WaitForSeconds(0.3f);
-                    // na borda do mapa, a parede empurra o herói: ali ninguém chega
-                    if (Vector2.Distance(player.transform.position, spot) > 0.1f) continue;
+                    // na borda do mapa, a parede empurra o herói: ali ninguém chega. No alto da copa, os pés só entram 0,065 na área
+                    if (Vector2.Distance(player.transform.position, spot) > 0.05f) continue;
                     seen++;
                     Assert.AreEqual(0.42f, image.color.a, 0.01f, $"{tree.name} em {spot - tree.transform.position}");
                     for (int i = 0; i < 20; i++)
