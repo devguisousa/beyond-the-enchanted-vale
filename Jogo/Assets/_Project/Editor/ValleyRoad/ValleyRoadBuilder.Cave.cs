@@ -409,6 +409,7 @@ namespace EnchantedVale.EditorTools
                 Clip(set + ".gatherCrystal", "junta_cristal" + tint, 24f, light, 2.4f);
                 Clip(set + ".readyGround", "carga_chao" + tint, 16f, light, 4.6f);
                 Clip(set + ".readyCrystal", "carga_cristal" + tint, 16f, light, 3.2f);
+                Clip(set + ".readyBurst", "pronto_chao" + tint, 20f, light, 5.4f);
                 Clip(set + ".hit", hit, 24f, light, 2f);
             }
 

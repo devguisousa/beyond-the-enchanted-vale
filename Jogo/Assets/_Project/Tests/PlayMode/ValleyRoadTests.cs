@@ -692,6 +692,35 @@ namespace EnchantedVale.Tests
             Assert.IsEmpty(UnityEngine.Object.FindObjectsByType<Effect>(FindObjectsSortMode.None).Where(e => e.Elapsed > 3f).ToArray(), "nenhum efeito pode ficar para trás");
         }
 
+        /// <summary>O número do quadro em cena de um efeito, ou -1 se ele não estiver tocando.</summary>
+        static int FrameOnScreen(string art) => UnityEngine.Object.FindObjectsByType<Effect>(FindObjectsSortMode.None).Select(e => e.GetComponent<SpriteRenderer>().sprite.name)
+            .Where(n => n.Length == art.Length + 3 && n.StartsWith(art + "_")).Select(n => int.Parse(n.Substring(art.Length + 1))).DefaultIfEmpty(-1).Max();
+
+        [UnityTest]
+        public IEnumerator CargaMostraQuantoFalta([Values("old_staff", "ember_grimoire", "tide_grimoire")] string book)
+        {
+            string tint = book switch { "ember_grimoire" => "_fogo", "tide_grimoire" => "_agua", _ => "" };
+            yield return EnterRuin();
+            HoldItem(book);
+            Hold(Key.J);
+            var seen = new List<int>();
+            float limit = Time.time + 2f;
+            while (FrameOnScreen("carga_chao" + tint) < 0 && Time.time < limit)
+            {
+                int frame = FrameOnScreen("junta_chao" + tint);
+                if (frame >= 0) seen.Add(frame);
+                yield return null;
+            }
+            Assert.GreaterOrEqual(FrameOnScreen("carga_chao" + tint), 0, "a carga deveria fechar");
+            Assert.Less(seen.First(), 4, "começa quase vazia");
+            Assert.GreaterOrEqual(seen.Last(), 13, "e só fecha depois de o desenho encher");
+            CollectionAssert.IsOrdered(seen);
+            Assert.GreaterOrEqual(FrameOnScreen("pronto_chao" + tint), 0, "o chão avisa que ficou pronto");
+            Hold();
+            yield return new WaitForSeconds(3f);
+            Assert.AreEqual(-1, FrameOnScreen("carga_chao" + tint), "soltou, a carga some");
+        }
+
         [UnityTest]
         public IEnumerator EscudoRepetidoNaoVirouBloqueioPerfeito()
         {
@@ -1948,8 +1977,10 @@ namespace EnchantedVale.Tests
                 Hold(Key.J);
                 yield return new WaitForSeconds(0.5f);
                 yield return Shot(folder, "carga_" + book + "_0");
-                yield return new WaitForSeconds(0.45f);
+                yield return new WaitForSeconds(0.31f);
                 yield return Shot(folder, "carga_" + book + "_1");
+                yield return new WaitForSeconds(0.5f);
+                yield return Shot(folder, "carga_" + book + "_2");
                 Hold();
                 yield return new WaitForSeconds(0.6f);
             }

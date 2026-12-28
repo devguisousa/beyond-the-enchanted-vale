@@ -1,0 +1,403 @@
+fileFormatVersion: 2
+guid: 3204b5cf4576d7498b80e9a0ef7a25bb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4070781126549766780
+    second: pronto_chao_fogo_04_0
+  - first:
+      213: -5730143247097345763
+    second: pronto_chao_fogo_04_1
+  - first:
+      213: 4774672705314367841
+    second: pronto_chao_fogo_04_2
+  - first:
+      213: 7109952928521129419
+    second: pronto_chao_fogo_04_3
+  - first:
+      213: 1464143029064248974
+    second: pronto_chao_fogo_04_4
+  - first:
+      213: -8578495371756637505
+    second: pronto_chao_fogo_04_5
+  - first:
+      213: -279931415282602512
+    second: pronto_chao_fogo_04_6
+  - first:
+      213: -8898304660660104681
+    second: pronto_chao_fogo_04_7
+  - first:
+      213: -4165448267656762665
+    second: pronto_chao_fogo_04_8
+  - first:
+      213: 5050759068171598872
+    second: pronto_chao_fogo_04_9
+  - first:
+      213: 7430937461430264188
+    second: pronto_chao_fogo_04_10
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.30555555}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_0
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 91
+        width: 24
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48df2a1222ea187c0800000000000000
+      internalID: -4070781126549766780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_1
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 81
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19c8ac83117a70b0800000000000000
+      internalID: -5730143247097345763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_2
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 73
+        width: 38
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1692407378b034240800000000000000
+      internalID: 4774672705314367841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_3
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 65
+        width: 10
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcd0042b480aba260800000000000000
+      internalID: 7109952928521129419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_4
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 61
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e2dbbd35ea15410800000000000000
+      internalID: 1464143029064248974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_5
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 53
+        width: 16
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2fc1309ef03f880800000000000000
+      internalID: -8578495371756637505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_6
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 27
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fdab966cdb7d1cf0800000000000000
+      internalID: -279931415282602512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_7
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 27
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 712d62e6e0fd28480800000000000000
+      internalID: -8898304660660104681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_8
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 27
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da6d0cbeda5136c0800000000000000
+      internalID: -4165448267656762665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_9
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 23
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c7378cc96e71640800000000000000
+      internalID: 5050759068171598872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_fogo_04_10
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 5
+        width: 36
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c71a1b8104eff1760800000000000000
+      internalID: 7430937461430264188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pronto_chao_fogo_04_0: -4070781126549766780
+      pronto_chao_fogo_04_1: -5730143247097345763
+      pronto_chao_fogo_04_10: 7430937461430264188
+      pronto_chao_fogo_04_2: 4774672705314367841
+      pronto_chao_fogo_04_3: 7109952928521129419
+      pronto_chao_fogo_04_4: 1464143029064248974
+      pronto_chao_fogo_04_5: -8578495371756637505
+      pronto_chao_fogo_04_6: -279931415282602512
+      pronto_chao_fogo_04_7: -8898304660660104681
+      pronto_chao_fogo_04_8: -4165448267656762665
+      pronto_chao_fogo_04_9: 5050759068171598872
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

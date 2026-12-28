@@ -15,6 +15,7 @@ namespace EnchantedVale.Combat
         int first, count;
         float start;
         bool loop;
+        float progress = -1f;
 
         public float Elapsed => Time.time - start;
 
@@ -40,6 +41,10 @@ namespace EnchantedVale.Combat
             return effect;
         }
 
+        /// <summary>Quem chama diz em que ponto o efeito está, de 0 a 1. Ele não anda sozinho nem termina.</summary>
+        public void Guide(float value) => progress = Mathf.Clamp01(value);
+        bool IsGuided => progress >= 0f;
+
         void AddLight()
         {
             glow = gameObject.AddComponent<Light2D>();
@@ -54,7 +59,8 @@ namespace EnchantedVale.Combat
         void Update()
         {
             int frame = (int)(Elapsed * clip.fps);
-            if (loop) frame %= count;
+            if (IsGuided) frame = Mathf.Min(count - 1, (int)(progress * count));
+            else if (loop) frame %= count;
             else if (frame >= count)
             {
                 Destroy(gameObject);
@@ -62,7 +68,7 @@ namespace EnchantedVale.Combat
             }
             image.sprite = clip.frames[first + frame];
             if (glow == null) return;
-            float left = loop ? 1f : (count / clip.fps - Elapsed) / FadeSeconds;
+            float left = IsGuided ? Mathf.Lerp(0.35f, 1f, progress) : loop ? 1f : (count / clip.fps - Elapsed) / FadeSeconds;
             glow.intensity = Mathf.Clamp01(left) * (0.9f + 0.2f * Mathf.PerlinNoise(Time.time * 14f, 0f));
         }
 

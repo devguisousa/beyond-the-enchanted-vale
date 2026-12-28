@@ -17,7 +17,8 @@ namespace EnchantedVale.Sound
         CastOrb, CastBird, CastBubble, CastRune, FireWall, Whirlpool, MeteorFall, MeteorHit, BubblePop, LeviathanRoar, ChargeFire, ChargeWater,
         SlimeMurmur, SlimeWarn, SlimeLeap, FungusMurmur, FungusWarn, TrollMurmur, TrollWarn, TrollStrike, HeavyStep,
         RootMurmur, RootWarn, RootStrike, WolfMurmur, WolfWarn, WolfBite, GhostMurmur, GhostWarn, GhostCry,
-        Talk
+        Talk,
+        ReadyArcane, ReadyFire, ReadyWater
     }
 
     /// <summary>Os arquivos de cada efeito. Vários para o mesmo som evitam a repetição cansativa.</summary>

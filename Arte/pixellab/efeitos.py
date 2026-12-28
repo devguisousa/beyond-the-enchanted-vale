@@ -59,7 +59,6 @@ ARCANA = ("#160a33", "#3d1478", "#7f2ee6", "#c45cff", "#ff8ae6", "#ffdcf6", "#ff
 BRASA = ("#2b0a22", "#6a0f36", "#b51d3c", "#ea4630", "#ff8b3a", "#ffcf74", "#fff7e0")
 VERDE, ACO = ("#12302a", "#2c6a50", "#6cc088", "#c4f4b8", "#ffffff"), ("#1c2438", "#5c6a7e", "#9fb0bc", "#dfe8ea", "#ffffff")
 TINTAS = {"fogo": BRASA, "agua": ("#071633", "#0d3b78", "#1f7fd0", "#43c3f0", "#8fe8ff", "#dcfaff", "#ffffff"), "magia": ARCANA}
-MAGIAS = ("impacto", "rastro", "junta_chao", "junta_cristal", "carga_chao", "carga_cristal")
 
 
 def tingir(L, de, para):
@@ -80,10 +79,13 @@ def tingir(L, de, para):
 
 def marcas():
     """O que cada feitiço deixa no chão: acende, esfria e se desfaz. A grande e a pequena de cada tipo, sem os quadros vazios do fim."""
+    import grao
     o = {}
     for nome, arquivo in (("marca_fisico", "rachadura"), ("marca_magia", "marca_magia"), ("marca_fogo", "marca_fogo"), ("marca_agua", "marca_agua")):
         for n, a, w, h in ((nome, arquivo, 136, 88), (nome.replace("marca", "marquinha"), {"rachadura": "rachadurinha"}.get(arquivo, arquivo.replace("marca", "marquinha")), 72, 48)):
             L = recorte(a, 80, 56, w, h)
+            if nome != "marca_fisico":                                     # o que a magia deixa tem o grão dela
+                L = grao.engrossar(L, vidro=True)
             while not L[-1].getbbox():
                 L.pop()
             if nome == "marca_fogo":                                       # a brasa do chão acompanha o fogo de fluidos.py
@@ -105,16 +107,13 @@ def efeitos():
     o["disparo"] = tingir(o["disparo"], VERDE, ACO)                    # flecha e virote saem em tom de aço, como as lâminas
     o["preparo"] = quadros("especial_carga"); o["queda"] = quadros("especial_queda")[:20]; o["nivel"] = quadros("nivel")[:20]; o["especial_espada"] = quadros("especial_espada")[1:14]; o["dardo"] = recorte("orbes", 36, 56, 40); o["orbe"] = recorte("orbes", 140, 56, 112); o["impacto"] = esvair(quadros("impacto")[:9], 2, 2); o["circulo"] = quadros("circulo")[1:]
     o["acerto"] = recorte("acertos", 48, 72, 96)[:6]; o["garra"] = recorte("acertos", 148, 72, 144)[:7]; o["tremor"] = recorte("acertos", 312, 72, 160, 144)
-    for nome, arquivo in (("junta", "cajado_juntando"), ("carga", "cajado_carregado")):
-        o[nome + "_chao"], o[nome + "_cristal"] = recorte(arquivo, 88, 88, 160, 144), recorte(arquivo, 256, 88, 144)
-    o["rastro"] = [magia.rastro(i) for i in range(5)]
-    for t in ("fogo", "agua"):
-        for n in MAGIAS:
-            o[f"{n}_{t}"] = tingir(o[n], ARCANA, TINTAS[t])
     for t in ("agua", "magia"):
         o["acerto_" + t] = tingir(o["acerto"], BRASA, TINTAS[t])
-    import feiticos                                                    # feiticos usa este módulo: importa só na hora
-    o.update(feiticos.novos()); o.update(marcas()); return o
+    import carga, feiticos, grao                                       # feiticos usa este módulo: importa só na hora
+    o["orbe"], o["circulo"] = grao.engrossar(o["orbe"], grao.ORBE), carga.runas_no_circulo(grao.engrossar(o["circulo"], grao.ORBE))
+    for n, tons in (("acerto_agua", grao.MARE), ("acerto_magia", grao.ARCANO)):
+        o[n] = grao.engrossar(o[n], tons)
+    o.update(feiticos.novos()); o.update(carga.todas()); o.update(marcas()); return o
 
 
 def exportar(pasta):

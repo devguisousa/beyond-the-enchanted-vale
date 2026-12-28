@@ -16,13 +16,14 @@ namespace EnchantedVale.Combat
         public float Seconds => frames.Length / fps;
     }
 
-    /// <summary>O que todo elemento tem, com o mesmo desenho e outras cores. Os feitiços de cada arma são próprios.</summary>
+    /// <summary>O que todo elemento tem, cada um com o próprio desenho. Os feitiços de cada arma ficam fora daqui.</summary>
     [Serializable]
     public sealed class MagicClips
     {
         public EffectClip trail, impact;
-        [Tooltip("Juntando energia: uma vez, no chão e no cristal.")] public EffectClip gatherGround, gatherCrystal;
+        [Tooltip("Juntando energia: os quadros seguem a carga, do vazio ao cheio, no chão e no cristal.")] public EffectClip gatherGround, gatherCrystal;
         [Tooltip("Carregado: repete até soltar.")] public EffectClip readyGround, readyCrystal;
+        [Tooltip("O instante em que a carga fecha, no chão.")] public EffectClip readyBurst;
         public EffectClip hit;
         [Tooltip("Clarão na mão, no instante em que o feitiço sai.")] public EffectClip release;
     }

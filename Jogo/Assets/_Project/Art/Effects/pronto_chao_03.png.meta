@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 80ed28c1100824a3d89b0c2c5c31bf93
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3605757394209868770
+    second: pronto_chao_03_0
+  - first:
+      213: -4872593241747731186
+    second: pronto_chao_03_1
+  - first:
+      213: 4805249012267813181
+    second: pronto_chao_03_2
+  - first:
+      213: 2983333000310412276
+    second: pronto_chao_03_3
+  - first:
+      213: -3040919574255909846
+    second: pronto_chao_03_4
+  - first:
+      213: -8314453199069699631
+    second: pronto_chao_03_5
+  - first:
+      213: -3060247197187912688
+    second: pronto_chao_03_6
+  - first:
+      213: -5645483061526996828
+    second: pronto_chao_03_7
+  - first:
+      213: -6850587364916629474
+    second: pronto_chao_03_8
+  - first:
+      213: 7657474063447422665
+    second: pronto_chao_03_9
+  - first:
+      213: 8324425423099604381
+    second: pronto_chao_03_10
+  - first:
+      213: 917688435982588454
+    second: pronto_chao_03_11
+  - first:
+      213: -2596511083689063978
+    second: pronto_chao_03_12
+  - first:
+      213: 2101519575927517885
+    second: pronto_chao_03_13
+  - first:
+      213: -8070680178952449898
+    second: pronto_chao_03_14
+  - first:
+      213: 7487519720997152407
+    second: pronto_chao_03_15
+  - first:
+      213: 3168883359442084713
+    second: pronto_chao_03_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.30555555}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: pronto_chao_03_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 99
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14f1eb01c6c5fdc0800000000000000
+      internalID: -3605757394209868770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_1
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 107
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d48a24342116cb0800000000000000
+      internalID: -4872593241747731186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_2
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 97
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d390581748cafa240800000000000000
+      internalID: 4805249012267813181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_3
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 97
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3d332be8de66920800000000000000
+      internalID: 2983333000310412276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_4
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 81
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a24c1f932cb7cc5d0800000000000000
+      internalID: -3040919574255909846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_5
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 81
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d127d70ed02d9c80800000000000000
+      internalID: -8314453199069699631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_6
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 55
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01ccab65361d785d0800000000000000
+      internalID: -3060247197187912688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_7
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 53
+        width: 52
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a8d23c011737a1b0800000000000000
+      internalID: -5645483061526996828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_8
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 71
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e107d5b6613dde0a0800000000000000
+      internalID: -6850587364916629474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_9
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 69
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c6fc84f610d44a60800000000000000
+      internalID: 7657474063447422665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_10
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 47
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d251f41dc468370800000000000000
+      internalID: 8324425423099604381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_11
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 43
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ad93935c84cbc00800000000000000
+      internalID: 917688435982588454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_12
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 7
+        width: 58
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d949512de657fbd0800000000000000
+      internalID: -2596511083689063978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_13
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 35
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db270b38be81a2d10800000000000000
+      internalID: 2101519575927517885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_14
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 33
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 690d0c5332f2fff80800000000000000
+      internalID: -8070680178952449898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_15
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 25
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79664c2048309e760800000000000000
+      internalID: 7487519720997152407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: pronto_chao_03_16
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 11
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963213e30a22afb20800000000000000
+      internalID: 3168883359442084713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      pronto_chao_03_0: -3605757394209868770
+      pronto_chao_03_1: -4872593241747731186
+      pronto_chao_03_10: 8324425423099604381
+      pronto_chao_03_11: 917688435982588454
+      pronto_chao_03_12: -2596511083689063978
+      pronto_chao_03_13: 2101519575927517885
+      pronto_chao_03_14: -8070680178952449898
+      pronto_chao_03_15: 7487519720997152407
+      pronto_chao_03_16: 3168883359442084713
+      pronto_chao_03_2: 4805249012267813181
+      pronto_chao_03_3: 2983333000310412276
+      pronto_chao_03_4: -3040919574255909846
+      pronto_chao_03_5: -8314453199069699631
+      pronto_chao_03_6: -3060247197187912688
+      pronto_chao_03_7: -5645483061526996828
+      pronto_chao_03_8: -6850587364916629474
+      pronto_chao_03_9: 7657474063447422665
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

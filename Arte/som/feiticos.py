@@ -246,11 +246,27 @@ def carga_agua():
     r = random.Random(8); dur = 2.6; s = misturar(dur, (ar(dur, lambda t: 520 + 260 * math.sin(TAU * 1.25 * t), lambda t: .7 + .3 * math.sin(TAU * 1.25 * t), r, .5), .7, 0), (bolhas(dur, 52, r, (180, 900)), .5, 0), (fm(lambda t: 82.4, 1.5, lambda t: 1.2, dur, lambda t: .7 + .3 * math.sin(TAU * 2.5 * t)), .46, 0)); return p.em_volta(firme(s, 1.4), .5)
 
 
+# ------------------------------------------------------------------ a carga fechou
+def pronta_arcana():
+    """A última runa acende: duas notas de vidro que não combinam, e o ar é puxado para dentro."""
+    r = random.Random(21); s = misturar(.9, (ao_contrario(ar(.16, lambda t: 2600, forma(.004, .06), r)), .4, 0), *((fm(lambda t, f=f: f, 2.76, lambda t: 2.4 * math.exp(-t / .12), .7, forma(.002, q)), g, .13 + a) for f, q, g, a in ((622.3, .22, .42, 0), (932.3, .16, .3, .05), (311, .26, .4, 0))), (grave(90, 52, .3, .08), .6, .13)); return sala(firme(s), .8, .4)
+
+
+def pronta_fogo():
+    r = random.Random(22); s = misturar(.8, (ar(.6, lambda t: 260 + 2700 * math.exp(-((t - .09) / .07) ** 2), forma(.07, .13), r, .8), .95, 0), (grave(104, 44, .4, .11, 2.2), .9, .05), (estalos(.6, 20, r, env=lambda t: math.exp(-t / .3)), .5, .06)); return sala(firme(s, 1.5), .5, .25)
+
+
+def pronta_agua():
+    r = random.Random(23); gota = lambda f, a, g: (fm(lambda t: f * (1 + 1.1 * min(1, t / .07)), 1.0, lambda t: .4, .3, forma(.003, .05)), g, a)
+    s = misturar(.8, gota(330, .02, .7), gota(494, .12, .5), gota(392, .2, .36), (ar(.5, lambda t: 700 + 1500 * math.exp(-((t - .1) / .08) ** 2), forma(.06, .1), r, .9), .5, 0), (grave(110, 60, .3, .08), .5, .03)); return sala(firme(s), .9, .4)
+
+
 # nome do som no jogo -> (função, quantas variações, volume)
 SONS = {
     "Cast": (dardo, 3, .55), "Impact": (rasgo, 3, .8), "CastOrb": (orbe, 2, .62), "CastRune": (runas, 2, .6), "Eclipse": (eclipse, 0, .95), "Charge": (carga_arcana, 0, .3),
     "CastFire": (sopro, 3, .66), "ImpactFire": (explosao, 3, .85), "CastBird": (fenix, 2, .62), "FireWall": (muralha, 2, .72), "MeteorFall": (meteoro_cai, 3, .42), "MeteorHit": (meteoro_bate, 3, .88), "ChargeFire": (carga_fogo, 0, .32),
     "CastWater": (lua, 3, .56), "ImpactWater": (onda, 3, .8), "CastBubble": (bolha, 2, .6), "BubblePop": (estouro, 2, .72), "Whirlpool": (redemoinho, 2, .66), "LeviathanRoar": (leviata, 0, .92), "ChargeWater": (carga_agua, 0, .32),
+    "ReadyArcane": (pronta_arcana, 0, .5), "ReadyFire": (pronta_fogo, 0, .55), "ReadyWater": (pronta_agua, 0, .5),
 }
 
 

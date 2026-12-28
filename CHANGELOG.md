@@ -1,6 +1,8 @@
 # Mudanças
 
 ## 2026-12-28
+- Carregamento de magia refeito, um para cada elemento. Arcano: sete runas acendem em volta dos pés e se ligam. Fogo: o chão racha e as chamas sobem. Água: uma poça se abre e a água se ergue. O desenho acompanha o tempo da carga e avisa, com som, quando fecha.
+- Todos os ataques de magia e suas marcas no chão passam ao mesmo grão, em blocos de 2x2 e poucos tons.
 - Salvamento em quatro espaços, com retrato do lugar, dia, hora, nível e tempo de jogo. O jogo salvo antigo virou o primeiro espaço.
 - O jogo salva sozinho ao chegar em outra região e ao amanhecer, sem apagar o que foi salvo à mão.
 - Salvar pela pausa, fora de perigo. Apagar e salvar por cima sempre perguntam antes.

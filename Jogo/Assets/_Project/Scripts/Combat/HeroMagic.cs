@@ -40,7 +40,7 @@ namespace EnchantedVale.Combat
 
         HeroCombat combat;
         PlayerController player;
-        Effect ground, crystal;
+        Effect ground, crystal, burst;
         float chargeStart = -1f;
         bool ready;
         Vector2 lastDirection;
@@ -86,6 +86,8 @@ namespace EnchantedVale.Combat
             view.Tick(Vector2.zero, combat.AimDirection(), 0f);
             view.Override(Frame(ChannelMove, (int)(time * ChannelFps) % Frames));
             if (ground == null) ShowEnergy(Clips.gatherGround, Clips.gatherCrystal, loop: false);
+            // o desenho conta quanto falta: quem carrega mais rápido o vê andar mais rápido
+            float filled = (time - ShowGatherAfter) / (ChargeTime - ShowGatherAfter);
             // o zumbido sobe com a carga e firma quando a orbe está pronta
             SoundPlayer.StartLoop(ChargeSound(Staff.Element));
             SoundPlayer.LoopPitch(ready ? 1.25f : Mathf.Lerp(0.7f, 1.15f, time / ChargeTime));
@@ -93,8 +95,16 @@ namespace EnchantedVale.Combat
             {
                 ready = true;
                 ShowEnergy(Clips.readyGround, Clips.readyCrystal, loop: true);
+                burst = Effect.Play(effects, Clips.readyBurst, transform.position, -4);
+                SoundPlayer.Play(ReadySound(Staff.Element));
                 CameraShake.Kick(2f);
             }
+            else if (!ready)
+            {
+                ground.Guide(filled);
+                crystal.Guide(filled);
+            }
+            if (burst != null) burst.transform.position = transform.position;
             ground.transform.position = transform.position;
             crystal.transform.position = CastingPlace(Staff);
         }
@@ -248,6 +258,7 @@ namespace EnchantedVale.Combat
 
         static Sfx CastSound(DamageKind kind) => kind switch { DamageKind.Fire => Sfx.CastFire, DamageKind.Water => Sfx.CastWater, _ => Sfx.Cast };
         static Sfx ChargeSound(DamageKind kind) => kind switch { DamageKind.Fire => Sfx.ChargeFire, DamageKind.Water => Sfx.ChargeWater, _ => Sfx.Charge };
+        static Sfx ReadySound(DamageKind kind) => kind switch { DamageKind.Fire => Sfx.ReadyFire, DamageKind.Water => Sfx.ReadyWater, _ => Sfx.ReadyArcane };
         static Sfx HoldSound(WeaponStyle style) => style switch { WeaponStyle.EmberGrimoire => Sfx.CastBird, WeaponStyle.TideGrimoire => Sfx.CastBubble, _ => Sfx.CastOrb };
         static Sfx GroundSound(WeaponStyle style) => style switch { WeaponStyle.EmberGrimoire => Sfx.FireWall, WeaponStyle.TideGrimoire => Sfx.Whirlpool, _ => Sfx.CastRune };
         public static Sfx ImpactSound(DamageKind kind) => kind switch { DamageKind.Fire => Sfx.ImpactFire, DamageKind.Water => Sfx.ImpactWater, _ => Sfx.Impact };
