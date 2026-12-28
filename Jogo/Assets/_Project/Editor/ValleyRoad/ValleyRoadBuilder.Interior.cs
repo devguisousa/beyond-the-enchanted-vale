@@ -44,9 +44,7 @@ namespace EnchantedVale.EditorTools
                 piece.transform.position = InRoom(x, baseY - sortLine);
                 AddBox(piece.gameObject, solid, sortLine);
                 if (name != "fogao") continue;
-                var fire = NewSprite("Fire", ArtImporter.ImportSingle(InteriorArt + "/fogao_fogo.png", 0.5f, sortLine), 1);
-                fire.sharedMaterial = unlit;
-                fire.transform.SetParent(piece.transform, false);
+                LightHearth(piece, InteriorArt + "/fogao_fogo", sortLine);
             }
 
             var walls = new GameObject("Walls").AddComponent<EdgeCollider2D>();
@@ -68,6 +66,16 @@ namespace EnchantedVale.EditorTools
             var lina = BuildNpc("Lina", Root + "/Art/Characters/Lina", "lina", 0.95f, 0.72f, 50f, TextFor("lina"), hero,
                 InRoom(176, 200), InRoom(200, 150, 3f), InRoom(240, 146), InRoom(258, 124, 4f), InRoom(240, 146), InRoom(176, 200, 3.5f));
             AddExpression(lina, "Lina", hero, time);
+        }
+
+        /// <summary>O fogo em repetição dentro da lareira, com o próprio estalo de luz.</summary>
+        static void LightHearth(SpriteRenderer hearth, string art, float sortLine)
+        {
+            var frames = Enumerable.Range(0, 16).Select(i => ArtImporter.ImportSingle($"{art}_{i:00}.png", 0.5f, sortLine)).ToArray();
+            var fire = NewSprite("Fire", frames[0], 1);
+            fire.sharedMaterial = unlit;
+            fire.transform.SetParent(hearth.transform, false);
+            Animate(fire.gameObject, frames, 10f);
         }
 
         static void BuildDoors(Transform room, ScreenFader fader)

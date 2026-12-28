@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using System.IO;
 using EnchantedVale.Characters;
@@ -545,6 +546,56 @@ namespace EnchantedVale.Tests
             }
             for (float wait = Time.time + 5f; !player.CanAct && Time.time < wait;) yield return null;
             Assert.IsTrue(player.CanAct);
+        }
+
+        /// <summary>O feitiço no chão deixa marca, e ela some sozinha.</summary>
+        [UnityTest]
+        public IEnumerator FeiticoNoChaoDeixaMarcaQueSome([Values("old_staff", "ember_grimoire", "tide_grimoire")] string book)
+        {
+            yield return EnterRuin();
+            HoldItem(book);
+            Assert.AreEqual(0, GroundScar.Count);
+            yield return Tap(Key.Q);
+            float limit = Time.time + 6f;
+            while (GroundScar.Count == 0 && Time.time < limit) yield return null;
+            Assert.Greater(GroundScar.Count, 0, "o feitiço deveria marcar o chão");
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            if (!string.IsNullOrEmpty(folder))
+            {
+                yield return new WaitForSeconds(0.9f);
+                yield return Shot(folder, "marca_" + book);
+            }
+            yield return new WaitForSeconds(4.5f);
+            Assert.AreEqual(0, GroundScar.Count, "a marca deveria ter sumido");
+        }
+
+        /// <summary>Um golpe em cheio marca a criatura, não o chão.</summary>
+        [UnityTest]
+        public IEnumerator FeiticoQueAcertaACriaturaNaoMarcaOChao()
+        {
+            yield return EnterCave();
+            HoldItem("old_staff");
+            var slime = Enemy.Alive.First(e => e is Slime);
+            float health = slime.Health;
+            yield return Approach(slime, 1.8f);
+            yield return Tap(Key.J);
+            float limit = Time.time + 2f;
+            while (slime.Health >= health && Time.time < limit) yield return null;
+            Assert.Less(slime.Health, health);
+            Assert.AreEqual(0, GroundScar.Count);
+        }
+
+        [UnityTest]
+        public IEnumerator FogoDaLareiraSeMexe()
+        {
+            var fire = GameObject.Find("House Interior").GetComponentsInChildren<SpriteRenderer>().First(r => r.name == "Fire");
+            var seen = new HashSet<Sprite>();
+            for (float end = Time.time + 1.2f; Time.time < end;)
+            {
+                seen.Add(fire.sprite);
+                yield return null;
+            }
+            Assert.Greater(seen.Count, 6);
         }
 
         [UnityTest]

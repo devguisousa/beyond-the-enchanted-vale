@@ -1,6 +1,12 @@
 # Mudanças
 
 ## 2026-12-27
+- Marcas no chão onde feitiços e pancadas acertam: runa partida, queimado, poça e rachadura, que esfriam e somem.
+- Camas redesenhadas, com colcha de retalhos, e fogo animado na lareira de casa e da estalagem.
+- Criaturas mais fortes.
+- Monstros refeitos no jogo, e feitiços próprios para cada grimório.
+- Camada sombria do som: sussurros, passos, cantiga e silêncio de madrugada.
+- Dormir recupera a vida, minérios e baús ficam salvos, e avisos de mochila cheia.
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.
 - Cena de teste do terreno da casa, com dia, entardecer e noite.

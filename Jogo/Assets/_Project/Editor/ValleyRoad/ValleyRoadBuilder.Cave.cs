@@ -270,16 +270,16 @@ namespace EnchantedVale.EditorTools
         static EnemyData KindOf(string name) => name switch
         {
             // lodo: a lâmina atravessa sem machucar muito, a água dilui
-            "slime" => EnemyKind("Slime", (Sfx.SlimeVoice, Sfx.SlimeVoice, Sfx.SlimeDeath), "Slime", 1, 12, 32f, 8f, false, 2.1f, 4.2f, 7f, 0.35f, 5.5f, Feels((DamageKind.Water, 1.7f), (DamageKind.Physical, 0.75f)), (SlimeGoo(), 0.8f), (SlimeGoo(), 0.25f)),
+            "slime" => EnemyKind("Slime", (Sfx.SlimeVoice, Sfx.SlimeVoice, Sfx.SlimeDeath), "Slime", 1, 12, 44f, 10f, false, 2.2f, 4.2f, 7f, 0.35f, 5.5f, Feels((DamageKind.Water, 1.7f), (DamageKind.Physical, 0.75f)), (SlimeGoo(), 0.8f), (SlimeGoo(), 0.25f)),
             // carne de cogumelo: queima fácil e bebe a água
-            "fungo" => EnemyKind("LivingFungus", (Sfx.FungusVoice, Sfx.FungusBurst, Sfx.FungusDeath), "Fungo vivo", 2, 18, 46f, 13f, true, 1f, 3.2f, 3.6f, 0.35f, 2.4f, Feels((DamageKind.Fire, 1.8f), (DamageKind.Water, 0.4f)), (MushroomItem(), 0.9f), (MushroomItem(), 0.35f)),
+            "fungo" => EnemyKind("LivingFungus", (Sfx.FungusVoice, Sfx.FungusBurst, Sfx.FungusDeath), "Fungo vivo", 2, 18, 64f, 16f, true, 1.05f, 3.2f, 3.6f, 0.35f, 2.4f, Feels((DamageKind.Fire, 1.8f), (DamageKind.Water, 0.4f)), (MushroomItem(), 0.9f), (MushroomItem(), 0.35f)),
             // couro de pedra: a magia passa, a pancada nem tanto
-            "troll" => EnemyKind("Troll", (Sfx.TrollVoice, Sfx.Slam, Sfx.TrollDeath), "Troll", 10, 130, 220f, 34f, true, 1.25f, 6f, 9f, 0.75f, 0f, Feels((DamageKind.Magic, 1.4f), (DamageKind.Physical, 0.65f)), (IronOre(), 1f), (IronOre(), 0.6f)),
-            "enraizado" => EnemyKind("Rooted", (Sfx.RootVoice, Sfx.Claw, Sfx.RootDeath), "Enraizado", 7, 80, 150f, 24f, true, 1.05f, 5f, 7f, 0.6f, 0f, Feels((DamageKind.Fire, 2f), (DamageKind.Water, 0.3f)), (StoneItem(), 0.7f)),
+            "troll" => EnemyKind("Troll", (Sfx.TrollVoice, Sfx.Slam, Sfx.TrollDeath), "Troll", 10, 130, 310f, 42f, true, 1.25f, 6f, 9f, 0.75f, 0f, Feels((DamageKind.Magic, 1.4f), (DamageKind.Physical, 0.65f)), (IronOre(), 1f), (IronOre(), 0.6f)),
+            "enraizado" => EnemyKind("Rooted", (Sfx.RootVoice, Sfx.Claw, Sfx.RootDeath), "Enraizado", 7, 80, 210f, 30f, true, 1.05f, 5f, 7f, 0.6f, 0f, Feels((DamageKind.Fire, 2f), (DamageKind.Water, 0.3f)), (StoneItem(), 0.7f)),
             // quase não tem corpo para acertar
-            "fantasma" => EnemyKind("Ghost", (Sfx.GhostVoice, Sfx.GhostVoice, Sfx.GhostDeath), "Mulher fantasma", 9, 75, 80f, 12f, false, 1.3f, 7f, 11f, 0.4f, 1.6f, Feels((DamageKind.Magic, 1.6f), (DamageKind.Physical, 0.4f))),
+            "fantasma" => EnemyKind("Ghost", (Sfx.GhostVoice, Sfx.GhostVoice, Sfx.GhostDeath), "Mulher fantasma", 9, 75, 112f, 15f, false, 1.3f, 7f, 11f, 0.4f, 1.6f, Feels((DamageKind.Magic, 1.6f), (DamageKind.Physical, 0.4f))),
             // o pelo pega fogo; a maldição que carrega já é magia
-            _ => EnemyKind("Werewolf", (Sfx.WolfVoice, Sfx.Claw, Sfx.WolfDeath), "Lobisomem", 8, 90, 120f, 18f, false, 4.4f, 7.5f, 13f, 0.5f, 3f, Feels((DamageKind.Fire, 1.6f), (DamageKind.Magic, 0.5f))),
+            _ => EnemyKind("Werewolf", (Sfx.WolfVoice, Sfx.Claw, Sfx.WolfDeath), "Lobisomem", 8, 90, 168f, 23f, false, 4.5f, 7.5f, 13f, 0.5f, 3f, Feels((DamageKind.Fire, 1.6f), (DamageKind.Magic, 0.5f))),
         };
 
         static (DamageKind kind, float factor)[] Feels(params (DamageKind kind, float factor)[] affinities) => affinities;
@@ -322,6 +322,10 @@ namespace EnchantedVale.EditorTools
         }
 
         // ---------------------------------------------------------------- efeitos
+        const float ScarFps = 9f;
+        // brasa, runa e poça ainda brilham um pouco; a rachadura, não
+        static readonly Color[] ScarLights = { Color.black, new(0.5f, 0.26f, 0.75f), new(0.8f, 0.36f, 0.16f), new(0.18f, 0.42f, 0.6f) };
+
         static EffectLibrary Effects()
         {
             var library = LoadOrCreate<EffectLibrary>(Root + "/ScriptableObjects/Effects.asset");
@@ -374,6 +378,12 @@ namespace EnchantedVale.EditorTools
             Clip("hit", "acerto", 24f, fire, 2f);
             Clip("claw", "garra", 24f, Color.black, 0f);
             Clip("tremor", "tremor", 16f, new Color(1f, 0.55f, 0.3f), 3f);
+            data.FindProperty("scars").arraySize = kinds.Length;
+            for (int i = 0; i < kinds.Length; i++)
+            {
+                Clip($"scars.Array.data[{i}].large", "marca_" + kinds[i], ScarFps, ScarLights[i], 3.2f);
+                Clip($"scars.Array.data[{i}].small", "marquinha_" + kinds[i], ScarFps, ScarLights[i] * 0.7f, 1.8f);
+            }
             data.ApplyModifiedPropertiesWithoutUndo();
             EditorUtility.SetDirty(library);
             return library;

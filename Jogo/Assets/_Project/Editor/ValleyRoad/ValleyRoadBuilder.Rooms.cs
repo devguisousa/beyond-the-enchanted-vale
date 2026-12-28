@@ -95,9 +95,7 @@ namespace EnchantedVale.EditorTools
             sprite.transform.position = PointIn(room, piece.x, piece.baseY - sortLine);
             AddBox(sprite.gameObject, new Rect(-piece.width / 2f, 0f, piece.width, piece.depth), sortLine);
             if (piece.name != "lareira") return;
-            var fire = NewSprite("Fire", ArtImporter.ImportSingle(RoomArt + "/lareira_fogo.png", 0.5f, sortLine), 1);
-            fire.sharedMaterial = unlit;
-            fire.transform.SetParent(sprite.transform, false);
+            LightHearth(sprite, RoomArt + "/lareira_fogo", sortLine);
         }
 
         static void BuildRoomDoors(Transform parent, Room room, GameTime time, ScreenFader fader)

@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: c0fbfcba262085dda8925476cc90b79a
+guid: 616bf2ae563214461a35603eb801847d
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3812173317646024525
-    second: lareira_fogo_0
+      213: 7295458209414165114
+    second: fogao_fogo_13_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: lareira_fogo_0
+      name: fogao_fogo_13_0
       rect:
         serializedVersion: 2
-        x: 21
-        y: 10
-        width: 27
-        height: 26
+        x: 20
+        y: 8
+        width: 28
+        height: 30
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d4f73844f6f87e430800000000000000
-      internalID: 3812173317646024525
+      spriteID: a72b6d5a69cae3560800000000000000
+      internalID: 7295458209414165114
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      lareira_fogo_0: 3812173317646024525
+      fogao_fogo_13_0: 7295458209414165114
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
