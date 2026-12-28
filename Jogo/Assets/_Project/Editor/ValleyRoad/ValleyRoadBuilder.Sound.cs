@@ -32,7 +32,11 @@ namespace EnchantedVale.EditorTools
             if (hero != null) SetReferences(player, ("listener", hero.transform));
 
             var director = go.AddComponent<MusicDirector>();
-            if (hero != null) SetReferences(director, ("hero", hero.GetComponent<HeroCombat>()), ("time", time));
+            if (hero != null)
+            {
+                SetReferences(director, ("hero", hero.GetComponent<HeroCombat>()), ("time", time));
+                SetReferences(go.AddComponent<Unease>(), ("hero", hero.GetComponent<HeroCombat>()));
+            }
             var data = new SerializedObject(director);
             SetTrack(data.FindProperty("fallback"), "tema", volumes.tema);
             SetTrack(data.FindProperty("fight"), "combate", volumes.combate);
@@ -43,21 +47,25 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        struct Zone { public string Name, Day, Night, AmbienceByDay, AmbienceByNight; public Rect Area; public bool Hard; }
+        struct Zone { public string Name, Day, Night, LateNight, AmbienceByDay, AmbienceByNight; public Rect Area; public bool Hard; public Sfx[] Oddities; }
+
+        // na rua, de madrugada; e nas grutas, a qualquer hora. A caixinha aparece uma vez na lista: é a mais rara
+        static readonly Sfx[] Outside = { Sfx.StepsBehind, Sfx.FarCreak, Sfx.FarCry, Sfx.Whisper, Sfx.StepsBehind, Sfx.FarCreak, Sfx.FarBell, Sfx.Whisper, Sfx.MusicBox };
+        static readonly Sfx[] Below = { Sfx.Whisper, Sfx.Breath, Sfx.Whisper, Sfx.FarCry, Sfx.Breath, Sfx.FarBell };
 
         static Zone[] Zones()
         {
             var valley = LoadLayout(LayoutPath);
             var village = LoadLayout(VillageLayoutPath);
             Vector2 villageSize = new Vector2(village.width, village.height) / Ppu;
-            var caves = LoadCaves().Select(c => new Zone { Name = c.name, Area = AreaOf(c), Day = c.name == "gruta" ? "caverna" : "ruina", AmbienceByDay = "gotas", Hard = true });
+            var caves = LoadCaves().Select(c => new Zone { Name = c.name, Area = AreaOf(c), Day = c.name == "gruta" ? "caverna" : "ruina", AmbienceByDay = "gotas", Hard = true, Oddities = Below });
             var rooms = LoadRooms().Select(r => new Zone { Name = r.name, Area = new Rect(RoomPlaces[r.name], new Vector2(r.width, r.height) / Ppu), Day = "interior", Hard = true });
             return caves.Concat(rooms).Concat(new[]
             {
                 new Zone { Name = "casa", Area = new Rect(RoomOrigin, RoomSize / Ppu), Day = "interior", Hard = true },
-                new Zone { Name = "rio", Area = new Rect(VillageOrigin.x, VillageOrigin.y + villageSize.y - RiverBottom, villageSize.x, RiverBottom - RiverTop), Day = "vila", Night = "noite", AmbienceByDay = "River_1" },
-                new Zone { Name = "vila", Area = new Rect(VillageOrigin, villageSize), Day = "vila", Night = "noite", AmbienceByDay = "Birds_1", AmbienceByNight = "Night_1" },
-                new Zone { Name = "vale", Area = new Rect(0f, 0f, valley.width / Ppu, valley.height / Ppu), Day = "vale", Night = "noite", AmbienceByDay = "Birds_1", AmbienceByNight = "Night_1" },
+                new Zone { Name = "rio", Area = new Rect(VillageOrigin.x, VillageOrigin.y + villageSize.y - RiverBottom, villageSize.x, RiverBottom - RiverTop), Day = "vila", Night = "noite", LateNight = "Deep_1", AmbienceByDay = "River_1", Oddities = Outside },
+                new Zone { Name = "vila", Area = new Rect(VillageOrigin, villageSize), Day = "vila", Night = "noite", LateNight = "Deep_1", AmbienceByDay = "Birds_1", AmbienceByNight = "Night_1", Oddities = Outside },
+                new Zone { Name = "vale", Area = new Rect(0f, 0f, valley.width / Ppu, valley.height / Ppu), Day = "vale", Night = "noite", LateNight = "Deep_1", AmbienceByDay = "Birds_1", AmbienceByNight = "Night_1", Oddities = Outside },
             }).ToArray();
         }
 
@@ -68,6 +76,10 @@ namespace EnchantedVale.EditorTools
             target.FindPropertyRelative("hardFloor").boolValue = zone.Hard;
             SetTrack(target.FindPropertyRelative("day"), zone.Day, VolumeOf(zone.Day));
             SetTrack(target.FindPropertyRelative("night"), zone.Night, VolumeOf(zone.Night));
+            SetTrack(target.FindPropertyRelative("lateNight"), zone.LateNight, VolumeOf(zone.LateNight));
+            var odd = target.FindPropertyRelative("oddities");
+            odd.arraySize = zone.Oddities?.Length ?? 0;
+            for (int i = 0; i < odd.arraySize; i++) odd.GetArrayElementAtIndex(i).enumValueIndex = (int)zone.Oddities[i];
             SetTrack(target.FindPropertyRelative("ambienceByDay"), zone.AmbienceByDay, VolumeOf(zone.AmbienceByDay));
             SetTrack(target.FindPropertyRelative("ambienceByNight"), zone.AmbienceByNight, VolumeOf(zone.AmbienceByNight));
         }
@@ -75,7 +87,7 @@ namespace EnchantedVale.EditorTools
         static float VolumeOf(string track) => track switch
         {
             "vale" => volumes.vale, "vila" => volumes.vila, "noite" => volumes.noite, "interior" => volumes.interior, "caverna" => volumes.caverna,
-            "ruina" => volumes.ruina, "gotas" => volumes.gotas * 0.5f, "River_1" => 0.5f, "Birds_1" => 0.35f, "Night_1" => 0.4f, _ => 0f
+            "ruina" => volumes.ruina, "gotas" => volumes.gotas * 0.5f, "River_1" => 0.5f, "Birds_1" => 0.35f, "Night_1" => 0.4f, "Deep_1" => 0.6f, _ => 0f
         };
 
         static void SetTrack(SerializedProperty track, string name, float volume)

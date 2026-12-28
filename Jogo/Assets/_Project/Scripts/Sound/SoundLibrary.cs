@@ -12,7 +12,8 @@ namespace EnchantedVale.Sound
         HeroHurt, HeroFall, Dodge, Eat, LevelUp, StepGrass, StepStone,
         Mine, RockBreak, Pick, Coins, Door, Click, Page, Bag, Forge, Smelt, Plant, Harvest, Water, Chest,
         Slam, Claw, SlimeVoice, SlimeDeath, FungusVoice, FungusBurst, FungusDeath, TrollVoice, TrollDeath, RootVoice, RootDeath,
-        WolfVoice, WolfHowl, WolfDeath, GhostVoice, GhostDeath
+        WolfVoice, WolfHowl, WolfDeath, GhostVoice, GhostDeath,
+        Whisper, MusicBox, Heartbeat, FarBell, FarCreak, FarCry, Breath, StepsBehind
     }
 
     /// <summary>Os arquivos de cada efeito. Vários para o mesmo som evitam a repetição cansativa.</summary>

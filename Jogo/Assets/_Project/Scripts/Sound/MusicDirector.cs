@@ -19,7 +19,10 @@ namespace EnchantedVale.Sound
     {
         public string name;
         public Rect area;
-        public Track day, night, ambienceByDay, ambienceByNight;
+        public Track day, night;
+        [Tooltip("Noite alta: no lugar da música, só um grave que não assenta.")] public Track lateNight;
+        public Track ambienceByDay, ambienceByNight;
+        [Tooltip("O que pode ser ouvido aqui sem explicação.")] public Sfx[] oddities;
         [Tooltip("Piso duro: os passos soam em pedra.")] public bool hardFloor;
     }
 
@@ -30,6 +33,7 @@ namespace EnchantedVale.Sound
     public sealed class MusicDirector : MonoBehaviour
     {
         const float NightAbove = 0.6f, FadeSeconds = 2.2f, FightFadeSeconds = 0.6f, FightRange = 10f, CalmSeconds = 6f, StepVolume = 1f;
+        const float LateFrom = 22f, LateUntil = 5f;
 
         static MusicDirector current;
 
@@ -47,6 +51,7 @@ namespace EnchantedVale.Sound
         readonly System.Collections.Generic.List<Voice> voices = new();
         AudioClip music, ambience;
         bool fighting;
+        float hushUntil;
 
         /// <summary>O nome da música que deveria estar tocando.</summary>
         public string NowPlaying => music == null ? string.Empty : music.name;
@@ -60,6 +65,16 @@ namespace EnchantedVale.Sound
         {
             if (current == this) current = null;
         }
+
+        /// <summary>Há luta por perto.</summary>
+        public bool IsFightOn => fighting;
+        /// <summary>Os grilos e o resto do ambiente se calam por um tempo.</summary>
+        public void Hush(float seconds) => hushUntil = Time.time + seconds;
+        /// <summary>O que se pode ouvir sem explicação onde o herói está. Fora das grutas, só no escuro.</summary>
+        public Sfx[] OdditiesHere() =>
+            TryFind(hero.transform.position, out var zone) && (zone.night.clip == null || IsLate) ? zone.oddities : Array.Empty<Sfx>();
+
+        bool IsLate => time.Clock.Hour is >= LateFrom or < LateUntil;
 
         /// <summary>Um passo do herói, no som do chão em que ele pisa.</summary>
         public static void Step(Vector2 place, bool running)
@@ -87,12 +102,12 @@ namespace EnchantedVale.Sound
             if (hero != null && TryFind(hero.transform.position, out var zone))
             {
                 bool night = DayLighting.DarknessAt(time.Clock.Hour) > NightAbove;
-                wanted = night && zone.night.clip != null ? zone.night : zone.day;
+                wanted = night && IsLate && zone.lateNight.clip != null ? zone.lateNight : night && zone.night.clip != null ? zone.night : zone.day;
                 around = night && zone.ambienceByNight.clip != null ? zone.ambienceByNight : zone.ambienceByDay;
             }
             if (fighting) wanted = fight;
             music = wanted.clip;
-            ambience = around.clip;
+            ambience = Time.time < hushUntil ? null : around.clip;
             Ensure(wanted);
             Ensure(around);
             foreach (var voice in voices) Fade(voice);
