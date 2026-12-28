@@ -27,6 +27,8 @@ namespace EnchantedVale.Combat
         const float AngrySeconds = 6f, AngryTerritory = 1.7f, HomeDistance = 1f;
         // depois de alguns trancos seguidos, aguenta firme e revida
         const int FlinchesBeforeSteady = 3;
+        // de vez em quando ela se faz ouvir, e quem presta atenção sabe o que há adiante
+        const float ShortestQuiet = 5f, LongestQuiet = 13f, MurmurVolume = 0.8f, StepVolume = 0.9f;
         const float FlinchMemory = 2.2f, SteadySeconds = 1.8f;
 
         static readonly List<Enemy> alive = new();
@@ -65,9 +67,11 @@ namespace EnchantedVale.Combat
         Collider2D solid;
         float health, fullHealth, stunnedUntil, recoilUntil, pushUntil, tintUntil, barUntil, painStart = -9f, nextMark, deathStart = -1f;
         float angryUntil, heldUntil, steadyUntil, lastFlinch = -9f;
-        int flinches;
+        int flinches, steps;
+        float nextMurmur;
         bool present, heroWasHere, isNewDay, goingHome;
 
+        public EnemyData Kind => data;
         public float Radius => data.Radius;
         public float Health => health;
         public bool IsDead => deathStart >= 0f;
@@ -190,6 +194,7 @@ namespace EnchantedVale.Combat
             }
             DecideHunt();
             Think();
+            Murmur();
             if (InPain && ShowsPain) ShowPain();
         }
 
@@ -201,6 +206,9 @@ namespace EnchantedVale.Combat
             else if (fromHome < HomeDistance) goingHome = false;
             Hunts = !goingHome && (angry || ToHero.magnitude < data.Sight);
         }
+
+        /// <summary>Se a presença dela pode ser ouvida agora. Quem se finge de árvore range do mesmo jeito.</summary>
+        protected virtual bool MakesNoise => true;
 
         bool InPain => Now - painStart < PainSeconds;
         void ShowPain() => Act(Motion.Pain, (Now - painStart) / PainSeconds);
@@ -229,6 +237,22 @@ namespace EnchantedVale.Combat
             Face(direction.x);
             Body.linearVelocity = direction.normalized * speed;
             Loop(Motion.Walk, speed * 32f / stride * walk.count);
+            if (data.Step == Sfx.None) return;
+            // dois passos por ciclo, no compasso dos pés
+            int now = (int)(Now * speed * 32f / stride * 2f);
+            if (now != steps) SoundPlayer.PlayAt(data.Step, transform.position, StepVolume);
+            steps = now;
+        }
+
+        /// <summary>O barulho de quem vai atacar: dá tempo de reagir mesmo sem olhar.</summary>
+        protected void Threaten() => SoundPlayer.PlayAt(data.Warn, transform.position);
+
+        void Murmur()
+        {
+            if (Now < nextMurmur) return;
+            bool first = nextMurmur <= 0f;
+            nextMurmur = Now + Random.Range(ShortestQuiet, LongestQuiet);
+            if (!first && MakesNoise && !Hunts) SoundPlayer.PlayAt(data.Murmur, transform.position, MurmurVolume);
         }
 
         protected void Stand() => Body.linearVelocity = Vector2.zero;

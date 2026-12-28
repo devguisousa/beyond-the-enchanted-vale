@@ -31,7 +31,10 @@ namespace EnchantedVale.Combat
         [SerializeField] float radius = 0.35f;
         [Tooltip("Recuo ao apanhar: menor para as criaturas pesadas.")]
         [SerializeField] float recoil = 5f;
-        [SerializeField] Sfx voice, attack, death;
+        [Tooltip("Presença: de vez em quando, sem lutar. Aviso: antes do golpe. Voz: ao apanhar.")]
+        [SerializeField] Sfx murmur, warn, attack, voice, death;
+        [Tooltip("Passo que se ouve de longe. None: anda em silêncio.")]
+        [SerializeField] Sfx step;
         [SerializeField] Affinity[] affinities;
         [SerializeField] Drop[] drops;
 
@@ -46,6 +49,9 @@ namespace EnchantedVale.Combat
         public float Territory => territory;
         public float Radius => radius;
         public float Recoil => recoil;
+        public Sfx Murmur => murmur;
+        public Sfx Warn => warn;
+        public Sfx Step => step;
         public Sfx Voice => voice;
         public Sfx Attack => attack;
         public Sfx Death => death;

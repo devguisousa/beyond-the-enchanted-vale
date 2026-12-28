@@ -68,7 +68,9 @@ namespace EnchantedVale.Combat
                         return;
                     }
                     Walk(Hunts ? ToHero : ToHome, data.Speed);
-                    if (Hunts && distance < SwellDistance) Enter(State.Swell);
+                    if (!Hunts || distance >= SwellDistance) return;
+                    Enter(State.Swell);
+                    Threaten();
                     break;
                 case State.Swell: // aviso: incha antes de soltar os esporos
                     Stand();

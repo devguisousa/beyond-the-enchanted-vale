@@ -3,6 +3,7 @@
 ## 2026-12-27
 - Feitiços redesenhados. Fogo e água agora são simulados, com corrente, peso e calor, e cada elemento tem explosão própria. Eclipse, chuva de meteoros e leviatã refeitos, com um meteoro gigante no fim da chuva.
 - Cada feitiço com o próprio som, em 20 sons novos com variações.
+- Vozes novas para os monstros: presença, aviso antes do golpe, golpe, dor e morte, e passos pesados do troll e do enraizado.
 - Marcas no chão onde feitiços e pancadas acertam: runa partida, queimado, poça e rachadura, que esfriam e somem.
 - Camas redesenhadas, com colcha de retalhos, e fogo animado na lareira de casa e da estalagem.
 - Criaturas mais fortes.

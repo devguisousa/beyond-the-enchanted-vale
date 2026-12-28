@@ -73,7 +73,9 @@ namespace EnchantedVale.Combat
                         return;
                     }
                     Walk(Hunts ? ToHero : ToHome, data.Speed);
-                    if (Hunts && distance < strikeDistance) Enter(State.Windup);
+                    if (!Hunts || distance >= strikeDistance) return;
+                    Enter(State.Windup);
+                    Threaten();
                     break;
                 case State.Windup:
                     Stand();

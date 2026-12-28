@@ -63,7 +63,9 @@ namespace EnchantedVale.Combat
                 case State.Circle: // ronda de lado, sem dar as costas
                     Walk(Vector2.Perpendicular(ToHero.normalized) * side + ToHero.normalized * (distance - CircleDistance) * 0.6f, data.Speed * 0.6f);
                     Face(ToHero.x);
-                    if (Elapsed > circleSeconds) Enter(State.Coil);
+                    if (Elapsed <= circleSeconds) return;
+                    Enter(State.Coil);
+                    Threaten();
                     break;
                 case State.Coil: // aviso: recolhe a garra e abre a boca
                     Stand();

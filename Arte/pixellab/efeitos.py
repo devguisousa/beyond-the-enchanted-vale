@@ -86,6 +86,10 @@ def marcas():
             L = recorte(a, 80, 56, w, h)
             while not L[-1].getbbox():
                 L.pop()
+            if nome == "marca_fogo":                                       # a brasa do chão acompanha o fogo de fluidos.py
+                troca = dict(zip((b.c(k)[:3] for k in BRASA), (b.c(k)[:3] for k in ("#2a0a06", "#5c1408", "#94260a", "#d9500e", "#fd9722", "#ffd060", "#fffdf0"))))
+                for q in L:
+                    q.putdata([troca.get(p[:3], p[:3]) + (p[3],) for p in q.getdata()])
             o[n] = L
     return o
 

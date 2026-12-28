@@ -23,9 +23,12 @@ MonoBehaviour:
   territory: 7
   radius: 0.6
   recoil: 0
+  murmur: 85
+  warn: 86
+  attack: 87
   voice: 49
-  attack: 41
   death: 50
+  step: 84
   affinities:
   - kind: 2
     factor: 2

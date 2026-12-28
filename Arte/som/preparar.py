@@ -31,9 +31,6 @@ EFEITOS = {
     "Coins": ([K + "/handleCoins.ogg", K + "/handleCoins2.ogg"], .6, .9), "Door": ([K + "/doorOpen_1.ogg", K + "/doorOpen_2.ogg"], .6, 1.0), "Click": ([K + "/metalClick.ogg"], .3, .2), "Page": ([K + f"/bookFlip{i}.ogg" for i in (1, 2, 3)], .5, .7), "Bag": ([K + "/handleSmallLeather.ogg", K + "/handleSmallLeather2.ogg"], .7, .6),
     "Forge": ([S8 + "/metal_01.ogg", "swc/sword_clash.5.ogg", S8 + "/metal_02.ogg"], .7, 1.0), "Smelt": ([S8 + "/spell_fire_07.ogg"], .6, 1.8), "Plant": ([S8 + "/item_misc_05.ogg", K + "/cloth4.ogg"], .5, .6), "Harvest": ([K + "/clothBelt.ogg", K + "/clothBelt2.ogg"], .6, .6),
     "Chest": ([K + "/creak2.ogg"], .7, 1.2), "Slam": ([S8 + "/stones_01.ogg", S8 + "/stones_03.ogg"], 1, 1.4), "Claw": ([W % 12, W % 13], .7, .6),
-    "SlimeVoice": ([A + f"/NPC/slime/slime{i}.wav" for i in (1, 2, 3, 4)], .5, .9), "SlimeDeath": ([S8 + "/creature_slime_03.ogg", S8 + "/creature_slime_04.ogg"], .7, 1.2), "FungusVoice": ([C + "/weird_01.ogg", C + "/weird_02.ogg"], .5, .9), "FungusBurst": ([C + "/spit_01.ogg", C + "/spit_02.ogg", C + "/spit_03.ogg"], .75, .9), "FungusDeath": ([S8 + "/creature_die_01.ogg"], .6, 1.2),
-    "TrollVoice": ([C + f"/troll_0{i}.ogg" for i in (1, 2, 3)], .8, 1.6), "TrollDeath": ([S8 + "/creature_roar_01.ogg"], .9, 2.2), "RootVoice": ([K + "/creak1.ogg", K + "/creak3.ogg"], .85, 1.2), "RootDeath": ([A + "/NPC/ogre/ogre3.wav"], .8, 1.8),
-    "WolfVoice": ([S8 + "/creature_monster_01.ogg", S8 + "/creature_monster_02.ogg"], .7, 1.1), "WolfHowl": ([C + "/howl.ogg"], .7, 3), "WolfDeath": ([S8 + "/creature_hurt_01.ogg", S8 + "/creature_hurt_02.ogg"], .8, 1.4), "GhostVoice": ([A + f"/NPC/shade/shade{i}.wav" for i in (1, 2, 3, 4)], .55, 1.8), "GhostDeath": ([C + "/scream_01.ogg"], .5, 2),
 }
 MUSICAS = {
     "tema": ("explo/Exploration Theme/Exploration Theme.ogg", .5), "vale": ("jrpg4/Calm1 - A Place I Call Home.ogg", .42), "vila": ("jrpg2/Town1 - Home Town.ogg", .42), "noite": ("jrpg1/Exploration4 - Prairie Nights.ogg", .4), "interior": ("jrpg4/Calm6 - Innocence.ogg", .4),
@@ -151,7 +148,7 @@ def principal(origem):
     for n, (f, volume) in GERADOS.items():
         gravar(n, f(), volume)
     import sombrio; sombrio.exportar(origem)                           # usa este módulo: importa só na hora
-    import feiticos; feiticos.exportar()
+    import feiticos, monstros; feiticos.exportar(); monstros.exportar()
     volumes = {}
     for n, (a, alvo) in MUSICAS.items():
         shutil.copyfile(f"{origem}/{a}", f"{DESTINO}/Music/{n}.ogg"); s = ler(f"{origem}/{a}"); rms = math.sqrt(sum(v * v for v in s[::7]) / (len(s) / 7)); volumes[n] = round(min(1, alvo * .22 / max(rms, .01)), 3)

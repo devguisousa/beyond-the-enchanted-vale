@@ -14,7 +14,9 @@ namespace EnchantedVale.Sound
         Slam, Claw, SlimeVoice, SlimeDeath, FungusVoice, FungusBurst, FungusDeath, TrollVoice, TrollDeath, RootVoice, RootDeath,
         WolfVoice, WolfHowl, WolfDeath, GhostVoice, GhostDeath,
         Whisper, MusicBox, Heartbeat, FarBell, FarCreak, FarCry, Breath, StepsBehind,
-        CastOrb, CastBird, CastBubble, CastRune, FireWall, Whirlpool, MeteorFall, MeteorHit, BubblePop, LeviathanRoar, ChargeFire, ChargeWater
+        CastOrb, CastBird, CastBubble, CastRune, FireWall, Whirlpool, MeteorFall, MeteorHit, BubblePop, LeviathanRoar, ChargeFire, ChargeWater,
+        SlimeMurmur, SlimeWarn, SlimeLeap, FungusMurmur, FungusWarn, TrollMurmur, TrollWarn, TrollStrike, HeavyStep,
+        RootMurmur, RootWarn, RootStrike, WolfMurmur, WolfWarn, WolfBite, GhostMurmur, GhostWarn, GhostCry
     }
 
     /// <summary>Os arquivos de cada efeito. Vários para o mesmo som evitam a repetição cansativa.</summary>

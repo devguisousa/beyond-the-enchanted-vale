@@ -585,6 +585,22 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(0, GroundScar.Count);
         }
 
+        /// <summary>Toda criatura tem os próprios sons, e o aviso nunca é o mesmo do golpe nem da dor.</summary>
+        [UnityTest]
+        public IEnumerator CadaCriaturaTemVozPropria()
+        {
+            yield return null;
+            var used = new HashSet<EnchantedVale.Sound.Sfx>();
+            var kinds = Enemy.Alive.Select(e => e.Kind).Distinct().ToArray();
+            Assert.GreaterOrEqual(kinds.Length, 6);
+            foreach (var kind in kinds)
+                foreach (var sound in new[] { kind.Murmur, kind.Warn, kind.Attack, kind.Voice, kind.Death })
+                {
+                    Assert.AreNotEqual(EnchantedVale.Sound.Sfx.None, sound, kind.DisplayName);
+                    Assert.IsTrue(used.Add(sound), $"{kind.DisplayName}: {sound} repetido");
+                }
+        }
+
         [UnityTest]
         public IEnumerator FogoDaLareiraSeMexe()
         {

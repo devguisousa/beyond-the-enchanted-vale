@@ -44,6 +44,7 @@ namespace EnchantedVale.Combat
                     if (Hunts && ToHero.magnitude < LeapDistance)
                     {
                         Enter(State.Coil);
+                        Threaten();
                         return;
                     }
                     direction = Hunts ? ToHero.normalized : ToHome.magnitude > 1.5f ? ToHome.normalized : Random.insideUnitCircle.normalized;

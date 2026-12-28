@@ -19,6 +19,7 @@ namespace EnchantedVale.Combat
 
         /// <summary>Enquanto some, nada a acerta.</summary>
         public override bool CanBeHit => base.CanBeHit && state is not (State.Vanish or State.Gone);
+        protected override bool MakesNoise => CanBeHit;
         float Elapsed => Now - since;
 
         protected override void OnRevived()
@@ -55,7 +56,9 @@ namespace EnchantedVale.Combat
                         Face(goal.x);
                         Loop(Motion.Walk, 9f);
                     }
-                    if (Hunts && distance < VanishDistance && Elapsed > patience) Enter(State.Vanish);
+                    if (!Hunts || distance >= VanishDistance || Elapsed <= patience) return;
+                    Enter(State.Vanish);
+                    Threaten();
                     break;
                 case State.Vanish:
                     Stand();
