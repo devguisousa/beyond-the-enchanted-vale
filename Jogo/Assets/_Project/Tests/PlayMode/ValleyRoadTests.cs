@@ -1523,6 +1523,108 @@ namespace EnchantedVale.Tests
             Assert.IsNull(GoalNow("colcha"));
         }
 
+        /// <summary>Joga o capítulo 1 em sequência, sem pôr marca nenhuma: prova que uma missão leva à outra.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator CapituloUmInteiroSemAtalhos()
+        {
+            yield return BeginStory();
+            player.GetComponent<HeroCombat>().Shelter(99999f);
+            var bag = UnityEngine.Object.FindFirstObjectByType<SaveManager>();
+
+            Vector2 At(string place) => stageDirector.TryPoint(place, out var point) ? point : throw new ArgumentException(place);
+            IEnumerator Go(string place, string scene)
+            {
+                player.Teleport(At(place), Vector2.up);
+                for (float limit = Time.time + 8f; !player.Story.Has("Cena:" + scene) && Time.time < limit;) yield return null;
+                Assert.IsTrue(player.Story.Has("Cena:" + scene), "não começou: " + scene);
+                yield return Finish();
+            }
+            IEnumerator Talk(string who, string scene)
+            {
+                // outra cena pode estar esperando por ali: passa por ela antes
+                for (int i = 0; i < 4 && !player.Story.Has("Cena:" + scene); i++) yield return Use(who);
+                Assert.IsTrue(player.Story.Has("Cena:" + scene), who + " não levou a " + scene);
+                while (stageDirector.IsPlaying) yield return Finish();
+            }
+            IEnumerator NextMorning(string scene)
+            {
+                player.Teleport(GameObject.Find("House Inside Arrival").transform.position, Vector2.up);
+                yield return null;
+                yield return SleepAtHome();
+                yield return SetHour(9f);
+                if (scene == null) yield break;
+                player.Teleport(GameObject.Find("House Outside Arrival").transform.position, Vector2.down);
+                for (float limit = Time.time + 8f; !player.Story.Has("Cena:" + scene) && Time.time < limit;) yield return null;
+                Assert.IsTrue(player.Story.Has("Cena:" + scene), "a manhã não trouxe " + scene);
+                while (stageDirector.IsPlaying) yield return Finish();
+            }
+
+            yield return Use("foto");
+            yield return NextMorning("manha");
+            yield return Use("barril_pai");
+            player.Teleport(GameObject.Find("Village Arrival").transform.position, Vector2.up);
+            yield return new WaitForSeconds(0.6f);
+            yield return Talk("Cecilia", "pao_pedido");
+            yield return Talk("porta_clinica", "pao_marina");
+            yield return Talk("porta_chale", "pao_bento");
+            yield return Talk("porta_chale2", "pao_maelis");
+            yield return Talk("Cecilia", "pao_fim");
+            yield return NextMorning("goteira");
+            foreach (var piece in ResourceNode.All.Where(n => n.HintFor(player) == "Pegar").ToArray()) piece.Interact(player);
+            yield return Talk("Thorne", "telhado_pago");
+            yield return NextMorning("chave");
+            yield return Talk("bau_pai", "bau");
+            yield return NextMorning("roda");
+            yield return Talk("Garrick", "roda_garrick");
+            yield return Go("a:36,15.5", "ponte");
+            yield return Go("g:544,690", "gruta_dentro");
+            yield return Go("g:540,470", "cantiga");
+            yield return Talk("cavalinho", "brinquedo");
+            bag.Deliver("copper_ore", 4);
+            yield return SetHour(10f);
+            yield return Talk("Garrick", "roda_pronta");
+            yield return NextMorning(null);
+            yield return Go("c:80,180", "nome_comeco");
+            yield return Talk("Ambrose", "nome_ambrose");
+            yield return Talk("Sebastiao", "nome_sebastiao");
+            yield return Talk("Dalva", "nome_dalva");
+            quests.Answer(quests.Book.Quests.First(q => q.Id == "nome").Steps[1], "dalva");
+            yield return Talk("Lina", "nome_fim");
+            yield return NextMorning("febre");
+            yield return Talk("porta_clinica", "clinica");
+            yield return SetHour(10f);
+            yield return Talk("Edith", "dizem_edith");
+            yield return Talk("Thorne", "dizem_thorne");
+            yield return Talk("Cecilia", "dizem_cecilia");
+            yield return Go("a:5,35.4", "trilha");
+            player.Teleport(RegionGate.Between("vila", "mata").transform.position);
+            for (float limit = Time.time + 20f; !player.Story.Has("Cena:mata_entrada") && Time.time < limit;) yield return null;
+            yield return Finish();
+            yield return SetHour(10f);
+            yield return Go("m:1760,1000", "encontro");
+            bag.Deliver("wood", 4);
+            yield return Talk("Morgana", "preco_cerca");
+            player.Teleport(RegionGate.Between("mata", "vila").transform.position);
+            for (float limit = Time.time + 20f; (!player.CanAct || player.transform.position.x > 500f) && Time.time < limit;) yield return null;
+            yield return Talk("porta_clinica", "cura");
+            yield return NextMorning("festa_convite");
+            yield return SetHour(16.5f);
+            yield return Go("a:42,46", "festa");
+            yield return Talk("Miguel", "festa_corda");
+            yield return Talk("Maelis", "festa_torta");
+            yield return Use("Sebastiao");
+            for (float limit = Time.time + 60f; !player.Story.Has("Cena:oito_horas") && Time.time < limit;) yield return stageDirector.IsPlaying ? Finish() : null;
+            while (stageDirector.IsPlaying) yield return Finish();
+            GameObject.Find("Hero Bed").GetComponent<Bed>().Interact(player);
+            yield return null;
+            Assert.IsTrue(player.Story.Has("Cena:cama_vazia"));
+            yield return Finish();
+            yield return Go("a:42,46", "praca_noite");
+            yield return Go("a:36,43.6", "balanco_lina");
+            Assert.IsTrue(player.Story.Has("Capitulo:2"));
+            foreach (var quest in quests.Book.Quests.Where(q => q.Id is not ("terra" or "colcha"))) Assert.IsNull(quests.GoalOf(quest), "ficou aberta: " + quest.Title);
+        }
+
         [UnityTest, Timeout(200000)]
         public IEnumerator MissaoContinuaDepoisDeCarregar()
         {

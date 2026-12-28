@@ -96,6 +96,7 @@ namespace EnchantedVale.Story
 
         void Play(Meeting meeting)
         {
+            if (director.IsPlaying) return; // sem isso, a marca ficaria guardada sem a cena ter acontecido
             if (meeting.Kind != MeetingKind.Always) player.Story.Add(QuestBook.ScenePrefix + meeting.Scene);
             director.Play(meeting.Scene);
         }
