@@ -328,3 +328,19 @@ Label { margin: 0; padding: 0; }
 #speech-arrow { position: absolute; right: 5px; bottom: 4px; width: 7px; height: 5px; background-image: url("../../Art/UI/Frames/balao_seta.png"); }
 #choices { position: absolute; left: 120px; right: 120px; bottom: 46px; align-items: stretch; }
 .choice { height: 26px; margin-bottom: 4px; font-size: 16px; -unity-text-align: middle-left; }
+
+/* conversas importantes e lembranças: retrato grande, quadro ilustrado e caixa escura */
+#stage { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(10, 7, 18, 0.62); }
+#stage.memory { background-color: rgb(12, 9, 20); }
+#stage-picture { position: absolute; left: 24px; top: 40px; width: 330px; height: 190px; }
+#stage-portrait { position: absolute; left: 388px; top: 30px; width: 240px; height: 240px; opacity: 0; translate: 26px 0; transition-property: opacity, translate, -unity-background-image-tint-color; transition-duration: 0.35s; }
+#stage-portrait.here { opacity: 1; translate: 0 0; }
+#stage-portrait.listening { -unity-background-image-tint-color: rgb(112, 104, 128); }
+#stage-lines { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-image: url("../../Art/UI/Frames/cena_linhas.png"); background-repeat: repeat repeat; background-size: 4px 3px; }
+#stage-box { position: absolute; left: 20px; right: 20px; bottom: 12px; height: 92px; padding: 9px 22px 8px 18px; background-image: url("../../Art/UI/Frames/cena_caixa.png"); -unity-slice-left: 8; -unity-slice-right: 8; -unity-slice-top: 8; -unity-slice-bottom: 8; }
+#stage-name { font-size: 18px; margin-bottom: 1px; }
+#stage-text { font-size: 18px; color: rgb(238, 226, 198); white-space: normal; }
+#stage-arrow { position: absolute; right: 14px; bottom: 11px; width: 7px; height: 5px; background-image: url("../../Art/UI/Frames/cena_seta.png"); }
+#stage-picture { transition-property: left; transition-duration: 0.35s; }
+#stage.alone #stage-picture { left: 155px; }
+#choices.above-stage { left: 24px; right: 262px; bottom: 112px; }

@@ -10,12 +10,12 @@
 # Não mude NomeDoArquivo: é ele que o jogo salvo usa para lembrar quem você já conheceu.
 
 [morgana] MorganaFirstMeeting | Morgana
-- ...Você tá parad{o|a} bem no meio do caminho.
-- Ah. É você que ficou com a casa velha. Achei que iam deixar cair.
-- Morgana. Moro pra lá. E não, não precisa ir visitar.
-- Olha o telhado antes de chover, sério. Da última vez entrou água até na chaminé.
-~ O telhado. Você olhou o telhado?
-* Tá tarde pra ficar andando por aqui. ...Não que eu me importe.
+- ...Você pisou na sálvia.
+- Não, no outro pé. Isso. Agora não se mexe.
+- Morgana. A casa é minha, a horta é minha, e eu não tava esperando ninguém.
+- Remédio é com o Orvell, lá no vilarejo. Se era curiosidade, pronto. Já viu.
+~ Você de novo. ...Cuidado com a sálvia.
+* De noite essa mata não é lugar de passeio. Volta pela trilha dos marcos, e não corre.
 >> ...Abóbora. Como você sabia? Esquece. Obrigada.
 > Hum. Pode deixar aí.
 < Tomate. Que... vermelho.
@@ -433,6 +433,7 @@
 [foto] FatherPhoto | Foto
 - É o seu pai, bem novo, na frente desta casa.
 - Ele quase não falava daqui.
+- Tem outra foto, menor, presa atrás da moldura.
 ~ É o seu pai, bem novo, na frente desta casa.
 
 [desenhos] LinaDrawings | Desenhos da Lina

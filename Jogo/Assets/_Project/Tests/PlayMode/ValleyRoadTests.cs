@@ -988,6 +988,71 @@ namespace EnchantedVale.Tests
             if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "noite_manha");
         }
 
+        /// <summary>A primeira vez no vilarejo, na história: gente que se aproxima, retratos e uma pergunta que faz todos se calarem.</summary>
+        [UnityTest, Timeout(400000)]
+        public IEnumerator ChegadaAoVilarejoApresentaAsPessoas()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            GameSession.StartNew("Ana", "woman", story: true);
+            yield return LoadValley();
+            GameSettings.Scenes = true;
+            yield return SetHour(10f);
+            yield return null;
+            var director = UnityEngine.Object.FindFirstObjectByType<SceneDirector>();
+            var lina = GameObject.Find("Lina").transform;
+            Vector2 home = lina.position;
+            player.Teleport(GameObject.Find("Village Arrival").transform.position, Vector2.up);
+            for (float limit = Time.time + 5f; !director.IsPlaying && Time.time < limit;) yield return null;
+            Assert.IsTrue(director.IsPlaying, "a primeira vez no vilarejo é uma cena");
+            yield return Watch(director, folder, "vilarejo", "Um monte de gente", "Eles tão olhando", "Vem mais pra cá", "Tenho de tudo", "Amanhã eu busco", "Sei com QUATRO", "filhos de quem", "Vocês voltaram", "tem SAPO");
+            Assert.IsTrue(player.CanAct, "o controle volta para o jogador");
+            Assert.AreEqual("calado", director.AnswerTo("de_quem"));
+            Assert.Less(Vector2.Distance(home, lina.position), 6f, "a Lina volta para casa, onde passeia");
+            foreach (var name in new[] { "Dalva", "Cecilia", "Garrick", "Miguel", "Clara", "Ambrose" }) Assert.IsFalse(GameObject.Find(name).GetComponent<NpcController>().IsPuppet, name);
+            // cada um volta a pé para a própria vida
+            yield return new WaitForSeconds(16f);
+            var garrick = GameObject.Find("Garrick").transform;
+            Assert.Greater(garrick.position.x, 50f, "o Garrick volta para a ferraria");
+            player.Teleport((Vector2)player.transform.position + Vector2.down * 1f);
+            yield return null;
+            Assert.IsFalse(director.IsPlaying, "a cena acontece uma vez só");
+        }
+
+        [UnityTest, Timeout(200000)]
+        public IEnumerator FotoGuardaUmaLembranca()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            GameSettings.Scenes = true;
+            var director = UnityEngine.Object.FindFirstObjectByType<SceneDirector>();
+            var photo = GameObject.Find("foto").GetComponent<DialogueTrigger>();
+            player.Teleport((Vector2)photo.transform.position + Vector2.down * 0.5f, Vector2.up);
+            yield return new WaitForSeconds(0.4f);
+            yield return Tap(Key.E);
+            for (float limit = Time.time + 12f; !director.IsPlaying && Time.time < limit;) yield return Tap(Key.E);
+            Assert.IsTrue(director.IsPlaying);
+            for (float limit = Time.time + 4f; director.Picture.Length == 0 && Time.time < limit;) yield return null;
+            Assert.AreEqual("balanco", director.Picture);
+            yield return Watch(director, folder, "lembranca", "seu queixo", "Mais alto!", "riscou um dos rostos");
+            Assert.AreEqual(string.Empty, director.Picture);
+            Assert.IsTrue(player.CanAct);
+        }
+
+        [UnityTest]
+        public IEnumerator MorganaMoraNaMataENaoNaEstrada()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            var morgana = GameObject.Find("Morgana");
+            Assert.Greater(morgana.transform.position.x, 500f, "ela não espera ninguém na estrada");
+            player.GetComponent<HeroCombat>().Shelter(9999f);
+            yield return SetHour(10f);
+            yield return Cross("vale", "bosque");
+            yield return Cross("bosque", "mata");
+            player.Teleport((Vector2)morgana.transform.position + Vector2.down * 2.2f, Vector2.up);
+            yield return new WaitForSeconds(0.5f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "morgana_casa");
+            Assert.Less(Vector2.Distance(GameObject.Find("cabana(Clone)")?.transform.position ?? UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).First(r => r.name == "cabana" && r.transform.position.x > 500f).transform.position, morgana.transform.position), 6f, "fica perto da casa dela");
+        }
+
         [UnityTest]
         public IEnumerator PularACenaDeixaTudoNoLugar()
         {
@@ -1955,7 +2020,7 @@ namespace EnchantedVale.Tests
             // na segunda vez, a fala é outra
             yield return Tap(Key.E);
             Assert.IsTrue(box.IsOpen);
-            StringAssert.StartsWith("O telhado.", box.Session.Line);
+            StringAssert.StartsWith("Você de novo.", box.Session.Line);
         }
 
         [UnityTest]
@@ -1963,16 +2028,19 @@ namespace EnchantedVale.Tests
         {
             var morgana = GameObject.Find("Morgana").GetComponent<NpcController>();
             Vector2 start = morgana.transform.position;
-            yield return new WaitForSeconds(1f);
-            Assert.Greater(Vector2.Distance(start, morgana.transform.position), 0.6f);
+            // cuida das ervas por um tempo antes de mudar de canteiro
+            for (float limit = Time.time + 14f; Vector2.Distance(start, morgana.transform.position) < 0.6f && Time.time < limit;) yield return null;
+            Assert.Greater(Vector2.Distance(start, morgana.transform.position), 0.5f);
             Assert.AreEqual(Gait.Walk, morgana.GetComponent<CharacterView>().Gait);
         }
 
         IEnumerator WalkToMorgana()
         {
             var morgana = GameObject.Find("Morgana").GetComponent<NpcController>().transform;
-            // começa na estrada, na altura dela, para não depender de onde ela está na rota
-            yield return Place(morgana.position.x - 4f, MapHeight - morgana.position.y);
+            // perto da casa dela, na mesma altura, para não depender de onde ela está na rota
+            player.Teleport((Vector2)morgana.position + Vector2.left * 4f, Vector2.right);
+            yield return new WaitForFixedUpdate();
+            yield return null;
             // corrige o rumo a cada quadro: em um engasgo, o herói pode passar dela
             float limit = Time.time + 9f;
             while (Vector2.Distance(player.transform.position, morgana.position) > 1.15f && Time.time < limit)

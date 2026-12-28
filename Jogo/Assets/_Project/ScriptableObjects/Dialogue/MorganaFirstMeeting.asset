@@ -16,13 +16,13 @@ MonoBehaviour:
   speakerName: Morgana
   portrait: {fileID: 21300000, guid: 13a37299b76b110f384531fa3de015ad, type: 3}
   firstMeeting:
-  - "...Voc\xEA t\xE1 parad{o|a} bem no meio do caminho."
-  - "Ah. \xC9 voc\xEA que ficou com a casa velha. Achei que iam deixar cair."
-  - "Morgana. Moro pra l\xE1. E n\xE3o, n\xE3o precisa ir visitar."
-  - "Olha o telhado antes de chover, s\xE9rio. Da \xFAltima vez entrou \xE1gua at\xE9
-    na chamin\xE9."
+  - "...Voc\xEA pisou na s\xE1lvia."
+  - "N\xE3o, no outro p\xE9. Isso. Agora n\xE3o se mexe."
+  - "Morgana. A casa \xE9 minha, a horta \xE9 minha, e eu n\xE3o tava esperando ningu\xE9m."
+  - "Rem\xE9dio \xE9 com o Orvell, l\xE1 no vilarejo. Se era curiosidade, pronto.
+    J\xE1 viu."
   nextMeetings:
-  - "O telhado. Voc\xEA olhou o telhado?"
+  - "Voc\xEA de novo. ...Cuidado com a s\xE1lvia."
   friendLines: []
   closeLines: []
   isPerson: 1
@@ -34,4 +34,5 @@ MonoBehaviour:
     toHour: 6
     beforeMeeting: 0
     lines:
-    - "T\xE1 tarde pra ficar andando por aqui. ...N\xE3o que eu me importe."
+    - "De noite essa mata n\xE3o \xE9 lugar de passeio. Volta pela trilha dos marcos,
+      e n\xE3o corre."

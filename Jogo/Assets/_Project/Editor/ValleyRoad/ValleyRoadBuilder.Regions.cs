@@ -48,7 +48,7 @@ namespace EnchantedVale.EditorTools
         static Rect[] RegionAreas() => Regions.Select((r, i) => new Rect(CornerOf(i), new Vector2(r.width, r.height) / Ppu)).ToArray();
 
         // casas abandonadas: sem luz na janela
-        static readonly HashSet<string> Abandoned = new() { "casa_pedra", "carpintaria", "cabana" };
+        static readonly HashSet<string> Abandoned = new() { "casa_pedra", "carpintaria" };
 
         // ---------------------------------------------------------------- na cena principal
         /// <summary>Os portões do vale e do vilarejo, e quem carrega as regiões.</summary>

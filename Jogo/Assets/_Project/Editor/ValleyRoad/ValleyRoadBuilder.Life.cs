@@ -269,6 +269,13 @@ namespace EnchantedVale.EditorTools
         }
 
         // ---------------------------------------------------------------- cenas de chegada
+        // quem aparece com retrato, ou só com voz, nas cenas. Os retratos estão em Arte/pixellab/retratos.py
+        static readonly (string key, string shown, Color color, float voice)[] SceneFaces =
+        {
+            ("lina", "", new(0.98f, 0.62f, 0.36f), 0f), ("dalva", "", new(0.62f, 0.84f, 0.80f), 0f), ("cecilia", "", new(0.62f, 0.86f, 0.52f), 0f), ("garrick", "", new(0.90f, 0.52f, 0.44f), 0f), ("morgana", "", new(0.78f, 0.58f, 0.96f), 0f),
+            ("menino", "Um menino", new(0.93f, 0.82f, 0.60f), 1.5f), ("riscada", "...", new(0.70f, 0.66f, 0.62f), 1.62f), ("ninguem", " ", new(0.7f, 0.66f, 0.62f), 0.9f),
+        };
+
         static SceneDirector BuildDirector(PlayerController hero, GameObject hud)
         {
             var script = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/UI/Hud/Cenas.txt");
@@ -277,7 +284,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
             var data = new SerializedObject(director);
             var spaces = data.FindProperty("spaces");
-            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu) };
+            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f) };
             spaces.arraySize = known.Length;
             for (int i = 0; i < known.Length; i++)
             {
@@ -286,9 +293,36 @@ namespace EnchantedVale.EditorTools
                 item.FindPropertyRelative("corner").vector2Value = known[i].corner;
                 item.FindPropertyRelative("unit").floatValue = known[i].unit;
             }
+            var faces = data.FindProperty("faces");
+            faces.arraySize = SceneFaces.Length;
+            for (int i = 0; i < SceneFaces.Length; i++)
+            {
+                var (key, shown, color, voice) = SceneFaces[i];
+                var face = faces.GetArrayElementAtIndex(i);
+                face.FindPropertyRelative("key").stringValue = key;
+                face.FindPropertyRelative("shownName").stringValue = shown;
+                face.FindPropertyRelative("color").colorValue = color;
+                face.FindPropertyRelative("voice").floatValue = voice;
+                var art = $"{Root}/Art/UI/Portraits/{key}.png";
+                face.FindPropertyRelative("portrait").objectReferenceValue = File.Exists(art) ? ArtImporter.ImportSingle(art) : null;
+            }
+            var pictures = data.FindProperty("pictures");
+            var shots = Directory.GetFiles(Root + "/Art/UI/Portraits", "quadro_*_0.png").Select(f => Path.GetFileNameWithoutExtension(f)[7..^2]).ToArray();
+            pictures.arraySize = shots.Length;
+            for (int i = 0; i < shots.Length; i++)
+            {
+                pictures.GetArrayElementAtIndex(i).FindPropertyRelative("key").stringValue = shots[i];
+                var frames = Directory.GetFiles(Root + "/Art/UI/Portraits", $"quadro_{shots[i]}_*.png").OrderBy(f => f, StringComparer.Ordinal).Select(f => (UnityEngine.Object)ArtImporter.ImportSingle(f.Replace('\\', '/'))).ToArray();
+                SetArray(pictures.GetArrayElementAtIndex(i).FindPropertyRelative("frames"), frames);
+            }
             SetArray(data.FindProperty("emotes"), Directory.GetFiles(Root + "/Art/UI/Emotes", "*.png").Select(f => (UnityEngine.Object)Emote(Path.GetFileNameWithoutExtension(f))).ToArray());
             data.ApplyModifiedPropertiesWithoutUndo();
             SetReferences(UnityEngine.Object.FindFirstObjectByType<Bed>(), ("director", director));
+            var memory = GameObject.Find("foto").AddComponent<MemoryTrigger>();
+            SetReferences(memory, ("director", director));
+            var photo = new SerializedObject(memory);
+            photo.FindProperty("scene").stringValue = "foto_balanco";
+            photo.ApplyModifiedPropertiesWithoutUndo();
             return director;
         }
 
@@ -297,7 +331,7 @@ namespace EnchantedVale.EditorTools
             var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
             var cinema = hud.gameObject.AddComponent<Cinema>();
             SetReferences(cinema, ("player", hero), ("places", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()));
-            SetReferences(cinema, ("director", BuildDirector(hero, hud.gameObject)));
+            SetReferences(cinema, ("director", BuildDirector(hero, hud.gameObject)), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
             var caves = LoadCaves();
             var village = LoadLayout(VillageLayoutPath);
             Vector2 InVillage(float column, float row) => VillageOrigin + new Vector2(column * village.tile, village.height - row * village.tile) / Ppu;

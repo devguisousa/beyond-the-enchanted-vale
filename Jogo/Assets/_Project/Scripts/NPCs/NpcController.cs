@@ -147,6 +147,26 @@ namespace EnchantedVale.NPCs
             foreach (var point in roads.Graph.FindPath(body.position, current.StreetEnd)) path.Enqueue(point);
         }
 
+        /// <summary>Entrou em uma cena: se estava dentro de casa, aparece.</summary>
+        public void StepOut()
+        {
+            if (IsInside) SetInside(false);
+            path.Clear();
+            approaching = returning = false;
+        }
+
+        /// <summary>A cena acabou: volta a pé para onde a rotina manda. Falso para quem não tem rotina.</summary>
+        public bool Resume()
+        {
+            if (day == null) return false;
+            block = day.IndexAt(time.Clock.Hour);
+            lastMinutes = time.Clock.ElapsedMinutes;
+            route = new PatrolRoute(routine[block].stops, speed);
+            path.Clear();
+            foreach (var point in roads.Graph.FindPath(body.position, routine[block].StreetEnd)) path.Enqueue(point);
+            return true;
+        }
+
         Vector2 Travel()
         {
             var offset = path.Peek() - body.position;
