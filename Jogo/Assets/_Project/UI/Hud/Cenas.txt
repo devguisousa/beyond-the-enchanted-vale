@@ -19,6 +19,8 @@
 # @passa 0.8                        adianta o relógio, em horas
 # @silencio 60                      a música para, e só volta depois desses segundos
 # @apaga 15 0.4                     apaga os lampiões até essa distância, um a cada tantos segundos. @acende devolve
+# @amanhece                         começa o dia seguinte
+# @titulo Palavras                  letreiro no meio da tela, por alguns segundos
 # @jogo corda Marca                 pular corda. A marca fica guardada para quem pula bem
 # :destino                          para onde uma opção leva. @vai destino pula direto
 # @& antes de uma ação              começa e já passa para a linha seguinte
@@ -1488,3 +1490,143 @@ lina: Foi a melhor festa do mundo.
 lina: Até a parte que acabou.
 @espera 0.8
 heroi: Dorme, Lina.
+
+[cama_vazia]
+@escuro
+@hora 3
+@poe lina a:33.15,42.5 sul
+@poe heroi c:80,206 leste
+@segue heroi
+@espera 1.2
+@claro
+@espera 1
+@som FarCreak
+@espera 1.6
+heroi: Lina?
+@camera c:112,150 2.2
+@espera 1.8
+@segue heroi
+@anda heroi c:120,176 1.6
+@vira heroi norte
+@espera 0.8
+heroi: ...Lina.
+@espera 1
+@vira heroi sul
+@camera c:208,240 1.8
+@som Door
+@espera 1.6
+@segue heroi
+heroi: A porta tá aberta.
+@espera 0.8
+
+[estrada_noite]
+@segue heroi
+@som MusicBox
+@espera 2
+heroi: Ela dorme de luz acesa.
+@espera 1.2
+heroi: Ela não vem aqui no escuro. Ela não vem.
+@espera 0.8
+
+[praca_noite]
+@segue heroi
+@espera 0.8
+@som FarCreak
+@camera a:36,43 3.4
+@espera 1.6
+lina: Não, agora é a sua vez.
+@espera 2.2
+lina: Tá bom. Só mais uma.
+@som FarCreak
+@espera 1.8
+@segue heroi
+@espera 0.6
+
+[balanco_lina]
+@segue heroi
+@anda heroi a:35.6,43.4 1.8
+@vira heroi lina
+heroi: Lina.
+@espera 1.2
+@vira lina heroi
+lina: Oi. Você acordou.
+heroi: O que você tá fazendo aqui?
+lina: Brincando. Ela me chamou.
+@espera 1.4
+heroi: Quem?
+@vira lina oeste
+@espera 1.8
+lina: Ela foi embora. Ela não gosta de gente grande.
+heroi: Que menina, Lina? Como ela chama?
+@espera 1.8
+@vira lina heroi
+lina: Eu perguntei.
+@espera 1.2
+lina: Ela falou que tiraram.
+@espera 1.4
+@som MusicBox
+@quadro balanco_noite
+@espera 4.4
+@baloes
+@espera 0.8
+heroi: Vem pra casa.
+@anda lina a:34.8,43.5 1.2
+@vira lina heroi
+lina: Ela pode vir também?
+@espera 2
+heroi: ...Hoje não.
+lina: Eu falei pra ela que você ia dizer isso.
+@espera 1
+@escuro
+@espera 1.4
+@amanhece
+@poe lina c:120,170 leste
+@poe heroi c:168,188 oeste
+@claro
+@espera 1
+lina: Você não dormiu.
+heroi: Nem um pouco.
+@espera 0.8
+@pergunta segredo
+> Vou contar pra Dalva. Alguém precisa saber. | contar
+> Não vou contar pra ninguém. Ainda não. | guardar
+:contar
+lina: Ela já sabe.
+heroi: Como assim?
+@espera 1.2
+lina: Não sei. Ela tem cara de quem já sabe.
+@escuro
+@poe dalva a:39.4,40.2 sul
+@poe heroi a:39.4,41.8 norte
+@claro
+heroi: Ela tava no balanço. De madrugada, sozinha. Disse que uma menina chamou.
+@espera 1.6
+@conversa
+dalva: Criança sonha, meu bem.
+heroi: O balanço tava mexendo.
+@baloes
+@espera 2
+@vira dalva oeste
+@espera 1.4
+@vira dalva heroi
+@conversa
+dalva: Tranca a porta de noite. Dá as duas voltas.
+@baloes
+@espera 1
+@vai fim
+:guardar
+heroi: Isso fica entre a gente. Tá?
+@espera 1
+lina: Tá.
+@espera 1.4
+lina: Ela pediu a mesma coisa.
+@espera 1.6
+@vai fim
+:fim
+@escuro
+@espera 0.8
+@titulo Fim do capítulo 1
+@espera 1
+@poe heroi c:168,188 sul
+@lembra Capitulo:2
+@claro

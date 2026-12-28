@@ -31,7 +31,7 @@ namespace EnchantedVale.World
         {
             if (time.IsHeld)
             {
-                player.Inventory.Warn("A festa ainda não acabou.");
+                player.Inventory.Warn(time.Excuse);
                 return;
             }
             // na história, a primeira noite na casa não passa em branco
@@ -41,6 +41,8 @@ namespace EnchantedVale.World
                 director.Play(FirstNight, () => Sleep(player));
                 return;
             }
+            var quests = FindFirstObjectByType<QuestLog>();
+            if (quests != null && quests.TrySleep()) return;
             Sleep(player);
         }
 

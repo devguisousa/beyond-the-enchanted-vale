@@ -22,6 +22,8 @@ namespace EnchantedVale.Story
         }
 
         [SerializeField] string from, until;
+        [Tooltip("O que se ouve ao tentar dormir no meio disso.")]
+        [SerializeField] string excuse;
         [SerializeField] Spot[] spots;
         [SerializeField] PlayerController player;
         [SerializeField] SceneDirector director;
@@ -45,6 +47,7 @@ namespace EnchantedVale.Story
             {
                 isOn = now;
                 time.IsHeld = now;
+                time.Excuse = excuse;
                 if (!now) Release();
             }
             if (!isOn || director.IsPlaying) return;

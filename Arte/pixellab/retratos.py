@@ -91,7 +91,28 @@ def riscar(im, x, y, sem=2):
     return im
 
 
-def balanco(w=330, h=190, quadros=8):
+NOITE = [m.base.c(x) for x in ("#07080f", "#0e1220", "#161d33", "#202c48", "#2f4160", "#4a6280", "#7f9cae", "#cfe0de")]
+
+
+def noturno(im, lua=(172, 30)):
+    """A mesma tarde, às três da manhã: poucos tons de azul, e a luz de uma lua baixa."""
+    im = im.convert("RGBA"); px = im.load(); r = m.base.ruido(4, 3)
+    for y in range(im.height):
+        for x in range(im.width):
+            p = px[x, y]; v = (p[0] * 3 + p[1] * 5 + p[2] * 2) / 10 / 255; ceu = p[0] > 225 and p[2] > 160 and y < 100
+            if ceu:
+                d = math.hypot(x - lua[0], y - lua[1]); px[x, y] = NOITE[7] if d < 11 else NOITE[6] if d < 12.5 else NOITE[3] if d < 30 + 4 * r(x, y) else NOITE[2] if d < 62 + 8 * r(x, y) else NOITE[1]
+            else:
+                luz = max(0, 1 - math.hypot(x - 120, (y - 150) * 1.6) / 190); px[x, y] = NOITE[max(0, min(6, int(v * 4.4 + luz * 1.5 - .4 + (r(x, y) - .5) * .6)))]
+    g = random.Random(8)
+    for _ in range(26):
+        x, y = g.randrange(8, im.width - 8), g.randrange(8, 60)
+        if px[x, y] == NOITE[1]:
+            px[x, y] = NOITE[6] if g.random() < .4 else NOITE[4]
+    return im
+
+
+def balanco(w=330, h=190, quadros=8, noite=False):
     """Duas crianças e um balanço, em uma tarde que alguém fotografou. Oito quadros de um vaivém lento."""
     import objetos_vila as ov
     V = f"{PROJ}/Art/Environments/Valley"; abre = lambda n: Image.open(f"{V}/{n}.png").convert("RGBA"); C = lambda n: Image.open(f"{PROJ}/Art/Characters/{n}/{n.lower()}.png").convert("RGBA"); L = []
@@ -107,6 +128,14 @@ def balanco(w=330, h=190, quadros=8):
     for q in range(quadros):
         im = fundo.copy(); k = q * 16 // quadros; arv = ov.balanco(k); vai = 3.2 * math.sin(k / 16 * 2 * math.pi); ax, ay = 150, h - 6 - arv.height
         im.alpha_composite(arv, (ax, max(0, ay))) if ay >= 0 else im.alpha_composite(arv.crop((0, -ay, arv.width, arv.height)), (ax, 0))
+        if noite:                                                       # ninguém no balanço, e ele não para
+            im = noturno(im); o = im.load()
+            for x in range(w):
+                for y in range(h):
+                    e = min(x, y, w - 1 - x, h - 1 - y)
+                    if e < 4:
+                        o[x, y] = LINHA if e in (0, 3) else m.base.c("#6d5a72")
+            L.append(im); continue
         senta = C("Clara").crop((0, 0, 80, 80)); im.alpha_composite(senta, (int(ax + 25 + vai - 40), int(ay + 139 - 60))); empurra = C("Miguel").crop((0, 2 * 80, 80, 3 * 80)); im.alpha_composite(empurra, (ax - 60 + (1 if vai > 0 else 0), ay + 139 - 50))
         im = sepia(im); im = riscar(im, int(ax + 25 + vai), int(ay + 139 - 60 + 33)); L.append(moldura(im))
     return L
@@ -156,6 +185,8 @@ def exportar():
         retrato(n).save(f"{P}/{n}.png")
     for i, q in enumerate(balanco()):
         q.save(f"{P}/quadro_balanco_{i}.png")
+    for i, q in enumerate(balanco(noite=True)):
+        q.save(f"{P}/quadro_balanco_noite_{i}.png")
     linhas().save(f"{PROJ}/Art/UI/Frames/cena_linhas.png"); caixa().save(f"{PROJ}/Art/UI/Frames/cena_caixa.png")
     s = Image.new("RGBA", (7, 5), (0, 0, 0, 0)); [s.putpixel((x, y), (214, 190, 132, 255)) for y in range(4) for x in range(y, 7 - y)]; s.save(f"{PROJ}/Art/UI/Frames/cena_seta.png")
 

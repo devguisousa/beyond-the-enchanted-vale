@@ -1064,8 +1064,16 @@ namespace EnchantedVale.Tests
             // cena: só espera. Apertar E no fim dela puxaria conversa de novo, e a da Cecília abre a loja
             if (stageDirector.IsPlaying) yield return Tap(Key.Escape);
             var choices = stageDirector.GetComponent<UIDocument>().rootVisualElement.Q("choices");
+            var title = stageDirector.GetComponent<UIDocument>().rootVisualElement.Q("scene-title");
+            bool sawTitle = false;
             for (float limit = Time.time + 20f; stageDirector.IsPlaying && Time.time < limit;)
             {
+                if (!sawTitle && title.ClassListContains("showing") && !string.IsNullOrEmpty(folder))
+                {
+                    sawTitle = true;
+                    yield return new WaitForSeconds(1.2f);
+                    yield return Shot(folder, "titulo");
+                }
                 // pular a cena não pula a decisão: responde a primeira e segue pulando
                 if (choices.resolvedStyle.display == DisplayStyle.Flex)
                 {
@@ -1427,6 +1435,41 @@ namespace EnchantedVale.Tests
             Assert.IsNull(GoalNow("festa"));
             Assert.IsFalse(time.IsHeld, "o relógio volta a andar");
             Assert.Less(Vector2.Distance(player.transform.position, GameObject.Find("Lina").transform.position), 3f, "os dois chegam em casa");
+        }
+
+        [UnityTest, Timeout(300000)]
+        public IEnumerator OBalancoFechaOCapitulo()
+        {
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:goteira", "Cena:roda", "Cena:febre", "Cena:clinica", "Cena:trilha", "Cena:cura", "Cena:pao_marina", "Cena:festa_convite", "Cena:festa", "Cena:festa_corda", "Cena:festa_torta", "Cena:festa_sebastiao", "Cena:viajante", "Cena:oito_horas" }) player.Story.Add(mark);
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            yield return SetHour(21f);
+            player.Teleport(GameObject.Find("House Inside Arrival").transform.position, Vector2.up);
+            yield return null;
+            int day = time.Clock.Day;
+            GameObject.Find("Hero Bed").GetComponent<Bed>().Interact(player);
+            yield return Scene("a cama vazia", "balanco_cama", "porta tá aberta");
+            Assert.AreEqual(day, time.Clock.Day, "ainda é a mesma noite");
+            Assert.AreEqual(3f, time.Clock.Hour, 0.05f);
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsTrue(time.IsHeld);
+            GameObject.Find("Hero Bed").GetComponent<Bed>().Interact(player);
+            yield return null;
+            Assert.IsTrue(player.CanAct, "sem a Lina, não dá para dormir");
+            StringAssert.Contains("Lina", GoalNow("balanco"));
+
+            stageDirector.TryPoint("a:42,46", out var square);
+            player.Teleport(square, Vector2.up);
+            yield return Scene("de longe, ela fala com alguém", "balanco_praca", "a sua vez");
+            stageDirector.TryPoint("a:36,43.6", out var swing);
+            player.Teleport(swing, Vector2.left);
+            yield return Scene("o balanço", "balanco_lina", "tiraram");
+            Assert.IsNull(GoalNow("balanco"));
+            Assert.AreEqual(day + 1, time.Clock.Day);
+            Assert.IsNotNull(stageDirector.AnswerTo("segredo"));
+            Assert.IsTrue(player.Story.Has("Capitulo:2"));
+            Assert.IsFalse(time.IsHeld);
+            Assert.Less(Vector2.Distance(player.transform.position, GameObject.Find("Lina").transform.position), 4f, "os dois em casa");
         }
 
         [UnityTest, Timeout(200000)]

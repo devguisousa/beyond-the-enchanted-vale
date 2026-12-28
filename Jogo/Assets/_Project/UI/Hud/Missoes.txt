@@ -21,6 +21,7 @@
 # @fala NomeDoArquivo > cena | marcas | itens        ao conversar, bater ou examinar, no lugar do texto de sempre
 # @sempre NomeDoArquivo > cena | marcas              o mesmo, mas toda vez
 # @perto Objeto 4 7-18 > cena | marcas               ao chegar perto de um ponto, entre duas horas. O ponto também pode ser a:36,15.5
+# @dorme cama > cena | marcas                        ao deitar na cama de casa, no lugar de dormir
 # @quando Marca > cena | marcas                      assim que a marca existir e o jogador estiver livre
 # nas marcas de um encontro, !Marca quer dizer que ela ainda não pode existir
 # @amanhece marca | marcas                           ao começar um dia, se as outras marcas já existem
@@ -130,6 +131,12 @@ comeca Cena:festa_convite
   Faz um tempo que eu não vejo a Lina.
 fim Às oito, a música parou no meio. Ninguém avisou ninguém. Todo mundo só foi embora, e as portas bateram uma atrás da outra.
 
+[balanco] O balanço
+comeca Cena:cama_vazia
+- Achar a Lina | Cena:balanco_lina
+  São três da manhã. A cama da Lina está vazia, e a porta de casa está aberta.
+fim Ela perguntou o nome da menina. A menina disse que tiraram. A Lina já voltou a dormir, e eu não.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -186,3 +193,7 @@ fim Às oito, a música parou no meio. Ninguém avisou ninguém. Todo mundo só 
 @quando Cena:festa_corda > viajante | Cena:festa_torta, Cena:festa_sebastiao
 @quando Cena:viajante > oito_horas
 @amanhece depois_da_festa | Cena:oito_horas
+@dorme cama > cama_vazia | Cena:oito_horas
+@perto v:47,9.5 4 0-6 > estrada_noite | Cena:cama_vazia, !Cena:praca_noite
+@perto a:42,46 4 0-6 > praca_noite | Cena:cama_vazia, !Cena:balanco_lina
+@perto a:35,43.2 3 0-6 > balanco_lina | Cena:cama_vazia

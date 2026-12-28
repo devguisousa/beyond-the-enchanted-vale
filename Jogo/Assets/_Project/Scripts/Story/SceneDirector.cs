@@ -25,6 +25,7 @@ namespace EnchantedVale.Story
     {
         const string ChoicePrefix = "Escolha:", HeroActor = "heroi";
         const float LettersPerSecond = 38f, SyllableGap = 0.105f, BubbleGap = 8f, ScreenEdge = 8f, StepIn = 0.5f, FarFromHome = 15f, AnotherMap = 45f;
+        const float TitleSeconds = 3.6f;
         const int ReferenceWidth = 640, ReferenceHeight = 360;
 
         [Serializable]
@@ -50,7 +51,7 @@ namespace EnchantedVale.Story
         readonly Dictionary<string, Actor> actors = new();
         SceneScript scenes;
         VisualElement screen, bubble, tail, arrow, choices, cover;
-        Label speaker, text;
+        Label speaker, text, title;
         bool skipping, answered;
         string answer;
         int moving;
@@ -93,6 +94,7 @@ namespace EnchantedVale.Story
             text = screen.Q<Label>("speech-text");
             choices = screen.Q("choices");
             cover = screen.Q("scene-cover");
+            title = screen.Q<Label>("scene-title");
             stage = new SceneStage(screen, faces, pictures);
             Hide();
         }
@@ -263,6 +265,8 @@ namespace EnchantedVale.Story
                 case StepKind.Pay: player.Inventory.Wallet.Add((int)step.Number); SoundPlayer.Play(Sfx.Coins); break;
                 case StepKind.Remember: player.Story.Add(step.Target); break;
                 case StepKind.Pass: time.Clock.SetHour(time.Clock.Hour + step.Number); break;
+                case StepKind.Dawn: time.SleepUntilMorning(); break;
+                case StepKind.Title: yield return ShowTitle(step.Text); break;
                 case StepKind.Silence: music.Hush(step.Number); break;
                 case StepKind.Relight: foreach (var glow in Glows()) glow.Snuff(false); break;
                 case StepKind.Snuff: yield return SnuffAround(step.X, step.Number); break;
@@ -336,6 +340,16 @@ namespace EnchantedVale.Story
 
         // ---------------------------------------------------------------- balões
         static bool WantsNext() => Keyboard.current != null && (Keyboard.current.eKey.wasPressedThisFrame || Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.enterKey.wasPressedThisFrame) || Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
+
+        /// <summary>Letreiro sobre a tela, com tempo para ler. Aparece mesmo para quem pulou a cena.</summary>
+        IEnumerator ShowTitle(string words)
+        {
+            title.text = words;
+            title.AddToClassList("showing");
+            yield return new WaitForSeconds(TitleSeconds);
+            title.RemoveFromClassList("showing");
+            yield return new WaitForSeconds(0.7f);
+        }
 
         static NightGlow[] Glows() => FindObjectsByType<NightGlow>(FindObjectsSortMode.None);
 

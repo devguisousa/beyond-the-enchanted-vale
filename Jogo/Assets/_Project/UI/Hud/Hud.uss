@@ -359,3 +359,7 @@ Label { margin: 0; padding: 0; }
 .quest-answer:hover, .quest-answer:focus { background-color: rgba(200, 150, 92, 0.6); color: rgb(60, 26, 28); }
 #goal { position: absolute; left: 10px; top: 58px; max-width: 250px; padding: 3px 9px 4px 9px; font-size: 13px; white-space: normal; color: rgb(250, 236, 204); opacity: 0; translate: -14px 0; transition-property: opacity, translate; transition-duration: 0.4s; }
 #goal.showing { opacity: 1; translate: 0 0; }
+
+/* letreiro de fim de capítulo */
+#scene-title { position: absolute; left: 0; right: 0; top: 150px; -unity-text-align: middle-center; font-size: 34px; color: rgb(255, 240, 204); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(40, 24, 34); opacity: 0; transition-property: opacity; transition-duration: 0.6s; }
+#scene-title.showing { opacity: 1; }

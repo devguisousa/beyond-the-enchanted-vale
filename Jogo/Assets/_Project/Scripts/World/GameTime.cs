@@ -17,6 +17,8 @@ namespace EnchantedVale.World
         public GameClock Clock { get; private set; }
         /// <summary>Durante uma festa, o relógio só anda quando a cena manda.</summary>
         public bool IsHeld { get; set; }
+        /// <summary>Por que não dá para dormir enquanto o relógio espera.</summary>
+        public string Excuse { get; set; }
         public event Action<int> DayStarted;
 
         void Awake() => Clock = new GameClock(startHour);

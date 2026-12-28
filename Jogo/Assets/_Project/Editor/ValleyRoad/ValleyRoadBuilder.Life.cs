@@ -324,6 +324,7 @@ namespace EnchantedVale.EditorTools
             // com febre, o Miguel não está na praça
             During(GameObject.Find("Miguel"), "Cena:febre", "Cena:cura", hides: true);
             BuildFestival(hero, director);
+            BuildLongNight(hero, director);
             BuildQuests(hero, hud, director);
             return director;
         }
@@ -370,6 +371,7 @@ namespace EnchantedVale.EditorTools
             var data = new SerializedObject(party);
             data.FindProperty("from").stringValue = "Cena:festa";
             data.FindProperty("until").stringValue = "Cena:oito_horas";
+            data.FindProperty("excuse").stringValue = "A festa ainda não acabou.";
             var guests = new (string who, float x, float y, float lookX, float lookY)[]
             {
                 ("Dalva", 42.6f, 41.4f, 0f, -1f), ("Maelis", 44.3f, 42.8f, -0.4f, -1f), ("Cecilia", 44.4f, 38.6f, -0.3f, -1f), ("Garrick", 37.1f, 41.4f, 1f, 0f), ("Hazel", 36.4f, 42.3f, 1f, 0f), ("Rowan", 37.3f, 43.9f, 1f, 0.4f),
@@ -385,6 +387,24 @@ namespace EnchantedVale.EditorTools
                 spot.FindPropertyRelative("place").vector2Value = In(guests[i].x, guests[i].y);
                 spot.FindPropertyRelative("look").vector2Value = new Vector2(guests[i].lookX, guests[i].lookY);
             }
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>A madrugada da missão 11: o relógio para às três até a Lina aparecer.</summary>
+        static void BuildLongNight(PlayerController hero, SceneDirector director)
+        {
+            var night = new GameObject("Long Night").AddComponent<Gathering>();
+            SetReferences(night, ("player", hero), ("director", director), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
+            var data = new SerializedObject(night);
+            data.FindProperty("from").stringValue = "Cena:cama_vazia";
+            data.FindProperty("until").stringValue = "Cena:balanco_lina";
+            data.FindProperty("excuse").stringValue = "A cama da Lina está vazia.";
+            data.FindProperty("spots").arraySize = 1;
+            var spot = data.FindProperty("spots").GetArrayElementAtIndex(0);
+            float top = VillageOrigin.y + LoadLayout(VillageLayoutPath).height / Ppu;
+            spot.FindPropertyRelative("who").objectReferenceValue = GameObject.Find("Lina").GetComponent<NpcController>();
+            spot.FindPropertyRelative("place").vector2Value = new Vector2(VillageOrigin.x + 33.15f, top - 42.5f);
+            spot.FindPropertyRelative("look").vector2Value = Vector2.left;
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 

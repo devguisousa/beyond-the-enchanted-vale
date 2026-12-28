@@ -83,6 +83,14 @@ namespace EnchantedVale.Story
             return false;
         }
 
+        /// <summary>Deitou na cama. Verdadeiro quando a noite tem outros planos.</summary>
+        public bool TrySleep()
+        {
+            var meeting = enabled ? book.Meetings.FirstOrDefault(m => m.Kind == MeetingKind.Sleep && IsReady(m)) : null;
+            if (meeting != null) Play(meeting);
+            return meeting != null;
+        }
+
         bool IsReady(Meeting meeting) =>
             (meeting.Kind == MeetingKind.Always || !Has(QuestBook.ScenePrefix + meeting.Scene)) && meeting.Allows(Has) && meeting.Items.All(i => CountOf(i.item) >= i.count);
 

@@ -33,7 +33,7 @@ namespace EnchantedVale.Story
         }
     }
 
-    public enum MeetingKind { Talk, Always, Near, Dawn, When }
+    public enum MeetingKind { Talk, Always, Near, Dawn, When, Sleep }
 
     /// <summary>Quando uma cena toca. Dawn não toca nada: só guarda a marca.</summary>
     public sealed class Meeting
@@ -123,6 +123,7 @@ namespace EnchantedVale.Story
             {
                 case "@fala": meeting.Kind = MeetingKind.Talk; break;
                 case "@sempre": meeting.Kind = MeetingKind.Always; break;
+                case "@dorme": meeting.Kind = MeetingKind.Sleep; break;
                 case "@quando": meeting.Kind = MeetingKind.When; meeting.Target = At(1); break;
                 case "@amanhece": meeting.Kind = MeetingKind.Dawn; meeting.Target = At(1); break;
                 case "@perto":
