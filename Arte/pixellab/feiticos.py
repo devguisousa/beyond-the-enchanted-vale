@@ -3,7 +3,8 @@
 Cajado torto: magia arcana, já em efeitos.py (dardo, orbe, círculo e eclipse).
 Grimório das brasas: sopro, ave de brasas, muralha de chamas e chuva de meteoros.
 Grimório das marés: lua d'água, bolha que prende, redemoinho e o leviatã.
-Os originais vêm da oficina de efeitos do PixelLab. O leviatã é desenhado com o motor de corpo.py.
+A magia arcana vem da oficina de efeitos do PixelLab. Fogo, água e especiais são simulados em fluidos.py e
+elementos.py, e o leviatã é desenhado com o motor de corpo.py.
 """
 import math
 import random
@@ -43,38 +44,23 @@ def em_volta(L, ax, ay, w, h):
     return o
 
 
-def oito(nome, lado):
-    """Oito direções no sentido do relógio, a partir da direita, só com giros de 90 graus e espelho."""
-    L = ef.quadros(nome); m = L[0].width // 2; E, D = [q.crop((0, 0, m, q.height)) for q in L], [q.crop((m, 0, m * 2, q.height)) for q in L]; f = (m - lado) // 2; E, D = [[q.crop((f, f, m - f, m - f)) for q in x] for x in (E, D)]
+def oito(E, D, lado):
+    """Oito direções no sentido do relógio, a partir de leste e sudeste, só com giros de 90 graus e espelho."""
+    m = E[0].width; f = (m - lado) // 2; E, D = [[q.crop((f, f, m - f, m - f)) for q in x] for x in (E, D)]
     ND = ef.girar(D, ef.ANTI); return [q for d in (E, D, ef.girar(E, ef.HOR), ef.girar(D, LR), ef.girar(E, LR), ef.girar(ND, LR), ef.girar(E, ef.ANTI), ND) for q in d]
-
-
-def crescer(L, n, de_baixo=True, sem=4):
-    """Os primeiros quadros aparecem aos poucos: a chama sobe do chão, a água se abre do meio."""
-    r = b.ruido(sem, 5); o = []
-    for i in range(n):
-        q = L[i % len(L)].copy(); px = q.load(); f = (i + 1) / (n + .4); x0, y0, x1, y1 = q.getbbox()
-        for y in range(y0, y1):
-            for x in range(x0, x1):
-                d = (y1 - y) / (y1 - y0) if de_baixo else math.hypot((x - (x0 + x1) / 2) / ((x1 - x0) / 2), (y - (y0 + y1) / 2) / ((y1 - y0) / 2)) / 1.1
-                if px[x, y][3] and d + (r(x, y) - .5) * .35 > f:
-                    px[x, y] = (0, 0, 0, 0)
-        o.append(q)
-    return o
 
 
 def novos():
     """Nome -> quadros, para entrar junto com os de efeitos.py."""
-    o = {}; s = ef.quadros("sopro"); e, d = [q.crop((0, 0, 208, 208)) for q in s], [q.crop((208, 0, 416, 208)) for q in s]
-    o["sopro"] = [q for v in ef.por_direcao(e, d, 0) for q in v]; o["ave"] = oito("ave", 112); o["lua"] = oito("lua", 96); o["dardo"] = oito("lanca_arcana", 96)
-    m = ef.quadros("muralha"); o["muralha_nasce"] = crescer(m, 5); o["muralha"] = m; o["muralha_apaga"] = ef.esvair(m[:3], 3, 3); o["meteoro"] = [q.crop((-10, 0, 206, 232)) for q in ef.quadros("meteoro")][:21]
-    w = ef.quadros("redemoinho"); o["redemoinho_nasce"] = crescer(w, 6, False); o["redemoinho"] = w; o["redemoinho_seca"] = ef.esvair(w[:3], 3, 4)
-    for t, y in (("magia", 88), ("fogo", 96), ("agua", 96)):           # cada elemento explode do seu jeito
-        L = em_volta(ef.quadros("impacto_" + t), 88, y, 176, 176); o["impacto" + ("" if t == "magia" else "_" + t)] = [q for q in L if q.getbbox()]
-    for i, t in enumerate(("", "_fogo", "_agua")):
-        for n, arquivo, w in (("rastro", "rastros", 32), ("clarao", "clarao", 96)):
-            o[n + t] = [q for q in (q.crop((i * w, 0, i * w + w, w)) for q in ef.quadros(arquivo)) if q.getbbox()]
-    o["bolha"] = ef.quadros("bolha"); o["bolha_estoura"] = em_volta(ef.quadros("bolha_estoura"), 56, 57, 128, 176); o["leviata"] = leviata(); return o
+    import elementos as el, fluidos                                    # importam a base: só na hora
+    o = {"sopro": [q for v in ef.por_direcao(el.sopro(0), el.sopro(45), 0) for q in v], "ave": oito(el.fenix(0), el.fenix(45), 128), "lua": oito(el.lua(0), el.lua(45), 96), "eclipse": el.eclipse(), "leviata": leviata()}
+    o["muralha_nasce"], o["muralha"], o["muralha_apaga"] = el.muralha("nasce", 5), el.muralha(), ef.esvair(el.muralha("apaga", 6), 2, 2); o["meteoro"], o["gigante"] = el.meteoro(), el.meteoro(1.75, 25, 20, 320, 330, .55, 236, 9)
+    o["redemoinho_nasce"], o["redemoinho"], o["redemoinho_seca"] = el.redemoinho(lambda i: .25 + .15 * i, 5), el.redemoinho(), el.redemoinho(lambda i: max(.12, 1 - .16 * i), 6); o["bolha"], o["bolha_estoura"] = el.bolha(), el.estouro()
+    o["impacto_fogo"], o["impacto_agua"] = fluidos.explosao_fogo(), [q for q in fluidos.explosao_agua() if q.getbbox()]
+    for t in ("fogo", "agua"):
+        o["clarao_" + t], o["rastro_" + t] = el.pequeno(t), el.rastro(t)
+    a = lambda nome, w: [q for q in (q.crop((0, 0, w, w)) for q in ef.quadros(nome)) if q.getbbox()]; d = ef.quadros("lanca_arcana"); m = d[0].width // 2
+    o["impacto"], o["clarao"], o["rastro"], o["dardo"] = em_volta(ef.quadros("impacto_magia"), 88, 88, 176, 176), a("clarao", 96), a("rastros", 32), oito([q.crop((0, 0, m, q.height)) for q in d], [q.crop((m, 0, m * 2, q.height)) for q in d], 96); return o
 
 
 # ------------------------------------------------------------------ o leviatã
@@ -91,10 +77,11 @@ def caminho(s):
     return 98 + 124 * s + 8 * math.sin(s * math.pi * 2), 196 - 150 * math.sin(min(1, max(0, s)) * math.pi) ** .8
 
 
-def leviata(n=20):
-    J = em_volta(ef.quadros("jorro"), 104, 130, 208, 260); L = []
+def leviata(n=29):
+    import fluidos
+    J = [fluidos.explosao_agua(n, 16, 208, t, 5, 130) for t in (.85, 1.3)]; L = []
     for i in range(n):
-        t = Cena(320, 224, CHAO); u = i / (n - 1); cab = -.02 + 1.12 * (u / .62) ** 1.15; fim = cab - .78; S = [fim + (cab - fim) * j / 13 for j in range(14)]; P = [(*caminho(min(1.04, max(-.02, s))), s) for s in S]; vivo = fim < 1
+        t = Cena(320, 224, CHAO); u = i / 19; cab = -.02 + 1.12 * (u / .62) ** 1.15; fim = cab - .78; S = [fim + (cab - fim) * j / 13 for j in range(14)]; P = [(*caminho(min(1.04, max(-.02, s))), s) for s in S]; vivo = fim < 1
         if vivo:
             R = lambda j: 2 + 15 * math.sin(min(1, (j + 1) / 9) * math.pi / 2) - (2.5 if j > 11 else 0); onda = lambda j: 2.6 * math.sin(j * 1.1 - u * 14); corpo = [(x + onda(j) * .6, y + onda(j) * .5, R(j)) for j, (x, y, _) in enumerate(P)]
             for j in range(2, 12):                                      # barbatanas do dorso, rasgadas e de tamanhos diferentes
@@ -115,10 +102,10 @@ def leviata(n=20):
                         t.pt(*e(v, w), GOELA, 2, True)
             t.pt(*e(6, -5), LUME, 0); t.pt(*e(7, -5), LUME, 0); t.pt(*e(5, -5), LUME, 1); t.massa([[T(0, -9.6, 2.4), T(8, -9.4, 2.6), T(14, -7, 1.6)]], MAR, luz=.2, sem=306, sombra=False)
         im = t.imagem(); r = random.Random(i)
-        for x0, ini in ((98, 0), (222, 11)):                            # jorro na saída e, maior, na queda
+        for x0, ini, J_ in ((98, 0, J[0]), (222, 11, J[1])):             # jorro na saída e, maior, na queda
             q = i - ini
-            if 0 <= q < len(J):
-                im.alpha_composite(J[q].crop((max(0, 104 - x0), 0, 208, 260)), (max(0, x0 - 104), CHAO - 130))
+            if 0 <= q < len(J_):
+                im.alpha_composite(J_[q].crop((max(0, 104 - x0), 0, 208, 260)), (max(0, x0 - 104), CHAO - 130))
         if vivo:                                                        # água que escorre do corpo
             for x, y, w in corpo[2:13]:
                 for _ in range(3):

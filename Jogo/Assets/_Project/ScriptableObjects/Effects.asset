@@ -650,8 +650,6 @@ MonoBehaviour:
       - {fileID: 21300000, guid: 09df6bc6ffd2df606bd75274f0146d64, type: 3}
       - {fileID: 21300000, guid: 83e675d98ba3a227687388e11a3d2aae, type: 3}
       - {fileID: 21300000, guid: ddb25390cbf55cb0b9bfa29b2cc89c4b, type: 3}
-      - {fileID: 21300000, guid: 542320416c7bb153d90670bd36840532, type: 3}
-      - {fileID: 21300000, guid: 656c5c62fc0e88ecb847d6e25323fdf8, type: 3}
       fps: 18
       light: {r: 0, g: 0, b: 0, a: 1}
       lightRadius: 0
@@ -673,6 +671,10 @@ MonoBehaviour:
       - {fileID: 21300000, guid: 5311858d601c60bda892ba8e2cae7fa8, type: 3}
       - {fileID: 21300000, guid: 0139e3290ae7ddf78a9ed8ec18ba91bf, type: 3}
       - {fileID: 21300000, guid: 1e109dd9484456909aa2208ab49d17e9, type: 3}
+      - {fileID: 21300000, guid: 375cf50db0f1655a9920fd34ee8c4c5a, type: 3}
+      - {fileID: 21300000, guid: 875fe9b874d052e909b11552ca42156a, type: 3}
+      - {fileID: 21300000, guid: b20381ada1151ec6d8c47c1cd946c9ee, type: 3}
+      - {fileID: 21300000, guid: d088e15f53e71139ebdef486624daf56, type: 3}
       fps: 20
       light: {r: 1, g: 0.5, b: 0.24, a: 1}
       lightRadius: 4.6
@@ -775,6 +777,7 @@ MonoBehaviour:
       - {fileID: 21300000, guid: a59d7576cc1fc9699abf4d87642f162d, type: 3}
       - {fileID: 21300000, guid: 95c752b006ef64a72bb4095a40e6eb87, type: 3}
       - {fileID: 21300000, guid: ef219585b6251a516b24f423534ca09b, type: 3}
+      - {fileID: 21300000, guid: 425ce5e3d36f0df28bb02d4009edc09c, type: 3}
       fps: 22
       light: {r: 1, g: 0.5, b: 0.24, a: 1}
       lightRadius: 2.8
@@ -788,7 +791,6 @@ MonoBehaviour:
       - {fileID: 21300000, guid: bbeceadea49aa8a8f915eb7c28b2e20c, type: 3}
       - {fileID: 21300000, guid: cc096eb2d0ec98c73be4eb552aa90fad, type: 3}
       - {fileID: 21300000, guid: 0c11f85cad65447f7915c205af4f75e0, type: 3}
-      - {fileID: 21300000, guid: 1e5ebe3b0c78cc667a0cc54527e1d15e, type: 3}
       fps: 18
       light: {r: 0, g: 0, b: 0, a: 1}
       lightRadius: 0
@@ -811,6 +813,9 @@ MonoBehaviour:
       - {fileID: 21300000, guid: e8df397b9b1a8262d9b91579d988f660, type: 3}
       - {fileID: 21300000, guid: 35a783e24433e7d4582cee655e38fbc2, type: 3}
       - {fileID: 21300000, guid: 3ce88b1c3a160ed70bc783d59dc784d8, type: 3}
+      - {fileID: 21300000, guid: a965448eb86909a0c89f94a1a937da7c, type: 3}
+      - {fileID: 21300000, guid: 37d179d0486fd3386bcfbe6d2d4767a7, type: 3}
+      - {fileID: 21300000, guid: a628fbfcfc4ca53ae9699da23b7a0c3e, type: 3}
       fps: 20
       light: {r: 0.36, g: 0.76, b: 1, a: 1}
       lightRadius: 4.6
@@ -1242,6 +1247,8 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 6fa5fd2769693722dac713a2504b6da2, type: 3}
     - {fileID: 21300000, guid: 3435652a9b6af2c1587685db7fa91b22, type: 3}
     - {fileID: 21300000, guid: 9a91d62333b66135b984e0d2fa906c38, type: 3}
+    - {fileID: 21300000, guid: 087948c9c10187e56b51f281ad2cb1de, type: 3}
+    - {fileID: 21300000, guid: e607b9551327dfbcd9c4f1ba6f641289, type: 3}
     fps: 16
     light: {r: 1, g: 0.5, b: 0.24, a: 1}
     lightRadius: 3
@@ -1271,6 +1278,36 @@ MonoBehaviour:
     fps: 20
     light: {r: 1, g: 0.5, b: 0.24, a: 1}
     lightRadius: 5.5
+  giantMeteor:
+    frames:
+    - {fileID: 21300000, guid: 07553b1056a2a79a9bb716d3b5ad6329, type: 3}
+    - {fileID: 21300000, guid: 8b505b909ef24e17f9a2a674be4caa36, type: 3}
+    - {fileID: 21300000, guid: 3e59392cf31785299b9867480088ec1b, type: 3}
+    - {fileID: 21300000, guid: 75f2cafe41a6c2eb9a5052e85221e6b4, type: 3}
+    - {fileID: 21300000, guid: 88a5635c0f4f7981684bf3ebe166bf58, type: 3}
+    - {fileID: 21300000, guid: 33e8e62faf4d9f55783c3261b4c96b84, type: 3}
+    - {fileID: 21300000, guid: 87c9f2ec34fdae5528519dd563e8171a, type: 3}
+    - {fileID: 21300000, guid: c3a0f0319dfdc101d99a8f58a6785d8a, type: 3}
+    - {fileID: 21300000, guid: 6a620e3c41bc4f536ba32057b2d08e17, type: 3}
+    - {fileID: 21300000, guid: 6a0cff3b6a110c0228c477442f097c57, type: 3}
+    - {fileID: 21300000, guid: c149078359ffd181887b4f6e4ebedffa, type: 3}
+    - {fileID: 21300000, guid: 37a519313cee784ecaf4e87a2b23c67e, type: 3}
+    - {fileID: 21300000, guid: eeea7be7d06ad95adb86db07afd32c6f, type: 3}
+    - {fileID: 21300000, guid: 21d31c53968542d70bd2546ef61ff810, type: 3}
+    - {fileID: 21300000, guid: 1e57a9d3b25822262bc05cdac249fb3d, type: 3}
+    - {fileID: 21300000, guid: 7c6c46d3d97191b40942a3ecf07db01e, type: 3}
+    - {fileID: 21300000, guid: 717624afd32246975a3916669c38d69d, type: 3}
+    - {fileID: 21300000, guid: c2d3ef034c483d8608ec5420a867387b, type: 3}
+    - {fileID: 21300000, guid: b0a255671a5745285a89b4ea08c90d20, type: 3}
+    - {fileID: 21300000, guid: 3abea0dded472dcf1975cae08defe188, type: 3}
+    - {fileID: 21300000, guid: b8b43c2098bb8dd6cbd70a10e2ba73e7, type: 3}
+    - {fileID: 21300000, guid: 07820b66cd3dc1eceb8115cc104bcff0, type: 3}
+    - {fileID: 21300000, guid: 62ee8e8e4d24240ca8024948560d22e6, type: 3}
+    - {fileID: 21300000, guid: 95a9411cd4432931580d1263c5f88fe4, type: 3}
+    - {fileID: 21300000, guid: 8821b5b22fb79e9a2b730719f28c87b1, type: 3}
+    fps: 20
+    light: {r: 1, g: 0.5, b: 0.24, a: 1}
+    lightRadius: 9
   moon:
     frames:
     - {fileID: 21300000, guid: 4cf95aebd2cd84e78b59d8448225416e, type: 3}
@@ -1321,6 +1358,22 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 295aebbd2ff966f6cbf305b37836299e, type: 3}
     - {fileID: 21300000, guid: 219de27ca075cec94b63bf627f7ef0c5, type: 3}
     - {fileID: 21300000, guid: d23485deb8d02f31795d14ce7b7a25fc, type: 3}
+    - {fileID: 21300000, guid: bf3e8140f8fcd86dfa995d2cf535db0d, type: 3}
+    - {fileID: 21300000, guid: 88579731fd1303ba7bfd445cbeb495ff, type: 3}
+    - {fileID: 21300000, guid: db4b4572147c0cd09a81a9ee20019abd, type: 3}
+    - {fileID: 21300000, guid: 696aad953289b225f999e4c649db4fff, type: 3}
+    - {fileID: 21300000, guid: aea56937b3e327d7ba6dce56fdfdeaf3, type: 3}
+    - {fileID: 21300000, guid: ac39e2ef2d9e1421fbe3911142b40085, type: 3}
+    - {fileID: 21300000, guid: d233a32d1cf582fcd9e6e1711be5d1d4, type: 3}
+    - {fileID: 21300000, guid: 46fadbe452726e3c287dc67284de3208, type: 3}
+    - {fileID: 21300000, guid: 7a4b64325e06b61dd8f68f097399e2f0, type: 3}
+    - {fileID: 21300000, guid: 9f7fbd91f60dd33928348e0c9cd947bb, type: 3}
+    - {fileID: 21300000, guid: 161d6dd7c18c5100f8d61628fd234ed9, type: 3}
+    - {fileID: 21300000, guid: bd5a2765122d988faa5dd017e9363cdc, type: 3}
+    - {fileID: 21300000, guid: 08b5c5e00b892f8b18aad47a562f4417, type: 3}
+    - {fileID: 21300000, guid: 697282d9b9b1331be96b0eb7d54b16d2, type: 3}
+    - {fileID: 21300000, guid: 0f239a1fd900f68d8890546a18286a68, type: 3}
+    - {fileID: 21300000, guid: 71e102e36aa9bee9abfca601c75fa62a, type: 3}
     fps: 16
     light: {r: 0.36, g: 0.76, b: 1, a: 1}
     lightRadius: 3.4
@@ -1353,6 +1406,7 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 20578772b5d795424ad5f0625fafeeb9, type: 3}
     - {fileID: 21300000, guid: fec5adf7ae5468093a8c83cc30abde02, type: 3}
     - {fileID: 21300000, guid: 5d7ad7d858a067f2896a505299d35786, type: 3}
+    - {fileID: 21300000, guid: 0a43b29a97364823ea1a42e0476602ec, type: 3}
     fps: 18
     light: {r: 0.36, g: 0.76, b: 1, a: 1}
     lightRadius: 4.4
@@ -1363,7 +1417,6 @@ MonoBehaviour:
     - {fileID: 21300000, guid: c00f634f5203df993bc02a35f678717d, type: 3}
     - {fileID: 21300000, guid: 11bb2e490bdcee4ea828a67a7754d2cc, type: 3}
     - {fileID: 21300000, guid: 0d5569d4f92978fd7b12e0c2cbfdeaa8, type: 3}
-    - {fileID: 21300000, guid: ce3296574b45996998cd7cbc2b9a8673, type: 3}
     fps: 18
     light: {r: 0.36, g: 0.76, b: 1, a: 1}
     lightRadius: 4
@@ -1392,7 +1445,6 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 43aeef2c752f6d97aad8fd1de7e064c6, type: 3}
     - {fileID: 21300000, guid: 886ecd95ea3e65793ba9dcaba6644a6e, type: 3}
     - {fileID: 21300000, guid: 09412f853b7c9987192d75ea7a6440a6, type: 3}
-    - {fileID: 21300000, guid: 3e98a92ac5668841689ff5404d6b62c4, type: 3}
     fps: 16
     light: {r: 0.36, g: 0.76, b: 1, a: 1}
     lightRadius: 3
@@ -1418,6 +1470,15 @@ MonoBehaviour:
     - {fileID: 21300000, guid: 2575f832414966fd785100e452450163, type: 3}
     - {fileID: 21300000, guid: 270ac7f6dbf51548d98c5bac25c10be7, type: 3}
     - {fileID: 21300000, guid: 6cc5544f44957eaf5a1947e957c58d06, type: 3}
+    - {fileID: 21300000, guid: 47665a4630c5d5c7ba86c6b640ad488d, type: 3}
+    - {fileID: 21300000, guid: 6a19d579a0a76710fb367590b6ccdf7f, type: 3}
+    - {fileID: 21300000, guid: 393a65c893e324e3598eabc8db3fd359, type: 3}
+    - {fileID: 21300000, guid: 2b09e4ca4f0c2d38b9c6578d3bccfa2a, type: 3}
+    - {fileID: 21300000, guid: 4531cba7799ac7f67950a1c13b89c00c, type: 3}
+    - {fileID: 21300000, guid: 55510ba558f3a00deaca2fc13c66f98b, type: 3}
+    - {fileID: 21300000, guid: 836df5261eb3823e6be643a6d44bed92, type: 3}
+    - {fileID: 21300000, guid: 8594ca5bf3b99f718a6017ed7fdb1d20, type: 3}
+    - {fileID: 21300000, guid: c72d0e5dc9b8b1e01b889085248b8b7d, type: 3}
     fps: 16
     light: {r: 0.36, g: 0.76, b: 1, a: 1}
     lightRadius: 8

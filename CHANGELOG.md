@@ -1,7 +1,7 @@
 # Mudanças
 
 ## 2026-12-27
-- Feitiços redesenhados: lança arcana, fênix, muralha, meteoro, sopro, uma explosão para cada elemento, rastros e clarão na mão.
+- Feitiços redesenhados. Fogo e água agora são simulados, com corrente, peso e calor, e cada elemento tem explosão própria. Eclipse, chuva de meteoros e leviatã refeitos, com um meteoro gigante no fim da chuva.
 - Cada feitiço com o próprio som, em 20 sons novos com variações.
 - Marcas no chão onde feitiços e pancadas acertam: runa partida, queimado, poça e rachadura, que esfriam e somem.
 - Camas redesenhadas, com colcha de retalhos, e fogo animado na lareira de casa e da estalagem.

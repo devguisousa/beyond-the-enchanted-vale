@@ -22,8 +22,8 @@ namespace EnchantedVale.Combat
         const float TapEnergy = 9f, HoldEnergy = 28f, GroundEnergy = 36f;
         const float CircleRadius = 2.7f, EclipseRadius = 4.2f, CastReach = 6f;
         const float BreathReach = 2.5f, BreathArc = 42f, WallRadius = 1.5f, WallSeconds = 4f, WhirlRadius = 2.9f, WhirlSeconds = 2.6f;
-        const int Meteors = 7;
-        const float MeteorFall = 0.4f, MeteorEvery = 0.17f, MeteorSpread = 2.6f, MeteorRadius = 1.5f;
+        const int Meteors = 6;
+        const float MeteorFall = 0.4f, MeteorEvery = 0.17f, MeteorSpread = 2.6f, MeteorRadius = 1.5f, GiantFall = 0.55f, GiantRadius = 3.4f;
         // o leviatã sai da água à esquerda do ponto e mergulha à direita, em segundos e em tiles
         const float LeviathanRise = 0.25f, LeviathanDive = 0.74f, LeviathanSpan = 1.94f, LeviathanRadius = 2.4f;
         // movimentos da folha: lançar, canalizar e o corpo do especial
@@ -311,6 +311,12 @@ namespace EnchantedVale.Combat
                 AreaSpell.Play(combat, effects, effects.meteor, place, MeteorRadius, DamageKind.Fire, false, true, Sfx.MeteorHit, (MeteorFall, damage * 1.9f));
                 yield return Body(4 + i % 2, MeteorEvery);
             }
+            // a última pedra é do tamanho da casa
+            SoundPlayer.PlayAt(Sfx.MeteorFall, point);
+            AreaSpell.Play(combat, effects, effects.giantMeteor, point, GiantRadius, DamageKind.Fire, false, true, Sfx.MeteorHit, (GiantFall, damage * 3.4f));
+            for (int i = 0; i < 4; i++) yield return Body(4 + i % 2, GiantFall / 4f);
+            SoundPlayer.Play(Sfx.Slam);
+            CameraShake.Kick(12f);
             yield return Body(6, 0.12f);
             yield return Body(7, 0.14f);
             End();
@@ -346,7 +352,7 @@ namespace EnchantedVale.Combat
         void Begin(Vector2 point)
         {
             player.Busy = true;
-            combat.Shelter(2f);
+            combat.Shelter(2.6f);
             view.Tick(Vector2.zero, point - (Vector2)transform.position, 0f);
             SoundPlayer.Play(CastSound(Staff.Element));
             specialBook = Staff;

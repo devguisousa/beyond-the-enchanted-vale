@@ -1,0 +1,897 @@
+fileFormatVersion: 2
+guid: a965448eb86909a0c89f94a1a937da7c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8590101736825555997
+    second: impacto_agua_17_0
+  - first:
+      213: -1971866771294398789
+    second: impacto_agua_17_1
+  - first:
+      213: -8818006913975278895
+    second: impacto_agua_17_2
+  - first:
+      213: 6929288264822987222
+    second: impacto_agua_17_3
+  - first:
+      213: -7242329351537672574
+    second: impacto_agua_17_4
+  - first:
+      213: -7359832456786001584
+    second: impacto_agua_17_5
+  - first:
+      213: -7788141858762833898
+    second: impacto_agua_17_6
+  - first:
+      213: -8701377353214540926
+    second: impacto_agua_17_7
+  - first:
+      213: 682326868230630716
+    second: impacto_agua_17_8
+  - first:
+      213: -6176166468564979936
+    second: impacto_agua_17_9
+  - first:
+      213: 5871539986997154358
+    second: impacto_agua_17_10
+  - first:
+      213: -6257599341202470936
+    second: impacto_agua_17_11
+  - first:
+      213: 324590557958538342
+    second: impacto_agua_17_12
+  - first:
+      213: -136583432411497346
+    second: impacto_agua_17_13
+  - first:
+      213: 2023362983618196089
+    second: impacto_agua_17_14
+  - first:
+      213: 4501760045715479942
+    second: impacto_agua_17_15
+  - first:
+      213: -4520079216321593608
+    second: impacto_agua_17_16
+  - first:
+      213: -9042367054377229702
+    second: impacto_agua_17_17
+  - first:
+      213: -5602933477702299067
+    second: impacto_agua_17_18
+  - first:
+      213: -2438097224820997132
+    second: impacto_agua_17_19
+  - first:
+      213: -3259399947279714811
+    second: impacto_agua_17_20
+  - first:
+      213: 9087799848171761933
+    second: impacto_agua_17_21
+  - first:
+      213: 3394517123207492913
+    second: impacto_agua_17_22
+  - first:
+      213: -4869235196116734402
+    second: impacto_agua_17_23
+  - first:
+      213: 8095163208421434330
+    second: impacto_agua_17_24
+  - first:
+      213: 49760922048307443
+    second: impacto_agua_17_25
+  - first:
+      213: -8750008954749591997
+    second: impacto_agua_17_26
+  - first:
+      213: -1701221271758440918
+    second: impacto_agua_17_27
+  - first:
+      213: 4119864252223385410
+    second: impacto_agua_17_28
+  - first:
+      213: -7758371109205963388
+    second: impacto_agua_17_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: impacto_agua_17_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 107
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1c04ff640c263770800000000000000
+      internalID: 8590101736825555997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_1
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 116
+        width: 78
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6d9907e9582a4e0800000000000000
+      internalID: -1971866771294398789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_2
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 114
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d2a0997e6520a580800000000000000
+      internalID: -8818006913975278895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_3
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 108
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d99e03c6f6c92060800000000000000
+      internalID: 6929288264822987222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_4
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 105
+        width: 15
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e363783d31e7b90800000000000000
+      internalID: -7242329351537672574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_5
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 91
+        width: 6
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05141e6ef5f9cd990800000000000000
+      internalID: -7359832456786001584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_6
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 104
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61047182e36fae390800000000000000
+      internalID: -7788141858762833898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_7
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 104
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283c40d266f7e3780800000000000000
+      internalID: -8701377353214540926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_8
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 105
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3d6799ebac187900800000000000000
+      internalID: 682326868230630716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_9
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 106
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02f618fc159d94aa0800000000000000
+      internalID: -6176166468564979936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_10
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 101
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63297796286eb7150800000000000000
+      internalID: 5871539986997154358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_11
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 91
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e788e8ad8a8829a0800000000000000
+      internalID: -6257599341202470936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_12
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 89
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6648098846d218400800000000000000
+      internalID: 324590557958538342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_13
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 90
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7cb8e48712ca1ef0800000000000000
+      internalID: -136583432411497346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_14
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 81
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 972bc32d9ed641c10800000000000000
+      internalID: 2023362983618196089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_15
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 94
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ddae409e6797e30800000000000000
+      internalID: 4501760045715479942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_16
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 65
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe7682b6e37541c0800000000000000
+      internalID: -4520079216321593608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_17
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 74
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a726623921f038280800000000000000
+      internalID: -9042367054377229702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_18
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 80
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 542196900b16e32b0800000000000000
+      internalID: -5602933477702299067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_19
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 83
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f3cdaadd732a2ed0800000000000000
+      internalID: -2438097224820997132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_20
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 69
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5063779540944c2d0800000000000000
+      internalID: -3259399947279714811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_21
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 42
+        width: 19
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d01702c00d95e1e70800000000000000
+      internalID: 9087799848171761933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_22
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 63
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13573c0b65fbb1f20800000000000000
+      internalID: 3394517123207492913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_23
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 67
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ee1af23600d6cb0800000000000000
+      internalID: -4869235196116734402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_24
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 62
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad365cc4c0cc75070800000000000000
+      internalID: 8095163208421434330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_25
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 0
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f0a2628b49c0b000800000000000000
+      internalID: 49760922048307443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_26
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 45
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ed9a61739b19680800000000000000
+      internalID: -8750008954749591997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_27
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 0
+        width: 35
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a26ff7c444c0468e0800000000000000
+      internalID: -1701221271758440918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_28
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 38
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24fea9c95b2bc2930800000000000000
+      internalID: 4119864252223385410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: impacto_agua_17_29
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 50
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d0020f49ab45490800000000000000
+      internalID: -7758371109205963388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      impacto_agua_17_0: 8590101736825555997
+      impacto_agua_17_1: -1971866771294398789
+      impacto_agua_17_10: 5871539986997154358
+      impacto_agua_17_11: -6257599341202470936
+      impacto_agua_17_12: 324590557958538342
+      impacto_agua_17_13: -136583432411497346
+      impacto_agua_17_14: 2023362983618196089
+      impacto_agua_17_15: 4501760045715479942
+      impacto_agua_17_16: -4520079216321593608
+      impacto_agua_17_17: -9042367054377229702
+      impacto_agua_17_18: -5602933477702299067
+      impacto_agua_17_19: -2438097224820997132
+      impacto_agua_17_2: -8818006913975278895
+      impacto_agua_17_20: -3259399947279714811
+      impacto_agua_17_21: 9087799848171761933
+      impacto_agua_17_22: 3394517123207492913
+      impacto_agua_17_23: -4869235196116734402
+      impacto_agua_17_24: 8095163208421434330
+      impacto_agua_17_25: 49760922048307443
+      impacto_agua_17_26: -8750008954749591997
+      impacto_agua_17_27: -1701221271758440918
+      impacto_agua_17_28: 4119864252223385410
+      impacto_agua_17_29: -7758371109205963388
+      impacto_agua_17_3: 6929288264822987222
+      impacto_agua_17_4: -7242329351537672574
+      impacto_agua_17_5: -7359832456786001584
+      impacto_agua_17_6: -7788141858762833898
+      impacto_agua_17_7: -8701377353214540926
+      impacto_agua_17_8: 682326868230630716
+      impacto_agua_17_9: -6176166468564979936
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

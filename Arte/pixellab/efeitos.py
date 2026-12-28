@@ -100,7 +100,7 @@ def efeitos():
         o[nome] = [q for k in por_direcao(e, d, sentido) for q in k]
     o["disparo"] = tingir(o["disparo"], VERDE, ACO)                    # flecha e virote saem em tom de aço, como as lâminas
     o["preparo"] = quadros("especial_carga"); o["queda"] = quadros("especial_queda")[:20]; o["nivel"] = quadros("nivel")[:20]; o["especial_espada"] = quadros("especial_espada")[1:14]; o["dardo"] = recorte("orbes", 36, 56, 40); o["orbe"] = recorte("orbes", 140, 56, 112); o["impacto"] = esvair(quadros("impacto")[:9], 2, 2); o["circulo"] = quadros("circulo")[1:]
-    o["eclipse"] = quadros("eclipse")[1:]; o["acerto"] = recorte("acertos", 48, 72, 96)[:6]; o["garra"] = recorte("acertos", 148, 72, 144)[:7]; o["tremor"] = recorte("acertos", 312, 72, 160, 144)
+    o["acerto"] = recorte("acertos", 48, 72, 96)[:6]; o["garra"] = recorte("acertos", 148, 72, 144)[:7]; o["tremor"] = recorte("acertos", 312, 72, 160, 144)
     for nome, arquivo in (("junta", "cajado_juntando"), ("carga", "cajado_carregado")):
         o[nome + "_chao"], o[nome + "_cristal"] = recorte(arquivo, 88, 88, 160, 144), recorte(arquivo, 256, 88, 144)
     o["rastro"] = [magia.rastro(i) for i in range(5)]

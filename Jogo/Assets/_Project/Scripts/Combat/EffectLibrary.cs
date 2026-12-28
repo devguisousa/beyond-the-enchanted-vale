@@ -68,6 +68,7 @@ namespace EnchantedVale.Combat
         public EffectClip wall;
         public EffectClip wallFade;
         public EffectClip meteor;
+        public EffectClip giantMeteor;
         [Header("Grimório das marés: a lua tem oito ângulos")]
         public EffectClip moon;
         public EffectClip bubble;
