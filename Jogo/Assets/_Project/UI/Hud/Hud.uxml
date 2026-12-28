@@ -30,6 +30,7 @@
             <ui:Label name="special-hint" class="hint-key" text="R" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:Label name="notice" picking-mode="Ignore" />
+        <ui:Label name="saved-note" class="wood-tag" text="Jogo salvo" picking-mode="Ignore" />
         <ui:VisualElement name="shop">
             <ui:Button name="tab-buy" text="Comprar" class="sign" />
             <ui:Button name="tab-sell" text="Vender" class="sign" />

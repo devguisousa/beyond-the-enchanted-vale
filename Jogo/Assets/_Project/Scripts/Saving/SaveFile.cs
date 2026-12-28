@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using EnchantedVale.Relations;
@@ -6,38 +7,118 @@ using UnityEngine;
 
 namespace EnchantedVale.Saving
 {
-    /// <summary>Lê e grava o jogo salvo. Escreve em um arquivo novo antes de trocar, para nunca perder o anterior.</summary>
+    /// <summary>Um jogo salvo e onde ele está.</summary>
+    public sealed class SavedGame
+    {
+        public int Space { get; internal set; }
+        /// <summary>Gravado pelo próprio jogo, e não por quem joga.</summary>
+        public bool IsAuto { get; internal set; }
+        public SaveData Data { get; internal set; }
+        public DateTime SavedAt => new DateTime(Data.savedAt, DateTimeKind.Utc).ToLocalTime();
+    }
+
+    /// <summary>
+    /// Lê e grava os jogos salvos. Cada espaço guarda uma jornada em dois arquivos: o salvo à mão (ou ao dormir) e o
+    /// automático, que nunca apaga o outro. Escreve em um arquivo novo antes de trocar, para nunca perder o anterior.
+    /// </summary>
     public static class SaveFile
     {
-        const string FileName = "save.json";
+        public const int Spaces = 4;
 
         /// <summary>Os testes apontam para outra pasta, para não tocar no jogo do jogador.</summary>
         public static string FolderOverride { get; set; }
 
         static string Folder => FolderOverride ?? Path.Combine(Application.persistentDataPath, "saves");
-        static string FilePath => Path.Combine(Folder, FileName);
-        static string BackupPath => FilePath + ".bak";
+        // o primeiro espaço usa o nome do tempo em que só havia um jogo salvo
+        static string PathOf(int space, bool auto) => Path.Combine(Folder, (space == 1 ? "save" : "save" + space) + (auto ? "_auto" : "") + ".json");
+        static string BackupOf(string path) => path + ".bak";
+        static string PictureOf(string path) => Path.ChangeExtension(path, ".png");
 
-        public static bool Write(SaveData data)
+        /// <param name="picture">Retrato do lugar, em PNG, para a lista de jogos salvos.</param>
+        public static bool Write(SaveData data, int space = 1, bool auto = false, byte[] picture = null)
         {
+            string path = PathOf(space, auto);
             try
             {
                 Directory.CreateDirectory(Folder);
-                var temporary = FilePath + ".tmp";
+                data.savedAt = DateTime.UtcNow.Ticks;
+                var temporary = path + ".tmp";
                 File.WriteAllText(temporary, JsonUtility.ToJson(data, true));
-                if (File.Exists(FilePath)) File.Replace(temporary, FilePath, BackupPath);
-                else File.Move(temporary, FilePath);
-                return true;
+                if (File.Exists(path)) File.Replace(temporary, path, BackupOf(path));
+                else File.Move(temporary, path);
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException)
             {
                 Debug.LogWarning("Falha ao salvar: " + e.Message);
                 return false;
             }
+            // daqui em diante o jogo já está salvo: o que falhar não desfaz isso
+            try
+            {
+                if (picture != null) File.WriteAllBytes(PictureOf(path), picture);
+                else File.Delete(PictureOf(path));
+                // outra jornada morava aqui, e quem joga já confirmou a troca
+                var other = Read(space, !auto);
+                if (other != null && other.journey != data.journey) Erase(PathOf(space, !auto));
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogWarning("Jogo salvo, mas sem retrato ou com sobra do anterior: " + e.Message);
+            }
+            return true;
         }
 
         /// <summary>Nulo se não há jogo salvo. Se o arquivo estiver danificado, tenta a cópia anterior.</summary>
-        public static SaveData Read() => TryRead(FilePath) ?? TryRead(BackupPath);
+        public static SaveData Read(int space = 1, bool auto = false) => TryRead(PathOf(space, auto)) ?? TryRead(BackupOf(PathOf(space, auto)));
+
+        /// <summary>O que há em um espaço, do mais novo para o mais antigo.</summary>
+        public static IReadOnlyList<SavedGame> In(int space) =>
+            new[] { false, true }.Select(auto => new SavedGame { Space = space, IsAuto = auto, Data = Read(space, auto) })
+                .Where(s => s.Data != null).OrderByDescending(s => s.Data.savedAt).ToArray();
+
+        /// <summary>O último jogo salvo entre todos, ou nulo.</summary>
+        public static SavedGame Latest() => Enumerable.Range(1, Spaces).SelectMany(In).OrderByDescending(s => s.Data.savedAt).FirstOrDefault();
+
+        /// <summary>Há arquivos no espaço, mesmo que não dê para ler.</summary>
+        public static bool IsTaken(int space) => new[] { false, true }.Any(auto => File.Exists(PathOf(space, auto)) || File.Exists(BackupOf(PathOf(space, auto))));
+
+        /// <summary>O primeiro espaço livre, ou zero se todos estão ocupados.</summary>
+        public static int FirstFree() => Enumerable.Range(1, Spaces).FirstOrDefault(s => !IsTaken(s));
+
+        /// <summary>O retrato em PNG, ou nulo em jogos salvos antes dos retratos.</summary>
+        public static byte[] ReadPicture(SavedGame saved)
+        {
+            try
+            {
+                string path = PictureOf(PathOf(saved.Space, saved.IsAuto));
+                return File.Exists(path) ? File.ReadAllBytes(path) : null;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                return null;
+            }
+        }
+
+        public static bool Delete(int space)
+        {
+            try
+            {
+                Erase(PathOf(space, false));
+                Erase(PathOf(space, true));
+                return true;
+            }
+            catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+            {
+                Debug.LogWarning("Falha ao apagar: " + e.Message);
+                return false;
+            }
+        }
+
+        static void Erase(string path)
+        {
+            if (!Directory.Exists(Folder)) return;
+            foreach (var file in new[] { path, BackupOf(path), PictureOf(path) }) File.Delete(file);
+        }
 
         static readonly (int version, string[] items)[] GearByVersion =
         {
@@ -58,6 +139,8 @@ namespace EnchantedVale.Saving
                     if (free >= 0) data.inventory[free] = new SaveData.Slot { item = id, count = 1 };
                     else data.owed = data.owed.Append(id).ToArray();
                 }
+            // antes dos espaços só havia uma jornada
+            if (string.IsNullOrEmpty(data.journey)) data.journey = SaveData.FirstJourney;
             data.version = SaveData.CurrentVersion;
             return data;
         }
@@ -68,7 +151,9 @@ namespace EnchantedVale.Saving
             {
                 if (!File.Exists(path)) return null;
                 var data = JsonUtility.FromJson<SaveData>(File.ReadAllText(path));
-                return data != null && data.version is > 0 and <= SaveData.CurrentVersion ? Upgrade(data) : null;
+                if (data == null || data.version is <= 0 or > SaveData.CurrentVersion) return null;
+                if (data.savedAt <= 0) data.savedAt = File.GetLastWriteTimeUtc(path).Ticks;
+                return Upgrade(data);
             }
             catch (Exception e) when (e is IOException or UnauthorizedAccessException or ArgumentException)
             {

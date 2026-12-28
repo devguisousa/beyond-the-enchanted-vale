@@ -74,6 +74,9 @@ namespace EnchantedVale.Sound
         public Sfx[] OdditiesHere() =>
             TryFind(hero.transform.position, out var zone) && (zone.night.clip == null || IsLate) ? zone.oddities : Array.Empty<Sfx>();
 
+        /// <summary>O id do lugar onde fica um ponto. Vazio fora do mapa.</summary>
+        public string PlaceAt(Vector2 point) => TryFind(point, out var zone) ? zone.name : string.Empty;
+
         bool IsLate => time.Clock.Hour is >= LateFrom or < LateUntil;
 
         /// <summary>Um passo do herói, no som do chão em que ele pisa.</summary>

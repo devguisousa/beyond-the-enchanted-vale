@@ -1,15 +1,18 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Template name="Options" src="Options.uxml" />
+    <ui:Template name="Saves" src="Saves.uxml" />
     <Style src="../Common/Common.uss" />
     <Style src="Menu.uss" />
     <ui:VisualElement name="pause" class="menu-screen screen-font">
         <ui:VisualElement name="pause-panel" class="wood-panel panel">
             <ui:Label text="Pausa" class="panel-title" />
             <ui:Button name="pause-continue" text="Continuar" class="wood-button menu-button" />
+            <ui:Button name="pause-save" text="Salvar jogo" class="wood-button menu-button" />
             <ui:Button name="pause-settings" text="Configurações" class="wood-button menu-button" />
             <ui:Button name="pause-quit" text="Voltar ao menu inicial" class="wood-button menu-button" />
-            <ui:Label name="pause-warning" text="O jogo salva quando você dorme. O que fez hoje se perde se sair agora." />
+            <ui:Label name="pause-warning" />
         </ui:VisualElement>
         <ui:Instance template="Options" />
+        <ui:Instance template="Saves" />
     </ui:VisualElement>
 </ui:UXML>

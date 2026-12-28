@@ -88,6 +88,8 @@ namespace EnchantedVale.Combat
         protected Vector2 ToHome => Home - (Vector2)transform.position;
         /// <summary>Persegue quem vê ou quem a feriu, até o limite do território. Passou dele, desiste até chegar perto de casa.</summary>
         protected bool Hunts { get; private set; }
+        /// <summary>Persegue às claras. Quem está de tocaia não se entrega.</summary>
+        public virtual bool IsChasing => Hunts;
 
         // o editor entra no modo de jogo sem recarregar o código, então limpa à mão
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]

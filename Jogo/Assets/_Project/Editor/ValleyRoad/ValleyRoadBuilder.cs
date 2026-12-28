@@ -7,6 +7,8 @@ using EnchantedVale.Dialogue;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
+using EnchantedVale.Sound;
+using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -128,14 +130,16 @@ namespace EnchantedVale.EditorTools
             AddExpression(BuildMorgana(hero), "Morgana", hero, time);
             var fader = BuildHud(hero, time);
             var garden = BuildGarden(time);
-            BuildPauseMenu(hero);
-            BuildInterior(hero, time, fader, BuildSaves(hero, time, garden));
+            var saves = BuildSaves(hero, time, garden);
+            BuildPauseMenu(hero, saves);
+            BuildInterior(hero, time, fader, saves);
             BuildBounds();
             BuildVillage(hero, time, fader);
             ConnectDialogues(BuildDialogueBox(time));
             ListPeople();
             BuildAmbientLight(time);
             BuildSound(hero, time);
+            SetReferences(saves, ("places", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()), ("hud", UnityEngine.Object.FindFirstObjectByType<Hud>()));
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);

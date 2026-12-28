@@ -26,6 +26,7 @@ namespace EnchantedVale.Combat
         Vector2 aim;
 
         public bool IsDisguised => state == State.Disguised;
+        public override bool IsChasing => base.IsChasing && !IsDisguised;
         // só um bom bloqueio interrompe quem é grande; pancada, não
         protected override bool FlinchesWhenHit => false;
         protected override bool ShowsPain => state is not (State.Windup or State.Strike);

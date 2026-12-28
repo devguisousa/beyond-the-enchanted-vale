@@ -13,6 +13,8 @@ namespace EnchantedVale.Saving
     public sealed class SaveData
     {
         public const int CurrentVersion = 6;
+        /// <summary>A jornada de quem jogava quando só havia um jogo salvo.</summary>
+        public const string FirstJourney = "primeira";
 
         [Serializable] public struct Slot { public string item; public int count, wear, level; }
         [Serializable] public struct Plot { public string crop; public int grownDays; public bool watered; }
@@ -20,6 +22,13 @@ namespace EnchantedVale.Saving
         [Serializable] public struct Node { public string id; public int brokenDay; }
 
         public int version = CurrentVersion;
+        /// <summary>Muda a cada jogo novo: diz se dois arquivos são da mesma história.</summary>
+        public string journey;
+        /// <summary>Quando foi gravado, em UTC, e quanto tempo de jogo havia.</summary>
+        public long savedAt;
+        public double playedSeconds;
+        /// <summary>Id do lugar, só para mostrar na lista.</summary>
+        public string place;
         public string heroName;
         public string appearance;
         public double elapsedMinutes;
@@ -28,6 +37,9 @@ namespace EnchantedVale.Saving
         public int selectedSlot;
         /// <summary>Zero em jogos salvos antes dos níveis: começa do primeiro.</summary>
         public int level, experience;
+        /// <summary>Negativo em jogos salvos ao dormir, quando tudo voltava cheio.</summary>
+        public float health = -1f, energy = -1f;
+        public float special;
         public int[] talents = Array.Empty<int>();
         /// <summary>Jogos salvos antes da loja começam com o valor inicial.</summary>
         public int coins = Wallet.StartingCoins;

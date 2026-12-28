@@ -1,11 +1,13 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <ui:Template name="Options" src="Options.uxml" />
+    <ui:Template name="Saves" src="Saves.uxml" />
     <Style src="../Common/Common.uss" />
     <Style src="Menu.uss" />
     <ui:VisualElement name="menu" class="menu-screen screen-font">
         <ui:Label name="title" text="Beyond the&#10;Enchanted Vale" />
         <ui:VisualElement name="home" class="panel plain">
             <ui:Button name="continue" class="wood-button menu-button" />
+            <ui:Button name="load" text="Carregar jogo" class="wood-button menu-button" />
             <ui:Button name="new-game" text="Novo jogo" class="wood-button menu-button" />
             <ui:Button name="settings" text="Configurações" class="wood-button menu-button" />
             <ui:Button name="quit" text="Sair" class="wood-button menu-button" />
@@ -15,10 +17,11 @@
             <ui:VisualElement name="appearance-row" />
             <ui:Label name="name-label" text="Nome" />
             <ui:TextField name="hero-name" />
-            <ui:Label name="overwrite-warning" text="Seu jogo salvo só será substituído quando você dormir no jogo novo." />
+            <ui:Label name="overwrite-warning" />
             <ui:Button name="start" text="Começar" class="wood-button menu-button" />
             <ui:Button name="naming-back" text="Voltar" class="wood-button menu-button" />
         </ui:VisualElement>
         <ui:Instance template="Options" />
+        <ui:Instance template="Saves" />
     </ui:VisualElement>
 </ui:UXML>

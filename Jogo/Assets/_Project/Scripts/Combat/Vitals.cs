@@ -55,6 +55,13 @@ namespace EnchantedVale.Combat
         public void Heal(float amount) => Health = Math.Min(MaxHealth, Health + amount);
         public void Recover(float energy) => Energy = Math.Min(MaxEnergy, Energy + energy);
 
+        /// <summary>Depois de carregar. Ninguém volta caído.</summary>
+        public void Load(float health, float energy)
+        {
+            Health = Math.Clamp(health, 1f, MaxHealth);
+            Energy = Math.Clamp(energy, 0f, MaxEnergy);
+        }
+
         public void Restore()
         {
             Health = MaxHealth;

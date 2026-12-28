@@ -38,9 +38,6 @@ Label { margin: 0; padding: 0; }
 }
 .menu-button:hover, .menu-button:focus { translate: -4px 0; }
 
-#continue { flex-direction: row; align-items: center; justify-content: center; }
-#continue #saved-day { margin-left: 4px; }
-
 #appearance-row { flex-direction: row; flex-shrink: 0; justify-content: center; margin-bottom: 5px; }
 
 .appearance {
@@ -124,3 +121,44 @@ Label { margin: 0; padding: 0; }
     -unity-slice-left: 4; -unity-slice-right: 4; -unity-slice-top: 5; -unity-slice-bottom: 6;
 }
 .option-slide SliderInt:hover .unity-base-slider__dragger, .option-slide SliderInt:focus .unity-base-slider__dragger { background-image: url("../../Art/UI/Frames/botao_sobre.png"); }
+
+/* ---------------------------------------------------------------- jogos salvos */
+#saves { width: 468px; height: 332px; padding-top: 13px; padding-bottom: 11px; }
+#menu #saves { margin-right: 60px; }
+#saves.asking { width: 400px; height: 138px; }
+#menu #saves.asking { margin-right: 94px; }
+#saves-list { flex-direction: row; flex-wrap: wrap; justify-content: space-between; flex-grow: 1; }
+#saves-back { align-self: center; width: 120px; flex-shrink: 0; }
+#saves-note { position: absolute; left: 20px; bottom: 13px; width: 140px; font-size: 14px; color: rgb(255, 206, 150); white-space: normal; }
+
+.space { width: 210px; height: 118px; margin-bottom: 5px; }
+.space-open {
+    position: absolute;
+    left: 0; right: 0; top: 0; bottom: 0;
+    margin: 0;
+    padding: 5px;
+    border-width: 0;
+    border-radius: 0;
+    font-size: 16px;
+    color: rgb(168, 146, 132);
+    -unity-text-align: middle-center;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../../Art/UI/Frames/espaco.png");
+    -unity-slice-left: 6; -unity-slice-right: 6; -unity-slice-top: 6; -unity-slice-bottom: 6;
+}
+.space-open:hover, .space-open:focus { color: rgb(255, 232, 168); background-image: url("../../Art/UI/Frames/espaco_escolhido.png"); }
+.space-open:disabled { opacity: 1; }
+.space-picture { position: absolute; left: 5px; top: 5px; width: 200px; height: 64px; align-items: center; justify-content: center; background-color: rgb(24, 18, 28); }
+.space-face { width: 44px; height: 54px; }
+.space-lines { position: absolute; left: 9px; right: 9px; top: 69px; }
+.space-lines > Label { font-size: 14px; height: 14px; -unity-text-align: middle-left; color: rgb(196, 176, 150); }
+.space-lines > .space-name { font-size: 17px; height: 17px; color: rgb(255, 232, 168); }
+.space-here { position: absolute; left: 5px; top: 5px; padding: 0 5px 1px 5px; font-size: 13px; color: rgb(255, 232, 168); }
+.space-small { position: absolute; height: 18px; padding: 0 6px 2px 6px; font-size: 13px; }
+.space-erase { right: 7px; top: 7px; }
+.space-older { right: 7px; top: 48px; }
+
+#saves-ask { flex-grow: 1; justify-content: center; align-items: center; }
+#saves-question { width: 340px; font-size: 18px; white-space: normal; -unity-text-align: middle-center; margin-bottom: 14px; }
+#saves-answers { flex-direction: row; justify-content: center; }
+#saves-answers > Button { width: 130px; margin: 0 6px; }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using EnchantedVale.Combat;
@@ -5,12 +6,17 @@ using EnchantedVale.Farming;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.Relations;
+using EnchantedVale.Sound;
+using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEngine;
 
 namespace EnchantedVale.Saving
 {
-    /// <summary>Junta o estado de todos os sistemas para salvar, e devolve a cada um ao carregar.</summary>
+    /// <summary>
+    /// Junta o estado de todos os sistemas para salvar, e devolve a cada um ao carregar.
+    /// Também salva sozinho ao chegar em outra região e ao amanhecer, sempre fora de perigo.
+    /// </summary>
     [DefaultExecutionOrder(-40)]
     public sealed class SaveManager : MonoBehaviour
     {
@@ -18,8 +24,21 @@ namespace EnchantedVale.Saving
         [SerializeField] PlayerController player;
         [SerializeField] GameTime time;
         [SerializeField] Garden garden;
+        [SerializeField] MusicDirector places;
+        [SerializeField] Hud hud;
+
+        const float DangerRange = 10f, ShelterSeconds = 3f, HeadRoom = 0.8f;
 
         readonly List<string> owed = new();
+        string region;
+        bool isDue;
+        double played;
+
+        /// <summary>Quando esta jornada foi salva pela última vez, ou nulo.</summary>
+        public DateTime? LastSaved { get; private set; }
+
+        /// <summary>Em luta, ou com alguém no encalço do herói.</summary>
+        public bool IsInDanger => places.IsFightOn || Enemy.Alive.Any(e => e.IsChasing && Vector2.Distance(e.transform.position, player.transform.position) < DangerRange);
 
         void Start()
         {
@@ -27,11 +46,37 @@ namespace EnchantedVale.Saving
             player.SetAppearance(catalog.Appearance(GameSession.AppearanceId));
             if (GameSession.Loaded != null) Apply(GameSession.Loaded);
             player.Inventory.Items.Changed += DeliverOwed;
+            time.DayStarted += ExpectSave;
+            region = RegionHere();
+        }
+
+        void ExpectSave(int day) => isDue = true;
+
+        string RegionHere() => Places.RegionOf(places.PlaceAt(player.transform.position));
+
+        void Update()
+        {
+            played += Time.deltaTime;
+            var here = RegionHere();
+            if (here != null && here != region)
+            {
+                region = here;
+                isDue = true;
+            }
+            if (isDue && player.CanAct && !IsInDanger) SaveAlone();
+        }
+
+        void SaveAlone()
+        {
+            isDue = false;
+            // se falhar, tenta de novo na próxima região: avisar no meio da andança só atrapalharia
+            if (Write(auto: true)) hud.ShowSaved();
         }
 
         void OnDestroy()
         {
             if (player != null) player.Inventory.Items.Changed -= DeliverOwed;
+            time.DayStarted -= ExpectSave;
         }
 
         /// <summary>Entrega, um por um, o que ficou devendo por falta de espaço.</summary>
@@ -46,13 +91,43 @@ namespace EnchantedVale.Saving
             player.Inventory.Announce(item, 1);
         }
 
-        public bool Save() => SaveFile.Write(Capture());
+        /// <summary>Salva no espaço desta jornada.</summary>
+        public bool Save()
+        {
+            isDue = false;
+            return Write(auto: false);
+        }
+
+        /// <summary>Salva em outro espaço, e a jornada continua nele.</summary>
+        public bool SaveIn(int space)
+        {
+            int before = GameSession.Space;
+            GameSession.Space = space;
+            if (Save()) return true;
+            GameSession.Space = before;
+            return false;
+        }
+
+        bool Write(bool auto)
+        {
+            var data = Capture();
+            if (!SaveFile.Write(data, GameSession.Space, auto, SavePicture.Take(player.transform.position + Vector3.up * HeadRoom))) return false;
+            LastSaved = DateTime.Now;
+            return true;
+        }
 
         public SaveData Capture()
         {
             var bag = player.Inventory.Items;
+            var combat = player.GetComponent<HeroCombat>();
             return new SaveData
             {
+                journey = GameSession.Journey,
+                playedSeconds = played,
+                place = places.PlaceAt(player.transform.position),
+                health = combat.Vitals.Health,
+                energy = combat.Vitals.Energy,
+                special = combat.Special.Value,
                 heroName = player.HeroName,
                 appearance = player.Appearance.Id,
                 elapsedMinutes = time.Clock.ElapsedMinutes,
@@ -81,7 +156,13 @@ namespace EnchantedVale.Saving
             player.Inventory.Select(data.selectedSlot);
             player.Inventory.Wallet.Load(data.coins);
             player.Growth.Load(data.level, data.experience, data.talents);
-            player.GetComponent<HeroCombat>().Vitals.Restore();
+            var combat = player.GetComponent<HeroCombat>();
+            if (data.health > 0f) combat.Vitals.Load(data.health, data.energy);
+            else combat.Vitals.Restore();
+            combat.Special.Add(data.special);
+            combat.Shelter(ShelterSeconds); // quem salvou em uma gruta tem tempo de olhar em volta
+            played = data.playedSeconds;
+            LastSaved = new DateTime(data.savedAt, DateTimeKind.Utc).ToLocalTime();
             for (int i = 0; i < garden.Plots.Count && i < data.garden.Length; i++)
                 garden.Plots[i].Load(catalog.Crop(data.garden[i].crop), data.garden[i].grownDays, data.garden[i].watered);
             foreach (var node in ResourceNode.All.ToArray()) node.Load(data.nodes.FirstOrDefault(n => n.id == node.Id).brokenDay);

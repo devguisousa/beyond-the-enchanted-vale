@@ -81,10 +81,10 @@ namespace EnchantedVale.EditorTools
             return saves;
         }
 
-        static void BuildPauseMenu(PlayerController hero)
+        static void BuildPauseMenu(PlayerController hero, SaveManager saves)
         {
             var document = NewDocument("Pause Menu", MenuUi + "/PauseMenu.uxml", 20);
-            SetReferences(document.gameObject.AddComponent<PauseMenu>(), ("player", hero));
+            SetReferences(document.gameObject.AddComponent<PauseMenu>(), ("player", hero), ("saves", saves), ("catalog", AssetDatabase.LoadAssetAtPath<GameCatalog>(Root + "/ScriptableObjects/GameCatalog.asset")));
         }
 
         static void BuildMainMenu()

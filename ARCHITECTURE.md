@@ -50,11 +50,14 @@ PlayerInventory -> Inventory (regra) -> Hud
 ## Menus e salvamento
 ```
 MainMenu -> GameSession (nome ou jogo salvo) -> cena ValleyRoad -> SaveManager.Apply
-Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
+Bed, pausa, região nova ou amanhecer -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 ```
 - `SaveData` guarda só ids e números. `GameCatalog` encontra o item ou a planta pelo id.
 - `SaveFile` grava em arquivo temporário antes de trocar e mantém a versão anterior. Se o arquivo estiver danificado, usa a cópia.
-- Mudou o formato: aumentar `SaveData.CurrentVersion` e tratar a versão antiga.
+- Cada espaço tem dois arquivos, `saveN.json` (à mão ou ao dormir) e `saveN_auto.json`, com um retrato `.png` ao lado. O espaço 1 é `save.json`, o nome de quando só havia um jogo. `journey` diz se os dois são da mesma história: gravar outra jornada no espaço apaga a anterior.
+- `SaveManager` salva sozinho quando a região muda (`Places.RegionOf`) ou o dia começa, e espera o herói estar livre e fora de perigo. Lugar novo: dar nome e região em `Places`.
+- `SavesPanel` é a mesma tela para carregar, salvar e abrir lugar para um jogo novo.
+- Campo novo com valor inicial que serve para jogos antigos não muda a versão. Mudou o sentido de um campo: aumentar `SaveData.CurrentVersion` e tratar a versão antiga.
 - Canteiros são salvos pela ordem. Novos canteiros entram sempre no fim da lista.
 - Nome da empresa e do produto definem a pasta do salvamento. Não mudar sem migrar.
 - `GameSettings` guarda preferências do jogador fora do jogo salvo. Cada opção tem uma propriedade, e quem a usa lê na hora. Opção nova: criar a propriedade, usar no jogo e só então pôr a linha em `OptionsPanel`.

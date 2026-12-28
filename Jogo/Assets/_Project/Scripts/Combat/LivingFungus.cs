@@ -21,6 +21,7 @@ namespace EnchantedVale.Combat
         bool hit;
 
         public bool IsAsleep => state == State.Asleep;
+        public override bool IsChasing => base.IsChasing && !IsAsleep;
         float Elapsed => Now - since;
 
         protected override void Awake()

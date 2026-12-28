@@ -41,7 +41,8 @@ namespace EnchantedVale.UI
         DialogueBox talk;
         ShopWindow shop;
         ForgeWindow forge;
-        float noticeUntil;
+        float noticeUntil, savedUntil;
+        Label saved;
         Label clock, hint, itemName, coins;
         PlayerInventory inventory;
         ItemCard card;
@@ -81,6 +82,7 @@ namespace EnchantedVale.UI
             specialHint = root.Q("special-hint");
             notice = root.Q<Label>("notice");
             notice.text = string.Empty;
+            saved = root.Q<Label>("saved-note");
             eatRow = root.Q("eat-row");
             eatRow.style.display = DisplayStyle.None;
             inventory.Received += ShowNotice;
@@ -178,6 +180,7 @@ namespace EnchantedVale.UI
             var held = inventory.Selected;
             eatRow.style.display = !held.IsEmpty && held.Item.Healing > 0 && state.Health < state.MaxHealth && player.CanAct ? DisplayStyle.Flex : DisplayStyle.None;
             if (notice.text.Length > 0 && Time.time > noticeUntil) notice.text = string.Empty;
+            saved.EnableInClassList("showing", Time.time < savedUntil);
             notice.style.display = notice.text.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
@@ -186,6 +189,9 @@ namespace EnchantedVale.UI
             notice.text = $"+{count} {item.DisplayName}" + (coins > 0 ? $"\n+{coins} moedas" : string.Empty);
             noticeUntil = Time.time + 2f;
         }
+
+        /// <summary>Um aviso pequeno no canto: o jogo salvou sozinho.</summary>
+        public void ShowSaved() => savedUntil = Time.time + 2f;
 
         void ShowWarning(string message)
         {

@@ -1,3 +1,4 @@
+using System.Linq;
 using EnchantedVale.Player;
 using EnchantedVale.Saving;
 using UnityEngine;
@@ -6,7 +7,7 @@ using UnityEngine.UIElements;
 
 namespace EnchantedVale.Menu
 {
-    /// <summary>Menu inicial: continuar, jogo novo com nome, configurações e sair.</summary>
+    /// <summary>Menu inicial: continuar, carregar, jogo novo com nome, configurações e sair.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class MainMenu : MonoBehaviour
     {
@@ -15,11 +16,13 @@ namespace EnchantedVale.Menu
         [SerializeField] GameCatalog catalog;
 
         VisualElement home, naming, title;
-        Button resume, start;
+        Button resume, load, start;
         TextField heroName;
         Label warning;
         OptionsPanel options;
-        SaveData saved;
+        SavesPanel spaces;
+        SavedGame saved;
+        int space;
         HeroAppearance chosen;
 
         void Start()
@@ -35,16 +38,10 @@ namespace EnchantedVale.Menu
             warning = root.Q<Label>("overwrite-warning");
             options = new OptionsPanel(root);
 
-            saved = SaveFile.Read();
-            resume.SetEnabled(saved != null);
-            resume.text = saved == null ? "Continuar" : string.Empty;
-            if (saved != null)
-            {
-                // o número vai à parte, na fonte em que o 5 não parece um S
-                resume.Add(new Label($"Continuar: {GameSession.CleanName(saved.heroName)}, dia") { pickingMode = PickingMode.Ignore });
-                resume.Add(new Label(saved.day.ToString()) { name = "saved-day", pickingMode = PickingMode.Ignore });
-            }
-            resume.clicked += () => { GameSession.Continue(saved); SceneManager.LoadScene(GameScene); };
+            spaces = new SavesPanel(root, catalog);
+            load = root.Q<Button>("load");
+            resume.clicked += () => Resume(saved);
+            load.clicked += () => { Show(null); spaces.OpenToLoad(Resume, () => Show(home)); };
 
             var choices = root.Q("appearance-row");
             foreach (var appearance in catalog.Appearances)
@@ -65,8 +62,7 @@ namespace EnchantedVale.Menu
             }
 
             heroName.maxLength = GameSession.MaxNameLength;
-            warning.style.display = saved == null ? DisplayStyle.None : DisplayStyle.Flex;
-            root.Q<Button>("new-game").clicked += () => { Show(naming); heroName.Focus(); };
+            root.Q<Button>("new-game").clicked += OpenNaming;
             start.clicked += StartNew;
             heroName.RegisterCallback<KeyDownEvent>(e =>
             {
@@ -80,8 +76,42 @@ namespace EnchantedVale.Menu
 
         void StartNew()
         {
-            GameSession.StartNew(heroName.value, chosen.Id);
+            if (space > 0)
+            {
+                StartIn(space);
+                return;
+            }
+            Show(null);
+            spaces.OpenToReplace(StartIn, () => Show(naming));
+        }
+
+        void StartIn(int chosenSpace)
+        {
+            GameSession.StartNew(heroName.value, chosen.Id, chosenSpace);
             SceneManager.LoadScene(GameScene);
+        }
+
+        void OpenNaming()
+        {
+            space = SaveFile.FirstFree();
+            warning.text = space > 0 ? $"Este jogo vai ficar no espaço {space}." : "Todos os espaços estão ocupados. No próximo passo, você escolhe qual dá lugar a este.";
+            Show(naming);
+            heroName.Focus();
+        }
+
+        static void Resume(SavedGame game)
+        {
+            GameSession.Continue(game.Data, game.Space);
+            SceneManager.LoadScene(GameScene);
+        }
+
+        /// <summary>O último jogo salvo, de qualquer espaço. Muda se alguém apagar um deles.</summary>
+        void RefreshSaved()
+        {
+            saved = SaveFile.Latest();
+            resume.SetEnabled(saved != null);
+            load.SetEnabled(Enumerable.Range(1, SaveFile.Spaces).Any(SaveFile.IsTaken));
+            resume.text = saved == null ? "Continuar" : $"Continuar: {GameSession.CleanName(saved.Data.heroName)}, dia {saved.Data.day}";
         }
 
         void Choose(VisualElement row, Button button, HeroAppearance appearance)
@@ -94,6 +124,7 @@ namespace EnchantedVale.Menu
         {
             home.style.display = panel == home ? DisplayStyle.Flex : DisplayStyle.None;
             naming.style.display = panel == naming ? DisplayStyle.Flex : DisplayStyle.None;
+            if (panel == home) RefreshSaved();
             // as outras telas precisam da altura toda
             title.style.display = panel == home ? DisplayStyle.Flex : DisplayStyle.None;
             if (panel == home) (saved != null ? resume : home.Q<Button>("new-game")).Focus();

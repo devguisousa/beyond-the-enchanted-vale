@@ -289,3 +289,7 @@ Label { margin: 0; padding: 0; }
 #experience-fill { height: 1px; background-color: rgb(255, 208, 92); }
 #special-hint { position: absolute; left: 134px; top: 31px; }
 #notice { position: absolute; left: 200px; right: 200px; top: 64px; padding: 3px 8px 4px 8px; background-color: rgba(24, 33, 54, 0.82); font-size: 15px; -unity-text-align: middle-center; color: rgb(255, 236, 180); text-shadow: 1px 1px 0 rgb(24, 20, 34); }
+
+/* o jogo salvou sozinho: aparece no canto e some, sem pedir atenção */
+#saved-note { position: absolute; right: 8px; top: 56px; padding: 0 7px 1px 7px; font-size: 14px; color: rgb(222, 196, 158); opacity: 0; transition-property: opacity; transition-duration: 0.35s; }
+#saved-note.showing { opacity: 1; }

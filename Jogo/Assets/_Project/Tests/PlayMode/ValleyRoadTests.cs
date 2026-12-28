@@ -1511,6 +1511,103 @@ namespace EnchantedVale.Tests
         }
 
         [UnityTest]
+        public IEnumerator SalvaSozinhoAoMudarDeRegiao()
+        {
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsNull(SaveFile.Latest(), "começar não é mudar de região");
+            yield return EnterCave();
+            yield return new WaitForSeconds(0.3f);
+            var saved = SaveFile.Latest();
+            Assert.IsNotNull(saved, "chegar na gruta deveria salvar");
+            Assert.IsTrue(saved.IsAuto);
+            Assert.AreEqual("gruta", saved.Data.place);
+            Assert.IsNotNull(SaveFile.ReadPicture(saved));
+            Assert.IsNull(SaveFile.Read(), "o automático não cria um salvo à mão");
+        }
+
+        [UnityTest]
+        public IEnumerator SalvaNaPausaEVoltaComoEstava()
+        {
+            var pause = UnityEngine.Object.FindFirstObjectByType<PauseMenu>();
+            var combat = player.GetComponent<HeroCombat>();
+            combat.Vitals.Hurt(10f);
+            float health = combat.Vitals.Health;
+            Vector2 place = player.transform.position;
+            yield return Tap(Key.Escape);
+            Press(pause, "pause-save");
+            Press(pause, "space-3");
+            Assert.AreEqual(3, SaveFile.Latest().Space);
+            Assert.AreEqual(3, GameSession.Space, "dali em diante, a jornada é deste espaço");
+
+            Press(pause, "pause-save");
+            long first = SaveFile.Read(3).savedAt;
+            Press(pause, "space-3");
+            Assert.AreEqual(first, SaveFile.Read(3).savedAt, "salvar por cima pergunta antes");
+            Press(pause, "saves-no");
+            Press(pause, "space-3");
+            Press(pause, "saves-yes");
+            Assert.Greater(SaveFile.Read(3).savedAt, first);
+            Press(pause, "pause-continue");
+
+            var saved = SaveFile.Latest();
+            GameSession.Continue(saved.Data, saved.Space);
+            yield return LoadValley();
+            Assert.AreEqual(health, player.GetComponent<HeroCombat>().Vitals.Health, 0.01f, "carregar não cura");
+            Assert.Less(Vector2.Distance(place, player.transform.position), 0.1f);
+        }
+
+        [UnityTest]
+        public IEnumerator NaoSalvaComPerigoPorPerto()
+        {
+            yield return EnterCave();
+            yield return new WaitForSeconds(0.3f);
+            var saves = UnityEngine.Object.FindFirstObjectByType<SaveManager>();
+            Assert.IsFalse(saves.IsInDanger, "na entrada, ninguém viu o herói");
+            player.GetComponent<HeroCombat>().Shelter(20f);
+            yield return Approach(Enemy.Alive.OfType<Slime>().First(), 1.5f);
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsTrue(saves.IsInDanger);
+            yield return Tap(Key.Escape);
+            var pause = UnityEngine.Object.FindFirstObjectByType<PauseMenu>();
+            Assert.IsFalse(pause.GetComponent<UIDocument>().rootVisualElement.Q<Button>("pause-save").enabledSelf);
+            Press(pause, "pause-continue");
+        }
+
+        [UnityTest]
+        public IEnumerator MenuCarregaApagaETrocaDeEspaco()
+        {
+            for (int space = 1; space <= SaveFile.Spaces; space++)
+                SaveFile.Write(new SaveData { heroName = "Jogo" + space, journey = "j" + space, day = space, heroPosition = player.transform.position }, space);
+            yield return SceneManager.LoadSceneAsync("MainMenu");
+            yield return null;
+            var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
+            var root = menu.GetComponent<UIDocument>().rootVisualElement;
+            Assert.AreEqual("Continuar: Jogo4, dia 4", root.Q<Button>("continue").text);
+            Press(menu, "load");
+            Press(menu, "space-4-erase");
+            Press(menu, "saves-no");
+            Assert.IsTrue(SaveFile.IsTaken(4));
+            Press(menu, "space-4-erase");
+            Press(menu, "saves-yes");
+            Assert.IsFalse(SaveFile.IsTaken(4));
+            Press(menu, "saves-back");
+            Assert.AreEqual("Continuar: Jogo3, dia 3", root.Q<Button>("continue").text);
+
+            SaveFile.Write(new SaveData { heroName = "Jogo4", journey = "j4" }, 4);
+            Press(menu, "new-game");
+            root.Q<TextField>("hero-name").value = "Ana";
+            Press(menu, "start");
+            Press(menu, "space-2");
+            Press(menu, "saves-yes");
+            yield return null;
+            yield return null;
+            Assert.AreEqual(2, GameSession.Space);
+            Assert.AreEqual("Jogo2", SaveFile.Read(2).heroName, "o antigo só sai quando o novo salvar");
+            UnityEngine.Object.FindFirstObjectByType<SaveManager>().Save();
+            Assert.AreEqual("Ana", SaveFile.Read(2).heroName);
+        }
+
+        [UnityTest]
         public IEnumerator MenuComecaJogoNovoComONome()
         {
             yield return SceneManager.LoadSceneAsync("MainMenu");
@@ -1948,11 +2045,33 @@ namespace EnchantedVale.Tests
             yield return Shot(folder, "pausa");
             Press(UnityEngine.Object.FindFirstObjectByType<PauseMenu>(), "pause-continue");
 
-            UnityEngine.Object.FindFirstObjectByType<SaveManager>().Save();
+            // uma lista como a de quem já joga: três jornadas, uma com salvo à mão e automático
+            var keeper = UnityEngine.Object.FindFirstObjectByType<SaveManager>();
+            keeper.SaveIn(1);
+            foreach (var (spot, space) in new[] { ("Cave Entrance Inside", 2), ("Ruin Stairs Inside", 3) })
+            {
+                var spotObject = GameObject.Find(spot);
+                if (spotObject == null) continue;
+                player.Teleport(spotObject.transform.position, Vector2.up);
+                yield return new WaitForSeconds(0.5f);
+                keeper.SaveIn(space);
+            }
+            yield return Tap(Key.Escape);
+            var pauseMenu = UnityEngine.Object.FindFirstObjectByType<PauseMenu>();
+            Press(pauseMenu, "pause-save");
+            yield return Shot(folder, "salvar");
+            Press(pauseMenu, "space-1");
+            yield return Shot(folder, "salvar_pergunta");
+            Press(pauseMenu, "saves-no");
+            Press(pauseMenu, "saves-back");
+            Press(pauseMenu, "pause-continue");
             yield return SceneManager.LoadSceneAsync("MainMenu");
             yield return null;
             var menu = UnityEngine.Object.FindFirstObjectByType<MainMenu>();
             yield return Shot(folder, "menu");
+            Press(menu, "load");
+            yield return Shot(folder, "carregar");
+            Press(menu, "saves-back");
             Press(menu, "new-game");
             Press(menu, "appearance-woman");
             menu.GetComponent<UIDocument>().rootVisualElement.Q<TextField>("hero-name").value = "Ana";

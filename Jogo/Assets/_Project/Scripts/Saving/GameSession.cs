@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace EnchantedVale.Saving
@@ -12,16 +13,23 @@ namespace EnchantedVale.Saving
         public static string HeroName { get; private set; } = DefaultName;
 
         public static string AppearanceId { get; private set; }
+        /// <summary>O espaço em que esta jornada é gravada.</summary>
+        public static int Space { get; set; } = 1;
+        public static string Journey { get; private set; }
 
-        public static void StartNew(string heroName, string appearanceId = null)
+        public static void StartNew(string heroName, string appearanceId = null, int space = 1)
         {
+            Space = space;
+            Journey = Guid.NewGuid().ToString("N");
             AppearanceId = appearanceId;
             Loaded = null;
             HeroName = CleanName(heroName);
         }
 
-        public static void Continue(SaveData data)
+        public static void Continue(SaveData data, int space = 1)
         {
+            Space = space;
+            Journey = data.journey;
             Loaded = data;
             AppearanceId = data.appearance;
             HeroName = CleanName(data.heroName);
@@ -42,6 +50,8 @@ namespace EnchantedVale.Saving
             Loaded = null;
             HeroName = DefaultName;
             AppearanceId = null;
+            Space = 1;
+            Journey = Guid.NewGuid().ToString("N");
         }
     }
 }

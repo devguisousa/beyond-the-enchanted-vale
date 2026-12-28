@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="../Common/Common.uss" />
+    <Style src="Menu.uss" />
+    <ui:VisualElement name="saves" class="wood-panel">
+        <ui:Label name="saves-title" class="panel-title" />
+        <ui:VisualElement name="saves-list" />
+        <ui:VisualElement name="saves-ask">
+            <ui:Label name="saves-question" />
+            <ui:VisualElement name="saves-answers">
+                <ui:Button name="saves-yes" class="wood-button" />
+                <ui:Button name="saves-no" text="Não" class="wood-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="saves-note" />
+        <ui:Button name="saves-back" text="Voltar" class="wood-button" />
+    </ui:VisualElement>
+</ui:UXML>
