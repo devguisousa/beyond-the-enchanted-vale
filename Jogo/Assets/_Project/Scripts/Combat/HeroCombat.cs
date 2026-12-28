@@ -24,6 +24,7 @@ namespace EnchantedVale.Combat
         const int Frames = 8, Views = 5, GuardGroup = 2;
         const float DodgeEnergy = 22f, DodgeSpeed = 9f, DodgeSeconds = 0.2f, DodgeSafeSeconds = 0.3f;
         const float HurtSafeSeconds = 0.8f, CounterSeconds = 1.3f, CounterPower = 2f, GuardPace = 0.45f, ChilledPace = 0.5f;
+        const float GuardRest = 0.45f;
         const int ReferenceWidth = 640, ReferenceHeight = 360;
 
         [SerializeField] CharacterView view;
@@ -35,7 +36,7 @@ namespace EnchantedVale.Combat
 
         PlayerController player;
         HeroMagic magic;
-        float safeUntil, counterUntil, guardSince = -1f, hurtUntil, comboUntil, chilledUntil;
+        float safeUntil, counterUntil, guardSince = -1f, guardLowered = -9f, hurtUntil, comboUntil, chilledUntil;
         int combo;
         bool swinging, queued;
         Coroutine eating;
@@ -109,13 +110,20 @@ namespace EnchantedVale.Combat
 
         void Raise()
         {
-            if (!IsGuarding) guardSince = Time.time;
+            if (!IsGuarding)
+            {
+                magic.CancelCharge();
+                // erguer e baixar sem parar não conta: o bloqueio perfeito pede que se leia o golpe
+                bool tooSoon = Time.time - guardLowered < GuardRest;
+                guardSince = tooSoon ? Time.time - Guard.PreciseSeconds - 0.01f : Time.time;
+            }
             player.Pace = GuardPace;
             view.Override(player.Appearance.ActionFrames[FrameIndex(GuardGroup, view.Facing.View, Time.time - guardSince > 0.07f ? 1 : 0)]);
         }
 
         void Lower()
         {
+            if (IsGuarding) guardLowered = Time.time;
             guardSince = -1f;
             player.Pace = 1f;
             if (!swinging) view.ClearOverride();

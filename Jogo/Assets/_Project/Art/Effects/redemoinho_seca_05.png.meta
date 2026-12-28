@@ -1,0 +1,949 @@
+fileFormatVersion: 2
+guid: 09412f853b7c9987192d75ea7a6440a6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3865977479786830089
+    second: redemoinho_seca_05_0
+  - first:
+      213: 4410653680297631663
+    second: redemoinho_seca_05_1
+  - first:
+      213: 2261027474465262575
+    second: redemoinho_seca_05_2
+  - first:
+      213: -8748649466824168114
+    second: redemoinho_seca_05_3
+  - first:
+      213: -4225753156937179847
+    second: redemoinho_seca_05_4
+  - first:
+      213: 6284100902690575626
+    second: redemoinho_seca_05_5
+  - first:
+      213: 4402957234630494289
+    second: redemoinho_seca_05_6
+  - first:
+      213: 8300077053178173529
+    second: redemoinho_seca_05_7
+  - first:
+      213: -5991660818731793718
+    second: redemoinho_seca_05_8
+  - first:
+      213: -7697851755503138856
+    second: redemoinho_seca_05_9
+  - first:
+      213: -7145386980702920077
+    second: redemoinho_seca_05_10
+  - first:
+      213: 6341689353605607276
+    second: redemoinho_seca_05_11
+  - first:
+      213: 5231199718762218168
+    second: redemoinho_seca_05_12
+  - first:
+      213: 1126892468478249889
+    second: redemoinho_seca_05_13
+  - first:
+      213: -4830517030856187585
+    second: redemoinho_seca_05_14
+  - first:
+      213: 6887794516842757234
+    second: redemoinho_seca_05_15
+  - first:
+      213: -3308999687908860656
+    second: redemoinho_seca_05_16
+  - first:
+      213: -1011157123791449669
+    second: redemoinho_seca_05_17
+  - first:
+      213: 8414395084196226694
+    second: redemoinho_seca_05_18
+  - first:
+      213: -5975379286723699744
+    second: redemoinho_seca_05_19
+  - first:
+      213: 6001942551296602556
+    second: redemoinho_seca_05_20
+  - first:
+      213: 4480383127763110453
+    second: redemoinho_seca_05_21
+  - first:
+      213: 2751690355567060910
+    second: redemoinho_seca_05_22
+  - first:
+      213: -5200682890466069439
+    second: redemoinho_seca_05_23
+  - first:
+      213: -3589871019638562477
+    second: redemoinho_seca_05_24
+  - first:
+      213: 9032563801058033672
+    second: redemoinho_seca_05_25
+  - first:
+      213: -495710217029477287
+    second: redemoinho_seca_05_26
+  - first:
+      213: 3717827832153017009
+    second: redemoinho_seca_05_27
+  - first:
+      213: 5086853429262398990
+    second: redemoinho_seca_05_28
+  - first:
+      213: -9015091554240239580
+    second: redemoinho_seca_05_29
+  - first:
+      213: -8252101190784447904
+    second: redemoinho_seca_05_30
+  - first:
+      213: -4015627624061077839
+    second: redemoinho_seca_05_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.4722222}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: redemoinho_seca_05_0
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 80
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f665a707f9495ac0800000000000000
+      internalID: -3865977479786830089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_1
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 106
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fafd861572ac53d30800000000000000
+      internalID: 4410653680297631663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_2
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 76
+        width: 30
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb86e23288c06f10800000000000000
+      internalID: 2261027474465262575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_3
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 95
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4de88989ad869680800000000000000
+      internalID: -8748649466824168114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_4
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 95
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d164c84eb1b55c0800000000000000
+      internalID: -4225753156937179847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_5
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 66
+        width: 44
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a055595f97c953750800000000000000
+      internalID: 6284100902690575626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_6
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 90
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 158036be6427a1d30800000000000000
+      internalID: 4402957234630494289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_7
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 72
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9585e0baa1ccf2370800000000000000
+      internalID: 8300077053178173529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_8
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 71
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac28dd40b3859dca0800000000000000
+      internalID: -5991660818731793718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_9
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 84
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d74e930d9cbb2590800000000000000
+      internalID: -7697851755503138856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_10
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 64
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3726080266c76dc90800000000000000
+      internalID: -7145386980702920077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_11
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 66
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6fe98d0ed4320850800000000000000
+      internalID: 6341689353605607276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_12
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 75
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b202f99d64f89840800000000000000
+      internalID: 5231199718762218168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_13
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 61
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab85b3cab683af00800000000000000
+      internalID: 1126892468478249889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_14
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 59
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f31a7568a5e86fcb0800000000000000
+      internalID: -4830517030856187585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_15
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 56
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27cbb46be9c569f50800000000000000
+      internalID: 6887794516842757234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_16
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 50
+        width: 6
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01d5050d0521412d0800000000000000
+      internalID: -3308999687908860656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_17
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 60
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb11e4804f5a7f1f0800000000000000
+      internalID: -1011157123791449669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_18
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 45
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6862f496fbfe5c470800000000000000
+      internalID: 8414395084196226694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_19
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 66
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eb5b989230331da0800000000000000
+      internalID: -5975379286723699744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_20
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 36
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1f55463fe2b4350800000000000000
+      internalID: 6001942551296602556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_21
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 44
+        width: 25
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a49f377b48d2e30800000000000000
+      internalID: 4480383127763110453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_22
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 33
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7617f9cc7ff2620800000000000000
+      internalID: 2751690355567060910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_23
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 36
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144715c277673d7b0800000000000000
+      internalID: -5200682890466069439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_24
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 39
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35169fcd3573e2ec0800000000000000
+      internalID: -3589871019638562477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_25
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 40
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 800cd15abec1a5d70800000000000000
+      internalID: 9032563801058033672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_26
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 35
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c1d6a1f22ee19f0800000000000000
+      internalID: -495710217029477287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_27
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 30
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba8a8727b0689330800000000000000
+      internalID: 3717827832153017009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_28
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 47
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e06b9ab1e32289640800000000000000
+      internalID: 5086853429262398990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_29
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 41
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428e2e3def5f3e280800000000000000
+      internalID: -9015091554240239580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_30
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 30
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06a07b040b5aa7d80800000000000000
+      internalID: -8252101190784447904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: redemoinho_seca_05_31
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 18
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b6f79d93ff9548c0800000000000000
+      internalID: -4015627624061077839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      redemoinho_seca_05_0: -3865977479786830089
+      redemoinho_seca_05_1: 4410653680297631663
+      redemoinho_seca_05_10: -7145386980702920077
+      redemoinho_seca_05_11: 6341689353605607276
+      redemoinho_seca_05_12: 5231199718762218168
+      redemoinho_seca_05_13: 1126892468478249889
+      redemoinho_seca_05_14: -4830517030856187585
+      redemoinho_seca_05_15: 6887794516842757234
+      redemoinho_seca_05_16: -3308999687908860656
+      redemoinho_seca_05_17: -1011157123791449669
+      redemoinho_seca_05_18: 8414395084196226694
+      redemoinho_seca_05_19: -5975379286723699744
+      redemoinho_seca_05_2: 2261027474465262575
+      redemoinho_seca_05_20: 6001942551296602556
+      redemoinho_seca_05_21: 4480383127763110453
+      redemoinho_seca_05_22: 2751690355567060910
+      redemoinho_seca_05_23: -5200682890466069439
+      redemoinho_seca_05_24: -3589871019638562477
+      redemoinho_seca_05_25: 9032563801058033672
+      redemoinho_seca_05_26: -495710217029477287
+      redemoinho_seca_05_27: 3717827832153017009
+      redemoinho_seca_05_28: 5086853429262398990
+      redemoinho_seca_05_29: -9015091554240239580
+      redemoinho_seca_05_3: -8748649466824168114
+      redemoinho_seca_05_30: -8252101190784447904
+      redemoinho_seca_05_31: -4015627624061077839
+      redemoinho_seca_05_4: -4225753156937179847
+      redemoinho_seca_05_5: 6284100902690575626
+      redemoinho_seca_05_6: 4402957234630494289
+      redemoinho_seca_05_7: 8300077053178173529
+      redemoinho_seca_05_8: -5991660818731793718
+      redemoinho_seca_05_9: -7697851755503138856
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

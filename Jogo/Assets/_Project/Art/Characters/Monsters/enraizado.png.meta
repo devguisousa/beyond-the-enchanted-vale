@@ -266,11 +266,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 416
-        width: 96
-        height: 104
+        y: 784
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -287,12 +287,12 @@ TextureImporter:
       name: enraizado_001
       rect:
         serializedVersion: 2
-        x: 96
-        y: 416
-        width: 96
-        height: 104
+        x: 128
+        y: 784
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -309,12 +309,12 @@ TextureImporter:
       name: enraizado_002
       rect:
         serializedVersion: 2
-        x: 192
-        y: 416
-        width: 96
-        height: 104
+        x: 256
+        y: 784
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: enraizado_003
       rect:
         serializedVersion: 2
-        x: 288
-        y: 416
-        width: 96
-        height: 104
+        x: 384
+        y: 784
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -353,12 +353,12 @@ TextureImporter:
       name: enraizado_004
       rect:
         serializedVersion: 2
-        x: 384
-        y: 416
-        width: 96
-        height: 104
+        x: 512
+        y: 784
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -375,12 +375,12 @@ TextureImporter:
       name: enraizado_005
       rect:
         serializedVersion: 2
-        x: 480
-        y: 416
-        width: 96
-        height: 104
+        x: 640
+        y: 784
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -398,11 +398,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 312
-        width: 96
-        height: 104
+        y: 672
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -419,12 +419,12 @@ TextureImporter:
       name: enraizado_007
       rect:
         serializedVersion: 2
-        x: 96
-        y: 312
-        width: 96
-        height: 104
+        x: 128
+        y: 672
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -441,12 +441,12 @@ TextureImporter:
       name: enraizado_008
       rect:
         serializedVersion: 2
-        x: 192
-        y: 312
-        width: 96
-        height: 104
+        x: 256
+        y: 672
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -463,12 +463,12 @@ TextureImporter:
       name: enraizado_009
       rect:
         serializedVersion: 2
-        x: 288
-        y: 312
-        width: 96
-        height: 104
+        x: 384
+        y: 672
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -485,12 +485,12 @@ TextureImporter:
       name: enraizado_010
       rect:
         serializedVersion: 2
-        x: 384
-        y: 312
-        width: 96
-        height: 104
+        x: 512
+        y: 672
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -507,12 +507,12 @@ TextureImporter:
       name: enraizado_011
       rect:
         serializedVersion: 2
-        x: 480
-        y: 312
-        width: 96
-        height: 104
+        x: 640
+        y: 672
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -530,11 +530,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 208
-        width: 96
-        height: 104
+        y: 560
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -551,12 +551,12 @@ TextureImporter:
       name: enraizado_013
       rect:
         serializedVersion: 2
-        x: 96
-        y: 208
-        width: 96
-        height: 104
+        x: 128
+        y: 560
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -573,12 +573,12 @@ TextureImporter:
       name: enraizado_014
       rect:
         serializedVersion: 2
-        x: 192
-        y: 208
-        width: 96
-        height: 104
+        x: 256
+        y: 560
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -595,12 +595,12 @@ TextureImporter:
       name: enraizado_015
       rect:
         serializedVersion: 2
-        x: 288
-        y: 208
-        width: 96
-        height: 104
+        x: 384
+        y: 560
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -617,12 +617,12 @@ TextureImporter:
       name: enraizado_016
       rect:
         serializedVersion: 2
-        x: 384
-        y: 208
-        width: 96
-        height: 104
+        x: 512
+        y: 560
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -639,12 +639,12 @@ TextureImporter:
       name: enraizado_017
       rect:
         serializedVersion: 2
-        x: 480
-        y: 208
-        width: 96
-        height: 104
+        x: 640
+        y: 560
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -662,11 +662,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 104
-        width: 96
-        height: 104
+        y: 448
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -683,12 +683,12 @@ TextureImporter:
       name: enraizado_019
       rect:
         serializedVersion: 2
-        x: 96
-        y: 104
-        width: 96
-        height: 104
+        x: 128
+        y: 448
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -705,12 +705,12 @@ TextureImporter:
       name: enraizado_020
       rect:
         serializedVersion: 2
-        x: 192
-        y: 104
-        width: 96
-        height: 104
+        x: 256
+        y: 448
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -727,12 +727,12 @@ TextureImporter:
       name: enraizado_021
       rect:
         serializedVersion: 2
-        x: 288
-        y: 104
-        width: 96
-        height: 104
+        x: 384
+        y: 448
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -749,12 +749,12 @@ TextureImporter:
       name: enraizado_022
       rect:
         serializedVersion: 2
-        x: 384
-        y: 104
-        width: 96
-        height: 104
+        x: 512
+        y: 448
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -771,12 +771,12 @@ TextureImporter:
       name: enraizado_023
       rect:
         serializedVersion: 2
-        x: 480
-        y: 104
-        width: 96
-        height: 104
+        x: 640
+        y: 448
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -794,11 +794,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 96
-        height: 104
+        y: 336
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -815,12 +815,12 @@ TextureImporter:
       name: enraizado_025
       rect:
         serializedVersion: 2
-        x: 96
-        y: 0
-        width: 96
-        height: 104
+        x: 128
+        y: 336
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -837,12 +837,12 @@ TextureImporter:
       name: enraizado_026
       rect:
         serializedVersion: 2
-        x: 192
-        y: 0
-        width: 96
-        height: 104
+        x: 256
+        y: 336
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -859,12 +859,12 @@ TextureImporter:
       name: enraizado_027
       rect:
         serializedVersion: 2
-        x: 288
-        y: 0
-        width: 96
-        height: 104
+        x: 384
+        y: 336
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -881,12 +881,12 @@ TextureImporter:
       name: enraizado_028
       rect:
         serializedVersion: 2
-        x: 384
-        y: 0
-        width: 96
-        height: 104
+        x: 512
+        y: 336
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -903,12 +903,12 @@ TextureImporter:
       name: enraizado_029
       rect:
         serializedVersion: 2
-        x: 480
-        y: 0
-        width: 96
-        height: 104
+        x: 640
+        y: 336
+        width: 128
+        height: 112
       alignment: 9
-      pivot: {x: 0.5, y: 0.057692308}
+      pivot: {x: 0.5, y: 0.05357143}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -917,6 +917,402 @@ TextureImporter:
       bones: []
       spriteID: df75ad9e9998ae9beb50da31a49fcad1
       internalID: -1053626324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_030
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e8f4008a6b17c603a1ffc7f4ab536d5
+      internalID: 1866627721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_031
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 224
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01b670af1732524cfb699ec4d3a501b0
+      internalID: 1262379223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_032
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 224
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4afee8acf236d57259357072ab42f4ea
+      internalID: 1670788248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_033
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 224
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81d01031c40598fd3992d02cc9fa0b51
+      internalID: -1933891817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_034
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 224
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff902ce0b533c5b9290d6b037d55ae0a
+      internalID: 1129511429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_035
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 224
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4cd397ebbb705c4c1b965724508c3c0b
+      internalID: -845309553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_036
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c45327c44b673b22b1b0e2cb0acdcc6
+      internalID: -52936367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_037
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 112
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2263591bf16086121ae42c6e0ed5d54e
+      internalID: -976588384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_038
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 112
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f63416cf20af85d9e881b1960daf7a76
+      internalID: 1705195031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_039
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 112
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 077bb219db7c9fbc4af619a7c1b68b22
+      internalID: -214070859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_040
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 112
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c08c4eee24e352bed828a3a1d5aeb3bf
+      internalID: -849536366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_041
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 112
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e99f75338960241f79cd2af3c70bfeb1
+      internalID: 1082673569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_042
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69128f797338f66798da20f558a98093
+      internalID: 1343257705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_043
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a8faaf6a58b6d56c8934ff258255525
+      internalID: 1621674868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_044
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c87d20a6ef6a6cab3b6d67432cb6f4cc
+      internalID: 1722975863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_045
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07b7d80b9cac3ff3a8042bdb5cd341a0
+      internalID: 97394726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_046
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c019991d47cad907db6060f5d82e754f
+      internalID: -1470316548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enraizado_047
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.05357143}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afc1b59e9a3f8347db0246b161aec605
+      internalID: -458513684
       vertices: []
       indices: 
       edges: []
@@ -965,6 +1361,24 @@ TextureImporter:
       enraizado_027: 1836425925
       enraizado_028: -1951601100
       enraizado_029: -1053626324
+      enraizado_030: 1866627721
+      enraizado_031: 1262379223
+      enraizado_032: 1670788248
+      enraizado_033: -1933891817
+      enraizado_034: 1129511429
+      enraizado_035: -845309553
+      enraizado_036: -52936367
+      enraizado_037: -976588384
+      enraizado_038: 1705195031
+      enraizado_039: -214070859
+      enraizado_040: -849536366
+      enraizado_041: 1082673569
+      enraizado_042: 1343257705
+      enraizado_043: 1621674868
+      enraizado_044: 1722975863
+      enraizado_045: 97394726
+      enraizado_046: -1470316548
+      enraizado_047: -458513684
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

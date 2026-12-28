@@ -1,0 +1,741 @@
+fileFormatVersion: 2
+guid: a1b81eaa89ee654b48054d0af6787618
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4108953712216052629
+    second: bolha_estoura_08_0
+  - first:
+      213: 6383899096621940073
+    second: bolha_estoura_08_1
+  - first:
+      213: 6251527079349419444
+    second: bolha_estoura_08_2
+  - first:
+      213: -1000538803863826033
+    second: bolha_estoura_08_3
+  - first:
+      213: 419420686716073123
+    second: bolha_estoura_08_4
+  - first:
+      213: -1579736519144685913
+    second: bolha_estoura_08_5
+  - first:
+      213: 4911313856528827092
+    second: bolha_estoura_08_6
+  - first:
+      213: -2663175861803891396
+    second: bolha_estoura_08_7
+  - first:
+      213: 9013289102864302455
+    second: bolha_estoura_08_8
+  - first:
+      213: -9075852731224881308
+    second: bolha_estoura_08_9
+  - first:
+      213: 9087870829615525225
+    second: bolha_estoura_08_10
+  - first:
+      213: -1501204763969837298
+    second: bolha_estoura_08_11
+  - first:
+      213: -6284467481346162861
+    second: bolha_estoura_08_12
+  - first:
+      213: 8799333909989831565
+    second: bolha_estoura_08_13
+  - first:
+      213: -6550911878291642517
+    second: bolha_estoura_08_14
+  - first:
+      213: 237227258667840671
+    second: bolha_estoura_08_15
+  - first:
+      213: 1110569481051159507
+    second: bolha_estoura_08_16
+  - first:
+      213: 3014127352287825584
+    second: bolha_estoura_08_17
+  - first:
+      213: 8829677503154207578
+    second: bolha_estoura_08_18
+  - first:
+      213: -8585733213563457168
+    second: bolha_estoura_08_19
+  - first:
+      213: 2516030942472548376
+    second: bolha_estoura_08_20
+  - first:
+      213: 8058832522319073307
+    second: bolha_estoura_08_21
+  - first:
+      213: -6567837654583244440
+    second: bolha_estoura_08_22
+  - first:
+      213: -6297463465722625721
+    second: bolha_estoura_08_23
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bolha_estoura_08_0
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 91
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 593192f81afe50930800000000000000
+      internalID: 4108953712216052629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_1
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 103
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d7610b76a289850800000000000000
+      internalID: 6383899096621940073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_2
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 99
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd7b54b1c2e1c650800000000000000
+      internalID: 6251527079349419444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_3
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 90
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f81d3bb424f5d12f0800000000000000
+      internalID: -1000538803863826033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_4
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 87
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a4792374e412d500800000000000000
+      internalID: 419420686716073123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_5
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 101
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ae3ba17106a31ae0800000000000000
+      internalID: -1579736519144685913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_6
+      rect:
+        serializedVersion: 2
+        x: 83
+        y: 94
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d2cad66eed782440800000000000000
+      internalID: 4911313856528827092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_7
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 77
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c35c8cee9af7a0bd0800000000000000
+      internalID: -2663175861803891396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_8
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 73
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77140224fa2a51d70800000000000000
+      internalID: 9013289102864302455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_9
+      rect:
+        serializedVersion: 2
+        x: 45
+        y: 76
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4670591e6081c0280800000000000000
+      internalID: -9075852731224881308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_10
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 79
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96d2ed3be5a9e1e70800000000000000
+      internalID: 9087870829615525225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_11
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 71
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e07247c8836aa2be0800000000000000
+      internalID: -1501204763969837298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_12
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 68
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f3edb4f1619c8a0800000000000000
+      internalID: -6284467481346162861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_13
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 65
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d833efcf1938d1a70800000000000000
+      internalID: 8799333909989831565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_14
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 57
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b672a8bda5c7615a0800000000000000
+      internalID: -6550911878291642517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_15
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 47
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f94bfe35fecca4300800000000000000
+      internalID: 237227258667840671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_16
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 56
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dbb1781f09896f00800000000000000
+      internalID: 1110569481051159507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_17
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 46
+        width: 7
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be87ec7bd454d920800000000000000
+      internalID: 3014127352287825584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_18
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 50
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5bb3c058e0598a70800000000000000
+      internalID: 8829677503154207578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_19
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 44
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 071f645a12959d880800000000000000
+      internalID: -8585733213563457168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_20
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 29
+        width: 11
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 810b7f9cfccbae220800000000000000
+      internalID: 2516030942472548376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_21
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 46
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1091354b79b6df60800000000000000
+      internalID: 8058832522319073307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_22
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 29
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8698128737a5ad4a0800000000000000
+      internalID: -6567837654583244440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bolha_estoura_08_23
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 35
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7414a93e75aea98a0800000000000000
+      internalID: -6297463465722625721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bolha_estoura_08_0: 4108953712216052629
+      bolha_estoura_08_1: 6383899096621940073
+      bolha_estoura_08_10: 9087870829615525225
+      bolha_estoura_08_11: -1501204763969837298
+      bolha_estoura_08_12: -6284467481346162861
+      bolha_estoura_08_13: 8799333909989831565
+      bolha_estoura_08_14: -6550911878291642517
+      bolha_estoura_08_15: 237227258667840671
+      bolha_estoura_08_16: 1110569481051159507
+      bolha_estoura_08_17: 3014127352287825584
+      bolha_estoura_08_18: 8829677503154207578
+      bolha_estoura_08_19: -8585733213563457168
+      bolha_estoura_08_2: 6251527079349419444
+      bolha_estoura_08_20: 2516030942472548376
+      bolha_estoura_08_21: 8058832522319073307
+      bolha_estoura_08_22: -6567837654583244440
+      bolha_estoura_08_23: -6297463465722625721
+      bolha_estoura_08_3: -1000538803863826033
+      bolha_estoura_08_4: 419420686716073123
+      bolha_estoura_08_5: -1579736519144685913
+      bolha_estoura_08_6: 4911313856528827092
+      bolha_estoura_08_7: -2663175861803891396
+      bolha_estoura_08_8: 9013289102864302455
+      bolha_estoura_08_9: -9075852731224881308
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -172,6 +172,7 @@ def principal(origem):
             gravar(f"{n}_{i + 1}", aparar(ler(f"{origem}/{a}"), maximo), volume)
     for n, (f, volume) in GERADOS.items():
         gravar(n, f(), volume)
+    import sombrio; sombrio.exportar(origem)                           # usa este módulo: importa só na hora
     volumes = {}
     for n, (a, alvo) in MUSICAS.items():
         shutil.copyfile(f"{origem}/{a}", f"{DESTINO}/Music/{n}.ogg"); s = ler(f"{origem}/{a}"); rms = math.sqrt(sum(v * v for v in s[::7]) / (len(s) / 7)); volumes[n] = round(min(1, alvo * .22 / max(rms, .01)), 3)

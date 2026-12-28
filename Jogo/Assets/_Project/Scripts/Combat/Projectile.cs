@@ -17,12 +17,18 @@ namespace EnchantedVale.Combat
         /// <summary>Quantas criaturas atravessa antes de parar.</summary>
         public int Pierce;
         public DamageKind Kind;
+        /// <summary>Quanto vira por segundo atrás da criatura mais próxima, em graus.</summary>
+        public float Homing;
+        /// <summary>Em vez de estourar, prende quem tocou.</summary>
+        public bool Traps;
+        /// <summary>Saiu de um especial: não enche a barra de novo.</summary>
+        public bool FromSpecial;
     }
 
     /// <summary>Voa em linha reta até acertar uma criatura ou uma parede.</summary>
     public sealed class Projectile : MonoBehaviour
     {
-        const float Height = 0.75f, TrailEvery = 0.035f;
+        const float Height = 0.75f, TrailEvery = 0.035f, HomingSight = 6f;
 
         readonly List<Collider2D> walls = new();
         readonly List<Enemy> struck = new();
@@ -32,6 +38,7 @@ namespace EnchantedVale.Combat
         Shot shot;
         Vector2 ground, velocity;
         float end, nextTrail;
+        int part;
 
         public static void Launch(HeroCombat caster, EffectLibrary library, Shot shot, Vector2 from, Vector2 direction)
         {
@@ -42,9 +49,37 @@ namespace EnchantedVale.Combat
             flying.ground = from;
             flying.velocity = direction.normalized * shot.Speed;
             flying.end = Time.time + shot.Seconds;
-            int part = shot.Angles == 0 ? 0 : PartFor(direction, shot.Angles);
-            flying.body = Effect.Play(library, shot.Clip, from + Vector2.up * Height, 21, part: part, parts: Mathf.Max(1, shot.Angles), loop: true);
-            flying.body.transform.SetParent(flying.transform, true);
+            flying.part = shot.Angles == 0 ? 0 : PartFor(direction, shot.Angles);
+            flying.ShowBody();
+        }
+
+        void ShowBody()
+        {
+            if (body != null) body.Stop();
+            body = Effect.Play(library, shot.Clip, ground + Vector2.up * Height, 21, part: part, parts: Mathf.Max(1, shot.Angles), loop: true);
+            body.transform.SetParent(transform, true);
+        }
+
+        /// <summary>Faz a curva aos poucos: quem corre de lado ainda escapa.</summary>
+        void Steer()
+        {
+            Enemy prey = null;
+            float best = HomingSight;
+            foreach (var enemy in Enemy.Alive)
+            {
+                Vector2 offset = (Vector2)enemy.transform.position - ground;
+                if (!enemy.CanBeHit || offset.magnitude > best || Vector2.Angle(velocity, offset) > 80f) continue;
+                best = offset.magnitude;
+                prey = enemy;
+            }
+            if (prey == null) return;
+            Vector2 wanted = (Vector2)prey.transform.position - ground;
+            float turn = Mathf.Clamp(Vector2.SignedAngle(velocity, wanted), -shot.Homing * Time.deltaTime, shot.Homing * Time.deltaTime);
+            velocity = Quaternion.Euler(0f, 0f, turn) * velocity;
+            int now = PartFor(velocity, Mathf.Max(1, shot.Angles));
+            if (now == part) return;
+            part = now;
+            ShowBody();
         }
 
         /// <summary>Os desenhos giram no sentido do relógio, a partir da direita.</summary>
@@ -56,6 +91,7 @@ namespace EnchantedVale.Combat
 
         void Update()
         {
+            if (shot.Homing > 0f) Steer();
             ground += velocity * Time.deltaTime;
             body.transform.position = ground + Vector2.up * Height;
             if (shot.Trail != null && Time.time > nextTrail)
@@ -64,10 +100,16 @@ namespace EnchantedVale.Combat
                 Effect.Play(library, shot.Trail, (Vector2)body.transform.position - velocity * 0.02f + Random.insideUnitCircle * (shot.Radius * 0.35f), 19);
             }
             var enemy = Touched();
+            if (enemy != null && shot.Traps)
+            {
+                BubblePrison.Close(caster, library, enemy, shot.Damage);
+                Destroy(gameObject);
+                return;
+            }
             if (enemy != null && shot.Splash <= 0f)
             {
                 struck.Add(enemy);
-                caster.Hit(enemy, shot.Damage, velocity.normalized, shot.Kind);
+                caster.Hit(enemy, shot.Damage, velocity.normalized, shot.Kind, fills: !shot.FromSpecial);
                 CameraShake.Kick(1.5f);
                 if (struck.Count > shot.Pierce) Destroy(gameObject);
                 return;
@@ -95,7 +137,7 @@ namespace EnchantedVale.Combat
             if (shot.Splash > 0f)
             {
                 SoundPlayer.PlayAt(HeroMagic.ImpactSound(shot.Kind), ground);
-                caster.HitAround(ground, shot.Splash, shot.Damage, shot.Kind);
+                caster.HitAround(ground, shot.Splash, shot.Damage, shot.Kind, fills: !shot.FromSpecial);
                 CameraShake.Kick(shot.Splash > 1.5f ? 4f : 2f);
             }
             Destroy(gameObject);

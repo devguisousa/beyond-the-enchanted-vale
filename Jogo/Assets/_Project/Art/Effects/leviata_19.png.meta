@@ -1,0 +1,1157 @@
+fileFormatVersion: 2
+guid: 6cc5544f44957eaf5a1947e957c58d06
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8151769826007819970
+    second: leviata_19_0
+  - first:
+      213: 5156377219550731662
+    second: leviata_19_1
+  - first:
+      213: 2294918506761140503
+    second: leviata_19_2
+  - first:
+      213: 2953360089510748241
+    second: leviata_19_3
+  - first:
+      213: 7944232999759361438
+    second: leviata_19_4
+  - first:
+      213: 6436020872902828971
+    second: leviata_19_5
+  - first:
+      213: -3888696021349199935
+    second: leviata_19_6
+  - first:
+      213: 4010938880202483267
+    second: leviata_19_7
+  - first:
+      213: -4618329102231907313
+    second: leviata_19_8
+  - first:
+      213: -1360461642824462394
+    second: leviata_19_9
+  - first:
+      213: 8758553448427336651
+    second: leviata_19_10
+  - first:
+      213: -3573694570836842853
+    second: leviata_19_11
+  - first:
+      213: 4384171526807533195
+    second: leviata_19_12
+  - first:
+      213: 1145163522523054367
+    second: leviata_19_13
+  - first:
+      213: -6501923728547410739
+    second: leviata_19_14
+  - first:
+      213: -2829113411368593466
+    second: leviata_19_15
+  - first:
+      213: 3718938822298596720
+    second: leviata_19_16
+  - first:
+      213: 2360431244304247681
+    second: leviata_19_17
+  - first:
+      213: 5565138059368029609
+    second: leviata_19_18
+  - first:
+      213: -1648624712534521588
+    second: leviata_19_19
+  - first:
+      213: -2125884534087968952
+    second: leviata_19_20
+  - first:
+      213: 7898867604643090933
+    second: leviata_19_21
+  - first:
+      213: -7348344024398241566
+    second: leviata_19_22
+  - first:
+      213: 4187787197391323806
+    second: leviata_19_23
+  - first:
+      213: -5351347485303168434
+    second: leviata_19_24
+  - first:
+      213: -138487075340352815
+    second: leviata_19_25
+  - first:
+      213: -6088120408126186087
+    second: leviata_19_26
+  - first:
+      213: 3776102676491072038
+    second: leviata_19_27
+  - first:
+      213: -3371826071475111530
+    second: leviata_19_28
+  - first:
+      213: 7516004639643759573
+    second: leviata_19_29
+  - first:
+      213: 2036137939183425975
+    second: leviata_19_30
+  - first:
+      213: 573301485631955637
+    second: leviata_19_31
+  - first:
+      213: -1350793501757644568
+    second: leviata_19_32
+  - first:
+      213: -4218065953367979471
+    second: leviata_19_33
+  - first:
+      213: -8990902277906016135
+    second: leviata_19_34
+  - first:
+      213: 7445817493352019
+    second: leviata_19_35
+  - first:
+      213: 6997665727039784924
+    second: leviata_19_36
+  - first:
+      213: 1429223876901483702
+    second: leviata_19_37
+  - first:
+      213: -214556589120629012
+    second: leviata_19_38
+  - first:
+      213: -257662801568684773
+    second: leviata_19_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 9
+  spritePivot: {x: 0.5, y: 0.24107143}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: leviata_19_0
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 90
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e395e0e78881fde80800000000000000
+      internalID: -8151769826007819970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_1
+      rect:
+        serializedVersion: 2
+        x: 178
+        y: 79
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ddc33f2c12f8740800000000000000
+      internalID: 5156377219550731662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_2
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 76
+        width: 38
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 719b7ff093039df10800000000000000
+      internalID: 2294918506761140503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_3
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 81
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 150aa159a517cf820800000000000000
+      internalID: 2953360089510748241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_4
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 66
+        width: 23
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95b79ba2d59f3e60800000000000000
+      internalID: 7944232999759361438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_5
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 81
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba36f5862e6515950800000000000000
+      internalID: 6436020872902828971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_6
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 48
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cf81006293980ac0800000000000000
+      internalID: -3888696021349199935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_7
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 64
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 346a54229a7b9a730800000000000000
+      internalID: 4010938880202483267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_8
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 67
+        width: 16
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f045e95862668efb0800000000000000
+      internalID: -4618329102231907313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_9
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 40
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf47e8085bae1de0800000000000000
+      internalID: -1360461642824462394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_10
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 61
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc3b8cfd4f1ac8970800000000000000
+      internalID: 8758553448427336651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_11
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 73
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b962789d8bfa76ec0800000000000000
+      internalID: -3573694570836842853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_12
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 64
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b86beb976c4b7dc30800000000000000
+      internalID: 4384171526807533195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_13
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 66
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f11c8b9082074ef00800000000000000
+      internalID: 1145163522523054367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_14
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 69
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcc8f3b41d684c5a0800000000000000
+      internalID: -6501923728547410739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_15
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 65
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7d4167758fcb8d0800000000000000
+      internalID: -2829113411368593466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_16
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 56
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0757484b7235c9330800000000000000
+      internalID: 3718938822298596720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_17
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 50
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18bec79e5bfe1c020800000000000000
+      internalID: 2360431244304247681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_18
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 35
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad53a264975b3d40800000000000000
+      internalID: 5565138059368029609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_19
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 45
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0903790f88ee19e0800000000000000
+      internalID: -1648624712534521588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_20
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 36
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847903897475f72e0800000000000000
+      internalID: -2125884534087968952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_21
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 51
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f197968c3a6e9d60800000000000000
+      internalID: 7898867604643090933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_22
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 40
+        width: 31
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0e0620b00750a90800000000000000
+      internalID: -7348344024398241566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_23
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 49
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e924077a4420e1a30800000000000000
+      internalID: 4187787197391323806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_24
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 51
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4223d490d13cb5b0800000000000000
+      internalID: -5351347485303168434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_25
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 42
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d20b5c1dbef31ef0800000000000000
+      internalID: -138487075340352815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_26
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 41
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d15dbbeb6a28ba0800000000000000
+      internalID: -6088120408126186087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_27
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 30
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 622f6aba069676430800000000000000
+      internalID: 3776102676491072038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_28
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 29
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 699335d7d0ed431d0800000000000000
+      internalID: -3371826071475111530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_29
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 32
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d37724f5663e4860800000000000000
+      internalID: 7516004639643759573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_30
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 16
+        width: 24
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b959b2faa0d14c10800000000000000
+      internalID: 2036137939183425975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_31
+      rect:
+        serializedVersion: 2
+        x: 182
+        y: 13
+        width: 16
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b2eb48e9a6c4f700800000000000000
+      internalID: 573301485631955637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_32
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e064da8774014de0800000000000000
+      internalID: -1350793501757644568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_33
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 20
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a055a1d5b6675c0800000000000000
+      internalID: -4218065953367979471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_34
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 25
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 978592b9306e93380800000000000000
+      internalID: -8990902277906016135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_35
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 15
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ee0ca7ee37a1000800000000000000
+      internalID: 7445817493352019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_36
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 19
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd7c12d47e3bc1160800000000000000
+      internalID: 6997665727039784924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_37
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 26
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b4383f2b8f95d310800000000000000
+      internalID: 1429223876901483702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_38
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 10
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6de314bedb50df0800000000000000
+      internalID: -214556589120629012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leviata_19_39
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 7
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15aaa01c099c6cf0800000000000000
+      internalID: -257662801568684773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      leviata_19_0: -8151769826007819970
+      leviata_19_1: 5156377219550731662
+      leviata_19_10: 8758553448427336651
+      leviata_19_11: -3573694570836842853
+      leviata_19_12: 4384171526807533195
+      leviata_19_13: 1145163522523054367
+      leviata_19_14: -6501923728547410739
+      leviata_19_15: -2829113411368593466
+      leviata_19_16: 3718938822298596720
+      leviata_19_17: 2360431244304247681
+      leviata_19_18: 5565138059368029609
+      leviata_19_19: -1648624712534521588
+      leviata_19_2: 2294918506761140503
+      leviata_19_20: -2125884534087968952
+      leviata_19_21: 7898867604643090933
+      leviata_19_22: -7348344024398241566
+      leviata_19_23: 4187787197391323806
+      leviata_19_24: -5351347485303168434
+      leviata_19_25: -138487075340352815
+      leviata_19_26: -6088120408126186087
+      leviata_19_27: 3776102676491072038
+      leviata_19_28: -3371826071475111530
+      leviata_19_29: 7516004639643759573
+      leviata_19_3: 2953360089510748241
+      leviata_19_30: 2036137939183425975
+      leviata_19_31: 573301485631955637
+      leviata_19_32: -1350793501757644568
+      leviata_19_33: -4218065953367979471
+      leviata_19_34: -8990902277906016135
+      leviata_19_35: 7445817493352019
+      leviata_19_36: 6997665727039784924
+      leviata_19_37: 1429223876901483702
+      leviata_19_38: -214556589120629012
+      leviata_19_39: -257662801568684773
+      leviata_19_4: 7944232999759361438
+      leviata_19_5: 6436020872902828971
+      leviata_19_6: -3888696021349199935
+      leviata_19_7: 4010938880202483267
+      leviata_19_8: -4618329102231907313
+      leviata_19_9: -1360461642824462394
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

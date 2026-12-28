@@ -16,10 +16,7 @@ namespace EnchantedVale.Combat
         Vector2 aim;
         bool hit;
 
-        protected override int HurtFrame => 18;
-        protected override int DeathStart => 19;
-        protected override int DeathFrames => 5;
-        float Elapsed => Time.time - since;
+        float Elapsed => Now - since;
 
         protected override void OnRevived() => Enter(State.Prowl);
         protected override void OnInterrupted() => Enter(State.Land);
@@ -31,34 +28,32 @@ namespace EnchantedVale.Combat
         void Enter(State next)
         {
             state = next;
-            since = Time.time;
+            since = Now;
         }
 
         protected override void Think()
         {
             float distance = ToHero.magnitude;
-            bool hunting = distance < data.Sight && FromHome < data.Territory;
             switch (state)
             {
                 case State.Prowl:
-                    Vector2 back = Home - (Vector2)transform.position;
-                    bool away = back.magnitude > 0.4f;
-                    Body.linearVelocity = away ? back.normalized * (data.Speed * 0.4f) : Vector2.zero;
-                    if (away) Face(back.x);
-                    Show(away ? Run(8f) : (int)(Time.time * 6f) % 6);
-                    if (!hunting) return;
+                    if (ToHome.magnitude > 0.4f) Walk(ToHome, data.Speed * 0.4f);
+                    else
+                    {
+                        Stand();
+                        Loop(Motion.Idle, 8f);
+                    }
+                    if (!Hunts) return;
                     Enter(State.Chase);
                     SoundPlayer.PlayAt(Sfx.WolfHowl, transform.position);
                     break;
                 case State.Chase:
-                    if (!hunting)
+                    if (!Hunts)
                     {
                         Enter(State.Prowl);
                         return;
                     }
-                    Face(ToHero.x);
-                    Show(Run(13f));
-                    Body.linearVelocity = ToHero.normalized * data.Speed;
+                    Walk(ToHero, data.Speed);
                     if (distance > CircleDistance) return;
                     side = Random.value < 0.5f ? -1f : 1f;
                     circleSeconds = Random.Range(0.35f, 1.1f);
@@ -66,15 +61,13 @@ namespace EnchantedVale.Combat
                     Enter(State.Circle);
                     break;
                 case State.Circle: // ronda de lado, sem dar as costas
+                    Walk(Vector2.Perpendicular(ToHero.normalized) * side + ToHero.normalized * (distance - CircleDistance) * 0.6f, data.Speed * 0.6f);
                     Face(ToHero.x);
-                    Show(Run(10f));
-                    Vector2 around = Vector2.Perpendicular(ToHero.normalized) * side + ToHero.normalized * (distance - CircleDistance) * 0.6f;
-                    Body.linearVelocity = around.normalized * (data.Speed * 0.6f);
                     if (Elapsed > circleSeconds) Enter(State.Coil);
                     break;
                 case State.Coil: // aviso: recolhe a garra e abre a boca
-                    Body.linearVelocity = Vector2.zero;
-                    Show(Elapsed < CoilSeconds * 0.4f ? 12 : 13);
+                    Stand();
+                    Act(Motion.Warn, Elapsed / CoilSeconds);
                     aim = ToHero.normalized;
                     Face(aim.x);
                     if (Elapsed < CoilSeconds) return;
@@ -84,20 +77,18 @@ namespace EnchantedVale.Combat
                     Effect.Play(effects, effects.claw, (Vector2)transform.position + Vector2.up * 0.8f + aim * 1.2f, 20, aim.x < 0f);
                     break;
                 case State.Leap:
-                    Show(Elapsed < LeapSeconds * 0.5f ? 14 : 15);
+                    Act(Motion.Strike, Elapsed / LeapSeconds);
                     Body.linearVelocity = aim * LeapSpeed;
                     if (!hit && TryHit(1.05f)) hit = true;
                     if (state != State.Leap || Elapsed < LeapSeconds) return;
                     Enter(--leaps > 0 ? State.Coil : State.Land);
                     break;
                 case State.Land: // hora boa para atacar
-                    Body.linearVelocity = Vector2.zero;
-                    Show(IsStunned ? HurtFrame : 16 + Mathf.Min(1, (int)(Elapsed * 3f)));
+                    Stand();
+                    Act(Motion.Tired, Elapsed / LandSeconds);
                     if (Elapsed > LandSeconds) Enter(State.Chase);
                     break;
             }
         }
-
-        static int Run(float fps) => 6 + (int)(Time.time * fps) % 6;
     }
 }

@@ -16,11 +16,11 @@ namespace EnchantedVale.Combat
         public float Seconds => frames.Length / fps;
     }
 
-    /// <summary>As magias de um elemento: mesmo desenho, outras cores.</summary>
+    /// <summary>O que todo elemento tem, com o mesmo desenho e outras cores. Os feitiços de cada arma são próprios.</summary>
     [Serializable]
     public sealed class MagicClips
     {
-        public EffectClip bolt, orb, trail, impact, circle;
+        public EffectClip trail, impact;
         [Tooltip("Juntando energia: uma vez, no chão e no cristal.")] public EffectClip gatherGround, gatherCrystal;
         [Tooltip("Carregado: repete até soltar.")] public EffectClip readyGround, readyCrystal;
         public EffectClip hit;
@@ -51,7 +51,26 @@ namespace EnchantedVale.Combat
         public MagicClips arcane;
         public MagicClips ember;
         public MagicClips tide;
+        [Header("Cajado")]
+        public EffectClip bolt;
+        public EffectClip orb;
+        public EffectClip runeCircle;
         public EffectClip eclipse;
+        [Header("Grimório das brasas: o sopro tem cinco vistas, a ave, oito ângulos")]
+        public EffectClip breath;
+        public EffectClip bird;
+        public EffectClip wallRise;
+        public EffectClip wall;
+        public EffectClip wallFade;
+        public EffectClip meteor;
+        [Header("Grimório das marés: a lua tem oito ângulos")]
+        public EffectClip moon;
+        public EffectClip bubble;
+        public EffectClip bubbleBurst;
+        public EffectClip whirlRise;
+        public EffectClip whirl;
+        public EffectClip whirlFade;
+        public EffectClip leviathan;
         [Header("Acertos")]
         public EffectClip hit;
         public EffectClip claw;
