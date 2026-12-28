@@ -3,6 +3,7 @@
 ## 2026-12-27
 - Feitiços redesenhados. O fogo segue a língua do feitiço arcano, em carvão rasgado, chamas em degraus e rachaduras, e a água é simulada, com corrente e peso. Eclipse, chuva de meteoros e leviatã refeitos, com um meteoro gigante no fim da chuva.
 - Cada feitiço com o próprio som, em 20 sons novos com variações.
+- Luz das grutas refeita: raios de sol que terminam em uma poça no chão, com poeira dentro, e sem manchas de terra por perto.
 - Configurações por categoria: cinco volumes, tela e quadros, efeitos dos feitiços, conversas, tremor de câmera e teclas trocáveis.
 - Menu, pausa, conversas e relógio passam a usar a mesma madeira e papel da mochila, da loja e da ferraria, com letra mais legível.
 - Sons novos de armas, defesa e esquiva, e voz própria para cada pessoa nas conversas.

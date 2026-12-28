@@ -23,6 +23,7 @@ PALHA = [c(x) for x in ("#e8c46c", "#b8924a", "#7f6440", "#4f4238")]
 MUSGO = [c(x) for x in ("#77804a", "#565f42", "#3a4238")]
 AGUA = [c(x) for x in ("#4a6a78", "#2f4a5e", "#1f3348", "#152438")]
 
+TAU = 2 * math.pi
 MAPAS = {
     # perto do vilarejo: aprender a lutar e colher recursos
     "gruta": {
@@ -100,6 +101,11 @@ def luz_em(mp, x, y):
     return max([0] + [1 - math.hypot((x - fx) / r, (y - fy) / (r * .55)) for fx, fy, r in mp["feixes"]])
 
 
+def perto_da_luz(mp, x, y):
+    """Distância à poça de luz mais próxima, em que 1 é a volta limpa: terra marrom ali parece sujeira na luz."""
+    return min([9] + [math.hypot((x - fx - 14) / (r * .95), (y - fy + 16) / (r * .80)) for fx, fy, r in mp["feixes"]])
+
+
 def fundo(mp):
     L, A = mp["tam"]; z = mp["sem"]; n1, n2, n3 = b.ruido(101 + z, 26), b.ruido(102 + z, 9), b.ruido(103 + z, 3); im = Image.new("RGBA", (L, A), VAZIO); dentro = bytearray(L * A); FACE = mp["face"]
     for y in range(A):
@@ -135,7 +141,7 @@ def fundo(mp):
             if not dentro[y * L + x]:
                 continue
             acima = next((k for k in range(1, 15) if y - k < 0 or not dentro[(y - k) * L + x]), 15); lz = luz_em(mp, x, y); sombra = 1.7 if acima < 7 else .8 if acima < 15 else 0
-            t, junta, q = laje(x, y); falta = n1(x + 70, y * 1.6) > .60 or t > .965
+            t, junta, q = laje(x, y); falta = (n1(x + 70, y * 1.6) > .60 or t > .965) and perto_da_luz(mp, x, y) > 1 + (n2(x, y) - .5) * .3
             if falta:                                                  # chão de terra onde a laje se foi
                 k = 1.6 + (n2(x, y) - .5) * 1.6 + (n3(x, y) - .5) * .9 + sombra * .7 - lz * 1.3; px[x, y] = TERRA[max(0, min(3, int(k)))]
             else:
@@ -353,17 +359,57 @@ def escada():
     return b.contornar(t, LINHA)
 
 
-def feixe():
-    """Luz que desce em diagonal por uma fresta do teto. 190x230, transparente. No alto, nasce estreita e esfiapada."""
-    t = tela(190, 230); n, fio = b.ruido(90, 30), b.ruido(91, 3.2); ouro = c("#f0c878")
-    for a, w, forca in ((118, 26, 46), (84, 12, 34), (152, 9, 26)):
-        for y in range(230):
-            f = y / 230; x0 = a - y * .36; abre = min(1, .18 + f * 2.6); lar = w * (.75 + .55 * f) * abre
-            for x in range(int(x0 - lar) - 2, int(x0 + lar) + 3):
-                u = (x - x0) / max(1, lar); e = abs(u) + (fio(x + y * .36, y * .22) - .5) * .5 * (1.2 - f)
-                if not 0 <= x < 190 or e > 1:
+FEIXE_W, FEIXE_H, POCA_X, POCA_Y = 232, 216, 80, 186                 # tela do feixe e onde fica a poça de luz dentro dela
+INCLINA = .42                                                       # quanto o sol entra de lado
+
+
+def poca_de_luz(raio):
+    rx = min(54, raio * .5); return rx, rx * .46
+
+
+def clarear_chao(im, dentro, L, fx, fy, raio, sem):
+    """A luz bate no chão em três degraus de borda dura, sob os personagens."""
+    rx, ry = poca_de_luz(raio); px, n = im.load(), b.ruido(200 + sem, 4)
+    for y in range(int(fy - ry) - 2, int(fy + ry) + 3):
+        for x in range(int(fx - rx) - 2, int(fx + rx) + 3):
+            if 0 <= x < im.width and 0 <= y < im.height and dentro[y * L + x]:
+                d = math.hypot((x - fx) / rx, (y - fy) / ry) + (n(x // 2, y // 2) - .5) * .16
+                if d < 1:
+                    k = 1.08 if d > .78 else 1.20 if d > .46 else 1.32; r, g, z, a = px[x, y]; px[x, y] = (min(255, int(r * k)), min(255, int(g * (k - .03))), min(255, int(z * (k - .16))), a)
+
+
+def feixe(fundo_, fx, fy, raio, sem):
+    """Raios de sol paralelos, que nascem sumindo no escuro e terminam na poça. Não aparecem sobre a rocha maciça."""
+    t = tela(FEIXE_W, FEIXE_H); px, r, n = t.load(), random.Random(sem), b.ruido(210 + sem, 3); rx, ry = poca_de_luz(raio); soma = {}
+    raios = [(-.78, 5, .62), (-.34, 14, 1.0), (.22, 6, .75), (.60, 11, .92)]
+    for u, meia, forca in raios:
+        u += r.uniform(-.06, .06); meia *= rx / 54; alto = r.uniform(118, 172) * (.72 + .28 * forca); pe = POCA_Y + ry * math.sqrt(max(0, 1 - u * u)) * r.uniform(-.25, .55)
+        for y in range(FEIXE_H):
+            h = pe - y
+            if h < 0 or h > alto:
+                continue
+            f = 1 - h / alto; x0 = POCA_X + u * rx + INCLINA * h
+            for x in range(int(x0 - meia), int(x0 + meia) + 1):
+                if not 0 <= x < FEIXE_W:
                     continue
-                nasce = min(1, max(0, f * 3.4 - .85 * fio(x + y * .36 + 40, 2) - .06)); k = int(forca * (1 if e < .7 else .55) * (1 - f ** 2.2) * nasce * (.7 + .6 * n(x, y))) // 7 * 7; p = t.getpixel((x, y))[3]; t.putpixel((x, y), ouro[:3] + (min(90, p + k),))
+                X, Y = int(fx) - POCA_X + x, int(fy) - POCA_Y + y
+                if not (0 <= X < fundo_.width and 0 <= Y < fundo_.height) or fundo_.getpixel((X, Y))[:3] == VAZIO[:3]:
+                    continue
+                degrau = math.ceil((f + (n(x // 2, y // 3) - .5) * .13) * 5) / 5                      # some em cinco degraus de borda quebrada
+                if degrau > 0:
+                    soma[x, y] = soma.get((x, y), 0) + 74 * forca * min(1, degrau) * (1 if abs(x + .5 - x0) < meia - 2 else .55)
+    for (x, y), v in soma.items():
+        px[x, y] = c("#ffd9a0" if v > 46 else "#ffc27a")[:3] + (min(96, int(v / 8) * 8),)
+    return t
+
+
+def poeira(k, n=12):
+    """Grãos de pó que descem devagar dentro da luz. Acendem e apagam em uma volta."""
+    t = tela(FEIXE_W, FEIXE_H); r = random.Random(44); px = t.load()
+    for _ in range(20):
+        u, h, fase = r.uniform(-.85, .85), r.uniform(8, 118), r.random(); q = (fase + k / n) % 1; x, y = POCA_X + u * 46 + INCLINA * h - 5 * q + 2 * math.sin(TAU * (q + fase)), POCA_Y - h + 11 * q; brilho = math.sin(math.pi * q)
+        if brilho > .22:
+            px[int(x), int(y)] = c("#fff0c8" if brilho > .7 else "#ffc97a")[:3] + (230 if brilho > .7 else 150 if brilho > .45 else 90,)
     return t
 
 
@@ -404,8 +450,8 @@ def entrada():
     return t
 
 
-PECAS = {"estalagmite1": lambda: estalagmite(3, 34), "estalagmite2": lambda: estalagmite(8, 26), "bau": lambda: bau(False), "bau_aberto": lambda: bau(True), "coluna1": lambda: coluna(1), "coluna2": lambda: coluna(2), "coluna3": lambda: coluna(3), "coluna_caida": coluna_caida, "feixe": feixe, "escada": escada,
-         **{f"estatua{k}": (lambda k=k: estatua(k)) for k in (1, 2, 3, 4)}, **{f"velas_{k}": (lambda k=k: velas(k)) for k in range(4)}, **{f"minerio_{k}": (lambda k=k: minerio(k)) for k in ("pedra", "cobre", "ferro")}}
+PECAS = {"estalagmite1": lambda: estalagmite(3, 34), "estalagmite2": lambda: estalagmite(8, 26), "bau": lambda: bau(False), "bau_aberto": lambda: bau(True), "coluna1": lambda: coluna(1), "coluna2": lambda: coluna(2), "coluna3": lambda: coluna(3), "coluna_caida": coluna_caida, "escada": escada,
+         **{f"estatua{k}": (lambda k=k: estatua(k)) for k in (1, 2, 3, 4)}, **{f"velas_{k}": (lambda k=k: velas(k)) for k in range(4)}, **{f"poeira_{k:02}": (lambda k=k: poeira(k)) for k in range(12)}, **{f"minerio_{k}": (lambda k=k: minerio(k)) for k in ("pedra", "cobre", "ferro")}}
 
 
 def exportar(pasta, dados):
@@ -413,7 +459,12 @@ def exportar(pasta, dados):
     for n, f in PECAS.items():
         f().save(f"{pasta}/{n}.png")
     for nome, mp in MAPAS.items():
-        im, dentro = fundo(mp); im.save(f"{pasta}/{nome}_fundo.png"); L, A = mp["tam"]; livre = lambda x, y: dentro[int(y) * L + int(x)]
+        im, dentro = fundo(mp); L, A = mp["tam"]
+        for i, (x, y, raio) in enumerate(mp["feixes"]):
+            feixe(im, x, y, raio, mp["sem"] * 10 + i).save(f"{pasta}/feixe_{nome}_{i}.png")
+        for i, (x, y, raio) in enumerate(mp["feixes"]):
+            clarear_chao(im, dentro, L, x, y, raio, i)
+        im.save(f"{pasta}/{nome}_fundo.png"); livre = lambda x, y: dentro[int(y) * L + int(x)]
         objs = list(mp["objetos"])
         for n, x, y in mp["parede"]:                                   # encosta na parede do fundo
             while livre(x, y - 1):
@@ -432,7 +483,6 @@ if __name__ == "__main__":
         im = Image.open(f"{d}/gruta/{mp['name']}_fundo.png").convert("RGBA")
         for o in sorted(mp["objects"], key=lambda o: o["baseY"]):
             q = Image.open(f"{d}/gruta/{o['name'] + ('_0' if o['name'] == 'velas' else '')}.png"); im.alpha_composite(q, (o["x"] - q.width // 2, max(0, o["baseY"] - q.height + 4)))
-        q = Image.open(f"{d}/gruta/feixe.png")
-        for o in mp["beams"]:
-            im.alpha_composite(q, (max(0, o["x"] - 60), max(0, o["baseY"] - 215)))
+        for i, o in enumerate(mp["beams"]):
+            im.alpha_composite(Image.open(f"{d}/gruta/feixe_{mp['name']}_{i}.png"), (max(0, o["x"] - POCA_X), max(0, o["baseY"] - POCA_Y)))
         im.convert("RGB").save(f"{d}/{mp['name']}.png")

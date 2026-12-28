@@ -47,7 +47,7 @@ namespace EnchantedVale.EditorTools
                 var root = new GameObject("Cave " + cave.name).transform;
                 BuildCaveShell(root, cave);
                 foreach (var o in cave.objects) BuildCaveObject(root, o.name, PointIn(cave, o.x, o.baseY), hero, time);
-                foreach (var b in cave.beams) BuildBeam(root, PointIn(cave, b.x, b.baseY));
+                for (int i = 0; i < cave.beams.Length; i++) BuildBeam(root, $"feixe_{cave.name}_{i}", PointIn(cave, cave.beams[i].x, cave.beams[i].baseY));
                 for (int i = 0; i < cave.monsters.Length; i++) BuildMonster(root, cave.monsters[i].name, PointIn(cave, cave.monsters[i].x, cave.monsters[i].baseY), AreaOf(cave), hero, time, library, i);
             }
 
@@ -92,13 +92,21 @@ namespace EnchantedVale.EditorTools
         }
 
         /// <summary>Feixe que entra por uma fresta do teto e a mancha de luz no chão.</summary>
-        static void BuildBeam(Transform root, Vector3 ground)
+        /// <summary>Raios de sol que terminam na poça de luz pintada no chão, com poeira descendo dentro deles.</summary>
+        static void BuildBeam(Transform root, string art, Vector3 ground)
         {
-            var beam = NewSprite("Light Beam", ArtImporter.ImportSingle(CaveArt + "/feixe.png"), 15);
-            beam.sharedMaterial = unlit;
-            beam.transform.SetParent(root, false);
-            beam.transform.position = ground + new Vector3(35f, 100f) / Ppu;
-            Glow(root, "Beam Light", ground, new Color(1f, 0.8f, 0.48f), 0.95f, 5f);
+            const float poolX = 80f / 232f, poolY = 30f; // onde a poça fica no desenho
+            var beam = NewSprite("Light Beam", ArtImporter.ImportSingle($"{CaveArt}/{art}.png", poolX, poolY), 15);
+            var dust = Enumerable.Range(0, 12).Select(i => ArtImporter.ImportSingle($"{CaveArt}/poeira_{i:00}.png", poolX, poolY)).ToArray();
+            var motes = NewSprite("Light Dust", dust[0], 16);
+            foreach (var layer in new[] { beam, motes })
+            {
+                layer.sharedMaterial = unlit;
+                layer.transform.SetParent(root, false);
+                layer.transform.position = ground;
+            }
+            Animate(motes.gameObject, dust, 4f);
+            Glow(root, "Beam Light", ground, new Color(1f, 0.8f, 0.5f), 0.85f, 5f);
         }
 
         static void BuildCaveObject(Transform root, string name, Vector3 position, PlayerController hero, GameTime time)
