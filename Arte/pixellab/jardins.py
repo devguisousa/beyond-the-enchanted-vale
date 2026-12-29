@@ -223,13 +223,13 @@ FRASES = {"boa_tarde": "Boa tarde.", "fungo": "Há um fungo\ndepois da curva.\nP
 TINTA = (18, 20, 44)
 
 
-def frase(texto):
+def frase(texto, risco=True):
     """Tinta no chão: a letra do escrivão, inclinada, com um risco embaixo da última linha. Em volta, a laje fica clara, para se ler."""
     f = ImageFont.truetype(os.path.join(m.AQUI, FOLHA), 20); L = texto.split("\n"); w = max(int(f.getlength(l)) for l in L) + 14; h = 20 * len(L) + 8; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); r = random.Random(texto); P = set()
     for k, l in enumerate(L):
         q = Image.new("L", (w, 26), 0); d = ImageDraw.Draw(q); d.fontmode = "1"; d.text(((w - 8 - int(f.getlength(l))) // 2, 0), l, 255, font=f)
         P |= {(x + (24 - y) // 5, y + 20 * k + 1) for y in range(26) for x in range(w) if q.getpixel((x, y)) > 120}
-    P |= {(x, h - 3 + int(1.2 * math.sin(x / 13))) for x in range(6, w - 6) if x < w * .8 or x % 3} | {(r.randrange(2, w - 2), r.randrange(3, h - 2)) for _ in range(w // 26)}
+    P |= ({(x, h - 3 + int(1.2 * math.sin(x / 13))) for x in range(6, w - 6) if x < w * .8 or x % 3} if risco else set()) | {(r.randrange(2, w - 2), r.randrange(3, h - 2)) for _ in range(w // 26)}
     P = {(x, y) for x, y in P if 0 <= x < w and 0 <= y < h}
     for x, y in P:
         for i in (-1, 0, 1):

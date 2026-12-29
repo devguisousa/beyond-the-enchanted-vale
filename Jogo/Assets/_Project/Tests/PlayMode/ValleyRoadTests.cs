@@ -1074,20 +1074,35 @@ namespace EnchantedVale.Tests
             yield return Cross("lago", "vale");
         }
 
-        /// <summary>O vilarejo perde cor a cada capítulo, as regiões não mudam, e no fim a cor volta mais viva.</summary>
-        [UnityTest, Timeout(300000)]
-        public IEnumerator OVilarejoPerdeACorAosPoucos()
+        /// <summary>O vilarejo escurece a cada capítulo, fora da vista, as regiões não mudam, e no fim tudo volta mais vivo.</summary>
+        [UnityTest, Timeout(400000)]
+        public IEnumerator OVilarejoEscureceAosPoucos()
         {
             var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
             GameSession.StartNew("Teste", story: true);
             yield return LoadValley();
             stageDirector = UnityEngine.Object.FindFirstObjectByType<SceneDirector>();
+            // só o clima: nenhuma cena entra no meio
+            UnityEngine.Object.FindFirstObjectByType<QuestLog>().enabled = false;
             var mood = UnityEngine.Object.FindFirstObjectByType<VillageMood>();
+            var music = UnityEngine.Object.FindFirstObjectByType<MusicDirector>();
             yield return SetHour(11f);
-            player.Teleport(InScene("a:42,44"), Vector2.up);
-            yield return new WaitForSeconds(0.5f);
+            IEnumerator Away()
+            {
+                player.Teleport(InScene("m:2283,1560"));
+                yield return new WaitForSeconds(0.7f);
+                Assert.AreEqual(0f, mood.Shown, "a região tem a própria cor");
+                player.Teleport(InScene("a:42,44"), Vector2.up);
+                yield return new WaitForSeconds(0.8f);
+            }
+            yield return Away();
             Assert.AreEqual(0f, mood.Shown, "começa com toda a cor");
+            Assert.AreEqual(0, mood.DeadPlants);
+            Assert.AreEqual(0, mood.BrokenLights);
+            Assert.Greater(mood.Plants, 300);
+            string daySong = music.NowPlaying;
             float before = 0f;
+            int dead = 0, broken = 0;
             for (int chapter = 1; chapter <= 10; chapter++)
             {
                 if (chapter > 1) player.Story.Add("Capitulo:" + chapter);
@@ -1095,25 +1110,32 @@ namespace EnchantedVale.Tests
                 Assert.GreaterOrEqual(mood.Gloom, before, "capítulo " + chapter);
                 Assert.Less(mood.Gloom - before, 0.35f, "aos poucos");
                 before = mood.Gloom;
-                if (string.IsNullOrEmpty(folder) || chapter is not (1 or 3 or 6 or 10)) continue;
-                player.Teleport(InScene("m:2283,1560"));
-                yield return null;
-                yield return null;
-                Assert.AreEqual(0f, mood.Shown, "a região tem a própria cor");
-                player.Teleport(InScene("a:42,44"), Vector2.up);
-                yield return new WaitForSeconds(0.5f);
-                yield return Shot(folder, $"vila_capitulo_{chapter:00}");
+                yield return Away();
+                Assert.GreaterOrEqual(mood.DeadPlants, dead);
+                Assert.GreaterOrEqual(mood.BrokenLights, broken);
+                Assert.Less(mood.DeadPlants - dead, mood.Plants * 0.4f, "nunca tudo de uma vez");
+                (dead, broken) = (mood.DeadPlants, mood.BrokenLights);
+                if (chapter == 5) Assert.AreEqual(daySong, music.NowPlaying, "até o 5, a música do dia");
+                if (chapter == 6) Assert.AreNotEqual(daySong, music.NowPlaying, "do 6 em diante, o dia soa como noite");
+                if (string.IsNullOrEmpty(folder) || chapter is not (1 or 4 or 6 or 8 or 10)) continue;
+                yield return Shot(folder, $"vila_dia_{chapter:00}");
+                if (chapter is not (1 or 6 or 10)) continue;
+                yield return SetHour(21.5f);
+                yield return new WaitForSeconds(0.4f);
+                yield return Shot(folder, $"vila_noite_{chapter:00}");
+                yield return SetHour(11f);
             }
             Assert.AreEqual(1f, mood.Gloom);
+            Assert.Greater(dead, mood.Plants * 0.7f, "no fundo, quase tudo secou");
+            Assert.Greater(broken, 5);
             player.Story.Add(VillageMood.Healed);
             yield return new WaitForSeconds(0.5f);
-            Assert.Greater(mood.Shown, 0.9f, "no mesmo lugar, a cor volta devagar");
-            player.Teleport(InScene("m:2283,1560"));
-            yield return null;
-            yield return null;
-            player.Teleport(InScene("a:42,44"), Vector2.up);
-            yield return new WaitForSeconds(0.5f);
+            Assert.Greater(mood.Shown, 0.9f, "no mesmo lugar, volta devagar");
+            yield return Away();
             Assert.AreEqual(-1f, mood.Shown, 0.01f, "no fim, mais viva do que era");
+            Assert.AreEqual(0, mood.DeadPlants, "tudo rebrotou");
+            Assert.AreEqual(0, mood.BrokenLights);
+            Assert.AreEqual(daySong, music.NowPlaying);
             if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "vila_curada");
         }
 

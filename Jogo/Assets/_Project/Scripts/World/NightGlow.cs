@@ -10,9 +10,20 @@ namespace EnchantedVale.World
         [SerializeField] SpriteRenderer sprite;
 
         float intensity, amount;
-        bool snuffed;
+        bool snuffed, broken;
 
-        public bool IsLit => amount > 0f && !snuffed;
+        public bool IsLit => amount > 0f && !snuffed && !broken;
+
+        /// <summary>Não acende mais, noite nenhuma, até alguém consertar o vilarejo.</summary>
+        public bool IsBroken
+        {
+            get => broken;
+            set
+            {
+                broken = value;
+                Apply(amount);
+            }
+        }
 
         /// <summary>Alguém apagou esta luz. Ela volta sozinha na noite seguinte.</summary>
         public void Snuff(bool out_)
@@ -32,7 +43,7 @@ namespace EnchantedVale.World
         {
             amount = value;
             if (amount <= 0f) snuffed = false;
-            if (snuffed) value = 0f;
+            if (snuffed || broken) value = 0f;
             if (lamp != null)
             {
                 lamp.intensity = intensity * value;

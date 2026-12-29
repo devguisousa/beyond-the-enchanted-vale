@@ -28,6 +28,10 @@ def fundo():
             alto = 84 - 16 * n(x * .7, k * 40)
             for y in range(int(alto), it.PAREDE + 2):
                 if p[x, y][3]: p[x, y] = tuple(int(u * .74 + v * .10) for u, v in zip(p[x, y][:3], (60, 90, 84))) + (255,)
+        for x in range(30, LW - 30):                                            # as flores do peitoril morreram: só sobrou galho
+            for y in range(40, 66):
+                u = p[x, y]
+                if u[3] and (u[0] > u[1] + 16 and u[2] > u[1] + 2 or u[1] > u[0] + 6 and u[1] > u[2]): p[x, y] = VELHO[2 if n(x * 3, y * 3) > .5 else 3]
         for _ in range(9):                                                      # poças no assoalho
             x, y = random.Random(k * 31 + _).uniform(40, LW - 40), random.Random(k * 17 + _).uniform(120, H - 40); elipse(q, x, y, 12, 5, lambda i, j, e, x=x, y=y: tuple(int(g * .72) for g in q.getpixel((int(i), int(j)))[:3]) + (255,) if e < .8 + n(i, j) * .3 else None)
         o.alpha_composite(q, (k * PASSO, 0))

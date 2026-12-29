@@ -37,6 +37,8 @@ namespace EnchantedVale.World
         Transform view;
 
         public int Visible { get; private set; }
+        /// <summary>De 1, dia comum, a 0: as borboletas vão embora do vilarejo que escurece. Folha e vaga-lume ficam.</summary>
+        public float Gladness { get; set; } = 1f;
 
         void Start()
         {
@@ -65,7 +67,7 @@ namespace EnchantedVale.World
             {
                 var kind = mote.Kind;
                 // cada um tem a própria hora de aparecer, para não surgirem todos juntos
-                float amount = !open ? 0f : kind.always ? 1f : Mathf.Clamp01(1f - Mathf.Abs(dark - kind.darkness) * 2.4f - mote.Seed % 1f * 0.3f);
+                float amount = !open || kind.name == "Butterfly" && mote.Seed % 1f >= Gladness ? 0f : kind.always ? 1f : Mathf.Clamp01(1f - Mathf.Abs(dark - kind.darkness) * 2.4f - mote.Seed % 1f * 0.3f);
                 mote.Image.enabled = amount > 0.02f;
                 if (!mote.Image.enabled) continue;
                 Visible++;

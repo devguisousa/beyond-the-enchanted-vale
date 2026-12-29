@@ -6,7 +6,9 @@
 - Missão 7: O porto afundado. Um salão com a água em três alturas, duas jangadas, duas rodas e a moça que canta no fundo.
 - Missão 8: A assinatura. A Marina conta a parte dela, e a Clara tem uma ideia.
 - Missões 9 e 10: O rosto emprestado, com a luta da Fellen em três rodadas e dois finais, e Uma mesa só, o jantar em que cada um lê o próprio bilhete.
-- O vilarejo perde a cor aos poucos, um degrau por capítulo. No fim da história, ela volta.
+- O vilarejo fica sombrio aos poucos, um degrau por capítulo: cor, luz, névoa, plantas secas, lampiões apagados, bichos e música. No fim da história, tudo volta mais vivo.
+- A Fellen foi redesenhada, a partir da referência do diretor, no corpo e no retrato.
+- Corrigido: frases da luta cortadas no alto da tela e riscadas embaixo, grade aberta do porto que parecia cerca, flores vivas em casa abandonada e gente escondida atrás da árvore no jantar.
 - Região nova: Lago Fundo. Vila de pescadores vazia em volta de um lago, com igreja, taverna que acende sozinha de noite, casarão, farol, venda, salgadeira, casas engolidas pela água e o rancho do Otávio como refúgio. A cerca do Vale some quando a história abre a estrada.
 - Capítulo 6, missões 1 a 4: Bom dia, ninguém, com os bilhetes molhados; Contar chaminés, no telhado com a Lina; A noite da clínica, com a Marina e o chá com sal; e Do lado de fora, em que o Rowan descobre a tranca, com dois desfechos entre ele e o pai.
 - A clínica da Marina abre por dentro.

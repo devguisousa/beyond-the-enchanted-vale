@@ -115,12 +115,11 @@ def lanca(q):
 def tira(texto):
     """A frase em até duas linhas: três rostos lado a lado precisam caber na tela, com o que dizem."""
     import textwrap
-    linhas = textwrap.wrap(texto, max(14, len(texto) // 2 + 3)) if len(texto) > 19 else [texto]; L = [rg.jd.frase(q) for q in linhas]; w, h = max(q.width for q in L) + 18, sum(q.height - 3 for q in L) + 12; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); n = b.ruido(len(texto) + 1490, 7)
+    linhas = textwrap.wrap(texto, max(14, len(texto) // 2 + 3)) if len(texto) > 19 else [texto]; q = rg.jd.frase("\n".join(linhas), False); w, h = q.width + 16, q.height + 8; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); n = b.ruido(len(texto) + 1490, 7)
     for y in range(h):
         for x in range(w):
             if 2 + n(x, y) * 3 < x < w - 2 - n(x + 60, y) * 3 and 1 + n(x, 9) * 3 < y < h - 1 - n(x, 40) * 3: im.putpixel((x, y), rg.PAPEL[0] if n(x * .7, y * .7) < .66 else rg.PAPEL[1])
-    im = contorno(im); y = 4
-    for q in L: im.alpha_composite(q, ((w - q.width) // 2, y)); y += q.height - 3
+    im = contorno(im); im.alpha_composite(q, (8, 4))
     return im
 
 

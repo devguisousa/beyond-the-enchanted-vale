@@ -175,9 +175,10 @@ def alavanca(baixa=False):
 
 
 def grade(aberta=False):
-    im = tela(84, 86); t = tela(84, 86)
-    for x in range(8, 80, 11): b.ret(t, x, 2, 5, 20 if aberta else 78, FERRO[1]); b.ret(t, x, 2, 1, 20 if aberta else 78, FERRO[0])
-    for y in ((10,) if aberta else (16, 42, 66)): b.ret(t, 5, y, 74, 5, FERRO[2])
+    """Aberta, ela desce para dentro do chão: na soleira ficam só as pontas."""
+    im = tela(84, 86); t = tela(84, 86); topo = 73 if aberta else 2
+    for x in range(8, 80, 11): b.ret(t, x, topo, 5, 80 - topo, FERRO[1]); b.ret(t, x, topo, 1, 80 - topo, FERRO[0])
+    for y in (() if aberta else (16, 42, 66)): b.ret(t, 5, y, 74, 5, FERRO[2])
     im.alpha_composite(contorno(t)); return im
 
 

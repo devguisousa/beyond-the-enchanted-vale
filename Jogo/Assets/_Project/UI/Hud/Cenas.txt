@@ -6541,9 +6541,9 @@ lina feliz: ISSO. Aí eles vêm atrás.
 @poe bento a:40.2,43.8 norte
 @poe garrick a:41.6,43.8 norte
 @poe lina a:43.6,43.8 norte
-@poe dalva a:46.4,42.4 oeste
+@poe dalva a:39.3,42.4 leste
 @poe heroi a:44.8,43.8 norte
-@camera a:43.8,43.2 0
+@camera a:44.4,43.4 0
 @claro
 @espera 1.6
 ninguem: Todo mundo veio. Ninguém fala. Dá para ouvir as colheres.
@@ -6610,10 +6610,10 @@ marina triste: Eu escrevi embaixo, hoje. "Não foram. Eu assinei sem saber para 
 @vira otavio marina
 ninguem: O Otávio segura a mão dela em cima da mesa, onde todo mundo vê.
 @espera 2.4
-@vira dalva leste
+@vira dalva oeste
 dalva fechada: A sopa está esfriando.
 @espera 1.6
-@anda dalva a:49,42.4 1.6
+@anda dalva a:36,41.4 1.6
 ninguem: A Dalva se levanta e vai embora. Deixou o prato cheio.
 @espera 2.6
 sebastiao triste: O meu eu queimei.

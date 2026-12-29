@@ -197,7 +197,7 @@ namespace EnchantedVale.EditorTools
         static readonly Dictionary<string, (string label, float bar, float body)> Shapes = new()
         {
             ["slime"] = ("Slime", 27f, 20f), ["fungo"] = ("Living Fungus", 34f, 20f), ["troll"] = ("Troll", 104f, 42f),
-            ["enraizado"] = ("Rooted", 104f, 34f), ["fantasma"] = ("Ghost", 92f, 20f), ["lobisomem"] = ("Werewolf", 82f, 28f), ["afogado"] = ("Drowned", 80f, 24f), ["sineiro"] = ("Bell Ringer", 112f, 34f), ["galhos"] = ("Branch Beast", 82f, 34f), ["zeladora"] = ("Caretaker", 108f, 24f), ["metrius"] = ("Metrius", 114f, 26f), ["fellen"] = ("Fellen", 116f, 26f),
+            ["enraizado"] = ("Rooted", 104f, 34f), ["fantasma"] = ("Ghost", 92f, 20f), ["lobisomem"] = ("Werewolf", 82f, 28f), ["afogado"] = ("Drowned", 80f, 24f), ["sineiro"] = ("Bell Ringer", 112f, 34f), ["galhos"] = ("Branch Beast", 82f, 34f), ["zeladora"] = ("Caretaker", 108f, 24f), ["metrius"] = ("Metrius", 114f, 26f), ["fellen"] = ("Fellen", 150f, 30f),
         };
 
         // célula, pés, passada e onde começa cada movimento: gravado por Arte/pixellab/exportar_unity.py

@@ -40,7 +40,7 @@ QUADROS = {
     "lobisomem": {"parado": (0, 8), "andar": (8, 8), "aviso": (16, 4), "golpe": (20, 4), "cansado": (24, 3), "tonto": (27, 2), "morte": (29, 8), "dano": (37, 4), "aviso2": (41, 2), "golpe2": (43, 4), "aviso3": (47, 2), "golpe3": (49, 3)},
 }
 # nome -> largura e altura da célula, e a distância dos pés até a base
-CELULAS = {"slime": (48, 48, 5), "fungo": (48, 48, 5), "troll": (152, 120, 7), "enraizado": (128, 112, 6), "fantasma": (128, 96, 6), "lobisomem": (128, 96, 7), "afogado": (128, 96, 6), "sineiro": (152, 120, 7), "galhos": (136, 96, 7), "zeladora": (104, 120, 7), "metrius": (104, 120, 7), "fellen": (104, 120, 7)}
+CELULAS = {"slime": (48, 48, 5), "fungo": (48, 48, 5), "troll": (152, 120, 7), "enraizado": (128, 112, 6), "fantasma": (128, 96, 6), "lobisomem": (128, 96, 7), "afogado": (128, 96, 6), "sineiro": (152, 120, 7), "galhos": (136, 96, 7), "zeladora": (104, 120, 7), "metrius": (104, 120, 7), "fellen": (200, 176, 14)}
 ASSENTO = {"fungo": 1, "troll": 1, "enraizado": 1, "lobisomem": 1}                       # desce a figura até a linha de chão que o jogo já usa
 # pixels que a criatura avança em um ciclo de "andar": nessa velocidade o pé não desliza
 PASSADA = {"fungo": 15, "troll": 43, "enraizado": 26, "lobisomem": 60, "afogado": 26, "sineiro": 34, "galhos": 48, "zeladora": 40, "metrius": 40, "fellen": 40}

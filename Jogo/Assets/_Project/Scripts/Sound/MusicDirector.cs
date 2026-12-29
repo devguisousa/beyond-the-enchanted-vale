@@ -54,6 +54,9 @@ namespace EnchantedVale.Sound
         bool fighting;
         float hushUntil;
 
+        /// <summary>O vilarejo já escureceu: de dia, toca a música da noite, e não há pássaro nem gente ao longe.</summary>
+        public bool Muffled { get; set; }
+
         /// <summary>O nome da música que deveria estar tocando.</summary>
         public string NowPlaying => music == null ? string.Empty : music.name;
 
@@ -108,6 +111,7 @@ namespace EnchantedVale.Sound
                 bool night = DayLighting.DarknessAt(time.Clock.Hour) > NightAbove;
                 wanted = night && IsLate && zone.lateNight.clip != null ? zone.lateNight : night && zone.night.clip != null ? zone.night : zone.day;
                 around = night && zone.ambienceByNight.clip != null ? zone.ambienceByNight : zone.ambienceByDay;
+                if (Muffled && !night && zone.night.clip != null) (wanted, around) = (zone.night, default);
             }
             if (fighting) wanted = fight;
             music = wanted.clip;

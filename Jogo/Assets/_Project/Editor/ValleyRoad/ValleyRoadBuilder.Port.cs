@@ -144,7 +144,7 @@ namespace EnchantedVale.EditorTools
             Lever("Grate Lever", "alavanca", "alavanca", "alavanca_baixa", Grate, "Puxar a alavanca", true);
 
             var shut = Piece("grade", At("grade"));
-            var open = Piece("grade_aberta", At("grade") + Vector3.up * (58f / Ppu));
+            var open = Piece("grade_aberta", At("grade"), -58);
             var bars = new GameObject("Grate Solid").AddComponent<BoxCollider2D>();
             bars.transform.SetParent(root, false);
             bars.transform.position = At("grade");

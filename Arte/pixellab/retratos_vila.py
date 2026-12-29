@@ -463,14 +463,53 @@ def estranha(humor):
     r = Retrato("dalva", humor, {"cabelo": NOITE, "casaco": C("#4c6470", "#6e8a96", "#9ab4bc", "#b4ccd0"), "blusa": C("#6a7e88", "#92a8b0", "#c0d2d4", "#dce8e6"), "iris": C("#1c4a54", "#3a8490", "#8cd4d8")}, "clara"); return r.im
 
 
+def asa_de_fundo(im, lado):
+    """Pedaço de asa por trás do ombro: osso grosso com garra, e a pele vermelha com rostos presos."""
+    t = Image.new("RGBA", im.size, (0, 0, 0, 0)); X = lambda x: 124 + lado * x; n = b.ruido(77 + lado, 13); n2 = b.ruido(79 + lado, 4); P = C("#1c0409", "#4e0a12", "#8e1418", "#c42a22", "#ea5430")
+    for pontos, rostos in (([(16, 150), (62, 44), (117, 74), (112, 104), (104, 138), (90, 122), (78, 164), (56, 146), (24, 190)], ((78, 98, 17),)), ([(16, 190), (80, 150), (118, 176), (114, 200), (108, 236), (92, 216), (76, 239), (20, 239)], ((84, 190, 15),))):
+        area = dentro_de([(X(x), y) for x, y in pontos])
+        for x, y in area:
+            k = 2.5 - math.hypot(x - X(pontos[1][0]), y - pontos[1][1]) / 92 + (n(x, y) - .5) * 2.0
+            for cx, cy, r in rostos:
+                u, v = (x - X(cx)) / r, (y - cy) / (r * 1.3)
+                if u * u + v * v < 1: k += -1.7 if ((abs(u) - .40) / .24) ** 2 + ((v + .12) / .19) ** 2 < 1 or (u / .26) ** 2 + ((v - .56) / .20) ** 2 < 1 else .75 if v < -.3 or abs(u) > .3 else .35
+            poe(t, [(x, y)], P[max(0, min(4, int(k)))])
+        t = b.contornar(t, LINHA); O = C("#0f0b14", "#2a2233", "#463c50", "#6e6078")
+        for a, m_, z, larg in ((pontos[0], ((pontos[0][0] + pontos[1][0]) / 2 - 8, (pontos[0][1] + pontos[1][1]) / 2 - 6), pontos[1], 15), (pontos[1], (pontos[1][0] + 30, pontos[1][1] - 2), pontos[2], 13), (pontos[1], (pontos[1][0] + 8, pontos[1][1] + 34), pontos[4], 7), (pontos[1], (pontos[1][0] - 2, pontos[1][1] + 50), pontos[6], 7), (pontos[1], (pontos[1][0] - 6, pontos[1][1] - 12), (pontos[1][0] + 2, pontos[1][1] - 25), 9)):
+            mecha(t, *((X(q[0]), q[1]) for q in (a, m_, z)), larg, O, 81, ponta=.25 if larg < 10 else .7, raiz=.9)
+    return t
+
+
 def fellen(humor):
-    """O rosto dela: a mesma mulher, sem o disfarce. Pele de lago, cabelo vermelho e dois chifres curtos."""
-    r = Retrato("dalva", humor, {"cabelo": C("#3a0f1c", "#74202c", "#a83a38", "#d8705a"), "casaco": C("#1c1a2c", "#2e2a44", "#443e60", "#5a5478"), "blusa": C("#241c30", "#3a2e48", "#564662", "#6e5c78"), "iris": C("#6a3a10", "#d08a20", "#ffd860")}, "clara"); im = r.im
-    for q in r.da("pele"):
-        k = im.getpixel(q); v = sum(k[:3]) / 765; poe(im, [q], tuple(int(x) for x in (60 + 118 * v, 74 + 128 * v, 92 + 134 * v)))
-    H = C("#2a1a26", "#58404a", "#947a72", "#d0b89c")
-    for p in (((86, 34), (70, 22), (74, 2)), ((146, 30), (164, 18), (160, 0))): mecha(im, *p, 13, H, 31, ponta=.12)
-    return im
+    """O rosto dela, a partir da referência do diretor: máscara de porcelana, cabelo prateado, chifres negros, couraça com pedras e as asas atrás."""
+    H = C("#5a5c76", "#a2a4b2", "#dcd9d0", "#fbf6e2"); r = Retrato("morgana", humor, {"cabelo": H, "enfeite": C("#17131e", "#2a2333", "#443a4e"), "xale": C("#12151b", "#20262f", "#323a45", "#4a5460"), "vestido": C("#171b22", "#2b323c", "#434d59"), "broche": C("#5a0c16", "#c8281e", "#ff7a58"), "iris": C("#8e1410", "#f04a20", "#ffd070")}, "clara", "calma"); im = r.im; r.tirar("enfeite", dentro_de([(120, 30), (160, 30), (160, 60), (120, 60)]), H[1]); sem_sardas(r)
+    # pele: porcelana fria, sem corado nenhum
+    M = C("#59648a", "#8a96b4", "#b9c4d6", "#dbe3ec", "#f3f6fa")
+    for q in list(r.da("pele")) + [q for q in dentro_de([(72, 40), (124, 40), (124, 122), (72, 122)]) if r.seg.get(q) not in ("cabelo", "linha", "iris", "olho")]:
+        k = im.getpixel(q)
+        if k[3] and sum(k[:3]) > 330:
+            v = (k[0] * .2 + k[1] * .6 + k[2] * .2) / 255; poe(im, [q], M[4 if v > .84 else 3 if v > .72 else 2 if v > .58 else 1 if v > .44 else 0])
+    base_ = im.copy()
+    for cx, cy, rx, ry in ((85, 73, 10, 6.4), (113, 74, 12, 6.6)):       # sombra funda em volta dos olhos
+        for x in range(int(cx - rx - 3), int(cx + rx + 4)):
+            for y in range(int(cy - ry - 4), int(cy + ry + 6)):
+                k = im.getpixel((x, y)); d = ((x - cx) / rx) ** 2 + ((y - cy - 1) / ry) ** 2
+                if d < 1.25 and k[3] and sum(k[:3]) > 480 and r.seg.get((x, y)) not in ("iris", "olho", "cabelo"): poe(im, [(x, y)], M[0] if d < .85 or (x + y) % 2 else M[1])
+    for x, y in dentro_de([(80, 96), (108, 96), (108, 112), (80, 112)]):   # boca escura
+        k = base_.getpixel((x, y)); o = r.im.getpixel((x, y))
+        if k[3] and k[0] > k[2] + 6 and sum(k[:3]) < 560: poe(im, [(x, y)], c("#241a2c") if sum(k[:3]) < 400 else c("#4a3a54"))
+    pt_ = [(84, 88), (85, 88)]; poe(im, pt_, c("#4c5674"))              # a sarda, embaixo do olho esquerdo dela
+    # pedras vermelhas na gola e placas claras no peito
+    G = C("#5a0c16", "#b81c1c", "#f04a34", "#ffb090")
+    for cx, cy, ra in ((113, 134, 6), (62, 176, 5), (150, 172, 5)):
+        for x, y in {(x, y) for x in range(cx - ra - 2, cx + ra + 3) for y in range(cy - ra - 2, cy + ra + 3)}:
+            d = math.hypot(x - cx, y - cy)
+            if d <= ra + 1.2: poe(im, [(x, y)], LINHA if d > ra else G[3 if x + y < cx + cy - ra * .9 else 2 if x + y < cx + cy + 1 else 1 if d < ra - 1 else 0])
+    # chifres grossos, em curva para dentro, e os esporões do ombro
+    K = C("#0d0a12", "#241e2c", "#40364a", "#6e6078"); baixo = Image.new("RGBA", im.size, (0, 0, 0, 0)); baixo.paste(im.crop((0, 0, LADO, LADO - 40)), (0, 40)); im = baixo      # o corpo desce, para os chifres caberem
+    for p0, p1, p2, larg in (((82, 62), (40, 58), (54, 10), 20), ((138, 56), (186, 50), (166, 4), 20), ((70, 204), (38, 190), (46, 156), 13), ((56, 222), (24, 214), (24, 182), 10), ((180, 196), (212, 178), (204, 146), 13), ((194, 216), (230, 204), (226, 172), 10)):
+        mecha(im, p0, p1, p2, larg, K, int(larg) + 3, ponta=.08, raiz=.42)
+    o = Image.new("RGBA", im.size, (0, 0, 0, 0)); o.alpha_composite(asa_de_fundo(im, -1)); o.alpha_composite(asa_de_fundo(im, 1)); o.alpha_composite(im); return o
 
 
 def rosa(humor):

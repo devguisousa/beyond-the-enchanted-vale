@@ -146,7 +146,10 @@ namespace EnchantedVale.Combat
             face.Burst();
             // ela estava no rosto mais longe
             Vector2 place = faces.Where(f => f != face).Select(f => f.Position).OrderByDescending(p => Vector2.Distance(p, HeroPlace)).First();
-            transform.position = place;
+            // inteira na tela: ela é alta, e lá em cima só se veria a barra do cabelo
+            place.x = Mathf.Clamp(place.x, HeroPlace.x - 5.5f, HeroPlace.x + 5.5f);
+            place.y = Mathf.Clamp(place.y, HeroPlace.y - 2.5f, HeroPlace.y + 0.4f);
+            transform.position = Snapped(place);
             hidden = false;
             Cry();
             CameraShake.Kick(2f);
