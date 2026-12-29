@@ -87,7 +87,7 @@ namespace EnchantedVale.Combat
             LastPhrase = name;
             phrase.sprite = phrases.First(p => p.texture.name == "luta_" + name);
             // sempre dentro da tela e do salão, um pouco acima do herói
-            Vector2 place = HeroPlace + Vector2.up * 2.6f;
+            Vector2 place = HeroPlace + Vector2.up * 3f;
             place.x = Mathf.Clamp(place.x, arena.xMin + 4.5f, arena.xMax - 4.5f);
             place.y = Mathf.Clamp(place.y, arena.yMin + 1f, arena.yMax - 1.2f);
             phrase.transform.position = new Vector3(Mathf.Round(place.x * 32f) / 32f, Mathf.Round(place.y * 32f) / 32f);
@@ -216,7 +216,7 @@ namespace EnchantedVale.Combat
                 yield return Hold(i == 0 ? HereWarn : HereWarn * 0.75f, t =>
                 {
                     Act(Motion.Warn, t);
-                    blot.color = new Color(1f, 1f, 1f, 0.22f + 0.2f * t);
+                    blot.color = new Color(1f, 1f, 1f, 0.36f + 0.26f * t);
                 });
                 blot.color = Color.white;
                 Cry();
@@ -248,7 +248,7 @@ namespace EnchantedVale.Combat
             yield return Hold(HalfWarn + near * 0.2f, t =>
             {
                 Act(Motion.Warn, t);
-                flood.color = new Color(1f, 1f, 1f, 0.12f + 0.16f * t);
+                flood.color = new Color(1f, 1f, 1f, 0.30f + 0.28f * t);
             });
             flood.color = new Color(1f, 1f, 1f, 0.94f);
             Cry();
@@ -267,7 +267,7 @@ namespace EnchantedVale.Combat
             string which = new[] { "sopa", "gancho" }.FirstOrDefault(m => hero.Story.Has("Escolha:lembranca=" + m)) ?? "hoje";
             var whole = memories.First(m => m.texture.name == "memoria_" + which);
             const int All = 4;
-            memory.transform.position = new Vector3(arena.center.x, arena.center.y + 0.4f);
+            memory.transform.position = new Vector3(arena.center.x, arena.center.y + 1f);
             foreach (var bell in bells) bell.Wake(Ring);
             while (Phase == 3)
             {

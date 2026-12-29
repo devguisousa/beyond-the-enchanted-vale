@@ -166,6 +166,15 @@ LUTA = {"esquerda": "Vou riscar a metade esquerda.", "direita": "Vou riscar a me
 MEMORIA = {"sopa": "A sopa ficou parecida.\nFaltou o assobio.\nEu lembrei da música.\nEla chorou comigo.", "gancho": "O gancho saiu torto.\nO pai ficou quieto.\nDepois ele falou.\nO filho olhou pro chão.", "hoje": "Ela fez nove anos.\nO bolo caiu em pé.\nA mãe dela riu.\nSessenta e dois passos."}
 
 
+def aviso(texto):
+    """A frase da luta: a mesma letra, em uma tira de papel, para ler correndo."""
+    q = jd.frase(texto); w, h = q.width + 18, q.height + 10; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); n = b.ruido(len(texto) + 1470, 7)
+    for y in range(h):
+        for x in range(w):
+            if 2 + n(x, y) * 3 < x < w - 2 - n(x + 60, y) * 3 and 1 + n(x, 9) * 3 < y < h - 1 - n(x, 40) * 3: im.putpixel((x, y), PAPEL[0] if n(x * .7, y * .7) < .66 else PAPEL[1])
+    im = contorno(im); im.alpha_composite(q, (9, 4)); return im
+
+
 def mancha():
     """Ladrilho de tinta para cobrir metade do salão. 32x32."""
     im = Image.new("RGBA", (32, 32), TINTA + (255,)); r = random.Random(4)
@@ -192,7 +201,7 @@ def rachado(q):
     return im
 
 
-PECAS = {"mancha": mancha, "borrao": borrao, **{f"lasca_{q}": (lambda q=q: rachado(q)) for q in range(4)}, **{f"luta_{n}": (lambda t=t: jd.frase(t)) for n, t in LUTA.items()}, **{f"memoria_{n}": (lambda t=t: jd.frase(t)) for n, t in MEMORIA.items()}, "metrius_mesa": lambda: __import__("criaturas").folha("metrius")[6],
+PECAS = {"mancha": mancha, "borrao": borrao, **{f"lasca_{q}": (lambda q=q: rachado(q)) for q in range(4)}, **{f"luta_{n}": (lambda t=t: aviso(t)) for n, t in LUTA.items()}, **{f"memoria_{n}": (lambda t=t: jd.frase(t)) for n, t in MEMORIA.items()}, "metrius_mesa": lambda: __import__("criaturas").folha("metrius")[6],
          "estante1": estante, "estante2": lambda: estante(2), "estante_vazia": lambda: estante(5, True), "mesa": mesa, "certidoes": certidoes, "cadeirinha": cadeirinha, "borda": borda, "sino": jd.sino, "sino_aceso": lambda: jd.sino(True), "porta": lambda: cc.porta(False), "porta_aberta": lambda: cc.porta(True), "lampada": cc.lampada, "lampada_acesa": lambda: cc.lampada(True),
          **{f"pena_{q}": (lambda q=q: pena(q)) for q in range(4)}, **{f"poca_{q}": (lambda q=q: poca(q)) for q in range(6)}, **{f"passo_{q}": (lambda q=q: passo(q)) for q in range(4)}, **{f"tinta_{n}": (lambda t=t: jd.frase(t)) for n, t in FRASES.items()}}
 OBJETOS = [*[("estante1" if i % 2 else "estante2", x, SALAO[1] + 14) for i, x in enumerate((270, 366, 462, 914, 1010, 1106))], ("estante_vazia", 578, SALAO[1] + 14), ("estante_vazia", 798, SALAO[1] + 14), ("mesa", 688, 250), ("cadeirinha", 776, 246), ("lampada", 232, 700), ("lampada", 1144, 700),
@@ -200,7 +209,7 @@ OBJETOS = [*[("estante1" if i % 2 else "estante2", x, SALAO[1] + 14) for i, x in
 MARCAS = [("entrada", CX, 1742), ("tinta_entrada", CX, 1620), ("tinta_regra", CX, 1540), ("tinta_espera", CX, 1260), ("tinta_obrigado", CX, 1010), ("mesa_ante", CX, 900), ("porta_salao", CX, 832), ("certidoes", 688, 330), ("metrius", 688, 236), ("centro", *CENTRO), ("sino_1", 330, 420), ("sino_2", 1046, 420), ("sino_3", 688, 660), ("nascimentos", 318, 200), ("partidas", 1058, 200), ("elfos", 798, 200), ("queda", CX, 1610)]
 
 
-def quadro_metrius():
+def quadro_metrius(livre=False):
     """O Metrius de perto: caveira de escrivão, capuz e a coroa de espinhos que fecha a boca. 330x190."""
     im = Image.new("RGBA", (330, 190), c("#0b0d18")); n, n2 = b.ruido(1391, 22), b.ruido(1392, 5); OSSO = [c(x) for x in ("#f0ead6", "#d2c8b0", "#a89c8c", "#786e70", "#4a4456", "#2a2638")]; MANTO = [c(x) for x in ("#4a5078", "#343a60", "#242846", "#171a30")]; ESP = [c(x) for x in ("#b0b8b4", "#76847c", "#4a5852", "#28322e")]
     for y in range(190):
@@ -224,11 +233,12 @@ def quadro_metrius():
     for y in range(92, 104): b.ret(im, 165 - (y - 90) // 4, y, (y - 90) // 2, 1, c("#070812"))
     for i in range(9): b.ret(im, 147 + i * 4, 112, 3, 9, OSSO[1 if i < 5 else 2]); b.ret(im, 150 + i * 4, 112, 1, 9, OSSO[4])
     t = tela(330, 190); r = random.Random(8)                            # a coroa: um aro na testa e outro que desce e cruza os dentes
-    for y0, curva, w in ((52, 9, 38), (48, 6, 36), (117, -7, 32), (113, -4, 32)):
+    for y0, curva, w in ((52, 9, 38), (48, 6, 36)) if livre else ((52, 9, 38), (48, 6, 36), (117, -7, 32), (113, -4, 32)):
         for k in range(-w, w + 1):
             x, y = 165 + k, y0 + curva * (1 - (k / w) ** 2) + 2 * math.sin(k * .5 + y0); b.ret(t, int(x), int(y), 2, 3, ESP[1 if k < 0 else 2]); pt(t, x, y, ESP[0 if k < 10 else 1])
             if k % 8 == 0: h = r.choice((-1, 1)); pau(t, x, y + 1, x + r.randrange(-4, 5), y + h * r.randrange(7, 12), 2.4, ESP, 1400 + k + y0, 0, .7)
-    for s in (-1, 1): pau(t, 165 + s * 36, 54, 165 + s * 31, 114, 3, ESP, 1420 + s, s * 3)
+    for s in (-1, 1): pau(t, 165 + s * 36, 54, 165 + s * (34 if livre else 31), 74 if livre else 114, 3, ESP, 1420 + s, s * 3)
+    if livre: b.ret(im, 148, 121, 36, 6, c("#070812")); [b.ret(im, 149 + i * 4, 127, 3, 5, OSSO[2]) for i in range(8)]
     im.alpha_composite(contorno(t)); t = tela(330, 190)                 # a mão com a pena
     for i in range(4): pau(t, 226 + i * 6, 168, 214 + i * 5, 146 - i * 2, 4, OSSO, 1430 + i, 2, .2)
     pau(t, 206, 164, 252, 70, 5, [c("#eef0e2"), c("#cfd6cc"), c("#a3b0ae"), c("#74848a")], 1440, 5); im.alpha_composite(contorno(t)); return im
@@ -267,7 +277,7 @@ def icone_certidoes():
 
 
 def exportar(pasta, dados):
-    os.makedirs(pasta, exist_ok=True); im, dentro = fundo(); im.save(f"{pasta}/arquivo_fundo.png"); [f().save(f"{pasta}/{n}.png") for n, f in PECAS.items()]; P = os.path.join(m.AQUI, "..", "..", "Jogo", "Assets", "_Project", "Art", "UI", "Portraits"); quadro_metrius().save(f"{P}/quadro_metrius_0.png"); quadro_certidoes().save(f"{P}/quadro_certidoes_0.png"); icone_certidoes().save(os.path.join(P, "..", "..", "Farming", "icone_certidoes.png"))
+    os.makedirs(pasta, exist_ok=True); im, dentro = fundo(); im.save(f"{pasta}/arquivo_fundo.png"); [f().save(f"{pasta}/{n}.png") for n, f in PECAS.items()]; P = os.path.join(m.AQUI, "..", "..", "Jogo", "Assets", "_Project", "Art", "UI", "Portraits"); quadro_metrius().save(f"{P}/quadro_metrius_0.png"); quadro_metrius(True).save(f"{P}/quadro_livre_0.png"); quadro_certidoes().save(f"{P}/quadro_certidoes_0.png"); icone_certidoes().save(os.path.join(P, "..", "..", "Farming", "icone_certidoes.png"))
     lista = lambda q: [{"name": n, "x": x, "baseY": y} for n, x, y in q]
     json.dump({"name": "arquivo", "width": TAM[0], "height": TAM[1], "solids": [dict(zip(("x", "y", "width", "height"), k)) for k in cv.solidos({"tam": TAM}, dentro)], "objects": lista(OBJETOS), "marks": lista(MARCAS)}, open(dados, "w"))
 

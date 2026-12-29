@@ -98,21 +98,20 @@ namespace EnchantedVale.UI
             forge = FindFirstObjectByType<ForgeWindow>();
             vitals = root.Q("vitals");
             health = root.Q("health-fill");
-            foreach (float top in new[] { 18f, 52f })
+            energy = root.Q("energy-fill");
+            foreach (var track in new[] { health.parent, energy.parent })
             {
                 var stroke = new VisualElement { name = "vitals-stroke", pickingMode = PickingMode.Ignore };
                 stroke.style.position = Position.Absolute;
-                stroke.style.left = -6f;
-                stroke.style.right = -10f;
-                stroke.style.top = top;
-                stroke.style.height = 11f;
-                stroke.style.rotate = new Rotate(top < 30f ? -3f : 2f);
-                stroke.style.backgroundColor = new Color(0.07f, 0.08f, 0.17f, 0.97f);
+                stroke.style.left = stroke.style.right = Length.Percent(-3f);
+                stroke.style.top = Length.Percent(6f);
+                stroke.style.height = Length.Percent(88f);
+                stroke.style.rotate = new Rotate(strokes.Count == 0 ? -1.5f : 1f);
+                stroke.style.backgroundColor = new Color(0.07f, 0.08f, 0.17f, 0.98f);
                 stroke.style.display = DisplayStyle.None;
-                vitals.Add(stroke);
+                track.Add(stroke);
                 strokes.Add(stroke);
             }
-            energy = root.Q("energy-fill");
             special = root.Q("special-fill");
             specialHint = root.Q("special-hint");
             notice = root.Q<Label>("notice");

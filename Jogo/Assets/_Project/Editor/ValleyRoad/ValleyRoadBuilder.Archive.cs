@@ -182,7 +182,7 @@ namespace EnchantedVale.EditorTools
             desk.SetParent(root, true);
             var flood = Part("Ink Flood", art("mancha", 16f), -62);
             flood.drawMode = SpriteDrawMode.Tiled;
-            SetReferences(boss, ("desk", desk), ("hush", hush), ("door", door), ("phrase", Part("Fight Phrase", art("luta_consta", 14f), -29)), ("memory", Part("Memory", art("memoria_hoje", 44f), -61)),
+            SetReferences(boss, ("desk", desk), ("hush", hush), ("door", door), ("phrase", Part("Fight Phrase", art("luta_consta", 14f), 45)), ("memory", Part("Memory", art("memoria_hoje", 44f), -61)),
                 ("flood", flood), ("blot", Part("Ink Blot", art("borrao", 34f), -60)), ("chips", Part("Crown Chips", art("lasca_0", 14f), 22)));
             SetList(boss, "bells", bells);
             SetList(boss, "chipFrames", frames("lasca", 4, 14f));

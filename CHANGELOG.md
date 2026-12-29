@@ -1,6 +1,12 @@
 # Mudanças
 
 ## 2026-12-29
+- Capítulo 5 completo, com as dez missões.
+- Missões 5 e 6: Os jardins de pedra, caverna em três anéis com sinos élficos e a tinta que não mente, e Perto do fogo, com a marmita, as damas e o dia em que o Rowan nasceu.
+- Missão 7: O que não faz barulho. O som some, e quem anda é achado pela tinta.
+- Missão 8: Um ano a mais. O bolo torto, o Biscoito e a Marina dançando.
+- Missões 9 e 10: O arquivo e O Silencioso. Três registros para investigar, as duas certidões, a luta do Metrius em três fases e a escolha da coroa.
+- Criatura que some com a história volta a poder ser atingida quando reaparece.
 - Capítulo 5, missão 4: Dia de ferraria. Bater ferro a dois com o Garrick, o gancho torto do Rowan e três jeitos de ajudar o pai a falar. A pedra redonda ganha um aro.
 - Bosque Dourado refeito: riacho com ponte, vau e uma árvore que vira ponte, tronco oco na entrada, carvoaria com cabana, posto de caça com vista, pomar com maçã, colmeias e o cedro velho.
 - Saíram do Bosque a porta sozinha, a plateia, a gaiola, a cova, as lápides e a carruagem, que ficam só em outras regiões. O original está guardado em `regioes.py`.

@@ -223,12 +223,12 @@ Do diretor (decisões 168, 169 e 171 a 175): Metrius, as certidões, a escolha n
 | 2 | Três pedaços | Mistério | Maelis, Edith e Ambrose entregam os pedaços da pedra redonda | Vergonha | Pronta |
 | 3 | A sopa do pai | Convívio: Lina | Os irmãos tentam fazer a sopa dele de memória. Você colhe, escolhe os ingredientes e erra. Eles riem, e depois choram | Saudade | Pronta |
 | 4 | Dia de ferraria | Convívio: Garrick e Rowan | Você passa o dia na forja, no ritmo do martelo. O Rowan faz a primeira peça sozinho, e o pai não sabe dizer que ficou orgulhoso. Você ajuda | Orgulho, alegria | Pronta |
-| 5 | Os jardins de pedra | Mistério | Caverna em círculos, com portas que só abrem por dentro. Estreiam os sinos élficos (106). Diante de uma porta, o Garrick fica quieto demais | Encanto | Falta |
-| 6 | Perto do fogo | Convívio: Garrick | O descanso ao lado do primeiro sino. Ele divide a marmita da Hazel, conta do dia em que o Rowan nasceu e dorme sentado | Ternura | Falta |
-| 7 | O que não faz barulho | Mistério | O som some aos poucos. Metrius escreve que o arquivo só abre para quem entrega uma lembrança verdadeira | Medo | Falta |
-| 8 | Um ano a mais | Convívio: Marina, Clara, Miguel e Lina | O aniversário da Clara. Bolo torto, corrida na praça, e a Marina dança. No fim, você escolhe qual momento do jogo vai contar a Metrius | Alegria | Falta |
-| 9 | O arquivo | Mistério | Os registros, os Elfos e as duas certidões do mesmo dia. O nome está raspado, e a anotação diz "noite de chuva" | Choque | Falta |
-| 10 | O Silencioso | Mistério | Três fases, cada uma com uma lembrança dele, e a escolha da coroa. Em casa, a Lina pergunta o que você achou | Pena | Falta |
+| 5 | Os jardins de pedra | Mistério | Caverna em círculos, com portas que só abrem por dentro. Estreiam os sinos élficos (106). Diante de uma porta, o Garrick fica quieto demais | Encanto | Pronta |
+| 6 | Perto do fogo | Convívio: Garrick | O descanso ao lado do primeiro sino. Ele divide a marmita da Hazel, conta do dia em que o Rowan nasceu e dorme sentado | Ternura | Pronta |
+| 7 | O que não faz barulho | Mistério | O som some aos poucos. Metrius escreve que o arquivo só abre para quem entrega uma lembrança verdadeira | Medo | Pronta |
+| 8 | Um ano a mais | Convívio: Marina, Clara, Miguel e Lina | O aniversário da Clara. Bolo torto, corrida na praça, e a Marina dança. No fim, você escolhe qual momento do jogo vai contar a Metrius | Alegria | Pronta |
+| 9 | O arquivo | Mistério | Os registros, os Elfos e as duas certidões do mesmo dia. O nome está raspado, e a anotação diz "noite de chuva" | Choque | Pronta |
+| 10 | O Silencioso | Mistério | Três fases, cada uma com uma lembrança dele, e a escolha da coroa. Em casa, a Lina pergunta o que você achou | Pena | Pronta |
 
 **A luta com Metrius (decisão 185).** Ele escreve no chão o que vai fazer, e é sempre verdade.
 | Fase | Regra | O que o jogador faz | Lembrança dele (proposta) |
