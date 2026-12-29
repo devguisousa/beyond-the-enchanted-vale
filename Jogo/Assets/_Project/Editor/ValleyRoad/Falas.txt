@@ -1128,3 +1128,103 @@
 
 [serra_torre] PassTower | Torre
 - Guardavam a passagem. O fogo de aviso ficava virado pro vilarejo, e não pra estrada.
+
+# ------------------------------------------------------------ Lago Fundo
+
+[lago_placa] SignDeepLake | Placa
+- Lago Fundo. Embaixo, outra letra: "Não chame ninguém de longe."
+~ "Não chame ninguém de longe."
+
+[lago_vista] DeepLakeBench | Banco
+- Daqui dá pra ver a vila inteira. Contei as chaminés. Nenhuma tem fumaça.
+* Agora tem uma janela acesa, do outro lado.
+
+[lago_guarita] DeepLakeGuardhouse | Guarita
+- Um livro de entradas e saídas. As entradas param no meio da página.
+- As saídas nem começaram.
+
+[lago_virado] DeepLakeBoat | Barco
+- Alguém virou o barco pra ele não encher de chuva. Pretendia voltar.
+
+[lago_boias] DeepLakeBuoyHouse | Casa
+- Três boias na parede, uma pra cada pessoa. A menor é nova.
+- Pela janela, dá pra ver um espelho. Está virado pra parede.
+
+[lago_remos] DeepLakeOarHouse | Casa
+- Os remos ficaram encostados na porta. Pescador não vai a lugar nenhum sem remo.
+* Alguém arrastou uma cadeira lá dentro. Devagar.
+
+[lago_casa_rede] DeepLakeNetHouse | Casa
+- A rede foi remendada até a metade. A agulha ainda está presa no nó.
+- Aqui também viraram o espelho.
+
+[lago_fechada] DeepLakeBoardedHouse | Casa
+- As tábuas foram bem pregadas, sem pressa. Quem fechou esta casa não estava fugindo.
+
+[lago_capas] DeepLakeCoats | Capas
+- São só capas de chuva. Quatro, penduradas pelo capuz.
+- Estão molhadas. Não chove há dias.
+* ...São só capas.
+
+[lago_rede] DeepLakeNet | Rede
+- Seca, dura de sal. Faz tempo que não encosta na água.
+
+[lago_amarrado] DeepLakeSunkenBoat | Barco
+- Afundou amarrado. Era só soltar a corda.
+- Ninguém soltou.
+
+[lago_igreja] DeepLakeChurch | Igreja
+- A porta abre um palmo e trava. Tem banco encostado do lado de dentro.
+* O sino balançou. A corda, não.
+
+[lago_casarao] DeepLakeManor | Porta
+- Ninguém responde. Na janela de cima, todas as cortinas estão abertas. Menos uma.
+* Agora são duas.
+
+[lago_taverna] DeepLakeTavern | Taverna
+- Fechada. As cadeiras estão no lugar, e tem copo limpo no balcão.
+~ Fechada. As cadeiras estão no lugar.
+* O fogo está aceso. A mesa está posta, com sopa ainda quente. Não tem ninguém.
+
+[lago_venda] DeepLakeShop | Venda
+- Um caderno de fiado no balcão. Todo mundo devia, e ninguém foi cobrado.
+
+[lago_torta] DeepLakeLeaningHouse | Casa
+- O chão está inclinado. Os pratos escorregaram todos para o mesmo canto, e ninguém juntou.
+
+[lago_fumeiro] DeepLakeSmokehouse | Fumeiro
+- Preto por dentro até o teto. Ainda cheira a peixe.
+* As cinzas estão mornas.
+
+[lago_salgadeira] DeepLakeSaltHouse | Salgadeira
+- Os ganchos balançam um pouco. Todos para o mesmo lado, e não tem vento.
+- O sal cobriu as pegadas do chão. Só ficaram as mais novas, descalças.
+
+[lago_varal] DeepLakeDryingRack | Secador
+- Só os ganchos. Nem as gaivotas vêm mais.
+
+[lago_ponta] DeepLakePointHouse | Casa
+- A pedra do degrau está funda de um lado só. Alguém se sentou aqui muitas vezes, por muito tempo.
+- Do lado de fora.
+* Tem marcas molhadas até a porta. Nenhuma volta.
+
+[lago_fincados] DeepLakeOars | Remos
+- Um remo para cada barco que não voltou. Em alguns, amarraram um pano, pra saber de quem era.
+
+[lago_estatua] DeepLakeStatue | Estátua
+- Ela olha para a água, e não para quem chega.
+- As velas são novas. A cera ainda está mole.
+
+[lago_barcos] DeepLakeBoathouse | Casa de barcos
+- O portão está emperrado. Pela fresta sobe um ar frio, com cheiro de fundo de lago.
+* Tem alguém cantando baixinho lá embaixo. Para, quando você escuta.
+
+[lago_farol] DeepLakeLighthouse | Farol
+- A escada caiu lá dentro. O óleo da lanterna está cheio até a boca. Apagaram de propósito.
+
+[lago_estaleiro] DeepLakeShipyard | Estaleiro
+- Um barco que nunca ficou pronto. De longe, parece a costela de um bicho.
+- As ferramentas estão limpas e guardadas. Quem parou aqui parou com calma.
+
+[lago_varal_otavio] OtavioNet | Rede
+- Esta foi remendada há pouco. O nó é igual ao que o Otávio faz.

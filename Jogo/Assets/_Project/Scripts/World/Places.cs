@@ -39,7 +39,7 @@ namespace EnchantedVale.World
         {
             "rio" => "vila",
             "riacho" => "bosque",
-            "vale" or "vila" or "gruta" or "ruina" or "bosque" or "colinas" or "mata" or "campo" or "serra" => id,
+            "vale" or "vila" or "gruta" or "ruina" or "bosque" or "colinas" or "mata" or "campo" or "serra" or "lago" => id,
             _ => null
         };
     }

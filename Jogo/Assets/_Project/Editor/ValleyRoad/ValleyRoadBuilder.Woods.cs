@@ -58,18 +58,21 @@ namespace EnchantedVale.EditorTools
             Gather(root, null, null, null, "maca", AppleItem(), At(53.8f, 20.9f), At(57.6f, 19.2f), At(55.9f, 25.1f), At(68.9f, 24.5f), At(51.9f, 21.2f));
             Gather(root, null, null, null, "galho", WoodItem(), At(48.6f, 55.2f), At(37.6f, 55f), At(26.2f, 43.4f), At(108.4f, 50.4f), At(107.6f, 76f));
 
-            void Follow(string name, string mark, SpriteLoop[] loops, SpriteRenderer[] shows, SpriteRenderer[] hides, Collider2D[] barriers)
-            {
-                var part = new GameObject(name).AddComponent<MovesWithStory>();
-                part.transform.SetParent(root, false);
-                SetList(part, "loops", loops);
-                SetList(part, "shows", shows);
-                SetList(part, "hides", hides);
-                SetList(part, "barriers", barriers);
-                var data = new SerializedObject(part);
-                data.FindProperty("mark").stringValue = mark;
-                data.ApplyModifiedPropertiesWithoutUndo();
-            }
+            void Follow(string name, string mark, SpriteLoop[] loops, SpriteRenderer[] shows, SpriteRenderer[] hides, Collider2D[] barriers) => FollowMark(root, name, mark, loops, shows, hides, barriers);
+        }
+
+        /// <summary>O que gira, aparece, some ou deixa passar quando a história ganha uma marca.</summary>
+        static void FollowMark(Transform root, string name, string mark, SpriteLoop[] loops, SpriteRenderer[] shows, SpriteRenderer[] hides, Collider2D[] barriers)
+        {
+            var part = new GameObject(name).AddComponent<MovesWithStory>();
+            part.transform.SetParent(root, false);
+            SetList(part, "loops", loops);
+            SetList(part, "shows", shows);
+            SetList(part, "hides", hides);
+            SetList(part, "barriers", barriers);
+            var data = new SerializedObject(part);
+            data.FindProperty("mark").stringValue = mark;
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>A cabana de quem vigia o carvão: um cômodo, com tudo em dobro.</summary>

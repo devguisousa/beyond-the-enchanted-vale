@@ -1,6 +1,7 @@
 # Mudanças
 
 ## 2026-12-29
+- Região nova: Lago Fundo. Vila de pescadores vazia em volta de um lago, com igreja, taverna que acende sozinha de noite, casarão, farol, venda, salgadeira, casas engolidas pela água e o rancho do Otávio como refúgio. A cerca do Vale some quando a história abre a estrada.
 - Capítulo 6, missões 1 a 4: Bom dia, ninguém, com os bilhetes molhados; Contar chaminés, no telhado com a Lina; A noite da clínica, com a Marina e o chá com sal; e Do lado de fora, em que o Rowan descobre a tranca, com dois desfechos entre ele e o pai.
 - A clínica da Marina abre por dentro.
 - Capítulo 5 completo, com as dez missões.

@@ -87,7 +87,7 @@ namespace EnchantedVale.EditorTools
                 var part = NewSprite(w.art, frames[0], -88);
                 part.transform.SetParent(parent.transform, false);
                 part.transform.position = ToWorld(w.x + frames[0].pivot.x, w.y + frames[0].rect.height - frames[0].pivot.y);
-                Animate(part.gameObject, frames, 7f, 0f);
+                Animate(part.gameObject, frames, frames.Length < 8 ? 2.6f : 7f, 0f); // o lago é parado, e tem menos quadros
             }
             foreach (var b in layout.waterSolids)
             {

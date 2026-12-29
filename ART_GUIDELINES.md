@@ -130,4 +130,6 @@ Valem para o jogo todo, como **estilo**: composição, luz, silhueta e densidade
 | 10 | [Castelo em andares](https://i.pinimg.com/736x/00/10/ed/0010eda279cbf965f49248f9947bf58f.jpg) | Escadas ligando salas com função clara. O ângulo não serve: o jogo é visto de frente | Castelo e lugares de vários níveis |
 | 11 | [Fortaleza alagada](https://i.pinimg.com/736x/a8/ea/4e/a8ea4e27894b589fb3acf0c1e085a28e.jpg) | Passarela com água dos dois lados e níveis visíveis | Porto afundado |
 
+**Uso obrigatório:** todo lugar novo parte desta tabela. Região ou interior antigo entra quando for refeito, um por vez.
+
 **Dose:** o terror cresce por capítulo. Os capítulos 1 e 2 e o vilarejo de dia continuam acolhedores, e cada região sombria tem ao menos um refúgio. Um conjunto marcante aparece em uma região só.

@@ -64,7 +64,7 @@ namespace EnchantedVale.EditorTools
             var regionAreas = RegionAreas();
             var regions = Regions.Select((r, i) =>
             {
-                var (day, night, wind) = r.id switch { "mata" => ("noite", "noite", "Night_1"), "campo" => ("ruina", "noite", "Night_1"), "serra" => ("caverna", "noite", ""), "colinas" => ("vila", "noite", "Birds_1"), _ => ("vale", "noite", "Birds_1") };
+                var (day, night, wind) = r.id switch { "mata" => ("noite", "noite", "Night_1"), "campo" or "lago" => ("ruina", "noite", "Night_1"), "serra" => ("caverna", "noite", ""), "colinas" => ("vila", "noite", "Birds_1"), _ => ("vale", "noite", "Birds_1") };
                 return new Zone { Name = r.id, Area = regionAreas[i], Day = day, Night = night, LateNight = "Deep_1", AmbienceByDay = wind, AmbienceByNight = "Night_1", Oddities = Outside };
             });
             var places = PlaceAreas().Select(p => p.id is "carvoaria" or "clinica" ? new Zone { Name = p.id, Area = p.area, Day = "interior", Hard = true } : new Zone { Name = p.id, Area = p.area, Day = "ruina", AmbienceByDay = "gotas", Hard = true, Oddities = Below });

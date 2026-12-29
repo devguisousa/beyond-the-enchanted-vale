@@ -28,7 +28,7 @@ namespace EnchantedVale.EditorTools
         [Serializable] class RegionList { public RegionLayout[] regions; public Ruin[] ruins; }
         /// <summary>Uma construção de Arte/pixellab/ruinas.py. x e y a partir do meio da base, em pixels.</summary>
         [Serializable] class Ruin { public string name, changesTo, snuffsTo, sound; public int frames; public float sort, covers, width, height, light, lightX, lightY, lightRadius; public Box[] solids; }
-        [Serializable] class RegionLayout : Layout { public string id, title; public int minLevel, maxLevel; public float logX, logY; public Placement[] monsters, ores, texts; public Box[] solids; public ChestSpot[] chests; public GateSpot[] gates; }
+        [Serializable] class RegionLayout : Layout { public string id, title; public int minLevel, maxLevel; public float logX, logY, shoalX, shoalY; public Placement[] monsters, ores, texts; public Box[] solids, shoalSolids; public ChestSpot[] chests; public GateSpot[] gates; }
         [Serializable] class ChestSpot { public float x, baseY; public int coins, count; public string item; }
         [Serializable] class GateSpot { public string to, side; public float x, y, insideX, insideY; }
 
@@ -59,6 +59,8 @@ namespace EnchantedVale.EditorTools
             Vector2 InValley(float px, float py) => new Vector2(px, layout.height - py) / Ppu;
             Vector2 InVillage(float px, float py) => VillageOrigin + new Vector2(px, village.height - py) / Ppu;
             Gate(null, "vale", "bosque", InValley(246f, layout.height - 34f), new Vector2(120f, 16f), InValley(262f, layout.height - 130f), Vector2.up);
+            Gate(null, "vale", "lago", InValley(1108f, layout.height - 34f), new Vector2(120f, 16f), InValley(1108f, layout.height - 130f), Vector2.up);
+            OpenLakeRoad();
             Gate(null, "vila", "mata", InVillage(28f, 1134f), new Vector2(16f, 120f), InVillage(120f, 1136f), Vector2.right);
             Gate(null, "vila", "colinas", InVillage(village.width - 28f, 1150f), new Vector2(16f, 120f), InVillage(village.width - 120f, 1149f), Vector2.left);
             Gate(null, "vila", "serra", InVillage(1636f, 62f), new Vector2(120f, 16f), InVillage(1600f, 140f), Vector2.down);
@@ -173,6 +175,7 @@ namespace EnchantedVale.EditorTools
                 LinkSawmill(root, region);
                 LinkWoods(root, region, art);
             }
+            if (region.id == "lago") LinkLake(root, region, art);
             if (region.id == "mata")
             {
                 LinkChapel(root, region);
@@ -296,7 +299,7 @@ namespace EnchantedVale.EditorTools
             SetList(undergrowth, "plants", UnityEngine.Object.FindObjectsByType<SpriteLoop>(FindObjectsSortMode.None).Where(l => SoftPlants.Contains(l.name)));
             var sun = root.gameObject.AddComponent<SunShadows>();
             SetList(sun, "shadows", UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsSortMode.None).Where(s => s.name == "Shadow"));
-            if (region.id is not ("mata" or "serra" or "campo")) BuildGrounds(root, null, null, region, origin, seed);
+            if (region.id is not ("mata" or "serra" or "campo" or "lago")) BuildGrounds(root, null, null, region, origin, seed);
             foreach (var lamp in UnityEngine.Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>(FindObjectsSortMode.None).Where(l => l.name == "Lamp" && l.transform.parent.name == "lampiao")) AddMoth(lamp.transform);
 
             var none = Vector2.zero;
@@ -308,7 +311,7 @@ namespace EnchantedVale.EditorTools
                 "campo" => new[] { Air("Ash", LifeFrames("fuligem"), 3, 34, 1f, 0.7f, 1.2f, new Vector2(0.7f, -0.3f), 0f, always: true) },
                 _ => new[] { Air("Firefly", Fireflies(), 1, 16, 5f, 0.5f, 1.4f, none, 0f, blinks: true, always: true) },
             });
-            if (region.id != "mata") return;
+            if (region.id is not ("mata" or "lago")) return;
             // neblina que nunca sai, por cima das copas
             var mists = LifeFrames("nevoa");
             for (int i = 0; i < 14; i++)

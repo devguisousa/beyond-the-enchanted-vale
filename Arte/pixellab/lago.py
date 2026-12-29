@@ -275,13 +275,15 @@ def remos_fincados(q):
     return im, base
 
 
-def varal_capas(k):
+def varal_capas(falta_uma=False):
     """Capas de oleado penduradas pelo capuz, ainda pingando. De longe, são quatro pessoas paradas. 156x96."""
-    w, h, base = 156, 96, 90; im = tela(w, h); t = tela(w, h); OLEADO = [c(x) for x in ("#8a8350", "#676440", "#494a36", "#30332d", "#1f2324")]; f = k / 4 * math.tau
+    w, h, base = 156, 96, 90; im = tela(w, h); t = tela(w, h); OLEADO = [c(x) for x in ("#8a8350", "#676440", "#494a36", "#30332d", "#1f2324")]; f = 1.2
     for x in (8, 148):
         pau(t, x, base, x, 8, 6, VELHO, 730 + x)
     pau(t, 4, 12, 152, 14, 4, VELHO, 732); im.alpha_composite(contorno(t))
     for i, (x, alto, falta) in enumerate(((34, 66, 0), (65, 70, 0), (94, 58, 0), (124, 68, 0))):
+        if falta_uma and i == 1:                                                # sobrou o gancho
+            b.ret(im, x, 14, 2, 6, FERRO[0]); continue
         t = tela(w, h); dx = math.sin(f + i * 1.9) * 1.6
         for y in range(16, 16 + alto):
             g = (y - 16) / alto; mw = 7.5 * math.sqrt(min(1, g * 9)) if g < .22 else 8 + 7 * min(1, (g - .22) * 5) + 3 * g; s_ = dx * g
@@ -290,7 +292,7 @@ def varal_capas(k):
                 if not barra:
                     pt(t, x + u + s_, y, OLEADO[0 if e < -.62 else 1 if e < -.05 else 2 if e < .6 else 3] if (u + y // 9) % 7 else OLEADO[3])
         elipse(t, x + dx * .1, 25, 5, 6.4, lambda a, z, e: BREU)                    # o capuz está vazio
-        im.alpha_composite(contorno(t)); q = (k * 5 + i * 7) % 20; b.ret(im, x - 6 + i * 3, 16 + alto + q % 10, 1, 2, BREJO[1]) if 16 + alto + q % 10 < base else None
+        im.alpha_composite(contorno(t)); q = i * 7 % 20; b.ret(im, x - 6 + i * 3, 16 + alto + q % 10, 1, 2, BREJO[1]) if 16 + alto + q % 10 < base else None
     for i, x in enumerate((34, 65, 94, 124)):
         for u in range(-10, 11):
             pt(im, x + u, base + 1, BREJO[2 if abs(u) < 7 else 3]); pt(im, x + u * .7, base + 3, BREJO[3])
@@ -357,6 +359,16 @@ def taverna_apagada():
         for x in range(im.width):
             if p[x, y] in T_:
                 p[x, y] = T_[p[x, y]]
+    return im, base
+
+
+def taverna_luz():
+    """Só o vidro e a porta acesos, para a noite."""
+    im, base = taverna(); p = im.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            if p[x, y] not in AMBAR:
+                p[x, y] = (0, 0, 0, 0)
     return im, base
 
 
@@ -694,8 +706,8 @@ FICHAS = {
     "casa_ponta": (casa_ponta, 0, _c(128, 48, 10), 50, None), "rancho": (rancho, 0, [(-92, 0, 16, 10), (78, 0, 16, 10), (-78, 24, 156, 26)], 56, (0, 52, .8, 3.4)), "casa_barcos": (casa_barcos, 0, _c(192, 46, 2), 50, None),
     "barco_margem": (barco_margem, 0, _c(78, 14, 2), 0, None), "barco_virado": (barco_virado, 0, _c(82, 14), 0, None), "barco_afundado1": (lambda k: barco_afundado(k, 0), 4, [], 0, None), "barco_afundado2": (lambda k: barco_afundado(k, 1), 4, [], 0, None), "barco_afundado3": (lambda k: barco_afundado(k, 2), 4, [], 0, None),
     "casa_torta": (casa_torta, 0, _casa(118), 46, None), "casa_ruina": (casa_ruina, 0, _c(136, 48, 2), 46, None), "venda": (venda, 0, _c(160, 48, 2), 48, None), "salgadeira": (salgadeira, 0, _c(240, 48, 2), 50, None), "fumeiro": (fumeiro, 0, _c(70, 40, 2), 42, None), "farol": (farol, 0, _c(80, 34, 2), 50, None), "estaleiro": (estaleiro, 0, _c(184, 22), 34, None),
-    "casa_afundada1": (lambda k: casa_afundada(k, 0), 4, [], 0, None), "casa_afundada2": (lambda k: casa_afundada(k, 1), 4, [], 0, None), "remos_fincados1": (lambda: remos_fincados(0), 0, _c(92, 16), 0, None), "remos_fincados2": (lambda: remos_fincados(1), 0, _c(92, 16), 0, None), "varal_capas": (varal_capas, 4, _c(146, 8), 0, None),
-    "taverna": (taverna, 0, _c(226, 50, 6), 56, (0, 34, .9, 4.2)), "taverna_apagada": (taverna_apagada, 0, [], 0, None), "igreja": (igreja, 0, _c(184, 50, 2), 56, None), "casarao": (casarao, 0, [(-128, 2, 258, 50)], 56, None), "estatua": (estatua, 4, _c(66, 22), 0, (0, 14, .8, 3.0)),
+    "casa_afundada1": (lambda k: casa_afundada(k, 0), 4, [], 0, None), "casa_afundada2": (lambda k: casa_afundada(k, 1), 4, [], 0, None), "remos_fincados1": (lambda: remos_fincados(0), 0, _c(92, 16), 0, None), "remos_fincados2": (lambda: remos_fincados(1), 0, _c(92, 16), 0, None), "varal_capas": (varal_capas, 0, _c(146, 8), 0, None), "varal_capas2": (lambda: varal_capas(True), 0, [], 0, None),
+    "taverna": (taverna_apagada, 0, _c(226, 50, 6), 56, (0, 34, .9, 4.2)), "taverna_luz": (taverna_luz, 0, [], 0, None), "igreja": (igreja, 0, _c(184, 50, 2), 56, None), "casarao": (casarao, 0, [(-128, 2, 258, 50)], 56, None), "estatua": (estatua, 4, _c(66, 22), 0, (0, 14, .8, 3.0)),
     "espinheiro1": (lambda: espinheiro(0), 0, _c(26, 8), 0, None), "espinheiro2": (lambda: espinheiro(1), 0, _c(26, 8), 0, None), "espinheiro3": (lambda: espinheiro(2), 0, _c(28, 8), 0, None),
     "arvore_seca1": (lambda: arvore_seca(0), 0, _c(20, 10), 0, None), "arvore_seca2": (lambda: arvore_seca(1), 0, _c(18, 10), 0, None), "arvore_seca3": (lambda: arvore_seca(2), 0, _c(22, 10), 0, None), "poca1": (lambda: poca(0), 0, [], 0, None), "poca2": (lambda: poca(1), 0, [], 0, None), "rastro": (rastro, 0, [], 0, None),
     "varal_rede": (varal_rede, 0, _c(122, 8), 0, None), "varal_peixe": (varal_peixe, 0, _c(92, 10), 0, None), "espinhel": (espinhel, 0, _c(28, 10), 0, None),
@@ -703,6 +715,8 @@ FICHAS = {
 }
 PLANAS = ("cais_vila", "cais_rancho", "cais_barcos", "barco_afundado1", "barco_afundado2", "barco_afundado3", "casa_afundada1", "casa_afundada2", "poca1", "poca2", "rastro")
 ru.FICHAS.update(FICHAS)
+ru.MUDA["varal_capas"] = "varal_capas2"
+ru.SOM.update({"igreja": "FarBell", "casa_afundada1": "FarCreak", "estaleiro": "FarCreak", "varal_capas": "Breath", "taverna": "Whisper"})
 
 if __name__ == "__main__":
     H = Image.open(f"{ru.m.SAIDA}/heroi.png").convert("RGBA").crop((14, 10, 66, 70)); s = Image.new("RGBA", (1500, 1900), (98, 118, 104, 255)); x = y = 8; alto = 0

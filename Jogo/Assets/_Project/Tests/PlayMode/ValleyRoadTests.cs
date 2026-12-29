@@ -1005,6 +1005,88 @@ namespace EnchantedVale.Tests
             }
         }
 
+        /// <summary>Lago Fundo: a água barra, o trapiche leva, o lodo só aparece com a água baixa, a taverna acende de noite e uma capa some.</summary>
+        [UnityTest, Timeout(400000)]
+        public IEnumerator LagoFundoDaAVolta()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            player.GetComponent<HeroCombat>().Shelter(9999f);
+            stageDirector = UnityEngine.Object.FindFirstObjectByType<SceneDirector>();
+            Vector2 At(float column, float row) => stageDirector.TryPoint(FormattableString.Invariant($"l:{column * 32f},{row * 32f}"), out var point) ? point : throw new ArgumentException();
+            yield return SetHour(9f);
+            yield return Cross("vale", "lago");
+            Assert.AreEqual("lago", Places.RegionOf(UnityEngine.Object.FindFirstObjectByType<MusicDirector>().PlaceAt(player.transform.position)));
+
+            foreach (var (column, row, what) in new[] { (45f, 49.8f, "trapiche da vila"), (81f, 45.4f, "trapiche do rancho"), (60f, 32f, "trapiche do mirante"), (60f, 19f, "mirante"), (89f, 45.4f, "terra do rancho") })
+                Assert.IsTrue(WayFinder.IsFree(At(column, row)), what);
+            foreach (var (column, row, what) in new[] { (55f, 40f, "lago"), (62f, 66f, "lago, ao sul"), (45f, 53f, "ao lado do trapiche"), (58f, 49f, "caminho de lodo, com a água alta") })
+                Assert.IsFalse(WayFinder.IsFree(At(column, row)), what);
+            var shoal = GameObject.Find("Shoal").GetComponent<SpriteRenderer>();
+            Assert.IsFalse(shoal.enabled && shoal.gameObject.activeInHierarchy && shoal.color.a > 0f, "o lodo começa escondido");
+
+            var spots = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).Where(d => d.name.StartsWith("lago_")).OrderBy(d => d.name).ToArray();
+            Assert.Greater(spots.Length, 20);
+            foreach (var spot in spots)
+            {
+                bool reachable = Enumerable.Range(0, 48).Any(i => WayFinder.IsFree((Vector2)spot.transform.position + new Vector2(Mathf.Cos(i * Mathf.PI / 8f), Mathf.Sin(i * Mathf.PI / 8f)) * (0.4f + i / 16 * 0.35f)));
+                Assert.IsTrue(reachable, spot.name + ": ninguém chega perto");
+                if (string.IsNullOrEmpty(folder)) continue;
+                player.Teleport((Vector2)spot.transform.position + Vector2.down * 0.7f, Vector2.up);
+                yield return new WaitForSeconds(0.25f);
+                yield return Shot(folder, "lugar_" + spot.name);
+            }
+
+            // a capa que falta
+            var coats = UnityEngine.Object.FindObjectsByType<ChangesUnseen>(FindObjectsSortMode.None).First(c => Vector2.Distance(c.transform.position, At(33.8f, 50.4f)) < 4f);
+            player.Teleport((Vector2)coats.transform.position + Vector2.down * 1.5f, Vector2.up);
+            yield return new WaitForSeconds(0.3f);
+            player.Teleport(At(60f, 19f)); // a volta pelos lugares já pode ter bastado: quem viu e se afastou, perdeu uma
+            yield return new WaitForSeconds(5f);
+            Assert.IsTrue(coats.HasChanged);
+
+            // a taverna
+            var tavern = GameObject.Find("Tavern Glow").GetComponent<NightGlow>();
+            Assert.IsFalse(tavern.IsLit, "de dia, apagada");
+            yield return SetHour(22f);
+            player.Teleport((Vector2)tavern.transform.position + new Vector2(1.5f, -1.8f), Vector2.up);
+            yield return new WaitForSeconds(0.6f);
+            Assert.IsTrue(tavern.IsLit, "de noite, acesa");
+            if (!string.IsNullOrEmpty(folder))
+            {
+                yield return Shot(folder, "noite_taverna");
+                foreach (var (column, row, name) in new[] { (17f, 31f, "igreja"), (47f, 82f, "estatua"), (45f, 49.8f, "cais"), (97f, 42f, "rancho"), (80f, 70f, "farol"), (62f, 82.6f, "barcos") })
+                {
+                    player.Teleport(At(column, row), Vector2.up);
+                    yield return new WaitForSeconds(0.4f);
+                    yield return Shot(folder, "noite_" + name);
+                }
+            }
+
+            // a água baixa: da vila ao rancho pela ilhota
+            player.Story.Add("Porto:agua_baixa");
+            yield return new WaitForSeconds(0.3f);
+            foreach (var (column, row) in new[] { (52.4f, 50.2f), (58f, 49f), (62f, 47.4f), (66f, 47.6f), (71f, 46.5f), (76f, 45.8f) }) Assert.IsTrue(WayFinder.IsFree(At(column, row)), $"lodo em {column}, {row}");
+            Assert.IsTrue(shoal.enabled && shoal.gameObject.activeInHierarchy);
+            yield return SetHour(9f);
+            player.Teleport(At(58f, 49f), Vector2.up);
+            yield return new WaitForSeconds(0.3f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "agua_baixa");
+            yield return Cross("lago", "vale");
+        }
+
+        [UnityTest]
+        public IEnumerator NaHistoriaAEstradaDoLagoTemCerca()
+        {
+            GameSession.StartNew("Teste", story: true);
+            yield return LoadValley();
+            Vector2 fence = new(1107f / 32f, (1088f - 819f) / 32f + 0.1f);
+            Assert.IsFalse(WayFinder.IsFree(fence), "a cerca fecha o desvio");
+            player.Story.Add("Abre:lago");
+            yield return new WaitForSeconds(0.2f);
+            Assert.IsTrue(WayFinder.IsFree(fence), "aberta pela história");
+            yield return Cross("vale", "lago");
+        }
+
         [UnityTest, Timeout(300000)]
         public IEnumerator SalvarEmUmaRegiaoVoltaParaEla()
         {
