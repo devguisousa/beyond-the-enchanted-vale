@@ -4,6 +4,15 @@
 - Capítulo 5, missão 3: A sopa do pai. Três amigos dele contam lembranças boas, os irmãos cozinham juntos e choram pela primeira vez. A receita fica pregada na parede.
 - As três coisas: à noite, a Lina e o jogador contam o dia, e o café seguinte lembra o que foi dito. Três noites prontas.
 - Capítulo 5, missões 1 e 2: a folha arrancada que passa por baixo da porta, e os três pedaços da pedra redonda, com a Maelis, a Edith e o Ambrose.
+- Corrigido: expressões dos dez retratos redesenhadas, sem mancha na pálpebra, sem maxilar apagado e com a boca no lugar.
+- Vinte e um retratos grandes novos, com sete expressões cada, montados por código a partir dos dez originais. Só o viajante e as letras continuam sem rosto, de propósito.
+- As conversas do dia a dia usam o mesmo palco das cenas: caixa escura embaixo e retrato grande à direita. Placa e objeto usam a mesma caixa, sem retrato. O "Texto maior" vale nas duas.
+- Corrigido: em cena, quem anda dá a volta em móvel, parede e pedra, e ninguém é posto dentro de um deles. Sem passagem ou passado o tempo, a cena segue assim mesmo.
+- Corrigido: respostas compridas, números da mochila e avisos quebram a linha e não saem mais da caixa.
+- Gruta redesenhada, com pedra lascada e escora encravada; nas regiões, onde as pedras fecharam a passagem, isso agora aparece. A colisão cobre a pedra e a boca.
+- A porta élfica da Mata Calada fica no fundo da boca da gruta, com a luz do lugar e as pedras da frente por cima.
+- Corrigido: braço duplicado ao regar, plantar, lutar e usar arco, besta e livros; e mãos que esticavam no herói e nos moradores. O braço agora tem ombro, cotovelo e um comprimento só.
+- Corrigido: furos no casaco do herói em alguns golpes.
 
 ## 2026-12-28
 - Capítulo 4, A Bruxa e Seus Segredos, completo em seis missões, com três segredos para escolher e um frasco para ouvir ou quebrar.

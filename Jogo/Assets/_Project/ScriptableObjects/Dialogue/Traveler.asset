@@ -15,6 +15,8 @@ MonoBehaviour:
   id: Traveler
   speakerName: Viajante
   portrait: {fileID: 21300000, guid: 94d2b2a0f5b9367af81f0c9931651e5d, type: 3}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - Boa festa.
   nextMeetings:

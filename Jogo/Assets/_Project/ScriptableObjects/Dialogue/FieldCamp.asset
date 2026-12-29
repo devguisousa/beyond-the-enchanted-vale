@@ -15,6 +15,8 @@ MonoBehaviour:
   id: FieldCamp
   speakerName: Barraca
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "Uma carta, sem selo: \"M\xE3e, disseram que a guerra acabou. N\xE3o achamos
     ningu\xE9m pra perguntar quem ganhou.\""

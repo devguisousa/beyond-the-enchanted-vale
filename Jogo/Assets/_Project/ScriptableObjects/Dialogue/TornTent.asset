@@ -15,6 +15,8 @@ MonoBehaviour:
   id: TornTent
   speakerName: Barraca
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - Cobertor dobrado, caneca limpa, uma vela pela metade. E um caderno.
   - '"Dia 9. Hoje ele acenou de novo. Hoje eu acenei de volta."'

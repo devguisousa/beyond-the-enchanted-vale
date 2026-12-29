@@ -18,11 +18,12 @@ LADO = {"south": (0, 0), "south-east": (.8, .22), "east": (1, 0), "north-east": 
 
 
 def _marrom(p):
-    return p[3] and max(p[:3]) > 60 and p[2] - p[1] < 8
+    """Perna ou bota. Os tons claros do casaco azul têm verde quase igual ao azul, mas nunca mais vermelho que verde."""
+    return p[3] and max(p[:3]) > 60 and p[2] - p[1] < 8 and p[0] >= p[1] - 4
 
 
 def _pano(p):
-    return p[3] and max(p[:3]) > 60 and p[2] - p[1] >= 8
+    return p[3] and max(p[:3]) > 60 and not _marrom(p)
 
 
 def separar(im):

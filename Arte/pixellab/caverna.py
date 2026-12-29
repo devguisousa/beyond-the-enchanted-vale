@@ -432,27 +432,126 @@ def bau(aberto):
     b.ret(t, 15, 15, 5, 6, FERRO[1]); b.ret(t, 15, 15, 5, 1, FERRO[0]); b.ret(t, 17, 17, 1, 2, LINHA); return b.contornar(t, LINHA)
 
 
+GRUTA = (148, 108)                             # a base fica na última linha, e a boca, um pouco à esquerda do meio
+PEDRA = [c(x) for x in ("#c2c0ac", "#a09d92", "#7c7a7c", "#5a5764", "#3e3a4c", "#262235")]
+# centro, meia largura e meia altura de cada bloco, de trás para a frente. Tamanhos bem diferentes, nenhum par igual
+BLOCOS = ((60, 24, 34, 21), (98, 30, 27, 22), (29, 43, 23, 21), (122, 52, 20, 21), (76, 17, 23, 14), (42, 24, 15, 11), (126, 78, 19, 25), (19, 72, 18, 27), (104, 52, 17, 16), (37, 60, 14, 17))
+FRENTE = ((20, 95, 17, 12), (39, 93, 11, 15), (112, 93, 16, 14), (135, 98, 11, 10), (98, 100, 7, 7), (5, 101, 6, 6), (48, 102, 5, 5))
+CAIDAS = ((60, 98, 13, 9), (82, 97, 12, 10), (70, 86, 14, 10), (55, 84, 9, 9), (86, 82, 9, 9), (74, 73, 11, 8), (61, 71, 8, 7), (71, 101, 7, 6))
+
+
+def boca(x, y):
+    """Se o ponto está na abertura: mais larga embaixo, torta, com um dente de pedra no alto."""
+    if not 44 <= y < 106:
+        return False
+    f = min(1, (y - 44) / 34); w = 23 * f ** .5 + 1.6 * math.sin(y * .31) + .9 * math.sin(y * .83 + 2); return -w - .5 < x - 71 - (y - 74) * .05 < w * .94
+
+
+def bloco_de_pedra(t, cx, cy, rx, ry, sem, tons=PEDRA, escuro=0.0):
+    """Pedra lascada: contorno em lados quase retos e três ou quatro faces, cada uma com a própria luz."""
+    r = random.Random(sem); n = b.ruido(sem + 40, 3.5); k = r.randrange(7, 10); cantos = [(i + r.uniform(-.28, .28)) / k * TAU for i in range(k)]; raio = [r.uniform(.86, 1.06) for _ in cantos]
+    P = [(cx + math.cos(a) * rx * q, cy + math.sin(a) * ry * q) for a, q in zip(cantos, raio)]; mx, my = cx + rx * r.uniform(-.05, .3), cy - ry * r.uniform(.05, .35); p = tela(*t.size)
+    def dentro(x, y):
+        o = False
+        for (x0, y0), (x1, y1) in zip(P, P[1:] + P[:1]):
+            if (y0 > y) != (y1 > y) and x < (x1 - x0) * (y - y0) / (y1 - y0) + x0:
+                o = not o
+        return o
+    face = [(i, .2 * r.uniform(-1, 1)) for i in range(k)]
+    for y in range(max(0, int(cy - ry * 1.1)), min(t.height, int(cy + ry * 1.1) + 1)):
+        for x in range(max(0, int(cx - rx * 1.1)), min(t.width, int(cx + rx * 1.1) + 1)):
+            if not dentro(x, y):
+                continue
+            a = math.atan2((y - my) / ry, (x - mx) / rx); qual = min(range(k), key=lambda i: abs((a - (cantos[i] + .35) + math.pi) % TAU - math.pi)); meio = cantos[qual] + .35
+            luz = 1.75 + .95 * math.cos(meio - .95) + face[qual][1] + (y - cy) / ry * .35 + (n(x, y) - .5) * .9 + escuro
+            if n(x * .6 + 70, y * 2.2) > .80:                            # veio deitado, gasto pela chuva
+                luz += .7
+            p.putpixel((x, y), tons[max(0, min(5, int(luz)))])
+    t.alpha_composite(b.contornar(p, LINHA)); return t
+
+
+def mato(t, sem, chance=.5):
+    """Capim no pé das pedras: três ou quatro folhas por touceira."""
+    r = random.Random(sem); V = [c(x) for x in ("#8cbb73", "#69a062", "#4f8a5a", "#33604a")]; x = 3
+    while x < t.width - 4:
+        if r.random() < chance and not 46 < x < 96:
+            for _ in range(r.randrange(3, 6)):
+                a, h = r.uniform(-.5, .5), r.randrange(3, 8); x0 = x + r.randrange(-3, 4)
+                for i in range(h):
+                    b.ponto(t, x0 + a * i, t.height - 1 - i, V[3 if i == 0 else 2 if i < h * .5 else 1 if i < h - 1 else 0])
+        x += r.randrange(5, 14)
+
+
+def musgo_no_alto(t, sem, teto=66):
+    """Musgo nas faces que olham para o céu, escorrido em alguns pontos."""
+    n = b.ruido(sem, 6); px = t.load(); alvo = []
+    for x in range(1, t.width - 1):
+        for y in range(1, teto):
+            if px[x, y][3] and sum(px[x, y][:3]) > 330 and (not px[x, y - 1][3] or px[x, y - 1] == LINHA) and n(x, y) > .47:
+                alvo.append((x, y, int(1 + 6 * (n(x * 1.7, y) - .3))))
+    for x, y, h in alvo:
+        for k in range(max(1, h)):
+            if px[x, y + k][3] and px[x, y + k] != LINHA and sum(px[x, y + k][:3]) < 700:
+                px[x, y + k] = MUSGO[0 if k == 0 else 1 if k < h * .6 else 2]
+
+
+def gruta(tapada=False, porta=None):
+    """Boca da gruta em um monte de pedra. tapada: as pedras caíram lá dentro. porta: desenho que fica no fundo da boca, atrás de tudo o que está na frente."""
+    t = tela(*GRUTA); L, A = GRUTA
+    for i, (x, y, rx, ry) in enumerate(((44, 72, 20, 26), (99, 74, 19, 25), (46, 96, 15, 14), (98, 95, 14, 14), (72, 42, 25, 15))):
+        bloco_de_pedra(t, x, y, rx, ry, 171 + i * 6, escuro=1.5)       # pedra de trás, na sombra: nenhum buraco entre as da frente
+    for i, (x, y, rx, ry) in enumerate(BLOCOS):
+        bloco_de_pedra(t, x, y, rx, ry, 11 + i * 7, escuro=.35 if i in (4, 5) else 0)
+    for x in range(L):                                                  # nenhum vão entre as pedras
+        for y in range(30, A - 4):
+            if not t.getpixel((x, y))[3] and 22 < x < 124:
+                t.putpixel((x, y), PEDRA[5])
+    n = b.ruido(12, 5); px = t.load(); fundo = [c(x) for x in ("#080812", "#11111f", "#1c1b2a", "#2b2936")]
+    for y in range(A):                                                  # a abertura: a pedra em volta escurece antes de virar breu
+        for x in range(L):
+            if boca(x, y):
+                e = min(next((k for k in range(1, 7) if not boca(x + dx * k, y + dy * k)), 7) for dx, dy in ((1, 0), (-1, 0), (0, -1)))
+                px[x, y] = LINHA if e == 1 else PEDRA[5] if e == 2 or e == 3 and n(x, y) > .5 else fundo[0 if y < 88 + 4 * n(x, 3) else 1 if y < 95 + 3 * n(x, 8) else 2 if y < 102 else 3]
+            elif boca(x, y + 1) or boca(x, y + 2) or boca(x - 2, y) or boca(x + 2, y):
+                px[x, y] = PEDRA[1 if y < 60 and n(x, y) > .4 else 3] if px[x, y] != LINHA else px[x, y]
+    if porta:
+        porta(t)
+    if tapada and not porta:
+        for i, (x, y, rx, ry) in enumerate(CAIDAS[::-1]):
+            q = bloco_de_pedra(tela(L, A), x, y, rx, ry, 131 + i * 5, escuro=.9 if y < 90 else .4)
+            for X in range(L):
+                for Y in range(A):
+                    k = q.getpixel((X, Y))
+                    if k[3] and (boca(X, Y) or Y > 96):
+                        px[X, Y] = k
+    if porta:                                                          # restos do desmoronamento, na frente da soleira
+        for i, (x, y, rx, ry) in enumerate(((53, 97, 8, 9), (92, 99, 8, 7), (60, 103, 5, 4))):
+            bloco_de_pedra(t, x, y, rx, ry, 211 + i * 5, escuro=.5)
+        px = t.load()
+    # escora velha: um tronco de cada lado, encravado na pedra, e a trave que cedeu
+    if not tapada and not porta:
+        p = tela(L, A); ov.pau(p, 53, 103, 55, 58, 5, ov.PAU, 511, 1.0); ov.pau(p, 90, 104, 87, 57, 5, ov.PAU, 512, -1.2); ov.pau(p, 49, 58, 93, 55, 6, ov.PAU, 513, 1.6); q = b.contornar(p, LINHA)
+        for X in range(L):
+            for Y in range(A):
+                k = q.getpixel((X, Y))
+                if k[3]:
+                    v = tuple(int(j * (.62 if Y > 60 and p.getpixel((X, Y))[3] else .8)) for j in k[:3]) + (255,) if k != LINHA else k; px[X, Y] = v
+    for i, (x, y, rx, ry) in enumerate(FRENTE):
+        bloco_de_pedra(t, x, y, rx, ry, 91 + i * 9)
+    musgo_no_alto(t, 31); px = t.load(); r = random.Random(4)
+    for x in (52, 56, 63, 79, 84, 88):                                 # raízes e hera que descem do alto da boca
+        y = next(y for y in range(40, 70) if boca(x, y)); h = r.randrange(6, 17)
+        for k in range(-3, h):
+            X = int(x + math.sin(k * .6 + x) * 1.3)
+            b.ponto(t, X, y + k, MUSGO[0 if k % 4 == 0 else 1 if k < h * .6 else 2])
+            if k % 3 == 1:
+                b.ponto(t, X + (1 if k % 2 else -1), y + k, MUSGO[1])
+    mato(t, 8); return t
+
+
 def entrada():
-    """Boca da gruta no meio das pedras, escorada com troncos velhos. 124x92."""
-    t = tela(124, 92); r = random.Random(3); LUZ = [c(x) for x in ("#b4b3a4", "#918f88", "#6e6c72", "#504d5c", "#383347", "#241f33")]
-    for x, y, rx, ry in ((62, 24, 34, 18), (34, 34, 24, 18), (92, 36, 24, 19), (46, 20, 18, 12), (80, 18, 17, 12), (18, 56, 18, 20), (106, 58, 17, 19), (30, 70, 17, 18), (96, 72, 17, 16), (10, 78, 11, 11), (114, 79, 10, 10), (62, 40, 28, 14)):
-        p = tela(124, 92); rocha(p, x, y, rx, ry, int(x * 3 + y), LUZ); t.alpha_composite(b.contornar(p, LINHA))
-    n = b.ruido(12, 5)
-    for y in range(38, 92):                                            # escuro lá dentro
-        for x in range(36, 90):
-            u = (x - 62) / (19 + 3 * n(1, y)); v = max(0, (60 - y) / 22)
-            if u * u + v * v < 1:
-                t.putpixel((x, y), c("#080812") if y < 80 or abs(u) > .8 else c("#1c1b2a") if y < 87 else c("#3a3844"))
-    p = tela(124, 92); ov.pau(p, 42, 90, 45, 44, 7, ov.PAU, 511, 1.4); ov.pau(p, 82, 91, 80, 45, 7, ov.PAU, 512, -1.4); ov.pau(p, 37, 45, 88, 41, 8, ov.CLARO, 513, -1.2); t.alpha_composite(b.contornar(p, LINHA))
-    for x, y0 in ((52, 47), (58, 46), (70, 45), (74, 45), (49, 47)):   # raízes e hera penduradas
-        for k in range(r.randrange(5, 15)):
-            b.ponto(t, x + math.sin(k * .7 + x) * 1.2, y0 + k, MUSGO[1 if k % 3 else 0])
-    for x in range(124):                                               # musgo no alto
-        y = next((y for y in range(92) if t.getpixel((x, y))[3]), None)
-        if y is not None and y < 60 and n(x * .8, 9) > .42:
-            for k in range(1, int(2 + 5 * n(x * 1.6, 4))):
-                b.ponto(t, x, y + k, MUSGO[0 if k < 2 else 1 if n(x, k * 3) > .4 else 2])
-    return t
+    """A gruta do vilarejo, aberta e escorada."""
+    return gruta()
 
 
 PECAS = {"estalagmite1": lambda: estalagmite(3, 34), "estalagmite2": lambda: estalagmite(8, 26), "bau": lambda: bau(False), "bau_aberto": lambda: bau(True), "coluna1": lambda: coluna(1), "coluna2": lambda: coluna(2), "coluna3": lambda: coluna(3), "coluna_caida": coluna_caida, "escada": escada,

@@ -277,6 +277,10 @@ namespace EnchantedVale.EditorTools
         {
             ("lina", "", new(0.98f, 0.62f, 0.36f), 0f), ("dalva", "", new(0.62f, 0.84f, 0.80f), 0f), ("cecilia", "", new(0.62f, 0.86f, 0.52f), 0f), ("garrick", "", new(0.90f, 0.52f, 0.44f), 0f), ("morgana", "", new(0.78f, 0.58f, 0.96f), 0f),
             ("edith", "", new(0.90f, 0.54f, 0.52f), 0f), ("ambrose", "", new(0.84f, 0.82f, 0.78f), 0f), ("rowan", "", new(0.96f, 0.48f, 0.42f), 0f), ("thorne", "", new(0.94f, 0.78f, 0.42f), 0f), ("miguel", "", new(0.54f, 0.78f, 0.92f), 0f),
+            ("marina", "", new(0.52f, 0.84f, 0.78f), 0f), ("maelis", "", new(0.62f, 0.76f, 0.86f), 0f), ("clara", "", new(0.96f, 0.80f, 0.46f), 0f), ("sebastiao", "", new(0.86f, 0.82f, 0.74f), 0f), ("nyra", "", new(0.98f, 0.70f, 0.38f), 0f),
+            ("otavio", "", new(0.58f, 0.78f, 0.82f), 0f), ("caio", "", new(0.62f, 0.82f, 0.62f), 0f), ("hazel", "", new(0.88f, 0.54f, 0.62f), 0f), ("bento", "", new(0.94f, 0.80f, 0.48f), 0f), ("wren", "", new(0.62f, 0.70f, 0.94f), 0f),
+            ("tomas", "", new(0.94f, 0.60f, 0.42f), 0f), ("livia", "", new(0.76f, 0.80f, 0.50f), 0f), ("rosa", "", new(0.96f, 0.64f, 0.52f), 0f), ("teresa", "", new(0.58f, 0.82f, 0.80f), 0f), ("eleanor", "", new(0.58f, 0.70f, 0.94f), 0f),
+            ("orvell", "", new(0.72f, 0.82f, 0.52f), 0f), ("davi", "", new(0.90f, 0.66f, 0.42f), 0f), ("vessa", "", new(0.94f, 0.54f, 0.46f), 0f), ("ysla", "", new(0.74f, 0.68f, 0.94f), 0f), ("naevra", "", new(0.60f, 0.78f, 0.72f), 0f), ("jonas", "", new(0.90f, 0.60f, 0.60f), 0f),
             ("menino", "Um menino", new(0.93f, 0.82f, 0.60f), 1.5f), ("riscada", "...", new(0.70f, 0.66f, 0.62f), 1.62f), ("ninguem", " ", new(0.7f, 0.66f, 0.62f), 0.9f),
             ("letra_redonda", "Letra redonda", new(0.78f, 0.62f, 0.90f), 1.35f), ("letra_miuda", "Letra miúda", new(0.62f, 0.74f, 0.86f), 0.95f), ("letra_torta", "Letra torta", new(0.94f, 0.60f, 0.54f), 1.5f), ("letra_pai", "Letra apertada", new(0.72f, 0.78f, 0.62f), 0.86f),
         };

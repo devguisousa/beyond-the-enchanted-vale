@@ -15,6 +15,8 @@ MonoBehaviour:
   id: Clothesline
   speakerName: Varal
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "Roupa secando. No meio, um vestidinho de crian\xE7a."
   nextMeetings:

@@ -395,16 +395,19 @@ namespace EnchantedVale.EditorTools
         {
             var cave = region.objects.First(o => o.name == "gruta" && o.x < 1000f);
             string art = $"{PlacesArt}/casas/";
-            void Hidden(string name, float x, float y, string mark, int order)
+            void Hidden(string name, float x, float y, string mark, int order, float bottom = 4f, bool shines = true)
             {
-                var hidden = LifeSprite(root, name, ArtImporter.ImportSingle(art + name + ".png", 0.5f, 4f), order, ToWorld(x, y), shines: true);
+                var hidden = LifeSprite(root, name, ArtImporter.ImportSingle(art + name + ".png", 0.5f, bottom), order, ToWorld(x, y), shines);
                 var shown = hidden.gameObject.AddComponent<Revealed>();
                 SetReferences(shown, ("image", hidden));
                 var data = new SerializedObject(shown);
                 data.FindProperty("mark").stringValue = mark;
                 data.ApplyModifiedPropertiesWithoutUndo();
             }
-            Hidden("porta", cave.x, cave.baseY - 2f, "Casas:porta", 2);
+            // o desenho tem o tamanho da gruta e a mesma base: a porta cai no fundo da boca, com a luz do lugar e atrás das pedras da frente
+            // Um pixel abaixo dela, para ser desenhada depois; e na mesma camada do herói, que passa na frente
+            float line = Specs["gruta"].SortLine - 1f;
+            Hidden("porta_na_gruta", cave.x, cave.baseY - line, "Casas:porta", 0, line, shines: false);
             Hidden("recado", cave.x, cave.baseY - 96f, "", 3);
             foreach (var (x, y) in new[] { (1690f, 930f), (1640f, 980f), (1596f, 1040f), (cave.x + 40f, cave.baseY + 60f), (cave.x + 14f, cave.baseY + 34f) }) Hidden("marca_pegada", x, y, "", -20);
             PlaceGate(root, "mata", "casas", "frente", "Entrar", ToWorld(cave.x, cave.baseY + 6f), new Vector2(40f, 16f), 62f, ToWorld(cave.x, cave.baseY + 30f), Vector2.down, needs: "Casas:porta");

@@ -15,6 +15,8 @@ MonoBehaviour:
   id: InnGuestBook
   speakerName: "Livro de h\xF3spedes"
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - '"Vessa. Duas noites." O "duas" foi riscado e trocado por "sete".'
   - "Antes dela, a \xFAltima assinatura \xE9 de quatro anos atr\xE1s."

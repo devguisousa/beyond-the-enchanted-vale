@@ -29,8 +29,6 @@ namespace EnchantedVale.Story
     {
         readonly Dictionary<string, List<SceneStep>> scenes = new();
         readonly Dictionary<string, Dictionary<string, int>> marks = new();
-
-        public IEnumerable<string> Names => scenes.Keys;
         public bool Has(string scene) => scenes.ContainsKey(scene);
         public IReadOnlyList<SceneStep> StepsOf(string scene) => scenes[scene];
         /// <summary>A linha para onde vai uma escolha.</summary>
@@ -73,6 +71,8 @@ namespace EnchantedVale.Story
             script.Check();
             return script;
         }
+
+        public IEnumerable<string> Names => scenes.Keys;
 
         static SceneStep ReadLine(string line, int number)
         {

@@ -15,6 +15,8 @@ MonoBehaviour:
   id: TrenchHouse
   speakerName: Casa queimada
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "A mesa sobreviveu. A cadeirinha de beb\xEA tamb\xE9m. Algu\xE9m ainda tira o
     p\xF3 das duas."

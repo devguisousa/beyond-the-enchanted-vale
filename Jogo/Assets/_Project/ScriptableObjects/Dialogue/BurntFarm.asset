@@ -15,6 +15,8 @@ MonoBehaviour:
   id: BurntFarm
   speakerName: Casa queimada
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "O fogo foi h\xE1 anos. O carv\xE3o ainda est\xE1 morno."
   - "Na parede que sobrou, riscos de altura de crian\xE7a. O mais alto \xE9 o seu."

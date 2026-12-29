@@ -56,3 +56,15 @@
     border-top-color: rgb(166, 120, 78); border-left-color: rgb(140, 95, 62);
     border-right-color: rgb(92, 58, 46); border-bottom-color: rgb(70, 42, 38);
 }
+
+/* o palco das conversas: retrato grande à direita e caixa escura embaixo. Vale nas cenas e nas conversas do dia a dia */
+.stage { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(10, 7, 18, 0.62); }
+.stage-portrait { position: absolute; left: 388px; top: 30px; width: 240px; height: 240px; opacity: 0; translate: 26px 0; transition-property: opacity, translate, -unity-background-image-tint-color; transition-duration: 0.35s; }
+.stage-portrait.here { opacity: 1; translate: 0 0; }
+.stage-portrait.listening { -unity-background-image-tint-color: rgb(112, 104, 128); }
+.stage-lines { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-image: url("../../Art/UI/Frames/cena_linhas.png"); background-repeat: repeat repeat; background-size: 4px 3px; }
+.stage-box { position: absolute; left: 20px; right: 20px; bottom: 12px; min-height: 92px; padding: 9px 22px 10px 18px; background-image: url("../../Art/UI/Frames/cena_caixa.png"); -unity-slice-left: 8; -unity-slice-right: 8; -unity-slice-top: 8; -unity-slice-bottom: 8; }
+.stage-name { margin: 0 0 1px 0; padding: 0; font-size: 18px; }
+.stage-text { margin: 0; padding: 0 10px 0 0; font-size: 18px; color: rgb(238, 226, 198); white-space: normal; }
+.stage-text.large { font-size: 22px; }
+.stage-arrow { position: absolute; right: 14px; bottom: 11px; width: 7px; height: 5px; background-image: url("../../Art/UI/Frames/cena_seta.png"); }

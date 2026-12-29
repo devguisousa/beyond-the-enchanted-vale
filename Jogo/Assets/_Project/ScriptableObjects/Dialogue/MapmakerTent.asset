@@ -15,6 +15,8 @@ MonoBehaviour:
   id: MapmakerTent
   speakerName: Barraca
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - Mapas da serra, um por cima do outro. Em cada um, a mesma casa muda de lugar.
   - "Algu\xE9m corrigiu as legendas com outra tinta. Mais de uma vez."

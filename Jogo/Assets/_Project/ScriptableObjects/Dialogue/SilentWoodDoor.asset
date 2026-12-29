@@ -15,6 +15,8 @@ MonoBehaviour:
   id: SilentWoodDoor
   speakerName: Porta
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - Trancada. Tem ervas secando do lado de dentro da janela.
   - "Cheira a algu\xE9m que saiu agora h\xE1 pouco."

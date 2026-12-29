@@ -15,6 +15,8 @@ MonoBehaviour:
   id: AmbroseFirstMeeting
   speakerName: Ambrose
   portrait: {fileID: 21300000, guid: c2a4c43607ebe7a8d9e3a49f840457d8, type: 3}
+  largePortrait: {fileID: 21300000, guid: 98044128a337f4b4ab74363a51a79d02, type: 3}
+  nameColor: {r: 0.84, g: 0.82, b: 0.78, a: 1}
   firstMeeting:
   - O que foi?
   - "Ambrose. Pronto, j\xE1 sabe meu nome. Mais alguma coisa?"

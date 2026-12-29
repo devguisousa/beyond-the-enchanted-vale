@@ -33,7 +33,8 @@ namespace EnchantedVale.EditorTools
             Thing("banco", new Rect(-23, 0, 46, 12));
             Thing("floreira", new Rect(-15, 0, 30, 10));
             Thing("bigorna", new Rect(-9, 0, 18, 10));
-            Specs["gruta"] = new ObjectSpec { Art = VillageArt, SortLine = 10, Shadow = new Vector2(6, 6), Solids = new[] { new Rect(-60, 0, 38, 44), new Rect(24, 0, 38, 44), new Rect(-24, 3, 50, 43) }, HidesHero = new Rect(-50, 50, 100, 36) };
+            // pedras dos dois lados, e a boca também: entra-se pela porta, com a tecla. Atrás, só do meio do monte para cima
+            Specs["gruta"] = new ObjectSpec { Art = VillageArt, SortLine = 10, Shadow = new Vector2(6, 6), Solids = new[] { new Rect(-72, 0, 50, 34), new Rect(-22, 1, 42, 50), new Rect(20, 0, 53, 34), new Rect(-66, 34, 132, 18) }, HidesHero = new Rect(-60, 56, 118, 44) };
             Thing("caixote", new Rect(-14, 0, 28, 14));
             Thing("toras", new Rect(-36, 0, 72, 18));
             Thing("feno", new Rect(-25, 0, 50, 18));

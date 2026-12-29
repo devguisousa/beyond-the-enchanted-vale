@@ -15,6 +15,8 @@ MonoBehaviour:
   id: LoneDoor
   speakerName: Porta
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "Uma porta em p\xE9, sem casa. Dos dois lados \xE9 o mesmo bosque."
   - "A ma\xE7aneta est\xE1 gasta. Usam muito."

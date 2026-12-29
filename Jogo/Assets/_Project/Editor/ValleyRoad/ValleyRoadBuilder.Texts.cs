@@ -44,6 +44,10 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("id").stringValue = entry.File;
             data.FindProperty("speakerName").stringValue = entry.Speaker;
             data.FindProperty("portrait").objectReferenceValue = isPerson ? ArtImporter.ImportSingle(face) : null;
+            string large = $"{Root}/Art/UI/Portraits/{key}.png";
+            data.FindProperty("largePortrait").objectReferenceValue = isPerson && File.Exists(large) ? ArtImporter.ImportSingle(large) : null;
+            var look = Array.Find(SceneFaces, f => f.key == key);
+            data.FindProperty("nameColor").colorValue = look.key != null ? look.color : new Color(0.86f, 0.78f, 0.62f);
             SetLines(data.FindProperty("firstMeeting"), entry.First.ToArray());
             SetLines(data.FindProperty("nextMeetings"), entry.Next.ToArray());
             SetLines(data.FindProperty("friendLines"), entry.Friend.ToArray());

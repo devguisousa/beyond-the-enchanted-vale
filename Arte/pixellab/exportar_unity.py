@@ -152,7 +152,8 @@ def main():
         f, d = moradores.folha(n), pasta("Characters", n.capitalize())
         f.save(f"{m.SAIDA}/{n}.png"); f.save(f"{d}/{n}.png"); f.crop((x, y, x + 28, y + 28)).save(f"{d}/{n}_rosto.png")
         sombra(20, n).save(f"{d}/{n}_sombra.png")
-        gestos.folha(n).save(f"{d}/{n}_gestos.png")
+        if n in gestos.GESTOS:                                          # o viajante não gesticula
+            gestos.folha(n).save(f"{d}/{n}_gestos.png")
         if n in moradores.IRIS:
             moradores.piscar(n).save(f"{d}/{n}_piscar.png")
     interface.exportar(pasta("UI", "Frames"))
@@ -169,7 +170,8 @@ def main():
     for n, w in (("slime", 24), ("fungo", 22), ("troll", 62), ("enraizado", 54), ("fantasma", 26), ("lobisomem", 48), ("afogado", 30), ("sineiro", 44), ("galhos", 60), ("zeladora", 40)):
         sombra(w, n).save(f"{pasta('Characters', 'Monsters')}/{n}_sombra.png")
     aldeia = pasta("Environments", "Village")
-    caverna.entrada().save(f"{aldeia}/gruta.png"); sombra(124, "casa").save(f"{aldeia}/gruta_sombra.png")
+    for n, im in (("gruta", caverna.entrada()), ("gruta_tapada", caverna.gruta(True))):
+        im.save(f"{aldeia}/{n}.png"); sombra(im.width, "casa").save(f"{aldeia}/{n}_sombra.png")
     vila.exportar(f"{m.SAIDA}/vila"); vila.exportar(aldeia)
     for n in list(vila.PREDIOS) + [k for k in vila.OBJETOS if k not in vila_mapa.CHAO]:
         sombra(100 if n == "balanco" else Image.open(f"{aldeia}/{n}.png").width, "arvore" if n == "balanco" else n).save(f"{aldeia}/{n}_sombra.png")

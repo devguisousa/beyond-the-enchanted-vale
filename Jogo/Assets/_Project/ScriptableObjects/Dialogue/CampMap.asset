@@ -15,6 +15,8 @@ MonoBehaviour:
   id: CampMap
   speakerName: Mapa
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "Pedras em p\xE9, ligadas por um fio. A linha sai do vilarejo, atravessa a Mata
     e para em um xis."

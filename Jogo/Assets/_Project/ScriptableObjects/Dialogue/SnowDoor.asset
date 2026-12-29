@@ -15,6 +15,8 @@ MonoBehaviour:
   id: SnowDoor
   speakerName: Porta
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "N\xE3o tem neve na soleira. O ch\xE3o de l\xE1 \xE9 quente."
   nextMeetings: []

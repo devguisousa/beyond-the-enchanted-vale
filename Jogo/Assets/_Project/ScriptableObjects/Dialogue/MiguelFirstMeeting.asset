@@ -15,6 +15,8 @@ MonoBehaviour:
   id: MiguelFirstMeeting
   speakerName: Miguel
   portrait: {fileID: 21300000, guid: 3ac43f62cdf5177ad9ecc9089331d253, type: 3}
+  largePortrait: {fileID: 21300000, guid: 06ba652c6c1389ddda1e02116482365e, type: 3}
+  nameColor: {r: 0.54, g: 0.78, b: 0.92, a: 1}
   firstMeeting:
   - "Quarenta e um, quarenta e dois... Ah n\xE3o, perdi! Foi voc\xEA que me distraiu!"
   - "Eu sou o Miguel. Meu recorde \xE9 sessenta. Quer dizer, cinquenta e oito."

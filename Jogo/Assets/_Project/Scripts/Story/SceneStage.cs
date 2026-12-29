@@ -1,4 +1,5 @@
 using System;
+using EnchantedVale.Settings;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -119,7 +120,12 @@ namespace EnchantedVale.Story
             else portrait.AddToClassList("listening");
         }
 
-        public void Write(string value) => text.text = value;
+        public void Write(string value)
+        {
+            text.EnableInClassList("large", GameSettings.LargeText);
+            text.text = value;
+        }
+
         public void Wait(bool isWaiting) => arrow.style.visibility = isWaiting ? Visibility.Visible : Visibility.Hidden;
     }
 }

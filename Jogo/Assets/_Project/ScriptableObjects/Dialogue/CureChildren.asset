@@ -15,6 +15,8 @@ MonoBehaviour:
   id: CureChildren
   speakerName: Cavalinho
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "Um cavalinho de balan\xE7o, de madeira do vale. N\xE3o foi um elfo que trouxe."
   nextMeetings:

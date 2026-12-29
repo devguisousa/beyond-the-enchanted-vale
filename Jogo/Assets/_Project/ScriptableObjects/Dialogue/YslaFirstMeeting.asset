@@ -15,6 +15,8 @@ MonoBehaviour:
   id: YslaFirstMeeting
   speakerName: Ysla
   portrait: {fileID: 21300000, guid: b6b07853e5591a6e59f591a7ef85044d, type: 3}
+  largePortrait: {fileID: 21300000, guid: af9d196852aad1d1aa3846625160cbd9, type: 3}
+  nameColor: {r: 0.74, g: 0.68, b: 0.94, a: 1}
   firstMeeting:
   - "Oi! N\xE3o repara a farinha, eu t\xF4 sempre assim."
   - "Eu sou a Ysla, cuido do moinho. A Nyra \xE9 minha filha, e a Maelis \xE9 minha

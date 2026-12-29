@@ -117,7 +117,7 @@ lina feliz: Eu gostei daqui.
 @hora 3.1
 @leva cadeira c:80,172
 @poe heroi c:80,206 leste
-@poe lina c:184,118 norte
+@poe lina c:181,125 norte
 @segue heroi
 @espera 0.8
 @claro
@@ -243,7 +243,7 @@ dalva feliz: Então vocês não chegaram. Vocês voltaram. Bem-vindos.
 cecilia: Bom! Quem tá com fome? Tem pão saindo, e eu com três entregas atrasadas. Passa na banca quando der, que eu te arranjo um trocado.
 @baloes
 @&anda cecilia a:38.6,38.6 1.7
-@&anda garrick a:47,39.4 1.2
+@&anda garrick a:47,39.65 1.2
 @vira lina heroi
 lina: Posso ficar brincando? Posso? Eles sabem um lugar que tem SAPO.
 heroi: Até escurecer.
@@ -860,7 +860,7 @@ lina triste: {nome}. Ela tá passando o dedo no lugar do nome.
 @emocao lina exclama
 lina: Eu SABIA!
 lina feliz: Ele dorme na janela. Cavalo gosta de janela.
-@anda lina c:96,120 2.2
+@anda lina c:88,120 2.2
 @vira lina norte
 @espera 0.8
 lina calma: Virado pra dentro. Que aí ele vê a gente.
@@ -1426,7 +1426,7 @@ viajante: Lina, né? É um nome bom. Cuida dele.
 @espera 1.6
 lina triste: ...Tá bom.
 viajante: Boa festa pra vocês. Aproveitem até as oito.
-@anda viajante a:30.5,44.4 1.3
+@anda viajante a:30.8,44.95 1.3
 @espera 0.5
 @vira heroi lina
 heroi: Quem era?
@@ -2540,7 +2540,7 @@ caio: Porque você achou os tocos. Passa no lago. Os outros tão lá.
 @poe heroi a:23.4,37.9 oeste
 @poe rowan a:18.7,38.9 leste
 @poe nyra a:20.1,38.7 leste
-@poe livia a:21.6,38.8 oeste
+@poe livia a:21.6,38.6 oeste
 @poe caio a:20.8,37.5 sul
 @claro
 nyra: Se ninguém abrir, eu abro.
@@ -2597,7 +2597,7 @@ rowan brava: Lê em casa. Com a porta fechada.
 @segue heroi
 @escuro
 @hora 22
-@poe heroi c:292,196 leste
+@poe heroi c:292,215 leste
 @poe lina c:150,176 leste
 @claro
 @espera 0.8
@@ -3575,6 +3575,7 @@ ambrose triste: Não mente pra ele. Ele anota.
 @poe lina c:330,146 norte
 @anda heroi c:216,166 1.6
 @anda heroi c:290,150 1.6
+@camera c:400,170 1
 @vira heroi lina
 @espera 0.6
 lina: A panela tá limpa.
@@ -3677,6 +3678,7 @@ cecilia feliz: Igualzinh{o|a}!
 @tira tomato 1
 @poe lina c:334,146 norte
 @poe heroi c:376,146 norte
+@camera c:440,170 0
 @claro
 @espera 0.6
 lina: Eu corto.
@@ -3726,6 +3728,7 @@ heroi: Ele fazia assim. De olho fechado.
 @espera 1
 @poe heroi c:312,228 norte
 @poe lina c:364,196 oeste
+@camera c:404,186 0
 @claro
 @espera 0.8
 @som Eat
@@ -3877,6 +3880,7 @@ heroi: Boa noite, Lina.
 @amanhece
 @poe heroi c:312,228 norte
 @poe lina c:364,196 oeste
+@camera c:404,186 0
 @claro
 @espera 0.6
 @se Escolha:tres=medo cuidado
@@ -3944,6 +3948,7 @@ lina brava: "Boa noite" não vale!
 @amanhece
 @poe heroi c:312,228 norte
 @poe lina c:364,196 oeste
+@camera c:404,186 0
 @claro
 @espera 0.6
 @se Escolha:ficar=sei talvez
@@ -4015,6 +4020,7 @@ lina feliz: ...Lembrei.
 @amanhece
 @poe heroi c:312,228 norte
 @poe lina c:364,196 oeste
+@camera c:404,186 0
 @claro
 @espera 0.6
 lina feliz: Hoje eu lembrei dele antes de abrir o olho.

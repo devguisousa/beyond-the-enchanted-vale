@@ -15,6 +15,8 @@ MonoBehaviour:
   id: LiviaFirstMeeting
   speakerName: "L\xEDvia"
   portrait: {fileID: 21300000, guid: 54a39a1451575f1eb920ccac1dd5d47c, type: 3}
+  largePortrait: {fileID: 21300000, guid: e48281b7c97177eb4821554c2999c830, type: 3}
+  nameColor: {r: 0.76, g: 0.8, b: 0.5, a: 1}
   firstMeeting:
   - "Oi! T\xE1 perdid{o|a}? A loja \xE9 ali, e a biblioteca \xE9 aquela grande de
     telhado azul."

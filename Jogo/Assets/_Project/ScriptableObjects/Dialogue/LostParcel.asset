@@ -15,6 +15,8 @@ MonoBehaviour:
   id: LostParcel
   speakerName: Caixa
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "Uma caixinha com barbante, ca\xEDda no mato."
   nextMeetings:

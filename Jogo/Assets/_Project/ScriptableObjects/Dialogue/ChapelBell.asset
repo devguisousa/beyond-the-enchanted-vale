@@ -15,6 +15,8 @@ MonoBehaviour:
   id: ChapelBell
   speakerName: Sino
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "O sino caiu e rachou. No ch\xE3o, do lado, a marca de outro igual. Esse outro
     n\xE3o est\xE1 mais aqui."

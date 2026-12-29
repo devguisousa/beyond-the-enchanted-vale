@@ -15,6 +15,8 @@ MonoBehaviour:
   id: SealedWell
   speakerName: "Po\xE7o"
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "T\xE1buas, corrente e cadeado. \xC9 muita coisa pra tampar \xE1gua."
   nextMeetings: []

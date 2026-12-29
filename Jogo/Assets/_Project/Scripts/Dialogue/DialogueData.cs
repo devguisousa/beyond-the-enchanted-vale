@@ -25,7 +25,11 @@ namespace EnchantedVale.Dialogue
         [Tooltip("Estável: é ele que vai para o salvamento.")]
         [SerializeField] string id;
         [SerializeField] string speakerName;
+        [Tooltip("O rosto pequeno, do caderno.")]
         [SerializeField] Sprite portrait;
+        [Tooltip("O retrato grande, da caixa de conversa. Vazio: a caixa mostra só o nome.")]
+        [SerializeField] Sprite largePortrait;
+        [SerializeField] Color nameColor = new(0.86f, 0.78f, 0.62f);
         [SerializeField, TextArea] string[] firstMeeting;
         [SerializeField, TextArea] string[] nextMeetings;
         [Tooltip("Substituem as próximas conversas conforme a relação cresce.")]
@@ -42,6 +46,8 @@ namespace EnchantedVale.Dialogue
         public string Id => id;
         public string SpeakerName => speakerName;
         public Sprite Portrait => portrait;
+        public Sprite LargePortrait => largePortrait;
+        public Color NameColor => nameColor;
         public bool IsPerson => isPerson;
         public float Voice => voice;
         public RelationLevel StartingRelation => startingRelation;

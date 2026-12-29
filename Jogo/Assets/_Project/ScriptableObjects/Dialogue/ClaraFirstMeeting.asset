@@ -15,6 +15,8 @@ MonoBehaviour:
   id: ClaraFirstMeeting
   speakerName: Clara
   portrait: {fileID: 21300000, guid: 345a8fc09b2bbfc8f8d82885599eed8a, type: 3}
+  largePortrait: {fileID: 21300000, guid: 404722fddedff395990882f3c0ed5880, type: 3}
+  nameColor: {r: 0.96, g: 0.8, b: 0.46, a: 1}
   firstMeeting:
   - "Oi! Voc\xEA \xE9 grande. A menina do cabelo laranja \xE9 sua irm\xE3?"
   - "Eu sou a Clara. Aquele ali pulando \xE9 o Miguel, meu irm\xE3o. Ele n\xE3o para."

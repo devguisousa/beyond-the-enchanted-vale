@@ -92,8 +92,8 @@ Label { margin: 0; padding: 0; }
 
 .card-picture { width: 48px; height: 48px; }
 .card-title { flex-shrink: 1; flex-grow: 1; margin-left: 7px; font-size: 17px; color: rgb(74, 42, 38); white-space: normal; -unity-text-align: middle-left; }
-.card-description { flex-shrink: 0; height: 38px; margin-top: 5px; font-size: 13px; color: rgb(104, 76, 62); white-space: normal; }
-.card-note { flex-shrink: 0; height: 15px; font-size: 13px; color: rgb(150, 72, 46); }
+.card-description { flex-shrink: 0; min-height: 32px; margin-top: 5px; font-size: 13px; color: rgb(104, 76, 62); white-space: normal; }
+.card-note { flex-shrink: 0; min-height: 15px; margin-top: 1px; font-size: 13px; white-space: normal; color: rgb(150, 72, 46); }
 .card-footer { flex-shrink: 0; margin-top: 3px; }
 
 /* qualidade e desgaste, por cima do desenho da peça */
@@ -225,7 +225,7 @@ Label { margin: 0; padding: 0; }
 .storage-grid .slot { width: 30px; height: 30px; margin: 0 2px 2px 0; }
 .storage-grid .slot-icon { left: 7px; top: 6px; }
 .storage-grid .slot-count { right: 3px; bottom: -1px; }
-#storage-message { position: absolute; left: 22px; top: 187px; width: 380px; font-size: 14px; color: rgb(244, 220, 180); text-shadow: 1px 1px 0 rgb(50, 28, 30); }
+#storage-message { position: absolute; left: 22px; top: 187px; width: 380px; white-space: normal; font-size: 14px; color: rgb(244, 220, 180); text-shadow: 1px 1px 0 rgb(50, 28, 30); }
 #storage-pick { position: absolute; right: 86px; top: 185px; width: 74px; }
 #storage-close { position: absolute; right: 20px; top: 185px; width: 60px; }
 
@@ -320,7 +320,7 @@ Label { margin: 0; padding: 0; }
 #experience { position: absolute; left: 44px; top: 46px; width: 74px; height: 5px; padding: 1px; border-width: 1px; border-top-color: rgb(166, 142, 108); border-left-color: rgb(146, 122, 92); border-right-color: rgb(96, 78, 66); border-bottom-color: rgb(74, 58, 54); background-color: rgb(26, 18, 32); }
 #experience-fill { height: 1px; background-color: rgb(255, 208, 92); }
 #special-hint { position: absolute; left: 134px; top: 31px; }
-#notice { position: absolute; left: 50%; translate: -50% 0; max-width: 300px; top: 64px; padding: 3px 14px 4px 14px; font-size: 15px; -unity-text-align: middle-center; color: rgb(255, 236, 180); text-shadow: 1px 1px 0 rgb(24, 20, 34); }
+#notice { position: absolute; left: 50%; translate: -50% 0; max-width: 300px; white-space: normal; top: 64px; padding: 3px 14px 4px 14px; font-size: 15px; -unity-text-align: middle-center; color: rgb(255, 236, 180); text-shadow: 1px 1px 0 rgb(24, 20, 34); }
 
 /* o jogo salvou sozinho: aparece no canto e some, sem pedir atenção */
 #saved-note { position: absolute; right: 8px; top: 56px; padding: 0 7px 1px 7px; font-size: 14px; color: rgb(222, 196, 158); opacity: 0; transition-property: opacity; transition-duration: 0.35s; }
@@ -337,6 +337,7 @@ Label { margin: 0; padding: 0; }
 #scene-top { top: 0; translate: 0 -39px; }
 #scene-bottom { bottom: 0; translate: 0 39px; }
 .in-scene #scene-top, .in-scene #scene-bottom { translate: 0 0; }
+.talking #clock, .talking #purse, .talking #goal { opacity: 0; }
 .in-scene #clock, .in-scene #purse, .in-scene #bottom, .in-scene #saved-note, .in-scene #notice { opacity: 0; }
 #place-title { position: absolute; left: 0; right: 0; top: 58px; align-items: center; opacity: 0; transition-property: opacity; transition-duration: 0.6s; }
 #place-title.showing { opacity: 1; }
@@ -358,21 +359,12 @@ Label { margin: 0; padding: 0; }
 #speech-text { font-size: 16px; color: rgb(62, 38, 40); white-space: normal; }
 #speech-arrow { position: absolute; right: 5px; bottom: 4px; width: 7px; height: 5px; background-image: url("../../Art/UI/Frames/balao_seta.png"); }
 #choices { position: absolute; left: 120px; right: 120px; bottom: 46px; align-items: stretch; }
-.choice { height: 26px; margin-bottom: 4px; font-size: 16px; -unity-text-align: middle-left; }
+/* a resposta comprida quebra a linha, e a tábua cresce com ela */
+.choice { height: auto; min-height: 26px; margin-bottom: 4px; padding: 2px 10px 5px 10px; font-size: 16px; white-space: normal; -unity-text-align: middle-left; }
 
-/* conversas importantes e lembranças: retrato grande, quadro ilustrado e caixa escura */
-#stage { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-color: rgba(10, 7, 18, 0.62); }
+/* conversas importantes e lembranças: o palco é o mesmo das conversas do dia a dia (Common.uss); aqui, só o quadro ilustrado */
+#stage-picture { position: absolute; left: 24px; top: 40px; width: 330px; height: 190px; transition-property: left; transition-duration: 0.35s; }
 #stage.memory { background-color: rgb(12, 9, 20); }
-#stage-picture { position: absolute; left: 24px; top: 40px; width: 330px; height: 190px; }
-#stage-portrait { position: absolute; left: 388px; top: 30px; width: 240px; height: 240px; opacity: 0; translate: 26px 0; transition-property: opacity, translate, -unity-background-image-tint-color; transition-duration: 0.35s; }
-#stage-portrait.here { opacity: 1; translate: 0 0; }
-#stage-portrait.listening { -unity-background-image-tint-color: rgb(112, 104, 128); }
-#stage-lines { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background-image: url("../../Art/UI/Frames/cena_linhas.png"); background-repeat: repeat repeat; background-size: 4px 3px; }
-#stage-box { position: absolute; left: 20px; right: 20px; bottom: 12px; height: 92px; padding: 9px 22px 8px 18px; background-image: url("../../Art/UI/Frames/cena_caixa.png"); -unity-slice-left: 8; -unity-slice-right: 8; -unity-slice-top: 8; -unity-slice-bottom: 8; }
-#stage-name { font-size: 18px; margin-bottom: 1px; }
-#stage-text { font-size: 18px; color: rgb(238, 226, 198); white-space: normal; }
-#stage-arrow { position: absolute; right: 14px; bottom: 11px; width: 7px; height: 5px; background-image: url("../../Art/UI/Frames/cena_seta.png"); }
-#stage-picture { transition-property: left; transition-duration: 0.35s; }
 #stage.alone #stage-picture { left: 155px; }
 #choices.above-stage { left: 24px; right: 262px; bottom: 112px; }
 

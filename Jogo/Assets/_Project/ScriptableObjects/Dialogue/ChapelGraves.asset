@@ -15,6 +15,8 @@ MonoBehaviour:
   id: ChapelGraves
   speakerName: "L\xE1pides"
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "D\xE1 pra contar dezenove. A \xFAltima n\xE3o tem nome, e a terra em volta foi
     varrida."

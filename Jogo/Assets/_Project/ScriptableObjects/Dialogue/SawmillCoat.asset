@@ -15,6 +15,8 @@ MonoBehaviour:
   id: SawmillCoat
   speakerName: Casaco
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - O casaco do prego. De perto, ele tem cheiro da sua casa.
   - "O bilhete ainda est\xE1 no bolso. \"Volto j\xE1.\""

@@ -15,6 +15,8 @@ MonoBehaviour:
   id: MarinaFirstMeeting
   speakerName: Marina
   portrait: {fileID: 21300000, guid: 9099693dc641c3356a321a0c8d95de76, type: 3}
+  largePortrait: {fileID: 21300000, guid: e8d37509a719457b7baa95227b428948, type: 3}
+  nameColor: {r: 0.52, g: 0.84, b: 0.78, a: 1}
   firstMeeting:
   - "Oi! Espera, deixa eu ver seu olho. T\xE1, t\xE1 tudo certo. Desculpa, \xE9 mania."
   - "Eu sou a Marina, a m\xE9dica. Fico na casa do telhado verde. Se cortar, se cair,

@@ -15,6 +15,8 @@ MonoBehaviour:
   id: RosaFirstMeeting
   speakerName: Rosa
   portrait: {fileID: 21300000, guid: 25bf9e0ed9806820582e198d7d2a6356, type: 3}
+  largePortrait: {fileID: 21300000, guid: a2a3a3b2e235a1e829e521cb9bab35cc, type: 3}
+  nameColor: {r: 0.96, g: 0.64, b: 0.52, a: 1}
   firstMeeting:
   - Oi! Cuidado que eu acabei de varrer. Brincadeira, pode pisar.
   - "Eu sou a Rosa, mulher do Bento. Ele planta, eu cozinho, e o Tom\xE1s come. Funciona

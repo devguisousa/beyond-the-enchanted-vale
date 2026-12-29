@@ -9,6 +9,7 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
+import acoes  # noqa: E402
 import figurino as f  # noqa: E402
 import moradores as mo  # noqa: E402
 
@@ -139,21 +140,10 @@ class Corpo:
             if any((x + i, y) not in fora and self.seg.get((x + i, y)) not in (None, "linha") and o.getpixel((x + i, y))[3] for i in (-1, 1)):
                 o.putpixel((x, y), LINHA)
 
-    def braco(self, o, lado, cotovelo, mao, na_frente=True):
-        """Ombro, cotovelo e mão, relativos ao centro e ao alto da cabeça."""
-        T, X = self.topo, self.meio; o0 = (X + lado * 7.2, T + 20.5); a, b_ = (X + cotovelo[0], T + cotovelo[1]), (X + mao[0], T + mao[1]); pts = []
-        for p, q, t0, t1 in ((o0, a, 0, .5), (a, b_, .5, 1)):
-            n = max(6, int(math.hypot(q[0] - p[0], q[1] - p[1]) * 2))
-            pts += [(p[0] + (q[0] - p[0]) * i / n, p[1] + (q[1] - p[1]) * i / n, t0 + (t1 - t0) * i / n) for i in range(n + 1)]
-        for raio, contorno in ((2.9, True), (2.0, False)):
-            for x, y, t in pts:
-                r = raio - (.25 if t > .55 else 0) + (.2 if t < .15 else 0)
-                for j in range(-3, 4):
-                    for i in range(-3, 4):
-                        if i * i + j * j <= r * r and 0 <= x + i < Q and 0 <= y + j < Q:
-                            luz = 0 if i + j < -1 else 1 if i + j < 2 else 2
-                            nu = t > .88 or self.curta and t > .42
-                            o.putpixel((int(x + i), int(y + j)), LINHA if contorno else tuple((self.pele if nu else self.manga)[min(3, luz + (0 if nu else 0))]) + (255,))
+    def braco(self, o, lado, cotovelo, mao):
+        """Ombro, cotovelo e mão, relativos ao centro e ao alto da cabeça. O braço tem sempre o mesmo comprimento; devolve quanto a mão ficou aquém do pedido."""
+        T, X = self.topo, self.meio; m1 = X + mao[0], T + mao[1]
+        x, y = acoes.braco(o, (X + lado * 7.2, T + 21), m1, (X + cotovelo[0] + lado, T + cotovelo[1]), [tuple(k) for k in self.manga], [tuple(k) for k in self.pele], self.curta, acoes.ALCANCE - .3 * self.jovem); return x - m1[0], y - m1[1]
 
 
 def mover_cabeca(o, topo, dx=0, dy=0, altura=16):
@@ -189,7 +179,7 @@ def martelar(b, i):
     o = b.base.copy(); b.sem_braco(o, 1); y = L((4, -4, -8, -8, 2, 15, 15, 11), i); x = L((15, 15, 13, 13, 17, 16, 16, 16), i)
     if i in (5, 6):
         o = mover_cabeca(o, b.topo, 0, 1)
-    b.braco(o, 1, (12, 20 if i < 4 else 24), (x, y + 10)); prop(o, "martelo", b.meio + x - 3, b.topo + y + (1 if i < 4 else 4), giro=0 if i < 4 else 270)
+    dx, dy = b.braco(o, 1, (16, 22 if i < 4 else 27), (x, y + 10)); x, y = x + dx, y + dy; prop(o, "martelo", b.meio + x - 3, b.topo + y + (1 if i < 4 else 4), giro=0 if i < 4 else 270)
     if i in (5, 6):
         for dx, dy in ((9, 14), (12, 18), (5, 13), (14, 13))[: 4 if i == 5 else 2]:
             ponto(o, b.meio + 10 + dx, b.topo + y + dy - (3 if i == 6 else 0), "y")
@@ -230,7 +220,7 @@ def mapa(b, i):
     olha = i in (3, 4, 5); o = b.base.copy() if olha else mover_cabeca(b.base.copy(), b.topo, 0, 1)
     if olha:
         o = mover_cabeca(o, b.topo, L((0, 1, 1, 1), i - 3), 0)
-    b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, -1, (-12, 27), (-9, 25)); b.braco(o, 1, (12, 27), (9, 25)); prop(o, "mapa", b.meio - 8, b.topo + 22 + (i == 7)); return o
+    b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, -1, (-12, 29), (-8, 30)); b.braco(o, 1, (12, 29), (8, 30)); prop(o, "mapa", b.meio - 8, b.topo + 22 + (i == 7)); return o
 
 
 def anotar(b, i):
@@ -239,7 +229,7 @@ def anotar(b, i):
 
 
 def colher(b, i):
-    k = L((1, 3, 5, 6, 6, 5, 2, 0), i); o = b.base.copy(); b.sem_braco(o, 1); b.braco(o, 1, (11, 28), (7, 36) if i < 5 else ((8, 28) if i == 5 else (6, 24))); o = agachar(o, b.topo, k)
+    k = L((1, 3, 5, 6, 6, 5, 2, 0), i); o = b.base.copy(); b.sem_braco(o, 1); b.braco(o, 1, (11, 28), (10, 33) if i < 5 else ((8, 28) if i == 5 else (6, 24))); o = agachar(o, b.topo, k)
     if i >= 4:
         prop(o, "ramo", b.meio + (5 if i < 6 else 4), b.topo + (36 if i == 4 else 26 if i == 5 else 17) + k)
     if i >= 6:
@@ -316,7 +306,7 @@ def varrer(b, i):
 
 
 def espiar(b, i):
-    d = L((0, -1, -2, -2, -1, 0, 1, 2), i); o = mover_cabeca(b.base.copy(), b.topo, d, 0); b.sem_braco(o, 1); b.braco(o, 1, (13, 18), (6 + d, 9)); return o
+    d = L((0, -1, -2, -2, -1, 0, 1, 2), i); o = mover_cabeca(b.base.copy(), b.topo, d, 0); b.sem_braco(o, 1); b.braco(o, 1, (15, 18), (7 + d, 12)); return o
 
 
 def embaixadinha(b, i):
@@ -363,7 +353,7 @@ def acenar(b, i, forte=False):
 def assustar(b, i):
     o = b.base.copy()
     if b.tem_partes and i < 6:
-        b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, -1, (-12, 22), (-8, 16)); b.braco(o, 1, (12, 22), (8, 16))
+        b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, -1, (-12, 24), (-6, 14)); b.braco(o, 1, (12, 24), (6, 14))
     elif i < 6:
         b.sem_braco(o, 1); b.sem_braco(o, -1); b.braco(o, 1, (11, 24), (3, 19)); b.braco(o, -1, (-11, 24), (-3, 19))
     return pular(o, L((2, 5, 6, 4, 1, 0, 0, 0), i))
@@ -378,12 +368,12 @@ def assentir(b, i):
 
 
 def dar_de_ombros(b, i):
-    o = b.base.copy(); s = i in (2, 3, 4, 5); b.sem_braco(o, 1); b.sem_braco(o, -1); y = 24 if s else 30; b.braco(o, -1, (-12, 26), (-15 if s else -11, y)); b.braco(o, 1, (12, 26), (15 if s else 11, y)); return mover_cabeca(o, b.topo, 1 if s else 0, 1 if s else 0)
+    o = b.base.copy(); s = i in (2, 3, 4, 5); b.sem_braco(o, 1); b.sem_braco(o, -1); y = 27 if s else 34; b.braco(o, -1, (-11, 30), (-18 if s else -11, y)); b.braco(o, 1, (11, 30), (18 if s else 11, y)); return mover_cabeca(o, b.topo, 1 if s else 0, 1 if s else 0)
 
 
 def tirar_chapeu(b, i):
     """Bento e Sebastião levam a mão ao chapéu."""
-    o = b.base.copy(); b.sem_braco(o, 1); s = 1 < i < 7; b.braco(o, 1, (14, 17) if s else (12, 25), (8, 4) if s else (12, 20)); return mover_cabeca(o, b.topo, 0, L((0, 0, 1, 2, 2, 1, 0, 0), i))
+    o = b.base.copy(); b.sem_braco(o, 1); s = 1 < i < 7; b.braco(o, 1, (16, 17) if s else (14, 25), (10, 9) if s else (12, 18)); return mover_cabeca(o, b.topo, 0, L((0, 0, 1, 2, 2, 1, 0, 0), i))
 
 
 def cruzar(b, i):
@@ -400,8 +390,8 @@ def recuar(b, i):
 
 def abracar(b, i):
     """Abre os braços para receber quem chega."""
-    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); a = L((12, 15, 17, 18, 18, 17, 15, 12), i); y = L((28, 24, 21, 20, 20, 21, 24, 28), i)
-    b.braco(o, -1, (-12, 23), (-a, y)); b.braco(o, 1, (12, 23), (a, y)); return pular(o, L((0, 1, 2, 1, 0, 1, 0, 0), i))
+    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); a = L((11, 15, 17, 18, 18, 17, 15, 11), i); y = L((34, 31, 26, 22, 22, 26, 31, 34), i)
+    b.braco(o, -1, (-12, 28), (-a, y)); b.braco(o, 1, (12, 28), (a, y)); return pular(o, L((0, 1, 2, 1, 0, 1, 0, 0), i))
 
 
 def olhar(b, i):

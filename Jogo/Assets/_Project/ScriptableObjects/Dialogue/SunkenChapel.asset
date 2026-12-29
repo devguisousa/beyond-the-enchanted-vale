@@ -15,6 +15,8 @@ MonoBehaviour:
   id: SunkenChapel
   speakerName: Capela
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "A porta est\xE1 aberta s\xF3 o bastante pra uma pessoa passar de lado."
   - "Os bancos est\xE3o todos virados pra porta. Pra quem entra."

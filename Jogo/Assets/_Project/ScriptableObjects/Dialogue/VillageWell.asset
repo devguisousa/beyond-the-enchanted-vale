@@ -15,6 +15,8 @@ MonoBehaviour:
   id: VillageWell
   speakerName: "Po\xE7o"
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "\xC1gua limpa e bem gelada."
   - Riscaram uns nomes na pedra. Alguns foram raspados depois.

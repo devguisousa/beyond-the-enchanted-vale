@@ -15,6 +15,8 @@ MonoBehaviour:
   id: LibraryCards
   speakerName: "Fich\xE1rio"
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "Uma gaveta ficou aberta. As fichas est\xE3o em ordem, at\xE9 que pulam."
   nextMeetings:

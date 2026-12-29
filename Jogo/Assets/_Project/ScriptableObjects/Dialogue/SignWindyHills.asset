@@ -15,6 +15,8 @@ MonoBehaviour:
   id: SignWindyHills
   speakerName: Placa
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - Colinas do Vento. A leste, o Campo Raso.
   - "Riscaram a segunda parte e escreveram de novo, com mais for\xE7a."

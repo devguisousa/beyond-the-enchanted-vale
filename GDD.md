@@ -259,7 +259,7 @@ Conferido no código em 28/12/2026.
 | Progressão até o 200 | As regiões vão até o nível 27. Chegar ao 200 pede cerca de 15 mil lutas, e o protagonista passa de 11 para 2,7 pancadas aguentadas. Proposta na seção 6 | 4 |
 | Terror cedo demais | Dos 97 textos das regiões, 72 são misteriosos ou perturbadores, contra a regra de um detalhe por dia. Levantamento e proposta em `HISTORIA.md`, seção 9 | 3 e 6 |
 | Construções sem interior | Não se entra em nenhuma construção das regiões | 6 |
-| Retratos | São recortes do boneco, sem expressão | A definir |
+| Retratos | Todos os moradores têm retrato grande com sete expressões. O protagonista, que é personalizável, ainda não tem | A definir |
 | Memória cresce a cada região visitada | De 808 MB no vale a 986 MB depois das cinco, dentro do editor. Causa provável: ao sair, a região é fechada, mas as imagens dela não são liberadas. Voltar ao menu libera | 4 |
 | Sons não conferidos | O agente não ouve. Falta o diretor aprovar as vozes e os efeitos | A definir |
 | Unity trava ao abrir | Acontece às vezes nos testes. Encerrar o processo e repetir | |

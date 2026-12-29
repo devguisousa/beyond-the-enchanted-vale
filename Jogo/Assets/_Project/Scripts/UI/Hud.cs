@@ -300,6 +300,7 @@ namespace EnchantedVale.UI
             if (embroidered >= 0 && stitched > embroidered) peopleTab.AddToClassList("news");
             embroidered = stitched;
             // conversas, a banca e a ferraria ocupam a parte de baixo da tela
+            root.Q("screen").EnableInClassList("talking", talk.IsOpen);
             bottom.style.display = talk.IsOpen || shop.IsOpen || forge.IsOpen || storage.IsOpen ? DisplayStyle.None : DisplayStyle.Flex;
 
             clock.style.display = GameSettings.ShowClock ? DisplayStyle.Flex : DisplayStyle.None;

@@ -213,6 +213,9 @@ def exportar():
     P = f"{PROJ}/Art/UI/Portraits"; os.makedirs(P, exist_ok=True)
     for n in CORES:
         im = retrato(n); im.save(f"{P}/{n}.png"); [expressoes.expressao(im, n, q).save(f"{P}/{n}_{q}.png") for q in expressoes.EXPRESSOES]
+    import retratos_vila as vila
+    for n in vila.PESSOAS:                                              # o resto do vilarejo, montado a partir destes
+        vila.retrato(n).save(f"{P}/{n}.png"); [vila.retrato(n, q).save(f"{P}/{n}_{q}.png") for q in expressoes.EXPRESSOES]
     for i, q in enumerate(balanco()):
         q.save(f"{P}/quadro_balanco_{i}.png")
     for i, q in enumerate(balanco(noite=True)):

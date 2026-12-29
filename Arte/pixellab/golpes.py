@@ -21,8 +21,7 @@ D, OX, OY, Q, LINHA = 128, 24, 34, m.Q, co.LINHA                         # o qua
 PES = 14 + acoes.PERNAS
 VISTAS = ("south", "south-east", "east", "north-east", "north")
 ANGULO = (90, 45, 0, -45, -90)
-OMBRO = {"south": (18, 25), "south-east": (24, 25), "east": (26, 25), "north-east": (32, 24), "north": (35, 24)}
-OUTRO = {"south": (34, 25), "south-east": (34, 26), "east": (28, 26), "north-east": (22, 25), "north": (17, 24)}
+OMBRO, OUTRO = [{n: acoes.OMBROS[n][k] for n in VISTAS} for k in (0, 1)]
 SENTIDO = (-1, 1, 1, 1, -1)
 
 
@@ -51,18 +50,19 @@ def fechar_olhos(corpo, nome):
     raise ValueError("não achei os olhos em " + nome)
 
 
-def base_de(nome):
-    chave = (nome, id(acoes.rot), dormindo)
+def base_de(nome, sem=()):
+    """O corpo parado, sem os braços que o golpe vai desenhar."""
+    chave = (nome, id(acoes.rot), dormindo, sem)
     if chave not in _memo:
-        corpo = co.corpo_sem_mao(nome); _memo[chave] = fechar_olhos(corpo, nome) if dormindo else corpo
+        corpo = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); corpo.alpha_composite(acoes.sem_bracos(acoes.rot(nome), nome, sem), (14, 14)); _memo[chave] = fechar_olhos(corpo, nome) if dormindo else corpo
     return _memo[chave]
 
 
-def partes_de(nome):
+def partes_de(nome, sem=()):
     """Tronco e pernas do corpo, separados."""
-    chave = ("partes", nome, id(acoes.rot), dormindo)
+    chave = ("partes", nome, id(acoes.rot), dormindo, sem)
     if chave not in _memo:
-        _memo[chave] = pernas.separar(base_de(nome))
+        _memo[chave] = pernas.separar(base_de(nome, sem))
     return _memo[chave]
 
 
@@ -70,25 +70,31 @@ class Pose:
     """Corpo montado em um quadro. ang é para onde o tronco olha."""
 
     def __init__(self, ang, dx=0.0, dy=0.0, incl=0.0, agacha=0, pulo=0, passo=0, queixo=0, joelhos=False):
-        self.nome, self.esp = vista(ang); tronco, baixo = partes_de(self.nome); self.im = tela(); k = int(agacha); x0, y0 = OX + round(dx), OY + round(dy) - round(pulo); q = Image.new("RGBA", (Q, Q), (0, 0, 0, 0))
+        self.nome, self.esp = vista(ang); k = int(agacha); x0, y0 = OX + round(dx), OY + round(dy) - round(pulo); self.jeito = (k, passo, pulo, joelhos, incl, queixo)
+        self.x0, self.y0, self.k, self.incl = x0, y0, k, incl; self.ombro, self.outro = self._ponto(OMBRO[self.nome]), self._ponto(OUTRO[self.nome]); self.atras = self.nome in ("north", "north-east"); self.meio = (x0 + 40, y0 + 42 + k)
+
+    def corpo(self, sem=()):
+        """O corpo na pose. sem: os braços que entram desenhados por cima."""
+        k, passo, pulo, joelhos, incl, queixo = self.jeito; x0, y0 = self.x0, self.y0; tronco, baixo = partes_de(self.nome, sem); im = tela(); q = Image.new("RGBA", (Q, Q), (0, 0, 0, 0))
         # em pé, as pernas do próprio desenho; ao agachar, saltar ou dar um passo, os joelhos dobram
         q.alpha_composite(pernas.dobradas(self.nome, baixo, k, passo, pulo, joelhos) if k > 2 or passo or pulo > 2 else baixo)
         if k:
             pernas.remendo(q, tronco, min(k, 4))
         if self.esp:
             tronco, q = tronco.transpose(Image.FLIP_LEFT_RIGHT), q.transpose(Image.FLIP_LEFT_RIGHT)
-        self.im.alpha_composite(q, (x0, y0))
+        im.alpha_composite(q, (x0, y0))
         for y, desce in pernas.tronco_agachado(tronco, k):
             f = max(0, 1 - y / PES); d = round(incl * f + (queixo if y < 32 else 0)); yy = y0 + y + desce
             if 0 <= yy < D:
-                self.im.alpha_composite(tronco.crop((0, y, Q, y + 1)), (max(0, x0 + d), yy))
-        o, p = OMBRO[self.nome], OUTRO[self.nome]; self.x0, self.y0, self.k, self.incl = x0, y0, k, incl; self.ombro, self.outro = self._ponto(o), self._ponto(p); self.atras = self.nome in ("north", "north-east"); self.meio = (x0 + 40, y0 + 42 + k)
+                im.alpha_composite(tronco.crop((0, y, Q, y + 1)), (max(0, x0 + d), yy))
+        return im
 
     def _ponto(self, p):
         x, y = p; x = 52 - x if self.esp else x; return (self.x0 + 14 + x + round(self.incl * (1 - (y + 14) / PES)), self.y0 + 14 + y + self.k)
 
     def mao(self, ang, alcance, outro=False):
-        a = math.radians(ang); ox, oy = self.outro if outro else self.ombro; return (ox + math.cos(a) * alcance, oy + 2 + math.sin(a) * alcance * .85)
+        """Onde fica a mão. Nunca mais longe do que o braço chega: a arma vai junto com ela."""
+        alcance = min(alcance, acoes.ALCANCE - 1); a = math.radians(ang); ox, oy = self.outro if outro else self.ombro; return (ox + math.cos(a) * alcance, oy + 2 + math.sin(a) * alcance * .85)
 
 
 def camada(desenho):
@@ -97,12 +103,12 @@ def camada(desenho):
 
 def montar(pose, frente=(), atras=(), maos=(), maos_atras=()):
     """Junta corpo, armas e braços. maos: (de, até)."""
-    q = tela()
+    q = tela(); usados = {de for de, _ in (*maos, *maos_atras)}; sem = tuple(k for k, o in enumerate((pose.ombro, pose.outro)) if o in usados)
     for im in atras:
         q.alpha_composite(im)
     for de, ate in maos_atras:
         acoes.braco(q, de, ate)
-    q.alpha_composite(pose.im)
+    q.alpha_composite(pose.corpo(sem))
     for im in frente:
         q.alpha_composite(im)
     for de, ate in maos:
@@ -244,11 +250,11 @@ def mirar(qual, frente, sent, i):
     r = math.radians(frente); cx, sy = math.cos(r), math.sin(r)
     if qual == "arco":
         puxa, av, incl, ag, solta = ((0, 0, 0, 0, 0), (.25, -1, -1, 1, 0), (.6, -2, -3, 2, 0), (.9, -3, -4, 3, 0), (1, -3, -5, 3, 0), (0, 2, 2, 3, 1), (0, 1, 1, 2, 1), (0, 0, 0, 0, 1))[i]
-        p = Pose(frente, cx * av, sy * av * .5, cx * incl, ag, 0, 2 if 2 <= i <= 5 else 0); mao = no_eixo(p, p.mao(frente, 15, True), sy, 26); pos = {}; im = camada(lambda t: pos.update(c=arco(t, *mao, frente, puxa, not solta))); corda = pos["c"] if not solta else p.mao(frente + 150 * sent, 9)
+        p = Pose(frente, cx * av, sy * av * .5, cx * incl, ag, 0, 2 if 2 <= i <= 5 else 0); mao = no_eixo(p, p.mao(frente, 15, True), sy, 20); pos = {}; im = camada(lambda t: pos.update(c=arco(t, *mao, frente, puxa, not solta))); corda = pos["c"] if not solta else p.mao(frente + 150 * sent, 9)
         return montar(p, () if p.atras else (im,), (im,) if p.atras else (), () if p.atras else ((p.outro, mao), (p.ombro, corda)), ((p.outro, mao), (p.ombro, corda)) if p.atras else ())
     if qual == "besta":
         av, incl, ag, giro, arm = ((0, 0, 0, 40, 1), (0, 1, 2, 10, 1), (1, 2, 3, 0, 1), (-4, -5, 3, 0, 0), (-3, -3, 2, 0, 0), (0, 2, 5, 50, 0), (0, 3, 6, 60, 0), (0, 0, 1, 40, 1))[i]
-        p = Pose(frente, cx * av, sy * av * .5, cx * incl, ag, 0, 2 if i in (3, 4) else 0); ang = frente + giro * sent; mao = no_eixo(p, p.mao(ang, 11), sy, 24) if abs(giro) < 20 else p.mao(ang, 11); a = math.radians(ang); m2 = (mao[0] + math.cos(a) * 6, mao[1] + math.sin(a) * 6); im = camada(lambda t: besta(t, *mao, ang, arm)); br = ((p.outro, m2), (p.ombro, mao)); return montar(p, () if p.atras else (im,), (im,) if p.atras else (), () if p.atras else br, br if p.atras else ())
+        p = Pose(frente, cx * av, sy * av * .5, cx * incl, ag, 0, 2 if i in (3, 4) else 0); ang = frente + giro * sent; mao = no_eixo(p, p.mao(ang, 11), sy, 19) if abs(giro) < 20 else p.mao(ang, 11); a = math.radians(ang); m2 = (mao[0] + math.cos(a) * 6, mao[1] + math.sin(a) * 6); im = camada(lambda t: besta(t, *mao, ang, arm)); br = ((p.outro, m2), (p.ombro, mao)); return montar(p, () if p.atras else (im,), (im,) if p.atras else (), () if p.atras else br, br if p.atras else ())
     giro, alc, av, incl, ag, tor, passo, tem = ((-40, 8, 0, 0, 1, 0, 0, 1), (-100, 9, -3, -4, 3, -1, 2, 1), (-128, 9, -4, -6, 4, -1, 2, 1), (-60, 13, 2, 2, 3, 0, 1, 1), (4, 16, 7, 7, 4, 1, 1, 0), (50, 13, 7, 6, 4, 1, 1, 0), (70, 10, 4, 3, 2, 1, 1, 0), (50, 8, 0, 0, 0, 0, 0, 0))[i]
     p = Pose(frente + tor * 45 * sent, cx * av, sy * av * .5, cx * incl, ag, 0, passo); ang = frente + giro * sent; mao = p.mao(ang, alc); im = (camada(lambda t: adaga(t, *mao, ang)),) if tem else (); at = p.atras or math.sin(math.radians(ang)) < -.45 and p.nome != "east"
     return montar(p, () if at else im, im if at else (), () if at else ((p.ombro, mao),), ((p.ombro, mao),) if at else ())

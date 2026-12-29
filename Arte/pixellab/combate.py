@@ -93,14 +93,14 @@ def escudo(t, cx, cy, rx, ry):
 
 def guardar(nome, i):
     cx, cy, rx, ry = ESCUDO[nome]; k = 3 if i == 6 else 0; q = Image.new("RGBA", (Q, Q), (0, 0, 0, 0)); e = q.copy(); bra = q.copy()
-    escudo(e, cx + 14, cy + 14 + k, rx, ry); e = b.contornar(e, LINHA); corpo = acoes.agachar(acoes.rot(nome), 1); base = q.copy(); base.alpha_composite(corpo, (14, 14))
+    escudo(e, cx + 14, cy + 14 + k, rx, ry); e = b.contornar(e, LINHA); corpo = acoes.agachar(acoes.rot(nome) if nome in ("south", "south-east") else acoes.corpo_sem(nome, (1 if nome == "north" else 0,)), 1); base = q.copy(); base.alpha_composite(corpo, (14, 14))
     if nome in FRENTE:
         q.alpha_composite(base)
         if nome == "east":
-            acoes.braco(q, (39, 40), (cx + 13, cy + 14 + k))
+            acoes.braco(q, (39, 38), (cx + 13, cy + 14 + k))
         q.alpha_composite(e)
     else:
-        acoes.braco(bra, (cx + 14 + (7 if nome == "north" else -5), 38), (cx + 14, cy + 15 + k)); q.alpha_composite(e); q.alpha_composite(base)
+        acoes.braco(bra, tuple(v + 14 for v in acoes.OMBROS[nome][1 if nome == "north" else 0]), (cx + 14, cy + 15 + k)); q.alpha_composite(e); q.alpha_composite(base)
     return q
 
 

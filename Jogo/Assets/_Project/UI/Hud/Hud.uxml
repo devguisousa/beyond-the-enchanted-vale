@@ -129,14 +129,14 @@
             <ui:Label name="speech-text" picking-mode="Ignore" />
             <ui:VisualElement name="speech-arrow" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement name="stage" picking-mode="Ignore">
+        <ui:VisualElement name="stage" class="stage" picking-mode="Ignore">
             <ui:VisualElement name="stage-picture" picking-mode="Ignore" />
-            <ui:VisualElement name="stage-portrait" picking-mode="Ignore" />
-            <ui:VisualElement name="stage-lines" picking-mode="Ignore" />
-            <ui:VisualElement name="stage-box" picking-mode="Ignore">
-                <ui:Label name="stage-name" picking-mode="Ignore" />
-                <ui:Label name="stage-text" picking-mode="Ignore" />
-                <ui:VisualElement name="stage-arrow" picking-mode="Ignore" />
+            <ui:VisualElement name="stage-portrait" class="stage-portrait" picking-mode="Ignore" />
+            <ui:VisualElement name="stage-lines" class="stage-lines" picking-mode="Ignore" />
+            <ui:VisualElement name="stage-box" class="stage-box" picking-mode="Ignore">
+                <ui:Label name="stage-name" class="stage-name" picking-mode="Ignore" />
+                <ui:Label name="stage-text" class="stage-text" picking-mode="Ignore" />
+                <ui:VisualElement name="stage-arrow" class="stage-arrow" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="choices" />

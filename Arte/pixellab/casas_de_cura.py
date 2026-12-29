@@ -157,6 +157,45 @@ def porta(aberta=False):
     return im
 
 
+def porta_na_gruta():
+    """O que a luz revela na gruta tapada da Mata: a porta de mármore no fundo da boca, sob a mesma sombra, com as pedras da frente por cima.
+
+    Tem o tamanho da gruta e só traz o que muda nela: posta no mesmo ponto, encaixa sozinha.
+    """
+    def poe(t):
+        L, A = cv.GRUTA; n = b.ruido(731, 4); n2 = b.ruido(732, 7); mx, chao = 71.5, 101; px = t.load(); t2 = {}
+        for y in range(A):
+            for x in range(L):
+                if not cv.boca(x, y):
+                    continue
+                u, v = x - mx + (y - 74) * -.05, chao - y; fora = min(next((k for k in range(1, 9) if not cv.boca(x + dx * k, y + dy * k)), 9) for dx, dy in ((1, 0), (-1, 0), (0, -1)))
+                if v < 0:                                               # soleira gasta, que sai da boca
+                    t2[x, y] = MARMORE[min(5, int(1.6 + (n(x, y) - .5) * 1.4 + (1.4 if v == -1 else 0) + abs(u) * .05))] if v > -4 else LINHA if v == -4 else px[x, y]; continue
+                if arco(u, v, 15.5, 52):
+                    ramo = abs(abs(u) - 4.5 - 2.6 * math.sin(v / 40 * 3)) < .55 and 7 < v < 40 or v % 8 == 3 and 8 < v < 38 and 4 < abs(u) < 10 - v * .06
+                    k = 2.7 + (.5 if u > 0 else 0) + (n(x, y) - .5) * 1.1 + (.9 if abs(u) < 1.6 else 0)
+                    cor = LINHA if abs(u) < .6 else COBRE[1 if n(x + 9, y) > .55 else 2] if ramo and n2(x, y) > .22 else MARMORE[max(1, min(5, int(k)))]
+                elif arco(u, v, 17, 53.5):
+                    cor = LINHA
+                elif arco(u, v, 21, 58):                                # ombreira
+                    k = 1.7 + (u + 20) / 40 * 1.3 + (n(x, y) - .5) * 1.2 + (1.3 if v % 13 == 0 else 0); cor = MARMORE[max(0, min(5, int(k)))]
+                else:
+                    continue
+                sombra = max(0, 1 - (y - 44) / 26) * .5 + (.38 if fora < 3 else .2 if fora < 5 else 0)      # a pedra de cima faz sombra na porta
+                if n2(x + 40, y + 7) > .66 and (v < 16 or abs(u) > 13) and cor != LINHA:
+                    cor = MUSGO[1 if n(x, y) > .5 else 2]
+                t2[x, y] = tuple(int(j * (1 - min(.72, sombra))) for j in cor[:3]) + (255,)
+        for q, k in t2.items():
+            px[q] = k
+    import regioes                                                     # as cores da Mata Calada
+    inteira, antes = (regioes.recolorir(im, "sombra") for im in (cv.gruta(tapada=True, porta=poe), cv.gruta(tapada=True))); o = tela(*cv.GRUTA)
+    for y in range(o.height):
+        for x in range(o.width):
+            if inteira.getpixel((x, y)) != antes.getpixel((x, y)):
+                o.putpixel((x, y), inteira.getpixel((x, y)))
+    return o
+
+
 def cama(feita=True, pequena=False):
     """Cama de pedra com lençol. Feita: dobrada com cuidado, como se alguém viesse hoje. 44x74."""
     h = 56 if pequena else 74; im = tela(44, 74); y0 = 74 - h; t = tela(44, 74); bloco(t, 4, y0 + 2, 40, 70, 721 + pequena); im.alpha_composite(contorno(t)); t = tela(44, 74); n = b.ruido(723 + feita, 5)
@@ -373,7 +412,7 @@ def recado():
     return t
 
 
-PECAS = {"porta": porta, "porta_aberta": lambda: porta(True), "cama": cama, "cama_desfeita": lambda: cama(False), "caminha": lambda: cama(True, True), "biombo": biombo, "canteiro1": canteiro, "canteiro2": lambda: canteiro(2), "canteiro3": lambda: canteiro(5, 104), "lampada": lampada, "lampada_acesa": lambda: lampada(True), "prateleira": prateleira, "prateleira_vazia": lambda: prateleira(False), "mesa_botica": mesa_botica, "frasco": frasco,
+PECAS = {"porta": porta, "porta_na_gruta": porta_na_gruta, "porta_aberta": lambda: porta(True), "cama": cama, "cama_desfeita": lambda: cama(False), "caminha": lambda: cama(True, True), "biombo": biombo, "canteiro1": canteiro, "canteiro2": lambda: canteiro(2), "canteiro3": lambda: canteiro(5, 104), "lampada": lampada, "lampada_acesa": lambda: lampada(True), "prateleira": prateleira, "prateleira_vazia": lambda: prateleira(False), "mesa_botica": mesa_botica, "frasco": frasco,
          **{f"banheira_{q}": (lambda q=q: banheira(q)) for q in range(4)}, "cavalinho": bercinho, "parede_clara": parede_clara, "parede_clara_acesa": lambda: parede_clara(True), **{f"irma_{q}": (lambda q=q: irma(q)) for q in range(4)}, "raizes": raizes, "raizes_queimadas": lambda: raizes(True), "marca_folha": lambda: marca("folha"), "marca_mao": lambda: marca("mao"), "marca_pegada": lambda: marca("pegada"), "recado": recado}
 OBJETOS = [("canteiro1", 92, 470), ("canteiro2", 260, 470), ("lampada", 64, 620), ("lampada", 288, 500), ("lampada", 524, 528), ("lampada", 924, 528), ("lampada", 1324, 528), ("canteiro2", 724, 532), ("canteiro1", 1124, 532),
            *[("cama", x, 1212) for x in (84, 144, 324)], ("cama_desfeita", 204, 1212), ("cama", 384, 1212), ("biombo", 264, 1206), ("lampada", 64, 1330), ("canteiro1", 372, 1334),

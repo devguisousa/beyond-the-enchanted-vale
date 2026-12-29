@@ -66,7 +66,7 @@ namespace EnchantedVale.Dialogue
         {
             IsOpen = true;
             player.Lock(Position);
-            box.Show(dialogue, lines, player, Position, () =>
+            box.Show(dialogue, lines, player, () =>
             {
                 IsOpen = false;
                 player.Unlock();
@@ -80,13 +80,13 @@ namespace EnchantedVale.Dialogue
             IsOpen = true;
             player.Lock(Position);
             bool isMeeting = false;
-            isMeeting = box.Open(dialogue, player.Story.Has(dialogue.Id), player, Position, () =>
+            isMeeting = box.Open(dialogue, player.Story.Has(dialogue.Id), player, () =>
             {
                 if (isMeeting) player.Story.Add(dialogue.Id);
                 if (dialogue.IsPerson && player.Story.Has(dialogue.Id) && player.Relations.Talk(dialogue.Id, box.Day, dialogue.RelationLimit)) GotCloser?.Invoke();
                 string thanks = TryGetComponent(out GiftReceiver gifts) ? gifts.Repay(player) : null;
                 if (thanks == null) Close();
-                else box.Show(dialogue, new[] { thanks }, player, Position, Close);
+                else box.Show(dialogue, new[] { thanks }, player, Close);
             });
 
             void Close()

@@ -15,6 +15,8 @@ MonoBehaviour:
   id: ColdCampfire
   speakerName: Fogueira
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "A cinza est\xE1 fria, mas algu\xE9m varreu em volta."
   nextMeetings: []

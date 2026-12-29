@@ -15,6 +15,8 @@ MonoBehaviour:
   id: CampTable
   speakerName: "Pap\xE9is"
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "Um caderno pequeno, preso debaixo de uma pedra. A caneca ainda tem borra de
     caf\xE9."

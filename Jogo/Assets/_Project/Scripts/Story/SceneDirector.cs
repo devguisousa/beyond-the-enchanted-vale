@@ -110,6 +110,18 @@ namespace EnchantedVale.Story
 
         public bool Has(string scene) => scenes.Has(scene);
 
+        /// <summary>Todos os pontos em que o roteiro põe alguém ou para onde o manda, com a linha de Cenas.txt. Para os testes.</summary>
+        public IEnumerable<(string scene, int line, string who, Vector2 point)> Marks() =>
+            from scene in scenes.Names from step in scenes.StepsOf(scene) where step.Kind is StepKind.Place or StepKind.Walk select (scene, step.Line, step.Actor, PointOf(step));
+
+        /// <summary>Todas as respostas do roteiro, como aparecem na tela. Para os testes.</summary>
+        public IEnumerable<(int line, string words)> Answers() =>
+            from scene in scenes.Names from step in scenes.StepsOf(scene) where step.Kind == StepKind.Ask from option in step.Options select (step.Line, option.text);
+
+        /// <summary>Todas as falas do roteiro. Para os testes.</summary>
+        public IEnumerable<(int line, string words)> Sayings() =>
+            from scene in scenes.Names from step in scenes.StepsOf(scene) where step.Kind == StepKind.Say select (step.Line, step.Text);
+
         public void Play(string scene, Action done = null)
         {
             if (!IsPlaying) StartCoroutine(Run(scene, done));
@@ -145,7 +157,7 @@ namespace EnchantedVale.Story
                 var self = Find(HeroActor);
                 var actor = Find(npc.name.ToLowerInvariant());
                 followed ??= HeroActor;
-                foreach (var point in WayFinder.Find(actor.Body.position, hero, IsFree))
+                foreach (var point in WayFinder.Find(actor.Body.position, hero, WayFinder.IsFree))
                 {
                     self.Look = actor.Body.position - self.Body.position;
                     yield return Walk(actor, point, ComeSpeed);
@@ -154,9 +166,6 @@ namespace EnchantedVale.Story
                 self.Look = -actor.Look;
             }
         }
-
-        /// <summary>Dá para pisar aqui? Gente não conta: ela abre espaço.</summary>
-        static bool IsFree(Vector2 point) => Physics2D.OverlapCircleAll(point, 0.24f).All(c => c.isTrigger || c.GetComponentInParent<CharacterView>() != null);
 
         /// <summary>Uma marca da história, ou "Tem:item=3" para o que há na mochila.</summary>
         bool IsTrue(string mark)
@@ -387,6 +396,7 @@ namespace EnchantedVale.Story
             for (float t = 0f; t < seconds && !skipping; t += Time.deltaTime) yield return null;
         }
 
+        /// <summary>Anda até um ponto, dando a volta no que estiver no meio. Se algo der errado no caminho, chega assim mesmo: a cena nunca espera para sempre.</summary>
         IEnumerator Walk(Actor actor, Vector2 goal, float speed)
         {
             moving++;
@@ -394,16 +404,20 @@ namespace EnchantedVale.Story
             // conta o caminho por conta própria: se algo empurrar o corpo, ele ainda chega
             Vector2 here = actor.Body.position;
             if (Vector2.Distance(here, goal) > AnotherMap) here = goal; // estava em outro mapa: não atravessa o vazio a pé
-            while (!skipping && (here - goal).sqrMagnitude > 0.0004f)
-            {
-                var way = goal - here;
-                var next = Vector2.MoveTowards(here, goal, speed * Time.deltaTime);
-                here = next;
-                actor.Look = way;
-                Put(actor, next);
-                actor.View.Tick(way.normalized * speed, way, Time.deltaTime);
-                yield return null;
-            }
+            var route = skipping || here == goal ? new List<Vector2>() : WayFinder.Route(here, goal);
+            float length = 0f;
+            for (int i = 0; i < route.Count; i++) length += Vector2.Distance(i == 0 ? here : route[i - 1], route[i]);
+            float limit = Time.time + length / Mathf.Max(0.1f, speed) * 1.5f + 2f;
+            foreach (var point in route)
+                while (!skipping && Time.time < limit && (here - point).sqrMagnitude > 0.0004f)
+                {
+                    var way = point - here;
+                    here = Vector2.MoveTowards(here, point, speed * Time.deltaTime);
+                    actor.Look = way;
+                    Put(actor, here);
+                    actor.View.Tick(way.normalized * speed, way, Time.deltaTime);
+                    yield return null;
+                }
             Put(actor, goal);
             actor.IsWalking = false;
             moving--;

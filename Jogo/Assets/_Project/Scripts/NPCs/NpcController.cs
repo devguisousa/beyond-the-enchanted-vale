@@ -311,7 +311,15 @@ namespace EnchantedVale.NPCs
             if (here < 0) return; // em um mapa que não é da rotina: espera o herói sair de perto
             route = Wander(routine[here].stops);
             if (routine[here].throughDoor) return;
-            foreach (var point in roads.Graph.FindPath(body.position, routine[here].StreetEnd)) path.Enqueue(point);
+            WalkBack(routine[here].StreetEnd);
+        }
+
+        /// <summary>A cena pode ter deixado a pessoa fora da rua: até a primeira esquina, dá a volta no que houver no meio.</summary>
+        void WalkBack(Vector2 to)
+        {
+            var streets = roads.Graph.FindPath(body.position, to);
+            foreach (var point in Story.WayFinder.Route(body.position, streets[0])) path.Enqueue(point);
+            for (int i = 1; i < streets.Count; i++) path.Enqueue(streets[i]);
         }
 
         /// <summary>Entrou em uma cena: se estava dentro de casa, aparece.</summary>
@@ -337,7 +345,7 @@ namespace EnchantedVale.NPCs
             route = Wander(routine[block].stops);
             errand = null;
             path.Clear();
-            foreach (var point in roads.Graph.FindPath(body.position, routine[block].StreetEnd)) path.Enqueue(point);
+            WalkBack(routine[block].StreetEnd);
             return true;
         }
 

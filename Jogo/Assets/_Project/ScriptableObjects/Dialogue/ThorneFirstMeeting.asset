@@ -15,6 +15,8 @@ MonoBehaviour:
   id: ThorneFirstMeeting
   speakerName: Thorne
   portrait: {fileID: 21300000, guid: d34caa85a79355f21b1d0eac2c9c0728, type: 3}
+  largePortrait: {fileID: 21300000, guid: b1322faf29e13f93da8676ed201ac488, type: 3}
+  nameColor: {r: 0.94, g: 0.78, b: 0.42, a: 1}
   firstMeeting:
   - "Opa, espera, n\xE3o encosta a\xED que t\xE1 solto."
   - "Pronto. Thorne, eu que mexo com madeira por aqui. Voc\xEA \xE9 da casa velha,

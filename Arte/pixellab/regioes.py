@@ -276,7 +276,8 @@ def arte(pasta_regioes):
             origem = VALE if os.path.exists(f"{VALE}/{n}.png") or os.path.exists(f"{VALE}/{n}_0.png") else VILA
             for f in sorted(os.listdir(origem)):
                 if f.endswith(".png") and (f == n + ".png" or f == n + "_sombra.png" or f == n + "_janela_acesa.png" or f.startswith(n + "_") and f[len(n) + 1:-4].isdigit()):
-                    im = Image.open(f"{origem}/{f}"); (im if "_sombra" in f or "_janela" in f else recolorir(im, d["bioma"])).save(f"{P}/{f}")
+                    im = Image.open(f"{origem}/{f.replace('gruta', 'gruta_tapada')}")       # longe do vilarejo, as pedras caíram e fecharam a passagem
+                    (im if "_sombra" in f or "_janela" in f else recolorir(im, d["bioma"])).save(f"{P}/{f}")
         chao = f"{PROJ}/Art/Tilesets/GrassDirt"
         for f in ("grama_terra", "grama_lisa", "manchas_grama"):
             recolorir(Image.open(f"{chao}/{f}.png"), d["bioma"], True).save(f"{P}/{f}.png")

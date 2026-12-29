@@ -15,6 +15,8 @@ MonoBehaviour:
   id: HillGraves
   speakerName: "L\xE1pides"
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - Os nomes foram raspados com cuidado, um por um.
   - "Quem fez isso n\xE3o estava com raiva. Estava com medo de ler."

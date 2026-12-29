@@ -15,6 +15,8 @@ MonoBehaviour:
   id: GoldenWoodBench
   speakerName: Banco
   portrait: {fileID: 0}
+  largePortrait: {fileID: 0}
+  nameColor: {r: 0.86, g: 0.78, b: 0.62, a: 1}
   firstMeeting:
   - "D\xE1 pra ver a fuma\xE7a da sua casa daqui."
   nextMeetings: []

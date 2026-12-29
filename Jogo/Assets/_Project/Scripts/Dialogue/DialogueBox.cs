@@ -12,7 +12,7 @@ using UnityEngine.UIElements;
 
 namespace EnchantedVale.Dialogue
 {
-    /// <summary>Caixa de diálogo na tela. Mostra uma conversa por vez.</summary>
+    /// <summary>As conversas do dia a dia, no mesmo palco das cenas: caixa escura embaixo e o retrato de quem fala à direita. Mostra uma por vez.</summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class DialogueBox : MonoBehaviour
     {
@@ -33,6 +33,8 @@ namespace EnchantedVale.Dialogue
         VisualElement frame;
 
         public bool IsOpen => session != null;
+        /// <summary>O retrato à mostra, ou nulo.</summary>
+        public Sprite Portrait { get; private set; }
         public DialogueSession Session => session;
         public int Day => time.Clock.Day;
 
@@ -48,17 +50,16 @@ namespace EnchantedVale.Dialogue
             root.style.display = DisplayStyle.None;
         }
 
-        /// <param name="speakerPosition">Onde está quem fala, para a caixa não cobrir a cena.</param>
         /// <returns>Se a conversa conta como encontro.</returns>
-        public bool Open(DialogueData data, bool alreadyMet, PlayerController player, Vector2 speakerPosition, Action onClosed)
+        public bool Open(DialogueData data, bool alreadyMet, PlayerController player, Action onClosed)
         {
             var lines = data.LinesFor(alreadyMet, time.Clock.Hour, player.Relations.LevelOf(data.Id), out bool isMeeting);
-            Show(data, lines, player, speakerPosition, onClosed);
+            Show(data, lines, player, onClosed);
             return isMeeting;
         }
 
         /// <summary>Mostra falas avulsas de uma pessoa, como a resposta a um presente.</summary>
-        public void Show(DialogueData data, IEnumerable<string> rawLines, PlayerController player, Vector2 speakerPosition, Action onClosed)
+        public void Show(DialogueData data, IEnumerable<string> rawLines, PlayerController player, Action onClosed)
         {
             bool feminine = player.Appearance != null && player.Appearance.Feminine;
             var lines = rawLines.Select(l => TextTokens.Fill(l, player.HeroName, feminine)).ToArray();
@@ -71,9 +72,13 @@ namespace EnchantedVale.Dialogue
             closed = onClosed;
             openedFrame = Time.frameCount;
             speaker.text = data.SpeakerName;
-            portrait.style.display = data.Portrait != null ? DisplayStyle.Flex : DisplayStyle.None;
-            portrait.style.backgroundImage = new StyleBackground(data.Portrait);
-            root.EnableInClassList("on-top", Camera.main.WorldToViewportPoint(speakerPosition).y < 0.5f);
+            speaker.style.color = data.NameColor;
+            Portrait = data.LargePortrait;
+            root.EnableInClassList("thing", !data.IsPerson);
+            if (Portrait != null) portrait.style.backgroundImage = new StyleBackground(Portrait);
+            // a classe entra um instante depois, para o retrato deslizar como nas cenas
+            portrait.RemoveFromClassList("here");
+            if (Portrait != null) portrait.schedule.Execute(() => portrait.EnableInClassList("here", IsOpen && Portrait != null)).StartingIn(16);
             root.style.display = DisplayStyle.Flex;
             frame.AddToClassList("arriving");
             frame.schedule.Execute(() => frame.RemoveFromClassList("arriving")).StartingIn(16);
@@ -119,6 +124,7 @@ namespace EnchantedVale.Dialogue
         void Close()
         {
             session = null;
+            Portrait = null;
             root.style.display = DisplayStyle.None;
             var callback = closed;
             closed = null;

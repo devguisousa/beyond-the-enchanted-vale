@@ -1,16 +1,13 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements">
     <Style src="../Common/Common.uss" />
     <Style src="DialogueBox.uss" />
-    <ui:VisualElement name="dialogue" picking-mode="Ignore">
-        <ui:VisualElement name="frame" class="wood-panel screen-font">
-            <ui:VisualElement name="portrait" />
-            <ui:VisualElement name="content">
-                <ui:VisualElement name="heading">
-                    <ui:Label name="speaker" />
-                </ui:VisualElement>
-                <ui:Label name="text" enable-rich-text="true" />
-            </ui:VisualElement>
-            <ui:VisualElement name="arrow" />
+    <ui:VisualElement name="dialogue" class="stage screen-font" picking-mode="Ignore">
+        <ui:VisualElement name="portrait" class="stage-portrait" picking-mode="Ignore" />
+        <ui:VisualElement name="lines" class="stage-lines" picking-mode="Ignore" />
+        <ui:VisualElement name="frame" class="stage-box">
+            <ui:Label name="speaker" class="stage-name" />
+            <ui:Label name="text" class="stage-text" enable-rich-text="true" />
+            <ui:VisualElement name="arrow" class="stage-arrow" />
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
