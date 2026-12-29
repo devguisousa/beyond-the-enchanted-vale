@@ -433,6 +433,164 @@
      "count": 3
     }
    ]
+  },
+  {
+   "name": "afogado",
+   "width": 128,
+   "height": 96,
+   "feet": 6,
+   "stride": 26,
+   "motions": [
+    {
+     "name": "disfarce",
+     "first": 0,
+     "count": 2
+    },
+    {
+     "name": "acordar",
+     "first": 2,
+     "count": 4
+    },
+    {
+     "name": "parado",
+     "first": 6,
+     "count": 8
+    },
+    {
+     "name": "andar",
+     "first": 14,
+     "count": 8
+    },
+    {
+     "name": "aviso",
+     "first": 22,
+     "count": 3
+    },
+    {
+     "name": "golpe",
+     "first": 25,
+     "count": 4
+    },
+    {
+     "name": "cansado",
+     "first": 29,
+     "count": 3
+    },
+    {
+     "name": "tonto",
+     "first": 32,
+     "count": 2
+    },
+    {
+     "name": "morte",
+     "first": 34,
+     "count": 8
+    },
+    {
+     "name": "dano",
+     "first": 42,
+     "count": 4
+    },
+    {
+     "name": "aviso2",
+     "first": 46,
+     "count": 3
+    },
+    {
+     "name": "golpe2",
+     "first": 49,
+     "count": 3
+    },
+    {
+     "name": "aviso3",
+     "first": 52,
+     "count": 3
+    },
+    {
+     "name": "golpe3",
+     "first": 55,
+     "count": 3
+    }
+   ]
+  },
+  {
+   "name": "sineiro",
+   "width": 152,
+   "height": 120,
+   "feet": 7,
+   "stride": 34,
+   "motions": [
+    {
+     "name": "disfarce",
+     "first": 0,
+     "count": 2
+    },
+    {
+     "name": "acordar",
+     "first": 2,
+     "count": 4
+    },
+    {
+     "name": "parado",
+     "first": 6,
+     "count": 8
+    },
+    {
+     "name": "andar",
+     "first": 14,
+     "count": 8
+    },
+    {
+     "name": "aviso",
+     "first": 22,
+     "count": 4
+    },
+    {
+     "name": "golpe",
+     "first": 26,
+     "count": 4
+    },
+    {
+     "name": "cansado",
+     "first": 30,
+     "count": 3
+    },
+    {
+     "name": "tonto",
+     "first": 33,
+     "count": 2
+    },
+    {
+     "name": "morte",
+     "first": 35,
+     "count": 8
+    },
+    {
+     "name": "dano",
+     "first": 43,
+     "count": 4
+    },
+    {
+     "name": "aviso2",
+     "first": 47,
+     "count": 3
+    },
+    {
+     "name": "golpe2",
+     "first": 50,
+     "count": 3
+    },
+    {
+     "name": "aviso3",
+     "first": 53,
+     "count": 3
+    },
+    {
+     "name": "golpe3",
+     "first": 56,
+     "count": 3
+    }
+   ]
   }
  ]
 }

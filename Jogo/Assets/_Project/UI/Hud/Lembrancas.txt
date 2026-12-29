@@ -7,6 +7,7 @@
 # {o|a} funciona como nas falas. Sem número e sem barra.
 
 [lina] LinaFirstMeeting
+Cena:cap2_livro | chave | Não é ela. Ela nunca bate.
 FatherPhoto | foto | Disse que nunca viu o pai rir com dente.
 Cena:primeira_colheita | semente | Comeu a primeira colheita sem lavar.
 Cena:ponte | mao | Veio atrás de mim até a ponte. Trança não conta.
@@ -24,6 +25,7 @@ PaoDaDalva | pao | Trouxe pão e perguntou da porta. Eu não tinha contado nada.
 Cena:colcha_fim | mao | Costurou uma colcha para a gente. Deixou um pedaço em branco.
 
 [cecilia] CeciliaFirstMeeting
+Cena:cap2_cecilia | foto | Nunca teve coreto. Vai querer tomate?
 Cena:pao_pedido | pao | Me deu três pães e nenhum endereço.
 Cena:pao_fim | pao | Apostou contra mim. Perdeu.
 Cena:dizem_cecilia | neblina | Que mulher? Aqui só tem tomate.
@@ -36,9 +38,11 @@ Cena:cap2_garrick | chave | A tranca já estava pronta. Não quis cobrar.
 Cena:recado_fim | roda | Discutiu com o Rowan se a peça estava torta. Estava.
 
 [hazel] HazelFirstMeeting
+Cena:cap2_hazel | foto | Ninguém se machucou. Foi isso que combinaram.
 Cena:retalho_hazel | chave | Quando o Rowan nasceu, fizeram três trancas e uma manta.
 
 [rowan] RowanFirstMeeting
+Cena:cap2_quatro | voz | Lê em casa. Com a porta fechada.
 Cena:roda | roda | Foi mandado à gruta. Veio me chamar.
 Cena:cap2_rowan | balanco | Amarrou o balanço. Sabia que não tinha ventado.
 Cena:recado_volta | voz | Mandou recado por mim, para não ter que falar.
@@ -80,22 +84,28 @@ Cena:retalho_bento | voz | Atalho é por trás do celeiro.
 Cena:retalho_teresa | mao | Torce para o Caio estar correndo de nada.
 
 [caio] CaioFirstMeeting
+Cena:cap2_marcas | marco | Falou baixo, pela primeira vez.
 
 [sebastiao] SebastiaoFirstMeeting
+Cena:cap2_sebastiao | foto | Tocava bumbo no coreto. Mal, mas alto.
 Cena:nome_sebastiao | cavalo | Quem o quê?
 Cena:festa_sebastiao | fogo | Contou cinco crianças. Fazia tempo que não dava cinco.
 
 [maelis] MaelisFirstMeeting
+Cena:cap2_livro | torta | Levou bolo para a gruta.
 Cena:pao_maelis | pao | Não me deixou entrar, que ela tinha passado pano.
 Cena:festa_torta | torta | Falta açúcar. Mas hoje podia faltar.
 Cena:retalho_maelis | mao | Lembra de tudo. Com um pano na mão, finge melhor.
 
 [nyra] NyraFirstMeeting
+Cena:cap2_quatro | voz | Reconheceu a letra da avó pelo "a".
 
 [ambrose] AmbroseFirstMeeting
+Cena:cap2_livro | flor | Avisou para ninguém pisar na linha. Foi ele quem pisou.
 Cena:nome_ambrose | cavalo | Nunca viu, e nem precisou olhar.
 
 [edith] EdithFirstMeeting
+Cena:cap2_livro | cavalo | Desenhou um cavalo, contra as regras.
 Cena:dizem_edith | neblina | Nunca ficou para ouvir a neblina.
 
 [tomas] TomasFirstMeeting
@@ -110,6 +120,7 @@ Cena:esconde_wren | foto | Se escondeu atrás da ferraria, para ler em paz.
 Cena:retalho_eleanor | foto | Guarda a marca de uma página que alguém arrancou.
 
 [livia] LiviaFirstMeeting
+Cena:cap2_quatro | voz | Queria devolver o caderno. Depois quis saber de tudo.
 
 [ysla] YslaFirstMeeting
 

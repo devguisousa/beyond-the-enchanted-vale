@@ -198,7 +198,7 @@ def icones():
 
 
 def exportar():
-    coreto().save(f"{VILA}/coreto.png"); marcas().save(f"{VILA}/marcas_coreto.png")
+    coreto().save(f"{VILA}/coreto.png"); ret.sepia(coreto()).save(f"{VILA}/coreto_foto.png"); marcas().save(f"{VILA}/marcas_coreto.png")
     foto().save(f"{QUADROS}/quadro_coreto_0.png"); caderno().save(f"{QUADROS}/quadro_caderno_0.png"); caderno(True).save(f"{QUADROS}/quadro_caderno_rasgado_0.png")
     a, b = icones(); a.save(f"{ARTE}/Farming/icone_foto.png"); b.save(f"{ARTE}/Farming/icone_caderno.png")
 

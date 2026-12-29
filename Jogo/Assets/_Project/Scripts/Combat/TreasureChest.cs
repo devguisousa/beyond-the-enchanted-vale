@@ -14,6 +14,7 @@ namespace EnchantedVale.Combat
         [SerializeField] int coins;
         [SerializeField] ItemData item;
         [SerializeField] int count;
+        [SerializeField] string hint = "Abrir";
         [SerializeField] SpriteRenderer image;
         [SerializeField] Sprite opened;
         [SerializeField] SpriteRenderer prompt;
@@ -31,7 +32,7 @@ namespace EnchantedVale.Combat
 
         public string HintFor(PlayerController player)
         {
-            return player.Story.Has(id) ? null : "Abrir";
+            return player.Story.Has(id) ? null : hint;
         }
 
         public void SetHighlighted(bool highlighted) => prompt.enabled = highlighted;
@@ -45,8 +46,8 @@ namespace EnchantedVale.Combat
             }
             player.Story.Add(id);
             image.sprite = opened;
-            SoundPlayer.Play(Sfx.Chest);
-            SoundPlayer.Play(Sfx.Coins);
+            SoundPlayer.Play(coins > 0 ? Sfx.Chest : Sfx.Pick);
+            if (coins > 0) SoundPlayer.Play(Sfx.Coins);
             player.Inventory.Wallet.Add(coins);
             player.Inventory.Items.Add(item, count);
             player.Inventory.Announce(item, count, coins);

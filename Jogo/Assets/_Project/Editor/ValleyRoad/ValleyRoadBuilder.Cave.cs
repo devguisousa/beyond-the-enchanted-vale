@@ -197,7 +197,7 @@ namespace EnchantedVale.EditorTools
         static readonly Dictionary<string, (string label, float bar, float body)> Shapes = new()
         {
             ["slime"] = ("Slime", 27f, 20f), ["fungo"] = ("Living Fungus", 34f, 20f), ["troll"] = ("Troll", 104f, 42f),
-            ["enraizado"] = ("Rooted", 104f, 34f), ["fantasma"] = ("Ghost", 92f, 20f), ["lobisomem"] = ("Werewolf", 82f, 28f),
+            ["enraizado"] = ("Rooted", 104f, 34f), ["fantasma"] = ("Ghost", 92f, 20f), ["lobisomem"] = ("Werewolf", 82f, 28f), ["afogado"] = ("Drowned", 80f, 24f), ["sineiro"] = ("Bell Ringer", 112f, 34f),
         };
 
         // célula, pés, passada e onde começa cada movimento: gravado por Arte/pixellab/exportar_unity.py
@@ -276,7 +276,7 @@ namespace EnchantedVale.EditorTools
             Enemy enemy = name switch
             {
                 "slime" => go.AddComponent<Slime>(), "fungo" => go.AddComponent<LivingFungus>(), "fantasma" => go.AddComponent<Ghost>(),
-                "lobisomem" => go.AddComponent<Werewolf>(), _ => go.AddComponent<Brute>()
+                "lobisomem" => go.AddComponent<Werewolf>(), "afogado" => go.AddComponent<Drowned>(), "sineiro" => go.AddComponent<BellRinger>(), _ => go.AddComponent<Brute>()
             };
             SetReferences(enemy, ("data", KindOf(name)), ("hero", hero), ("time", time), ("shadow", shadow), ("bar", bar), ("barFill", fill), ("effects", library));
             var data = new SerializedObject(enemy);
@@ -326,6 +326,10 @@ namespace EnchantedVale.EditorTools
             "enraizado" => EnemyKind("Rooted", (Sfx.RootMurmur, Sfx.RootWarn, Sfx.RootStrike, Sfx.RootVoice, Sfx.RootDeath, Sfx.HeavyStep), "Enraizado", 7, 80, 210f, 30f, true, 1.05f, 5f, 7f, 0.6f, 0f, Feels((DamageKind.Fire, 2f), (DamageKind.Water, 0.3f)), (StoneItem(), 0.7f)),
             // quase não tem corpo para acertar
             "fantasma" => EnemyKind("Ghost", (Sfx.GhostMurmur, Sfx.GhostWarn, Sfx.GhostCry, Sfx.GhostVoice, Sfx.GhostDeath, Sfx.None), "Mulher fantasma", 9, 75, 112f, 15f, false, 1.3f, 7f, 11f, 0.4f, 1.6f, Feels((DamageKind.Magic, 1.6f), (DamageKind.Physical, 0.4f))),
+            // encharcado: o fogo mal pega, e a água é a casa dele
+            "afogado" => EnemyKind("Drowned", (Sfx.Water, Sfx.Breath, Sfx.CastWater, Sfx.FungusVoice, Sfx.BubblePop, Sfx.None), "Afogado", 8, 72, 150f, 20f, false, 1.2f, 6.2f, 9f, 0.45f, 1.2f, Feels((DamageKind.Magic, 1.4f), (DamageKind.Fire, 0.6f), (DamageKind.Water, 0.2f)), (SlimeGoo(), 0.5f), (CopperOre(), 0.35f)),
+            // bronze por fora, ninguém por dentro
+            "sineiro" => EnemyKind("BellRinger", (Sfx.FarCreak, Sfx.HeavySwing, Sfx.Slam, Sfx.Block, Sfx.FarBell, Sfx.HeavyStep), "Sineiro", 11, 170, 360f, 40f, true, 2.3f, 0f, 30f, 0.7f, 0f, Feels((DamageKind.Magic, 1.3f), (DamageKind.Physical, 0.7f)), (CopperBar(), 1f), (CopperBar(), 0.5f)),
             // o pelo pega fogo; a maldição que carrega já é magia
             _ => EnemyKind("Werewolf", (Sfx.WolfMurmur, Sfx.WolfWarn, Sfx.WolfBite, Sfx.WolfVoice, Sfx.WolfDeath, Sfx.None), "Lobisomem", 8, 90, 168f, 23f, false, 4.5f, 7.5f, 13f, 0.5f, 3f, Feels((DamageKind.Fire, 1.6f), (DamageKind.Magic, 0.5f))),
         };

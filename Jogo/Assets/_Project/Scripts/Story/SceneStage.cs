@@ -33,6 +33,8 @@ namespace EnchantedVale.Story
         Sprite[] frames;
 
         public bool IsOpen { get; private set; }
+        /// <summary>Quantos desenhos o quadro à mostra tem.</summary>
+        public int FrameCount => frames?.Length ?? 0;
         /// <summary>O quadro à mostra, ou vazio.</summary>
         public string Shown { get; private set; } = string.Empty;
 

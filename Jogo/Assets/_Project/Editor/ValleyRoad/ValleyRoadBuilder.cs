@@ -147,7 +147,7 @@ namespace EnchantedVale.EditorTools
 
             EnsureFolder(Path.GetDirectoryName(ScenePath));
             EditorSceneManager.SaveScene(scene, ScenePath);
-            var regions = BuildRegions();
+            var regions = BuildRegions().Concat(BuildPlaces()).ToArray();
             BuildMainMenu();
             EditorBuildSettings.scenes = new[] { MenuScenePath, ScenePath }.Concat(regions).Select(p => new EditorBuildSettingsScene(p, true)).ToArray();
             AssetDatabase.SaveAssets();
@@ -213,7 +213,7 @@ namespace EnchantedVale.EditorTools
             var areas = data.FindProperty("areas");
             var rooms = LoadRooms();
             // as grutas e as regiões, cada uma com a própria beirada
-            var caves = CaveAreas().Concat(RegionAreas()).ToArray();
+            var caves = CaveAreas().Concat(RegionAreas()).Concat(PlaceAreas().Select(p => p.area)).ToArray();
             areas.arraySize = 3 + rooms.Length + caves.Length;
             for (int i = 0; i < caves.Length; i++) areas.GetArrayElementAtIndex(3 + rooms.Length + i).rectValue = caves[i];
             for (int i = 0; i < rooms.Length; i++) areas.GetArrayElementAtIndex(3 + i).rectValue = new Rect(RoomPlaces[rooms[i].name], new Vector2(rooms[i].width, rooms[i].height) / Ppu);
@@ -357,7 +357,7 @@ namespace EnchantedVale.EditorTools
             var lighting = root.AddComponent<DayLighting>();
             SetReferences(lighting, ("ambient", ambient), ("time", time), ("viewer", hero), ("lamp", hero.Find("Cave Lamp").GetComponent<Light2D>()));
             var data = new SerializedObject(lighting);
-            var caves = CaveAreas();
+            var caves = CaveAreas().Concat(PlaceAreas().Select(p => p.area)).ToArray();
             data.FindProperty("caves").arraySize = caves.Length;
             for (int i = 0; i < caves.Length; i++) data.FindProperty("caves").GetArrayElementAtIndex(i).rectValue = caves[i];
             data.ApplyModifiedPropertiesWithoutUndo();

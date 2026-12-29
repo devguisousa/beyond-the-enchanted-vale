@@ -480,6 +480,35 @@
 ~ Dá vontade de jogar uma moeda.
 * Está escuro lá embaixo. Dá para ouvir a água.
 
+[capela_bancos] ChapelPews | Bancos
+- Os bancos foram virados. Arrastaram, dá pra ver no chão. Quem senta aqui olha pra porta.
+~ Olham todos pra porta.
+
+[capela_pia] ChapelFont | Pia
+- A pia de batismo. A água está limpa. Limpa demais, pra um lugar assim.
+~ Nem uma folha na água.
+
+[capela_armario] ChapelWardrobe | Armário
+- Roupas de missa, comidas de traça. Uma é bem pequena.
+~ Cheiro de cera e de armário fechado.
+
+[capela_sino] ChapelBell | Sino
+- O sino caiu e rachou. No chão, do lado, a marca de outro igual. Esse outro não está mais aqui.
+~ Só um. Eram dois.
+
+[capela_livro] ChapelBook | Livro de batismos
+- Datas, padrinhos, nomes. Dezenove nomes foram raspados.
+- No fim, uma oração copiada à mão: primeiro o trigo, depois a água, por último o fogo.
+~ "Primeiro o trigo, depois a água, por último o fogo."
+
+[capela_nichos] ChapelNiches | Velas
+- Dezenove velas. Só a última está acesa.
+~ A última continua acesa.
+
+[tocos] BandstandStumps | Tocos
+- Seis tocos, serrados rente ao chão. O mato quase tapou.
+~ O corte é reto. Alguém teve paciência.
+
 [balanco_preso] TiedSwing | Balanço
 - Amarraram o balanço no tronco. Duas voltas, e um nó de quem tinha pressa.
 ~ O nó está firme.

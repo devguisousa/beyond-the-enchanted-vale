@@ -13,7 +13,8 @@ namespace EnchantedVale.Story
         static readonly Vector2Int[] Steps = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1), new(1, 1), new(1, -1), new(-1, 1), new(-1, -1) };
 
         /// <summary>Os pontos a percorrer, ou nenhum se não houver passagem.</summary>
-        public static List<Vector2> Find(Vector2 from, Vector2 to, Predicate<Vector2> isFree)
+        /// <param name="reach">Até quantas casas de meio tile procurar em cada direção.</param>
+        public static List<Vector2> Find(Vector2 from, Vector2 to, Predicate<Vector2> isFree, int reach = Reach)
         {
             var before = new Dictionary<Vector2Int, Vector2Int> { [Vector2Int.zero] = Vector2Int.zero };
             var cost = new Dictionary<Vector2Int, float> { [Vector2Int.zero] = 0f };
@@ -32,7 +33,7 @@ namespace EnchantedVale.Story
                 foreach (var step in Steps)
                 {
                     var next = here + step;
-                    if (Mathf.Abs(next.x) > Reach || Mathf.Abs(next.y) > Reach || !Open(next)) continue;
+                    if (Mathf.Abs(next.x) > reach || Mathf.Abs(next.y) > reach || !Open(next)) continue;
                     // na diagonal, sem raspar na quina
                     if (step.x != 0 && step.y != 0 && !(Open(here + new Vector2Int(step.x, 0)) && Open(here + new Vector2Int(0, step.y)))) continue;
                     float total = cost[here] + ((Vector2)step).magnitude * Cell;

@@ -173,6 +173,21 @@ Base: `ROTEIRO.md`, o roteiro v0.3 do diretor (decisão 127) e as decisões apro
 | 11 | O Coração da Escuridão | Quem vem com você, o plano da Lina e a véspera | As três coisas, uma última vez |
 | 12 | O Fim de Uma Era | A travessia, Borius e a escolha | Cada morador mostra a consequência |
 
+### Capítulo 3 em detalhe: Sussurros na Escuridão
+Quem desaparece é a Edith (decisão 159). **O resto é proposta**, ligado ao que já está no jogo.
+
+| Nº | Missão | O que acontece | Lugar |
+|---|---|---|---|
+| 1 | A cadeira vazia | A Edith não está no lugar dela. Três pessoas dizem a mesma frase: "Foi visitar uma prima." O Ambrose fecha a porta | Vilarejo |
+| 2 | A busca | O Thorne, o Otávio e o Garrick saem para procurar. O Rowan acha o xale dela na estrada do sul | O Bosque Dourado se abre |
+| 3 | A serraria | Comporta, roda, serra e o carrinho da tora viram o caminho para o andar de cima. Lá, um acampamento frio, e o casaco com o bilhete "volto já" | **Serraria**, por dentro |
+| 4 | Marcos sem nome | O mapa do acampamento segue pedras em pé até a capela. A letra é a do seu pai | Mata Calada |
+| 5 | A última vela | A Edith está na sala das dezenove velas. Ela conheceu a última criança, e não pode dizer o nome | **Capela Afundada** |
+| 6 | Volto já | Você escolhe se conta onde ela estava. O Ambrose espera no portão, com o lampião aceso | Vilarejo |
+
+**Fecho:** quem investigava antes era o seu pai, e ele parou quando você nasceu.
+**Criatura nova:** a fera de galhos, que já estava na lista da Mata Calada.
+
 ### O que mudou em relação à v0.3, e por quê
 | Na v0.3 | Aqui | Motivo |
 |---|---|---|

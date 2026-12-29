@@ -30,12 +30,13 @@ namespace EnchantedVale.World
 
         void Awake() => current = this;
 
-        public static void Travel(string from, string to)
+        /// <param name="via">A porta por onde passa, quando o destino é um lugar que se explora por dentro.</param>
+        public static void Travel(string from, string to, string via = null)
         {
             if (current == null || current.IsBusy) return;
             current.IsBusy = true;
             current.player.Lock();
-            current.fader.FadeWhile(current.Move(from, to), () =>
+            current.fader.FadeWhile(current.Move(from, to, via), () =>
             {
                 current.player.Unlock();
                 current.IsBusy = false;
@@ -50,11 +51,13 @@ namespace EnchantedVale.World
             return null;
         }
 
-        IEnumerator Move(string from, string to)
+        IEnumerator Move(string from, string to, string via)
         {
             if (IsRegion(to)) yield return Load(to);
-            var gate = RegionGate.Between(to, from);
-            if (gate == null) Debug.LogError($"[Vale] Falta o portão de {to} para {from}");
+            var door = via == null ? null : PlaceDoor.Between(to, from, via);
+            var gate = via == null ? RegionGate.Between(to, from) : null;
+            if (door != null) player.Teleport(door.Arrival, door.Look);
+            else if (gate == null) Debug.LogError($"[Vale] Falta o portão de {to} para {from}");
             else player.Teleport(gate.Arrival, gate.Inward);
             if (Loaded != null && Loaded != to) yield return Unload(Loaded);
             Loaded = IsRegion(to) ? to : null;

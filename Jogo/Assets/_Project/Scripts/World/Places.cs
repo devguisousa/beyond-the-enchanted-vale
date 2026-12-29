@@ -17,6 +17,7 @@ namespace EnchantedVale.World
             "bosque" => "Bosque Dourado",
             "colinas" => "Colinas do Vento",
             "mata" => "Mata Calada",
+            "capela" => "Capela Afundada",
             "campo" => "Campo Raso",
             "serra" => "Serra Alta",
             "lago" => "Lago Fundo",

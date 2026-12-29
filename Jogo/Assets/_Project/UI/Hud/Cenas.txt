@@ -2398,3 +2398,337 @@ lina: Eu sei. É só pra não parecer que a gente não quer.
 @escuro
 @poe lina c:190,176 sul
 @claro
+
+[cap2_quadro]
+@segue heroi
+@poe lina c:206,134 norte
+@vira heroi lina
+lina: {nome}. O pai tá torto.
+@anda heroi c:232,146 1.7
+@vira heroi norte
+heroi: Foi o martelo do Thorne.
+lina: Eu ajeito.
+@som Pick
+@espera 0.5
+@som Block
+@espera 1
+lina: ...Eu não ajeitei.
+@espera 0.5
+heroi: Não quebrou. Só soltou o fundo.
+@espera 0.8
+lina: Tem outra foto atrás dele.
+@espera 1
+@som Page
+@quadro coreto
+@espera 3
+ninguem: É a praça, em dia de festa. No meio, um coreto.
+ninguem: Embaixo tinha uma data. Cortaram com tesoura.
+@baloes
+@vira lina heroi
+@vira heroi lina
+lina: A praça não tem casinha.
+heroi: É um coreto. Serve pra tocar música.
+lina: A praça não tem coreto.
+@espera 1.4
+heroi: Não. Não tem.
+@da old_photo 1
+@espera 0.8
+lina: Dá pra esquecer um telhado?
+@espera 1.2
+
+[cap2_cecilia]
+@segue heroi
+@vira cecilia heroi
+@vira heroi cecilia
+heroi: Cecília, você conhece esse lugar?
+@conversa
+cecilia: Ai, que foto linda! É a praça!
+heroi: E isso aqui no meio?
+@baloes
+@espera 1.3
+@conversa
+cecilia: Isso o quê?
+heroi: O coreto.
+cecilia: Nunca teve coreto aqui, não. Deve ser outra praça. Praça é tudo igual.
+heroi: Com o mesmo balanço?
+@baloes
+@emocao cecilia gota
+@espera 1.6
+@conversa
+cecilia: ...Vai querer tomate hoje?
+@baloes
+@espera 0.5
+
+[cap2_sebastiao]
+@segue heroi
+@vira sebastiao heroi
+@vira heroi sebastiao
+heroi: Seu Sebastião, o senhor lembra disso?
+@espera 1
+sebastiao: O coreto! Eu tocava bumbo ali. Mal. Mas alto.
+heroi: E o que aconteceu com ele?
+sebastiao: Temporal. Veio um vento e levou inteiro, com telhado e tudo.
+heroi: Quando foi?
+@espera 1.2
+sebastiao: Tinha festa. Tava todo mundo na praça. Eu contei as crianças e...
+@espera 2
+@vira sebastiao sul
+@espera 1
+sebastiao: Temporal. Foi temporal.
+@espera 0.8
+
+[cap2_hazel]
+@segue heroi
+@vira hazel heroi
+@vira heroi hazel
+heroi: Hazel, você sabe o que era isso?
+@espera 0.8
+hazel: O coreto. O pai do Garrick que fez a grade.
+heroi: Cadê ele?
+hazel: O coreto? Pegou fogo. Numa festa. Foi uma vela, parece.
+heroi: Alguém se machucou?
+@espera 1.8
+hazel: Ninguém. Ninguém se machucou. Foi isso que a gente combinou de...
+@espera 1.5
+@vira hazel sul
+hazel: Foi isso que contaram.
+@espera 1
+@vira hazel heroi
+hazel: Guarda essa foto, vai. O sol estraga.
+@espera 0.5
+
+[cap2_marcas]
+@segue heroi
+@vira heroi norte
+@espera 1.6
+heroi: Foi daqui.
+@espera 0.8
+@anda heroi a:37.8,46.9 1.5
+@vira heroi norte
+@som Rustle
+@espera 0.9
+heroi: Tem alguma coisa embaixo do mato.
+@som Rustle
+@lembra MarcasDoCoreto
+@espera 1.4
+heroi: Um toco. Dois. ...Seis.
+@espera 1.2
+heroi: Cortados na mesma altura. Vento não corta assim. Fogo também não.
+@poe caio a:48,46.9 oeste
+@anda caio a:40.6,47 3
+@vira heroi caio
+caio: Ei! Você viu uma bola por...
+@vira caio heroi
+@espera 1.6
+caio: Ah. Você achou isso.
+heroi: Você sabia?
+@vira caio leste
+@espera 1
+@vira caio heroi
+caio: A gente achou no ano passado. Meu avô mandou tapar com mato e não falar.
+@espera 1.2
+caio: Olha, a gente achou outra coisa. Agora, faz três dias. O Rowan não quer que eu conte.
+heroi: Então por que você tá contando?
+@espera 1
+caio: Porque você achou os tocos. Passa no lago. Os outros tão lá.
+@anda caio a:48,46.9 3.2
+
+[cap2_quatro]
+@segue heroi
+@escuro
+@poe heroi a:23.4,37.9 oeste
+@poe rowan a:18.7,38.9 leste
+@poe nyra a:20.1,38.7 leste
+@poe livia a:21.6,38.8 oeste
+@poe caio a:20.8,37.5 sul
+@claro
+nyra: Se ninguém abrir, eu abro.
+livia: Não é seu, Nyra.
+nyra: Também não é SEU.
+rowan: Põe de volta onde tava. Pronto. Ninguém viu nada.
+caio: Eu que achei! Tava embaixo do assoalho do moinho!
+rowan: E eu que tô falando pra pôr de volta.
+@vira caio heroi
+@emocao caio exclama
+caio: Chegou! Pode falar na frente {dele|dela}.
+@vira rowan heroi
+@vira livia heroi
+@vira nyra heroi
+rowan: Você chamou {ele|ela}?
+caio: {Ele|Ela} achou os tocos.
+@espera 1.5
+livia: ...É um caderno. Bem velho.
+nyra: Tem três letras diferentes. Uma é da minha avó.
+heroi: Da Maelis?
+nyra: Ela faz o "a" igual a um pãozinho. Eu vejo isso em bilhete todo dia.
+@espera 0.9
+livia: Então a gente devolve pra ela.
+nyra: Ela vai dizer que tinha perdido, dar risada e jogar no fogão.
+@espera 1
+rowan: Meu pai também ia. Sem a risada.
+@espera 1
+caio: Tá. E quem lê?
+@pergunta livro
+> Eu leio. Se for ruim, fica comigo. | eu
+> Vocês acharam. Abram vocês. | eles
+:eu
+livia: Tudo bem. Mas depois você conta. Tudo.
+heroi: Conto.
+rowan: Eu não prometi que quero saber.
+@vai entrega
+:eles
+@som Page
+nyra: "Regra um. Ninguém lê este caderno."
+@espera 0.9
+caio: Já era.
+nyra: "Regra dois. O Ambrose não pode corrigir."
+@espera 2
+livia: O seu Ambrose?
+@espera 1.6
+nyra: Lê você. Eu não... lê você.
+:entrega
+@da notebook 1
+@espera 0.8
+rowan: Lê em casa. Com a porta fechada.
+@espera 0.8
+
+[cap2_livro]
+@segue heroi
+@escuro
+@hora 22
+@poe heroi c:292,196 leste
+@poe lina c:150,176 leste
+@claro
+@espera 0.8
+lina: Lê alto.
+@vira heroi lina
+heroi: Vai dormir, Lina.
+lina: Eu durmo ouvindo.
+heroi: Esse não.
+@anda lina c:92,176 1.4
+@vira heroi leste
+@espera 1
+@som Page
+@quadro caderno
+@espera 1.6
+letra_redonda: Regras do nosso caderno. Um: ninguém lê. Dois: o Ambrose não pode corrigir. Três: a Edith não pode desenhar cavalo.
+letra_miuda: A regra um está errada. Quem escreve também lê.
+letra_torta: Desenhei um cavalo.
+@som Page
+letra_torta: A gente achou outra entrada, depois da gruta de sempre. Tem escada. Quem é que põe escada em gruta?
+letra_redonda: Levei bolo. O Ambrose levou a lamparina. A Edith levou medo.
+letra_torta: Lá no fundo tem um baú. Ele não tem fechadura. Tem uma linha desenhada em volta, no chão.
+letra_miuda: Eu avisei para ninguém pisar na linha.
+letra_redonda: Aí ele pisou.
+@som Page
+@quadro caderno_rasgado
+@espera 1.2
+letra_miuda: A linha saiu na sola da bota. Era só tinta.
+letra_torta: O baú tava vazio. A gente riu tanto.
+@espera 1.4
+letra_redonda: Tava vazio porque ele já tinha saído.
+@espera 2
+letra_miuda: Ele agradeceu.
+@espera 2.2
+@som Page
+ninguem: A folha seguinte não está aqui.
+ninguem: O papel é amarelo. A beirada do rasgo é branca. Foi arrancada faz pouco tempo.
+@espera 0.8
+letra_torta: A gente combinou. Ninguém escreve mais nada.
+@baloes
+@espera 1.8
+heroi: ...Quem é "ele"?
+@espera 2.4
+@som Block
+@espera 0.55
+@som Block
+@espera 0.55
+@som Block
+@espera 1.8
+@vira heroi sul
+lina: {nome}?
+heroi: Fica aí.
+@espera 2
+lina: O Thorne falou que de noite ninguém bate.
+@espera 1.4
+@se Escolha:voltas=duas trancada
+heroi: Eu só dei uma volta.
+@anda heroi c:208,246 2.6
+@som Pick
+@espera 0.9
+heroi: Pronto. Agora são duas.
+@vai fim
+:trancada
+@anda heroi c:208,240 1.6
+@espera 1
+heroi: Tá trancada. As duas.
+:fim
+@espera 1.8
+lina: Não é ela.
+@espera 1.6
+lina: Ela nunca bate.
+@espera 2.2
+@escuro
+@espera 1.2
+@amanhece
+@poe lina c:120,170 leste
+@poe heroi c:168,188 oeste
+@titulo Fim do capítulo 2
+@lembra Capitulo:3
+@claro
+@espera 0.6
+
+# ------------------------------------------------------------ lugares para explorar
+
+[capela_entrada]
+@segue heroi
+@espera 0.8
+@camera k:320,520 2.6
+@espera 1
+@som FarBell
+@espera 1.8
+@segue heroi
+heroi: Tem alguém aí?
+@espera 1.8
+@som FarCreak
+@espera 1.2
+heroi: ...Melhor eu andar devagar.
+@espera 0.4
+
+[capela_livro]
+@segue heroi
+@vira heroi norte
+@som Page
+@quadro batismos
+@espera 1.6
+ninguem: Um livro de batismos. Data, padrinho, madrinha, nome.
+ninguem: Dezenove nomes foram raspados. Com cuidado. A data ficou.
+@som Page
+ninguem: Na última folha, uma oração copiada à mão.
+ninguem: "Primeiro o trigo, depois a água, por último o fogo."
+@baloes
+@espera 1
+heroi: Do mesmo jeito que o cavalinho.
+@espera 0.8
+
+[capela_fim]
+@segue heroi
+@vira heroi norte
+@espera 1.2
+heroi: Dezenove.
+@espera 1.6
+heroi: Uma pra cada nome. Uma pra cada pedra lá fora.
+@espera 1
+@som Page
+@quadro batismos
+@espera 1
+ninguem: Embaixo das velas, um papel dobrado. A letra é a mesma da oração.
+ninguem: "Não há ninguém debaixo das pedras. Foi assim que me pediram para fazer. Deus me perdoe, eu fiz."
+@baloes
+@espera 2
+heroi: A última tá acesa.
+@espera 1.6
+heroi: Alguém vem aqui.
+@som FarBell
+@moedas 60
+@espera 1

@@ -277,6 +277,7 @@ namespace EnchantedVale.EditorTools
         {
             ("lina", "", new(0.98f, 0.62f, 0.36f), 0f), ("dalva", "", new(0.62f, 0.84f, 0.80f), 0f), ("cecilia", "", new(0.62f, 0.86f, 0.52f), 0f), ("garrick", "", new(0.90f, 0.52f, 0.44f), 0f), ("morgana", "", new(0.78f, 0.58f, 0.96f), 0f),
             ("menino", "Um menino", new(0.93f, 0.82f, 0.60f), 1.5f), ("riscada", "...", new(0.70f, 0.66f, 0.62f), 1.62f), ("ninguem", " ", new(0.7f, 0.66f, 0.62f), 0.9f),
+            ("letra_redonda", "Letra redonda", new(0.78f, 0.62f, 0.90f), 1.35f), ("letra_miuda", "Letra miúda", new(0.62f, 0.74f, 0.86f), 0.95f), ("letra_torta", "Letra torta", new(0.94f, 0.60f, 0.54f), 1.5f),
         };
 
         static SceneDirector BuildDirector(PlayerController hero, GameObject hud)
@@ -287,7 +288,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("bag", UnityEngine.Object.FindFirstObjectByType<SaveManager>()));
             var data = new SerializedObject(director);
             var spaces = data.FindProperty("spaces");
-            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu) };
+            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu), ("k", PlaceCorner("capela") + new Vector2(0f, LoadPlace("capela").height / Ppu), 1f / Ppu) };
             spaces.arraySize = known.Length;
             for (int i = 0; i < known.Length; i++)
             {
@@ -315,7 +316,7 @@ namespace EnchantedVale.EditorTools
             for (int i = 0; i < shots.Length; i++)
             {
                 pictures.GetArrayElementAtIndex(i).FindPropertyRelative("key").stringValue = shots[i];
-                var frames = Directory.GetFiles(Root + "/Art/UI/Portraits", $"quadro_{shots[i]}_*.png").OrderBy(f => f, StringComparer.Ordinal).Select(f => (UnityEngine.Object)ArtImporter.ImportSingle(f.Replace('\\', '/'))).ToArray();
+                var frames = Directory.GetFiles(Root + "/Art/UI/Portraits", $"quadro_{shots[i]}_?.png").OrderBy(f => f, StringComparer.Ordinal).Select(f => (UnityEngine.Object)ArtImporter.ImportSingle(f.Replace('\\', '/'))).ToArray();
                 SetArray(pictures.GetArrayElementAtIndex(i).FindPropertyRelative("frames"), frames);
             }
             SetArray(data.FindProperty("emotes"), Directory.GetFiles(Root + "/Art/UI/Emotes", "*.png").Select(f => (UnityEngine.Object)Emote(Path.GetFileNameWithoutExtension(f))).ToArray());
@@ -333,6 +334,7 @@ namespace EnchantedVale.EditorTools
             BuildHideAndSeek(hero, director);
             BuildDayAfter(hero, director);
             BuildLinaDays();
+            BuildLostBandstand(hero, director);
             BuildQuests(hero, hud, director);
             return director;
         }
@@ -439,6 +441,32 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        /// <summary>Capítulo 2, missão 4: o coreto só existe na foto. No lugar dele, seis tocos embaixo do mato.</summary>
+        static void BuildLostBandstand(PlayerController hero, SceneDirector director)
+        {
+            float top = VillageOrigin.y + LoadLayout(VillageLayoutPath).height / Ppu;
+            Vector3 In(float x, float y) => Snap(new Vector3(VillageOrigin.x + x, top - y));
+            var stumps = NewSprite("Bandstand Stumps", ArtImporter.ImportSingle(VillageArt + "/marcas_coreto.png", 0.5f, 8f), -84);
+            stumps.transform.position = In(37.8f, 46.1f);
+            SetReferences(AddDialogue(Spot(stumps.transform, "tocos", In(37.8f, 45.6f), new Vector2(60f, 18f)), 30f, "Olhar"), ("dialogue", TextFor("tocos")), ("box", UnityEngine.Object.FindFirstObjectByType<DialogueBox>()));
+            stumps.transform.GetChild(0).position = In(37.8f, 45.6f);
+            During(stumps.gameObject, "MarcasDoCoreto", "");
+
+            var match = new GameObject("Photo Match").AddComponent<PhotoMatch>();
+            var ghost = NewSprite("Bandstand Ghost", ArtImporter.ImportSingle(VillageArt + "/coreto_foto.png", 0.5f, 6f), 18);
+            ghost.sharedMaterial = unlit;
+            ghost.transform.SetParent(match.transform, false);
+            ghost.transform.position = In(37.8f, 46.2f);
+            ghost.enabled = false;
+            SetReferences(match, ("player", hero), ("director", director), ("ghost", ghost));
+            var data = new SerializedObject(match);
+            data.FindProperty("spot").vector2Value = In(37.8f, 48.4f);
+            data.FindProperty("from").stringValue = "Coreto";
+            data.FindProperty("found").stringValue = "FotoNoLugar";
+            data.FindProperty("until").stringValue = "MarcasDoCoreto";
+            data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         /// <summary>Capítulo 2, missão 1: o balanço amanhece amarrado, e o Rowan espera ao lado dele com a chave.</summary>
         static void BuildDayAfter(PlayerController hero, SceneDirector director)
         {
@@ -533,6 +561,8 @@ namespace EnchantedVale.EditorTools
             var scenes = SceneScript.Parse(AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/UI/Hud/Cenas.txt").text);
             var items = AllItems().Cast<ItemData>().Select(i => i.Id).ToHashSet();
             var talks = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(t => t.Dialogue != null).Select(t => t.Dialogue.Id).ToHashSet();
+            // quem fala dentro de um lugar está em outra cena, montada depois desta
+            foreach (var text in new[] { "capela_livro", "capela_nichos" }) talks.Add(TextFor(text).Id);
             foreach (var meeting in book.Meetings)
             {
                 string wrong = meeting.Kind != MeetingKind.Dawn && !scenes.Has(meeting.Scene) ? "a cena " + meeting.Scene
@@ -559,7 +589,7 @@ namespace EnchantedVale.EditorTools
             float top = VillageOrigin.y + LoadLayout(VillageLayoutPath).height / Ppu;
             foreach (float x in new[] { 37.4f, 46.6f })
             {
-                var bench = Spot(null, "Waiting Bench", new Vector3(VillageOrigin.x + x, top - 39.4f), new Vector2(46f, 14f));
+                var bench = Spot(null, "Waiting Bench", Snap(new Vector3(VillageOrigin.x + x, top - 39.4f)), new Vector2(46f, 14f));
                 SetReferences(bench.AddComponent<WaitingBench>(), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("fader", UnityEngine.Object.FindFirstObjectByType<ScreenFader>()), ("director", director), ("prompt", AddPrompt(bench, 36f)));
             }
         }

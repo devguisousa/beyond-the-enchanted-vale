@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83da1167889131ee8b6c8034d12d7919, type: 3}
+  m_Name: BellRinger
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Combat.EnemyData
+  displayName: Sineiro
+  level: 11
+  experience: 170
+  health: 360
+  damage: 40
+  heavy: 1
+  speed: 2.3
+  sight: 0
+  territory: 30
+  radius: 0.7
+  recoil: 0
+  murmur: 60
+  warn: 2
+  attack: 40
+  voice: 6
+  death: 59
+  step: 84
+  affinities:
+  - kind: 1
+    factor: 1.3
+  - kind: 0
+    factor: 0.7
+  drops:
+  - item: {fileID: 11400000, guid: 2de94a7fa6f2aea2498e71f3793112f7, type: 2}
+    chance: 1
+  - item: {fileID: 11400000, guid: 2de94a7fa6f2aea2498e71f3793112f7, type: 2}
+    chance: 0.5

@@ -67,6 +67,7 @@ namespace EnchantedVale.Story
         public bool IsPlaying { get; private set; }
         /// <summary>O quadro de lembrança à mostra, ou vazio.</summary>
         public string Picture => stage.Shown;
+        public int PictureFrames => stage.FrameCount;
         /// <summary>O que está escrito no balão agora, ou vazio.</summary>
         public string Line { get; private set; } = string.Empty;
         public string Speaker { get; private set; } = string.Empty;

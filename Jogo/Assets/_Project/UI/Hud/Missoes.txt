@@ -189,6 +189,59 @@ comeca Cena:cap2_manha
   Amarraram o balanço no tronco. O Rowan disse que foi por causa do vento. Ele disse isso olhando para o chão.
 fim A porta tem duas trancas. {se Escolha:voltas=duas;Dei as duas voltas.;Dei uma volta só. A Lina pediu.}
 
+[quadro] Atrás do quadro
+comeca dia_do_quadro
+- Ver o que a Lina quer, em casa | Cena:cap2_quadro
+  A Lina está olhando para a parede desde que acordou.
+fim Atrás da foto do pai tinha outra. É a praça, com um coreto que não existe.
+
+[memorias] Três memórias de um lugar
+comeca Cena:cap2_quadro
+- Perguntar pelo coreto ({feitos}/3): à Cecília, ao Sebastião e à Hazel | Cena:cap2_cecilia, Cena:cap2_sebastiao, Cena:cap2_hazel
+  A Lina perguntou se dá para esquecer um telhado. Fui mostrar a foto para quem mora aqui desde sempre.
+- Escrever aqui em quem eu acredito | Coreto
+  Para a Cecília, nunca teve coreto. Para o Sebastião, foi um temporal. Para a Hazel, foi fogo. Os três olharam para a foto o menos que conseguiram.
+  > Na Cecília. Nunca teve coreto nenhum. | cecilia
+  > No Sebastião. O vento levou. | sebastiao
+  > Na Hazel. Pegou fogo. | hazel
+fim Três pessoas e três fins para o mesmo lugar. Todos no meio de uma festa.
+
+[coreto] O coreto que sumiu
+comeca Coreto
+- Achar de onde a foto foi tirada: na rua de baixo, com o balanço à esquerda | Cena:cap2_marcas
+  Se o balanço é o mesmo, dá para achar o lugar. É só andar com a foto na mão até as duas coisas se encaixarem.
+fim Seis tocos, serrados na mesma altura. Não foi vento, não foi fogo, e existiu. {se Escolha:coreto=cecilia;Eu tinha acreditado na Cecília.;Eu tinha acreditado em outra coisa.}
+
+[quatro] Os quatro
+comeca Cena:cap2_marcas
+- Encontrar o Caio e os outros na beira do lago | Cena:cap2_quatro
+  O Caio viu os tocos e falou baixo pela primeira vez na vida. Disse que eles também acharam uma coisa.
+fim {se Escolha:livro=eles;A Nyra leu duas linhas e parou.;Fiquei com o caderno. Prometi contar tudo.} Uma das letras é da avó dela.
+
+[livro] O livro
+comeca Cena:cap2_quatro
+- Ler o caderno em casa, antes de dormir | Cena:cap2_livro
+  Estava embaixo do assoalho do moinho. Três pessoas escreveram nele, e uma é a Maelis, muito antes de ser avó.
+- Escrever aqui quem arrancou a página | Arrancou
+  Eles eram três, e abriram alguma coisa. "Ele já tinha saído." Falta a folha com a data, e o rasgo é novo. O caderno estava escondido, então foi alguém que sabia onde.
+  > O Ambrose. É ele que não quer pergunta. | ambrose
+  > A Maelis. Com um pano na mão, ela finge melhor. | maelis
+  > A Edith. Ela quase me contou uma vez. | edith
+fim Ninguém no vilarejo disse o nome dele. Eu também não vou escrever aqui.
+
+[capela] A Capela Afundada
+comeca Cena:capela_entrada
+lado
+- Achar um jeito de abrir a porta trancada, à esquerda do altar | Capela:sacristia
+  Tem uma capela afundando no brejo, a noroeste da Mata. Os bancos olham para a porta. À direita, a torre está aberta, e alguma coisa lá dentro range quando eu corro.
+- Olhar o que está trancado ali | Cena:capela_livro
+  A chave estava na torre, do lado de um sino. Peguei devagar. Muito devagar.
+- Abrir os três vitrais na ordem da oração | Capela:altar
+  Dezenove nomes raspados no livro de batismos. E uma oração: primeiro o trigo, depois a água, por último o fogo.
+- Descobrir o que tem embaixo do altar | Cena:capela_fim
+  O altar correu para o lado. Tem uma escada, e cheiro de água parada. A cripta alagou, mas deve haver como baixar.
+fim Dezenove velas, dezenove nomes, dezenove pedras lá fora. E embaixo das pedras não tem ninguém.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -278,3 +331,15 @@ fim A porta tem duas trancas. {se Escolha:voltas=duas;Dei as duas voltas.;Dei um
 @perto a:34.4,43.6 3 0-24 > cap2_rowan | Cena:cap2_garrick
 @fala RowanFirstMeeting > cap2_rowan | Cena:cap2_garrick
 @perto House_Outside_Arrival 3.5 6-21 > cap2_tranca | Cena:cap2_rowan
+@amanhece dia_do_quadro | Cena:cap2_tranca
+@perto c:180,180 6 5-22 > cap2_quadro | dia_do_quadro
+@fala CeciliaFirstMeeting > cap2_cecilia | Cena:cap2_quadro
+@fala SebastiaoFirstMeeting > cap2_sebastiao | Cena:cap2_quadro
+@fala HazelFirstMeeting > cap2_hazel | Cena:cap2_quadro
+@quando FotoNoLugar > cap2_marcas | Coreto
+@perto a:21,38 4.5 6-20 > cap2_quatro | Cena:cap2_marcas
+@fala CaioFirstMeeting > cap2_quatro | Cena:cap2_marcas
+@dorme cama > cap2_livro | Cena:cap2_quatro
+@perto k:320,790 4 0-24 > capela_entrada
+@fala ChapelBook > capela_livro | Cena:capela_entrada
+@fala ChapelNiches > capela_fim | Cena:capela_entrada
