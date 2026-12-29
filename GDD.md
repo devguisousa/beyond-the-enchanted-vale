@@ -153,7 +153,7 @@ Só personagens adultos elegíveis podem ter romance.
 - Interior da estalagem e da biblioteca, com o Jonas, o almoço de Garrick, Thorne e Davi, e a Eleanor trabalhando com a Wren por perto.
 - Falas e respostas a presentes dos moradores novos, e respostas a presentes de todos, em `Falas.txt`.
 - Falas de amigo e de próximo para os 18 moradores, em `Falas.txt`.
-- Combate: a energia volta depois de 0,6 s sem gastar.
+- Combate: o fôlego gasto com esquiva, escudo e arco volta depois de 0,6 s, 18 por segundo. O que a magia gasta é cansaço: começa a voltar depois de 1,5 s e leva 18 s para voltar inteiro. Comer ou bloquear bem adianta.
 - Nível, de 1 a 200. O protagonista começa com 40 de vida e 60 de energia. Cada nível traz 6 de vida, 3 de energia (1 a partir do nível 30), 3% de força, cura completa e 1 ponto de talento.
 - Experiência para sair de um nível: 50 + 30n + 6n², com n = nível - 1. Contra criaturas do mesmo nível, são cerca de 4 lutas no começo e dezenas no fim.
 - Experiência: vencer criaturas, quebrar minério e colher. Criatura mais de 4 níveis abaixo ensina um quarto. Faltam as missões.

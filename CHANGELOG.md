@@ -1,6 +1,9 @@
 # Mudanças
 
 ## 2026-12-29
+- Regar e plantar refeitos: a água sai do bico em arco, a semente vem da bolsa, e a mão aperta a terra. O braço afina até o pulso, e a mão ficou do tamanho certo no herói e nos moradores.
+- Magia equilibrada: a energia gasta com ela leva 18 segundos para voltar inteira, e o tiro carregado bate menos. Esquiva, escudo e arco recuperam logo.
+- Em sala pequena, a câmera das cenas desliza e ninguém fica atrás do retrato.
 - Capítulo 5, missão 3: A sopa do pai. Três amigos dele contam lembranças boas, os irmãos cozinham juntos e choram pela primeira vez. A receita fica pregada na parede.
 - As três coisas: à noite, a Lina e o jogador contam o dia, e o café seguinte lembra o que foi dito. Três noites prontas.
 - Capítulo 5, missões 1 e 2: a folha arrancada que passa por baixo da porta, e os três pedaços da pedra redonda, com a Maelis, a Edith e o Ambrose.
