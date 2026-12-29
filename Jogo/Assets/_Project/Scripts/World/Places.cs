@@ -25,6 +25,7 @@ namespace EnchantedVale.World
             "jardins" => "Jardins de Pedra",
             "arquivo" => "Arquivo dos Elfos",
             "clinica" => "Clínica",
+            "lagocasas" => "Casa vazia",
             "campo" => "Campo Raso",
             "serra" => "Serra Alta",
             "lago" => "Lago Fundo",

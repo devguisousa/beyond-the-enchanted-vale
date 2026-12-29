@@ -21,7 +21,7 @@ namespace EnchantedVale.EditorTools
         [Serializable] class PlaceLayout { public string name; public float width, height; public CaveBox[] solids; public CaveSpot[] objects, marks; }
 
         // longe dos mapas e das regiões. Lugar novo entra no fim: a posição vai para o jogo salvo
-        static readonly string[] PlaceNames = { "capela", "serraria", "casas", "carvoaria", "jardins", "arquivo", "clinica" };
+        static readonly string[] PlaceNames = { "capela", "serraria", "casas", "carvoaria", "jardins", "arquivo", "clinica", "lagocasas" };
         const float PlacesX = 600f, PlacesY = 400f, PlaceStep = 120f;
 
         static PlaceLayout LoadPlace(string name) => JsonUtility.FromJson<PlaceLayout>(File.ReadAllText($"{PlacesFolder}/{name}.json"));
@@ -37,6 +37,7 @@ namespace EnchantedVale.EditorTools
                 if (id == "capela") BuildChapel(LoadPlace(id), area, Effects());
                 else if (id == "serraria") BuildSawmill(LoadPlace(id), area, Effects());
                 else if (id == "clinica") BuildClinic(LoadPlace(id));
+                else if (id == "lagocasas") BuildLakeHouses(LoadPlace(id));
                 else if (id == "arquivo") BuildArchive(LoadPlace(id), area, Effects());
                 else if (id == "jardins") BuildGardens(LoadPlace(id), area, Effects());
                 else if (id == "carvoaria") BuildCharcoalHut(LoadPlace(id));

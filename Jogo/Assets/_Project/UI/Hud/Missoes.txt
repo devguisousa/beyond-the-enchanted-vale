@@ -472,6 +472,35 @@ comeca Cena:pla_fim
   Uma porta baixa, com a tranca do lado de fora. Farinha não foge.
 fim {se RowanVolta;"Mas eu venho." O Garrick repetiu isso três vezes depois que ele saiu.;O gancho não está mais na parede. "Agora não" não é "nunca".}
 
+[estrada] A estrada do lago
+comeca Cena:tra_ferraria
+- Mostrar um bilhete molhado à Marina | Cena:est_marina
+  A Morgana disse que a água dos bilhetes não é daqui. Alguém no vilarejo deve conhecer esse cheiro.
+- Encontrar a Marina na cerca, ao sul de casa | Cena:est_cerca
+  Ela foi mentir para a mãe. Disse que me encontra na estrada fechada.
+- Descer até a vila | Cena:est_vista
+  A placa era nova. Foi ela que pintou.
+- Olhar as três casas que abrem ({feitos}/3) | Cena:est_boias, Cena:est_remos, Cena:est_rede
+  A das boias, a dos remos e a da rede. Se ela gritar, eu pergunto primeiro.
+- Escrever o que aconteceu em Lago Fundo | Voltaram
+  Pratos, riscos de giz, duas colunas com os mesmos nomes.
+  > Eles perderam o juízo, um por um. | juizo
+  > Alguém voltava com o rosto de quem fazia falta. | rosto
+  > Era uma pessoa só, querendo entrar. | porta
+- Achar a Marina, na casa da ponta | Cena:est_ponta
+  {se Escolha:voltaram=juizo;Escrevi que perderam o juízo. Mas sessenta e uma pessoas não sonham o mesmo sonho.;Viraram os espelhos por pena. Eu não esperava essa palavra aqui.}
+fim O frasco era dela, e está vazio. As pegadas descem para o porto.
+
+[rede] Rede de dois
+comeca Cena:est_ponta
+- Ir ao rancho das redes, do outro lado do lago | Cena:red_otavio
+  Tem alguém martelando. Se for quem eu penso, ele já sentiu falta do martelo.
+- Puxar a rede com o Otávio, no trapiche | Cena:red_pesca
+  O almoço ainda está nadando.
+- Almoçar com os dois, perto do fogo | Cena:red_almoco
+  Eles implicam um com o outro como quem dá a mão.
+fim "Não olha a cara. Escuta." A chave do porto estava no bolso dele o tempo todo.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -647,6 +676,16 @@ fim {se RowanVolta;"Mas eu venho." O Garrick repetiu isso três vezes depois que
 @fala GarrickFirstMeeting > tra_garrick | Cena:pla_fim
 @perto a:10.1,44 3.6 0-24 > tra_rowan | Cena:tra_garrick
 @fala GarrickFirstMeeting > tra_ferraria | Cena:tra_rowan
+@fala MarinaFirstMeeting > est_marina | Cena:tra_ferraria
+@perto v:35,24 4 0-24 > est_cerca | Cena:est_marina
+@perto l:1920,640 5 0-24 > est_vista | Cena:est_cerca
+@fala LakeTable > est_boias | Cena:est_vista
+@fala LakeChalk > est_remos | Cena:est_vista
+@fala LakeList > est_rede | Cena:est_vista
+@perto l:1034,2330 4 0-24 > est_ponta | Voltaram
+@perto l:3080,1420 6 0-24 > red_otavio | Cena:est_ponta
+@perto l:2640,1456 3.4 0-24 > red_pesca | Cena:red_otavio
+@perto l:3008,1340 4 0-24 > red_almoco | Cena:red_pesca
 # as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
 @dorme cama > noite_tres | Cena:sopa_panela
 @dorme cama > noite_dente | Cena:noite_tres

@@ -352,7 +352,7 @@ namespace EnchantedVale.Story
         IEnumerator Perform(SceneStep step)
         {
             // a caixa que abriu só para a fala sai da frente quando a cena se mexe
-            if (openedForLine && step.Kind is StepKind.Walk or StepKind.Place or StepKind.Camera or StepKind.Dark or StepKind.Glimpse or StepKind.Carry or StepKind.Title or StepKind.Game or StepKind.Hammer or StepKind.Chase or StepKind.Snuff or StepKind.Stage)
+            if (openedForLine && step.Kind is StepKind.Walk or StepKind.Place or StepKind.Camera or StepKind.Dark or StepKind.Glimpse or StepKind.Carry or StepKind.Title or StepKind.Game or StepKind.Hammer or StepKind.Net or StepKind.Chase or StepKind.Snuff or StepKind.Stage)
             {
                 openedForLine = false;
                 stage.Close();
@@ -389,6 +389,7 @@ namespace EnchantedVale.Story
                 case StepKind.Game: yield return SkipRope(step.Target); break;
                 case StepKind.Chase: yield return Chase(step.Target); break;
                 case StepKind.Hammer: yield return HammerIron(step.Target); break;
+                case StepKind.Net: yield return PullNet(step.Target); break;
                 case StepKind.Stage: if (!skipping || step.Target.Length == 0) stage.Open(step.Target); break;
             }
         }
@@ -518,6 +519,24 @@ namespace EnchantedVale.Story
                 n => { if (n >= HammerGame.Good) player.Story.Add(goodMark); });
             Put(smith, stand);
             hero.View.ClearOverride();
+            Hide();
+        }
+
+        /// <summary>No trapiche: o Otávio solta, o jogador puxa, e a Marina conta. O anel fecha na boia, à frente dos dois.</summary>
+        IEnumerator PullNet(string goodMark)
+        {
+            if (skipping) yield break;
+            Actor hero = Find(HeroActor), fisher = Find("otavio"), caller = Find("marina");
+            Vector2 stand = fisher.Body.position, mine = hero.Body.position, anvil = hammer.transform.position;
+            hammer.transform.position = (stand + mine) / 2f + new Vector2(0f, 1.3f);
+            yield return hammer.Play(
+                loose => Put(fisher, stand + Vector2.left * (loose ? 0.0625f : 0f)),
+                frame => Put(hero, mine + Vector2.right * (frame < 0 ? 0f : 0.125f)),
+                words => Shout(caller, words), () => skipping,
+                n => { if (n >= HammerGame.Good) player.Story.Add(goodMark); }, iron: false);
+            hammer.transform.position = anvil;
+            Put(fisher, stand);
+            Put(hero, mine);
             Hide();
         }
 

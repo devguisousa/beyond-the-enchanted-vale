@@ -1146,18 +1146,6 @@
 [lago_virado] DeepLakeBoat | Barco
 - Alguém virou o barco pra ele não encher de chuva. Pretendia voltar.
 
-[lago_boias] DeepLakeBuoyHouse | Casa
-- Três boias na parede, uma pra cada pessoa. A menor é nova.
-- Pela janela, dá pra ver um espelho. Está virado pra parede.
-
-[lago_remos] DeepLakeOarHouse | Casa
-- Os remos ficaram encostados na porta. Pescador não vai a lugar nenhum sem remo.
-* Alguém arrastou uma cadeira lá dentro. Devagar.
-
-[lago_casa_rede] DeepLakeNetHouse | Casa
-- A rede foi remendada até a metade. A agulha ainda está presa no nó.
-- Aqui também viraram o espelho.
-
 [lago_fechada] DeepLakeBoardedHouse | Casa
 - As tábuas foram bem pregadas, sem pressa. Quem fechou esta casa não estava fugindo.
 
@@ -1228,3 +1216,24 @@
 
 [lago_varal_otavio] OtavioNet | Rede
 - Esta foi remendada há pouco. O nó é igual ao que o Otávio faz.
+
+# ------------------------------------------------------------ Lago Fundo, dentro das casas
+
+[lc_mesa] LakeTable | Mesa
+- Quatro pratos. Três criaram limo.
+~ O quarto prato continua limpo.
+
+[lc_espelho] LakeMirror | Espelho
+- Está virado para a parede. Alguém amarrou o barbante com cuidado, para não cair.
+
+[lc_cadeira] LakeChair | Cadeira
+- Virada para a porta. O assento está gasto de quem espera.
+
+[lc_riscos] LakeChalk | Parede
+- Riscos de giz. Vinte e oito.
+
+[lc_lista] LakeList | Folha
+- "Quem foi." "Quem voltou." Os mesmos nomes.
+
+[lc_rede] LakeNet | Rede
+- Remendada até a metade. A agulha ficou presa no nó.

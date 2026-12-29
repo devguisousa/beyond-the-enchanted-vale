@@ -27,12 +27,55 @@ namespace EnchantedVale.EditorTools
             }
             FollowMark(root, "Low Lake", LowLake, Array.Empty<SpriteLoop>(), new[] { shoal }, Array.Empty<SpriteRenderer>(), deep.GetComponents<Collider2D>().ToArray());
 
+            LinkLakeHouses(root, region);
+
+            // o fogo do rancho, aceso desde que o Otávio voltou
+            var pit = region.objects.Where(o => o.name == "fogueira").First();
+            var flames = Enumerable.Range(0, 4).Select(i => ArtImporter.ImportSingle($"{art}/chama_{i}.png", 0.5f, 0f)).ToArray();
+            var fire = LifeSprite(root, "Ranch Fire", flames[0], 1, ToWorld(pit.x, pit.baseY - 12f), shines: true);
+            Animate(fire.gameObject, flames, 8f);
+            Glow(fire.transform, "Ranch Fire Light", fire.transform.position + Vector3.up * 0.4f, new Color(1f, 0.62f, 0.28f), 1.3f, 7f).gameObject.AddComponent<FireFlicker>();
+            During(fire.gameObject, "Cena:est_ponta", string.Empty);
+
             // de dia, a taverna está escura. À noite, acende, e não há ninguém dentro
             var tavern = region.objects.First(o => o.name == "taverna");
             var panes = LifeSprite(root, "Tavern Glow", RuinSprite(art, "taverna_luz", ruins["taverna"].sort), 1, ToWorld(tavern.x, tavern.baseY), shines: true);
             SetReferences(panes.gameObject.AddComponent<NightGlow>(), ("sprite", panes), ("lamp", FlameOf(root, "taverna")));
             var lantern = FlameOf(root, "rancho");
             SetReferences(lantern.gameObject.AddComponent<NightGlow>(), ("lamp", lantern));
+        }
+
+        /// <summary>As portas da vila que abrem. A da ponta só cede quando a história deixa.</summary>
+        static void LinkLakeHouses(Transform root, RegionLayout region)
+        {
+            Placement House(string name, float x, float y) => region.objects.Where(o => o.name == name).OrderBy(o => Vector2.Distance(new Vector2(o.x, o.baseY), new Vector2(x, y))).First();
+            foreach (var (house, via, side, needs) in new[] { (House("casa_estaca3", 1340f, 1140f), "boias", 31f, ""), (House("casa_estaca1", 880f, 1120f), "remos", 29f, ""), (House("casa_estaca2", 800f, 1500f), "rede", -31f, ""), (House("casa_ponta", 1034f, 2272f), "ponta", 0f, "Fellen:porta") })
+                PlaceGate(root, "lago", "lagocasas", via, "Entrar", ToWorld(house.x + side, house.baseY - 2f), new Vector2(34f, 16f), 62f, ToWorld(house.x + side, house.baseY + 26f), Vector2.down, needs: needs);
+        }
+
+        /// <summary>As casas por dentro, todas na mesma cena e longe umas das outras. O que há nelas vem de Arte/pixellab/lago_casas.py.</summary>
+        static void BuildLakeHouses(PlaceLayout place)
+        {
+            var root = BuildPlaceShell(place);
+            foreach (var o in place.objects)
+            {
+                bool onWall = o.name is "espelho_virado" or "espelho_pano" or "riscos" or "lista" or "retrato" or "trincos";
+                var piece = NewSprite(o.name, ArtImporter.ImportSingle($"{PlacesArt}/{place.name}/{o.name}.png", 0.5f, onWall ? 0f : 4f), onWall ? -20 : 0);
+                piece.transform.SetParent(root, false);
+                piece.transform.position = InPlace(place, o.x, o.baseY);
+                if (onWall) continue;
+                float half = piece.sprite.rect.width / 2f - 4f, depth = o.name.StartsWith("cama") ? 78f : o.name == "mesa_quatro" ? 30f : 10f;
+                AddBox(piece.gameObject, new Rect(-half, 0f, half * 2f, depth), 4f);
+            }
+            foreach (var (mark, text) in new[] { ("boias_mesa", "lc_mesa"), ("boias_espelho", "lc_espelho"), ("remos_cadeira", "lc_cadeira"), ("remos_riscos", "lc_riscos"), ("remos_espelho", "lc_espelho"), ("rede_lista", "lc_lista"), ("rede_espelho", "lc_espelho"), ("rede_rede", "lc_rede") })
+                Examine(root, text, MarkIn(place, mark), 56f, 50f, "Olhar");
+            foreach (var room in new[] { "boias", "remos", "rede", "ponta" })
+            {
+                // luz fria da janela, e nada aceso
+                Glow(root, "Window Light", MarkIn(place, room + "_luz"), new Color(0.62f, 0.78f, 0.84f), 1.7f, 9.5f);
+                var door = MarkIn(place, room + "_porta");
+                PlaceGate(root, "lagocasas", "lago", room, "Sair", door + Vector3.down * (6f / Ppu), new Vector2(50f, 16f), 8f, door + Vector3.up * 0.7f, Vector2.up);
+            }
         }
 
         static Light2D FlameOf(Transform root, string ruin) => root.GetComponentsInChildren<Light2D>().First(l => l.name == "Flame" && l.transform.parent.name == ruin);

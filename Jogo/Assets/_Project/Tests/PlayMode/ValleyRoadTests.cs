@@ -3136,6 +3136,98 @@ namespace EnchantedVale.Tests
             StringAssert.Contains("certidões", GoalNow("arquivo"));
         }
 
+        /// <summary>O que já aconteceu quando o capítulo 6 começa.</summary>
+        static readonly string[] UntilChapterSix = { "FatherPhoto", "primeira_manha", "Lugar:vila", "Abre:mata", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim", "Cena:cap2_livro", "Cena:cap3_volto", "Cena:cap4_fim", "Capitulo:5", "Cena:cap5_ambrose", "Cena:cap5_folha", "Cena:sopa_ideia", "Cena:sopa_dalva", "Cena:sopa_bento", "Cena:sopa_cecilia", "Cena:sopa_panela", "Cena:noite_tres", "Cena:noite_dente", "Cena:noite_voz", "Cena:ferraria_pedido", "Cena:ferraria_rowan", "Cena:ferraria_dia", "GanchoDoRowan", "Escolha:orgulho=falar", "Escolha:frasco=ouvir", "Cena:jardins_chamar", "Cena:jardins_porta", "Cena:jardins_tranca", "Cena:fogo", "Cena:fogo_volta", "Cena:silencio_chamar", "Cena:silencio_fecho", "Cena:silencio_mesa", "Cena:ani_convite", "Cena:ani_bolo", "Cena:ani_miguel", "Cena:ani_lina", "Cena:ani_thorne", "Cena:ani_festa", "Cena:arq_entrega", "Cena:arq_nascimentos", "Cena:arq_partidas", "Cena:arq_elfos", "Cena:arq_metrius", "Certidoes", "Cena:sil_pegar", "Metrius:vencido", "Cena:sil_coroa", "Cena:sil_casa", "Capitulo:6", "GarrickFirstMeeting", "RowanFirstMeeting", "HazelFirstMeeting", "MarinaFirstMeeting", "MiguelFirstMeeting", "LinaFirstMeeting", "ThorneFirstMeeting", "CeciliaFirstMeeting", "BentoFirstMeeting", "EleanorFirstMeeting", "MorganaFirstMeeting", "SebastiaoFirstMeeting" };
+
+        /// <summary>Capítulo 6, missões 5 e 6: a cerca, a vila vazia, as três casas, a rede e a chave do porto.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator CapituloSeisAEstradaDoLago()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            foreach (var mark in UntilChapterSix.Concat(new[] { "Cena:bil_praca", "Cena:bil_cecilia", "Cena:bil_bento", "Cena:bil_eleanor", "Bilhetes", "Cena:bil_morgana", "Cena:cham_escada", "Cena:cham_telhado", "Cena:pla_chegada", "Cena:pla_cha", "Cena:pla_sebastiao", "Cena:pla_desenho", "Cena:pla_fim", "Cena:tra_garrick", "Cena:tra_rowan", "Cena:tra_ferraria" })) player.Story.Add(mark);
+            player.GetComponent<HeroCombat>().Shelter(99999f);
+            HammerGame.PlaysItself = true;
+            var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
+            Vector2 At(string place) => stageDirector.TryPoint(place, out var point) ? point : throw new ArgumentException(place);
+            IEnumerator Settle(string region)
+            {
+                for (float limit = Time.time + 25f; (loader.Loaded != region || loader.IsBusy) && Time.time < limit;) yield return null;
+                Assert.AreEqual(region, loader.Loaded);
+                yield return new WaitForSeconds(0.4f);
+            }
+            IEnumerator Watch(string scene, params (string line, string shot)[] shots)
+            {
+                for (float limit = Time.time + 8f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+                var wanted = new Queue<(string line, string shot)>(shots);
+                for (float limit = Time.time + 240f; (stageDirector.IsPlaying || !player.CanAct) && Time.time < limit;)
+                {
+                    if (wanted.Count > 0 && stageDirector.Line.Contains(wanted.Peek().line))
+                    {
+                        var (_, shot) = wanted.Dequeue();
+                        yield return new WaitForSeconds(1f);
+                        if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, shot);
+                    }
+                    yield return Tap(stageDirector.IsAsking ? Key.Digit1 : Key.Enter);
+                }
+                Assert.IsTrue(player.Story.Has("Cena:" + scene), scene);
+                Assert.IsEmpty(wanted.Select(w => w.line), scene + ": faltou uma fala");
+            }
+
+            // a cerca
+            yield return SetHour(9f);
+            StringAssert.Contains("Marina", GoalNow("estrada"));
+            var marina = GameObject.Find("Marina").GetComponent<DialogueTrigger>();
+            player.Teleport((Vector2)marina.transform.position + Vector2.down * 0.8f, Vector2.up);
+            yield return new WaitForSeconds(0.3f);
+            marina.Interact(player);
+            yield return Watch("est_marina", ("ferro no fundo", "est_marina"));
+            player.Teleport(At("v:35,23"), Vector2.down);
+            yield return Watch("est_cerca", ("Este ano, eu", "est_cerca"));
+            Assert.IsTrue(player.Story.Has("Abre:lago"));
+
+            // a vila
+            player.Teleport(RegionGate.Between("vale", "lago").transform.position);
+            yield return Settle("lago");
+            player.Teleport(At("l:1920,600"), Vector2.down);
+            yield return Watch("est_vista", ("Cadê todo mundo", "est_vista"), ("quarta anterior", "est_ofelia"));
+            foreach (var (via, text, scene, line) in new[] { ("boias", "lc_mesa", "est_boias", "Três criaram limo"), ("remos", "lc_riscos", "est_remos", "Noite 28"), ("rede", "lc_lista", "est_rede", "por pena") })
+            {
+                var door = PlaceDoor.Between("lago", "lagocasas", via);
+                Assert.IsTrue(WayFinder.IsFree(door.Arrival), via + ": sai em chão livre");
+                Assert.IsTrue(Enumerable.Range(0, 16).Any(i => WayFinder.IsFree(door.Position + new Vector2(Mathf.Cos(i * Mathf.PI / 8f), Mathf.Sin(i * Mathf.PI / 8f)) * 0.8f)), via + ": dá para chegar à porta");
+                door.Interact(player);
+                yield return Settle("lagocasas");
+                Assert.IsNull(PlaceDoor.Between("lago", "lagocasas", "ponta"));
+                var thing = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).First(d => d.name == text);
+                player.Teleport((Vector2)thing.transform.position + Vector2.down * 0.55f, Vector2.up);
+                yield return new WaitForSeconds(0.4f);
+                if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "casa_" + via);
+                thing.Interact(player);
+                yield return Watch(scene, (line, scene));
+                PlaceDoor.Between("lagocasas", "lago", via).Interact(player);
+                yield return Settle("lago");
+            }
+            StringAssert.Contains("Escrever", GoalNow("estrada"));
+            player.Story.Add("Voltaram");
+            player.Story.Add("Escolha:voltaram=rosto");
+            Assert.IsNull(PlaceDoor.Between("lago", "lagocasas", "ponta").HintFor(player), "a casa da ponta continua trancada");
+            player.Teleport(At("l:1034,2370"), Vector2.up);
+            yield return Watch("est_ponta", ("Tem um frasco vazio", "est_ponta"));
+            Assert.IsNull(GoalNow("estrada"));
+
+            // a rede
+            player.Teleport(At("l:3060,1500"), Vector2.up);
+            yield return Watch("red_otavio", ("Meu martelo", "red_otavio"));
+            player.Teleport(At("l:2640,1456"), Vector2.left);
+            yield return Watch("red_pesca", ("Olha ISSO", "red_pesca"));
+            Assert.IsTrue(player.Story.Has("Rede:boa"));
+            player.Teleport(At("l:3008,1380"), Vector2.up);
+            yield return Watch("red_almoco", ("voltavam com cinco", "red_almoco"), ("mão direita", "red_irmao"));
+            Assert.IsTrue(player.Story.Has("ChaveDoPorto"));
+            Assert.IsNull(GoalNow("rede"));
+        }
+
         /// <summary>Capítulo 6, missões 1 a 4: os bilhetes, as chaminés, o plantão e a tranca, com os dois desfechos entre pai e filho.</summary>
         [UnityTest, Timeout(900000)]
         public IEnumerator CapituloSeisDosBilhetesATranca([Values("volta", "longe")] string ending)
@@ -3143,7 +3235,7 @@ namespace EnchantedVale.Tests
             var folder = ending == "volta" ? Environment.GetEnvironmentVariable("VALE_SHOTS") : null;
             string Pic(string name) => folder == null ? null : name;
             yield return BeginStory();
-            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Abre:mata", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim", "Cena:cap2_livro", "Cena:cap3_volto", "Cena:cap4_fim", "Capitulo:5", "Cena:cap5_ambrose", "Cena:cap5_folha", "Cena:sopa_ideia", "Cena:sopa_dalva", "Cena:sopa_bento", "Cena:sopa_cecilia", "Cena:sopa_panela", "Cena:noite_tres", "Cena:noite_dente", "Cena:noite_voz", "Cena:ferraria_pedido", "Cena:ferraria_rowan", "Cena:ferraria_dia", "GanchoDoRowan", "Escolha:orgulho=falar", "Escolha:frasco=ouvir", "Cena:jardins_chamar", "Cena:jardins_porta", "Cena:jardins_tranca", "Cena:fogo", "Cena:fogo_volta", "Cena:silencio_chamar", "Cena:silencio_fecho", "Cena:silencio_mesa", "Cena:ani_convite", "Cena:ani_bolo", "Cena:ani_miguel", "Cena:ani_lina", "Cena:ani_thorne", "Cena:ani_festa", "Cena:arq_entrega", "Cena:arq_nascimentos", "Cena:arq_partidas", "Cena:arq_elfos", "Cena:arq_metrius", "Certidoes", "Cena:sil_pegar", "Metrius:vencido", "Cena:sil_coroa", "Cena:sil_casa", "Capitulo:6", "GarrickFirstMeeting", "RowanFirstMeeting", "HazelFirstMeeting", "MarinaFirstMeeting", "MiguelFirstMeeting", "LinaFirstMeeting", "ThorneFirstMeeting", "CeciliaFirstMeeting", "BentoFirstMeeting", "EleanorFirstMeeting", "MorganaFirstMeeting", "SebastiaoFirstMeeting" }) player.Story.Add(mark);
+            foreach (var mark in UntilChapterSix) player.Story.Add(mark);
             player.GetComponent<HeroCombat>().Shelter(99999f);
             var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
             var answer = ending == "volta" ? Key.Digit1 : Key.Digit3;

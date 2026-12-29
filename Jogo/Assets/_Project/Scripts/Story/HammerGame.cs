@@ -32,7 +32,8 @@ namespace EnchantedVale.Story
 
         /// <param name="smith">Ergue e baixa o corpo do ferreiro na batida dele.</param>
         /// <param name="swing">O quadro do golpe do herói. Negativo: parado.</param>
-        public IEnumerator Play(Action<bool> smith, Action<int> swing, Action<string> say, Func<bool> quit, Action<int> done)
+        /// <param name="iron">Verdadeiro na bigorna. Falso no lago: puxar rede tem o mesmo ritmo, com outro som.</param>
+        public IEnumerator Play(Action<bool> smith, Action<int> swing, Action<string> say, Func<bool> quit, Action<int> done, bool iron = true)
         {
             int good = 0;
             image.enabled = true;
@@ -40,7 +41,7 @@ namespace EnchantedVale.Story
             {
                 float beat = Mathf.Lerp(FirstBeat, LastBeat, blow / (Blows - 1f)), target = beat * Strike, struck = -1f;
                 bool hit = false;
-                SoundPlayer.Play(Sfx.Forge, 0.6f);
+                SoundPlayer.Play(iron ? Sfx.Forge : Sfx.Rustle, 0.6f);
                 yield return null;
                 for (float t = 0f; t < beat && !quit(); t += Time.deltaTime)
                 {
@@ -49,11 +50,11 @@ namespace EnchantedVale.Story
                     {
                         struck = t;
                         hit = Mathf.Abs(t - target) <= Window;
-                        SoundPlayer.Play(hit ? Sfx.Forge : Sfx.Block);
+                        SoundPlayer.Play(iron ? hit ? Sfx.Forge : Sfx.Block : hit ? Sfx.Water : Sfx.BubblePop);
                         if (hit)
                         {
                             good++;
-                            CameraShake.Kick(1.2f);
+                            if (iron) CameraShake.Kick(1.2f);
                         }
                         say(hit ? good.ToString() : t < target ? "Cedo!" : "Tarde!");
                     }
@@ -64,7 +65,7 @@ namespace EnchantedVale.Story
                     image.sprite = since < 0f ? ring[Mathf.Min(ring.Length - 1, (int)(t / target * (ring.Length - 1)))] : hit && spark < sparks.Length ? sparks[spark] : null;
                     yield return null;
                 }
-                if (struck < 0f && !quit()) say("Bate!");
+                if (struck < 0f && !quit()) say(iron ? "Bate!" : "Puxa!");
             }
             swing(-1);
             image.enabled = false;

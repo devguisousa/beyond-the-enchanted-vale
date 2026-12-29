@@ -5638,6 +5638,326 @@ garrick triste: ...Não falou.
 :fim
 @espera 1.6
 
+# ------------------------------------------------------------ capítulo 6, missão 5: a estrada do lago
+
+[est_marina]
+@segue heroi
+@vira heroi marina
+@vira marina heroi
+heroi: Marina. Cheira isso.
+marina surpresa: Bom dia pra você também.
+@espera 1
+ninguem: Ela cheira o bilhete. O sorriso vai embora devagar.
+@espera 1.4
+marina fechada: Isso não é água do rio.
+heroi: Você conhece?
+@espera 1.6
+marina triste: Água parada, com ferro no fundo. Esse cheiro não sai do avental. Pode ferver.
+@espera 1
+marina: É de Lago Fundo. Eu atendia lá. Toda quarta-feira.
+heroi: A estrada do lago tá fechada.
+marina fechada: Tá.
+@espera 1.8
+heroi: Então eu vou pela mata.
+marina brava: Você não vai sozinh{o|a}. Nem pela mata, nem por lugar nenhum.
+@espera 1.4
+marina calma: Me dá uma hora. Eu preciso deixar a janta das crianças e mentir pra minha mãe.
+heroi: Mentir o quê?
+marina feliz: Que eu vou descansar.
+
+[est_cerca]
+@segue heroi
+@poe marina v:35.7,24.5 sul
+@anda heroi v:34.3,24.5 1.6
+@vira heroi sul
+@espera 1
+heroi: "Caminho do lago fechado." A tinta ainda tá brilhando.
+marina: Todo ano alguém pinta de novo.
+heroi: Quem?
+@espera 2
+marina triste: Este ano, eu.
+@espera 2.2
+@vira heroi marina
+heroi: E hoje você abre.
+@vira marina heroi
+marina calma: Hoje eu abro. Eu trouxe o martelo do Otávio.
+heroi: Ele sabe?
+marina: Que eu vim, não. Do martelo, ele vai sentir falta em uns dez minutos.
+@escuro
+@som RockBreak
+@espera 0.7
+@som RockBreak
+@espera 0.7
+@som HeavyStep
+@lembra Abre:lago
+@espera 0.8
+@claro
+@espera 0.8
+marina: Se eu falar "corre", você corre.
+heroi: E você?
+marina feliz: Eu sou médica. Eu ando rápido, com dignidade.
+
+[est_vista]
+@segue heroi
+@poe marina l:1990,650 oeste
+@anda heroi l:1920,664 1.6
+@vira heroi sul
+@vira marina sul
+@espera 0.8
+@camera l:1920,1060 2.4
+@espera 1
+@camera l:1080,1240 3
+@espera 0.8
+@camera l:1960,2480 3.4
+@espera 1
+@segue heroi
+heroi: Cadê todo mundo?
+@espera 1.6
+marina triste: Eram sessenta e uma pessoas. Eu sabia o nome de todas. E o joelho.
+heroi: O joelho?
+marina feliz: Pescador é só joelho, {nome}.
+@espera 2
+marina triste: Uma quarta eu cheguei, e a dona Ofélia tava na janela. Ela acenou, e eu acenei.
+@espera 2
+marina triste: Eu tinha enterrado a dona Ofélia na quarta anterior.
+@espera 2.6
+heroi: O que você fez?
+marina fechada: Atendi os joelhos. Fui pra casa. Não contei pra ninguém.
+@espera 2
+marina: Três casas ainda abrem. A das boias, a dos remos e a da rede. Olha você, que eu olho a da ponta.
+heroi: A gente vai se separar?
+marina calma: São duas casas de distância. Se precisar, grita.
+@espera 1.2
+marina fechada: Se EU gritar, me pergunta uma coisa que só eu sei. Antes de vir.
+
+[est_boias]
+@segue heroi
+@vira heroi norte
+ninguem: Quatro pratos na mesa. Três criaram limo.
+@espera 1
+ninguem: O quarto está limpo. Nunca foi usado.
+@espera 1
+heroi: Três cadeiras.
+@espera 1.2
+@som Page
+ninguem: Embaixo do prato limpo há um papel dobrado, com letra miúda.
+ninguem: "O pai voltou. Tá molhado, mas é ele. A mãe disse pra eu não perguntar por que ele não come."
+@espera 2.4
+ninguem: "Ele fica sentado olhando a gente jantar. Ele sorri o tempo todo."
+
+[est_remos]
+@segue heroi
+@vira heroi norte
+ninguem: Um risco de giz por noite. Embaixo, alguém foi escrevendo.
+@espera 1
+ninguem: "Noite 1. A Inês bateu. Não abri. A Inês tá no lago faz seis anos."
+@espera 1.8
+ninguem: "Noite 9. Ela sabe o nome do nosso cachorro."
+@espera 1.8
+ninguem: "Noite 17. Tá frio lá fora. Ela só pede pra sentar perto do fogo."
+@espera 2.2
+ninguem: "Noite 28. Abri."
+@espera 2.6
+heroi: Não tem vinte e nove.
+@som FarCreak
+@espera 1.2
+ninguem: A cadeira está virada para a porta.
+
+[est_rede]
+@segue heroi
+@vira heroi norte
+ninguem: Duas colunas. "Quem foi." "Quem voltou." Os nomes são os mesmos.
+@espera 1.6
+heroi: Ela copiou todo mundo.
+@espera 1.2
+ninguem: No pé da folha, em vermelho, outra letra:
+ninguem: "Não é maldade. Ela quer ficar. Mas quando passa na frente do espelho, ela vê, e chora."
+@espera 2.4
+ninguem: "Virem os espelhos. É o que dá pra fazer por ela."
+@espera 2.6
+heroi: Eles viraram por pena.
+
+[est_ponta]
+@segue heroi
+@poe marina l:1034,2322 sul
+@espera 0.6
+@vira heroi marina
+ninguem: A Marina está sentada no degrau, bem onde a pedra afundou. Tem um frasco vazio na mão.
+@espera 1.4
+heroi: O que só você sabe?
+marina surpresa: Hã?
+heroi: Você mandou perguntar.
+@espera 1
+marina feliz: Que o chá tinha sal.
+@espera 1.8
+heroi: É um dos frascos da Morgana.
+marina triste: É.
+heroi: De quem era?
+@espera 2.6
+marina triste: Meu.
+@espera 2.8
+@pergunta frascomarina
+> O que tinha dentro? | dentro
+> Você não precisa me contar agora. | espera
+:dentro
+@espera 2
+marina triste: Eu vou te contar. Eu juro que eu vou.
+@espera 1.4
+marina fechada: Mas não aqui. Não com ela ouvindo.
+@vai pegadas
+:espera
+@espera 2
+marina triste: Preciso. Só não aqui.
+@espera 1.4
+marina fechada: Aqui ela tá ouvindo.
+@vai pegadas
+:pegadas
+@som Whisper
+@espera 1.4
+@camera l:1034,2440 1.6
+@espera 1
+ninguem: Marcas molhadas de pé descalço saem da porta. Vão para a casa de barcos.
+@segue heroi
+@espera 0.8
+heroi: O que tem lá embaixo?
+marina: O porto velho. A água subiu e engoliu. Tá trancado desde então.
+heroi: Quem tem a chave?
+@espera 1.6
+marina brava: O meu marido. Que jura que perdeu.
+@som Forge
+@espera 1.4
+marina surpresa: ...Tem alguém martelando no rancho.
+heroi: Você não disse que ele ia levar dez minutos?
+
+# ------------------------------------------------------------ capítulo 6, missão 6: rede de dois
+
+[red_otavio]
+@segue heroi
+@escuro
+@poe otavio l:3190,1424 oeste
+@poe marina l:3010,1424 leste
+@poe heroi l:2970,1456 leste
+@camera l:3170,1390 0
+@claro
+@espera 1
+otavio: Meu martelo.
+@espera 1.4
+marina: Eu ia devolver.
+otavio: Eu trouxe o outro.
+@espera 2
+otavio: Você abriu a estrada.
+marina fechada: Abri.
+@espera 2.4
+otavio: Então senta. Já que abriu, a gente almoça.
+@espera 1.2
+marina surpresa: Só isso?
+otavio: Tô com fome, Marina. Brigar com fome dá azia.
+@espera 1.4
+@vira otavio heroi
+otavio: Mas o almoço ainda tá nadando. Sabe puxar rede?
+heroi: Não.
+otavio feliz: Ótimo. Eu também não sabia, e ela casou comigo.
+
+[red_pesca]
+@segue heroi
+@escuro
+@poe otavio l:2520,1456 oeste
+@poe heroi l:2590,1456 oeste
+@poe marina l:2672,1450 oeste
+@camera l:2640,1420 0
+@claro
+@espera 0.8
+otavio: Rede de dois é assim: eu solto, você puxa. Aperta E quando o anel fechar na boia.
+marina: Ele vai falar que você puxou cedo. Ele sempre fala.
+@jogo rede Rede:boa
+@espera 0.8
+@se Rede:boa boa
+otavio calma: Fugiu mais do que veio.
+marina feliz: Igual no nosso primeiro encontro.
+otavio surpresa: Você me empurrou na água!
+marina: Você tinha dito que sabia nadar.
+@vai fim
+:boa
+otavio surpresa: Olha isso. Olha ISSO, Marina!
+marina feliz: Nove anos que ele não faz essa cara.
+otavio feliz: Contrata! Eu tô contratando!
+@vai fim
+:fim
+@espera 1
+@som Water
+ninguem: A Marina se abaixa para ajudar. A manga molha até o ombro. Ela não tira o braço da água logo.
+@espera 1.8
+marina triste: Eu tinha esquecido que aqui era bonito.
+@espera 1.6
+otavio triste: Eu não.
+
+[red_almoco]
+@segue heroi
+@escuro
+@passa 1
+@poe otavio l:3068,1306 oeste
+@poe marina l:2946,1306 leste
+@poe heroi l:3008,1350 norte
+@camera l:3080,1290 0
+@claro
+@som Eat
+@espera 1.2
+heroi: Tá muito bom.
+otavio feliz: É o sal. Este lado do lago é salgado.
+marina feliz: É que não fui eu que fiz.
+@espera 1.8
+@pergunta lago
+> Por que fecharam a estrada? | estrada
+> Você sente falta daqui? | falta
+:falta
+@espera 1.6
+otavio triste: Todo dia, às cinco da manhã.
+@espera 1.4
+otavio: Eu acordo, calço a bota, e aí eu lembro.
+@vai estrada
+:estrada
+@espera 2
+otavio fechada: Os barcos saíam com quatro e voltavam com cinco.
+@espera 2.4
+otavio: A gente contava no cais. Um, dois, três, quatro. Cinco.
+@espera 1.8
+otavio: Aí a gente parou de contar.
+@espera 2
+heroi: Quem era o quinto?
+otavio triste: Quem fazia falta.
+@espera 2.6
+otavio triste: Pra mim, veio o meu irmão. Na proa, rindo, com o gorro dele.
+@espera 1.6
+otavio calma: Eu remei uma hora conversando com ele. Foi a melhor conversa da minha vida.
+@espera 2.4
+@vira marina otavio
+marina triste: Você nunca me contou.
+otavio triste: Não.
+@espera 2
+heroi: Como você soube que não era ele?
+@espera 1.8
+otavio: Ele pegou o remo com a mão direita.
+@espera 1.6
+otavio triste: Ela sabe o que todo mundo sabe. Nome, gorro, risada. O que só vocês dois viveram, ela erra.
+@espera 2.4
+otavio: Se um dia ela vier com a cara de alguém seu, não olha a cara. Escuta.
+@espera 2.2
+ninguem: A Marina segura a mão dele. Ele olha para a mão como se fosse a primeira vez.
+@espera 2
+marina triste: Eu também tenho uma coisa que eu não te contei.
+@espera 1.4
+otavio calma: Eu sei.
+marina surpresa: Você sabe?
+otavio: Eu sei que TEM. Você conta quando der.
+@espera 2.4
+@som Page
+otavio: Toma. A chave do porto.
+marina brava: Você falou que perdeu!
+otavio: Eu falei que não sabia onde tava. Tava no meu bolso. Eu não sabia em qual.
+@lembra ChaveDoPorto
+@espera 1
+marina feliz: Eu vou te empurrar na água de novo.
+
 # ------------------------------------------------------------ as noites com a Lina: as três coisas, e o café do dia seguinte
 
 [noite_tres]

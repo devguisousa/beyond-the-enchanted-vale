@@ -671,6 +671,18 @@ def baixio(linha, sem=520):
 
 
 # ------------------------------------------------------------------ o salgueiro
+def chama(k):
+    """Fogo de lenha para a fogueira do rancho. 34x40."""
+    im = tela(34, 40); f = b.ruido(890, 4)
+    for i, (x, h, w) in enumerate(((17, 32, 8), (10, 21, 5.4), (24, 23, 5.4))):
+        alto = h + 3 * math.sin(k * math.pi / 2 + i * 2)
+        for y in range(int(alto)):
+            g = y / alto; mw = w * (1 - g) ** .72 * (1 if g > .12 else .8 + g); dx = 2.4 * math.sin(g * 4 + k * math.pi / 2 + i) * g
+            for u in range(-int(mw), int(mw) + 1):
+                e = abs(u) / (mw + .1) + g * .55 + (f(u * 2 + k * 9, y) - .5) * .3; pt(im, x + u + dx, 38 - y, ru.FOGO[0 if e < .42 else 1 if e < .85 else 2])
+    return im, 38
+
+
 def salgueiro(k):
     """Chorão de galhos que descem até quase o chão e balançam devagar. 168x176."""
     w, h, base = 168, 176, 164; im = tela(w, h); t = tela(w, h); f = k / 4 * math.tau
@@ -709,7 +721,7 @@ FICHAS = {
     "casa_afundada1": (lambda k: casa_afundada(k, 0), 4, [], 0, None), "casa_afundada2": (lambda k: casa_afundada(k, 1), 4, [], 0, None), "remos_fincados1": (lambda: remos_fincados(0), 0, _c(92, 16), 0, None), "remos_fincados2": (lambda: remos_fincados(1), 0, _c(92, 16), 0, None), "varal_capas": (varal_capas, 0, _c(146, 8), 0, None), "varal_capas2": (lambda: varal_capas(True), 0, [], 0, None),
     "taverna": (taverna_apagada, 0, _c(226, 50, 6), 56, (0, 34, .9, 4.2)), "taverna_luz": (taverna_luz, 0, [], 0, None), "igreja": (igreja, 0, _c(184, 50, 2), 56, None), "casarao": (casarao, 0, [(-128, 2, 258, 50)], 56, None), "estatua": (estatua, 4, _c(66, 22), 0, (0, 14, .8, 3.0)),
     "espinheiro1": (lambda: espinheiro(0), 0, _c(26, 8), 0, None), "espinheiro2": (lambda: espinheiro(1), 0, _c(26, 8), 0, None), "espinheiro3": (lambda: espinheiro(2), 0, _c(28, 8), 0, None),
-    "arvore_seca1": (lambda: arvore_seca(0), 0, _c(20, 10), 0, None), "arvore_seca2": (lambda: arvore_seca(1), 0, _c(18, 10), 0, None), "arvore_seca3": (lambda: arvore_seca(2), 0, _c(22, 10), 0, None), "poca1": (lambda: poca(0), 0, [], 0, None), "poca2": (lambda: poca(1), 0, [], 0, None), "rastro": (rastro, 0, [], 0, None),
+    "arvore_seca1": (lambda: arvore_seca(0), 0, _c(20, 10), 0, None), "arvore_seca2": (lambda: arvore_seca(1), 0, _c(18, 10), 0, None), "arvore_seca3": (lambda: arvore_seca(2), 0, _c(22, 10), 0, None), "poca1": (lambda: poca(0), 0, [], 0, None), "poca2": (lambda: poca(1), 0, [], 0, None), "rastro": (rastro, 0, [], 0, None), "chama": (chama, 4, [], 0, None),
     "varal_rede": (varal_rede, 0, _c(122, 8), 0, None), "varal_peixe": (varal_peixe, 0, _c(92, 10), 0, None), "espinhel": (espinhel, 0, _c(28, 10), 0, None),
     "cais_vila": (cais_vila, 0, [], 0, None), "cais_rancho": (cais_rancho, 0, [], 0, None), "cais_barcos": (cais_barcos, 0, [], 0, None), "salgueiro": (salgueiro, 4, _c(30, 14), 60, None),
 }
