@@ -173,6 +173,17 @@ Base: `ROTEIRO.md`, o roteiro v0.3 do diretor (decisão 127) e as decisões apro
 | 11 | O Coração da Escuridão | Quem vem com você, o plano da Lina e a véspera | As três coisas, uma última vez |
 | 12 | O Fim de Uma Era | A travessia, Borius e a escolha | Cada morador mostra a consequência |
 
+### As lutas dos chefes (decisão 184)
+Cada uma tem uma regra só dela. A de Metrius está aprovada. **As outras são direção**, e fecham no capítulo de cada um, junto com o passado do chefe.
+| Chefe | A luta é sobre | Como se vence |
+|---|---|---|
+| Metrius | Ler: o que ele escreve acontece | Devolver o som, com os sinos |
+| Fellen | Desconfiar: ela toma a forma de quem você ama e mistura mentira com verdade. Nunca com rosto de criança atacada | Reconhecer a verdadeira pelo que se viveu com cada pessoa |
+| Dhormyn | Terreno: ele quebra a arena e fecha as saídas | Usar o machado e a força dele contra o lugar |
+| Fyxes | Duelo: tempo e defesa, sem truque | Merecer o respeito dela |
+| Aluzius | Luz: só existe o que a lanterna ilumina | Dominar a luz que revela |
+| Borius | Junta as cinco regras em etapas curtas | A força não basta: aparece quem ficou do seu lado (031) |
+
 ### Capítulo 3 em detalhe: Sussurros na Escuridão
 Quem desaparece é a Edith (decisão 159). **O resto é proposta**, ligado ao que já está no jogo.
 
@@ -212,13 +223,22 @@ Do diretor (decisões 168, 169 e 171 a 175): Metrius, as certidões, a escolha n
 | 1 | A folha arrancada | Mistério | A folha que faltava no caderno passa por baixo da porta, com um "desculpa" em uma quarta letra | Inquietação | Pronta |
 | 2 | Três pedaços | Mistério | Maelis, Edith e Ambrose entregam os pedaços da pedra redonda | Vergonha | Pronta |
 | 3 | A sopa do pai | Convívio: Lina | Os irmãos tentam fazer a sopa dele de memória. Você colhe, escolhe os ingredientes e erra. Eles riem, e depois choram | Saudade | Pronta |
-| 4 | Dia de ferraria | Convívio: Garrick e Rowan | Você passa o dia na forja, no ritmo do martelo. O Rowan faz a primeira peça sozinho, e o pai não sabe dizer que ficou orgulhoso. Você ajuda | Orgulho, alegria | Falta |
+| 4 | Dia de ferraria | Convívio: Garrick e Rowan | Você passa o dia na forja, no ritmo do martelo. O Rowan faz a primeira peça sozinho, e o pai não sabe dizer que ficou orgulhoso. Você ajuda | Orgulho, alegria | Escrita, em teste |
 | 5 | Os jardins de pedra | Mistério | Caverna em círculos, com portas que só abrem por dentro. Estreiam os sinos élficos (106). Diante de uma porta, o Garrick fica quieto demais | Encanto | Falta |
 | 6 | Perto do fogo | Convívio: Garrick | O descanso ao lado do primeiro sino. Ele divide a marmita da Hazel, conta do dia em que o Rowan nasceu e dorme sentado | Ternura | Falta |
 | 7 | O que não faz barulho | Mistério | O som some aos poucos. Metrius escreve que o arquivo só abre para quem entrega uma lembrança verdadeira | Medo | Falta |
 | 8 | Um ano a mais | Convívio: Marina, Clara, Miguel e Lina | O aniversário da Clara. Bolo torto, corrida na praça, e a Marina dança. No fim, você escolhe qual momento do jogo vai contar a Metrius | Alegria | Falta |
 | 9 | O arquivo | Mistério | Os registros, os Elfos e as duas certidões do mesmo dia. O nome está raspado, e a anotação diz "noite de chuva" | Choque | Falta |
 | 10 | O Silencioso | Mistério | Três fases, cada uma com uma lembrança dele, e a escolha da coroa. Em casa, a Lina pergunta o que você achou | Pena | Falta |
+
+**A luta com Metrius (decisão 185).** Ele escreve no chão o que vai fazer, e é sempre verdade.
+| Fase | Regra | O que o jogador faz | Lembrança dele (proposta) |
+|---|---|---|---|
+| 1. O registro | Golpe repetido "já consta" e não pega | Varia arma, golpe carregado, magia e bloqueio perfeito | Jovem, orgulhoso da letra bonita |
+| 2. O silêncio | Música e sons somem. Ele risca partes da tela | Para quando o próprio passo não faz barulho. O Ambrose avisou na missão 2 | O dia em que escreveu a verdade e recebeu a coroa |
+| 3. A página em branco | Bater não adianta. Ele apaga, linha por linha, a lembrança entregue na missão 8 | Toca os três sinos élficos. Cada um racha a coroa | A frase que nunca conseguiu dizer |
+
+Quem cai volta sem repetir a abertura, e ele anota a tentativa. Todo aviso de som também aparece na tela. Só espada, golpe carregado, escudo e magia já bastam para variar.
 
 **Fecho:** duas certidões do mesmo dia, com a mesma letra e finais opostos.
 **Escolhas que ficam guardadas:** se a Nyra vai saber da avó, se você chorou na frente da Lina, como ajudou o Garrick a falar, qual lembrança entregou, e o que fez com a coroa. Quem ouviu o frasco no capítulo 4 já desconfia da tranca, e a cena da porta muda.
