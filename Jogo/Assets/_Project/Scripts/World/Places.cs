@@ -10,6 +10,7 @@ namespace EnchantedVale.World
             "vale" => "Caminho do vale",
             "vila" => "Vilarejo",
             "rio" => "Beira do rio",
+            "riacho" => "Beira do riacho",
             "gruta" => "Gruta",
             "ruina" => "Ruína",
             "estalagem" => "Estalagem",
@@ -20,6 +21,7 @@ namespace EnchantedVale.World
             "capela" => "Capela Afundada",
             "serraria" => "Serraria",
             "casas" => "Casas de Cura",
+            "carvoaria" => "Carvoaria",
             "campo" => "Campo Raso",
             "serra" => "Serra Alta",
             "lago" => "Lago Fundo",
@@ -33,6 +35,7 @@ namespace EnchantedVale.World
         public static string RegionOf(string id) => id switch
         {
             "rio" => "vila",
+            "riacho" => "bosque",
             "vale" or "vila" or "gruta" or "ruina" or "bosque" or "colinas" or "mata" or "campo" or "serra" => id,
             _ => null
         };

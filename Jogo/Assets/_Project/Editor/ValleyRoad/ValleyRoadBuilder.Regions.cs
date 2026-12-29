@@ -28,7 +28,7 @@ namespace EnchantedVale.EditorTools
         [Serializable] class RegionList { public RegionLayout[] regions; public Ruin[] ruins; }
         /// <summary>Uma construção de Arte/pixellab/ruinas.py. x e y a partir do meio da base, em pixels.</summary>
         [Serializable] class Ruin { public string name, changesTo, snuffsTo, sound; public int frames; public float sort, covers, width, height, light, lightX, lightY, lightRadius; public Box[] solids; }
-        [Serializable] class RegionLayout : Layout { public string id, title; public int minLevel, maxLevel; public Placement[] monsters, ores, texts; public Box[] solids; public ChestSpot[] chests; public GateSpot[] gates; }
+        [Serializable] class RegionLayout : Layout { public string id, title; public int minLevel, maxLevel; public float logX, logY; public Placement[] monsters, ores, texts; public Box[] solids; public ChestSpot[] chests; public GateSpot[] gates; }
         [Serializable] class ChestSpot { public float x, baseY; public int coins, count; public string item; }
         [Serializable] class GateSpot { public string to, side; public float x, y, insideX, insideY; }
 
@@ -146,6 +146,7 @@ namespace EnchantedVale.EditorTools
             string art = $"{RegionArt}/{region.id}";
             BuildGround(art, art);
             BuildRegionObjects(root, region, art);
+            if (region.water is { Length: > 0 }) BuildWater(art, root);
             var walls = new GameObject("Walls");
             walls.transform.SetParent(root, false);
             foreach (var s in region.solids)
@@ -167,7 +168,11 @@ namespace EnchantedVale.EditorTools
                 var monster = region.monsters[i];
                 if (region.id == "mata" && Vector2.Distance(new Vector2(monster.x, monster.baseY), new Vector2(2283f, 1560f)) < 160f) During(enemy.gameObject, string.Empty, "Cena:cura", hides: true);
             }
-            if (region.id == "bosque") LinkSawmill(root, region);
+            if (region.id == "bosque")
+            {
+                LinkSawmill(root, region);
+                LinkWoods(root, region, art);
+            }
             if (region.id == "mata")
             {
                 LinkChapel(root, region);

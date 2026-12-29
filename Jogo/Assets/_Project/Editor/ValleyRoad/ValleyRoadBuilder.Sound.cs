@@ -67,8 +67,12 @@ namespace EnchantedVale.EditorTools
                 var (day, night, wind) = r.id switch { "mata" => ("noite", "noite", "Night_1"), "campo" => ("ruina", "noite", "Night_1"), "serra" => ("caverna", "noite", ""), "colinas" => ("vila", "noite", "Birds_1"), _ => ("vale", "noite", "Birds_1") };
                 return new Zone { Name = r.id, Area = regionAreas[i], Day = day, Night = night, LateNight = "Deep_1", AmbienceByDay = wind, AmbienceByNight = "Night_1", Oddities = Outside };
             });
-            var places = PlaceAreas().Select(p => new Zone { Name = p.id, Area = p.area, Day = "ruina", AmbienceByDay = "gotas", Hard = true, Oddities = Below });
-            return places.Concat(caves).Concat(rooms).Concat(regions).Concat(new[]
+            var places = PlaceAreas().Select(p => p.id == "carvoaria" ? new Zone { Name = p.id, Area = p.area, Day = "interior", Hard = true } : new Zone { Name = p.id, Area = p.area, Day = "ruina", AmbienceByDay = "gotas", Hard = true, Oddities = Below });
+            // onde o riacho do Bosque se ouve: da nascente ao vau, e do vau à roda
+            int woods = Array.FindIndex(Regions, r => r.id == "bosque");
+            Rect Beside(float x0, float y0, float x1, float y1) => new(regionAreas[woods].xMin + x0, regionAreas[woods].yMax - y1, x1 - x0, y1 - y0);
+            var brook = new[] { Beside(37f, 9f, 53f, 29f), Beside(49f, 28f, 72f, 38f), Beside(72f, 34f, 128f, 45f) }.Select(a => new Zone { Name = "riacho", Area = a, Day = "vale", Night = "noite", LateNight = "Deep_1", AmbienceByDay = "River_1", AmbienceByNight = "River_1", Oddities = Outside });
+            return places.Concat(brook).Concat(caves).Concat(rooms).Concat(regions).Concat(new[]
             {
                 new Zone { Name = "casa", Area = new Rect(RoomOrigin, RoomSize / Ppu), Day = "interior", Hard = true },
                 new Zone { Name = "rio", Area = new Rect(VillageOrigin.x, VillageOrigin.y + villageSize.y - RiverBottom, villageSize.x, RiverBottom - RiverTop), Day = "vila", Night = "noite", LateNight = "Deep_1", AmbienceByDay = "River_1", Oddities = Outside },

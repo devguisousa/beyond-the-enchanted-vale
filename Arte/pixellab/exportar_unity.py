@@ -15,6 +15,7 @@ import agua  # noqa: E402
 import capela  # noqa: E402
 import serraria  # noqa: E402
 import casas_de_cura  # noqa: E402
+import carvoaria  # noqa: E402
 import arquivo  # noqa: E402
 import caverna  # noqa: E402
 import combate  # noqa: E402
@@ -123,7 +124,7 @@ def disposicoes():
     aldeia_mapa["objects"] = [o for o in aldeia_mapa["objects"] if o["name"] != "lago"]
     aldeia_mapa["water"] = [{"art": n, "x": x, "y": y, "frames": len(q)} for n, q, x, y in aguas]
     aldeia_mapa["waterSolids"] = [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in caixas]
-    json.dump(aldeia_mapa, open(f"{ed}/village_layout.json", "w")); regioes.arte(pasta("Environments", "Regions")); regioes.exportar(ed); return ed
+    json.dump(aldeia_mapa, open(f"{ed}/village_layout.json", "w")); regioes.arte(pasta("Environments", "Regions")); regioes.exportar(ed, pasta("Environments", "Regions")); return ed
 
 
 def main():
@@ -205,6 +206,7 @@ def main():
     serraria.exportar(pasta("Environments", "Places", "serraria"), f"{ed}/Places/serraria.json")
     arquivo.exportar()
     serraria.caderno_do_pai().save(f"{pasta('UI', 'Portraits')}/quadro_pai_0.png"); serraria.manivela().crop((1, 1, 17, 17)).save(f"{pasta('Farming')}/icone_manivela.png")
+    carvoaria.exportar(pasta("Environments", "Places", "carvoaria"), f"{ed}/Places/carvoaria.json")
     casas_de_cura.exportar(pasta("Environments", "Places", "casas"), f"{ed}/Places/casas.json")
     capela.exportar(pasta("Environments", "Places", "capela"), f"{ed}/Places/capela.json")
     json.dump({"rooms": [{"name": n, "width": w, "height": h, "furniture": [{"name": p, "x": x, "baseY": y, "width": a, "depth": d} for p, x, y, a, d in mob]} for n, (w, h, mob) in salas.MOBILIA.items()]}, open(f"{ed}/rooms_layout.json", "w"))

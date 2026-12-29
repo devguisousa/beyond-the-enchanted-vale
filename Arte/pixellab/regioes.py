@@ -13,6 +13,8 @@ from collections import deque
 from PIL import Image
 
 sys.dont_write_bytecode = True
+import agua  # noqa: E402
+import bosque  # noqa: E402,F401  (põe as peças do Bosque na lista de ruinas)
 import mapa  # noqa: E402
 import montar as m  # noqa: E402
 import ruinas  # noqa: E402
@@ -31,13 +33,21 @@ SOLTAS = ("cogumelos", "toco", "marco1", "marco2", "marco3", "placa", "lampiao",
 REGIOES = {
     "bosque": {
         "nome": "Bosque Dourado", "tam": (128, 88), "sem": 11, "bioma": "outono", "nivel": (3, 6), "mata": (("arvore2", 5), ("arvore1", 4), ("arvore5", 1), ("arvore7", 1)),
-        "lugares": {"norte": (96, 12, 7, 5), "encruza": (84, 32, 6, 4), "serraria": (104, 46, 10, 7), "pomar": (58, 22, 11, 7), "ponto": (60, 48, 6, 4), "velho": (28, 18, 8, 6), "fogueira": (30, 46, 9, 6), "colina": (84, 68, 10, 7), "fundo": (52, 74, 9, 6), "toca": (18, 72, 8, 6), "cedro": (112, 74, 7, 6), "segredo1": (116, 22, 4, 3), "segredo2": (8, 34, 4, 3), "segredo3": (68, 82, 4, 2.6)},
-        "trilhas": [("norte", "encruza", 1), ("encruza", "serraria", 1), ("encruza", "pomar", .9), ("encruza", "ponto", .9), ("ponto", "pomar", .7), ("pomar", "velho", .8), ("velho", "fogueira", .7), ("fogueira", "ponto", .9), ("ponto", "colina", .8), ("colina", "serraria", .7), ("colina", "fundo", .8), ("fundo", "toca", .8), ("toca", "fogueira", .7), ("colina", "cedro", .7), ("norte", "segredo1", "s"), ("velho", "segredo2", "s"), ("fundo", "segredo3", "s")],
+        "lugares": {"norte": (96, 18, 7, 4.6), "encruza": (84, 31, 6, 4), "ponte": (91.5, 38.4, 2.2, 3.4), "serraria": (104, 46, 10, 7), "margem": (79, 45.4, 7.5, 3.4), "pomar": (60, 21, 11, 7), "vau": (60, 33, 3, 2.6), "ponto": (61, 48, 6, 4), "nascente": (42.4, 14, 4.4, 4), "quebrada": (44.4, 20.6, 4, 2), "velho": (28, 19, 7, 6), "caca": (16.5, 9, 5, 3.6), "fogueira": (28, 41, 8, 5), "carvoaria": (43, 52, 9.5, 6), "colina": (84, 68, 10, 7), "fundo": (54, 74, 9, 6), "toca": (18, 70, 8, 6), "cedro": (112, 73, 8, 6.4), "segredo1": (116, 22, 4, 3), "segredo2": (8, 32, 4, 3), "segredo3": (70, 82, 4, 2.6)},
+        "trilhas": [("norte", "encruza", 1), ("encruza", "ponte", 1), ("ponte", "serraria", 1), ("encruza", "pomar", .9), ("pomar", "vau", .7), ("vau", "ponto", .7), ("ponto", "margem", .6), ("margem", "serraria", .6), ("pomar", "quebrada", .7), ("quebrada", "velho", .7), ("velho", "caca", .5), ("velho", "fogueira", .7), ("fogueira", "carvoaria", .8), ("carvoaria", "ponto", .9), ("ponto", "colina", .8), ("colina", "serraria", .7), ("colina", "fundo", .8), ("fundo", "toca", .8), ("toca", "fogueira", .7), ("fundo", "carvoaria", "s"), ("colina", "cedro", .7), ("norte", "segredo1", "s"), ("velho", "segredo2", "s"), ("fundo", "segredo3", "s")],
         "saidas": [("vale", "norte", (96, 0), "norte"), ("mata", "velho", (22, 0), "norte")],
-        "objetos": [("serraria", "serraria", 0, -2.2, "bosque_serraria"), ("serraria", "pegadas", 2.5, 3), ("pomar", "casa_tapada", 3, -2.6, "bosque_casa"), ("ponto", "poco_tapado", 1.6, -1.2, "bosque_poco"), ("fundo", "arvore_bonecas", -1, -1, "bosque_bonecas"), ("fundo", "cova", 4.4, 1.6, "bosque_cova"), ("toca", "tenda", -2.6, -1.4, "bosque_tenda"), ("toca", "gaiola", 3.6, -1.2, "bosque_gaiola"), ("fogueira", "plateia", 0, -2.8, "bosque_plateia"), ("colina", "lapide1", 5, -1.6), ("colina", "lapide3", 6.6, -1.4, "bosque_lapides"), ("colina", "lapide2", 5.8, .4), ("colina", "carruagem", -5, 1, "bosque_carruagem"), ("serraria", "toras", -5, .6), ("serraria", "toras", 5.6, 1.2), ("serraria", "toras", -4, 3.4), ("serraria", "carroca", 4.6, 4), ("serraria", "toco", -7, -1.6), ("pomar", "caixote", -6, 1), ("pomar", "caixote", 5, 2.6), ("pomar", "feno", 7, -1), ("fogueira", "toco", 2.6, .6), ("velho", "marco1", 0, -1), ("velho", "marco3", 3.6, .4), ("colina", "banco", 0, -2), ("encruza", "placa", 3.2, -1.6), ("encruza", "lampiao", -3.4, -1.4), ("cedro", "porta_so", 0, -1.2, "bosque_porta"), ("cedro", "pegadas", -.2, 2.6)],
-        "textos": [("encruza", "placa_bosque", 3.2, -1.6), ("velho", "tronco_velho", 0, -1), ("fogueira", "fogueira_fria", 0, 1), ("colina", "vista_bosque", 0, -2)],
-        "monstros": [("slime", "pomar", 4), ("fungo", "velho", 3), ("slime", "fundo", 4), ("fungo", "toca", 4), ("slime", "cedro", 3), ("fungo", "colina", 2)],
-        "veios": [("minerio_pedra", "toca", 3, -2), ("minerio_pedra", "cedro", -3, 1), ("minerio_cobre", "toca", -4, 1), ("minerio_pedra", "velho", -5, 2)],
+        # nasce nas pedras do noroeste, passa por baixo do pomar e vai girar a roda da serraria
+        "riacho": {"linha": [(42.4, 13.2), (43, 17), (44.6, 21), (47, 26), (51.6, 30.4), (56, 32.6), (60, 33), (65, 33.6), (70, 36.6), (75, 40), (81, 40.6), (87, 38.8), (91.5, 38.4), (96, 37.8), (102, 36.4), (109, 36.6), (115, 39.2), (121, 40), (131, 39)], "meia": .92, "vaus": [(60, 33, 1.9)], "tronco": (44.6, 21.5), "pedras": [(50, 28.6, 1), (72.5, 37.4, 2), (83, 39.6, 1), (113, 37.6, 3)]},
+        "objetos": [("norte", "tronco_gigante", 0, -5.5, "bosque_tronco"), ("norte", "tora_assento", -4, -.4), ("norte", "cogumelos", 5.4, -.6), ("norte", "cogumelos", 7.6, .6), ("serraria", "serraria", 0, -2.2, "bosque_serraria"), ("serraria", "roda_agua", 6.6, -7.6), ("serraria", "toras", -5, .6), ("serraria", "toras", 5.6, 1.2), ("serraria", "toras", -4, 3.4), ("serraria", "carroca", 4.6, 4), ("serraria", "toco", -7, -1.6),
+                    ("pomar", "casa_tapada", 3, -2.6, "bosque_casa"), ("pomar", "arvore5", -7.4, -1), ("pomar", "arvore5", -3.4, -2.8), ("pomar", "arvore5", -5.2, 3.2), ("pomar", "arvore5", 8, 2.6), ("pomar", "cesta_macas", -4.4, .9, "bosque_macas"), ("pomar", "cesta_macas", -6.3, 1.4), ("pomar", "caixote", 5.4, 2.8), ("pomar", "feno", 7, -1), ("nascente", "nascente", 0, -.8, "bosque_nascente"), ("nascente", "samambaia", -2.6, .8), ("nascente", "samambaia", 2.8, 1.2),
+                    ("quebrada", "ponte_caida", 0, -.7, "bosque_ponte"), ("ponte", "ponte_riacho", 0, 1.62), ("vau", "pedras_vau", 0, 0), ("ponto", "poco_tapado", 1.6, -1.2, "bosque_poco"), ("ponto", "banco", -3, -1.6), ("margem", "tora_assento", 1.6, -1.2, "bosque_margem"), ("margem", "toco", -4.6, .4),
+                    ("fogueira", "fogueira", 0, .4), ("fogueira", "tora_assento", -2.6, -.9), ("fogueira", "tora_assento", 2.7, -.5), ("fogueira", "toco", .4, 2.6), ("carvoaria", "cabana_carvao", -4.4, -1.8), ("carvoaria", "carvoeira", 3.6, -.4, "bosque_carvoeira"), ("carvoaria", "toras", 7.2, 1.6), ("carvoaria", "carroca", .4, 3), ("carvoaria", "toco", -2.2, 1.9), ("carvoaria", "tora_assento", 2.4, 2.1),
+                    ("fundo", "arvore_bonecas", -1, -1, "bosque_bonecas"), ("toca", "tenda", -2.6, -1.4, "bosque_tenda"), ("toca", "fogueira", 1.6, .4), ("colina", "banco", 0, -2), ("colina", "colmeias", 5, -1.6, "bosque_colmeias"), ("colina", "marco2", -5.4, .8), ("velho", "marco1", 0, -1), ("velho", "marco3", 3.6, .4), ("caca", "posto_caca", -.6, .6), ("encruza", "placa", 3.2, -1.6), ("encruza", "lampiao", -3.4, -1.4), ("ponte", "lampiao", 2.4, 2.9), ("cedro", "cedro_velho", 0, -.6, "bosque_cedro"), ("cedro", "tora_assento", -4.4, 1.4)],
+        # saíram daqui para que cada cena marcante exista em uma região só (decisão 179). O texto de cada uma continua em Falas.txt
+        "guardados": [("fundo", "cova", 4.4, 1.6, "bosque_cova"), ("toca", "gaiola", 3.6, -1.2, "bosque_gaiola"), ("fogueira", "plateia", 0, -2.8, "bosque_plateia"), ("colina", "lapide1", 5, -1.6), ("colina", "lapide3", 6.6, -1.4, "bosque_lapides"), ("colina", "lapide2", 5.8, .4), ("colina", "carruagem", -5, 1, "bosque_carruagem"), ("cedro", "porta_so", 0, -1.2, "bosque_porta"), ("cedro", "pegadas", -.2, 2.6), ("serraria", "pegadas", 2.5, 3)],
+        "textos": [("encruza", "placa_bosque", 3.2, -1.6), ("velho", "tronco_velho", 0, -1), ("fogueira", "fogueira_fria", 0, .4), ("colina", "vista_bosque", 0, -2)],
+        "monstros": [("slime", "pomar", 3), ("fungo", "velho", 3), ("slime", "fundo", 4), ("fungo", "toca", 4), ("slime", "cedro", 2), ("fungo", "colina", 2), ("slime", "ponto", 2)],
+        "veios": [("minerio_pedra", "toca", 3, -2), ("minerio_pedra", "cedro", -5.4, -1.4), ("minerio_cobre", "toca", -4, 1), ("minerio_pedra", "velho", -5, 2)],
         "baus": [("segredo1", 45, "carrot_seeds", 4), ("segredo2", 60, "cave_mushroom", 4), ("segredo3", 80, "copper_ore", 6), ("serraria", 55, "copper_ore", 5, 7.4, -2), ("toca", 50, "cave_mushroom", 5, -5, .6)],
     },
     "colinas": {
@@ -104,6 +114,9 @@ class Regiao:
         s.id, s.d = id_, REGIOES[id_]; s.C, s.L = s.d["tam"]; s.r = random.Random(s.d["sem"]); s.n1, s.n2 = m.base.ruido(s.d["sem"], 5), m.base.ruido(s.d["sem"] + 1, 2.3); lug = s.d["lugares"]
         s.trilhas = [curva(lug[a][:2], lug[b_][:2], s.r, .55 if w == "s" else w) + (w == "s",) for a, b_, w in s.d["trilhas"]]
         s.trilhas += [([lug[de][:2], (p[0], p[1])], 1.1, False) for _, de, p, _ in s.d["saidas"]]
+        s.agua = agua.curva_suave([(x * T, y * T) for x, y in s.d["riacho"]["linha"]]) if "riacho" in s.d else []; s.perto_agua = {}
+        for a, b_ in s.agua:
+            s.perto_agua.setdefault((int(a // 128), int(b_ // 128)), []).append((a / T, b_ / T))
         s.segs = [(a, b_, w, sec) for P, w, sec in s.trilhas for a, b_ in zip(P, P[1:])]; s.memo = {}
 
     def lugar(s, x, y):
@@ -119,8 +132,20 @@ class Regiao:
             s.memo[k] = min(s.lugar(x, y) + (s.n1(x, y) - .5) * 2.2, s.trilha(x, y) - .7 + (s.n2(x, y) - .5) * .5)
         return s.memo[k]
 
+    def rio(s, x, y):
+        """Distância até a margem, em tiles: negativa é água. Longe dela, um número grande."""
+        i, j = int(x // 4), int(y // 4); q = [math.hypot(x - a, y - b_) for u in (-1, 0, 1) for v in (-1, 0, 1) for a, b_ in s.perto_agua.get((i + u, j + v), ())]
+        return min(q) - s.d["riacho"]["meia"] if q else 99
+
+    def seco(s, x, y):
+        """Onde a água não barra: fora dela, na ponte e no vau."""
+        return s.rio(x, y) > .1 or any(abs(x - a) < l and abs(y - b_) < 2.6 for a, b_, l in s.passagens())
+
+    def passagens(s):
+        return [(a, b_, q - .55) for a, b_, q in s.d["riacho"]["vaus"]] + [(*s.d["lugares"]["ponte"][:2], .98)] if s.agua else []
+
     def terra(s, x, y):
-        return s.trilha(x, y, False) + (s.n2(x, y) - .5) * .5 < 0
+        return s.rio(x, y) > .3 and s.trilha(x, y, False) + (s.n2(x, y) - .5) * .5 < 0
 
     def tiles(s):
         r = random.Random(s.d["sem"] + 5); G = [[s.terra(i, j) for i in range(s.C + 1)] for j in range(s.L + 1)]; o = []
@@ -148,7 +173,7 @@ class Regiao:
         veios = [(n, *s.ponto(l, dx, dy)) for n, l, dx, dy in s.d["veios"]]; baus = [(*s.ponto(l, *(onde or (0, -.4))), c_, i_, q) for l, c_, i_, q, *onde in s.d["baus"]]; ocupado += [(x, y, 1.2) for _, x, y in veios] + [(b_[0], b_[1], 1.4) for b_ in baus]
         livre = lambda x, y, q: all(math.hypot(x - a, (y - b_) * 1.3) > q + k * .8 for a, b_, k in ocupado)
         def tapa(x, y, alto):                                           # a copa não cobre por onde se anda
-            return any(s.fora(x + dx, y - dy) < -.2 for dx in (-1.6, 0, 1.6) for dy in ([.8, 2, 3.2, 4.4] if alto else [.8, 1.8]))
+            return any(s.fora(x + dx, y - dy) < -.2 or s.rio(x + dx, y - dy) < .2 for dx in (-1.6, 0, 1.6) for dy in ([.8, 2, 3.2, 4.4] if alto else [.8, 1.8]))
         nomes, pesos = zip(*s.d["mata"]); celas = {}
         def cabe(x, y, e):
             i, j = int(x // 4), int(y // 4)
@@ -156,22 +181,22 @@ class Regiao:
         aberto = s.d["bioma"] in ("vento", "cinza")
         for _ in range(int(s.C * s.L * 3.2)):                          # mata fechada
             x, y = r.uniform(-1, s.C + 1), r.uniform(1, s.L + 4); f = s.fora(x, y)
-            if f < 1.0 or tapa(x, y, True) or not cabe(x, y, 2.5 if f < 6 else 3.0):
+            if f < 1.0 or s.rio(x, y) < 1.1 or tapa(x, y, True) or not cabe(x, y, 2.5 if f < 6 else 3.0):
                 continue
             o.append((r.choices(nomes, pesos)[0], x, y)); celas.setdefault((int(x // 4), int(y // 4)), []).append((x, y))
         for _ in range(int(s.C * s.L * 1.6)):                          # a beira, onde árvore alta esconderia o caminho
             x, y = r.uniform(.5, s.C - .5), r.uniform(1.5, s.L - .3); f = s.fora(x, y)
-            if not .35 < f < 5.5 or not cabe(x, y, 1.45) or not livre(x, y, .9):
+            if not (.35 < f < 5.5 or f > 0 and s.rio(x, y) < 5.5) or s.rio(x, y) < .55 or not cabe(x, y, 1.45) or not livre(x, y, .9):
                 continue
             n = r.choices(MOITAS + PEDRAS + ("arvore7",), (6, 5, 5, 3, 4, 1, 1, 1, 0 if tapa(x, y, False) else 5))[0]; o.append((n, x, y)); celas.setdefault((int(x // 4), int(y // 4)), []).append((x, y))
         for _ in range(int(s.C * s.L * (.03 if aberto else .018))):    # moitas e pedras soltas nas clareiras
             x, y = r.uniform(1, s.C - 1), r.uniform(2, s.L - 1)
-            if -4 < s.lugar(x, y) < -.8 and s.trilha(x, y) > 1.2 and livre(x, y, 1.1) and cabe(x, y, 2.2):
+            if -4 < s.lugar(x, y) < -.8 and s.rio(x, y) > .7 and s.trilha(x, y) > 1.2 and livre(x, y, 1.1) and cabe(x, y, 2.2):
                 o.append((r.choice(MOITAS[:3] + PEDRAS), x, y)); ocupado.append((x, y, .9)); celas.setdefault((int(x // 4), int(y // 4)), []).append((x, y))
         rala = {"neve": .05, "cinza": .16, "vento": .20}.get(s.d["bioma"], .13); mancha = m.base.ruido(s.d["sem"] + 30, 4)
         for _ in range(int(s.C * s.L * rala)):                         # capim e flores, em manchas
             x, y = r.uniform(.6, s.C - .6), r.uniform(1.2, s.L - .4)
-            if s.fora(x, y) < 1.2 and s.trilha(x, y, False) > .5 and mancha(x, y) > .42 and livre(x, y, .35):
+            if (s.fora(x, y) < 1.2 or s.rio(x, y) < 3) and s.rio(x, y) > .35 and s.trilha(x, y, False) > .5 and mancha(x, y) > .42 and livre(x, y, .35):
                 o.append((r.choices(RASTEIRAS, (7, 7, 5, 5 if s.d["bioma"] == "sombra" else 1, 2, 2, 2, 2) if s.d["bioma"] not in ("neve", "cinza") else (6, 7, 6, 0, 0, 0, 0, 0))[0], x, y))
         for l in s.d.get("trigo", ()):                                 # fileiras de trigo seco, com falhas
             a, b_, rx, ry = s.d["lugares"][l]
@@ -185,22 +210,29 @@ class Regiao:
             a, b_, rx, ry = s.d["lugares"][l]; feitos = []
             for _ in range(400):
                 t, e = r.uniform(0, math.tau), math.sqrt(r.random()) * .74; x, y = a + math.cos(t) * rx * e, b_ + math.sin(t) * ry * e
-                if len(feitos) < q and s.fora(x, y) < -1 and livre(x, y, 1.0) and all(math.hypot(x - i, y - j) > 2.4 for i, j in feitos + [(u, v) for _, u, v in bichos]):
+                if len(feitos) < q and s.fora(x, y) < -1 and s.rio(x, y) > 1 and livre(x, y, 1.0) and all(math.hypot(x - i, y - j) > 2.4 for i, j in feitos + [(u, v) for _, u, v in bichos]):
                     feitos.append((x, y))
             bichos += [(nome, *p) for p in feitos]
         bloqueio = s.paredes(); s.conferir(bloqueio, [(x, y) for _, x, y in bichos] + [(b_[0], b_[1] + 1.2) for b_ in baus] + [(x, y + 1) for _, x, y in veios]); return o, bichos, veios, baus, bloqueio
 
     def paredes(s):
         """Caixas que fecham a mata: linhas de tiles bloqueados, juntas quando se repetem embaixo."""
-        B = [[s.fora(i + .5, j + .5) > .9 for i in range(s.C)] for j in range(s.L)]; s.B = B; abertas, prontas = {}, []
-        for j in range(s.L + 1):
+        mata = [[s.fora(i + .5, j + .5) > .9 for i in range(s.C)] for j in range(s.L)]; s.B = [[mata[j][i] or not s.seco(i + .5, j + .5) for i in range(s.C)] for j in range(s.L)]
+        tx, ty = s.d["riacho"]["tronco"] if s.agua else (0, 0); banda = lambda x, y: abs(x - tx) < 2.6 and abs(y - ty) < .5
+        s.caixas_agua = s.juntar([[not mata[j // 2][i // 2] and not s.seco(i / 2 + .25, j / 2 + .25) and not banda(i / 2 + .25, j / 2 + .25) for i in range(s.C * 2)] for j in range(s.L * 2)], T // 2) if s.agua else []
+        return s.juntar(mata, T)
+
+    @staticmethod
+    def juntar(B, T):
+        L, C = len(B), len(B[0]); abertas, prontas = {}, []
+        for j in range(L + 1):
             linhas = set()
-            if j < s.L:
+            if j < L:
                 i = 0
-                while i < s.C:
+                while i < C:
                     if B[j][i]:
                         k = i
-                        while k < s.C and B[j][k]:
+                        while k < C and B[j][k]:
                             k += 1
                         linhas.add((i, k)); i = k
                     else:
@@ -220,6 +252,32 @@ class Regiao:
                     visto.add((u, v)); fila.append((u, v))
         perto = lambda x, y: any((int(x) + a, int(y) + b_) in visto for a in (-1, 0, 1) for b_ in (-1, 0, 1)); alvos = [(n, q[0], q[1]) for n, q in s.d["lugares"].items()] + [("saída " + d, min(s.C - 1, p[0]), min(s.L - 1, p[1])) for d, _, p, _ in s.d["saidas"]] + [("ponto", x, y) for x, y in pontos]
         ruins = [a for a in alvos if not perto(a[1], a[2])]; assert not ruins, (s.id, ruins)
+
+
+def sem_mexer_na_agua(im, feito):
+    """O bioma pinta a margem, e não a água."""
+    A = {agua.FUNDO, agua.MEIO, agua.RASO, agua.CLARO, agua.ESPUMA, agua.SOMBRA}; p, q = im.convert("RGBA").load(), feito.load()
+    for y in range(im.height):
+        for x in range(im.width):
+            if p[x, y] in A:
+                q[x, y] = p[x, y]
+    return feito
+
+
+def riachos(pasta_regioes, id_):
+    """Desenha o riacho em pedaços, cada um recortado no seu tamanho. Devolve [{art, x, y, frames}]."""
+    s = Regiao(id_); d = s.d.get("riacho"); lista = []
+    if not d:
+        return lista
+    qs, x0, y0 = agua.riacho(s.agua, lambda t: d["meia"] * T * (.82 + .30 * min(1, t * 2.2) + .07 * math.sin(t * 31)), 7, [(a * T, b_ * T, q * T) for a, b_, q in d["vaus"]], [(a * T, b_ * T, t) for a, b_, t in d["pedras"]]); P = f"{pasta_regioes}/{id_}"
+    for i, a in enumerate(range(0, qs[0].width, 256)):
+        q = qs[0].crop((a, 0, min(qs[0].width, a + 256), qs[0].height)).getbbox()
+        if x0 + a >= s.C * T or not q or q[3] - q[1] < 2:
+            continue
+        lista.append({"art": f"riacho{i}", "x": x0 + a, "y": y0 + q[1], "frames": len(qs)})
+        for k, im in enumerate(qs):
+            z = im.crop((a, q[1], min(im.width, a + 256), q[3])); sem_mexer_na_agua(z, recolorir(z, s.d["bioma"], True)).save(f"{P}/riacho{i}_{k}.png")
+    return lista
 
 
 # ------------------------------------------------------------------ biomas: a arte do vale, recolorida
@@ -269,8 +327,8 @@ def arte(pasta_regioes):
         for n in sorted({n for _, n, *_ in d["objetos"] if n in RUINAS} | {"vulto"}):
             for q in (n, ruinas.MUDA.get(n), ruinas.APAGA.get(n)):
                 if q:
-                    ims, _ = ruinas.desenhar(q); [recolorir(im, d["bioma"], neve=3 if im.width > 120 and q not in ("mesa", "mesa_apagada", "plateia", "plateia2", "arvore_bonecas") else 1).save(f"{P}/{q}{f'_{i}' if RUINAS[q][1] else ''}.png") for i, im in enumerate(ims)]
-            if n not in ("vulto", "pegadas", "cova"):
+                    ims, _ = ruinas.desenhar(q); [(sem_mexer_na_agua if q == "nascente" else lambda _, feito: feito)(im, recolorir(im, d["bioma"], neve=3 if im.width > 120 and q not in ("mesa", "mesa_apagada", "plateia", "plateia2", "arvore_bonecas") else 1)).save(f"{P}/{q}{f'_{i}' if RUINAS[q][1] else ''}.png") for i, im in enumerate(ims)]
+            if n not in ("vulto", "pegadas", "cova", "ponte_riacho", "ponte_caida", "pedras_vau", "nascente", "cedro_velho"):
                 fazer_sombra(ruinas.desenhar(n)[0][0].width * (.5 if n == "arvore_bonecas" else .3 if n == "gaiola" else .94), "casa" if ruinas.desenhar(n)[0][0].width > 100 else n).save(f"{P}/{n}_sombra.png")
         for n in sorted(usados):
             origem = VALE if os.path.exists(f"{VALE}/{n}.png") or os.path.exists(f"{VALE}/{n}_0.png") else VILA
@@ -278,6 +336,8 @@ def arte(pasta_regioes):
                 if f.endswith(".png") and (f == n + ".png" or f == n + "_sombra.png" or f == n + "_janela_acesa.png" or f.startswith(n + "_") and f[len(n) + 1:-4].isdigit()):
                     im = Image.open(f"{origem}/{f.replace('gruta', 'gruta_tapada')}")       # longe do vilarejo, as pedras caíram e fecharam a passagem
                     (im if "_sombra" in f or "_janela" in f else recolorir(im, d["bioma"])).save(f"{P}/{f}")
+        if id_ == "bosque":
+            [(im if n == "cabana_noite" else recolorir(im, d["bioma"])).save(f"{P}/{n}.png") for n, f in bosque.SOLTOS.items() for im in [f()[0]]]
         chao = f"{PROJ}/Art/Tilesets/GrassDirt"
         for f in ("grama_terra", "grama_lisa", "manchas_grama"):
             recolorir(Image.open(f"{chao}/{f}.png"), d["bioma"], True).save(f"{P}/{f}.png")
@@ -292,14 +352,15 @@ def indice():
     return o
 
 
-def exportar(pasta_dados):
+def exportar(pasta_dados, pasta_regioes):
     idx = indice(); lista = []
     for id_ in REGIOES:
         s = Regiao(id_); o, bichos, veios, baus, caixas = s.gerar(); d = s.d
         lista.append({"id": id_, "title": d["nome"], "width": s.C * T, "height": s.L * T, "tile": T, "columns": s.C, "rows": s.L, "fullGrass": idx[(True,) * 4], "minLevel": d["nivel"][0], "maxLevel": d["nivel"][1], "tiles": [16 if v == "liso" else 17 if v == "espelhado" else idx[k] for l in s.tiles() for k, v in l],
                       "objects": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in sorted(o, key=lambda q: q[2])], "monsters": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in bichos], "ores": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in veios],
                       "chests": [{"x": round(x * T), "baseY": round(y * T), "coins": c_, "item": i_, "count": q} for x, y, c_, i_, q in baus], "texts": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in s.textos()],
-                      "solids": [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in caixas], "gates": [{"to": para, "x": round(p[0] * T), "y": round(p[1] * T), "side": lado, "insideX": round(q_[0] * T), "insideY": round(q_[1] * T)} for para, l, p, lado in d["saidas"] for q_ in [s.dentro(l, p)]]})
+                      "solids": [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in caixas], "gates": [{"to": para, "x": round(p[0] * T), "y": round(p[1] * T), "side": lado, "insideX": round(q_[0] * T), "insideY": round(q_[1] * T)} for para, l, p, lado in d["saidas"] for q_ in [s.dentro(l, p)]],
+                      **({"water": riachos(pasta_regioes, id_), "waterSolids": [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in s.caixas_agua], "logX": round(d["riacho"]["tronco"][0] * T), "logY": round(d["riacho"]["tronco"][1] * T)} if s.agua else {})})
         print(id_, (s.C, s.L), "objetos", len(o), "bichos", len(bichos), "caixas", len(caixas))
     fichas = []
     for n, (_, quadros, solidos, cobre, luz) in RUINAS.items():
@@ -312,10 +373,12 @@ def previa(q, pasta_arte, arq, zoom=4):
     P = f"{pasta_arte}/{q['id']}"; ts = Image.open(f"{P}/grama_terra.png").convert("RGBA"); im = Image.new("RGBA", (q["width"], q["height"])); liso = Image.open(f"{P}/grama_lisa.png").convert("RGBA")
     for i, t in enumerate(q["tiles"]):
         k = q["fullGrass"] if t == 17 else t; im.paste(liso if t == 16 else ts.crop((k % 4 * T, k // 4 * T, k % 4 * T + T, k // 4 * T + T)), (i % q["columns"] * T, i // q["columns"] * T))
+    for a in q.get("water", ()):
+        z = Image.open(f"{P}/{a['art']}_0.png").convert("RGBA"); x, y = max(0, a["x"]), max(0, a["y"]); im.alpha_composite(z.crop((x - a["x"], y - a["y"], min(z.width, im.width - a["x"]), min(z.height, im.height - a["y"]))), (x, y))
     for o in q["objects"] + [{**b_, "name": "@" + b_["name"]} for b_ in q["monsters"]] + [{**b_, "name": "#"} for b_ in q["chests"]]:
         if o["name"][0] in "@#":
             p = Image.new("RGBA", (40, 40), (220, 40, 40, 255) if o["name"][0] == "@" else (255, 220, 60, 255))
         else:
             f = f"{P}/{o['name']}.png"; p = Image.open(f if os.path.exists(f) else f"{P}/{o['name']}_0.png").convert("RGBA")
-        im.alpha_composite(p, (max(0, min(im.width - p.width, round(o["x"] - p.width / 2))), max(0, min(im.height - p.height, round(o["baseY"] - p.height))))) if p.width <= im.width else None
+        im.alpha_composite(p, (max(0, min(im.width - p.width, round(o["x"] - p.width / 2))), max(0, min(im.height - p.height, round(o["baseY"] - (ruinas.desenhar(o["name"])[1] if o["name"] in RUINAS else p.height)))))) if p.width <= im.width else None
     im.convert("RGB").resize((im.width // zoom, im.height // zoom), Image.LANCZOS).save(arq)

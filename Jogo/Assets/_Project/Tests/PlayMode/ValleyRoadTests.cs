@@ -844,6 +844,112 @@ namespace EnchantedVale.Tests
             Assert.IsTrue(player.CanAct);
         }
 
+        /// <summary>O tronco oco, o vau, a árvore que vira ponte, a carvoaria e o posto de caça: tudo se usa, e o riacho barra o resto.</summary>
+        [UnityTest, Timeout(400000)]
+        public IEnumerator BosqueVivoDoComecoAoFim()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            player.GetComponent<HeroCombat>().Shelter(99999f);
+            var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
+            Vector2 At(float x, float y) => stageDirector.TryPoint(FormattableString.Invariant($"b:{x * 32f},{y * 32f}"), out var point) ? point : throw new ArgumentException();
+            T Only<T>(string name) where T : MonoBehaviour => UnityEngine.Object.FindObjectsByType<T>(FindObjectsSortMode.None).First(x => x.name.Contains(name));
+            float FromTop() => (At(0f, 0f).y - player.transform.position.y);
+            float FromLeft() => player.transform.position.x - At(0f, 0f).x;
+            IEnumerator Settle(string region)
+            {
+                for (float limit = Time.time + 25f; (loader.Loaded != region || loader.IsBusy) && Time.time < limit;) yield return null;
+                Assert.AreEqual(region, loader.Loaded);
+                yield return new WaitForSeconds(0.4f);
+            }
+            IEnumerator Picture(string name, float x, float y)
+            {
+                if (string.IsNullOrEmpty(folder)) yield break;
+                player.Teleport(At(x, y), Vector2.down);
+                yield return new WaitForSeconds(0.5f);
+                yield return Shot(folder, "bosque_vivo_" + name);
+            }
+            yield return SetHour(10f);
+            yield return Cross("vale", "bosque");
+            foreach (var enemy in Enemy.Alive.Where(e => e.transform.position.x > 500f).ToArray()) enemy.gameObject.SetActive(false);
+
+            // por dentro do tronco
+            player.Teleport(At(96.1f, 9.6f), Vector2.down);
+            yield return WalkUntil(Key.S, () => FromTop() > 14f);
+            Assert.Greater(FromTop(), 14f, "o tronco oco deixa passar");
+            // o riacho barra, e o vau deixa passar
+            player.Teleport(At(66f, 31.6f), Vector2.down);
+            yield return WalkUntil(Key.S, () => FromTop() > 35.5f);
+            Assert.Less(FromTop(), 34f, "a água funda barra");
+            player.Teleport(At(60f, 30.6f), Vector2.down);
+            yield return WalkUntil(Key.S, () => FromTop() > 35.5f);
+            Assert.Greater(FromTop(), 35f, "no vau dá pé");
+            player.Teleport(At(91.5f, 35.6f), Vector2.down);
+            yield return WalkUntil(Key.S, () => FromTop() > 41f);
+            Assert.Greater(FromTop(), 40.8f, "a ponte leva à serraria");
+
+            // a árvore vira ponte, e só pelo lado da Mata
+            player.Teleport(At(42f, 21.7f), Vector2.right);
+            yield return WalkUntil(Key.D, () => FromLeft() > 47f);
+            Assert.Less(FromLeft(), 44.5f, "sem a árvore, não passa");
+            yield return Picture("arvore_em_pe", 40.4f, 23f);
+            var push = Only<MachineLever>("Leaning Tree Push");
+            Assert.IsTrue(WayFinder.IsFree((Vector2)push.transform.position + Vector2.down * 0.5f), "dá para chegar na árvore");
+            player.Teleport((Vector2)push.transform.position + Vector2.down * 0.5f, Vector2.up);
+            yield return new WaitForSeconds(0.3f);
+            yield return Tap(Key.E);
+            Assert.IsTrue(player.Story.Has("Bosque:tronco"));
+            Assert.IsNull(push.HintFor(player));
+            yield return new WaitForSeconds(0.3f);
+            player.Teleport(At(42f, 21.5f), Vector2.right);
+            yield return WalkUntil(Key.D, () => FromLeft() > 47.2f);
+            Assert.Greater(FromLeft(), 47f, "a árvore deitada é a ponte");
+            yield return Picture("arvore_ponte", 44.6f, 21.6f);
+
+            // o posto de caça mostra a mata e devolve o controle
+            var post = Only<Lookout>("Hunting Post");
+            Vector2 below = (Vector2)post.transform.position + Vector2.down * 0.6f;
+            Assert.IsTrue(WayFinder.IsFree(below), "dá para chegar na escada");
+            player.Teleport(below, Vector2.up);
+            yield return new WaitForSeconds(0.3f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "bosque_vivo_posto");
+            post.Interact(player);
+            yield return new WaitForSeconds(1.6f);
+            Assert.IsFalse(player.CanAct);
+            Assert.Greater(Vector2.Distance(Camera.main.transform.position, player.transform.position), 12f, "o olhar vai longe");
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "bosque_vivo_vista");
+            for (float limit = Time.time + 30f; !player.CanAct && Time.time < limit;) yield return null;
+            Assert.IsTrue(player.CanAct);
+            yield return null;
+            Assert.Less(Vector2.Distance(Camera.main.transform.position, player.transform.position), 8f, "a câmera voltou");
+
+            // maçã do pomar
+            var apple = UnityEngine.Object.FindObjectsByType<ResourceNode>(FindObjectsSortMode.None).First(n => n.name == "chao_maca");
+            player.Teleport((Vector2)apple.transform.position + Vector2.down * 0.5f, Vector2.up);
+            yield return new WaitForSeconds(0.3f);
+            yield return Tap(Key.E);
+            yield return new WaitForSeconds(0.6f);
+            Assert.AreEqual(1, Owned("apple"));
+
+            foreach (var (name, x, y) in new[] { ("tronco", 96f, 14f), ("vau", 60f, 35.4f), ("ponte", 91.5f, 41.6f), ("margem", 79f, 44.6f), ("roda", 109f, 41f), ("carvoaria", 43.4f, 54.4f), ("pomar", 60f, 21.4f), ("nascente", 40f, 16f), ("fogueira", 28f, 43.6f), ("cedro", 109f, 75f), ("colina", 86f, 69.6f), ("bonecas", 55f, 76f) }) yield return Picture(name, x, y);
+            yield return SetHour(21f);
+            yield return Picture("carvoaria_noite", 43.4f, 54.4f);
+            yield return Picture("riacho_noite", 60f, 35.4f);
+            yield return SetHour(10f);
+
+            // a cabana por dentro, e de volta
+            var door = PlaceDoor.Between("bosque", "carvoaria", "frente");
+            player.Teleport((Vector2)door.transform.position + Vector2.down * 0.6f, Vector2.up);
+            door.Interact(player);
+            yield return Settle("carvoaria");
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "bosque_vivo_cabana");
+            foreach (var spot in UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).Where(d => d.name.StartsWith("carvoaria_")))
+                Assert.IsTrue(WayFinder.IsFree((Vector2)spot.transform.position + Vector2.down * 0.55f), spot.name + ": dá para chegar perto");
+            PlaceDoor.Between("carvoaria", "bosque", "frente").Interact(player);
+            yield return Settle("bosque");
+            Assert.IsTrue(player.CanAct);
+            Assert.IsTrue(WayFinder.IsFree(player.transform.position), "sai em chão livre");
+        }
+
         /// <summary>O que muda sem ninguém olhar, as velas que se apagam e quem fica na beira da tela.</summary>
         [UnityTest, Timeout(400000)]
         public IEnumerator OsLugaresAssustam()
@@ -867,6 +973,7 @@ namespace EnchantedVale.Tests
                     yield return new WaitForSeconds(0.25f);
                     if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "lugar_" + spot.name);
                 }
+                if (to == "bosque") continue; // acolhedor: as cenas que mudam sozinhas moram nas outras regiões
                 var change = UnityEngine.Object.FindObjectsByType<ChangesUnseen>(FindObjectsSortMode.None).OrderByDescending(c => Vector2.Distance(c.transform.position, door)).First();
                 player.Teleport((Vector2)change.transform.position + Vector2.down * 1.5f, Vector2.up);
                 yield return new WaitForSeconds(0.3f);

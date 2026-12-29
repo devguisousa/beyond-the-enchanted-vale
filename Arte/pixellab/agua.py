@@ -42,14 +42,16 @@ def distancias(dentro, w, h):
     return D, cima, baixo
 
 
-def desenhar(w, h, forma, corrente=None, sem=1, pedras=(), barranco=7):
-    """forma(x, y) > 0 é água. corrente(x, y) devolve a posição ao longo e através do rio; sem ela, é lago."""
+def desenhar(w, h, forma, corrente=None, sem=1, pedras=(), barranco=7, fluxo=None, vau=None):
+    """fluxo(sorte, lado, t) devolve ponto e direção de um reflexo que segue o leito. vau(x, y) diz onde a água é rasa e dá pé.
+
+    forma(x, y) > 0 é água. corrente(x, y) devolve a posição ao longo e através do rio; sem ela, é lago."""
     n, n2 = b.ruido(sem, 9), b.ruido(sem + 7, 3); r = random.Random(sem)
     dentro = [[forma(x, y) > 0 for x in range(w)] for y in range(h)]; D, cima, baixo = distancias(dentro, w, h)
     # reflexos: traços curtos, cada um com lugar e fase próprios; o período fecha em oito quadros
     tracos = []
     passo = 64 if corrente else 0
-    for _ in range(w * h // (150 if corrente else 210)):
+    for _ in range(sum(map(sum, dentro)) // 260 if fluxo else w * h // (150 if corrente else 210)):
         tracos.append((r.randrange(w), r.randrange(h), r.randrange(4, 13), r.randrange(QUADROS), r.random()))
     quadros = []
     for k in range(QUADROS):
@@ -59,6 +61,9 @@ def desenhar(w, h, forma, corrente=None, sem=1, pedras=(), barranco=7):
                 if not dentro[y][x]:
                     continue
                 d, u, v = D[y][x], cima[y][x], baixo[y][x]; alto = barranco - (2 if n2(x * 1.3, 5) > .62 else 0)
+                if vau and vau(x, y):                               # praia baixa, seixos no fundo e água pela canela
+                    g = n2(x * .8, y * 1.1); px[x, y] = AREIA if d < 4 + 3 * n(x, y) else CLARO if d < 7 + 3 * n(x, y) + math.sin(f + x / 9) else AREIA if g > .82 else CLARO if g < .16 else RASO
+                    continue
                 if u <= alto:                                       # barranco: grama pendurada, terra e pé escuro
                     if u <= 2 + (x * 7 % 5 < 2):
                         px[x, y] = GRAMA[2 if u == 1 else 3]
@@ -84,6 +89,13 @@ def desenhar(w, h, forma, corrente=None, sem=1, pedras=(), barranco=7):
                 px[x, y] = cor
         for x, y, comp, fase, sorte in tracos:
             t = (k + fase) % QUADROS; vida = math.sin((t + .5) / QUADROS * math.pi); L = max(2, round(comp * vida))
+            if fluxo:                                               # riacho que faz curva: o reflexo acompanha o leito
+                x, y, ax, ay = fluxo(x / w, y / h, t / QUADROS)
+                for i in range(L):
+                    xx, yy = int(x + ax * i), int(y + ay * i)
+                    if 0 <= xx < w and 0 <= yy < h and dentro[yy][xx] and D[yy][xx] > 4 and cima[yy][xx] > barranco + 6:
+                        px[xx, yy] = ESPUMA if sorte > .9 else CLARO
+                continue
             if corrente:
                 x = (x + t * passo // QUADROS - passo // 2) % w; y = y + corrente(x) - corrente((x - t * passo // QUADROS + passo // 2) % w)
             else:
@@ -157,6 +169,35 @@ def rio(largura, centro, meia, sem=3, pedras=()):
     y0 = int(min(centro(x) - meia(x) for x in range(largura))) - 8; y1 = int(max(centro(x) + meia(x) for x in range(largura))) + 8; n = b.ruido(sem + 40, 7)
     qs = desenhar(largura, y1 - y0, lambda x, y: meia(x) + (n(x, y) - .5) * 7 - abs(y + y0 - centro(x)), lambda x: centro(int(x)), sem, [(x, int(centro(x) + dy) - y0, t) for x, dy, t in pedras], 9)
     return qs, y0
+
+
+def curva_suave(pontos, passo=3):
+    """Catmull-Rom: a linha passa por todos os pontos, sem quina."""
+    P = [pontos[0]] + list(pontos) + [pontos[-1]]; o = []
+    for a, p, q, z in zip(P, P[1:], P[2:], P[3:]):
+        for i in range(max(1, int(math.dist(p, q) / passo))):
+            t = i / max(1, int(math.dist(p, q) / passo)); o.append(tuple(.5 * (2 * p[k] + (q[k] - a[k]) * t + (2 * a[k] - 5 * p[k] + 4 * q[k] - z[k]) * t * t + (3 * p[k] - a[k] - 3 * q[k] + z[k]) * t ** 3) for k in (0, 1)))
+    return o + [tuple(pontos[-1])]
+
+
+def riacho(linha, meia, sem=3, vaus=(), pedras=()):
+    """Riacho que segue uma linha de pontos em pixels. meia(s): metade da largura a cada fração do caminho. vaus: (x, y, raio).
+
+    Devolve os quadros e o canto de cima, à esquerda.
+    """
+    R = 66; x0, y0 = int(min(p[0] for p in linha)) - R, int(min(p[1] for p in linha)) - R; w, h = int(max(p[0] for p in linha)) + R - x0, int(max(p[1] for p in linha)) + R - y0; n = b.ruido(sem + 40, 6); d = {}
+    for i, (a, z) in enumerate(linha):
+        g = meia(i / len(linha))
+        for y in range(int(z - y0) - R + 8, int(z - y0) + R - 8):
+            for x in range(int(a - x0) - R + 8, int(a - x0) + R - 8):
+                q = g - math.hypot(x + x0 - a, y + y0 - z)
+                if q > d.get((x, y), -9):
+                    d[x, y] = q
+    def fluxo(sorte, lado, t):
+        i = min(len(linha) - 2, int(sorte * (len(linha) - 24) + t * 20)); (a, z), (e, f) = linha[i], linha[i + 1]; L = math.dist((a, z), (e, f)) or 1; ax, ay = (e - a) / L, (f - z) / L; g = (lado * 2 - 1) * meia(i / len(linha)) * .8
+        return a - x0 - ay * g, z - y0 + ax * g, ax, ay
+    raso = (lambda x, y: any(abs(x + x0 - a) < q * (.74 + .62 * n(x * 1.4, y * 1.4)) + ((x + y) % 2) * 3 and abs(y + y0 - z) < 2 * q for a, z, q in vaus)) if vaus else None
+    return desenhar(w, h, lambda x, y: d.get((x, y), -9) + (n(x, y) - .5) * 6, None, sem, [(int(x) - x0, int(y) - y0, t) for x, y, t in pedras], 7, fluxo, raso), x0, y0
 
 
 def ponte(comp):

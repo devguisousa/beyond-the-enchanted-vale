@@ -42,6 +42,7 @@ ICONES = {
     "geada": ("................", ".....kk..kk.....", "....kNNkkNNk....", "....kNBNNBNk....", ".....kNxxNk.....", "...kkNBxxBNkk...", "..kNNBNNNNBNNk..", "...kkkNBBNkkk...", ".....kkNNkk.....", ".......kGk......", "...kk..kGk......", "..kVGk.kGkkk....", "...kGGkkGGVk....", "....kkkkGkk....."),
     "lua": ("................", "......kkkk......", "....kkBBBAkk....", "...kBBNBBAAAk...", "..kBNNBBBAAaak..", "..kBBBBNBAAaak..", ".kABBBBBAAAaaak.", ".kkaaaaaaaaaakk.", "...kkNNMNNkk....", ".....kNNMk......", ".....kNNMk......", ".....kNNMk......", "....kNNMMMk.....", ".....kkkkk......"),
     "galho": ("............kk..", "..........kkSk..", "....kk...kSTk...", "....kSk.kSTsk...", ".....kSkSTsk....", ".....kSSTsk.kk..", "......kTSskkSk..", ".....kTSsSSSk...", "....kTSskkkk....", "...kTSsk........", "..kTSsk.........", ".kTSsk..........", ".kSsk...........", "..kk............"),
+    "maca": ("........VV......", ".......VkGG.....", "....kkkVkGgk....", "...kRRRVRRRRk...", "..kRqqRRRRRRrk..", ".kRqqRRRRRRRrk..", ".kRqRRRRRRRRrrk.", ".kRRRRRRRRRRrrk.", ".kRRRRRRRRRRrrk.", ".kRRRRRRRRRrrrk.", "..kRRRRRRRrrrk..", "..krRRRRRrrrrk..", "...krrRrrrrrk...", "....kkkrrkkk....", ".......kk......."),
     "gota": (".......k........", "......kBk.......", "......kBk.......", ".....kBAAk......", ".....kBAAk......", "....kBAAAak.....", "....kBAAAak.....", "....kAAAaak.....", ".....kAaak......", "......kkk......."),
 }
 
@@ -114,6 +115,7 @@ def selecao():
 CHAO = {  # soltos no chão, para apanhar com a mão
     "lua": ("................", "......kkkk......", "....kkBBBAkk....", "...kBBNBBAAAk...", "..kBNNBBBAAaak..", "..kBBBBNBAAaak..", ".kABBBBBAAAaaak.", ".kkaaaaaaaaaakk.", "...kkNNMNNkk....", ".....kNNMk......", ".....kNNMk......", ".....kNNMk......", "....kNNMMMk.....", ".....kkkkk......"),
     "galho": ("...k..........kk....", "..kSk...kk...kTk....", "...kSkkkTTkkkTsk....", "....kTTTSSTTSskkkk..", ".kkkSSSsskSSSTTTTSk.", "kSTSsskkk.kkkssSSsk.", ".kkkk........kkkkk.."),
+    "maca": ("......VG........", "...kkkVkk.......", "..kRRRVRRk......", ".kRqRRRRrrk.....", ".kRqRRRRrrkkkk..", ".kRRRRRRrrkRRrk.", "..kRRRRrrkRqRRrk", "...krrrrkkRRRRrk", "....kkkk.krRRrk.", "..........kkkk.."),
     "seixos": ("......kkkk......", ".....kNNNMk.....", "...kkNNMMMmk....", "..kNNkMMMmmk.kk.", ".kNNMMkmmmkkkNMk", ".kNMMMmkkk.kNMmk", "..kkkkk.....kkk."),
 }
 

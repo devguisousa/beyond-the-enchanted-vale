@@ -77,12 +77,13 @@ namespace EnchantedVale.EditorTools
         }
 
         /// <summary>Rio e lago: desenhos grandes, todos no mesmo passo, e caixas que impedem de entrar na água.</summary>
-        static void BuildWater()
+        static void BuildWater(string art = VillageArt, Transform root = null)
         {
             var parent = new GameObject("Water");
+            parent.transform.SetParent(root, false);
             foreach (var w in layout.water)
             {
-                var frames = Enumerable.Range(0, w.frames).Select(i => ArtImporter.ImportSingle($"{VillageArt}/{w.art}_{i}.png")).ToArray();
+                var frames = Enumerable.Range(0, w.frames).Select(i => ArtImporter.ImportSingle($"{art}/{w.art}_{i}.png")).ToArray();
                 var part = NewSprite(w.art, frames[0], -88);
                 part.transform.SetParent(parent.transform, false);
                 part.transform.position = ToWorld(w.x + frames[0].pivot.x, w.y + frames[0].rect.height - frames[0].pivot.y);

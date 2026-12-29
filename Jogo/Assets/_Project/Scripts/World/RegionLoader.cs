@@ -72,6 +72,8 @@ namespace EnchantedVale.World
         IEnumerator Unload(string id)
         {
             yield return SceneManager.UnloadSceneAsync(ScenePrefix + id);
+            // fechar a cena não solta os desenhos dela: sem isto, a memória cresce a cada região visitada
+            yield return Resources.UnloadUnusedAssets();
             lighting.FindGlows();
         }
 

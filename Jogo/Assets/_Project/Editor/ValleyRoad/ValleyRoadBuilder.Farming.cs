@@ -126,6 +126,7 @@ namespace EnchantedVale.EditorTools
         static ItemData TomatoItem() => Food(Item("tomato", "Tomate", "tomate", ItemKind.Material, "Bem vermelho. Cuidado para não amassar.", sellPrice: 12), 18);
         static ItemData PumpkinItem() => Food(Item("pumpkin", "Abóbora", "abobora", ItemKind.Material, "Pesada. A Maelis faria um doce com isso.", sellPrice: 22), 32);
 
+        static ItemData AppleItem() => Food(Item("apple", "Maçã", "maca", ItemKind.Material, "Do pomar do Bosque. Uma mordida, e o resto do caminho fica menor.", sellPrice: 4), 10);
         static ItemData BreadItem() => Item("bread", "Pão da Cecília", "pao", ItemKind.Material, "Ainda quente. Não é para você.");
         static ItemData WoodenHorse() => Item("wooden_horse", "Cavalinho de madeira", "cavalinho", ItemKind.Material, "Tinha um nome na barriga. Alguém raspou.", 1);
         static ItemData FrostFlower() => Item("frost_flower", "Flor-de-geada", "geada", ItemKind.Material, "Gelada, mesmo no sol. Três pétalas na água quente, uma vez só.", 5);
@@ -142,7 +143,7 @@ namespace EnchantedVale.EditorTools
         static ItemData WoodenChest() => Item("wooden_chest", "Baú de madeira", "bau", ItemKind.Material, "Do Thorne, e não range. Na mão, dá para pôr em casa ou no terreno.", 5);
         static ItemData WoodItem() => Item("wood", "Galho seco", "galho", ItemKind.Material, "Seco e firme. O Thorne ia gostar.");
 
-        static Object[] AllItems() => new Object[] { BreadItem(), WoodenHorse(), WoodItem(), FrostFlower(), MoonCap(), ClothScrap(), Parcel(), DoorLock(), BandstandPhoto(), Notebook(), ChapelKey(), Crank(), KeyPiece(), FatherSoup(), WoodenChest(), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
+        static Object[] AllItems() => new Object[] { AppleItem(), BreadItem(), WoodenHorse(), WoodItem(), FrostFlower(), MoonCap(), ClothScrap(), Parcel(), DoorLock(), BandstandPhoto(), Notebook(), ChapelKey(), Crank(), KeyPiece(), FatherSoup(), WoodenChest(), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
 
         static Object[] AllCrops() => new Object[]
         {
