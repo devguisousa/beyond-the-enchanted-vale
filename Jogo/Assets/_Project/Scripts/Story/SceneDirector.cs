@@ -44,6 +44,7 @@ namespace EnchantedVale.Story
         [SerializeField] SaveManager bag;
         [SerializeField] MusicDirector music;
         [SerializeField] RopeGame rope;
+        [SerializeField] HammerGame hammer;
         [SerializeField] Space[] spaces;
         [SerializeField] Sprite[] emotes;
         [SerializeField] SceneStage.Face[] faces;
@@ -351,7 +352,7 @@ namespace EnchantedVale.Story
         IEnumerator Perform(SceneStep step)
         {
             // a caixa que abriu só para a fala sai da frente quando a cena se mexe
-            if (openedForLine && step.Kind is StepKind.Walk or StepKind.Place or StepKind.Camera or StepKind.Dark or StepKind.Glimpse or StepKind.Carry or StepKind.Title or StepKind.Game or StepKind.Chase or StepKind.Snuff or StepKind.Stage)
+            if (openedForLine && step.Kind is StepKind.Walk or StepKind.Place or StepKind.Camera or StepKind.Dark or StepKind.Glimpse or StepKind.Carry or StepKind.Title or StepKind.Game or StepKind.Hammer or StepKind.Chase or StepKind.Snuff or StepKind.Stage)
             {
                 openedForLine = false;
                 stage.Close();
@@ -387,6 +388,7 @@ namespace EnchantedVale.Story
                 case StepKind.Snuff: yield return SnuffAround(step.X, step.Number); break;
                 case StepKind.Game: yield return SkipRope(step.Target); break;
                 case StepKind.Chase: yield return Chase(step.Target); break;
+                case StepKind.Hammer: yield return HammerIron(step.Target); break;
                 case StepKind.Stage: if (!skipping || step.Target.Length == 0) stage.Open(step.Target); break;
             }
         }
@@ -499,6 +501,23 @@ namespace EnchantedVale.Story
             {
                 if (n >= RopeGame.Good) player.Story.Add(goodMark);
             });
+            Hide();
+        }
+
+        /// <summary>Na bigorna: o ferreiro bate, o jogador responde, e o Rowan conta.</summary>
+        IEnumerator HammerIron(string goodMark)
+        {
+            if (skipping) yield break;
+            Actor hero = Find(HeroActor), smith = Find("garrick"), caller = Find("rowan");
+            var frames = player.Appearance.WeaponFrames(Items.WeaponStyle.Hammer);
+            Vector2 stand = smith.Body.position;
+            yield return hammer.Play(
+                raised => Put(smith, stand + Vector2.up * (raised ? 0.0625f : 0f)),
+                frame => { if (frame < 0) hero.View.ClearOverride(); else hero.View.Override(frames[Combat.HeroCombat.FrameIndex(0, hero.View.Facing.View, frame)]); },
+                words => Shout(caller, words), () => skipping,
+                n => { if (n >= HammerGame.Good) player.Story.Add(goodMark); });
+            Put(smith, stand);
+            hero.View.ClearOverride();
             Hide();
         }
 

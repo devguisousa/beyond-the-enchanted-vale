@@ -3833,6 +3833,239 @@ lina feliz: Cenoura, couve, tomate, sal demais. E assobiar.
 @claro
 @espera 0.4
 
+# ------------------------------------------------------------ capítulo 5, missão 4: dia de ferraria
+
+[ferraria_pedido]
+@segue heroi
+@vira garrick heroi
+@vira heroi garrick
+heroi: Garrick, você conserta pedra?
+garrick: Pedra não tem conserto. Mostra.
+@som Rustle
+@tira key_piece 3
+@espera 1.2
+garrick surpresa: Três pedaços, e certinhos. Isso aqui não caiu, não.
+heroi: Eles se encaixam. Só não ficam juntos.
+@espera 1
+garrick calma: Sei como é.
+@espera 1
+garrick: Um aro de ferro resolve. A gente põe quente, ele esfria e aperta. É pra quê?
+heroi: Pra uma porta. Na mata, embaixo das pedras em roda.
+garrick: Quando for, me chama. De porta eu entendo.
+heroi: E quanto eu te devo?
+garrick: Um dia. Tô com onze dobradiças atrasadas e só dois braços.
+heroi: E o Rowan?
+@vira garrick norte
+@som Forge
+@espera 1.2
+garrick fechada: O Rowan não gosta daqui.
+heroi: Ele falou isso?
+@som Forge
+@espera 1
+garrick triste: Ele não fala. Ele não vem.
+heroi: Eu chamo ele.
+@vira garrick heroi
+garrick brava: Não chama.
+@espera 1.6
+garrick calma: Se ele quiser vir... tem água fresca.
+
+[ferraria_rowan]
+@segue heroi
+@vira rowan heroi
+@vira heroi rowan
+rowan fechada: Se for recado do meu pai, eu não tô.
+heroi: Ele falou que tem água fresca.
+@espera 0.8
+rowan surpresa: Ele mandou você me chamar?
+heroi: Mandou eu não chamar.
+@espera 1.4
+rowan calma: ...Então ele quer que eu vá.
+@vira rowan sul
+rowan triste: Toda vez é igual. Eu faço uma peça. Ele pega, desmancha e faz de novo, melhor. E não fala nada.
+@espera 1.2
+rowan brava: Se ele brigasse, eu brigava. Com silêncio não dá pra brigar.
+@pergunta peca
+> E se hoje você fizer uma coisa que não é pra ele? | outra
+> Faz uma que ele não saiba fazer melhor. | melhor
+:outra
+@vira rowan heroi
+rowan: Pra quem, então?
+heroi: Você que sabe.
+@vai gancho
+:melhor
+@vira rowan heroi
+rowan feliz: Isso não existe. Ele faz até colher bonita.
+@vai gancho
+:gancho
+@espera 1.4
+rowan calma: ...A lã da minha mãe vive no chão. Ela pendura na cadeira, e a cadeira cai. Todo santo dia.
+heroi: Um gancho.
+rowan: Um gancho.
+@espera 0.8
+rowan brava: Mas se ele abrir a boca, eu vou embora.
+heroi: Ele nunca abre a boca.
+@espera 1.2
+rowan triste: É. O problema é esse.
+@espera 0.8
+rowan: Vai indo. Eu chego lá como quem não quer nada.
+
+[ferraria_dia]
+@segue heroi
+@escuro
+@poe garrick a:58.1,35.3 leste
+@poe heroi a:59.9,35.3 oeste
+@poe rowan a:56.2,36.7 leste
+@camera a:58.6,34.9 0
+@claro
+@espera 0.8
+@anda rowan a:57.3,36.3 1.4
+@vira garrick rowan
+@espera 1
+garrick: Veio.
+rowan: Vim.
+@espera 1.6
+garrick: Tem água.
+rowan: Eu sei.
+@espera 1.4
+@vira garrick heroi
+garrick: Pega a marreta. Eu bato, você bate. Se for errar, erra com força.
+rowan: Aperta E quando o anel fechar no ferro. Não olha pra ele, que ele não explica.
+@jogo martelo Martelo:bom
+@espera 0.6
+@se Martelo:bom bom
+rowan calma: Ficou feio.
+@espera 0.8
+garrick calma: Abre e fecha. É dobradiça.
+@vai vez
+:bom
+@espera 0.8
+garrick: Hum.
+rowan feliz: Esse "hum" é do bom. Eu conheço todos.
+@vai vez
+:vez
+@escuro
+@som Forge
+@espera 0.8
+@som Forge
+@passa 2
+@poe rowan a:59.9,35.3 oeste
+@poe heroi a:57.4,36.5 leste
+@poe garrick a:58.1,35.3 leste
+@claro
+@espera 0.8
+rowan: Agora eu.
+garrick: Deixa que eu seguro a...
+rowan brava: Pai.
+@espera 1.6
+garrick fechada: Tá.
+@anda garrick a:57.1,35.4 1.2
+@vira garrick oeste
+@espera 0.8
+@som Forge
+@espera 0.9
+@som Forge
+ninguem: O Rowan bate. O Garrick olha para a rua. A cada batida, a mão dele fecha junto.
+@som Forge
+@espera 0.9
+@som Water
+@espera 1.6
+rowan triste: Tá torto.
+@vira garrick rowan
+@anda garrick a:58.1,35.3 1.2
+@espera 1.2
+ninguem: O Garrick pega o gancho. Vira de um lado. Vira do outro. Abre a boca e fecha.
+@espera 1.6
+rowan fechada: Pode falar. Eu desmancho.
+@pergunta orgulho
+> Garrick, fala o que você tá pensando. | falar
+> Pegar o balde cheio e pendurar no gancho. | balde
+> E a sua primeira peça, Garrick? Como ficou? | primeira
+:falar
+@vira garrick heroi
+garrick surpresa: Eu?
+@espera 1.8
+garrick triste: Eu tô pensando que não quero encostar. Vai que eu estrago.
+@vira garrick rowan
+rowan surpresa: O gancho?
+@espera 1.8
+garrick triste: Também.
+@vai filho
+:balde
+@som HeavyStep
+@espera 1.2
+ninguem: O gancho range, entorta mais um pouco e segura.
+rowan surpresa: Segurou.
+garrick calma: O meu primeiro soltou. O balde caiu na cabeça do meu pai.
+@espera 0.8
+rowan feliz: Mentira.
+garrick feliz: Ele andou de lado até o domingo.
+@espera 1.6
+garrick triste: O seu segurou.
+@vai filho
+:primeira
+@espera 1
+garrick: Um prego.
+rowan: E?
+garrick: Dobrou. Meu pai jogou no balde de sucata e não falou nada.
+@espera 1.8
+garrick triste: Eu tinha nove anos. Eu ainda sei qual era o balde.
+@espera 1.6
+rowan triste: ...É aquele ali, né?
+garrick triste: É.
+@vai filho
+:filho
+@espera 1.8
+garrick triste: Eu não sei falar essas coisas, filho.
+rowan calma: Eu sei.
+@espera 1.2
+garrick: Não desmancha.
+rowan: Tá torto, pai.
+@espera 1
+garrick calma: Tá. E é a coisa mais bonita que já saiu dessa bigorna.
+@espera 2.2
+ninguem: O Rowan olha para o chão, para ninguém ver a cara dele. Todo mundo vê.
+@espera 1.2
+rowan feliz: ...Você falou.
+garrick surpresa: Falei?
+rowan feliz: Falou! {nome} ouviu!
+@espera 1
+garrick feliz: Então tá falado. Não me faz repetir.
+@escuro
+@som Forge
+@espera 0.7
+@som Forge
+@espera 0.7
+@som Water
+@passa 1
+@poe heroi a:59.9,35.3 oeste
+@poe rowan a:57.1,36.3 leste
+@poe hazel a:55,36.4 leste
+@da round_key 1
+@claro
+@espera 0.8
+garrick: Pronto. Quente ele abraça, frio ele não larga.
+heroi: Nem dá pra ver a emenda.
+garrick calma: Dá. Mas segura.
+@espera 1.2
+heroi: E o que eu te devo?
+@espera 1
+garrick: Nada. Hoje quem ficou devendo fui eu.
+@vira rowan hazel
+rowan feliz: MÃE! Vem ver!
+@camera a:56.6,35.4 1
+@anda hazel a:56.1,36.3 2.2
+@vira hazel rowan
+hazel surpresa: Quem fez isso?
+rowan feliz: Eu!
+hazel feliz: Tá TORTO!
+rowan feliz: Eu SEI!
+@espera 1.2
+ninguem: A Hazel pendura a lã no gancho. A lã fica.
+@espera 1.6
+hazel feliz: Olha isso, Garrick. Ficou.
+garrick feliz: Ficou.
+@espera 1.6
+
 # ------------------------------------------------------------ as noites com a Lina: as três coisas, e o café do dia seguinte
 
 [noite_tres]

@@ -2753,6 +2753,53 @@ namespace EnchantedVale.Tests
             Assert.IsNull(GoalNow("pedacos"));
         }
 
+        /// <summary>Capítulo 5, missão 4: o aro da pedra, o martelo a dois, o gancho torto e o que o Garrick consegue dizer.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator DiaDeFerraria([Values("falar", "balde", "primeira")] string pride)
+        {
+            var folder = pride == "falar" ? Environment.GetEnvironmentVariable("VALE_SHOTS") : null;
+            string Pic(string name) => folder == null ? null : name;
+            yield return BeginStory();
+            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim", "Cena:cap2_livro", "Cena:cap3_volto", "Cena:cap4_fim", "Capitulo:5", "Cena:cap5_folha", "Cena:cap5_maelis", "Cena:cap5_edith", "Cena:cap5_ambrose", "Cena:sopa_ideia", "Cena:sopa_dalva", "Cena:sopa_bento", "Cena:sopa_cecilia", "Cena:sopa_panela", "GarrickFirstMeeting", "RowanFirstMeeting", "HazelFirstMeeting" }) player.Story.Add(mark);
+            player.Inventory.Items.Add(Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "key_piece"), 3);
+            var hook = UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None).First(r => r.name == "Rowan Hook");
+            Assert.IsFalse(hook.gameObject.activeInHierarchy && hook.enabled, "o gancho ainda não existe");
+            yield return SetHour(9.5f);
+            StringAssert.Contains("Garrick", GoalNow("ferraria"));
+            yield return Use("Garrick", Pic("ferraria_pedido"), "De porta eu entendo");
+            Assert.AreEqual(0, Owned("key_piece"));
+            StringAssert.Contains("Rowan", GoalNow("ferraria"));
+            yield return Use("Rowan", Pic("ferraria_rowan"), "vive no chão");
+
+            HammerGame.PlaysItself = true;
+            var smith = GameObject.Find("Garrick").GetComponent<DialogueTrigger>();
+            player.Teleport((Vector2)smith.transform.position + Vector2.down * 0.8f, Vector2.up);
+            yield return null;
+            smith.Interact(player);
+            var key = pride switch { "falar" => Key.Digit1, "balde" => Key.Digit2, _ => Key.Digit3 };
+            var wanted = new Queue<(string line, string shot)>(new[] { ("5", "ferraria_martelo"), ("a mão dele fecha", "ferraria_gancho"), ("mais bonita", "ferraria_orgulho"), ("A lã fica", "ferraria_la") });
+            for (float limit = Time.time + 240f; (stageDirector.IsPlaying || !player.CanAct) && Time.time < limit;)
+            {
+                if (wanted.Count > 0 && (wanted.Peek().line == "5" ? stageDirector.Line == "5" : stageDirector.Line.Contains(wanted.Peek().line)))
+                {
+                    var (_, shot) = wanted.Dequeue();
+                    if (shot != "ferraria_martelo") yield return new WaitForSeconds(1f);
+                    if (folder != null) yield return Shot(folder, shot);
+                }
+                if (stageDirector.IsAsking) yield return Tap(key);
+                else if (int.TryParse(stageDirector.Line, out int _)) yield return null;
+                else yield return Tap(Key.Enter);
+            }
+            HammerGame.PlaysItself = false;
+            Assert.IsEmpty(wanted.Select(w => w.line), "faltou uma fala");
+            Assert.IsTrue(player.Story.Has("Martelo:bom"), "bateu no tempo");
+            Assert.AreEqual(pride, stageDirector.AnswerTo("orgulho"));
+            Assert.AreEqual(1, Owned("round_key"));
+            Assert.IsNull(GoalNow("ferraria"));
+            Assert.IsTrue(hook.gameObject.activeInHierarchy && hook.enabled, "o gancho ficou na parede");
+            if (folder != null) yield return Shot(folder, "ferraria_parede");
+        }
+
         /// <summary>Capítulo 5, missão 3: a receita com três amigos do pai, a panela, o assobio, e as noites com a Lina.</summary>
         [UnityTest, Timeout(600000)]
         public IEnumerator ASopaDoPaiEAsNoitesComALina([Values(1, 2, 3)] int answer)

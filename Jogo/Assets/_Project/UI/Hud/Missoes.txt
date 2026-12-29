@@ -350,6 +350,16 @@ comeca Cena:cap5_ambrose
   Três pessoas que gostavam dele. Eu não sabia que ele fazia verso.
 fim {se Escolha:sal=muito;Ficou horrível. Ficou igual.;Ficou boa demais. A dele era pior, e era melhor.} A Lina escreveu a receita, e assobiar é um dos ingredientes.
 
+[ferraria] Dia de ferraria
+comeca Cena:sopa_panela
+- Levar os três pedaços ao Garrick | Cena:ferraria_pedido
+  Os pedaços se encaixam, mas abrem na mão. O Garrick entende de juntar coisa.
+- Falar com o Rowan | Cena:ferraria_rowan
+  Um aro de ferro resolve. O preço é um dia de trabalho, e ele tem um filho que não aparece por lá.
+- Trabalhar com os dois na ferraria | Cena:ferraria_dia
+  O Rowan vai fazer uma peça dele. Se o pai abrir a boca, ele vai embora. O problema é que o pai nunca abre.
+fim {se Escolha:orgulho=falar;O Garrick disse que tinha medo de estragar. Não era do gancho que ele falava.;O gancho saiu torto e ficou na parede, onde todo mundo vê.} A pedra está inteira, com um aro em volta.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -483,6 +493,9 @@ fim {se Escolha:sal=muito;Ficou horrível. Ficou igual.;Ficou boa demais. A dele
 @fala BentoFirstMeeting > sopa_bento | Cena:sopa_ideia
 @fala CeciliaFirstMeeting > sopa_cecilia | Cena:sopa_ideia
 @perto House_Inside_Arrival 4 0-24 > sopa_panela | Cena:sopa_dalva, Cena:sopa_bento, Cena:sopa_cecilia
+@fala GarrickFirstMeeting > ferraria_pedido | Cena:sopa_panela
+@fala RowanFirstMeeting > ferraria_rowan | Cena:ferraria_pedido
+@fala GarrickFirstMeeting > ferraria_dia | Cena:ferraria_rowan
 # as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
 @dorme cama > noite_tres | Cena:sopa_panela
 @dorme cama > noite_dente | Cena:noite_tres

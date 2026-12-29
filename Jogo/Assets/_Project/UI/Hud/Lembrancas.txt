@@ -38,6 +38,9 @@ Cena:dizem_cecilia | neblina | Que mulher? Aqui só tem tomate.
 Cena:caixa_fim | presente | Todo ano encomenda uma boneca. Todo ano ela não chega.
 
 [garrick] GarrickFirstMeeting
+Escolha:orgulho=falar | roda | Não queria encostar no gancho do Rowan. Tinha medo de estragar.
+Escolha:orgulho=balde | roda | O primeiro gancho dele caiu na cabeça do pai. O do filho segurou.
+Escolha:orgulho=primeira | roda | Tinha nove anos. Ainda sabe qual era o balde.
 Cena:cap4_garrick | voz | Perguntou por uma mulher que ele diz que não existe.
 Cena:roda_garrick | roda | Achou a roda da carroça.
 Cena:roda_pronta | cavalo | Não perguntou onde eu achei o cavalinho.
@@ -45,10 +48,12 @@ Cena:cap2_garrick | chave | A tranca já estava pronta. Não quis cobrar.
 Cena:recado_fim | roda | Discutiu com o Rowan se a peça estava torta. Estava.
 
 [hazel] HazelFirstMeeting
+Cena:ferraria_dia | presente | Pendurou a lã no gancho torto. A lã ficou.
 Cena:cap2_hazel | foto | Ninguém se machucou. Foi isso que combinaram.
 Cena:retalho_hazel | chave | Quando o Rowan nasceu, fizeram três trancas e uma manta.
 
 [rowan] RowanFirstMeeting
+Cena:ferraria_dia | presente | Fez um gancho torto, e ouviu o que queria ouvir.
 Cena:cap3_xale | mao | Veio sozinho até o Bosque, com medo, e veio.
 Cena:cap2_quatro | voz | Lê em casa. Com a porta fechada.
 Cena:roda | roda | Foi mandado à gruta. Veio me chamar.

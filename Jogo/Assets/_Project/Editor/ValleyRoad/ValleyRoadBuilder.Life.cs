@@ -385,7 +385,20 @@ namespace EnchantedVale.EditorTools
             var rope = NewSprite("Skipping Rope", turns[0], 0);
             var game = rope.gameObject.AddComponent<RopeGame>();
             SetList(game, "frames", turns);
-            SetReferences(director, ("rope", game), ("music", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()));
+            // na bigorna do Garrick: o anel que marca a batida, e o gancho que o Rowan deixou na parede
+            var anvil = LoadLayout(VillageLayoutPath).objects.First(o => o.name == "bigorna");
+            Sprite[] Iron(string name, int count) => Enumerable.Range(0, count).Select(i => ArtImporter.ImportSingle($"{VillageArt}/{name}_{i}.png")).ToArray();
+            var ring = Iron("anel", 12);
+            var iron = NewSprite("Hammer Game", ring[0], 9);
+            iron.sharedMaterial = unlit;
+            iron.transform.position = In(anvil.x / 32f, anvil.baseY / 32f - 0.5f);
+            var smithing = iron.gameObject.AddComponent<HammerGame>();
+            SetList(smithing, "ring", ring);
+            SetList(smithing, "sparks", Iron("faisca", 5));
+            var hook = NewSprite("Rowan Hook", ArtImporter.ImportSingle(VillageArt + "/gancho_la.png", 0.5f, 0f), 2);
+            hook.transform.position = In(56.55f, 33.95f) + Vector3.up * 0.95f;
+            During(hook.gameObject, "Cena:ferraria_dia", "");
+            SetReferences(director, ("rope", game), ("hammer", smithing), ("music", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()));
 
             // fora do mapa até a cena chamar. Não tem rotina, nem entra na página de pessoas
             BuildNpc("Viajante", Root + "/Art/Characters/Viajante", "viajante", 1f, 1.15f, 62f, TextFor("viajante"), hero, new Vector3(-60f, -60f, 5f));

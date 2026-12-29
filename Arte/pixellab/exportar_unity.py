@@ -16,6 +16,7 @@ import capela  # noqa: E402
 import serraria  # noqa: E402
 import casas_de_cura  # noqa: E402
 import carvoaria  # noqa: E402
+import ferraria  # noqa: E402
 import arquivo  # noqa: E402
 import caverna  # noqa: E402
 import combate  # noqa: E402
@@ -204,7 +205,7 @@ def main():
     salas.exportar(pasta("Environments", "Rooms"))
     caverna.exportar(pasta("Environments", "Cave"), f"{ed}/cave_layout.json")
     serraria.exportar(pasta("Environments", "Places", "serraria"), f"{ed}/Places/serraria.json")
-    arquivo.exportar()
+    arquivo.exportar(); ferraria.exportar()
     serraria.caderno_do_pai().save(f"{pasta('UI', 'Portraits')}/quadro_pai_0.png"); serraria.manivela().crop((1, 1, 17, 17)).save(f"{pasta('Farming')}/icone_manivela.png")
     carvoaria.exportar(pasta("Environments", "Places", "carvoaria"), f"{ed}/Places/carvoaria.json")
     casas_de_cura.exportar(pasta("Environments", "Places", "casas"), f"{ed}/Places/casas.json")
