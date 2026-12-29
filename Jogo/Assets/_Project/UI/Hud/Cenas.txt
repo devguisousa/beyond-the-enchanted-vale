@@ -5958,6 +5958,168 @@ otavio: Eu falei que não sabia onde tava. Tava no meu bolso. Eu não sabia em q
 @espera 1
 marina feliz: Eu vou te empurrar na água de novo.
 
+# ------------------------------------------------------------ capítulo 6, missão 7: o porto afundado
+
+[por_porta]
+@segue heroi
+@poe marina l:1890,2560 leste
+@poe otavio l:1990,2560 oeste
+@anda heroi l:1940,2590 1.6
+@vira heroi norte
+@som Door
+@espera 1
+otavio: Lá embaixo a água para em três alturas. São duas rodas pra mexer nela.
+heroi: Pra que três?
+otavio: Barco grande, barco pequeno e faxina.
+@espera 1.4
+otavio triste: A manivela da primeira sumiu no dia em que fecharam. O resto, eu não sei. Eu não desci mais.
+@espera 1.6
+@vira marina heroi
+@vira heroi marina
+marina: Eu desço com você.
+otavio: Alguém tem que segurar a porta. Ela fecha sozinha.
+marina brava: Então VOCÊ segura.
+otavio triste: Ela tem o rosto do meu irmão, Marina. Se eu escutar ele lá embaixo, eu solto a porta.
+@espera 2.6
+marina calma: Tá. Eu seguro com você.
+@espera 1.6
+@vira marina heroi
+marina fechada: Eu não vou sair daqui de cima. Entendeu? Se você ouvir a minha voz lá embaixo...
+@espera 1.2
+heroi: Não é você.
+marina triste: Eu vou estar aqui. Roendo a unha.
+
+[por_frascos]
+@segue heroi
+@vira heroi norte
+ninguem: São os frascos da Morgana. Mais da metade ainda está cheia.
+@som Whisper
+@espera 1.2
+ninguem: As vozes falam baixo, todas juntas. Nenhuma sabe das outras.
+@espera 1.6
+heroi: Ela arrumou por tamanho.
+@espera 1.4
+ninguem: Tem um paninho dobrado do lado. Ela tira o pó deles.
+@som MusicBox
+@espera 2
+heroi: ...Tem alguém cantando.
+
+[por_mulher]
+@segue heroi
+@poe estranha o:576,1030 norte
+@camera o:660,1106 1
+@anda heroi o:576,1076 1.4
+@vira heroi norte
+@espera 1
+ninguem: Uma moça está sentada no chão, de costas, enxugando um frasco com a manga.
+@espera 1.6
+estranha: O quarto degrau escorrega. Você não caiu. Que bom.
+@espera 1.2
+@vira estranha sul
+estranha feliz: Oi.
+@espera 1.6
+heroi: Você mora aqui?
+estranha calma: Eu moro onde deixam.
+@espera 2
+heroi: Foi você que levou os frascos.
+estranha: Eu devolvi. Um segredo não é de quem ele fala?
+@espera 1.4
+estranha triste: Eu não inventei nada. Você leu os papéis. Tinha alguma mentira?
+@espera 1.4
+heroi: Não.
+@espera 1.4
+estranha triste: Então por que ficou todo mundo triste?
+@espera 2.6
+heroi: Porque doeu.
+estranha surpresa: Mas era verdade.
+@espera 2.4
+ninguem: Ela inclina a cabeça. Olha para você como quem decora um caminho.
+@espera 1.6
+estranha: Me conta uma coisa. Uma só. De quem você sente falta?
+@pergunta falta
+> Do meu pai. Ele cortava o sete no meio. | verdade
+> Do meu avô. Ele tocava sanfona. (mentira) | mentira
+> E você? Como é o seu nome? | nome
+:verdade
+@espera 1.6
+estranha calma: No meio. Assim?
+@espera 1
+ninguem: Ela desenha um sete na poça, com o dedo, e corta. Fica igual.
+@espera 2
+estranha feliz: Que bonito. Obrigada. Eu vou guardar.
+@vai voz
+:mentira
+@espera 1.6
+estranha calma: Sanfona.
+@espera 1.2
+ninguem: Ela mexe os dedos no ar, devagar, aprendendo.
+@espera 2
+estranha feliz: Que bonito. Obrigada. Eu vou guardar.
+@vai voz
+:nome
+@espera 3
+estranha surpresa: ...O meu?
+@espera 2.4
+estranha triste: Só uma pessoa já perguntou isso.
+@espera 2
+estranha triste: Eu guardei tão bem que eu perdi.
+@vai voz
+:voz
+@espera 2.2
+voz: {nome}? Tá tudo bem aí embaixo?
+@vira heroi norte
+@vira heroi sul
+@espera 1.6
+heroi: Marina?
+voz: Vem. Já pode subir. Eu tô aqui na escada.
+@espera 2.4
+heroi: Que gosto tinha o chá?
+@espera 3
+voz: ...Doce.
+@espera 1.6
+@vira heroi norte
+@escuro
+@apaga 6 0.1
+@som Whisper
+@espera 1
+@poe estranha a:-40,-40 sul
+@claro
+@acende
+@espera 1.4
+ninguem: Não há mais ninguém. Onde ela estava, ficou uma poça.
+@espera 1.6
+@som StepsBehind
+ninguem: As pegadas saem da poça. Desta vez, elas sobem.
+
+[por_fim]
+@segue heroi
+@poe marina l:1890,2560 leste
+@poe otavio l:1990,2560 oeste
+@vira heroi marina
+@anda marina l:1912,2582 2.6
+marina surpresa: Você demorou! Eu roí as DEZ!
+@espera 1
+heroi: Que gosto tinha o chá?
+marina brava: SAL, {nome}! Era sal! Todo mundo vai lembrar disso até eu MORRER?
+@espera 1.2
+ninguem: Você abraça a Marina antes de ela terminar a frase.
+@espera 2.2
+marina triste: Ei. Ei. O que foi?
+heroi: Ela fez a sua voz.
+@espera 2.4
+otavio: Olha o lago.
+@camera l:1920,1520 3
+@espera 1.4
+otavio surpresa: Dá pra ir a pé até a ilhota. Eu não via esse chão desde menino.
+@segue heroi
+@espera 1.4
+heroi: Ela não quer fazer mal. Ela quer que alguém deixe ela entrar.
+@espera 1.6
+marina fechada: Quem quer fazer mal quase nunca sabe.
+@espera 2.4
+@vira marina otavio
+marina triste: Vamos pra casa. Eu preciso contar uma coisa. Antes que ela conte por mim.
+
 # ------------------------------------------------------------ as noites com a Lina: as três coisas, e o café do dia seguinte
 
 [noite_tres]

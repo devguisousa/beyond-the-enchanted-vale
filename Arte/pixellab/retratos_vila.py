@@ -458,6 +458,21 @@ def marina(humor):
     cabelo_da_dalva(r, antes, [(36, 60), (104, 60), (104, 112), (108, 150), (116, 192), (60, 192), (36, 150)], [(144, 60), (186, 60), (182, 100), (172, 112), (160, 117), (150, 114), (146, 106)]); return r.im
 
 
+def estranha(humor):
+    """A mulher gentil do porto: o rosto que a Fellen usa quando não pega o de ninguém."""
+    r = Retrato("dalva", humor, {"cabelo": NOITE, "casaco": C("#4c6470", "#6e8a96", "#9ab4bc", "#b4ccd0"), "blusa": C("#6a7e88", "#92a8b0", "#c0d2d4", "#dce8e6"), "iris": C("#1c4a54", "#3a8490", "#8cd4d8")}, "clara"); return r.im
+
+
+def fellen(humor):
+    """O rosto dela: a mesma mulher, sem o disfarce. Pele de lago, cabelo vermelho e dois chifres curtos."""
+    r = Retrato("dalva", humor, {"cabelo": C("#3a0f1c", "#74202c", "#a83a38", "#d8705a"), "casaco": C("#1c1a2c", "#2e2a44", "#443e60", "#5a5478"), "blusa": C("#241c30", "#3a2e48", "#564662", "#6e5c78"), "iris": C("#6a3a10", "#d08a20", "#ffd860")}, "clara"); im = r.im
+    for q in r.da("pele"):
+        k = im.getpixel(q); v = sum(k[:3]) / 765; poe(im, [q], tuple(int(x) for x in (60 + 118 * v, 74 + 128 * v, 92 + 134 * v)))
+    H = C("#2a1a26", "#58404a", "#947a72", "#d0b89c")
+    for p in (((86, 34), (70, 22), (74, 2)), ((146, 30), (164, 18), (160, 0))): mecha(im, *p, 13, H, 31, ponta=.12)
+    return im
+
+
 def rosa(humor):
     r = Retrato("dalva", humor, {"cabelo": C("#24141a", "#46292a", "#6b4234", "#94664c"), "casaco": C("#8a4440", "#b0604f", "#dd8466", "#e89474"), "blusa": C("#8f8278", "#bdaf9c", "#e8dcc0", "#f2e8cc"), "iris": C("#3a201a", "#6a4028", "#8f5c38")}, "rosada"); antes = r.im.copy(); tronco_da_dalva(r); cabelo_da_dalva(r, antes, [(56, 60), (104, 60), (104, 112), (99, 122), (88, 129), (72, 128), (60, 120), (54, 108)], [(144, 60), (186, 60), (182, 106), (174, 116), (160, 121), (150, 118), (146, 108)]); return ImageOps.mirror(r.im)
 
@@ -754,7 +769,7 @@ def naevra(humor):
     im.alpha_composite(b.contornar(g, LINHA)); return ImageOps.mirror(im)
 
 
-PESSOAS = {n: globals()[n] for n in ("marina", "maelis", "clara", "sebastiao", "nyra", "otavio", "caio", "hazel", "bento", "wren", "tomas", "livia", "rosa", "teresa", "eleanor", "orvell", "davi", "vessa", "ysla", "naevra", "jonas")}
+PESSOAS = {n: globals()[n] for n in ("estranha", "fellen", "marina", "maelis", "clara", "sebastiao", "nyra", "otavio", "caio", "hazel", "bento", "wren", "tomas", "livia", "rosa", "teresa", "eleanor", "orvell", "davi", "vessa", "ysla", "naevra", "jonas")}
 
 
 def retrato(nome, humor=None):

@@ -49,8 +49,8 @@ namespace EnchantedVale.EditorTools
         static void LinkLakeHouses(Transform root, RegionLayout region)
         {
             Placement House(string name, float x, float y) => region.objects.Where(o => o.name == name).OrderBy(o => Vector2.Distance(new Vector2(o.x, o.baseY), new Vector2(x, y))).First();
-            foreach (var (house, via, side, needs) in new[] { (House("casa_estaca3", 1340f, 1140f), "boias", 31f, ""), (House("casa_estaca1", 880f, 1120f), "remos", 29f, ""), (House("casa_estaca2", 800f, 1500f), "rede", -31f, ""), (House("casa_ponta", 1034f, 2272f), "ponta", 0f, "Fellen:porta") })
-                PlaceGate(root, "lago", "lagocasas", via, "Entrar", ToWorld(house.x + side, house.baseY - 2f), new Vector2(34f, 16f), 62f, ToWorld(house.x + side, house.baseY + 26f), Vector2.down, needs: needs);
+            foreach (var (house, via, side, needs) in new[] { (House("casa_estaca3", 1340f, 1140f), "boias", 31f, ""), (House("casa_estaca1", 880f, 1120f), "remos", 29f, ""), (House("casa_estaca2", 800f, 1500f), "rede", -31f, ""), (House("casa_ponta", 1034f, 2272f), "ponta", 0f, "Fellen:porta"), (House("casa_barcos", 1920f, 2510f), "porto", 0f, "ChaveDoPorto") })
+                PlaceGate(root, "lago", via == "porto" ? "porto" : "lagocasas", via, "Entrar", ToWorld(house.x + side, house.baseY - 2f), new Vector2(34f, 16f), 62f, ToWorld(house.x + side, house.baseY + 26f), Vector2.down, needs: needs);
         }
 
         /// <summary>As casas por dentro, todas na mesma cena e longe umas das outras. O que há nelas vem de Arte/pixellab/lago_casas.py.</summary>

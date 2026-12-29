@@ -166,6 +166,8 @@ namespace EnchantedVale.EditorTools
                 var data = new SerializedObject(enemy);
                 data.FindProperty("level").intValue = random.Next(region.minLevel, region.maxLevel + 1);
                 data.ApplyModifiedPropertiesWithoutUndo();
+                // ninguém interrompe a conversa na porta da casa de barcos
+                if (region.id == "lago" && Vector2.Distance(new Vector2(region.monsters[i].x, region.monsters[i].baseY), new Vector2(1940f, 2580f)) < 420f) During(enemy.gameObject, "Cena:red_almoco", "Cena:por_fim", hides: true);
                 // na primeira visita, a trilha até a casa da Morgana está quieta. As criaturas dela acordam depois
                 var monster = region.monsters[i];
                 if (region.id == "mata" && Vector2.Distance(new Vector2(monster.x, monster.baseY), new Vector2(2283f, 1560f)) < 160f) During(enemy.gameObject, string.Empty, "Cena:cura", hides: true);
@@ -195,7 +197,7 @@ namespace EnchantedVale.EditorTools
                 BuildChest(root, sprite, place, $"Chest_{region.id}_{i + 1}", chest.coins, AllItems().Cast<ItemData>().First(x => x.Id == chest.item), chest.count);
             }
             // a porta da capela agora se abre: o texto dela fica na janela ao lado
-            foreach (var text in region.texts) Examine(root, text.name, ToWorld(text.x + (text.name == "mata_capela" ? -72f : text.name == "bosque_serraria" ? -40f : text.name == "boca_fechada" && text.x < 1000f ? 62f : 0f), text.baseY - 4f), text.name.StartsWith("porta") || text.name.StartsWith("boca") || text.name.StartsWith("casa") ? 46f : 34f, 60f, text.name.StartsWith("placa") ? "Ler" : text.name.EndsWith("_porta") || text.name.Contains("_casa") || text.name.EndsWith("_tapada") ? "Bater" : "Examinar");
+            foreach (var text in region.texts) Examine(root, text.name, ToWorld(text.x + (text.name == "mata_capela" ? -72f : text.name == "bosque_serraria" ? -40f : text.name == "lago_barcos" ? 74f : text.name == "lago_ponta" ? 46f : text.name == "boca_fechada" && text.x < 1000f ? 62f : 0f), text.baseY - 4f), text.name.StartsWith("porta") || text.name.StartsWith("boca") || text.name.StartsWith("casa") ? 46f : 34f, 60f, text.name.StartsWith("placa") ? "Ler" : text.name.EndsWith("_porta") || text.name.Contains("_casa") || text.name.EndsWith("_tapada") ? "Bater" : "Examinar");
             foreach (var gate in region.gates)
             {
                 bool wide = gate.side is "norte" or "sul";

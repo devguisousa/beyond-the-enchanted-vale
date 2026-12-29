@@ -501,6 +501,20 @@ comeca Cena:est_ponta
   Eles implicam um com o outro como quem dá a mão.
 fim "Não olha a cara. Escuta." A chave do porto estava no bolso dele o tempo todo.
 
+[porto] O porto afundado
+comeca Cena:red_almoco
+- Encontrar os dois na casa de barcos, ao sul do lago | Cena:por_porta
+  O rastro molhado termina naquela porta.
+- Olhar os frascos, lá embaixo | Cena:por_frascos
+  Três alturas de água e duas rodas. {se Porto:manivela;Achei a manivela da primeira.;Falta a manivela da primeira. Do outro lado da jangada tem alguma coisa brilhando.}
+- Baixar toda a água e levantar a grade | Porto:grade, Porto:agua_baixa
+  Tem alguém cantando atrás da grade, no fundo.
+- Ver quem canta | Cena:por_mulher
+  Se eu ouvir a Marina, não é a Marina.
+- Voltar para cima | Cena:por_fim
+  "Doce", ela disse.
+fim {se Escolha:falta=nome;Ela não sabe o próprio nome. Fiquei com pena, e com medo da pena.;Ela agradeceu. Disse que ia guardar o que eu contei. Não gostei do jeito que ela disse guardar.}
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -686,6 +700,10 @@ fim "Não olha a cara. Escuta." A chave do porto estava no bolso dele o tempo to
 @perto l:3080,1420 6 0-24 > red_otavio | Cena:est_ponta
 @perto l:2640,1456 3.4 0-24 > red_pesca | Cena:red_otavio
 @perto l:3008,1340 4 0-24 > red_almoco | Cena:red_pesca
+@perto l:1940,2570 4 0-24 > por_porta | Cena:red_almoco
+@fala PortShelf > por_frascos | Cena:por_porta
+@perto o:576,1060 2.6 0-24 > por_mulher | Cena:por_frascos
+@perto l:1940,2570 4 0-24 > por_fim | Cena:por_mulher
 # as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
 @dorme cama > noite_tres | Cena:sopa_panela
 @dorme cama > noite_dente | Cena:noite_tres

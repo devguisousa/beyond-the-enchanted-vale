@@ -141,7 +141,7 @@ namespace EnchantedVale.EditorTools
         /// <summary>Todas as pessoas da cena, para a página de relações.</summary>
         static void ListPeople()
         {
-            var people = Object.FindObjectsByType<NpcController>(FindObjectsSortMode.None).Where(n => n.name != "Viajante").Select(n => n.Talker.Dialogue).OrderBy(d => d.SpeakerName).ToArray<Object>();
+            var people = Object.FindObjectsByType<NpcController>(FindObjectsSortMode.None).Where(n => n.name is not ("Viajante" or "Estranha")).Select(n => n.Talker.Dialogue).OrderBy(d => d.SpeakerName).ToArray<Object>();
             var data = new SerializedObject(Object.FindFirstObjectByType<EnchantedVale.UI.Hud>());
             SetArray(data.FindProperty("people"), people);
             data.FindProperty("memoryArt").objectReferenceValue = BuildMemories(people.Cast<EnchantedVale.Dialogue.DialogueData>().Select(p => p.Id).ToHashSet());

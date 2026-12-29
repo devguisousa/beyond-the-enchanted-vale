@@ -21,7 +21,7 @@ namespace EnchantedVale.Combat
         bool hit;
 
         float Elapsed => Now - since;
-        bool IsWet => WaterLevel.Covers(transform.position);
+        bool IsWet => WaterLevel.Covers(transform.position) || PortWater.Covers(transform.position);
         public bool IsLurking => state == State.Lurk;
         /// <summary>Debaixo d'água, nada o alcança.</summary>
         public override bool CanBeHit => base.CanBeHit && !(state == State.Lurk && IsWet);

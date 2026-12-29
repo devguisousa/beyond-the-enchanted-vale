@@ -19,6 +19,7 @@ import carvoaria  # noqa: E402
 import ferraria  # noqa: E402
 import clinica  # noqa: E402
 import lago_casas  # noqa: E402
+import porto  # noqa: E402
 import jardins  # noqa: E402
 import registro  # noqa: E402
 import arquivo  # noqa: E402
@@ -212,6 +213,7 @@ def main():
     arquivo.exportar(); ferraria.exportar()
     serraria.caderno_do_pai().save(f"{pasta('UI', 'Portraits')}/quadro_pai_0.png"); serraria.manivela().crop((1, 1, 17, 17)).save(f"{pasta('Farming')}/icone_manivela.png")
     registro.exportar(pasta("Environments", "Places", "arquivo"), f"{ed}/Places/arquivo.json")
+    porto.exportar(pasta("Environments", "Places", "porto"), f"{ed}/Places/porto.json")
     lago_casas.exportar(pasta("Environments", "Places", "lagocasas"), f"{ed}/Places/lagocasas.json")
     clinica.exportar(pasta("Environments", "Places", "clinica"), f"{ed}/Places/clinica.json")
     jardins.exportar(pasta("Environments", "Places", "jardins"), f"{ed}/Places/jardins.json")

@@ -3141,7 +3141,7 @@ namespace EnchantedVale.Tests
 
         /// <summary>Capítulo 6, missões 5 e 6: a cerca, a vila vazia, as três casas, a rede e a chave do porto.</summary>
         [UnityTest, Timeout(900000)]
-        public IEnumerator CapituloSeisAEstradaDoLago()
+        public IEnumerator CapituloSeisLago([Values("estrada", "porto")] string part)
         {
             var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
             yield return BeginStory();
@@ -3174,8 +3174,17 @@ namespace EnchantedVale.Tests
                 Assert.IsEmpty(wanted.Select(w => w.line), scene + ": faltou uma fala");
             }
 
-            // a cerca
             yield return SetHour(9f);
+            if (part == "porto")
+            {
+                foreach (var mark in new[] { "Cena:est_marina", "Cena:est_cerca", "Abre:lago", "Cena:est_vista", "Cena:est_boias", "Cena:est_remos", "Cena:est_rede", "Voltaram", "Cena:est_ponta", "Cena:red_otavio", "Cena:red_pesca", "Cena:red_almoco", "ChaveDoPorto" }) player.Story.Add(mark);
+                player.Teleport(RegionGate.Between("vale", "lago").transform.position);
+                yield return Settle("lago");
+                yield return Port();
+                yield break;
+            }
+
+            // a cerca
             StringAssert.Contains("Marina", GoalNow("estrada"));
             var marina = GameObject.Find("Marina").GetComponent<DialogueTrigger>();
             player.Teleport((Vector2)marina.transform.position + Vector2.down * 0.8f, Vector2.up);
@@ -3226,6 +3235,66 @@ namespace EnchantedVale.Tests
             yield return Watch("red_almoco", ("voltavam com cinco", "red_almoco"), ("mão direita", "red_irmao"));
             Assert.IsTrue(player.Story.Has("ChaveDoPorto"));
             Assert.IsNull(GoalNow("rede"));
+
+            // missão 7: o porto e as três alturas da água
+            IEnumerator Port()
+            {
+            player.Teleport(At("l:1940,2620"), Vector2.up);
+            yield return Watch("por_porta", ("Se eu escutar ele", "por_porta"));
+            PlaceDoor.Between("lago", "porto", "porto").Interact(player);
+            yield return Settle("porto");
+            var water = UnityEngine.Object.FindFirstObjectByType<PortWater>();
+            bool Dry(float x, float y) => WayFinder.IsFree(At(FormattableString.Invariant($"o:{x},{y}")));
+            IEnumerator Use(string name)
+            {
+                var spot = GameObject.Find(name);
+                player.Teleport((Vector2)spot.transform.position + Vector2.down * 0.4f, Vector2.up);
+                yield return new WaitForSeconds(0.2f);
+                spot.GetComponent<IInteractable>().Interact(player);
+                yield return new WaitForSeconds(0.3f);
+                for (float limit = Time.time + 6f; water.IsMoving && Time.time < limit;) yield return null;
+                yield return new WaitForFixedUpdate();
+            }
+            IEnumerator Look(string name, float x, float y)
+            {
+                player.Teleport(At(FormattableString.Invariant($"o:{x},{y}")), Vector2.down);
+                yield return new WaitForSeconds(0.4f);
+                if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, name);
+            }
+            Assert.AreEqual(2, water.Level);
+            Assert.IsTrue(Dry(796, 226) && Dry(712, 226) && Dry(880, 226), "alta: a jangada de cima liga os patamares");
+            Assert.IsFalse(Dry(200, 500) || Dry(900, 560) || Dry(570, 780), "alta: o resto está coberto");
+            yield return Look("porto_alta", 796, 226);
+            yield return Use("Wheel roda1");
+            Assert.AreEqual(2, water.Level, "sem a manivela, nada");
+            yield return Use("Crank");
+            yield return Use("Wheel roda1");
+            Assert.AreEqual(1, water.Level);
+            Assert.IsFalse(Dry(712, 226) || Dry(570, 780), "média: a jangada de cima desceu, e o chão continua coberto");
+            Assert.IsTrue(Dry(200, 500) && Dry(570, 512) && Dry(440, 512) && Dry(700, 512) && Dry(900, 560), "média: a arcada, a outra jangada e o armazém");
+            yield return Look("porto_media", 420, 512);
+            var shelf = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).First(d => d.name == "porto_prateleira");
+            player.Teleport((Vector2)shelf.transform.position + Vector2.down * 0.5f, Vector2.up);
+            yield return new WaitForSeconds(0.3f);
+            shelf.Interact(player);
+            yield return Watch("por_frascos", ("todas juntas", "por_frascos"));
+            yield return Use("Grate Lever");
+            yield return Use("Wheel roda2");
+            Assert.AreEqual(0, water.Level);
+            Assert.IsTrue(player.Story.Has("Porto:agua_baixa"));
+            Assert.IsTrue(Dry(570, 780) && Dry(240, 640) && Dry(576, 940), "baixa: o chão, a escada e a passagem da grade");
+            Assert.IsFalse(Dry(440, 512), "baixa: a jangada de baixo também desceu");
+            yield return Look("porto_baixa", 576, 720);
+            player.Teleport(At("o:576,1080"), Vector2.up);
+            yield return Watch("por_mulher", ("Eu moro onde deixam", "por_mulher"), ("Então por que ficou", "por_triste"), ("Doce", "por_doce"));
+            Assert.IsTrue(player.Story.Has("Escolha:falta=verdade"));
+            PlaceDoor.Between("porto", "lago", "porto").Interact(player);
+            yield return Settle("lago");
+            player.Teleport(At("l:1940,2600"), Vector2.up);
+            yield return Watch("por_fim", ("roí as DEZ", "por_fim"), ("a pé até a ilhota", "por_ilhota"));
+            Assert.IsNull(GoalNow("porto"));
+            Assert.IsTrue(WayFinder.IsFree(At("l:1856,1568")), "o lago baixou do lado de fora");
+            }
         }
 
         /// <summary>Capítulo 6, missões 1 a 4: os bilhetes, as chaminés, o plantão e a tranca, com os dois desfechos entre pai e filho.</summary>

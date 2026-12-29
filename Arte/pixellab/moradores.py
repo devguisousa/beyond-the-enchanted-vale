@@ -582,6 +582,8 @@ RECEITAS = {
     # viajante: só aparece na festa. Bem vestido demais para quem veio a pé
     "viajante": pessoa(CASTANHO, {"manga": C((98, 104, 122)), "tronco": "manga", "barra": "manga", "gola": C((214, 196, 150)), "ponta": "gola", "camisa": LINHO, "calca": C((104, 92, 88)), "bota": C((92, 66, 58)), "pele": PELE}, "bento",
                        lambda o, seg, d, topo, x0, x1, meio: chapeu(o, d, topo, meio, [(122, 108, 112), (92, 80, 88), (66, 56, 68), (42, 34, 48), (196, 158, 84)])),
+    # a mulher do porto: vestido claro que nunca seca e cabelo preto solto. Bonita demais, e parecida com ninguém
+    "estranha": pessoa(PRETO, {"decote": True, "manga": C((158, 178, 184)), "tronco": "manga", "barra": C((128, 150, 160)), "gola": "manga", "ponta": "manga", "camisa": "manga", "couro": "manga", "calca": "barra", "bota": PELE, "pele": PELE, "vestido": True}, "eleanor"),
     # casaco comprido de sempre, agora com a cabeça quase sem cabelo
     "ambrose": pessoa(BRANCO, {"manga": C((112, 104, 108)), "tronco": "manga", "barra": "manga", "gola": C((122, 62, 66)), "ponta": "gola", "calca": C((92, 82, 82)), "bota": C((80, 58, 58)), "pele": PELE}, careca, _rosto_calvo, ("longa", [(244, 240, 232), (208, 202, 202), (160, 152, 164), (112, 104, 122)])),
     # colete azul, blusa clara, saia longa e cabelo solto
@@ -762,7 +764,7 @@ def eleanor(q, d, i, a):
 
 
 QUEM = {**{n: ("heroi", r) for n, r in RECEITAS.items()}, "dalva": ("morgana", dalva), "maelis": ("morgana", maelis), "edith": ("morgana", edith)}
-IRIS = {"viajante": (146, 132, 92), "hazel": (96, 120, 92), "rosa": (112, 74, 46), "otavio": (92, 58, 40), "teresa": (110, 122, 62), "ysla": (104, 66, 40), "naevra": (128, 138, 150), "clara": (96, 60, 40), "miguel": (96, 60, 40), "wren": (84, 118, 160), "tomas": (120, 84, 48), "jonas": (104, 78, 46), "garrick": (122, 82, 50), "cecilia": (92, 132, 74), "thorne": (74, 124, 170), "bento": (120, 84, 48), "ambrose": (104, 132, 156), "eleanor": (84, 118, 160), "marina": (96, 60, 40),
+IRIS = {"estranha": (70, 128, 140), "viajante": (146, 132, 92), "hazel": (96, 120, 92), "rosa": (112, 74, 46), "otavio": (92, 58, 40), "teresa": (110, 122, 62), "ysla": (104, 66, 40), "naevra": (128, 138, 150), "clara": (96, 60, 40), "miguel": (96, 60, 40), "wren": (84, 118, 160), "tomas": (120, 84, 48), "jonas": (104, 78, 46), "garrick": (122, 82, 50), "cecilia": (92, 132, 74), "thorne": (74, 124, 170), "bento": (120, 84, 48), "ambrose": (104, 132, 156), "eleanor": (84, 118, 160), "marina": (96, 60, 40),
         "orvell": (104, 128, 72), "davi": (92, 56, 38), "vessa": (74, 146, 128), "sebastiao": (108, 72, 48), "rowan": (112, 108, 132), "livia": (128, 88, 48), "nyra": (98, 60, 38), "caio": (110, 122, 62)}
 
 
