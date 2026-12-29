@@ -346,8 +346,9 @@ def vigiar(b, i):
 
 # -------------------------------------------------------------- reações
 def acenar(b, i, forte=False):
-    o = b.base.copy(); b.sem_braco(o, 1); x = L((11, 14, 17, 14, 11, 14, 17, 12), i); y = 10 if 0 < i < 7 else 17; b.braco(o, 1, (13, 19), (x, y))
-    return pular(o, L((0, 2, 4, 2, 0, 2, 3, 0), i)) if forte else mover_cabeca(o, b.topo, 1 if i in (2, 6) else 0, 0)
+    """O cotovelo fica no lugar, e só o antebraço vai de um lado para o outro."""
+    o = b.base.copy(); b.sem_braco(o, 1); x = L((9, 11, 15, 12, 10, 15, 13, 10), i); y = L((20, 12, 11, 10, 11, 11, 11, 19), i); b.braco(o, 1, (15, 22), (x, y))
+    return pular(o, L((0, 2, 4, 2, 0, 2, 3, 0), i)) if forte else mover_cabeca(o, b.topo, 1 if i in (2, 5) else 0, 0)
 
 
 def assustar(b, i):
@@ -390,8 +391,8 @@ def recuar(b, i):
 
 def abracar(b, i):
     """Abre os braços para receber quem chega."""
-    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); a = L((11, 15, 17, 18, 18, 17, 15, 11), i); y = L((34, 31, 26, 22, 22, 26, 31, 34), i)
-    b.braco(o, -1, (-12, 28), (-a, y)); b.braco(o, 1, (12, 28), (a, y)); return pular(o, L((0, 1, 2, 1, 0, 1, 0, 0), i))
+    o = b.base.copy(); b.sem_braco(o, 1); b.sem_braco(o, -1); a = L((10, 14, 17, 16, 15, 17, 15, 10), i); y = L((34, 32, 25, 19, 18, 23, 31, 34), i)
+    b.braco(o, -1, (-15, 27), (-a, y)); b.braco(o, 1, (15, 27), (a, y)); return pular(o, L((0, 1, 2, 1, 0, 1, 0, 0), i))
 
 
 def olhar(b, i):

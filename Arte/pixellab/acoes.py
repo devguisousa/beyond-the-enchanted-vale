@@ -124,17 +124,20 @@ def braco(im, ombro, mao, dobra=0, manga=None, pele=None, curta=False, alcance=N
     lados = [((ox + mx) / 2 + nx * h * s, (oy + my) / 2 + ny * h * s) for s in (-1, 1)]; ex, ey = min(lados, key=lambda p: math.dist(p, alvo)); pts = []
     for (ax, ay), (bx, by), t0 in (((ox, oy), (ex, ey), 0), ((ex, ey), (mx, my), 1)):
         n = max(2, int(math.hypot(bx - ax, by - ay) * 3)); pts += [(ax + (bx - ax) * i / n, ay + (by - ay) * i / n, (t0 + i / n) * meio) for i in range(n + 1)]
-    fim = 2 * meio; cor = {}
-    for x, y, t in pts:                                                 # t: caminho andado, em pixels
-        nu = t > fim - 1.1 or curta and t > fim * .42; punho = not nu and t > fim - 3; raio = 1.9 if t > fim - 1.1 else 1.75 if punho or t < 3 else 1.5
+    fim = 2 * meio; cor = {}; manga_fim = fim * .42 if curta else fim - 2.3
+    for x, y, t in pts:                                                 # t: caminho andado, em pixels. O braço afina até o pulso, e a mão é pequena
+        mao_ = t > fim - 1.7; pano = t <= manga_fim; barra = pano and t > manga_fim - 1.3
+        raio = 1.4 if mao_ else 1.7 if barra else 1.75 - .25 * t / fim if pano else 1.3 if t < fim - 3 else 1.05
         for j in range(-3, 4):
             for i in range(-3, 4):
                 X, Y = round(x) + i, round(y) + j
                 if math.hypot(X - x, Y - y) <= raio + .25:
-                    l = (X - x) + (Y - y); k = 0 if l < -1.7 else 1 if l < 1.1 else 2
-                    if curta and nu and fim - 2.4 < t < fim - 1.1:
-                        k = max(1, k)                                   # o pulso separa a mão do antebraço
-                    cor[X, Y] = tuple((pele if nu else manga)[min(k if not punho else max(0, k - 1), len(pele if nu else manga) - 1)][:3]) + (255,)
+                    l = (X - x) + (Y - y); k = 0 if l < -1.5 else 1 if l < .9 else 2
+                    if barra or pano and abs(t - meio) < .7 and l > -.6:
+                        k += 1                                          # a barra da manga e a dobra do cotovelo
+                    if not pano:
+                        k = max(0, k - 1) if mao_ else max(1, k)        # a mão pega luz, e o antebraço fica na sombra
+                    tons = manga if pano else pele; cor[X, Y] = tuple(tons[min(k, len(tons) - 1)][:3]) + (255,)
     for x, y in list(cor):
         for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             if (x + i, y + j) not in cor:
@@ -152,84 +155,86 @@ def regador(vira, angulo):
     return q.rotate(-angulo if vira else angulo, Image.NEAREST) if angulo else q
 
 
-def gotas(im, x, y, fase, chao):
-    """Três fios de água, do bico até o chão."""
-    for i, dx in enumerate((-2, 0, 2)):
-        for s in range(0, 22, 5):
-            yy = y + (s + fase * 3 + i * 2) % 22
-            if yy < chao:
-                b.ponto(im, x + dx + (yy - y) * .10 * (dx or .5), yy, AGUA[(i + s) % 3])
-                b.ponto(im, x + dx + (yy - y) * .10 * (dx or .5), yy + 1, AGUA[1])
-    if fase % 2:
-        for dx in (-4, 4, 1):
-            b.ponto(im, x + dx, chao - (dx == 1), AGUA[2])
+def gotas(im, x, y, fase, chao, vai=1):
+    """A água sai do bico em arco, engrossa, cai em gotas compridas e respinga no chão."""
+    t_fim = math.sqrt(max(1, (chao - y)) / .52); ponta = lambda t, a: (x + vai * (a * t), y + .52 * t * t)
+    for n, a in enumerate((.75, 1.15, 1.6)):
+        t = (fase * .9 + n * .55) % 1.35 - .6
+        while t < t_fim:
+            if t > 0:
+                for e in (0, .45, .9):
+                    X, Y = ponta(t + e, a)
+                    if Y < chao:
+                        b.ponto(im, X, Y, AGUA[2] if e == .9 and n == 1 else AGUA[0] if n < 2 else AGUA[1])
+            t += 2.0
+    for n, a in enumerate((.75, 1.15, 1.6)):                            # respingo: uma coroa que abre e some
+        X = x + vai * a * t_fim; k = (fase + n) % 3
+        for d in ((0,), (-1, 1), (-2, 2))[k]:
+            b.ponto(im, X + d, chao - (1, 2, 0)[k], AGUA[2 if k < 2 else 1])
 
 
-# por direção: braço, mão, canto do regador, bico, chão, regador atrás do corpo?
+# por direção: braço, mão, canto do regador, chão, regador virado, regador atrás do corpo, para que lado a água vai
 REGAR = {
-    "south": (1, (38, 32), (22, 27), (23, 38), 57, False, False),
-    "south-east": (0, (35, 31), (29, 24), (52, 35), 56, True, False),
-    "east": (0, (36, 30), (31, 22), (54, 33), 54, True, False),
-    "north-east": (0, (39, 28), (32, 19), (54, 29), 44, True, True),
-    "north": (0, (38, 27), (29, 15), (50, 25), 38, True, True),
+    "south": (1, (30, 34), (14, 29), 60, False, False, -1),
+    "south-east": (0, (35, 31), (29, 24), 58, True, False, 1),
+    "east": (0, (36, 30), (31, 22), 55, True, False, 1),
+    "north-east": (0, (41, 29), (35, 21), 46, True, True, 1),
+    "north": (0, (40, 28), (32, 17), 38, True, True, 1),
 }
-ANGULOS = (0, 14, 26, 30, 30, 30, 18, 4)
+ANGULOS = (0, 16, 28, 33, 30, 34, 20, 5)
+BALANCO = ((0, 1), (0, -1), (1, -3), (2, -2), (1, -3), (0, -2), (0, -1), (0, 1))
+PESO = (0, 1, 1, 2, 2, 2, 1, 0)
 
 
 def regar(nome, i):
-    """O braço que segura o regador sai do corpo e é desenhado de novo, preso à alça."""
-    qual, mao, canto, bico, chao, vira, atras = REGAR[nome]
-    ombro = OMBROS[nome][qual]; ang = ANGULOS[i]; k = 1 if 1 <= i <= 6 else 0; lado = 1 if k and nome in ("east", "south-east") else 0
+    """Ergue, inclina, passa o regador de um lado para o outro e volta. O corpo acompanha com o peso."""
+    qual, mao, canto, chao, vira, atras, vai = REGAR[nome]; dx, dy = BALANCO[i]; dx *= 1 if vira else -1
+    ombro = OMBROS[nome][qual]; ang = ANGULOS[i]; k = PESO[i]; lado = min(1, k) if nome in ("east", "south-east") else 0
     corpo = agachar(corpo_sem(nome, (qual,)), k, lado)
-    q = Image.new("RGBA", (m.Q, m.Q), (0, 0, 0, 0))
-    can = Image.new("RGBA", (m.Q, m.Q), (0, 0, 0, 0))
-    sobe = -2 if k else 0
-    can.alpha_composite(regador(vira, ang), (canto[0] + 14, canto[1] + 14 + sobe))
-    frente = Image.new("RGBA", (m.Q, m.Q), (0, 0, 0, 0))
-    braco(frente, (ombro[0] + 14 + lado, ombro[1] + 14 + k), (mao[0] + 14, mao[1] + 14 + sobe))
+    q, can, frente = (Image.new("RGBA", (m.Q, m.Q), (0, 0, 0, 0)) for _ in range(3))
+    can.alpha_composite(regador(vira, ang), (canto[0] + 14 + dx, canto[1] + 14 + dy))
+    braco(frente, (ombro[0] + 14 + lado, ombro[1] + 14 + k), (mao[0] + 14 + dx, mao[1] + 14 + dy))
     if atras:
-        q.alpha_composite(can); q.alpha_composite(frente); q.alpha_composite(corpo, (14, 14))
+        q.alpha_composite(can); q.alpha_composite(corpo, (14, 14)); q.alpha_composite(frente)
     else:
         q.alpha_composite(corpo, (14, 14)); q.alpha_composite(can); q.alpha_composite(frente)
-    if 2 <= i <= 6:
-        gotas(q, bico[0] + 14, bico[1] + 14, i, chao + 14)
+    if 2 <= i <= 6:                                                     # a água nasce na ponta do bico, onde quer que ele esteja
+        cheios = [(x, y) for y in range(m.Q) for x in range(m.Q) if can.getpixel((x, y))[3]]; ponta = max(cheios, key=lambda p: p[0] * vai)
+        gotas(q, ponta[0] + vai, ponta[1], i, chao + 14, vai)
     return q
 
 
+# por direção: braço, a bolsa das sementes, a mão aberta, a mão na terra, o chão, e o cotovelo
 PLANTAR = {
-    "south": (1, (29, 41), (28, 58)),
-    "south-east": (0, (35, 38), (44, 56)),
-    "east": (0, (37, 37), (46, 53)),
-    "north-east": (0, (41, 32), (46, 40)),
-    "north": (0, (39, 30), (28, 34)),
+    "south": (1, (30, 33), (31, 36), (29, 37), (28, 58), (40, 34)),
+    "south-east": (0, (28, 34), (36, 34), (35, 37), (42, 57), 0),
+    "east": (0, (29, 34), (39, 32), (38, 36), (44, 55), 0),
+    "north-east": (0, (36, 33), (43, 29), (42, 32), (46, 42), 0),
+    "north": (0, (33, 36), (33, 35), (32, 36), (30, 34), (44, 30)),
 }
-DESCIDA = (1, 3, 5, 6, 6, 6, 4, 1)
+DESCIDA = (0, 2, 3, 4, 6, 7, 4, 1)
 
 
 def plantar(nome, i):
-    qual, mao, chao = PLANTAR[nome]; ombro = OMBROS[nome][qual]
-    k = DESCIDA[i]
-    f = min(1, k / 6)
-    lado = {"east": 3, "south-east": 2, "north-east": 2}.get(nome, 0)
-    corpo = agachar(corpo_sem(nome, (qual,)) if k >= 3 else rot(nome), k, lado * f)
-    q = Image.new("RGBA", (m.Q, m.Q), (0, 0, 0, 0))
-    frente = Image.new("RGBA", (m.Q, m.Q), (0, 0, 0, 0))
-    ox, oy = ombro[0] + 14 + lado * f * .5, ombro[1] + 14 + k
-    px, py = ombro[0] + 2 + (mao[0] - ombro[0] - 2) * f, ombro[1] + 11 + (mao[1] - ombro[1] - 11) * f + k * .5
-    if k >= 3:
-        px, py = braco(frente, (ox, oy), (px + 14, py + 14 + (1 if i == 4 else 0))); px, py = px - 14, py - 14
-    if nome in ("north", "north-east"):
+    """Pega a semente na bolsa, solta, abaixa, aperta a terra com a mão e levanta."""
+    qual, bolsa, aberta, terra, chao, dobra = PLANTAR[nome]; ombro = OMBROS[nome][qual]; k = DESCIDA[i]; f = min(1, k / 6); lado = {"east": 3, "south-east": 2, "north-east": 2}.get(nome, 0) * f
+    if i in (0, 7):
+        q = Image.new("RGBA", (m.Q, m.Q), (0, 0, 0, 0)); q.alpha_composite(agachar(rot(nome), k, 0), (14, 14)); return q
+    corpo = agachar(corpo_sem(nome, (qual,)), k, lado); q = Image.new("RGBA", (m.Q, m.Q), (0, 0, 0, 0)); frente = q.copy()
+    mao = (bolsa, bolsa, aberta, aberta, terra, terra, terra)[i]; ox, oy = ombro[0] + 14 + lado * .5, ombro[1] + 14 + k
+    px, py = braco(frente, (ox, oy), (mao[0] + 14 + lado * .5, mao[1] + 14 + k + (1 if i == 5 else 0)), (dobra[0] + 14, dobra[1] + 14 + k) if dobra else 0)
+    if nome == "north":                                                 # de costas, só o cotovelo aparece: a mão trabalha na frente do corpo
         q.alpha_composite(frente); q.alpha_composite(corpo, (14, 14))
     else:
         q.alpha_composite(corpo, (14, 14)); q.alpha_composite(frente)
-    if 3 <= i <= 5:                              # sementes caindo e poeira
-        for n, dx in enumerate((-2, 0, 2)):
-            yy = py + 14 + 4 + (i - 3) * 4 + n
+    if i in (2, 3, 4) and nome != "north":                               # as sementes caem da palma
+        for n, dx in enumerate((-1, 1, 0)):
+            yy = py + 3 + (i - 2) * 5 + n * 2
             if yy < chao[1] + 14:
-                b.ponto(q, px + 14 + dx, yy, c("#f0d9a0"))
-    if 4 <= i <= 6:
-        for dx in (-5, -3, 3, 5):
-            b.ponto(q, chao[0] + 14 + dx * (i - 3) * .8, chao[1] + 14 - (i - 3), c("#b98c66"))
+                b.ponto(q, px + dx, yy, c("#f0d9a0")); b.ponto(q, px + dx, yy - 1, c("#b98c4e")) if n == 0 else None
+    if i in (5, 6):                                                     # a terra levanta um pouco
+        for dx in (-6, -4, 4, 6):
+            b.ponto(q, chao[0] + 14 + dx * (1 if i == 5 else 1.4), chao[1] + 14 - (1 if i == 5 else 3) - abs(dx) // 6, c("#b98c66")); b.ponto(q, chao[0] + 14 + dx * .8, chao[1] + 14, c("#8a5f48"))
     return q
 
 
