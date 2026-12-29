@@ -391,7 +391,7 @@ namespace EnchantedVale.EditorTools
             var ring = Iron("anel", 12);
             var iron = NewSprite("Hammer Game", ring[0], 9);
             iron.sharedMaterial = unlit;
-            iron.transform.position = In(anvil.x / 32f, anvil.baseY / 32f - 0.5f);
+            iron.transform.position = In(anvil.x / 32f, anvil.baseY / 32f - 0.9f);
             var smithing = iron.gameObject.AddComponent<HammerGame>();
             SetList(smithing, "ring", ring);
             SetList(smithing, "sparks", Iron("faisca", 5));

@@ -3914,11 +3914,11 @@ rowan: Vai indo. Eu chego lá como quem não quer nada.
 @escuro
 @poe garrick a:58.1,35.3 leste
 @poe heroi a:59.9,35.3 oeste
-@poe rowan a:56.2,36.7 leste
+@poe rowan a:54.6,36.7 leste
 @camera a:58.6,34.9 0
 @claro
 @espera 0.8
-@anda rowan a:57.3,36.3 1.4
+@anda rowan a:56.1,36.3 1.4
 @vira garrick rowan
 @espera 1
 garrick: Veio.
