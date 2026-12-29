@@ -22,6 +22,22 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(vitals.MaxEnergy, vitals.Energy);
         }
 
+        /// <summary>O fôlego volta logo; o que a magia gastou, devagar. Comer ou beber adianta.</summary>
+        [Test]
+        public void MagiaCansaMaisQueEsquiva()
+        {
+            var vitals = new Vitals();
+            Assert.IsTrue(vitals.Cast(50f));
+            Assert.IsTrue(vitals.Spend(30f));
+            Assert.AreEqual(20f, vitals.Energy);
+            for (int i = 0; i < 40; i++) vitals.Tick(0.1f);
+            Assert.That(vitals.Energy, Is.InRange(50f, 68f), "a esquiva voltou, e a magia mal começou");
+            vitals.Recover(20f);
+            Assert.Less(vitals.Fatigue, 25f);
+            for (int i = 0; i < 150; i++) vitals.Tick(0.1f);
+            Assert.AreEqual(vitals.MaxEnergy, vitals.Energy);
+        }
+
         [TestCase(false, true, 0.1f, false, 100f, GuardResult.None)]
         [TestCase(true, false, 0.1f, false, 100f, GuardResult.None)]
         [TestCase(true, true, 0.1f, false, 100f, GuardResult.Precise)]

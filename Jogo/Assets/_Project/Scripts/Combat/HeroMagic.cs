@@ -52,7 +52,7 @@ namespace EnchantedVale.Combat
         public bool IsCharging => chargeStart >= 0f;
         public ItemData Staff => combat.Held(ItemKind.Staff);
         float ChargeTime => ChargeSeconds * player.Growth.ChargeTime;
-        bool Spend(float energy) => combat.Vitals.Spend(energy * player.Growth.SpellCost);
+        bool Spend(float energy) => combat.Vitals.Cast(energy * player.Growth.SpellCost);
         MagicClips Clips => effects.MagicOf(Staff.Element);
 
         void Awake()
@@ -179,9 +179,9 @@ namespace EnchantedVale.Combat
             switch (Staff.Style)
             {
                 // a ave procura a presa
-                case WeaponStyle.EmberGrimoire: Shoot(new Shot { Clip = effects.bird, Angles = 8, Speed = 7f, Damage = 2.6f * power, Radius = 0.5f, Splash = 1.7f, Seconds = 1.8f, Homing = 150f }); break;
-                case WeaponStyle.TideGrimoire: Shoot(new Shot { Clip = effects.bubble, Speed = 5f, Damage = 2.4f * power, Radius = 0.6f, Splash = 1.2f, Seconds = 1.7f, Traps = true }); break;
-                default: Shoot(new Shot { Clip = effects.orb, Speed = 6.5f, Damage = 2.6f * power, Radius = 0.55f, Splash = 1.9f, Seconds = 1.6f }); break;
+                case WeaponStyle.EmberGrimoire: Shoot(new Shot { Clip = effects.bird, Angles = 8, Speed = 7f, Damage = 2.1f * power, Radius = 0.5f, Splash = 1.5f, Seconds = 1.8f, Homing = 150f }); break;
+                case WeaponStyle.TideGrimoire: Shoot(new Shot { Clip = effects.bubble, Speed = 5f, Damage = 2f * power, Radius = 0.6f, Splash = 1.2f, Seconds = 1.7f, Traps = true }); break;
+                default: Shoot(new Shot { Clip = effects.orb, Speed = 6.5f, Damage = 2.1f * power, Radius = 0.55f, Splash = 1.6f, Seconds = 1.6f }); break;
             }
         }
 

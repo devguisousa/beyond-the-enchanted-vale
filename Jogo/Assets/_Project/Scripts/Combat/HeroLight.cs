@@ -46,7 +46,7 @@ namespace EnchantedVale.Combat
         public bool Cast()
         {
             if (IsOn) return false;
-            if (!combat.Vitals.Spend(Energy))
+            if (!combat.Vitals.Cast(Energy))
             {
                 player.Inventory.Warn("Falta energia.");
                 return false;
