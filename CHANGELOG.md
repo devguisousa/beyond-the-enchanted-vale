@@ -1,6 +1,10 @@
 # Mudanças
 
 ## 2026-12-29
+- Capítulo 5, missão 4: Dia de ferraria. Bater ferro a dois com o Garrick, o gancho torto do Rowan e três jeitos de ajudar o pai a falar. A pedra redonda ganha um aro.
+- Bosque Dourado refeito: riacho com ponte, vau e uma árvore que vira ponte, tronco oco na entrada, carvoaria com cabana, posto de caça com vista, pomar com maçã, colmeias e o cedro velho.
+- Saíram do Bosque a porta sozinha, a plateia, a gaiola, a cova, as lápides e a carruagem, que ficam só em outras regiões. O original está guardado em `regioes.py`.
+- Ao sair de uma região, o jogo solta os desenhos dela da memória.
 - Regar e plantar refeitos: a água sai do bico em arco, a semente vem da bolsa, e a mão aperta a terra. O braço afina até o pulso, e a mão ficou do tamanho certo no herói e nos moradores.
 - Magia equilibrada: a energia gasta com ela leva 18 segundos para voltar inteira, e o tiro carregado bate menos. Esquiva, escudo e arco recuperam logo.
 - Em sala pequena, a câmera das cenas desliza e ninguém fica atrás do retrato.

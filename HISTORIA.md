@@ -223,7 +223,7 @@ Do diretor (decisões 168, 169 e 171 a 175): Metrius, as certidões, a escolha n
 | 1 | A folha arrancada | Mistério | A folha que faltava no caderno passa por baixo da porta, com um "desculpa" em uma quarta letra | Inquietação | Pronta |
 | 2 | Três pedaços | Mistério | Maelis, Edith e Ambrose entregam os pedaços da pedra redonda | Vergonha | Pronta |
 | 3 | A sopa do pai | Convívio: Lina | Os irmãos tentam fazer a sopa dele de memória. Você colhe, escolhe os ingredientes e erra. Eles riem, e depois choram | Saudade | Pronta |
-| 4 | Dia de ferraria | Convívio: Garrick e Rowan | Você passa o dia na forja, no ritmo do martelo. O Rowan faz a primeira peça sozinho, e o pai não sabe dizer que ficou orgulhoso. Você ajuda | Orgulho, alegria | Escrita, em teste |
+| 4 | Dia de ferraria | Convívio: Garrick e Rowan | Você passa o dia na forja, no ritmo do martelo. O Rowan faz a primeira peça sozinho, e o pai não sabe dizer que ficou orgulhoso. Você ajuda | Orgulho, alegria | Pronta |
 | 5 | Os jardins de pedra | Mistério | Caverna em círculos, com portas que só abrem por dentro. Estreiam os sinos élficos (106). Diante de uma porta, o Garrick fica quieto demais | Encanto | Falta |
 | 6 | Perto do fogo | Convívio: Garrick | O descanso ao lado do primeiro sino. Ele divide a marmita da Hazel, conta do dia em que o Rowan nasceu e dorme sentado | Ternura | Falta |
 | 7 | O que não faz barulho | Mistério | O som some aos poucos. Metrius escreve que o arquivo só abre para quem entrega uma lembrança verdadeira | Medo | Falta |

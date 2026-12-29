@@ -397,7 +397,7 @@ namespace EnchantedVale.EditorTools
             SetList(smithing, "sparks", Iron("faisca", 5));
             var hook = NewSprite("Rowan Hook", ArtImporter.ImportSingle(VillageArt + "/gancho_la.png", 0.5f, 0f), 2);
             hook.transform.position = In(56.55f, 33.95f) + Vector3.up * 0.95f;
-            During(hook.gameObject, "Cena:ferraria_dia", "");
+            During(hook.gameObject, "GanchoDoRowan", "");
             SetReferences(director, ("rope", game), ("hammer", smithing), ("music", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()));
 
             // fora do mapa até a cena chamar. Não tem rotina, nem entra na página de pessoas

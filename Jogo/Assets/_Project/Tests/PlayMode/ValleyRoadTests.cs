@@ -849,6 +849,7 @@ namespace EnchantedVale.Tests
         public IEnumerator BosqueVivoDoComecoAoFim()
         {
             var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            stageDirector = UnityEngine.Object.FindFirstObjectByType<SceneDirector>();
             player.GetComponent<HeroCombat>().Shelter(99999f);
             var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
             Vector2 At(float x, float y) => stageDirector.TryPoint(FormattableString.Invariant($"b:{x * 32f},{y * 32f}"), out var point) ? point : throw new ArgumentException();
@@ -2783,7 +2784,9 @@ namespace EnchantedVale.Tests
                 if (wanted.Count > 0 && (wanted.Peek().line == "5" ? stageDirector.Line == "5" : stageDirector.Line.Contains(wanted.Peek().line)))
                 {
                     var (_, shot) = wanted.Dequeue();
-                    if (shot != "ferraria_martelo") yield return new WaitForSeconds(1f);
+                    // no martelo, a foto é do anel da batida seguinte, ainda se fechando
+                    yield return new WaitForSeconds(shot == "ferraria_martelo" ? 0.75f : 1f);
+                    if (shot != "ferraria_la") Assert.IsFalse(hook.gameObject.activeInHierarchy && hook.enabled, "o gancho só aparece quando a Hazel pendura a lã");
                     if (folder != null) yield return Shot(folder, shot);
                 }
                 if (stageDirector.IsAsking) yield return Tap(key);
