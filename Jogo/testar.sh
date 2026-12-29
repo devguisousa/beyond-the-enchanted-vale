@@ -15,7 +15,7 @@ grep -hE "error CS|Exception:|\[Vale\]|\.(uss|uxml|tss).*([Ee]rror|[Ww]arning)" 
 grep -q "\[Vale\] Cena" "$W/build.log" || exit 1
 timeout -k 10 400 "$U" -batchmode -projectPath "$J" -runTests -testPlatform EditMode -testResults "$W/EditMode.xml" -logFile "$W/EditMode.log"
 F=(); [ -n "$1" ] && F=(-testFilter "$1")
-VALE_SHOTS="$W/shots" timeout -k 10 3600 "$U" -batchmode -projectPath "$J" -runTests -testPlatform PlayMode "${F[@]}" -testResults "$W/PlayMode.xml" -logFile "$W/PlayMode.log"
+VALE_SHOTS="$W/shots" timeout -k 10 7200 "$U" -batchmode -projectPath "$J" -runTests -testPlatform PlayMode "${F[@]}" -testResults "$W/PlayMode.xml" -logFile "$W/PlayMode.log"
 python3 - "$W" <<'P'
 import os, sys, xml.etree.ElementTree as E
 for m in ("EditMode", "PlayMode"):

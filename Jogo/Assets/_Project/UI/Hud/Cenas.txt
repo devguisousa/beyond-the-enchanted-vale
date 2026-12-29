@@ -6119,6 +6119,562 @@ marina fechada: Quem quer fazer mal quase nunca sabe.
 @espera 2.4
 @vira marina otavio
 marina triste: Vamos pra casa. Eu preciso contar uma coisa. Antes que ela conte por mim.
+@espera 1.2
+marina: Traz as folhas de partida. As do arquivo.
+
+# ------------------------------------------------------------ capítulo 6, missão 8: a assinatura
+
+[ass_mesa]
+@segue heroi
+@escuro
+@poe marina i:368,226 oeste
+@poe otavio i:300,238 norte
+@poe heroi i:236,238 leste
+@camera i:330,262 0
+@claro
+@espera 1
+ninguem: As dezenove folhas estão na bancada. "Foi morar com uma tia." "Foi morar com uma tia."
+@espera 1.6
+heroi: Tem um papel colado em cima de cada assinatura. "Esta parte cabe a quem assinou contar."
+@espera 2.2
+marina triste: As três últimas.
+@pergunta tirar
+> Descolar o papel. | descolar
+> Esperar que ela descole. | esperar
+:descolar
+@som Page
+@espera 0.8
+ninguem: A cola é velha. Sai fácil, como se estivesse esperando.
+@vai nome
+:esperar
+@espera 1.6
+ninguem: A mão dela vai e volta duas vezes. Na terceira, ela puxa.
+@som Page
+@vai nome
+:nome
+@espera 1.4
+ninguem: "Marina." É a letra dos vidros de xarope. A mesma da receita do Miguel.
+@espera 3
+otavio triste: Três.
+marina triste: Três.
+@espera 2.4
+marina triste: Eu tinha vinte e dois anos e uma semana de médica. O papel já veio escrito. Só faltava o meu nome.
+@espera 1.4
+marina triste: Disseram que a família tinha pedido. Que era mais fácil dizer "tia". Eu achei que era luto. Eu achei que era gentileza.
+@espera 2.2
+marina triste: Na segunda, eu perguntei da tia.
+heroi: E?
+@espera 2.4
+marina triste: Perguntaram quantos anos a Clara ia fazer.
+@espera 3.2
+otavio brava: Quem perguntou?
+@espera 1.6
+ninguem: Ela abre a boca. A voz some no meio, como sumiu a da Morgana. Ela tenta de novo.
+@espera 2
+marina triste: Não sai. Eu só consigo contar a minha parte.
+@espera 2
+marina triste: Na terceira, eu não perguntei nada.
+@espera 3
+@pergunta assinou
+> Por que contar agora? | agora
+> Puxar o banquinho e ficar. | ficar
+> Eu não consigo olhar pra você agora. | sair
+:agora
+@espera 1.8
+marina: Porque ontem alguém fez a minha voz, e você soube que não era eu.
+@espera 1.6
+marina triste: Eu queria que você soubesse quem é. Inteira.
+@vai clara
+:ficar
+@espera 1.6
+ninguem: Ela chora sem barulho nenhum. É o jeito de quem tem criança dormindo no andar de cima.
+@vai clara
+:sair
+@espera 2.2
+marina triste: Tá certo.
+@espera 1.6
+marina triste: Eu fico com isso. É meu.
+@vai clara
+:clara
+@espera 1.4
+@som Door
+@poe clara i:240,292 norte
+@vira marina clara
+@vira heroi clara
+clara: Mãe? O que é "assinar"?
+@espera 3
+marina triste: É quando a gente põe o nome em uma coisa. Pra dizer que ela é verdade.
+@espera 1.6
+clara: E era?
+@espera 3.4
+marina triste: Não.
+@espera 2.4
+clara triste: Então tem que consertar.
+marina triste: Não dá pra apagar, filha. É tinta.
+@espera 1.6
+clara: Não é apagar. É escrever embaixo. A dona Eleanor deixa.
+@espera 3
+ninguem: O Otávio se levanta. Sai devagar, e fecha a porta sem bater. É pior.
+
+[ass_rio]
+@segue heroi
+@vira heroi otavio
+otavio fechada: Não pergunta se eu tô bem.
+heroi: Eu ia perguntar se tinha peixe.
+@espera 1.4
+otavio: Não tem.
+@espera 2.6
+otavio triste: Ela dormiu do meu lado esse tempo todo com isso no peito. E eu roncando.
+@espera 2
+otavio brava: Eu não sei se eu tô com raiva dela não ter contado, ou de eu não ter visto.
+@pergunta raiva
+> Pode ser das duas coisas. | duas
+> Ela contou hoje. Ninguém obrigou. | hoje
+> Você também não contou do seu irmão. | irmao
+:duas
+@espera 1.6
+otavio triste: É. Dá trabalho, né? Duas raivas pra uma mulher só.
+@vai registro
+:hoje
+@espera 2
+otavio calma: Ninguém obrigou.
+@espera 1.4
+otavio triste: Ela podia ter deixado a outra contar.
+@vai registro
+:irmao
+@espera 1.8
+otavio brava: Vai pescar, {nome}. Vai.
+@espera 3
+otavio triste: ...É. Eu também não contei.
+@vai registro
+:registro
+@espera 2.2
+otavio: Eu vou voltar. Só não agora. Fala pra ela que eu fechei o registro da água.
+heroi: O que isso quer dizer?
+@espera 1.4
+otavio calma: Ela sabe.
+
+[ass_recado]
+@segue heroi
+@vira heroi marina
+@vira marina heroi
+heroi: O Otávio mandou dizer que fechou o registro da água.
+@espera 2.4
+ninguem: Ela ri. Depois tapa a boca com a mão, e os ombros sacodem.
+@espera 2
+marina triste: Ele só fecha o registro quando vai dormir em casa.
+@espera 2.6
+marina calma: Olha. A Clara tinha razão.
+@som Page
+ninguem: Embaixo das três assinaturas, a tinta ainda está fresca: "Não foram. Eu assinei sem saber para onde. Marina." E a data de hoje.
+@espera 2.6
+heroi: Quem ler isso vai perguntar.
+marina calma: Vai. Agora vai.
+@espera 1.8
+@som Rustle
+@espera 1
+ninguem: Alguma coisa raspa embaixo da porta. É um papel molhado.
+@quadro bilhete
+ninguem: "Vem me ver. Eu deixei a porta aberta. Na casa da ponta."
+@espera 1.8
+@baloes
+marina surpresa: {nome}... essa letra é a sua.
+@lembra Fellen:porta
+@espera 1.6
+heroi: Eu não escrevi isso.
+@espera 1.6
+marina fechada: Eu sei. Você teria batido na porta. Leva a minha lamparina. E volta com sal.
+
+# ------------------------------------------------------------ capítulo 6, missão 9: o rosto emprestado
+
+[fel_casa]
+@segue heroi
+@vira heroi norte
+@espera 1
+ninguem: Está tudo no lugar. A mesa posta para quatro. A quarta louça é a mais bonita.
+@espera 1.8
+heroi: Eles compraram um prato pra ela.
+@espera 1.6
+@som Whisper
+ninguem: Alguém cantarola. Não é na casa. É atrás do pano.
+
+[fel_espelho]
+@segue heroi
+@vira heroi norte
+@espera 0.8
+ninguem: O laço está frouxo. Já foi desfeito e refeito muitas vezes.
+@espera 1.6
+@som Rustle
+ninguem: O pano cai. Lá dentro está a sala. A mesa, as camas, a porta.
+@espera 1.8
+ninguem: Só falta você.
+@espera 2.2
+voz: Entra. Tá todo mundo aqui.
+@espera 1.4
+heroi: "Não olha a cara. Escuta."
+
+[fel_rosto]
+@segue heroi
+@anda heroi e:512,412 1.6
+@vira heroi norte
+@camera e:600,352 1
+@espera 0.8
+ninguem: Os rostos caem um por um. O Garrick. A Marina. O Otávio. Embaixo de todos havia só um.
+@espera 2
+fellen triste: Não olha.
+@espera 2.4
+heroi: Por quê?
+fellen triste: Quem olhou fechou a porta.
+@espera 2.6
+fellen: Eles tinham perdido uma filha. Eu vi a foto. Eu fiz o rosto dela, que era pra eles pararem de chorar.
+@espera 1.6
+fellen calma: E eles pararam. Eu aprendi a pôr a mesa. A mãe emendou a minha colcha três vezes.
+@espera 2.2
+fellen triste: Um dia eu tava rindo, e esqueci de segurar.
+@espera 2.8
+fellen triste: Foram cinco trincos. Eu contei do lado de fora. Eu sentei no degrau, achando que era só até eu me arrumar.
+@espera 2.6
+heroi: Aí você tentou as outras portas.
+fellen: Eu só queria acertar o rosto de alguém que pudesse ficar.
+@espera 2.4
+fellen: Um homem passou. Ele perguntou qual era o meu.
+@espera 1.6
+fellen triste: Ninguém tinha perguntado. Eu fui com ele.
+@espera 2.6
+ninguem: Ela está com as duas mãos na frente do rosto. A água escorre entre os dedos.
+@pergunta fellen
+> Olhar para ela. | olhar
+> Virar o rosto. | virar
+:olhar
+@espera 1.6
+heroi: Tira a mão.
+@espera 3
+ninguem: Ela tira. Você olha. Você não desvia.
+@espera 3
+heroi: Você tem uma sarda. Embaixo do olho.
+@espera 2.2
+fellen surpresa: ...Eu tenho?
+@espera 1.4
+fellen surpresa: De que lado?
+heroi: Esquerdo.
+@espera 2.8
+ninguem: Ela põe o dedo no lugar certo e fica assim.
+@espera 2
+fellen feliz: Ninguém nunca me falou.
+@espera 2.6
+fellen calma: Ele vai estar na festa. Ele gosta de festa. Não deixa a pequena dançar com quem você não conhece.
+@espera 2.2
+@lembra FellenVista
+@escuro
+@lembra FellenPartiu
+@som Water
+@espera 1.6
+@claro
+@espera 1.4
+ninguem: Sobrou uma poça, bem rasa. Ela é a primeira coisa deste lugar que reflete você direito.
+@vai fim
+:virar
+@espera 2
+ninguem: Você vira o rosto.
+@espera 2.6
+fellen fechada: É.
+@espera 2.4
+fellen triste: Você foi gentil. Os outros gritaram.
+@espera 1.8
+@lembra FellenFugiu
+@escuro
+@lembra FellenPartiu
+@som StepsBehind
+@espera 1.8
+@claro
+@espera 1
+ninguem: Quando você olha de novo, só há espelhos. Em um deles, alguém ainda está de costas.
+@vai fim
+:fim
+@espera 1.8
+@som Whisper
+ninguem: Longe, no porto, os frascos destampam sozinhos. As vozes passam por você, uma por uma, e vão para casa.
+
+# ------------------------------------------------------------ capítulo 6, missão 10: uma mesa só
+
+[mes_ideia]
+@segue heroi
+@vira heroi marina
+@vira marina heroi
+marina surpresa: Que gosto tinha o chá?
+heroi: Sal.
+@espera 0.8
+ninguem: Ela solta o ar de uma vez, e abraça você com força de médica.
+@espera 2
+marina: Acabou?
+@se FellenVista vista
+heroi: Eu acho que ela foi embora. Eu não consegui olhar.
+@espera 1.6
+marina triste: Tem dia que a gente não consegue.
+@vai mesa
+:vista
+heroi: Acabou. Ela só queria que alguém olhasse.
+@espera 1.6
+marina triste: É pouca coisa, né? E é o que todo mundo quer.
+@vai mesa
+:mesa
+@espera 1.8
+heroi: Os papéis continuam aí. Ninguém se fala.
+marina calma: Quando o Miguel briga com a Clara, eu ponho os dois pra jantar. Ninguém sai da mesa enquanto não passar o sal.
+@espera 1.4
+heroi: Uma mesa só.
+marina feliz: Vai chamando. Eu levo tudo, menos a comida.
+
+[mes_cecilia]
+@segue heroi
+@vira heroi cecilia
+@vira cecilia heroi
+heroi: Dona Cecília, hoje tem jantar na praça. Pra todo mundo.
+cecilia triste: O Bento vai?
+heroi: Eu ainda vou chamar.
+@espera 1.4
+cecilia: Se ele for, eu não vou.
+@espera 1.8
+heroi: Ele põe cenoura a mais no fundo do saco. Pra senhora não precisar do dedo.
+@espera 2.6
+cecilia surpresa: ...Desde quando?
+heroi: Desde sempre.
+@espera 2.2
+cecilia triste: Eu levo o pão. Do dia.
+
+[mes_bento]
+@segue heroi
+@vira heroi bento
+@vira bento heroi
+bento brava: Jantar? Com aquela mulher?
+heroi: Ela leva o pão.
+@espera 1.2
+bento fechada: O pão é bom. Eu nunca falei que o pão não era bom.
+@espera 1.6
+heroi: Fala isso lá.
+@espera 1.8
+bento: Eu levo cenoura. Pesada na mão, que é pra ninguém reclamar.
+
+[mes_garrick]
+@segue heroi
+@vira heroi garrick
+@vira garrick heroi
+heroi: Tem jantar hoje, na praça.
+@espera 1.2
+garrick triste: O Rowan vai?
+@se RowanVolta vem
+heroi: Eu não sei. Eu deixei recado.
+@espera 2
+garrick triste: Então eu ponho o prato dele.
+@espera 1.4
+garrick: Se ele não for, eu trago o prato de volta. Amanhã eu ponho de novo.
+@vai fim
+:vem
+heroi: Ele falou que vai. Quieto.
+@espera 1.6
+garrick surpresa: Quieto é bom. Eu sou bom em quieto.
+@vai fim
+:fim
+
+[mes_eleanor]
+@segue heroi
+@vira heroi eleanor
+@vira eleanor heroi
+heroi: Dona Eleanor, a senhora vem jantar com a gente?
+eleanor calma: A Wren já me contou. Ela contou para a rua inteira.
+@espera 1.4
+eleanor feliz: Eu dormi no quarto dela essa semana. Disse que o meu estava frio.
+heroi: Ela acreditou?
+eleanor feliz: Ela me emprestou o urso.
+
+[mes_sopa]
+@segue heroi
+@escuro
+@poe lina c:344,230 oeste
+@poe heroi c:290,230 leste
+@camera c:310,190 0
+@claro
+@espera 0.6
+lina: É pra quantas pessoas?
+heroi: Todas.
+@espera 1.2
+lina surpresa: Todas TODAS?
+@espera 1
+lina feliz: Então é a sopa do pai. É a única que a gente sabe fazer errado em quantidade.
+@som BubblePop
+@espera 1.6
+lina: Eu ponho o sal.
+heroi: Uma pitada.
+lina: Eu sei. Eu tenho a mão boa.
+@espera 1.4
+ninguem: Ela põe uma pitada. Olha para você. Põe outra.
+@passa 1
+@espera 1.2
+lina calma: Se eles brigarem na mesa, o que a gente faz?
+@pergunta mesa
+> A gente come. Uma hora eles cansam. | come
+> A gente lê o nosso bilhete primeiro. | le
+> A gente vai embora com a panela. | panela
+:come
+lina feliz: Devagar, que é pra durar.
+@vai fim
+:le
+@espera 1.8
+lina surpresa: Em voz alta?
+heroi: Segredo que todo mundo escutou não serve mais pra ninguém.
+@espera 1.6
+lina calma: Isso é inteligente. Você leu em algum lugar?
+@vai fim
+:panela
+lina feliz: ISSO. Aí eles vêm atrás.
+@vai fim
+:fim
+
+[mes_jantar]
+@segue heroi
+@escuro
+@poe cecilia a:40.4,41.3 sul
+@poe sebastiao a:41.6,41.3 sul
+@poe eleanor a:42.8,41.3 sul
+@poe marina a:44,41.3 sul
+@poe otavio a:45.2,41.3 sul
+@poe bento a:40.2,43.8 norte
+@poe garrick a:41.6,43.8 norte
+@poe lina a:43.6,43.8 norte
+@poe dalva a:46.4,42.4 oeste
+@poe heroi a:44.8,43.8 norte
+@camera a:43.8,43.2 0
+@claro
+@espera 1.6
+ninguem: Todo mundo veio. Ninguém fala. Dá para ouvir as colheres.
+@espera 2.6
+cecilia fechada: Passa o sal.
+@espera 1.6
+bento fechada: Fala pra ela que o sal tá do lado dela.
+@espera 1.6
+sebastiao triste: ...O sal está do seu lado, Cecília.
+@espera 2.4
+ninguem: A Lina olha para você. Você tira o seu bilhete do bolso, e ela tira o dela.
+@espera 1.6
+lina: O meu fala que {o meu irmão|a minha irmã} levanta de noite pra ver se eu tô respirando.
+@espera 1.8
+lina calma: É verdade. Eu gosto.
+@espera 2.6
+@vira cecilia bento
+cecilia triste: O meu fala do pão. Que a Rosa dá pras galinhas.
+@espera 1.6
+bento surpresa: A Rosa dá o SEU pão pras galinhas?
+cecilia triste: Dá.
+bento feliz: Então é por isso que elas não querem mais a minha ração!
+@espera 1.8
+ninguem: Alguém ri. Depois outro. A Cecília tenta não rir, e perde.
+@espera 1.8
+bento triste: O meu fala do dedo na balança.
+@espera 1.4
+cecilia triste: Você punha cenoura a mais. No fundo.
+bento: Você sabia?
+cecilia: Eu achava que você contava mal.
+@espera 2.4
+eleanor calma: O meu diz que a Wren dorme de luz acesa. Agora somos duas.
+@espera 2.2
+@vira garrick sul
+@espera 1
+garrick triste: O meu não era meu. Era do Rowan.
+@espera 2
+garrick triste: Fala que eu fiz a tranca que fecha por fora. Eu fiz.
+@espera 3
+@se RowanVolta rowan
+ninguem: O prato ao lado dele está cheio, e ninguém está sentado ali. Ele empurra o pão para mais perto do prato.
+@vai marina
+:rowan
+@poe rowan a:36.6,43.8 leste
+@anda rowan a:38.6,43.8 1.6
+@espera 1
+rowan fechada: Tem lugar?
+@espera 1.6
+ninguem: O Garrick chega para o lado tão depressa que quase derruba o Bento.
+@espera 1.2
+garrick: Quieto. Eu tô quieto.
+@vai marina
+:marina
+@espera 2
+@vira marina sul
+marina triste: O meu eu vou ler inteiro.
+@espera 2
+marina triste: "Marina assinou três partidas de criança, e nunca perguntou para onde."
+@espera 3.4
+ninguem: As colheres param.
+@espera 2.6
+marina triste: Eu escrevi embaixo, hoje. "Não foram. Eu assinei sem saber para onde." Está na clínica. Quem quiser ler, a porta fica aberta.
+@espera 3.2
+@vira otavio marina
+ninguem: O Otávio segura a mão dela em cima da mesa, onde todo mundo vê.
+@espera 2.4
+@vira dalva leste
+dalva fechada: A sopa está esfriando.
+@espera 1.6
+@anda dalva a:49,42.4 1.6
+ninguem: A Dalva se levanta e vai embora. Deixou o prato cheio.
+@espera 2.6
+sebastiao triste: O meu eu queimei.
+@espera 1.6
+sebastiao triste: Falava que eu conto as crianças, toda tarde, e que eu sei quantas eram antes.
+@espera 3.2
+lina: E quantas eram?
+@espera 2.6
+ninguem: Ele abre a boca. A voz não vem. Ele põe a mão na garganta, assustado, e olha para a Marina.
+@espera 2.4
+marina triste: Tudo bem, seu Sebastião. A minha parte também parou aí.
+@espera 2.4
+@som Eat
+lina calma: Come. Quando não sai, a minha professora fala pra comer.
+@espera 1.6
+cecilia calma: ...Tá salgada.
+lina feliz: Eu tenho a mão boa!
+@espera 1.6
+bento feliz: Tá ótima. Passa o pão. O de hoje, o de ontem, qualquer um.
+@espera 2
+
+[mes_dezesseis]
+@segue heroi
+@escuro
+@hora 17.6
+@poe heroi v:13.2,21.4 sul
+@poe lina v:12.2,21.4 sul
+@silencio 90
+@claro
+@quadro dezesseis
+@espera 1.6
+lina feliz: Hoje a torta tá mais torta.
+heroi: É a Cecília fazendo pão pra dois.
+@espera 1.8
+lina: Um, dois, três...
+@espera 3
+ninguem: Ela conta com o dedo. Chega ao fim. Volta para o começo.
+@espera 2.8
+lina surpresa: Dezesseis.
+@espera 1.6
+heroi: Você pulou a que fica atrás da outra.
+lina: Não pulei. Eu comecei por ela.
+@espera 3
+heroi: Qual falta?
+@espera 2.8
+lina triste: Eu não sei. Eu sei que tinha.
+@espera 2.6
+ninguem: Você conta. Dezesseis. Você conta de novo.
+@espera 2.6
+ninguem: Entre duas casas há um pedaço de grama lisa. Você não lembra se ali sempre foi grama.
+@espera 3
+lina triste: {nome}... quem morava ali?
+@espera 3.6
+@baloes
+@escuro
+@titulo Fim do capítulo 6
+@espera 1
+@hora 18.8
+@poe lina v:12.4,21.6 sul
+@poe heroi v:13.4,21.6 sul
+@claro
 
 # ------------------------------------------------------------ as noites com a Lina: as três coisas, e o café do dia seguinte
 

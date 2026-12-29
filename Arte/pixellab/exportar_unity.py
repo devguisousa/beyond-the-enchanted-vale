@@ -20,6 +20,7 @@ import ferraria  # noqa: E402
 import clinica  # noqa: E402
 import lago_casas  # noqa: E402
 import porto  # noqa: E402
+import espelhos  # noqa: E402
 import jardins  # noqa: E402
 import registro  # noqa: E402
 import arquivo  # noqa: E402
@@ -174,7 +175,7 @@ def main():
     folhas = [{"name": n, "width": w, "height": h, "feet": pes, "stride": criaturas.PASSADA.get(n, 32), "motions": [{"name": k, "first": a, "count": q} for k, (a, q) in criaturas.QUADROS[n].items()]} for n, (w, h, pes) in criaturas.CELULAS.items()]
     json.dump({"monsters": folhas}, open(f"{PROJ}/Editor/ValleyRoad/monster_sheets.json", "w"), indent=1)
     efeitos.exportar(pasta("Effects")); evolucao.exportar(pasta("Farming"), pasta("Characters", "Monsters"), pasta("UI", "Frames"))
-    for n, w in (("slime", 24), ("fungo", 22), ("troll", 62), ("enraizado", 54), ("fantasma", 26), ("lobisomem", 48), ("afogado", 30), ("sineiro", 44), ("galhos", 60), ("zeladora", 40), ("metrius", 42)):
+    for n, w in (("slime", 24), ("fungo", 22), ("troll", 62), ("enraizado", 54), ("fantasma", 26), ("lobisomem", 48), ("afogado", 30), ("sineiro", 44), ("galhos", 60), ("zeladora", 40), ("metrius", 42), ("fellen", 42)):
         sombra(w, n).save(f"{pasta('Characters', 'Monsters')}/{n}_sombra.png")
     aldeia = pasta("Environments", "Village")
     for n, im in (("gruta", caverna.entrada()), ("gruta_tapada", caverna.gruta(True))):
@@ -213,6 +214,7 @@ def main():
     arquivo.exportar(); ferraria.exportar()
     serraria.caderno_do_pai().save(f"{pasta('UI', 'Portraits')}/quadro_pai_0.png"); serraria.manivela().crop((1, 1, 17, 17)).save(f"{pasta('Farming')}/icone_manivela.png")
     registro.exportar(pasta("Environments", "Places", "arquivo"), f"{ed}/Places/arquivo.json")
+    espelhos.exportar(pasta("Environments", "Places", "espelhos"), f"{ed}/Places/espelhos.json")
     porto.exportar(pasta("Environments", "Places", "porto"), f"{ed}/Places/porto.json")
     lago_casas.exportar(pasta("Environments", "Places", "lagocasas"), f"{ed}/Places/lagocasas.json")
     clinica.exportar(pasta("Environments", "Places", "clinica"), f"{ed}/Places/clinica.json")

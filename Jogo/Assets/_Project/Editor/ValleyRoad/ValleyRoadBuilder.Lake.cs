@@ -67,13 +67,28 @@ namespace EnchantedVale.EditorTools
                 float half = piece.sprite.rect.width / 2f - 4f, depth = o.name.StartsWith("cama") ? 78f : o.name == "mesa_quatro" ? 30f : 10f;
                 AddBox(piece.gameObject, new Rect(-half, 0f, half * 2f, depth), 4f);
             }
-            foreach (var (mark, text) in new[] { ("boias_mesa", "lc_mesa"), ("boias_espelho", "lc_espelho"), ("remos_cadeira", "lc_cadeira"), ("remos_riscos", "lc_riscos"), ("remos_espelho", "lc_espelho"), ("rede_lista", "lc_lista"), ("rede_espelho", "lc_espelho"), ("rede_rede", "lc_rede") })
+            foreach (var (mark, text) in new[] { ("boias_mesa", "lc_mesa"), ("boias_espelho", "lc_espelho"), ("remos_cadeira", "lc_cadeira"), ("remos_riscos", "lc_riscos"), ("remos_espelho", "lc_espelho"), ("rede_lista", "lc_lista"), ("rede_espelho", "lc_espelho"), ("rede_rede", "lc_rede"), ("ponta_retrato", "lc_retrato"), ("ponta_trincos", "lc_trincos"), ("ponta_cama", "lc_cama") })
                 Examine(root, text, MarkIn(place, mark), 56f, 50f, "Olhar");
             foreach (var room in new[] { "boias", "remos", "rede", "ponta" })
             {
                 // luz fria da janela, e nada aceso
                 Glow(root, "Window Light", MarkIn(place, room + "_luz"), new Color(0.62f, 0.78f, 0.84f), 1.7f, 9.5f);
                 var door = MarkIn(place, room + "_porta");
+                if (room == "ponta")
+                {
+                    // o espelho coberto: primeiro se tira o pano, depois se passa por ele
+                    var glass = MarkIn(place, "ponta_espelho");
+                    var veil = new GameObject("Veil");
+                    veil.transform.SetParent(root, false);
+                    Examine(veil.transform, "lc_veu", glass, 44f, 60f, "Olhar");
+                    During(veil, string.Empty, "Cena:fel_espelho", hides: false);
+                    PlaceGate(root, "lagocasas", "espelhos", "espelho", "Passar pelo espelho", glass, new Vector2(44f, 16f), 60f, glass + Vector3.down * 0.6f, Vector2.down, needs: "Cena:fel_espelho");
+                    var bare = NewSprite("Bare Mirror", ArtImporter.ImportSingle($"{PlacesArt}/porto/espelho.png", 0.5f, 0f), -19);
+                    bare.transform.SetParent(root, false);
+                    bare.transform.position = InPlace(place, 2410f, 80f);
+                    During(bare.gameObject, "Cena:fel_espelho", string.Empty);
+                    During(root.Find("espelho_pano").gameObject, string.Empty, "Cena:fel_espelho");
+                }
                 PlaceGate(root, "lagocasas", "lago", room, "Sair", door + Vector3.down * (6f / Ppu), new Vector2(50f, 16f), 8f, door + Vector3.up * 0.7f, Vector2.up);
             }
         }

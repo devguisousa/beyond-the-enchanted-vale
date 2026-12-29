@@ -197,7 +197,7 @@ namespace EnchantedVale.EditorTools
         static readonly Dictionary<string, (string label, float bar, float body)> Shapes = new()
         {
             ["slime"] = ("Slime", 27f, 20f), ["fungo"] = ("Living Fungus", 34f, 20f), ["troll"] = ("Troll", 104f, 42f),
-            ["enraizado"] = ("Rooted", 104f, 34f), ["fantasma"] = ("Ghost", 92f, 20f), ["lobisomem"] = ("Werewolf", 82f, 28f), ["afogado"] = ("Drowned", 80f, 24f), ["sineiro"] = ("Bell Ringer", 112f, 34f), ["galhos"] = ("Branch Beast", 82f, 34f), ["zeladora"] = ("Caretaker", 108f, 24f), ["metrius"] = ("Metrius", 114f, 26f),
+            ["enraizado"] = ("Rooted", 104f, 34f), ["fantasma"] = ("Ghost", 92f, 20f), ["lobisomem"] = ("Werewolf", 82f, 28f), ["afogado"] = ("Drowned", 80f, 24f), ["sineiro"] = ("Bell Ringer", 112f, 34f), ["galhos"] = ("Branch Beast", 82f, 34f), ["zeladora"] = ("Caretaker", 108f, 24f), ["metrius"] = ("Metrius", 114f, 26f), ["fellen"] = ("Fellen", 116f, 26f),
         };
 
         // célula, pés, passada e onde começa cada movimento: gravado por Arte/pixellab/exportar_unity.py
@@ -276,7 +276,7 @@ namespace EnchantedVale.EditorTools
             Enemy enemy = name switch
             {
                 "slime" => go.AddComponent<Slime>(), "fungo" => go.AddComponent<LivingFungus>(), "fantasma" => go.AddComponent<Ghost>(),
-                "lobisomem" => go.AddComponent<Werewolf>(), "afogado" => go.AddComponent<Drowned>(), "sineiro" => go.AddComponent<BellRinger>(), "galhos" => go.AddComponent<BranchBeast>(), "zeladora" => go.AddComponent<Caretaker>(), "metrius" => go.AddComponent<Metrius>(), _ => go.AddComponent<Brute>()
+                "lobisomem" => go.AddComponent<Werewolf>(), "afogado" => go.AddComponent<Drowned>(), "sineiro" => go.AddComponent<BellRinger>(), "galhos" => go.AddComponent<BranchBeast>(), "zeladora" => go.AddComponent<Caretaker>(), "metrius" => go.AddComponent<Metrius>(), "fellen" => go.AddComponent<Fellen>(), _ => go.AddComponent<Brute>()
             };
             SetReferences(enemy, ("data", KindOf(name)), ("hero", hero), ("time", time), ("shadow", shadow), ("bar", bar), ("barFill", fill), ("effects", library));
             var data = new SerializedObject(enemy);
@@ -334,6 +334,8 @@ namespace EnchantedVale.EditorTools
             "galhos" => EnemyKind("BranchBeast", (Sfx.RootMurmur, Sfx.RootWarn, Sfx.TrollStrike, Sfx.RootVoice, Sfx.RootDeath, Sfx.HeavyStep), "Fera de galhos", 5, 46, 118f, 17f, false, 2.1f, 6f, 9f, 0.6f, 0.9f, Feels((DamageKind.Fire, 2f), (DamageKind.Water, 0.5f)), (WoodItem(), 1f), (WoodItem(), 0.6f)),
             // não ruge nem geme: o único barulho dele é papel
             "metrius" => EnemyKind("Metrius", (Sfx.None, Sfx.Page, Sfx.CastWater, Sfx.Rustle, Sfx.None, Sfx.None), "Metrius", 10, 420, 620f, 17f, false, 2f, 40f, 60f, 0.5f, 0f, Feels((DamageKind.Magic, 0.9f))),
+            // a voz dela é a de quem canta baixo, longe
+            "fellen" => EnemyKind("Fellen", (Sfx.None, Sfx.GhostCry, Sfx.GhostVoice, Sfx.GhostVoice, Sfx.None, Sfx.None), "Fellen", 13, 520, 900f, 20f, false, 2.3f, 40f, 60f, 0.5f, 0f, Feels((DamageKind.Fire, 1.15f), (DamageKind.Water, 0.4f))),
             // bronze por fora, ninguém por dentro
             "sineiro" => EnemyKind("BellRinger", (Sfx.FarCreak, Sfx.HeavySwing, Sfx.Slam, Sfx.Block, Sfx.FarBell, Sfx.HeavyStep), "Sineiro", 11, 170, 360f, 40f, true, 2.3f, 0f, 30f, 0.7f, 0f, Feels((DamageKind.Magic, 1.3f), (DamageKind.Physical, 0.7f)), (CopperBar(), 1f), (CopperBar(), 0.5f)),
             // o pelo pega fogo; a maldição que carrega já é magia

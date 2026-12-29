@@ -140,6 +140,7 @@ namespace EnchantedVale.EditorTools
             ListPeople();
             BuildAmbientLight(time);
             BuildSound(hero, time);
+            SetReferences(new GameObject("Village Mood").AddComponent<VillageMood>(), ("time", time), ("places", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>().GetComponent<UniversalAdditionalCameraData>()));
             BuildLife(hero, time);
             BuildRegionLinks(hero, time, fader, saves);
             BuildWorldMap(hero);

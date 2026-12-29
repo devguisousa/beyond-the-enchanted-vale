@@ -1,6 +1,12 @@
 # Mudanças
 
 ## 2026-12-29
+- Capítulo 6 completo, com as dez missões.
+- Missões 5 e 6: A estrada do lago, com três casas vazias para explorar, e Rede de dois, com a pesca no ritmo da ferraria e o almoço do Otávio.
+- Missão 7: O porto afundado. Um salão com a água em três alturas, duas jangadas, duas rodas e a moça que canta no fundo.
+- Missão 8: A assinatura. A Marina conta a parte dela, e a Clara tem uma ideia.
+- Missões 9 e 10: O rosto emprestado, com a luta da Fellen em três rodadas e dois finais, e Uma mesa só, o jantar em que cada um lê o próprio bilhete.
+- O vilarejo perde a cor aos poucos, um degrau por capítulo. No fim da história, ela volta.
 - Região nova: Lago Fundo. Vila de pescadores vazia em volta de um lago, com igreja, taverna que acende sozinha de noite, casarão, farol, venda, salgadeira, casas engolidas pela água e o rancho do Otávio como refúgio. A cerca do Vale some quando a história abre a estrada.
 - Capítulo 6, missões 1 a 4: Bom dia, ninguém, com os bilhetes molhados; Contar chaminés, no telhado com a Lina; A noite da clínica, com a Marina e o chá com sal; e Do lado de fora, em que o Rowan descobre a tranca, com dois desfechos entre ele e o pai.
 - A clínica da Marina abre por dentro.

@@ -515,6 +515,49 @@ comeca Cena:red_almoco
   "Doce", ela disse.
 fim {se Escolha:falta=nome;Ela não sabe o próprio nome. Fiquei com pena, e com medo da pena.;Ela agradeceu. Disse que ia guardar o que eu contei. Não gostei do jeito que ela disse guardar.}
 
+[assinatura] A assinatura
+comeca Cena:por_fim
+- Levar as folhas à clínica, de noite | Cena:ass_mesa
+  Ela quer contar antes que alguém conte por ela.
+- Procurar o Otávio, na beira do rio | Cena:ass_rio
+  Ele fechou a porta sem bater.
+- Dar o recado à Marina | Cena:ass_recado
+  "Fechei o registro da água." Eu não entendi. Ele disse que ela entende.
+- Escrever o que eu acho da Marina | Julguei
+  Três assinaturas. E agora três linhas embaixo, com a data de hoje.
+  > Eu ainda confio nela. | confio
+  > Eu estou com raiva, e gosto dela. | raiva
+  > Eu não sei. | naosei
+fim {se Escolha:julguei=confio;Quem conta a pior parte olhando para você merece alguém que fique.;Ninguém me pediu para decidir hoje. Ainda bem.}
+
+[rosto] O rosto emprestado
+comeca Cena:ass_recado
+- Voltar ao Lago Fundo e entrar na casa da ponta | Cena:fel_casa
+  A letra é a minha. Eu não escrevi.
+- Olhar o que ficou na casa ({feitos}/3): o retrato, os trincos e a cama | LakePortrait, LakeBolts, LakeBed
+  Alguém comprou um prato bonito para ela.
+- Tirar o pano do espelho | Cena:fel_espelho
+  É o único que não viraram. Cobriram, com laço.
+- Passar pelo espelho e achar quem não mente | Fellen:vencida
+  Ela sabe nome, gorro e risada. O que só nós dois vivemos, ela erra.
+- Ficar diante dela | Cena:fel_rosto
+  Embaixo de todos os rostos havia um só.
+fim {se FellenVista;Uma sarda, embaixo do olho esquerdo. Eu fui a primeira pessoa a contar para ela.;Eu virei o rosto. Ela disse que eu fui gentil. É nisso que eu penso quando não durmo.}
+
+[mesa] Uma mesa só
+comeca Cena:fel_rosto
+- Contar à Marina | Cena:mes_ideia
+  Os frascos se abriram sozinhos. Os papéis, não.
+- Chamar para o jantar ({feitos}/4): a Cecília, o Bento, o Garrick e a Eleanor | Cena:mes_cecilia, Cena:mes_bento, Cena:mes_garrick, Cena:mes_eleanor
+  Ninguém sai da mesa enquanto não passar o sal.
+- Fazer a sopa com a Lina, em casa | Cena:mes_sopa
+  A única que a gente sabe fazer errado em quantidade.
+- Jantar na praça, de noite | Cena:mes_jantar
+  Duas mesas juntas. Lugar para todo mundo, e um a mais.
+- Ver o pôr do sol com a Lina, amanhã, em casa | Cena:mes_dezesseis
+  Leram os bilhetes em voz alta. Agora são só papel.
+fim Dezesseis chaminés. Eu tenho certeza de que eram dezessete. Ninguém lembra de quem era a casa.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -704,6 +747,22 @@ fim {se Escolha:falta=nome;Ela não sabe o próprio nome. Fiquei com pena, e com
 @fala PortShelf > por_frascos | Cena:por_porta
 @perto o:576,1060 2.6 0-24 > por_mulher | Cena:por_frascos
 @perto l:1940,2570 4 0-24 > por_fim | Cena:por_mulher
+@perto i:300,240 5 17-24 > ass_mesa | Cena:por_fim
+@fala OtavioFirstMeeting > ass_rio | Cena:ass_mesa
+@fala MarinaFirstMeeting > ass_recado | Cena:ass_rio
+@perto n:2336,226 4 0-24 > fel_casa | Fellen:porta
+@fala LakeVeil > fel_espelho | Cena:fel_casa, LakePortrait, LakeBolts, LakeBed
+@quando Fellen:vencida > fel_rosto | Cena:fel_espelho
+@fala MarinaFirstMeeting > mes_ideia | Cena:fel_rosto
+@fala CeciliaFirstMeeting > mes_cecilia | Cena:mes_ideia
+@fala BentoFirstMeeting > mes_bento | Cena:mes_ideia
+@fala GarrickFirstMeeting > mes_garrick | Cena:mes_ideia
+@fala EleanorFirstMeeting > mes_eleanor | Cena:mes_ideia
+@perto House_Inside_Arrival 4 0-24 > mes_sopa | Cena:mes_cecilia, Cena:mes_bento, Cena:mes_garrick, Cena:mes_eleanor
+@perto a:43,43.6 9 18-24 > mes_jantar | Cena:mes_sopa
+@amanhece DepoisDoJantar | Cena:mes_jantar
+@perto House_Outside_Arrival 4 15-18 > mes_dezesseis | DepoisDoJantar
+@amanhece Capitulo:7 | Cena:mes_dezesseis
 # as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
 @dorme cama > noite_tres | Cena:sopa_panela
 @dorme cama > noite_dente | Cena:noite_tres

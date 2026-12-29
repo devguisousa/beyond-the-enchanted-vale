@@ -50,6 +50,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Regions/Region_clinica.unity
     guid: 99ad2a430bd77b71b81f2772a98d07ae
+  - enabled: 1
+    path: Assets/_Project/Scenes/Regions/Region_lagocasas.unity
+    guid: 2777350adcaceaf548991e5bba318456
+  - enabled: 1
+    path: Assets/_Project/Scenes/Regions/Region_porto.unity
+    guid: 0bb74716000726bb3b387afd7308d9dc
+  - enabled: 1
+    path: Assets/_Project/Scenes/Regions/Region_espelhos.unity
+    guid: f0c8346fa48f2eae89d702312b832a67
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

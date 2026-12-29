@@ -27,6 +27,7 @@ namespace EnchantedVale.World
             "clinica" => "Clínica",
             "lagocasas" => "Casa vazia",
             "porto" => "Porto afundado",
+            "espelhos" => "Do outro lado",
             "campo" => "Campo Raso",
             "serra" => "Serra Alta",
             "lago" => "Lago Fundo",

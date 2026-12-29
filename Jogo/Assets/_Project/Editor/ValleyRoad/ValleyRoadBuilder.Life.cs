@@ -293,7 +293,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("bag", UnityEngine.Object.FindFirstObjectByType<SaveManager>()));
             var data = new SerializedObject(director);
             var spaces = data.FindProperty("spaces");
-            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu), ("k", PlaceCorner("capela") + new Vector2(0f, LoadPlace("capela").height / Ppu), 1f / Ppu), ("h", PlaceCorner("casas") + new Vector2(0f, LoadPlace("casas").height / Ppu), 1f / Ppu), ("j", PlaceCorner("jardins") + new Vector2(0f, LoadPlace("jardins").height / Ppu), 1f / Ppu), ("q", PlaceCorner("arquivo") + new Vector2(0f, LoadPlace("arquivo").height / Ppu), 1f / Ppu), ("o", PlaceCorner("porto") + new Vector2(0f, LoadPlace("porto").height / Ppu), 1f / Ppu), ("n", PlaceCorner("lagocasas") + new Vector2(0f, LoadPlace("lagocasas").height / Ppu), 1f / Ppu), ("i", PlaceCorner("clinica") + new Vector2(0f, LoadPlace("clinica").height / Ppu), 1f / Ppu), ("s", PlaceCorner("serraria") + new Vector2(0f, LoadPlace("serraria").height / Ppu), 1f / Ppu), ("l", CornerOf(System.Array.FindIndex(Regions, r => r.id == "lago")) + new Vector2(0f, Regions.First(r => r.id == "lago").height / Ppu), 1f / Ppu), ("b", CornerOf(System.Array.FindIndex(Regions, r => r.id == "bosque")) + new Vector2(0f, Regions.First(r => r.id == "bosque").height / Ppu), 1f / Ppu) };
+            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu), ("k", PlaceCorner("capela") + new Vector2(0f, LoadPlace("capela").height / Ppu), 1f / Ppu), ("h", PlaceCorner("casas") + new Vector2(0f, LoadPlace("casas").height / Ppu), 1f / Ppu), ("j", PlaceCorner("jardins") + new Vector2(0f, LoadPlace("jardins").height / Ppu), 1f / Ppu), ("q", PlaceCorner("arquivo") + new Vector2(0f, LoadPlace("arquivo").height / Ppu), 1f / Ppu), ("e", PlaceCorner("espelhos") + new Vector2(0f, LoadPlace("espelhos").height / Ppu), 1f / Ppu), ("o", PlaceCorner("porto") + new Vector2(0f, LoadPlace("porto").height / Ppu), 1f / Ppu), ("n", PlaceCorner("lagocasas") + new Vector2(0f, LoadPlace("lagocasas").height / Ppu), 1f / Ppu), ("i", PlaceCorner("clinica") + new Vector2(0f, LoadPlace("clinica").height / Ppu), 1f / Ppu), ("s", PlaceCorner("serraria") + new Vector2(0f, LoadPlace("serraria").height / Ppu), 1f / Ppu), ("l", CornerOf(System.Array.FindIndex(Regions, r => r.id == "lago")) + new Vector2(0f, Regions.First(r => r.id == "lago").height / Ppu), 1f / Ppu), ("b", CornerOf(System.Array.FindIndex(Regions, r => r.id == "bosque")) + new Vector2(0f, Regions.First(r => r.id == "bosque").height / Ppu), 1f / Ppu) };
             spaces.arraySize = known.Length;
             for (int i = 0; i < known.Length; i++)
             {
@@ -505,6 +505,18 @@ namespace EnchantedVale.EditorTools
             Away("Marina", "Cena:est_cerca", "Cena:est_vista", ByLake(1990f, 650f), Vector2.down);
             Away("Marina", "Cena:red_almoco", "Cena:por_fim", ByLake(1890f, 2560f), Vector2.right);
             Away("Otavio", "Cena:red_almoco", "Cena:por_fim", ByLake(1990f, 2560f), Vector2.left);
+            // o jantar na praça: duas mesas juntas e lugar para todo mundo
+            foreach (float x in new[] { 41.4f, 44.6f })
+            {
+                var board = NewSprite("Long Table", ArtImporter.ImportSingle(VillageArt + "/mesa_festa.png", 0.5f, 5f), 0);
+                board.transform.position = InTown(x, 42.6f);
+                AddBox(board.gameObject, new Rect(-50f, 0f, 100f, 16f), 5f);
+                Glow(board.transform, "Table Lantern", board.transform.position + Vector3.up * 0.9f, new Color(1f, 0.74f, 0.42f), 1.35f, 6.5f).gameObject.AddComponent<FireFlicker>();
+                During(board.gameObject, "Cena:mes_sopa", "Cena:mes_dezesseis");
+            }
+            Away("Marina", "Cena:por_fim", "Cena:ass_recado", InPlace(ward, 368f, 226f), Vector2.left);
+            Away("Otavio", "Cena:por_fim", "Cena:ass_mesa", InPlace(ward, 300f, 238f), Vector2.up);
+            Away("Otavio", "Cena:ass_mesa", "Cena:ass_recado", InTown(33f, 12.35f), Vector2.up);
             Away("Estranha", "Cena:por_frascos", "Cena:por_mulher", InPlace(LoadPlace("porto"), 576f, 1040f), Vector2.up);
             Away("Marina", "Cena:est_vista", "Cena:red_almoco", ByLake(1034f, 2322f), Vector2.down);
             Away("Otavio", "Cena:est_ponta", "Cena:red_almoco", ByLake(3190f, 1424f), Vector2.left);
@@ -653,7 +665,7 @@ namespace EnchantedVale.EditorTools
             var items = AllItems().Cast<ItemData>().Select(i => i.Id).ToHashSet();
             var talks = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(t => t.Dialogue != null).Select(t => t.Dialogue.Id).ToHashSet();
             // quem fala dentro de um lugar está em outra cena, montada depois desta
-            foreach (var text in new[] { "capela_livro", "capela_nichos", "serraria_mesa", "casas_frasco", "arquivo_nascimentos", "arquivo_partidas", "arquivo_elfos", "arquivo_certidoes", "clinica_estante", "clinica_cama", "clinica_desenhos", "lc_mesa", "lc_riscos", "lc_lista", "porto_prateleira" }) talks.Add(TextFor(text).Id);
+            foreach (var text in new[] { "capela_livro", "capela_nichos", "serraria_mesa", "casas_frasco", "arquivo_nascimentos", "arquivo_partidas", "arquivo_elfos", "arquivo_certidoes", "clinica_estante", "clinica_cama", "clinica_desenhos", "lc_mesa", "lc_riscos", "lc_lista", "porto_prateleira", "lc_retrato", "lc_trincos", "lc_cama", "lc_veu" }) talks.Add(TextFor(text).Id);
             foreach (var meeting in book.Meetings)
             {
                 string wrong = meeting.Kind != MeetingKind.Dawn && !scenes.Has(meeting.Scene) ? "a cena " + meeting.Scene

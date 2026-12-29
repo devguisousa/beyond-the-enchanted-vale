@@ -26,7 +26,7 @@ O vale fica no centro. Cada região tem um chefe, um clima e uma ou duas das oit
 | Vilarejo | Centro | Alegre de dia, trancado à noite | Nenhuma | | 1 a 12 |
 | Beira do rio | Norte do vilarejo | Primeira gruta, já no jogo | Slime e fungo vivo | | 1 e 2 |
 | Mata Calada | Oeste | Neblina, casa da Morgana, som que some | Lobisomem, fera de galhos, enraizado | Metrius | 3 a 5 |
-| Lago Fundo | Sul, pela estrada hoje fechada | Vila de pescadores vazia, água parada | Afogado, mulher fantasma | Fellen | 5 e 6 |
+| Lago Fundo | Sul, pela estrada que a Marina abre | Vila de pescadores vazia, água parada | Afogado, mulher fantasma | Fellen | 6 |
 | Serra Alta | Norte, com neve | Minas, vento, pontes de corda | Troll, golem de musgo, besta de crânio | Dhormyn | 6 e 8 |
 | Campo Raso | Leste | Trigo queimado, um forte abandonado | Espantalho vazio, espectro de fogo azul | Fyxes | 8 e 9 |
 | Charco dos Lampiões | Sudeste | Luzes verdes, caminhos que mudam | Boca-funda, mariposas do lampião | Aluzius | 9 |
@@ -241,6 +241,26 @@ Quem cai volta sem repetir a abertura, e ele anota a tentativa. Todo aviso de so
 
 **Fecho:** duas certidões do mesmo dia, com a mesma letra e finais opostos.
 **Escolhas que ficam guardadas:** se a Nyra vai saber da avó, se você chorou na frente da Lina, como ajudou o Garrick a falar, qual lembrança entregou, e o que fez com a coroa. Quem ouviu o frasco no capítulo 4 já desconfia da tranca, e a cena da porta muda.
+
+### Capítulo 6 em detalhe: O Preço da Confiança
+Do diretor (decisões 189 a 194): as dez missões, quem é a Fellen, o mapa do lago e o fim dela. **O resto é proposta** (195 a 198).
+**Companhia:** Marina. **Emoção do capítulo:** confiança que dói. **Lugar:** Lago Fundo, com a vila vazia, o rancho e o porto afundado.
+
+| Nº | Missão | Tipo | O que acontece | Estado |
+|---|---|---|---|---|
+| 1 | Bom dia, ninguém | Mistério | Bilhetes molhados embaixo das portas, cada um com um segredo verdadeiro | Pronta |
+| 2 | Contar chaminés | Convívio: Lina | Dezessete, no telhado, no fim da tarde | Pronta |
+| 3 | A noite da clínica | Convívio: Marina | O plantão e o chá com sal | Pronta |
+| 4 | Do lado de fora | Mistério | O Rowan acha a tranca do pai | Pronta |
+| 5 | A estrada do lago | Mistério | Quem tinha morrido voltava. Viraram os espelhos por pena | Pronta |
+| 6 | Rede de dois | Convívio: Marina e Otávio | "Não olha a cara. Escuta." | Pronta |
+| 7 | O porto afundado | Mistério | Três alturas de água, e uma moça que pergunta de quem você sente falta | Pronta |
+| 8 | A assinatura | Convívio e ruptura | Três partidas têm o nome da Marina | Pronta |
+| 9 | O rosto emprestado | Mistério | A luta, e olhar ou virar o rosto | Pronta |
+| 10 | Uma mesa só | Convívio: todos | O jantar em que cada um lê o próprio bilhete | Pronta |
+
+**Fecho:** dezesseis chaminés, e grama onde havia uma casa.
+**Escolhas que ficam guardadas:** o que você contou à moça do porto (`falta`), o que acha da Marina (`julguei`), se o Rowan voltou a falar com o pai (`RowanVolta`), e se a Fellen foi vista ou fugiu (`FellenVista`, `FellenFugiu`). Quem olhou para ela ouviu um aviso: "Ele vai estar na festa. Não deixa a pequena dançar com quem você não conhece."
 
 ### Apego: como as pessoas entram no jogo (decisões 171 a 175)
 O que segue é proposta, a partir do pedido do diretor.

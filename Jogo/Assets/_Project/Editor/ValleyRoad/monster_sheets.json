@@ -788,6 +788,65 @@
      "count": 4
     }
    ]
+  },
+  {
+   "name": "fellen",
+   "width": 104,
+   "height": 120,
+   "feet": 7,
+   "stride": 40,
+   "motions": [
+    {
+     "name": "disfarce",
+     "first": 0,
+     "count": 2
+    },
+    {
+     "name": "acordar",
+     "first": 2,
+     "count": 4
+    },
+    {
+     "name": "parado",
+     "first": 6,
+     "count": 6
+    },
+    {
+     "name": "andar",
+     "first": 12,
+     "count": 8
+    },
+    {
+     "name": "aviso",
+     "first": 20,
+     "count": 3
+    },
+    {
+     "name": "golpe",
+     "first": 23,
+     "count": 3
+    },
+    {
+     "name": "cansado",
+     "first": 26,
+     "count": 3
+    },
+    {
+     "name": "tonto",
+     "first": 29,
+     "count": 2
+    },
+    {
+     "name": "morte",
+     "first": 31,
+     "count": 8
+    },
+    {
+     "name": "dano",
+     "first": 39,
+     "count": 4
+    }
+   ]
   }
  ]
 }
