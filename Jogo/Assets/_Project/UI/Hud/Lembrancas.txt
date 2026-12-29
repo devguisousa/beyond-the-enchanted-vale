@@ -7,6 +7,7 @@
 # {o|a} funciona como nas falas. Sem número e sem barra.
 
 [lina] LinaFirstMeeting
+Cena:cham_telhado | telhado | Respira mais alto de noite, para eu ouvir logo e voltar para a cama.
 Escolha:contar=tudo | voz | Achava que o pai ficava quieto porque chovia.
 Escolha:contar=parte | mao | Prometi que ela ia saber antes até de mim.
 Escolha:contar=esconder | voz | O pai também falava assim. Eu pedi desculpa.
@@ -41,6 +42,8 @@ Cena:dizem_cecilia | neblina | Que mulher? Aqui só tem tomate.
 Cena:caixa_fim | presente | Todo ano encomenda uma boneca. Todo ano ela não chega.
 
 [garrick] GarrickFirstMeeting
+RowanVolta | voz | "Mas eu venho." Repetiu três vezes.
+GanchoTirado | chave | Falaram "agora não" para ele. Não falaram "nunca".
 Cena:silencio_fecho | chave | Abriu o fecho e ficou segurando a porta, do lado de fora.
 Cena:fogo | fogo | Dormiu sentado, com a mão aberta. Jura que não dormiu.
 Cena:jardins_tranca | chave | Pôs a mão no fecho, e a mão encaixou.
@@ -60,6 +63,8 @@ Cena:cap2_hazel | foto | Ninguém se machucou. Foi isso que combinaram.
 Cena:retalho_hazel | chave | Quando o Rowan nasceu, fizeram três trancas e uma manta.
 
 [rowan] RowanFirstMeeting
+Escolha:contei=contei | voz | Eu disse que já sabia. Ele falou que pelo menos já era um.
+Escolha:contei=calei | voz | Viu que eu não fiquei surpreso.
 Escolha:damas=verdade | mao | Sabe desde os oito anos que o pai perde de propósito. Não conta, porque o pai fica contente.
 Escolha:damas=segredo | mao | Trinta a três nas damas. Eu não disse nada.
 Cena:ferraria_dia | presente | Fez um gancho torto, e ouviu o que queria ouvir.
@@ -70,6 +75,7 @@ Cena:cap2_rowan | balanco | Amarrou o balanço. Sabia que não tinha ventado.
 Cena:recado_volta | voz | Mandou recado por mim, para não ter que falar.
 
 [marina] MarinaFirstMeeting
+Cena:pla_fim | presente | Pôs sal no meu chá e riu até sentar.
 Cena:ani_festa | corda | Dançou mal, e riu. Fazia tempo que não ouvia a própria risada.
 Escolha:bolo=colher | torta | Pôs uma tala no bolo.
 Escolha:bolo=cortar | torta | Amputou o bolo.

@@ -67,7 +67,7 @@ namespace EnchantedVale.EditorTools
                 var (day, night, wind) = r.id switch { "mata" => ("noite", "noite", "Night_1"), "campo" => ("ruina", "noite", "Night_1"), "serra" => ("caverna", "noite", ""), "colinas" => ("vila", "noite", "Birds_1"), _ => ("vale", "noite", "Birds_1") };
                 return new Zone { Name = r.id, Area = regionAreas[i], Day = day, Night = night, LateNight = "Deep_1", AmbienceByDay = wind, AmbienceByNight = "Night_1", Oddities = Outside };
             });
-            var places = PlaceAreas().Select(p => p.id == "carvoaria" ? new Zone { Name = p.id, Area = p.area, Day = "interior", Hard = true } : new Zone { Name = p.id, Area = p.area, Day = "ruina", AmbienceByDay = "gotas", Hard = true, Oddities = Below });
+            var places = PlaceAreas().Select(p => p.id is "carvoaria" or "clinica" ? new Zone { Name = p.id, Area = p.area, Day = "interior", Hard = true } : new Zone { Name = p.id, Area = p.area, Day = "ruina", AmbienceByDay = "gotas", Hard = true, Oddities = Below });
             // onde o riacho do Bosque se ouve: da nascente ao vau, e do vau à roda
             int woods = Array.FindIndex(Regions, r => r.id == "bosque");
             Rect Beside(float x0, float y0, float x1, float y1) => new(regionAreas[woods].xMin + x0, regionAreas[woods].yMax - y1, x1 - x0, y1 - y0);

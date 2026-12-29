@@ -69,7 +69,7 @@ namespace EnchantedVale.Tests
         [UnityTest, Timeout(300000)]
         public IEnumerator PontosDasCenasFicamEmChaoLivre()
         {
-            var inside = new Dictionary<string, string> { ["m"] = "mata", ["b"] = "bosque", ["k"] = "capela", ["h"] = "casas", ["s"] = "serraria", ["j"] = "jardins", ["q"] = "arquivo" };
+            var inside = new Dictionary<string, string> { ["m"] = "mata", ["b"] = "bosque", ["k"] = "capela", ["h"] = "casas", ["s"] = "serraria", ["j"] = "jardins", ["q"] = "arquivo", ["i"] = "clinica" };
             var wrong = new List<string>();
             var marks = director.Marks().ToArray();
             Assert.Greater(marks.Length, 200);

@@ -5058,6 +5058,586 @@ lina feliz: Eu faço o melhor café sem café do mundo.
 @espera 1.6
 @camera c:208,170 1
 
+# ------------------------------------------------------------ capítulo 6, missão 1: bom dia, ninguém
+
+[bil_praca]
+@segue heroi
+@poe cecilia a:38.6,37.2 leste
+@poe bento a:40.6,38.6 norte
+@poe sebastiao a:45.6,38.4 oeste
+@poe eleanor a:44.4,36.2 sul
+@vira heroi norte
+@espera 0.8
+heroi: Bom dia!
+@espera 2.2
+ninguem: Ninguém responde. O Sebastião abre a boca, olha para a Cecília e fecha.
+@espera 1.2
+heroi: ...Bom dia?
+@vira bento cecilia
+bento brava: Pergunta pra ELA se é bom.
+@vira cecilia bento
+cecilia brava: Pergunta pra ELE se ele sabe ler balança!
+@espera 1
+@anda bento a:39.2,40.6 2
+@vira cecilia sul
+@espera 1
+@vira heroi sebastiao
+heroi: Seu Sebastião, o que aconteceu?
+sebastiao triste: Acordou todo mundo com um papel embaixo da porta.
+heroi: Que papel?
+@espera 1.2
+sebastiao fechada: O meu eu queimei.
+
+[bil_cecilia]
+@segue heroi
+@vira cecilia heroi
+@vira heroi cecilia
+heroi: Dona Cecília, eu posso ver o seu?
+cecilia triste: Pode. Todo mundo já deve ter visto.
+@quadro bilhete
+ninguem: "A Rosa diz que o seu pão só presta no dia. Ela dá o resto para as galinhas."
+@espera 1.4
+heroi: Tá molhado.
+@baloes
+cecilia triste: Eu achei que tinha sido eu, chorando.
+@espera 1.4
+cecilia: Vinte e dois anos que eu guardo pão pra Rosa. O mais bonito.
+@espera 1.4
+heroi: Ela nunca falou que era ruim?
+cecilia triste: Ela falou "obrigada". Toda vez.
+@espera 1.4
+heroi: E essa letra, de quem é?
+@espera 1
+cecilia surpresa: Ué. É igual à minha.
+
+[bil_bento]
+@segue heroi
+@vira bento heroi
+@vira heroi bento
+bento brava: Não vem me defender aquela mulher.
+heroi: Eu só quero ver o papel.
+@quadro bilhete
+ninguem: "A Cecília pesa a sua cenoura com o dedo na balança. Faz isso desde que o seu filho nasceu."
+@baloes
+@espera 1.2
+bento triste: Eu sabia, viu?
+heroi: Sabia?
+bento: Eu ponho umas a mais no fundo, que é pra ela não precisar do dedo.
+@espera 1.6
+bento triste: O que eu não sabia é que tinha alguém rindo de mim.
+@espera 1.4
+heroi: Essa letra é sua, Bento?
+bento surpresa: ...É. Mas eu não escrevi isso, não.
+@espera 0.8
+bento: Eu nem sei escrever "balança".
+
+[bil_eleanor]
+@segue heroi
+@vira eleanor heroi
+@vira heroi eleanor
+eleanor fechada: Se veio devolver livro, pode deixar no balcão.
+heroi: Vim ver se a senhora recebeu um bilhete.
+@espera 1.6
+@quadro bilhete
+ninguem: "A Wren dorme com a luz acesa há dois anos. Todo mundo sabe, menos você."
+@espera 1.6
+@baloes
+eleanor triste: Eu achava que ela lia até tarde.
+@espera 1.4
+eleanor triste: Eu dava bronca por causa do lampião.
+@espera 1.6
+heroi: A letra é a da senhora.
+eleanor: Eu reparei. Até o jeito de cortar o "t".
+@espera 1.2
+eleanor calma: Hoje eu vou dormir no quarto dela. Vou dizer que o meu está frio.
+
+[bil_morgana]
+@segue heroi
+@vira morgana heroi
+@vira heroi morgana
+morgana: Você tem cara de recado ruim.
+heroi: Todo mundo recebeu um bilhete. Com o segredo de outra pessoa.
+@espera 1
+@quadro bilhete
+@espera 1.6
+@baloes
+morgana fechada: Molhado.
+heroi: Todos.
+@espera 1.8
+morgana triste: "O meu pão só presta no dia." A Rosa me contou isso rindo. Era pra pagar uma pomada.
+@espera 1.6
+morgana triste: São os meus frascos. Alguém abriu um por um e mandou entregar.
+heroi: Na casa errada.
+morgana brava: Na casa certa. Se fosse na errada, não doía.
+@espera 1.8
+heroi: A letra é de quem lê.
+@espera 1.2
+morgana: Água guarda a forma de quem encosta. Tem gente que faz isso também.
+heroi: Que gente?
+@espera 2
+morgana fechada: Não sei o nome. Só sei que ela não mentiu em nenhum.
+@espera 1.4
+morgana triste: Isso é o pior. Se fosse mentira, eu ia de porta em porta.
+
+# ------------------------------------------------------------ capítulo 6, missão 2: contar chaminés
+
+[cham_escada]
+@segue heroi
+@vira thorne heroi
+@vira heroi thorne
+heroi: Thorne, você me empresta uma escada?
+thorne: Goteira?
+heroi: Não. A Lina quer ver o pôr do sol do telhado.
+@espera 1
+thorne calma: Bom motivo.
+@espera 1.4
+heroi: Você também recebeu bilhete?
+thorne: Recebi.
+heroi: E o que falava?
+@espera 1.2
+thorne: Não li.
+heroi: Por quê?
+@espera 1.6
+thorne calma: Se for mentira, não serve. Se for verdade, a Dalva me conta quando quiser.
+@espera 1.6
+thorne: Pisa no canto da telha. No meio ela quebra.
+
+[cham_telhado]
+@segue heroi
+@escuro
+@hora 17.4
+@poe heroi v:13.2,21.4 sul
+@poe lina v:12.2,21.4 sul
+@som Rustle
+@espera 1.2
+@claro
+@quadro telhado
+lina feliz: Dá pra ver TUDO!
+heroi: Senta. Senta, Lina. Com as duas mãos.
+lina: Eu tô sentada! Eu tô sentada em pé!
+heroi: Senta sentada.
+@espera 1.6
+lina calma: No dia que a gente chegou, eu contei as chaminés. Lá da carroça.
+heroi: E quantas eram?
+lina: Conta você. Aí a gente vê se deu igual.
+@pergunta chamines
+> Dezesseis. | menos
+> Dezessete. | certo
+> Dezoito. | mais
+:menos
+lina: Errou! Tem uma escondida atrás da outra. São dezessete.
+@vai conversa
+:mais
+lina: Errou! Você contou a nossa. São dezessete.
+@vai conversa
+:certo
+lina surpresa: DEU IGUAL! Dezessete!
+heroi: Eu sou bom nisso.
+lina: Você contou com o dedo. Eu vi.
+@vai conversa
+:conversa
+@espera 1.6
+lina: Cada fumacinha é uma janta.
+@espera 1.2
+heroi: Qual é a da Cecília?
+lina: Aquela torta. A do Bento é a que tem cheiro de batata.
+heroi: Não dá pra sentir daqui.
+lina feliz: Dá, sim. Fecha o olho.
+@espera 3
+heroi: ...Batata.
+lina feliz: Eu FALEI!
+@espera 2.4
+lina triste: Eu também recebi um bilhete.
+@espera 1.6
+heroi: Lina. Por que você não me mostrou?
+lina: Porque era seu.
+@espera 1.6
+heroi: O que falava?
+@espera 1.4
+lina triste: Que você levanta de noite pra ver se eu ainda tô respirando.
+@espera 2.6
+@pergunta respira
+> É verdade. | verdade
+> Só às vezes. | vezes
+> Eu ia beber água. | agua
+:verdade
+lina calma: Eu sei. Eu fico acordada esperando você vir.
+@espera 1.6
+heroi: Pra quê?
+lina: Pra você não ficar preocupado à toa.
+@vai fim
+:vezes
+lina calma: Três vezes. Eu conto.
+@espera 1.4
+lina: Eu respiro mais alto, que é pra você ouvir logo e voltar pra cama.
+@vai fim
+:agua
+@espera 1.2
+lina calma: A água fica do outro lado.
+@espera 2
+heroi: ...Fica, né?
+lina: Pode continuar vindo. Eu durmo melhor depois.
+@vai fim
+:fim
+@espera 2.6
+heroi: Vem cá.
+ninguem: Ela encosta a cabeça no seu ombro. As janelas vão acendendo, uma por uma.
+@espera 2.6
+lina: A gente vem de novo amanhã?
+heroi: Todo dia que não chover.
+@escuro
+@baloes
+@hora 18.6
+@poe lina v:12.4,21.6 sul
+@poe heroi v:13.4,21.6 sul
+@claro
+@espera 0.6
+
+# ------------------------------------------------------------ capítulo 6, missão 3: a noite da clínica
+
+[pla_chegada]
+@segue heroi
+@poe marina a:28.2,47 sul
+@vira heroi marina
+@anda heroi a:28.2,48.4 1.6
+marina surpresa: {nome}! Cortou? Caiu? Deu febre?
+heroi: Nada. Eu vi a luz acesa.
+@espera 1.2
+marina calma: A luz tá sempre acesa.
+@espera 1
+marina: O Otávio foi buscar rede e o meu ajudante sou eu mesma. Você sabe ferver água?
+heroi: Eu sei queimar sopa.
+marina feliz: Serve! Entra.
+
+[pla_cha]
+@segue heroi
+@poe marina i:180,150 oeste
+marina: O chá do seu Sebastião. Segunda prateleira. Folha redonda, cheiro de limão.
+@pergunta cha
+> O vidro verde. | verde
+> O vidro azul. | azul
+> O vidro sem nome. | sem
+:verde
+marina surpresa: Isso é pra vaca.
+heroi: Pra vaca?
+marina calma: Ele ia ficar ótimo. Mugindo, mas ótimo.
+@vai fim
+:azul
+marina feliz: Esse! Olha só. Tá contratad{o|a}.
+@vai fim
+:sem
+marina surpresa: Não, não, não. Esse nem eu sei o que é. Tava aqui quando eu cheguei.
+@espera 1
+marina: Põe de volta. Devagar.
+@vai fim
+:fim
+@som Water
+@espera 1
+
+[pla_sebastiao]
+@segue heroi
+@poe sebastiao i:92,276 leste
+@poe marina i:220,276 oeste
+@vira heroi sebastiao
+sebastiao: Não é nada, não. É uma tossinha.
+heroi: Dói onde?
+@espera 1
+sebastiao calma: Hoje? Aqui.
+@espera 0.8
+ninguem: Ele aponta para um lugar que não existe, entre o ombro e a orelha.
+@espera 1.4
+@vira heroi marina
+marina calma: Ele não tem nada. Ele vem toda quinta.
+heroi: E você atende?
+@espera 1.2
+marina calma: Eu ponho a mão na testa dele, dou um chá e pergunto da semana. Ele melhora na hora.
+@espera 1.6
+marina: É o único remédio que nunca falta no armário.
+@vira heroi sebastiao
+@pergunta semana
+> Como foi a sua semana, seu Sebastião? | semana
+> Quer jogar uma partida? | partida
+:semana
+@espera 1
+sebastiao feliz: Ah! Você não vai acreditar.
+@passa 0.6
+ninguem: Ele fala do banco da praça, de uma pomba e da pomba de novo. Quando termina, está corado.
+@vai fim
+:partida
+sebastiao feliz: Com esse frio? Põe na mesa!
+@passa 0.6
+ninguem: Ele rouba duas vezes. Você deixa. Ele percebe que você deixou, e rouba a terceira.
+@vai fim
+:fim
+@espera 1
+
+[pla_desenho]
+@segue heroi
+@poe marina i:330,120 oeste
+ninguem: Desenhos da Clara. A família de mãos dadas. No canto de cada um, o papel está mais claro.
+@espera 1.4
+marina triste: Eu limpo essa parede todo dia. Eu nunca reparei.
+@espera 1.4
+heroi: Agora ele tem três dimensões e uma orelha caída.
+marina feliz: Dorme na cama dela! Ela pôs uma tigelinha de água.
+@espera 1.4
+marina calma: Ontem eu enchi a tigelinha. Escondido. Ela acha que ele bebeu.
+
+[pla_fim]
+@segue heroi
+@escuro
+@passa 1
+@poe marina i:368,226 oeste
+@poe heroi i:262,226 leste
+@camera i:300,200 0
+@claro
+@espera 0.8
+marina: Toma. Fiz chá.
+@som Eat
+@espera 1.6
+heroi: Marina. É sal.
+@espera 1.2
+marina surpresa: Não.
+@som Eat
+@espera 1.2
+marina surpresa: É SAL!
+@espera 0.8
+ninguem: Ela ri tanto que precisa se sentar. Depois ri de novo, porque lembrou.
+@espera 1.6
+marina feliz: Ai. Não conta pra ninguém que a médica quase te matou.
+heroi: Vai no próximo bilhete.
+@espera 1.8
+ninguem: Ela para de rir. Gira a xícara.
+@espera 1.6
+marina triste: Se você tivesse feito uma coisa feia pra proteger alguém, você contava?
+@pergunta contava
+> Contava. | sim
+> Depende de quem se machucou. | depende
+> Você fez? | fez
+:sim
+@espera 1.4
+marina calma: É. Eu também achava, na sua idade.
+@vai miguel
+:depende
+@espera 2
+marina triste: Boa resposta. Horrível, mas boa.
+@vai miguel
+:fez
+@espera 2.6
+marina triste: Eu...
+@vai miguel
+:miguel
+@espera 1
+@som Door
+@poe miguel i:240,290 norte
+@vira marina miguel
+miguel triste: Mãe? Eu sonhei que o recorde era sessenta e NOVE.
+marina calma: E era?
+miguel triste: Aí eu acordei no sessenta e oito.
+@espera 1
+marina feliz: Vem cá, meu amor.
+@anda miguel i:332,232 1.4
+@espera 1
+ninguem: Ele dorme antes de chegar no colo. Ela não se mexe mais, para não acordar.
+@espera 2.2
+marina calma: Obrigada por ficar.
+heroi: Eu só queimei água.
+@espera 1.4
+marina calma: Você ficou. Quase ninguém fica.
+@espera 2
+@escuro
+@amanhece
+@espera 1
+@poe heroi a:28.2,48.6 sul
+@claro
+@espera 0.6
+
+# ------------------------------------------------------------ capítulo 6, missão 4: do lado de fora
+
+[tra_garrick]
+@segue heroi
+@vira garrick heroi
+@vira heroi garrick
+@espera 0.8
+garrick triste: Você viu o Rowan?
+heroi: Não. O que foi?
+@espera 1.2
+garrick triste: Ele não dormiu em casa. A cama tá feita. Ele nunca fez aquela cama na vida.
+@espera 1.4
+ninguem: Na bigorna, há um papel molhado. O Garrick não encosta nele.
+@quadro bilhete
+ninguem: "O seu pai fez a tranca que fecha por fora."
+@espera 1.8
+@baloes
+garrick triste: Era pra ele. Não era pra mim.
+@espera 1.8
+heroi: Eu acho ele.
+garrick triste: Se ele não quiser vir, não traz.
+@espera 1.4
+garrick triste: Só vê se ele comeu.
+
+[tra_rowan]
+@segue heroi
+@poe rowan a:10.1,43.8 norte
+@vira heroi rowan
+@espera 0.8
+heroi: Rowan.
+@espera 1.6
+rowan fechada: Olha a altura.
+@espera 1.2
+ninguem: Atrás do moinho há uma porta pequena, de serviço. A tranca é grande e bem feita. Está do lado de fora.
+@espera 1.8
+rowan triste: Eu passei aqui a vida inteira. Eu achava que era pra guardar farinha.
+@espera 1.6
+heroi: Pode ser.
+rowan brava: Farinha não foge.
+@espera 2
+rowan triste: Sabe como eu sei que é dele? A dobradiça. Ele me ensinou essa. No dia do gancho.
+@espera 2
+@se Escolha:frasco=ouvir sabia
+@se Escolha:fecho=perguntar sabia
+@vai responde
+:sabia
+@pergunta contei
+> Eu já sabia. Eu devia ter te falado. | contei
+> Não dizer que já sabia. | calei
+:contei
+@espera 2.2
+rowan surpresa: Você sabia?
+@espera 1.2
+rowan brava: Desde quando?
+heroi: Desde antes do gancho. Não era meu pra contar.
+@espera 2
+rowan triste: Era MEU pra saber.
+@espera 2
+heroi: Era. Desculpa.
+@espera 1.8
+rowan calma: ...Pelo menos você falou. Já é um.
+@vai responde
+:calei
+@espera 1.8
+ninguem: Você olha para a tranca. Ele olha para você olhando.
+@espera 1.4
+rowan fechada: Você não ficou nem surpres{o|a}.
+@vai responde
+:responde
+@espera 1.4
+rowan triste: O que eu faço?
+@pergunta rowan
+> Pergunta pra ele. Ele não vai saber falar, mas pergunta. | pergunta
+> Você pode ficar com raiva. E pode voltar com raiva mesmo. | raiva
+> Você não deve nada pra ele hoje. | nada
+:pergunta
+@espera 1.6
+rowan calma: Ele vai martelar.
+heroi: Deixa ele martelar. Depois pergunta de novo.
+@vai fim
+:raiva
+@espera 1.6
+rowan surpresa: Pode as duas coisas?
+heroi: Eu faço as duas com a Lina todo dia.
+@vai fim
+:nada
+@espera 1.8
+rowan triste: É. Hoje não.
+@vai fim
+:fim
+@espera 1.4
+heroi: Você comeu?
+@espera 1
+rowan fechada: Ele que mandou perguntar?
+heroi: Mandou.
+@espera 1.8
+rowan triste: ...Droga.
+
+[tra_ferraria]
+@segue heroi
+@escuro
+@poe garrick a:58.1,35.3 sul
+@poe heroi a:59.9,36.6 oeste
+@poe rowan a:54.6,36.7 leste
+@camera a:57.6,35.6 0
+@claro
+@espera 0.8
+ninguem: A forja está apagada. É a primeira vez.
+@espera 1
+@anda rowan a:56.6,36 1.2
+@vira garrick rowan
+@espera 2
+rowan: Pra que porta era?
+@espera 2.4
+ninguem: O Garrick procura o martelo com a mão. Não pega.
+@espera 1.6
+garrick triste: Você tinha três dias de vida.
+@espera 1.6
+garrick triste: Vieram me pedir uma tranca que fechasse por fora. Boa. Que não abrisse com criança empurrando.
+@espera 2
+rowan brava: E você fez.
+garrick triste: Eu não perguntei. Eu achei estranho, e não perguntei. Eu fiz a melhor que eu já tinha feito.
+@espera 2.2
+garrick triste: Aí eu perguntei.
+@espera 2
+rowan: E?
+@espera 2.4
+garrick triste: E eu fui pra casa, e fiz três na nossa porta.
+@espera 2.6
+rowan triste: Por que você não desfez a outra?
+@espera 2.4
+garrick triste: Porque enquanto ela estivesse lá, não era a sua.
+@espera 3
+@se Escolha:rowan=nada longe
+@se Escolha:contei=calei desconfia
+@vai volta
+:desconfia
+@se Escolha:orgulho=falar volta
+@vai longe
+:volta
+@espera 1
+rowan triste: Eu tô com muita raiva de você.
+garrick triste: Tá certo.
+@espera 1.6
+rowan: Eu não quero falar com você amanhã.
+garrick: Tá.
+@espera 1.6
+rowan triste: Mas eu venho.
+@espera 2
+garrick surpresa: Vem?
+rowan brava: Eu venho QUIETO. Não puxa assunto.
+@espera 1.4
+garrick triste: Eu sou bom nisso.
+@espera 2
+ninguem: O Rowan quase ri. Fica com raiva de quase rir. Vai embora batendo o pé.
+@anda rowan a:52.6,36.4 2.2
+@lembra RowanVolta
+@espera 1.4
+garrick calma: Ele falou "eu venho".
+heroi: Falou.
+@vai fim
+:longe
+@espera 1
+rowan triste: Eu não consigo olhar pra essa parede.
+@anda rowan a:56.4,34.7 1.4
+@vira rowan norte
+@som Rustle
+@lembra GanchoTirado
+@espera 1.6
+ninguem: Ele tira o gancho da parede. Segura a lã com cuidado, para não cair no chão.
+@espera 1.6
+rowan triste: Esse é da minha mãe. Eu levo pra ela.
+@espera 1.4
+garrick triste: Rowan.
+rowan triste: Agora não, pai.
+@anda rowan a:52.6,36.4 1.4
+@espera 2
+garrick triste: Ele falou "agora não".
+@espera 1.6
+heroi: Não falou "nunca".
+@espera 1.6
+garrick triste: ...Não falou.
+@vai fim
+:fim
+@espera 1.6
+
 # ------------------------------------------------------------ as noites com a Lina: as três coisas, e o café do dia seguinte
 
 [noite_tres]

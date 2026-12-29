@@ -293,7 +293,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("bag", UnityEngine.Object.FindFirstObjectByType<SaveManager>()));
             var data = new SerializedObject(director);
             var spaces = data.FindProperty("spaces");
-            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu), ("k", PlaceCorner("capela") + new Vector2(0f, LoadPlace("capela").height / Ppu), 1f / Ppu), ("h", PlaceCorner("casas") + new Vector2(0f, LoadPlace("casas").height / Ppu), 1f / Ppu), ("j", PlaceCorner("jardins") + new Vector2(0f, LoadPlace("jardins").height / Ppu), 1f / Ppu), ("q", PlaceCorner("arquivo") + new Vector2(0f, LoadPlace("arquivo").height / Ppu), 1f / Ppu), ("s", PlaceCorner("serraria") + new Vector2(0f, LoadPlace("serraria").height / Ppu), 1f / Ppu), ("b", CornerOf(System.Array.FindIndex(Regions, r => r.id == "bosque")) + new Vector2(0f, Regions.First(r => r.id == "bosque").height / Ppu), 1f / Ppu) };
+            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu), ("k", PlaceCorner("capela") + new Vector2(0f, LoadPlace("capela").height / Ppu), 1f / Ppu), ("h", PlaceCorner("casas") + new Vector2(0f, LoadPlace("casas").height / Ppu), 1f / Ppu), ("j", PlaceCorner("jardins") + new Vector2(0f, LoadPlace("jardins").height / Ppu), 1f / Ppu), ("q", PlaceCorner("arquivo") + new Vector2(0f, LoadPlace("arquivo").height / Ppu), 1f / Ppu), ("i", PlaceCorner("clinica") + new Vector2(0f, LoadPlace("clinica").height / Ppu), 1f / Ppu), ("s", PlaceCorner("serraria") + new Vector2(0f, LoadPlace("serraria").height / Ppu), 1f / Ppu), ("b", CornerOf(System.Array.FindIndex(Regions, r => r.id == "bosque")) + new Vector2(0f, Regions.First(r => r.id == "bosque").height / Ppu), 1f / Ppu) };
             spaces.arraySize = known.Length;
             for (int i = 0; i < known.Length; i++)
             {
@@ -397,7 +397,7 @@ namespace EnchantedVale.EditorTools
             SetList(smithing, "sparks", Iron("faisca", 5));
             var hook = NewSprite("Rowan Hook", ArtImporter.ImportSingle(VillageArt + "/gancho_la.png", 0.5f, 0f), 2);
             hook.transform.position = In(56.55f, 33.95f) + Vector3.up * 0.95f;
-            During(hook.gameObject, "GanchoDoRowan", "");
+            During(hook.gameObject, "GanchoDoRowan", "GanchoTirado");
             SetReferences(director, ("rope", game), ("hammer", smithing), ("music", UnityEngine.Object.FindFirstObjectByType<MusicDirector>()));
 
             // fora do mapa até a cena chamar. Não tem rotina, nem entra na página de pessoas
@@ -491,6 +491,14 @@ namespace EnchantedVale.EditorTools
             cake.transform.position = Snap(VillageOrigin + new Vector2(44.6f, town.height / Ppu - 42.4f));
             AddBox(cake.gameObject, new Rect(-32f, 0f, 64f, 10f), 4f);
             During(cake.gameObject, "Cena:ani_thorne", "Cena:arq_entrega");
+            // capítulo 6: a porta da clínica, a noite de plantão e o Rowan atrás do moinho
+            Vector3 InTown(float x, float y) => Snap(VillageOrigin + new Vector2(x, town.height / Ppu - y));
+            PlaceGate(new GameObject("Clinic Door").transform, "vila", "clinica", "frente", "Entrar", InTown(28.25f, 46.4f), new Vector2(36f, 16f), 62f, InTown(28.25f, 47.3f), Vector2.down, needs: "Capitulo:6");
+            var ward = LoadPlace("clinica");
+            Away("Marina", "Cena:pla_chegada", "Cena:pla_fim", InPlace(ward, 300f, 150f), Vector2.down);
+            Away("Rowan", "Cena:tra_garrick", "Cena:tra_rowan", InTown(10.1f, 43.8f), Vector2.up);
+            var hatch = NewSprite("Mill Hatch", ArtImporter.ImportSingle(PlacesArt + "/clinica/portinha.png", 0.5f, 0f), 1);
+            hatch.transform.position = InTown(9.75f, 42.62f);
             // capítulo 4: a Morgana espera no átrio, e depois no jardim, até as raízes queimarem
             var houses = LoadPlace("casas");
             Away("Morgana", "Cena:cap4_atrio", "Cena:cap4_irma", InPlace(houses, 216f, 540f), Vector2.right);
@@ -634,7 +642,7 @@ namespace EnchantedVale.EditorTools
             var items = AllItems().Cast<ItemData>().Select(i => i.Id).ToHashSet();
             var talks = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(t => t.Dialogue != null).Select(t => t.Dialogue.Id).ToHashSet();
             // quem fala dentro de um lugar está em outra cena, montada depois desta
-            foreach (var text in new[] { "capela_livro", "capela_nichos", "serraria_mesa", "casas_frasco", "arquivo_nascimentos", "arquivo_partidas", "arquivo_elfos", "arquivo_certidoes" }) talks.Add(TextFor(text).Id);
+            foreach (var text in new[] { "capela_livro", "capela_nichos", "serraria_mesa", "casas_frasco", "arquivo_nascimentos", "arquivo_partidas", "arquivo_elfos", "arquivo_certidoes", "clinica_estante", "clinica_cama", "clinica_desenhos" }) talks.Add(TextFor(text).Id);
             foreach (var meeting in book.Meetings)
             {
                 string wrong = meeting.Kind != MeetingKind.Dawn && !scenes.Has(meeting.Scene) ? "a cena " + meeting.Scene
