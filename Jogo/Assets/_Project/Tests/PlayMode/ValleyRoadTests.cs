@@ -2089,7 +2089,7 @@ namespace EnchantedVale.Tests
             player.Teleport(RegionGate.Between("vila", "mata").transform.position);
             yield return Settle("mata");
             Assert.IsNull(Only<PlaceDoor>("torre").HintFor(player), "o buraco da torre não abre por fora");
-            Only<PlaceDoor>("frente").Interact(player);
+            PlaceDoor.Between("mata", "capela", "frente").Interact(player); // a Mata tem duas portas da frente
             yield return Settle("capela");
             yield return Scene("a capela escuta", "capela_entrada", "andar devagar");
             StringAssert.Contains("porta trancada", GoalNow("capela"));

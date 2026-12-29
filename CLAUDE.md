@@ -45,6 +45,10 @@ Vale para toda construção nova, abandonada ou não. Entra só na fase aprovada
 ## Cenas
 Personagens se movem, gesticulam e reagem. Câmera, luz, som e silêncio também contam a história. Evitar gente parada conversando.
 
+## Ferramentas do projeto
+- `/evoluir-mundo`: antes de criar ou mudar região, construção, rotina, evento ou atividade.
+- `/level-design`: ferramenta do designer, para avaliar, planejar ou melhorar qualquer mapa ou interior.
+
 ## Onde está cada coisa
 | Assunto | Arquivo |
 |---|---|

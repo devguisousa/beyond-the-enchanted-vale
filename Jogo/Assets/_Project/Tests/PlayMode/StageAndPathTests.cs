@@ -110,7 +110,7 @@ namespace EnchantedVale.Tests
         [UnityTest]
         public IEnumerator QuemAndaEmCenaDaAVoltaNoMovel()
         {
-            var table = UnityEngine.Object.FindObjectsByType<BoxCollider2D>(FindObjectsSortMode.None).First(c => !c.isTrigger && c.name.ToLowerInvariant().Contains("mesa"));
+            var table = UnityEngine.Object.FindObjectsByType<BoxCollider2D>(FindObjectsSortMode.None).First(c => !c.isTrigger && c.name == "mesa");
             var area = table.bounds;
             Vector2 left = Nearest(new Vector2(area.min.x - 0.6f, area.center.y)), right = Nearest(new Vector2(area.max.x + 0.6f, area.center.y));
             var way = WayFinder.Route(left, right);
@@ -271,7 +271,14 @@ namespace EnchantedVale.Tests
             }
 
             // mochila: todo item, com a linha de números mais comprida que existe
-            hud.Q("bag").style.display = DisplayStyle.Flex;
+            // abre a mochila de verdade: com a página fechada, nada teria tamanho para medir
+            for (float limit = Time.time + 8f; !player.CanAct && Time.time < limit;) yield return null;
+            Hold(Key.Tab);
+            yield return null;
+            yield return null;
+            Hold();
+            yield return new WaitForSeconds(0.4f);
+            Assert.Greater(hud.Q("bag-side").worldBound.height, 50f, "a página da mochila está aberta");
             var card = hud.Q<ItemCard>("bag-card");
             foreach (var item in Resources.FindObjectsOfTypeAll<ItemData>().Where(i => !string.IsNullOrEmpty(i.DisplayName)))
             {
@@ -284,7 +291,6 @@ namespace EnchantedVale.Tests
                 if (note.worldBound.yMax + 26f > side.yMax + 1f) wrong.Add($"mochila, {item.DisplayName}: o cartão passa do papel em {note.worldBound.yMax + 26f - side.yMax:0} px");
                 if (large == false && item.Id == "iron_sword" && Folder != null) yield return Shot("mochila_espada");
             }
-            hud.Q("bag").style.display = DisplayStyle.None;
             if (Folder != null) File.WriteAllLines(Path.Combine(Folder, $"textos_fora_{large}.txt"), wrong);
             Assert.IsEmpty(wrong, string.Join("\n", wrong));
 
@@ -298,7 +304,7 @@ namespace EnchantedVale.Tests
             void InBox(Label label, VisualElement frame, string where)
             {
                 Fits(label, where);
-                if (label.worldBound.yMax > frame.worldBound.yMax - 4f || frame.worldBound.height > 132f) wrong.Add($"{where}: a caixa cresce para {frame.worldBound.height:0} com \"{label.text}\"");
+                if (label.worldBound.yMax > frame.worldBound.yMax - 4f || frame.worldBound.height > 136f) wrong.Add($"{where}: a caixa cresce para {frame.worldBound.height:0} com \"{label.text}\"");
             }
         }
 

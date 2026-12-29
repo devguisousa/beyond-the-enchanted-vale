@@ -1426,7 +1426,7 @@ viajante: Lina, né? É um nome bom. Cuida dele.
 @espera 1.6
 lina triste: ...Tá bom.
 viajante: Boa festa pra vocês. Aproveitem até as oito.
-@anda viajante a:30.8,44.95 1.3
+@anda viajante a:31.4,45 1.3
 @espera 0.5
 @vira heroi lina
 heroi: Quem era?
@@ -3575,7 +3575,7 @@ ambrose triste: Não mente pra ele. Ele anota.
 @poe lina c:330,146 norte
 @anda heroi c:216,166 1.6
 @anda heroi c:290,150 1.6
-@camera c:400,170 1
+@camera c:320,170 1
 @vira heroi lina
 @espera 0.6
 lina: A panela tá limpa.
@@ -3597,6 +3597,8 @@ heroi: A dona Dalva, o Bento e a Cecília conheceram ele. Um deles deve lembrar.
 lina feliz: Eu fico tomando conta da panela.
 heroi: Ela tá vazia.
 lina: Por isso mesmo. Alguém tem que ficar com ela.
+@camera c:208,170 1
+
 
 [sopa_dalva]
 @segue heroi
@@ -3678,7 +3680,7 @@ cecilia feliz: Igualzinh{o|a}!
 @tira tomato 1
 @poe lina c:334,146 norte
 @poe heroi c:376,146 norte
-@camera c:440,170 0
+@camera c:320,170 0
 @claro
 @espera 0.6
 lina: Eu corto.
@@ -3728,7 +3730,7 @@ heroi: Ele fazia assim. De olho fechado.
 @espera 1
 @poe heroi c:312,228 norte
 @poe lina c:364,196 oeste
-@camera c:404,186 0
+@camera c:320,170 0
 @claro
 @espera 0.8
 @som Eat
@@ -3826,6 +3828,7 @@ lina feliz: Cenoura, couve, tomate, sal demais. E assobiar.
 @lembra Receita
 @espera 1
 @poe lina c:176,196 oeste
+@camera c:208,170 0
 @da father_soup 3
 @claro
 @espera 0.4
@@ -3880,7 +3883,7 @@ heroi: Boa noite, Lina.
 @amanhece
 @poe heroi c:312,228 norte
 @poe lina c:364,196 oeste
-@camera c:404,186 0
+@camera c:320,170 0
 @claro
 @espera 0.6
 @se Escolha:tres=medo cuidado
@@ -3901,6 +3904,7 @@ lina feliz: Tomate, abacate, CHOCOLATE! Eu pensei a noite inteira!
 @vai cafe
 :cafe
 @espera 0.8
+@camera c:208,170 1
 
 [noite_dente]
 @segue heroi
@@ -3948,7 +3952,7 @@ lina brava: "Boa noite" não vale!
 @amanhece
 @poe heroi c:312,228 norte
 @poe lina c:364,196 oeste
-@camera c:404,186 0
+@camera c:320,170 0
 @claro
 @espera 0.6
 @se Escolha:ficar=sei talvez
@@ -3964,6 +3968,8 @@ lina calma: É. Falta é ruim.
 @vai cafe
 :cafe
 @espera 0.8
+@camera c:208,170 1
+
 
 [noite_voz]
 @segue heroi
@@ -4020,7 +4026,7 @@ lina feliz: ...Lembrei.
 @amanhece
 @poe heroi c:312,228 norte
 @poe lina c:364,196 oeste
-@camera c:404,186 0
+@camera c:320,170 0
 @claro
 @espera 0.6
 lina feliz: Hoje eu lembrei dele antes de abrir o olho.
@@ -4029,3 +4035,5 @@ lina: "Levanta, minha flor, que o sol já lavou o rosto."
 @espera 1.6
 heroi: É. Era assim que ele falava.
 @espera 0.8
+@camera c:208,170 1
+

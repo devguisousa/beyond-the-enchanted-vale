@@ -22,10 +22,18 @@ namespace EnchantedVale.World
         /// <summary>Nas cenas, olha para este ponto em vez do herói.</summary>
         public Vector2? Focus { get; set; }
 
+        const float SlideSpeed = 6f;
+        float slide;
+
         void LateUpdate()
         {
             Vector2 subject = Focus ?? target.position;
-            Vector2 center = CenterFor(subject + offset, AreaOf(subject), halfView);
+            var area = AreaOf(subject);
+            Vector2 center = CenterFor(subject + offset, area, halfView);
+            // sala menor que a tela: em cena, ela desliza para a esquerda e tira de trás do retrato quem está do lado direito
+            float spare = halfView.x - area.width / 2f;
+            slide = spare <= 0f ? 0f : Mathf.MoveTowards(slide, Focus.HasValue ? Mathf.Clamp(subject.x - area.center.x, 0f, spare) : 0f, SlideSpeed * Time.deltaTime);
+            center.x += slide;
             center += CameraShake.Offset();
             transform.position = new Vector3(center.x, center.y, transform.position.z);
         }
