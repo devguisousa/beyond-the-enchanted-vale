@@ -4198,7 +4198,7 @@ garrick calma: Senta um pouco. A Hazel mandou dividir.
 @escuro
 @poe garrick j:752,744 oeste
 @poe heroi j:624,752 leste
-@camera j:690,720 0
+@camera j:690,790 0
 @claro
 @espera 1
 garrick: A grande é minha.
@@ -4386,6 +4386,490 @@ rowan feliz: Ele fica tão contente quando perde.
 @vai fim
 :fim
 @espera 1.2
+
+# ------------------------------------------------------------ capítulo 5, missão 7: o que não faz barulho
+
+[silencio_chamar]
+@segue heroi
+@vira garrick heroi
+@vira heroi garrick
+heroi: Garrick, eu preciso passar daquela porta.
+@vira garrick norte
+@som Forge
+@espera 1.2
+garrick fechada: Eu sabia que você ia vir com isso.
+heroi: Eu posso tentar sozinho.
+garrick: Não pode. Aquele fecho tem um jeito. Se forçar, ele trava pra sempre.
+@espera 1.2
+heroi: Como você sabe?
+@espera 1.8
+garrick triste: Porque é assim que eu faria.
+@espera 1.4
+@vira garrick heroi
+garrick: Eu abro. Mas eu não entro. Um fecho desses precisa de alguém do lado de fora que queira abrir.
+heroi: Combinado.
+garrick calma: Eu espero o tempo que for. Isso eu sei fazer.
+
+[silencio_fecho]
+@segue heroi
+@vira heroi garrick
+garrick: Escuta uma coisa antes.
+heroi: O quê?
+garrick: Nada. É isso. Não dá pra ouvir nada do lado de lá.
+@espera 1.6
+@vira garrick norte
+@som Click
+@espera 1
+@som Click
+@espera 1
+@som Door
+@lembra Jardins:fecho
+@espera 1.2
+garrick surpresa: Abriu mais fácil do que devia.
+@espera 1
+@vira garrick heroi
+garrick calma: Vai. Se você bater, eu abro. Se não bater, eu abro também.
+
+[silencio_mesa]
+@segue heroi
+@poe heroi q:688,936 norte
+@camera q:688,900 0.8
+@espera 1
+ninguem: Uma pena escreve sozinha. Ela não encosta em ninguém, e ninguém encosta nela.
+@espera 1
+ninguem: "Chegou. A maioria corre."
+heroi: Quem é você?
+@espera 1.2
+ninguem: "Quem copia."
+heroi: Copia o quê?
+ninguem: "O que acontece. Hoje, no segundo nicho, você parou e respirou fundo. Já está anotado."
+@espera 1.8
+heroi: Por que não tem barulho aqui?
+@espera 1.6
+ninguem: A pena para. Molha a ponta. Demora.
+ninguem: "Porque um dia eu falei alto."
+@espera 2
+heroi: Eu quero ver os registros. Os do vilarejo.
+ninguem: "São públicos. A porta abre para quem entrega uma lembrança verdadeira."
+heroi: Entrega como?
+ninguem: "Contando. Eu escrevo. Você continua com ela. Eu também passo a ter."
+@espera 1.8
+heroi: E por que você quer a lembrança dos outros?
+@espera 2.4
+ninguem: "Porque as minhas eu já li demais."
+@espera 2
+ninguem: "Volte quando souber qual. Pode ser pequena. Só não pode ser enfeitada."
+
+# ------------------------------------------------------------ capítulo 5, missão 8: um ano a mais
+
+[ani_convite]
+@segue heroi
+@poe miguel a:45.5,41.5 oeste
+@poe clara a:46.8,42.2 oeste
+@anda miguel a:43.2,43 4
+@vira heroi miguel
+@vira miguel heroi
+miguel feliz: {nome}! É HOJE! É HOJE!
+heroi: O que é hoje?
+miguel: O aniversário da Clara! NOVE! E é surpresa! Ninguém pode falar pra ela!
+@anda clara a:44.3,43.4 1.8
+@vira clara miguel
+clara calma: Eu sei que é surpresa.
+@espera 0.8
+@vira miguel clara
+miguel surpresa: QUEM CONTOU?
+clara: Você. Três vezes.
+@espera 1
+miguel brava: Então finge que não sabe!
+clara feliz: Tá. Que barulho é esse? Não faço ideia.
+@espera 1
+@vira miguel heroi
+miguel: A mamãe tá fazendo o bolo. Tá feio.
+heroi: Feio como?
+miguel triste: Feio de CAIR.
+
+[ani_bolo]
+@segue heroi
+@vira marina heroi
+@vira heroi marina
+marina brava: Não olha! Tá, olha. Fala a verdade.
+@espera 0.8
+ninguem: O bolo está inclinado. Bastante.
+heroi: Ele tá... cansado?
+marina triste: Eu costuro gente, {nome}. Eu já pus um ombro no lugar no escuro. E eu não consigo fazer um BOLO ficar em pé.
+@pergunta bolo
+> Põe uma colher do lado, segurando. | colher
+> Corta um pedaço do lado mais alto. | cortar
+> Vira ele de cabeça para baixo. | virar
+:colher
+@espera 0.8
+marina surpresa: Uma tala.
+heroi: Uma tala.
+marina feliz: Por que eu não pensei numa TALA?
+@vai filha
+:cortar
+marina surpresa: Amputar?
+heroi: Só um pedaço.
+@som Click
+@espera 1
+ninguem: Agora ele inclina para o outro lado.
+marina calma: Estável. Eu já vi pior.
+@vai filha
+:virar
+@som HeavyStep
+@espera 1.2
+ninguem: Ele cai. Em pé.
+marina surpresa: Ninguém respira.
+@espera 1.2
+marina feliz: Ficou! Ninguém respira PERTO DELE!
+@vai filha
+:filha
+@espera 1.4
+marina calma: Nove anos que eu não durmo direito.
+@espera 1.2
+marina feliz: Foi a melhor coisa que eu já fiz.
+@espera 1
+marina: Ela nasceu de madrugada, sabia? Nem chorou. Ficou me olhando, com cara de quem ia anotar tudo.
+@espera 1.2
+marina triste: Eu perguntei o que ela quer ganhar. Ela falou que "tá bom assim". Ela sempre fala isso.
+heroi: E não tá?
+marina triste: Eu não sei. Descobre pra mim? Pra mim ela não conta.
+
+[ani_miguel]
+@segue heroi
+@vira miguel heroi
+@vira heroi miguel
+heroi: Miguel, o que a Clara quer de presente?
+miguel feliz: Um sapo!
+heroi: Ela quer, ou você quer?
+@espera 1.2
+miguel calma: ...Eu quero um sapo.
+@espera 0.8
+miguel: Mas ela ia gostar DO MEU SAPO!
+heroi: E o que ela desenha?
+miguel: Um cachorro! Sempre! A gente nem tem cachorro!
+@espera 1
+miguel calma: A mamãe fala que não dá. Cachorro late.
+
+[ani_lina]
+@segue heroi
+@vira lina heroi
+@vira heroi lina
+heroi: Lina, a Clara te contou se queria alguma coisa?
+lina: Ela não conta. Ela desenha.
+heroi: Um cachorro.
+lina feliz: O Biscoito! Uma orelha em pé e uma caída. Ele tá em todos.
+heroi: Eu nunca vi.
+@espera 1.2
+lina calma: É que ela apaga. Pra mãe dela não ficar triste.
+@espera 1.4
+lina: Mas o lápis afunda o papel. Se você olhar de ladinho, ele tá lá.
+@espera 1.4
+heroi: Você olha tudo de ladinho.
+lina feliz: Tudo.
+
+[ani_thorne]
+@segue heroi
+@vira thorne heroi
+@vira heroi thorne
+heroi: Thorne, você faz um cachorro?
+thorne: De que tamanho?
+heroi: De caber na mão da Clara.
+thorne: Orelha?
+@pergunta orelha
+> Uma em pé e uma caída. | caida
+> As duas em pé. É mais fácil. | pe
+:caida
+thorne calma: Boa. Cachorro bom é torto.
+@vai corte
+:pe
+@espera 1
+thorne: Fácil não é bom.
+heroi: ...Uma em pé e uma caída.
+thorne calma: Agora sim.
+@vai corte
+:corte
+@som Click
+ninguem: Ele pega um toco e não fala mais nada. Você se senta. É bom, ficar ali sem falar nada.
+@passa 1
+@espera 1
+thorne: Tem nome?
+heroi: Biscoito.
+@som Click
+@espera 1.6
+thorne calma: Tá embaixo. Escrevi fundo.
+heroi: Fundo?
+@espera 1.4
+thorne triste: Nome a gente escreve fundo, que é pra ninguém tirar.
+@da wooden_dog 1
+@espera 0.8
+thorne: Fala pra ela que é seu. Eu não sei receber abraço.
+
+[ani_festa]
+@segue heroi
+@escuro
+@poe clara a:43.2,43.4 leste
+@poe miguel a:42.1,42.4 leste
+@poe marina a:46.3,42.8 oeste
+@poe otavio a:47.2,43.6 oeste
+@poe lina a:43.4,44.6 norte
+@poe dalva a:45.8,44.6 norte
+@poe thorne a:48.2,42.4 oeste
+@poe heroi a:44.6,44.7 norte
+@camera a:44.8,42.6 0
+@claro
+@espera 0.8
+ninguem: Todo mundo canta. Cada um em um tom, e o Miguel em dois.
+@emocao lina nota
+@emocao otavio nota
+@espera 1.6
+miguel feliz: SOPRA! SOPRA! SE VOCÊ NÃO SOPRAR EU SOPRO!
+@espera 0.8
+clara calma: Eu tô escolhendo o pedido.
+@espera 1.6
+@som Dodge
+ninguem: Ela sopra devagar, uma vela de cada vez. São nove. Ela confere.
+@espera 1.2
+heroi: Clara. Isso é seu.
+@vira clara heroi
+@som Rustle
+@tira wooden_dog 1
+@espera 2
+clara surpresa: É o Biscoito.
+@espera 1.8
+clara triste: Como vocês sabiam? Eu apaguei.
+@vira lina clara
+lina calma: Dava pra ver a marquinha.
+@espera 1.2
+clara triste: Em todos?
+lina: Em todos. Eu olhei todos.
+@espera 1.6
+@vira clara marina
+@vira marina clara
+marina triste: Filha. Por que você não me falou?
+clara: Porque quando não dá, você fica triste.
+@espera 2
+@anda marina a:44.2,43.4 1.4
+marina triste: Eu fico. Mas eu fico muito mais triste quando você me esconde uma coisa pra me poupar.
+@espera 1.4
+clara calma: Então eu quero um cachorro.
+@espera 1.2
+marina feliz: Não dá.
+clara feliz: Tá. Mas eu falei.
+@espera 1.2
+marina feliz: Falou.
+@espera 1.2
+ninguem: A Clara abraça a mãe com o Biscoito no meio. Do outro lado da mesa, o Thorne olha para o céu, muito interessado em uma nuvem.
+@espera 1.4
+@vira miguel heroi
+miguel: CORRIDA! Quem me pegar ganha o meu pedaço!
+@pergunta corrida
+> Correr atrás dele. | correr
+> Ficar e comer bolo. | ficar
+:correr
+@poe miguel a:42.1,40.4 sul
+@jogo pega CorridaDaClara
+@espera 0.4
+@escuro
+@poe miguel a:42.1,42.4 leste
+@poe heroi a:44.6,44.7 norte
+@camera a:44.8,42.6 0
+@claro
+@se CorridaDaClara pegou
+miguel feliz: Ninguém me pega! NINGUÉM!
+clara: Você tropeçou no final.
+miguel: Mas foi DEPOIS de ganhar!
+@vai danca
+:pegou
+miguel triste: Tá. Toma o meu pedaço.
+heroi: Fica com ele.
+miguel feliz: EBA! Eu já tinha mordido!
+@vai danca
+:ficar
+@som Eat
+@espera 1
+ninguem: O bolo é seco de um lado e cru do outro. Você come os dois.
+lina: Eu já comi três.
+@vai danca
+:danca
+@espera 1
+ninguem: O Miguel acha uma panela e uma colher. Agora tem música.
+@espera 1
+@vira otavio marina
+otavio: Marina.
+@vira marina otavio
+marina: Não.
+otavio calma: Marina.
+marina triste: Otávio, eu nem sei mais.
+@anda otavio a:45.4,43.8 1.4
+otavio feliz: Eu também não.
+@espera 1.4
+@anda marina a:46.2,43.8 1.4
+@&anda otavio a:45.8,43.2 1.6
+@anda marina a:46.8,44.2 1.6
+@&anda otavio a:46.6,43.8 1.6
+@anda marina a:45.7,43.6 1.6
+@emocao marina nota
+ninguem: Eles dançam mal. Ele pisa no pé dela, ela pisa no dele, e nenhum dos dois para.
+@espera 1.2
+clara feliz: Cinquenta e nove, sessenta, sessenta e um... SESSENTA E DOIS PASSOS!
+@espera 1
+marina feliz: Ai, minha barriga!
+@espera 1.4
+marina calma: Nossa. Fazia tempo que eu não escutava a minha risada.
+@espera 1.2
+otavio triste: Eu também. Eu sentia falta.
+@espera 2
+@vira lina heroi
+@vira heroi lina
+lina: Quando for o meu, eu quero um igual.
+heroi: Um cachorro?
+lina calma: Um dia.
+@espera 2.4
+@passa 1
+ninguem: Vai escurecendo. Você pensa em tudo desde que a carroça quebrou. Pediram uma lembrança verdadeira, sem enfeite.
+@pergunta lembranca
+> A sopa, que ficou igual à dele. | sopa
+> O gancho torto, e o Garrick conseguindo falar. | gancho
+> Hoje. | hoje
+:sopa
+ninguem: A colher na mão. O assobio. A sopa esfriando.
+@vai fim
+:gancho
+ninguem: Aquele "hum". O balde. A lã que ficou.
+@vai fim
+:hoje
+ninguem: Sessenta e dois passos, e um cachorro que sempre esteve no papel.
+@vai fim
+:fim
+@espera 1.4
+lina surpresa: Você tá chorando?
+heroi: É o bolo.
+lina: Tá tão ruim assim?
+heroi: Tá horrível.
+@espera 0.8
+lina feliz: Eu comi QUATRO.
+
+# ------------------------------------------------------------ capítulo 5, missão 9: o arquivo
+
+[arq_entrega]
+@segue heroi
+@poe heroi q:688,936 norte
+@camera q:688,900 0.8
+@espera 0.8
+ninguem: A pena se levanta sozinha.
+ninguem: "Boa noite. Trouxe?"
+heroi: Trouxe.
+ninguem: "Pode falar. Não precisa ser bonito."
+@espera 1.4
+@se Escolha:lembranca=sopa sopa
+@se Escolha:lembranca=gancho gancho
+heroi: Uma menina fez nove anos. O bolo era ruim. A mãe dela dançou, e riu, e disse que não lembrava da própria risada.
+@espera 1.2
+heroi: E a minha irmã falou que queria um dia igual.
+@vai escreve
+:sopa
+heroi: Eu fiz a sopa do meu pai com a minha irmã. Ficou parecida. Aí faltou o assobio dele.
+@espera 1.2
+heroi: Eu lembrei da música. Eu achava que tinha esquecido.
+@vai escreve
+:gancho
+heroi: Um amigo tinha medo de falar com o filho. O filho fez um gancho torto. E ele falou.
+@espera 1.2
+heroi: Ele disse que era a coisa mais bonita que já tinha saído da bigorna. E o filho olhou pro chão.
+@vai escreve
+:escreve
+@espera 2
+ninguem: A pena escreve até o fim, sem rasura. Depois fica parada em cima da última palavra.
+@espera 2.4
+ninguem: "Obrigado."
+@espera 1.4
+ninguem: "Eu já li três vezes."
+@espera 1.6
+@som Door
+@lembra Arquivo:porta
+ninguem: "Os registros são públicos. Leia o que quiser, pelo tempo que quiser. Só não podem sair daqui."
+@espera 1
+heroi: Por quê?
+ninguem: "Porque o que sai daqui some. Eu já vi."
+
+[arq_nascimentos]
+@segue heroi
+ninguem: Livros de nascimento, um por ano. A letra é bonita, e é sempre a mesma. É a letra do chão.
+@som Page
+@espera 1
+ninguem: Em alguns anos, uma linha foi coberta de tinta. Coberta com cuidado, sem borrar as vizinhas.
+heroi: Uma. Duas...
+@passa 0.3
+heroi: Dezenove.
+@espera 1.8
+ninguem: Dezenove velas, na capela.
+
+[arq_partidas]
+@segue heroi
+ninguem: Livros de partida.
+@som Page
+ninguem: "Foi morar com uma tia." "Foi morar com uma tia." "Foi morar com uma tia."
+@espera 1.6
+heroi: Ninguém tem tanta tia.
+@som Page
+@espera 1
+ninguem: Todas de criança. Embaixo de cada uma havia uma assinatura. Alguém colou um papel por cima.
+@espera 1
+ninguem: No papel, a letra bonita: "Esta parte cabe a quem assinou contar."
+
+[arq_elfos]
+@segue heroi
+ninguem: As estantes dos Elfos Superiores estão quase vazias. Sobrou um livro grosso: "Da Convivência com os Povos Menores".
+@som Page
+ninguem: Capítulo primeiro: "Por que é melhor que não saibam."
+@espera 1.6
+heroi: Que gente simpática.
+@som Page
+@espera 1
+ninguem: Na margem, apertada, outra letra: "Copiei este livro quarenta vezes. Na quarenta e uma, escrevi a verdade."
+@espera 2
+ninguem: Embaixo, mais fraca: "Eu tinha dezenove anos. Achei que iam agradecer."
+
+[arq_metrius]
+@segue heroi
+@som Page
+@quadro certidoes
+ninguem: Duas certidões. O mesmo dia, a mesma letra.
+ninguem: Em uma, a criança foi entregue. Na outra, a criança ficou.
+@espera 1.4
+ninguem: As duas dizem "noite de chuva". O nome foi raspado nas duas.
+@espera 1.8
+ninguem: Você passa o dedo na data. Você conhece essa data. Abre a boca, e fecha.
+@espera 1.8
+@baloes
+@som Rustle
+@espera 1.6
+@quadro metrius
+ninguem: Atrás da mesa, alguém levanta a cabeça. Estava ali o tempo todo, copiando.
+@espera 1.4
+ninguem: "Boa noite. Meu nome é Metrius. Desculpe não falar. Não posso."
+heroi: Quem fez isso com você?
+@espera 1.2
+ninguem: "Quem me ensinou a escrever."
+@espera 2
+heroi: Qual das duas é verdade?
+ninguem: "Nenhuma está errada."
+heroi: Isso não responde.
+@espera 1.4
+ninguem: "Não. Mas eu nunca escrevi uma mentira, e não vou começar com você."
+@espera 1.6
+heroi: Tem mais alguém que já leu isso?
+@espera 2
+ninguem: "Uma pessoa. Ele leu tudo, até as margens. Demorou onze noites. Foi o primeiro que me perguntou se doía."
+@espera 1.6
+heroi: Quem?
+ninguem: "Borius."
+@espera 2.6
+ninguem: "Eu sei o que ele é. Eu anotei. E ele perguntou se doía."
+@espera 2
+@baloes
+@espera 0.6
 
 # ------------------------------------------------------------ as noites com a Lina: as três coisas, e o café do dia seguinte
 

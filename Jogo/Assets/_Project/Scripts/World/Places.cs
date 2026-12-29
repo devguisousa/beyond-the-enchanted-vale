@@ -23,6 +23,7 @@ namespace EnchantedVale.World
             "casas" => "Casas de Cura",
             "carvoaria" => "Carvoaria",
             "jardins" => "Jardins de Pedra",
+            "arquivo" => "Arquivo dos Elfos",
             "campo" => "Campo Raso",
             "serra" => "Serra Alta",
             "lago" => "Lago Fundo",

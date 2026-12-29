@@ -70,8 +70,28 @@ def icone_chave():
     return im
 
 
+def icone_cachorro():
+    """O Biscoito: cachorro de madeira, uma orelha em pé e outra caída. 16x16."""
+    L = ("................", "..kk............", ".kTkkkkk........", ".kTTTTTTkk......", "kSkTTkTTTTk.....", "kSkTTTTTTNk.....", "kskTTTTTTTk.....", ".k.kTTTTkk...kk.", "...kTTTTk...kTk.", "...kTTTTTkkkTk..", "...kTTTTTTTTSk..", "...kTTTTTTTSSk..", "...kTSkkkTSsk...", "...kTSk.kTSk....", "...kTSk.kTSk....", "....kk...kk.....")
+    K = {"k": LINHA, "T": c("#c8955c"), "S": c("#94683f"), "s": c("#6f4a34"), "N": LINHA}; im = tela(16, 16)
+    for j, l in enumerate(L):
+        for i, k in enumerate(l[:16]):
+            if k != ".": im.putpixel((i, j), K[k])
+    return im
+
+
+def bolo():
+    """Mesa com o bolo torto da Marina e nove velas. 74x66."""
+    im = tela(74, 66); t = tela(74, 66); [pau(t, x, 40, x, 62, 5, ru.PAU, 1110 + x) for x in (12, 62)]; b.ret(t, 5, 34, 64, 8, c("#efe6cf")); b.ret(t, 5, 40, 64, 5, c("#c9b89a")); [b.ret(t, x, 44, 4, 3, c("#efe6cf")) for x in range(7, 68, 8)]; im.alpha_composite(contorno(t)); t = tela(74, 66)
+    for y in range(14, 35):
+        d = (34 - y) // 5; [pt(t, x + d, y, c("#f6dfe0") if y < 18 or (x * 3 // 7) % 3 == 0 and y < 24 else c("#d9a066") if y % 9 else c("#a86c44")) for x in range(20, 50)]
+    im.alpha_composite(contorno(t))
+    for i in range(9): x = 25 + i * 3; b.ret(im, x, 9 - (i % 2), 1, 6, c("#8fb0c4") if i % 2 else c("#d88aa4")); pt(im, x, 7 - (i % 2), FOGO[0]); pt(im, x, 6 - (i % 2), FOGO[1])
+    return im
+
+
 def exportar():
-    V = f"{PROJ}/Art/Environments/Village"; [anel(q).save(f"{V}/anel_{q}.png") for q in range(12)]; [faisca(q).save(f"{V}/faisca_{q}.png") for q in range(5)]; gancho_la().save(f"{V}/gancho_la.png"); icone_chave().save(f"{PROJ}/Art/Farming/icone_chave_redonda.png")
+    V = f"{PROJ}/Art/Environments/Village"; [anel(q).save(f"{V}/anel_{q}.png") for q in range(12)]; [faisca(q).save(f"{V}/faisca_{q}.png") for q in range(5)]; gancho_la().save(f"{V}/gancho_la.png"); bolo().save(f"{V}/bolo_torto.png"); icone_cachorro().save(f"{PROJ}/Art/Farming/icone_cachorro.png"); icone_chave().save(f"{PROJ}/Art/Farming/icone_chave_redonda.png")
 
 
 if __name__ == "__main__":

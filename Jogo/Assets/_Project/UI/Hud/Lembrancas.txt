@@ -38,6 +38,7 @@ Cena:dizem_cecilia | neblina | Que mulher? Aqui só tem tomate.
 Cena:caixa_fim | presente | Todo ano encomenda uma boneca. Todo ano ela não chega.
 
 [garrick] GarrickFirstMeeting
+Cena:silencio_fecho | chave | Abriu o fecho e ficou segurando a porta, do lado de fora.
 Cena:fogo | fogo | Dormiu sentado, com a mão aberta. Jura que não dormiu.
 Cena:jardins_tranca | chave | Pôs a mão no fecho, e a mão encaixou.
 Cena:jardins_boa_tarde | voz | Deu boa tarde para o chão. Educação não custa nada.
@@ -66,6 +67,10 @@ Cena:cap2_rowan | balanco | Amarrou o balanço. Sabia que não tinha ventado.
 Cena:recado_volta | voz | Mandou recado por mim, para não ter que falar.
 
 [marina] MarinaFirstMeeting
+Cena:ani_festa | corda | Dançou mal, e riu. Fazia tempo que não ouvia a própria risada.
+Escolha:bolo=colher | torta | Pôs uma tala no bolo.
+Escolha:bolo=cortar | torta | Amputou o bolo.
+Escolha:bolo=virar | torta | Virou o bolo de cabeça para baixo e mandou ninguém respirar.
 Cena:cap4_marina | voz | Se o vidro quebra, a coisa some ou ela sai?
 Cena:pao_marina | pao | Miguel, não precisa gritar.
 Cena:clinica | flor | Disse o nome da erva e desdisse.

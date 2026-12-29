@@ -100,8 +100,9 @@ namespace EnchantedVale.EditorTools
             Examine(root, "jardins_porta_sul", At("porta_sul") + Vector3.down * (10f / Ppu), 40f, 66f, "Empurrar");
             During(root.Find("jardins_porta_sul").gameObject, "", GardenSouth);
 
-            AddBox(Piece("porta_fecho", At("porta_fecho"), -19).gameObject, new Rect(-28f, 0f, 56f, 8f), 4f);
+            LinkArchive(root, place);
             Examine(root, "jardins_fecho", At("porta_fecho") + Vector3.down * (8f / Ppu), 40f, 70f, "Olhar");
+            During(root.Find("jardins_fecho").gameObject, "", ArchiveLatch);
 
             // a merenda na sala do meio, e o tabuleiro que fica riscado no chão
             var picnic = Piece("merenda", At("merenda"), -40);
@@ -137,7 +138,7 @@ namespace EnchantedVale.EditorTools
         static void LinkGardens(Transform root, RegionLayout region)
         {
             var altar = region.objects.First(o => o.name == "altar");
-            Vector3 stairs = ToWorld(altar.x, altar.baseY + 74f);
+            Vector3 stairs = ToWorld(altar.x - 70f, altar.baseY + 62f);
             var hole = LifeSprite(root, "Garden Stairs", ArtImporter.ImportSingle($"{PlacesArt}/jardins/escada_no_circulo.png"), -46, stairs);
             During(hole.gameObject, GardenGate, "");
             var slot = Spot(root, "Garden Slot", ToWorld(altar.x + 46f, altar.baseY + 6f), new Vector2(34f, 18f)).AddComponent<MachineLever>();

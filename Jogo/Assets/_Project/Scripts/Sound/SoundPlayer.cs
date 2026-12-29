@@ -62,6 +62,9 @@ namespace EnchantedVale.Sound
             return source;
         }
 
+        /// <summary>Nada soa: nem o passo, nem o golpe. Quem liga é o silêncio do arquivo.</summary>
+        public static bool Muted { get; set; }
+
         /// <summary>Som de interface ou do próprio herói: sempre no volume cheio.</summary>
         public static void Play(Sfx id, float volume = 1f, float pitch = 1f)
         {
@@ -109,6 +112,7 @@ namespace EnchantedVale.Sound
 
         void PlayHere(Sfx id, float volume, float pan, float pitch = 1f)
         {
+            if (Muted) return;
             var clips = library.Of(id);
             float now = Time.unscaledTime;
             // vários acertos no mesmo instante viram um só

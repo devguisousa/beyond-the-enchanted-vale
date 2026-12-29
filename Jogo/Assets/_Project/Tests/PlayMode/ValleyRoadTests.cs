@@ -2939,6 +2939,121 @@ namespace EnchantedVale.Tests
             Assert.IsNull(GoalNow("fogo"));
         }
 
+        /// <summary>Capítulo 5, missões 7 a 9: o corredor em que o som some, o aniversário da Clara e os registros.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator DoSilencioAoArquivo()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Abre:mata", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim", "Cena:cap2_livro", "Cena:cap3_volto", "Cena:cap4_fim", "Capitulo:5", "Cena:cap5_folha", "Cena:cap5_maelis", "Cena:cap5_edith", "Cena:cap5_ambrose", "Cena:sopa_ideia", "Cena:sopa_dalva", "Cena:sopa_bento", "Cena:sopa_cecilia", "Cena:sopa_panela", "Cena:ferraria_pedido", "Cena:ferraria_rowan", "Cena:ferraria_dia", "Cena:jardins_chamar", "Jardins:porta", "Cena:jardins_porta", "Cena:jardins_boa_tarde", "Sino:jardins_1", "Sino:jardins_2", "Cena:jardins_tranca", "Cena:fogo", "Cena:fogo_volta", "GarrickFirstMeeting", "RowanFirstMeeting", "HazelFirstMeeting", "MarinaFirstMeeting", "MiguelFirstMeeting", "ClaraFirstMeeting", "LinaFirstMeeting", "ThorneFirstMeeting" }) player.Story.Add(mark);
+            player.GetComponent<HeroCombat>().Shelter(99999f);
+            var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
+            Vector2 At(string place) => stageDirector.TryPoint(place, out var point) ? point : throw new ArgumentException(place);
+            IEnumerator Settle(string region)
+            {
+                for (float limit = Time.time + 25f; (loader.Loaded != region || loader.IsBusy) && Time.time < limit;) yield return null;
+                Assert.AreEqual(region, loader.Loaded);
+                yield return new WaitForSeconds(0.4f);
+            }
+            IEnumerator Watch(string scene, Key answer, params (string line, string shot)[] shots)
+            {
+                for (float limit = Time.time + 8f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+                var wanted = new Queue<(string line, string shot)>(shots);
+                for (float limit = Time.time + 240f; (stageDirector.IsPlaying || !player.CanAct) && Time.time < limit;)
+                {
+                    if (wanted.Count > 0 && stageDirector.Line.Contains(wanted.Peek().line))
+                    {
+                        var (_, shot) = wanted.Dequeue();
+                        yield return new WaitForSeconds(1f);
+                        if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, shot);
+                    }
+                    yield return Tap(stageDirector.IsAsking ? answer : Key.Enter);
+                }
+                Assert.IsTrue(player.Story.Has("Cena:" + scene), scene);
+                Assert.IsEmpty(wanted.Select(w => w.line), scene + ": faltou uma fala");
+            }
+            IEnumerator Read(string text, string scene, Key answer, params (string line, string shot)[] shots)
+            {
+                var spot = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).First(d => d.name == text);
+                Vector2 near = (Vector2)spot.transform.position + Vector2.down * 0.6f;
+                Assert.IsTrue(WayFinder.IsFree(near), text + ": dá para chegar perto");
+                player.Teleport(near, Vector2.up);
+                yield return new WaitForSeconds(0.3f);
+                spot.Interact(player);
+                yield return Watch(scene, answer, shots);
+            }
+
+            // missão 7
+            yield return SetHour(9.5f);
+            yield return Use("Garrick", "silencio_chamar", "do lado de fora");
+            player.Teleport(RegionGate.Between("vila", "mata").transform.position);
+            yield return Settle("mata");
+            PlaceDoor.Between("mata", "jardins", "frente").Interact(player);
+            yield return Settle("jardins");
+            foreach (var enemy in Enemy.Alive.Where(e => e.transform.position.x > 500f).ToArray()) enemy.gameObject.SetActive(false);
+            var gate = PlaceDoor.Between("jardins", "arquivo", "fecho");
+            Assert.IsNull(gate.HintFor(player), "o fecho ainda está fechado");
+            player.Teleport(At("j:704,640"), Vector2.up);
+            yield return Watch("silencio_fecho", Key.Digit1, ("Abriu mais fácil", "silencio_fecho"));
+            gate.Interact(player);
+            yield return Settle("arquivo");
+            var hush = UnityEngine.Object.FindObjectsByType<Hush>(FindObjectsSortMode.None).First(h => h.name == "Hush Hall");
+            player.Teleport(At("q:688,1440"), Vector2.up);
+            yield return new WaitForSeconds(0.5f);
+            Assert.IsFalse(hush.IsSilent, "começa com som");
+            for (float limit = Time.time + 8f; !hush.IsSilent && Time.time < limit;) yield return null;
+            Assert.IsTrue(hush.IsSilent && EnchantedVale.Sound.SoundPlayer.Muted, "o som some");
+            Vector2 still = player.transform.position;
+            yield return new WaitForSeconds(1f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "silencio_parado");
+            for (float limit = Time.time + 6f; hush.IsSilent && Time.time < limit;) yield return null;
+            Assert.IsFalse(EnchantedVale.Sound.SoundPlayer.Muted, "o som volta");
+            Assert.Less(Vector2.Distance(still, player.transform.position), 0.1f, "quem para não é achado");
+            for (float limit = Time.time + 8f; !hush.IsSilent && Time.time < limit;) yield return null;
+            Hold(Key.W);
+            yield return new WaitForSeconds(0.9f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "silencio_tinta");
+            for (float limit = Time.time + 4f; player.CanAct && Time.time < limit;) yield return null;
+            Hold();
+            for (float limit = Time.time + 4f; !player.CanAct && Time.time < limit;) yield return null;
+            Assert.Less(Vector2.Distance(player.transform.position, At("q:688,1610")), 1.2f, "quem anda no silêncio volta ao começo");
+            player.Teleport(At("q:688,960"), Vector2.up);
+            yield return Watch("silencio_mesa", Key.Digit1, ("eu falei alto", "silencio_mesa"));
+            Assert.IsFalse(EnchantedVale.Sound.SoundPlayer.Muted, "fora do corredor, há som");
+            Assert.IsNull(GoalNow("silencio"));
+            Assert.IsFalse(WayFinder.IsFree(At("q:688,826")), "o salão ainda está fechado");
+
+            // missão 8
+            player.Teleport(At("a:42,44"), Vector2.up);
+            for (float limit = Time.time + 25f; (loader.Loaded != null || loader.IsBusy) && Time.time < limit;) yield return null;
+            yield return SetHour(9.5f);
+            yield return Watch("ani_convite", Key.Digit1, ("QUEM CONTOU", "ani_convite"));
+            yield return Use("Marina", "ani_bolo", "BOLO ficar em pé");
+            yield return Use("Miguel", "ani_miguel", "quero um sapo");
+            yield return Use("Lina", "ani_lina", "afunda o papel");
+            yield return Use("Thorne", "ani_thorne", "Escrevi fundo");
+            Assert.AreEqual(1, Owned("wooden_dog"));
+            yield return SetHour(15f);
+            player.Teleport(At("a:42,44"), Vector2.up);
+            yield return Watch("ani_festa", Key.Digit2, ("Cada um em um tom", "ani_canta"), ("É o Biscoito", "ani_biscoito"), ("pisa no pé", "ani_danca"));
+            Assert.AreEqual(0, Owned("wooden_dog"));
+            Assert.AreEqual("gancho", stageDirector.AnswerTo("lembranca"));
+            Assert.IsNull(GoalNow("aniversario"));
+
+            // missão 9
+            RegionLoader.Travel("jardins", "arquivo", "fecho");
+            yield return Settle("arquivo");
+            player.Teleport(At("q:688,960"), Vector2.up);
+            yield return Watch("arq_entrega", Key.Digit1, ("saído da bigorna", "arq_entrega"));
+            Assert.IsTrue(WayFinder.IsFree(At("q:688,800")), "o salão abriu");
+            if (!string.IsNullOrEmpty(folder)) { player.Teleport(At("q:688,560"), Vector2.up); yield return new WaitForSeconds(0.6f); yield return Shot(folder, "arq_salao"); }
+            yield return Read("arquivo_nascimentos", "arq_nascimentos", Key.Digit1);
+            yield return Read("arquivo_partidas", "arq_partidas", Key.Digit1, ("tanta tia", "arq_partidas"));
+            yield return Read("arquivo_elfos", "arq_elfos", Key.Digit1);
+            yield return Read("arquivo_certidoes", "arq_metrius", Key.Digit1, ("noite de chuva", "arq_certidoes"), ("Meu nome é Metrius", "arq_metrius"));
+            StringAssert.Contains("certidões", GoalNow("arquivo"));
+        }
+
         /// <summary>Capítulo 5, missão 3: a receita com três amigos do pai, a panela, o assobio, e as noites com a Lina.</summary>
         [UnityTest, Timeout(600000)]
         public IEnumerator ASopaDoPaiEAsNoitesComALina([Values(1, 2, 3)] int answer)

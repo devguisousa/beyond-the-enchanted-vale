@@ -378,6 +378,45 @@ comeca Cena:jardins_tranca
   O Garrick diz que não dormiu. Eu ouvi ele não dormir a noite inteira.
 fim Tem a marca de uma mão na manta em que o Rowan nasceu. A Hazel nunca lavou.
 
+[silencio] O que não faz barulho
+comeca Cena:fogo_volta
+- Pedir ao Garrick para abrir o fecho | Cena:silencio_chamar
+  O fecho no meio dos jardins ainda está fechado. Só conheço uma pessoa que entende dele, e ela não quer entender.
+- Voltar à porta, no meio dos jardins | Cena:silencio_fecho
+  Ele disse que abre. Disse também que não entra.
+- Atravessar o corredor | Cena:silencio_mesa
+  O seu Ambrose avisou: se parar de ouvir o seu passo, não anda.
+fim Alguém escreve sozinho, lá embaixo. Ele abre a porta para quem entregar uma lembrança verdadeira. Vou ter que escolher uma.
+
+[aniversario] Um ano a mais
+comeca Cena:silencio_mesa
+- Voltar à praça | Cena:ani_convite
+  Uma lembrança verdadeira. Andei o caminho todo pensando em qual, e cheguei no meio de uma gritaria.
+- Salvar o bolo da Marina | Cena:ani_bolo
+  A Clara faz nove anos hoje. É surpresa, e ela já sabe.
+- Descobrir o que a Clara quer ({feitos}/2): o Miguel e a Lina devem saber | Cena:ani_miguel, Cena:ani_lina
+  Ela falou para a mãe que "tá bom assim". Ninguém de nove anos acha que tá bom assim.
+- Pedir ao Thorne | Cena:ani_thorne
+  O Biscoito existe em todos os desenhos dela, e ela apaga depois.
+- Ir à festa, na praça, à tarde | Cena:ani_festa
+  Ele tem uma orelha em pé, uma caída e um nome.
+fim Sessenta e dois passos. A Clara contou. A Marina disse que fazia tempo que não ouvia a própria risada.
+
+[arquivo] O arquivo
+comeca Cena:ani_festa
+- Entregar a lembrança, no fim do corredor | Cena:arq_entrega
+  Escolhi. Agora é contar para uma pena.
+- Procurar nos registros ({feitos}/3) | Cena:arq_nascimentos, Cena:arq_partidas, Cena:arq_elfos
+  Ele escreveu até o fim, sem rasura, e abriu a porta. Os registros são públicos. Só não podem sair de lá.
+- Olhar o que está no pedestal | Cena:arq_metrius
+  Dezenove linhas cobertas, dezenove partidas, e uma letra só. Falta o que está no meio do salão.
+- Escrever o que eu acho das duas certidões | Certidoes
+  O mesmo dia, a mesma letra, e dois finais. O nome foi raspado nas duas. Ele diz que nenhuma está errada.
+  > São de duas crianças. | duas
+  > São da mesma criança. | mesma
+  > Eu sei de quem são, e não quero escrever. | sei
+fim {se Escolha:certidoes=sei;Deixei a linha em branco. Eu conheço aquela data.;Escrevi. Li de novo. Continuo sem saber se acredito.}
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -520,6 +559,20 @@ fim Tem a marca de uma mão na manta em que o Rowan nasceu. A Hazel nunca lavou.
 @quando Sino:jardins_2 > jardins_tranca | Cena:jardins_porta
 @fala GarrickFirstMeeting > fogo | Cena:jardins_tranca
 @fala RowanFirstMeeting > fogo_volta | Cena:fogo
+@fala GarrickFirstMeeting > silencio_chamar | Cena:fogo_volta
+@perto j:704,610 2.6 0-24 > silencio_fecho | Cena:silencio_chamar
+@perto q:688,950 2.6 0-24 > silencio_mesa | Cena:silencio_fecho
+@perto a:42,43 9 7-19 > ani_convite | Cena:silencio_mesa
+@fala MarinaFirstMeeting > ani_bolo | Cena:ani_convite
+@fala MiguelFirstMeeting > ani_miguel | Cena:ani_bolo
+@fala LinaFirstMeeting > ani_lina | Cena:ani_bolo
+@fala ThorneFirstMeeting > ani_thorne | Cena:ani_miguel, Cena:ani_lina
+@perto a:42,42 7 14-20 > ani_festa | Cena:ani_thorne
+@perto q:688,950 2.6 0-24 > arq_entrega | Cena:ani_festa
+@fala ArchiveBirths > arq_nascimentos | Cena:arq_entrega
+@fala ArchiveDepartures > arq_partidas | Cena:arq_entrega
+@fala ArchiveElves > arq_elfos | Cena:arq_entrega
+@fala ArchivePapers > arq_metrius | Cena:arq_nascimentos, Cena:arq_partidas, Cena:arq_elfos
 # as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
 @dorme cama > noite_tres | Cena:sopa_panela
 @dorme cama > noite_dente | Cena:noite_tres
