@@ -370,6 +370,14 @@ comeca Cena:ferraria_dia
   São anéis, um dentro do outro, e as portas só abrem por dentro. Tem alguém escrevendo no chão. É educado.
 fim No meio tem uma porta com o fecho do lado de fora. O Garrick olhou para ela e parou de falar.
 
+[fogo] Perto do fogo
+comeca Cena:jardins_tranca
+- Dividir a marmita com o Garrick | Cena:fogo
+  Ele falou para sentar. Tem um pano no chão, uma lanterna e duas marmitas, e uma é minha.
+- Contar ao Rowan como foi | Cena:fogo_volta
+  O Garrick diz que não dormiu. Eu ouvi ele não dormir a noite inteira.
+fim Tem a marca de uma mão na manta em que o Rowan nasceu. A Hazel nunca lavou.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -510,6 +518,8 @@ fim No meio tem uma porta com o fecho do lado de fora. O Garrick olhou para ela 
 @quando Jardins:porta > jardins_porta | Cena:jardins_chamar
 @perto j:694,1290 3 0-24 > jardins_boa_tarde | Cena:jardins_porta, Tinta:boa_tarde
 @quando Sino:jardins_2 > jardins_tranca | Cena:jardins_porta
+@fala GarrickFirstMeeting > fogo | Cena:jardins_tranca
+@fala RowanFirstMeeting > fogo_volta | Cena:fogo
 # as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
 @dorme cama > noite_tres | Cena:sopa_panela
 @dorme cama > noite_dente | Cena:noite_tres

@@ -189,6 +189,35 @@ def escada_no_circulo():
     im.alpha_composite(contorno(t)); return im
 
 
+def merenda():
+    """Pano no chão com a lanterna e as duas marmitas da Hazel, uma maior que a outra. 78x46."""
+    from ruinas import FOGO, PANO
+    im = tela(78, 46); t = tela(78, 46)
+    for y in range(18, 43):
+        for x in range(5 + (y - 18) // 6, 73 - (42 - y) // 7):
+            pt(t, x, y, c("#8a4a48") if (x // 6 + y // 5) % 2 else PANO[0] if (x + y) % 5 else PANO[1])
+    im.alpha_composite(contorno(t))
+    for x, y, w in ((16, 24, 17), (39, 27, 13)):
+        t = tela(78, 46); b.ret(t, x, y, w, 9, FERRO[1]); b.ret(t, x, y, w, 2, FERRO[0]); b.ret(t, x, y + 4, w, 1, FERRO[2]); b.ret(t, x + w // 2 - 2, y - 2, 4, 2, FERRO[2]); im.alpha_composite(contorno(t))
+    t = tela(78, 46); b.ret(t, 58, 30, 11, 3, FERRO[2]); b.ret(t, 59, 16, 9, 14, FOGO[1]); b.ret(t, 61, 19, 5, 9, FOGO[0]); b.ret(t, 58, 13, 11, 3, FERRO[1]); b.ret(t, 59, 16, 1, 14, FERRO[2]); b.ret(t, 67, 16, 1, 14, FERRO[2]); b.ret(t, 62, 9, 3, 4, FERRO[2]); im.alpha_composite(contorno(t)); return im
+
+
+def damas_no_chao():
+    """Tabuleiro riscado a carvão na laje, com pedrinhas claras e escuras. Fica lá. 54x40."""
+    im = tela(54, 40); r = random.Random(12)
+    for k in range(7):
+        for i in range(48):
+            if r.random() < .86:
+                pt(im, 3 + i, 3 + round(k * 5.4) + (i // 17) % 2, (24, 20, 30, 210))
+        for i in range(33):
+            if r.random() < .86:
+                pt(im, 3 + k * 8 - (i // 19) % 2, 3 + i, (24, 20, 30, 210))
+    t = tela(54, 40)
+    for i, j, k in ((0, 0, 0), (2, 1, 0), (4, 0, 0), (1, 4, 1), (3, 3, 1), (5, 4, 1), (4, 5, 1)):
+        elipse(t, 7 + i * 8, 6 + j * 5.4, 2.6, 2, lambda x, y, e, k=k: MARMORE[0 if e < .5 else 1] if k == 0 else FERRO[2 if e < .5 else 3])
+    im.alpha_composite(contorno(t)); return im
+
+
 # ------------------------------------------------------------------ a tinta
 FRASES = {"boa_tarde": "Boa tarde.", "fungo": "Há um fungo\ndepois da curva.\nPeço desculpas.", "piso": "O meio do piso cede.\nA beira de fora, não.", "porta": "Esta porta só abre por dentro.\nNão fui eu que fiz assim.", "fecho": "O senhor Garrick\nconhece este fecho."}
 TINTA = (18, 20, 44)
@@ -213,13 +242,13 @@ def frase(texto):
 
 
 PECAS = {"arvore1": arvore, "arvore2": lambda: arvore(2), "flores1": flores, "flores2": lambda: flores(3), "jardineiro": jardineiro, "sino": sino, "sino_aceso": lambda: sino(True), "porta": lambda: cc.porta(False), "porta_aberta": lambda: cc.porta(True), "porta_fecho": porta_fecho,
-         "entulho1": entulho, "entulho2": lambda: entulho(5), "lampada": cc.lampada, "lampada_acesa": lambda: cc.lampada(True), "escada_no_circulo": escada_no_circulo, **{f"tinta_{n}": (lambda t=t: frase(t)) for n, t in FRASES.items()}}
+         "entulho1": entulho, "entulho2": lambda: entulho(5), "lampada": cc.lampada, "lampada_acesa": lambda: cc.lampada(True), "escada_no_circulo": escada_no_circulo, "merenda": merenda, "damas_no_chao": damas_no_chao, **{f"tinta_{n}": (lambda t=t: frase(t)) for n, t in FRASES.items()}}
 em = lambda n, r, g, dy=0: (n, *(round(q + d) for q, d in zip(polar(r, g), (0, dy))))
 OBJETOS = [em("entulho1", 478, 100, 12), em("entulho2", 480, 113, 14), em("entulho2", 282, 103, 12), em("entulho1", 284, 119, 14), em("arvore1", 512, 48), em("arvore2", 510, 8), em("jardineiro", 500, 318), em("arvore1", 446, 285, 16), em("flores1", 512, 262, 24),
            em("arvore2", 508, 200), em("arvore1", 506, 150), em("lampada", 512, 28), em("lampada", 512, 338), em("lampada", 436, 250, 20), em("lampada", 516, 172), em("lampada", 246, 205), em("arvore1", 252, 236, 26), em("flores2", 314, 72), em("lampada", 246, 350),
            em("flores1", 112, 200), em("flores2", 116, 345), em("lampada", 128, 235, 10), em("bau", 584, 225, 8), ("lampada", 652, 1268)]
 MARCAS = [("entrada", CX, 1322), ("sino_entrada", 744, 1262), em("sino_meio", 40, 30), ("porta_sul", CX, CY + 428), ("abre_sul", CX, CY + 350), ("porta_fecho", CX, CY - 140), em("queda", 282, 284), em("fungo", 478, 20), em("fungo", 480, 300), em("fungo", 282, 60), em("fantasma", 280, 215), em("fantasma", 480, 210),
-          ("tinta_boa_tarde", 694, 1238), em("tinta_fungo", 478, 66), em("tinta_piso", 284, 281, 6), ("tinta_porta", 716, CY + 462), ("tinta_fecho", 704, CY - 88), ("garrick", 676, 1290)]
+          ("tinta_boa_tarde", 694, 1238), em("tinta_fungo", 478, 66), em("tinta_piso", 284, 281, 6), ("tinta_porta", 716, CY + 462), ("tinta_fecho", 704, CY - 88), ("garrick", 676, 1290), ("merenda", 668, 748), ("damas", 716, 772)]
 
 
 def exportar(pasta, dados):

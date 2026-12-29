@@ -38,6 +38,7 @@ Cena:dizem_cecilia | neblina | Que mulher? Aqui só tem tomate.
 Cena:caixa_fim | presente | Todo ano encomenda uma boneca. Todo ano ela não chega.
 
 [garrick] GarrickFirstMeeting
+Cena:fogo | fogo | Dormiu sentado, com a mão aberta. Jura que não dormiu.
 Cena:jardins_tranca | chave | Pôs a mão no fecho, e a mão encaixou.
 Cena:jardins_boa_tarde | voz | Deu boa tarde para o chão. Educação não custa nada.
 Escolha:orgulho=falar | roda | Não queria encostar no gancho do Rowan. Tinha medo de estragar.
@@ -55,6 +56,8 @@ Cena:cap2_hazel | foto | Ninguém se machucou. Foi isso que combinaram.
 Cena:retalho_hazel | chave | Quando o Rowan nasceu, fizeram três trancas e uma manta.
 
 [rowan] RowanFirstMeeting
+Escolha:damas=verdade | mao | Sabe desde os oito anos que o pai perde de propósito. Não conta, porque o pai fica contente.
+Escolha:damas=segredo | mao | Trinta a três nas damas. Eu não disse nada.
 Cena:ferraria_dia | presente | Fez um gancho torto, e ouviu o que queria ouvir.
 Cena:cap3_xale | mao | Veio sozinho até o Bosque, com medo, e veio.
 Cena:cap2_quatro | voz | Lê em casa. Com a porta fechada.

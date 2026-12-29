@@ -483,6 +483,7 @@ namespace EnchantedVale.EditorTools
             Away("Garrick", "Cena:jardins_chamar", "Cena:jardins_porta", CornerOf(System.Array.IndexOf(Regions, forest)) + new Vector2(ring.x + 88f, forest.height - ring.baseY - 40f) / Ppu, Vector2.left);
             var gardens = LoadPlace("jardins");
             Away("Garrick", "Cena:jardins_porta", "Cena:jardins_tranca", InPlace(gardens, 676f, 1290f), Vector2.up);
+            Away("Garrick", "Cena:jardins_tranca", "Cena:fogo", InPlace(gardens, 752f, 744f), Vector2.left);
             // capítulo 4: a Morgana espera no átrio, e depois no jardim, até as raízes queimarem
             var houses = LoadPlace("casas");
             Away("Morgana", "Cena:cap4_atrio", "Cena:cap4_irma", InPlace(houses, 216f, 540f), Vector2.right);

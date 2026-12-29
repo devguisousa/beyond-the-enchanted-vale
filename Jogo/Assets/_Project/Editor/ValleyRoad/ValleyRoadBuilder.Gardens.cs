@@ -103,6 +103,14 @@ namespace EnchantedVale.EditorTools
             AddBox(Piece("porta_fecho", At("porta_fecho"), -19).gameObject, new Rect(-28f, 0f, 56f, 8f), 4f);
             Examine(root, "jardins_fecho", At("porta_fecho") + Vector3.down * (8f / Ppu), 40f, 70f, "Olhar");
 
+            // a merenda na sala do meio, e o tabuleiro que fica riscado no chão
+            var picnic = Piece("merenda", At("merenda"), -40);
+            Glow(picnic.transform, "Lantern Light", picnic.transform.position + new Vector3(0.75f, 0.5f), new Color(1f, 0.68f, 0.36f), 1.1f, 5.5f).gameObject.AddComponent<FireFlicker>();
+            During(picnic.gameObject, "Cena:jardins_tranca", "Cena:fogo");
+            During(Piece("damas_no_chao", At("damas"), -65).gameObject, "Cena:jardins_tranca", "");
+            Examine(root, "jardins_damas", At("damas") + Vector3.up * 0.3f, 40f, 34f, "Olhar");
+            During(root.Find("jardins_damas").gameObject, "Cena:fogo", "");
+
             var floor = new GameObject("Falling Floor").AddComponent<FallingFloor>();
             floor.transform.SetParent(root, false);
             floor.transform.position = InPlace(place, 704f, 700f);

@@ -4191,6 +4191,202 @@ garrick: Hoje a gente não abre essa.
 @espera 1
 garrick calma: Senta um pouco. A Hazel mandou dividir.
 
+# ------------------------------------------------------------ capítulo 5, missão 6: perto do fogo
+
+[fogo]
+@segue heroi
+@escuro
+@poe garrick j:752,744 oeste
+@poe heroi j:624,752 leste
+@camera j:690,720 0
+@claro
+@espera 1
+garrick: A grande é minha.
+heroi: Tem um bilhete na grande.
+@som Page
+ninguem: "A grande é de {nome}. Hazel."
+@espera 1.2
+garrick fechada: Dezesseis anos casado.
+@pergunta marmita
+> Ficar com a grande. | minha
+> Trocar com ele. | troca
+> Juntar as duas e dividir no meio. | meio
+:minha
+@som Eat
+heroi: Tá muito bom.
+garrick triste: Eu sei. Tô sentindo o cheiro.
+@vai jogo
+:troca
+garrick surpresa: Sério?
+heroi: Eu não conto.
+garrick calma: Ela vai saber. Ela sempre sabe. Mas obrigado.
+@vai jogo
+:meio
+garrick: Aí é justo.
+@espera 1
+garrick feliz: Aí é sem graça, mas é justo.
+@vai jogo
+:jogo
+@espera 1.4
+garrick: Você joga damas?
+heroi: Aqui?
+@som Rustle
+ninguem: Ele risca a laje com um pedaço de carvão do bolso e escolhe as pedrinhas uma por uma.
+@espera 1
+@pergunta lance
+> Avançar pelo meio. | meio
+> Avançar pela ponta. | ponta
+> Deixar ele comer uma. | isca
+:meio
+garrick: Corajoso.
+@som Click
+garrick calma: Comi três.
+@vai segunda
+:ponta
+garrick: Com medo?
+@som Click
+garrick calma: Faz bem. Comi duas.
+@vai segunda
+:isca
+garrick surpresa: Opa. Essa eu não vi.
+@som Click
+garrick calma: Mentira. Vi, sim. Comi quatro.
+@vai segunda
+:segunda
+@espera 1.2
+heroi: Você sempre ganha?
+garrick: Sempre.
+@espera 0.8
+garrick feliz: Menos do Rowan.
+heroi: Ele é tão bom assim?
+@espera 1.2
+garrick calma: É péssimo.
+@espera 2
+heroi: Ele sabe?
+garrick feliz: Sabe nada. Trinta a três. Ele conta pra todo mundo.
+@espera 2
+@som Click
+ninguem: Vocês jogam até a lanterna baixar. Ele ganha todas.
+@passa 2
+@espera 1.2
+garrick calma: Ele nasceu num frio danado, sabia? O vento empurrava a porta. Eu fiz três trancas naquela noite, e não era por causa do vento.
+heroi: Por quê, então?
+@espera 1.4
+garrick: Porque eu não tinha mais nada pra fazer com a mão.
+@espera 1.6
+garrick: Aí a parteira me deu ele. Eu tinha saído da forja, com a mão preta de carvão. Falei: eu vou sujar. Ela falou: pega logo, homem.
+@espera 1.4
+garrick triste: Ele cabia aqui, ó.
+ninguem: Ele mostra a palma da mão. Fica olhando para ela.
+@espera 2
+garrick triste: Ficou a minha mão inteira marcada na manta. Cinco dedos. Eu pedi desculpa pra Hazel. Ela nunca lavou.
+@espera 2
+@pergunta manta
+> O Rowan já viu essa manta? | viu
+> O meu pai também tinha a mão assim. | pai
+:viu
+@espera 1.4
+garrick surpresa: ...Não sei.
+@espera 1
+garrick: Nunca mostrei. Achei que ele ia rir.
+heroi: Ele vai rir.
+@espera 1.2
+garrick feliz: Vai, né?
+@espera 1.2
+garrick calma: Então eu mostro.
+@vai sono
+:pai
+garrick: De quê?
+heroi: De terra. Ele limpava na calça e a minha mãe ficava brava.
+@espera 1.4
+garrick calma: Então ele era dos bons.
+@espera 1.8
+heroi: Era.
+@espera 1.6
+garrick triste: Eu tenho medo de um dia o Rowan falar de mim assim, no passado, e só lembrar do martelo.
+heroi: Ele vai lembrar do gancho.
+@espera 1.6
+garrick calma: ...É. Do gancho.
+@vai sono
+:sono
+@espera 2
+garrick: Vou só descansar o olho.
+heroi: Tá.
+garrick: Não é dormir.
+heroi: Eu sei.
+@espera 2.4
+ninguem: Ele dorme sentado, com as costas na pedra e a mão aberta no joelho.
+@pergunta casaco
+> Pôr o casaco em cima dele. | casaco
+> Apagar a lanterna e deixar ele dormir. | luz
+:casaco
+@som Rustle
+ninguem: O casaco cobre metade. Ele puxa, sem acordar, e agora cobre um terço.
+@vai manha
+:luz
+@som Click
+ninguem: No escuro, ele ronca mais baixo. Você também dorme.
+@vai manha
+:manha
+@escuro
+@amanhece
+@espera 1.6
+@claro
+@espera 0.8
+garrick: Eu não dormi.
+heroi: Você roncou.
+garrick surpresa: Isso era o sino.
+@espera 1.2
+garrick feliz: Vamos. Se a gente demorar, o Rowan já vendeu a bigorna.
+
+[fogo_volta]
+@segue heroi
+@vira rowan heroi
+@vira heroi rowan
+rowan: A ferraria não pegou fogo.
+heroi: Que bom.
+rowan calma: Quase.
+@espera 1
+rowan: E aí? Ele falou alguma coisa lá embaixo ou ficou grunhindo?
+@se Escolha:manta=viu mostrou
+heroi: Falou do dia em que você nasceu.
+rowan surpresa: Ele? FALOU?
+heroi: Ele tava com a mão preta de carvão. Marcou a sua manta.
+@espera 1.6
+rowan triste: Aquilo é a mão dele?
+@espera 1.4
+rowan triste: Eu achava que era mancha.
+@vai damas
+:mostrou
+rowan: Porque ele chegou, foi direto no baú da minha mãe e me deu uma manta velha. Aí ficou parado.
+heroi: E você?
+@espera 1.2
+rowan feliz: Eu ri.
+@espera 1.4
+rowan triste: Aí eu pus a mão em cima. A minha já é quase do tamanho.
+@vai damas
+:damas
+@espera 1.8
+rowan calma: Não fala pra ele que eu falei isso.
+heroi: Vocês dois me pedem a mesma coisa.
+@espera 1.2
+rowan feliz: E ele jogou damas com você? Ganhou de mim três vezes na vida. Eu tô com trinta.
+@pergunta damas
+> Eu perdi todas. Você deve ser muito bom. | segredo
+> Você nunca achou estranho? | verdade
+:segredo
+rowan feliz: Eu SOU.
+@vai fim
+:verdade
+@espera 1.6
+rowan calma: ...Desde os oito anos.
+heroi: E nunca falou nada?
+@espera 1
+rowan feliz: Ele fica tão contente quando perde.
+@vai fim
+:fim
+@espera 1.2
+
 # ------------------------------------------------------------ as noites com a Lina: as três coisas, e o café do dia seguinte
 
 [noite_tres]

@@ -2915,12 +2915,28 @@ namespace EnchantedVale.Tests
             last.Interact(player);
             yield return Watch("jardins_tranca", ("a mão encaixa", "jardins_fecho"), (jar == "ouvir" ? "não dorme" : "pergunto pra quê", "jardins_garrick"));
             Assert.IsNull(GoalNow("jardins"));
+
+            // missão 6: a marmita, as damas e a manta. O dia vira lá embaixo
+            StringAssert.Contains("marmita", GoalNow("fogo"));
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            int day = time.Clock.Day;
+            player.Teleport((Vector2)GameObject.Find("Garrick").transform.position + Vector2.down * 0.8f, Vector2.up);
+            yield return new WaitForSeconds(0.4f);
+            GameObject.Find("Garrick").GetComponent<DialogueTrigger>().Interact(player);
+            yield return Watch("fogo", ("Dezesseis anos", "fogo_marmita"), ("a palma da mão", "fogo_manta"), ("dorme sentado", "fogo_sono"));
+            Assert.AreEqual(day + 1, time.Clock.Day, "amanheceu");
+            StringAssert.Contains("Rowan", GoalNow("fogo"));
             last.Interact(player);
             yield return new WaitForSeconds(1.5f);
             Assert.Less(Vector2.Distance(player.transform.position, first.transform.position), 2f, "um sino leva ao outro");
             PlaceDoor.Between("jardins", "mata", "frente").Interact(player);
             yield return Settle("mata");
             Assert.IsTrue(WayFinder.IsFree(player.transform.position), "sai em chão livre");
+            player.Teleport(RegionGate.Between("mata", "vila").transform.position);
+            for (float limit = Time.time + 25f; (loader.Loaded != null || loader.IsBusy) && Time.time < limit;) yield return null;
+            yield return SetHour(9.5f);
+            yield return Use("Rowan", folder == null ? null : "fogo_volta", "do tamanho");
+            Assert.IsNull(GoalNow("fogo"));
         }
 
         /// <summary>Capítulo 5, missão 3: a receita com três amigos do pai, a panela, o assobio, e as noites com a Lina.</summary>
