@@ -2327,7 +2327,7 @@ namespace EnchantedVale.Tests
             player.Teleport(RegionGate.Between("vale", "bosque").transform.position);
             yield return Settle("bosque");
             yield return Scene("o Rowan e o xale", ending == "casa" ? "cap3_xale" : null, "medo da MATA");
-            Only<PlaceDoor>("frente").Interact(player);
+            PlaceDoor.Between("bosque", "serraria", "frente").Interact(player); // o Bosque tem duas portas da frente
             yield return Settle("serraria");
             yield return Scene("a serraria", ending == "casa" ? "cap3_serraria" : null, "buraco no meio");
             if (folder != null) { player.Teleport(At("s:330,340"), Vector2.up); yield return new WaitForSeconds(0.6f); yield return Shot(folder, "serraria_salao"); }
