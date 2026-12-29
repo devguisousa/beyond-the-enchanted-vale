@@ -1,6 +1,8 @@
 # Mudanças
 
 ## 2026-12-29
+- Capítulo 6, missões 1 a 4: Bom dia, ninguém, com os bilhetes molhados; Contar chaminés, no telhado com a Lina; A noite da clínica, com a Marina e o chá com sal; e Do lado de fora, em que o Rowan descobre a tranca, com dois desfechos entre ele e o pai.
+- A clínica da Marina abre por dentro.
 - Capítulo 5 completo, com as dez missões.
 - Missões 5 e 6: Os jardins de pedra, caverna em três anéis com sinos élficos e a tinta que não mente, e Perto do fogo, com a marmita, as damas e o dia em que o Rowan nasceu.
 - Missão 7: O que não faz barulho. O som some, e quem anda é achado pela tinta.

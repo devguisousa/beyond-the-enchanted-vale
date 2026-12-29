@@ -3061,7 +3061,7 @@ namespace EnchantedVale.Tests
             var folder = ending == "volta" ? Environment.GetEnvironmentVariable("VALE_SHOTS") : null;
             string Pic(string name) => folder == null ? null : name;
             yield return BeginStory();
-            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Abre:mata", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim", "Cena:cap2_livro", "Cena:cap3_volto", "Cena:cap4_fim", "Capitulo:5", "Cena:cap5_ambrose", "Cena:sopa_ideia", "Cena:sopa_panela", "Cena:noite_tres", "Cena:noite_dente", "Cena:noite_voz", "Cena:ferraria_pedido", "Cena:ferraria_rowan", "Cena:ferraria_dia", "GanchoDoRowan", "Escolha:orgulho=falar", "Escolha:frasco=ouvir", "Cena:jardins_chamar", "Cena:jardins_porta", "Cena:jardins_tranca", "Cena:fogo", "Cena:fogo_volta", "Cena:silencio_chamar", "Cena:silencio_mesa", "Cena:ani_convite", "Cena:ani_bolo", "Cena:ani_miguel", "Cena:ani_lina", "Cena:ani_thorne", "Cena:ani_festa", "Cena:arq_entrega", "Certidoes", "Cena:sil_pegar", "Metrius:vencido", "Cena:sil_coroa", "Cena:sil_casa", "Capitulo:6", "GarrickFirstMeeting", "RowanFirstMeeting", "HazelFirstMeeting", "MarinaFirstMeeting", "MiguelFirstMeeting", "LinaFirstMeeting", "ThorneFirstMeeting", "CeciliaFirstMeeting", "BentoFirstMeeting", "EleanorFirstMeeting", "MorganaFirstMeeting", "SebastiaoFirstMeeting" }) player.Story.Add(mark);
+            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Abre:mata", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim", "Cena:cap2_livro", "Cena:cap3_volto", "Cena:cap4_fim", "Capitulo:5", "Cena:cap5_ambrose", "Cena:cap5_folha", "Cena:sopa_ideia", "Cena:sopa_dalva", "Cena:sopa_bento", "Cena:sopa_cecilia", "Cena:sopa_panela", "Cena:noite_tres", "Cena:noite_dente", "Cena:noite_voz", "Cena:ferraria_pedido", "Cena:ferraria_rowan", "Cena:ferraria_dia", "GanchoDoRowan", "Escolha:orgulho=falar", "Escolha:frasco=ouvir", "Cena:jardins_chamar", "Cena:jardins_porta", "Cena:jardins_tranca", "Cena:fogo", "Cena:fogo_volta", "Cena:silencio_chamar", "Cena:silencio_fecho", "Cena:silencio_mesa", "Cena:ani_convite", "Cena:ani_bolo", "Cena:ani_miguel", "Cena:ani_lina", "Cena:ani_thorne", "Cena:ani_festa", "Cena:arq_entrega", "Cena:arq_nascimentos", "Cena:arq_partidas", "Cena:arq_elfos", "Cena:arq_metrius", "Certidoes", "Cena:sil_pegar", "Metrius:vencido", "Cena:sil_coroa", "Cena:sil_casa", "Capitulo:6", "GarrickFirstMeeting", "RowanFirstMeeting", "HazelFirstMeeting", "MarinaFirstMeeting", "MiguelFirstMeeting", "LinaFirstMeeting", "ThorneFirstMeeting", "CeciliaFirstMeeting", "BentoFirstMeeting", "EleanorFirstMeeting", "MorganaFirstMeeting", "SebastiaoFirstMeeting" }) player.Story.Add(mark);
             player.GetComponent<HeroCombat>().Shelter(99999f);
             var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
             var answer = ending == "volta" ? Key.Digit1 : Key.Digit3;
@@ -3144,10 +3144,11 @@ namespace EnchantedVale.Tests
                 player.Teleport(near, Vector2.up);
                 yield return new WaitForSeconds(0.3f);
                 thing.Interact(player);
-                yield return Watch(scene);
+                // quem faz a última das três já está perto da Marina: o fim do plantão vem colado
+                if (scene == "pla_desenho") yield return Watch(scene, ("É SAL", "pla_sal"), ("não se mexe mais", "pla_miguel"));
+                else yield return Watch(scene);
             }
-            player.Teleport(At("i:300,240"), Vector2.up);
-            yield return Watch("pla_fim", ("É SAL", "pla_sal"), ("não se mexe mais", "pla_miguel"));
+            Assert.IsTrue(player.Story.Has("Cena:pla_fim"), "o plantão termina");
             for (float limit = Time.time + 25f; (loader.Loaded != null || loader.IsBusy) && Time.time < limit;) yield return null;
             Assert.IsNull(GoalNow("plantao"));
 

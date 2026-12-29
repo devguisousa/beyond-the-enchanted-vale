@@ -38,6 +38,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Regions/Region_carvoaria.unity
     guid: 2903d30140f57715a913710856496e63
+  - enabled: 1
+    path: Assets/_Project/Scenes/Regions/Region_jardins.unity
+    guid: 817c14dcfcac94edeba4cc0c481df1e0
+  - enabled: 1
+    path: Assets/_Project/Scenes/Regions/Region_arquivo.unity
+    guid: 6c43579086a98e74d86656dd7c39c01e
+  - enabled: 1
+    path: Assets/_Project/Scenes/Regions/Region_clinica.unity
+    guid: 99ad2a430bd77b71b81f2772a98d07ae
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
