@@ -293,7 +293,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("bag", UnityEngine.Object.FindFirstObjectByType<SaveManager>()));
             var data = new SerializedObject(director);
             var spaces = data.FindProperty("spaces");
-            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu), ("k", PlaceCorner("capela") + new Vector2(0f, LoadPlace("capela").height / Ppu), 1f / Ppu), ("h", PlaceCorner("casas") + new Vector2(0f, LoadPlace("casas").height / Ppu), 1f / Ppu), ("s", PlaceCorner("serraria") + new Vector2(0f, LoadPlace("serraria").height / Ppu), 1f / Ppu), ("b", CornerOf(System.Array.FindIndex(Regions, r => r.id == "bosque")) + new Vector2(0f, Regions.First(r => r.id == "bosque").height / Ppu), 1f / Ppu) };
+            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu), ("k", PlaceCorner("capela") + new Vector2(0f, LoadPlace("capela").height / Ppu), 1f / Ppu), ("h", PlaceCorner("casas") + new Vector2(0f, LoadPlace("casas").height / Ppu), 1f / Ppu), ("j", PlaceCorner("jardins") + new Vector2(0f, LoadPlace("jardins").height / Ppu), 1f / Ppu), ("s", PlaceCorner("serraria") + new Vector2(0f, LoadPlace("serraria").height / Ppu), 1f / Ppu), ("b", CornerOf(System.Array.FindIndex(Regions, r => r.id == "bosque")) + new Vector2(0f, Regions.First(r => r.id == "bosque").height / Ppu), 1f / Ppu) };
             spaces.arraySize = known.Length;
             for (int i = 0; i < known.Length; i++)
             {
@@ -477,6 +477,12 @@ namespace EnchantedVale.EditorTools
             int woods = System.Array.FindIndex(Regions, r => r.id == "bosque");
             Away("Rowan", "Cena:cap3_manha", "Cena:cap3_xale", CornerOf(woods) + new Vector2(3110f, Regions[woods].height - 250f) / Ppu, Vector2.up);
 
+            // capítulo 5: o Garrick espera no círculo de pedras, e depois segura a entrada dos jardins
+            var forest = Regions.First(r => r.id == "mata");
+            var ring = forest.objects.First(o => o.name == "altar");
+            Away("Garrick", "Cena:jardins_chamar", "Cena:jardins_porta", CornerOf(System.Array.IndexOf(Regions, forest)) + new Vector2(ring.x + 88f, forest.height - ring.baseY - 40f) / Ppu, Vector2.left);
+            var gardens = LoadPlace("jardins");
+            Away("Garrick", "Cena:jardins_porta", "Cena:jardins_tranca", InPlace(gardens, 676f, 1290f), Vector2.up);
             // capítulo 4: a Morgana espera no átrio, e depois no jardim, até as raízes queimarem
             var houses = LoadPlace("casas");
             Away("Morgana", "Cena:cap4_atrio", "Cena:cap4_irma", InPlace(houses, 216f, 540f), Vector2.right);

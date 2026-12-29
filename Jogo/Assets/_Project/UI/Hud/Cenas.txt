@@ -4068,6 +4068,129 @@ hazel feliz: Olha isso, Garrick. Ficou.
 garrick feliz: Ficou.
 @espera 1.6
 
+# ------------------------------------------------------------ capítulo 5, missão 5: os jardins de pedra
+
+[jardins_chamar]
+@segue heroi
+@vira garrick heroi
+@vira heroi garrick
+heroi: Garrick. Eu vou abrir a porta da mata.
+garrick: Agora?
+heroi: Você falou pra chamar.
+@espera 1
+garrick calma: Falei. Deixa eu pegar a lanterna.
+@vira garrick norte
+garrick: Rowan! Toma conta aí!
+rowan feliz: Posso mexer em TUDO?
+@espera 1
+garrick: Menos na marreta grande.
+rowan: E o que mais tem?
+garrick feliz: Vassoura.
+@espera 0.8
+hazel: Leva comida! São DUAS marmitas, Garrick. Uma é pra dividir com {nome}.
+@vira garrick heroi
+garrick surpresa: Ela me conhece.
+hazel feliz: Eu te conheço!
+@espera 0.8
+garrick: Vou na frente. Te espero nas pedras em roda.
+
+[jardins_porta]
+@segue heroi
+@som FarCreak
+@espera 1.2
+@vira garrick heroi
+garrick surpresa: Nem rangeu.
+heroi: E isso é ruim?
+@espera 1
+garrick calma: Porta velha tem que ranger. Se não range, é porque alguém passa óleo.
+@espera 1.6
+heroi: Você ainda quer ir?
+garrick: Querer eu não quero.
+@espera 1
+garrick calma: Vou na frente, segurando a luz. Cuidado com o degrau.
+
+[jardins_boa_tarde]
+@segue heroi
+@vira heroi garrick
+@vira garrick heroi
+garrick: Isso aí já tava escrito no chão?
+heroi: Não.
+@espera 1.6
+@vira garrick norte
+garrick surpresa: ...Boa tarde.
+@espera 1
+heroi: Você respondeu pro chão?
+garrick calma: Educação não custa nada.
+@espera 1.4
+@vira garrick heroi
+garrick: Vai olhando. Eu fico aqui. Porta sem maçaneta fecha quando quer, e essa eu quero aberta.
+
+[jardins_tranca]
+@segue heroi
+@escuro
+@som FarBell
+@poe garrick j:776,756 oeste
+@poe heroi j:704,742 norte
+@claro
+@espera 0.8
+@vira heroi garrick
+heroi: Garrick? Como você chegou aqui?
+garrick surpresa: Eu encostei no sino lá da entrada. Aí eu tava aqui.
+@espera 1.2
+heroi: Eles respondem um ao outro.
+garrick fechada: Não gostei.
+@espera 1
+@anda garrick j:752,690 1.4
+@vira garrick norte
+@camera j:704,620 1.4
+@espera 1.6
+ninguem: Tem mais uma porta. O fecho é de ferro, e fica deste lado.
+@espera 1.4
+heroi: Garrick, você entende disso. É um fecho de quê?
+@espera 2.4
+ninguem: O Garrick não responde. Ele põe a mão no ferro, e a mão encaixa.
+@espera 1.6
+heroi: Garrick?
+garrick fechada: Fecho do lado de fora é pra guardar.
+heroi: Guardar o quê?
+@espera 2.2
+garrick triste: O que não pode sair sozinho.
+@espera 1.6
+@se Escolha:frasco=ouvir sabe
+@pergunta fecho
+> Você já fez um desses? | perguntar
+> Não perguntar nada. | calar
+:sabe
+@pergunta fecho
+> Eu ouvi uma pessoa falar de uma tranca assim. | contar
+> Não perguntar nada. | calar
+:perguntar
+@espera 1.8
+garrick triste: Eu faço muita tranca.
+@espera 1.4
+garrick: Quase nunca eu pergunto pra quê.
+@vai fim
+:contar
+@espera 2
+garrick triste: Quem?
+heroi: Não sei. Era só a voz.
+@espera 1.8
+garrick triste: Então tem mais gente que não dorme.
+@vai fim
+:calar
+@espera 1.8
+garrick calma: Obrigado.
+heroi: Eu não falei nada.
+garrick triste: Eu sei.
+@vai fim
+:fim
+@espera 1.6
+@camera j:704,700 1.2
+@vira garrick heroi
+garrick: Hoje a gente não abre essa.
+@espera 1
+garrick calma: Senta um pouco. A Hazel mandou dividir.
+
 # ------------------------------------------------------------ as noites com a Lina: as três coisas, e o café do dia seguinte
 
 [noite_tres]

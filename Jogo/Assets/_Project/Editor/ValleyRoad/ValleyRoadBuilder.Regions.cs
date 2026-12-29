@@ -177,6 +177,7 @@ namespace EnchantedVale.EditorTools
             {
                 LinkChapel(root, region);
                 LinkCureHouses(root, region);
+                LinkGardens(root, region);
                 Vector3 At(float x, float y) => ToWorld(x, y);
                 Gather(root, new Color(0.45f, 0.75f, 1f), null, null, "lua", MoonCap(), At(2245f, 1339f), At(2009f, 1184f), At(1949f, 1016f), At(2396f, 1397f), At(2089f, 1498f));
                 Gather(root, null, null, null, "galho", WoodItem(), At(1633f, 912f), At(1787f, 1013f), At(1673f, 1034f), At(1939f, 960f), At(2024f, 913f));

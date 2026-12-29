@@ -2803,6 +2803,126 @@ namespace EnchantedVale.Tests
             if (folder != null) yield return Shot(folder, "ferraria_parede");
         }
 
+        /// <summary>Capítulo 5, missão 5: a pedra no círculo, os anéis, a tinta que não mente, o piso que cede, os sinos e o fecho.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator OsJardinsDePedra([Values("ouvir", "quebrar")] string jar)
+        {
+            var folder = jar == "ouvir" ? Environment.GetEnvironmentVariable("VALE_SHOTS") : null;
+            yield return BeginStory();
+            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Abre:mata", "Cena:pao_fim", "Cena:cap2_livro", "Cena:cap3_volto", "Cena:cap4_fim", "Capitulo:5", "Cena:cap5_folha", "Cena:cap5_maelis", "Cena:cap5_edith", "Cena:cap5_ambrose", "Cena:sopa_ideia", "Cena:sopa_dalva", "Cena:sopa_bento", "Cena:sopa_cecilia", "Cena:sopa_panela", "Cena:ferraria_pedido", "Cena:ferraria_rowan", "Cena:ferraria_dia", "GarrickFirstMeeting", "RowanFirstMeeting", "HazelFirstMeeting", "Escolha:frasco=" + jar }) player.Story.Add(mark);
+            player.Inventory.Items.Add(Resources.FindObjectsOfTypeAll<ItemData>().First(x => x.Id == "round_key"), 1);
+            player.GetComponent<HeroCombat>().Shelter(99999f);
+            var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
+            Vector2 At(float x, float y) => stageDirector.TryPoint(FormattableString.Invariant($"j:{x},{y}"), out var point) ? point : throw new ArgumentException();
+            Vector2 Ring(float r, float angle) => At(704f + r * Mathf.Cos(angle * Mathf.Deg2Rad), 700f + r * Mathf.Sin(angle * Mathf.Deg2Rad));
+            T Only<T>(string name) where T : MonoBehaviour => UnityEngine.Object.FindObjectsByType<T>(FindObjectsSortMode.None).First(x => x.name.Contains(name));
+            IEnumerator Settle(string region)
+            {
+                for (float limit = Time.time + 25f; (loader.Loaded != region || loader.IsBusy) && Time.time < limit;) yield return null;
+                Assert.AreEqual(region, loader.Loaded);
+                yield return new WaitForSeconds(0.4f);
+            }
+            IEnumerator Watch(string scene, params (string line, string shot)[] shots)
+            {
+                for (float limit = Time.time + 8f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+                var wanted = new Queue<(string line, string shot)>(shots);
+                for (float limit = Time.time + 150f; (stageDirector.IsPlaying || !player.CanAct) && Time.time < limit;)
+                {
+                    if (wanted.Count > 0 && stageDirector.Line.Contains(wanted.Peek().line))
+                    {
+                        var (_, shot) = wanted.Dequeue();
+                        yield return new WaitForSeconds(1f);
+                        if (folder != null) yield return Shot(folder, shot);
+                    }
+                    yield return Tap(stageDirector.IsAsking ? Key.Digit1 : Key.Enter);
+                }
+                Assert.IsTrue(player.Story.Has("Cena:" + scene), scene);
+                Assert.IsEmpty(wanted.Select(w => w.line), scene + ": faltou uma fala");
+            }
+
+            yield return SetHour(9.5f);
+            StringAssert.Contains("Garrick", GoalNow("jardins"));
+            yield return Use("Garrick", folder == null ? null : "jardins_chamar", "DUAS marmitas");
+            player.Teleport(RegionGate.Between("vila", "mata").transform.position);
+            yield return Settle("mata");
+            foreach (var enemy in Enemy.Alive.Where(e => e.transform.position.x > 500f).ToArray()) enemy.gameObject.SetActive(false);
+            Assert.IsNull(PlaceDoor.Between("mata", "jardins", "frente").HintFor(player), "a escada ainda não existe");
+            var slot = Only<MachineLever>("Garden Slot");
+            Assert.IsTrue(WayFinder.IsFree((Vector2)slot.transform.position + Vector2.down * 0.5f), "dá para chegar ao altar");
+            player.Teleport((Vector2)slot.transform.position + Vector2.down * 0.5f, Vector2.up);
+            Assert.Less(Vector2.Distance(GameObject.Find("Garrick").transform.position, player.transform.position), 5f, "o Garrick espera nas pedras");
+            slot.Interact(player);
+            Assert.AreEqual(0, Owned("round_key"));
+            yield return Watch("jardins_porta", ("passa óleo", "jardins_escada"));
+            PlaceDoor.Between("mata", "jardins", "frente").Interact(player);
+            yield return Settle("jardins");
+            foreach (var enemy in Enemy.Alive.Where(e => e.transform.position.x > 500f).ToArray()) enemy.gameObject.SetActive(false);
+            yield return Watch("jardins_boa_tarde", ("Educação", "jardins_boa_tarde"));
+
+            // o caminho inteiro é ligado, e a porta do sul fica fechada
+            var south = Only<MachineLever>("South Door Lever");
+            Assert.IsFalse(WayFinder.IsFree(At(704f, 1118f)), "a porta do sul barra");
+            foreach (var (from, to) in new[] { (Ring(478f, 90f), Ring(478f, 20f)), (Ring(478f, 20f), Ring(478f, 290f)), (Ring(478f, 290f), Ring(478f, 200f)), (Ring(478f, 200f), Ring(478f, 137f)), (Ring(478f, 137f), Ring(282f, 137f)), (Ring(282f, 137f), Ring(282f, 215f)), (Ring(282f, 215f), Ring(282f, 285f)), (Ring(314f, 285f), Ring(314f, 340f)), (Ring(282f, 345f), Ring(282f, 47f)), (Ring(282f, 47f), Ring(100f, 47f)), (Ring(282f, 47f), Ring(282f, 88f)) })
+            {
+                var here = Free(from);
+                var way = WayFinder.Route(here, Free(to));
+                foreach (var point in way)
+                {
+                    for (float k = 0f; k <= 1f; k += 0.1f) Assert.IsTrue(WayFinder.IsFree(Vector2.Lerp(here, point, k)), $"o caminho fecha perto de {Vector2.Lerp(here, point, k) - At(0f, 0f)}");
+                    here = point;
+                }
+            }
+            Vector2 Free(Vector2 point)
+            {
+                for (float r = 0f; r < 1.5f; r += 0.1f)
+                    for (int k = 0; k < 12; k++)
+                    {
+                        var p = point + new Vector2(Mathf.Cos(k * Mathf.PI / 6f), Mathf.Sin(k * Mathf.PI / 6f)) * r;
+                        if (WayFinder.IsFree(p)) return p;
+                    }
+                return point;
+            }
+            if (folder != null)
+                foreach (var (name, place) in new[] { ("fungo", Ring(478f, 58f)), ("anel", Ring(478f, 318f)), ("bau", Ring(500f, 225f)), ("piso", Ring(262f, 286f)) })
+                {
+                    player.Teleport(Free(place), Vector2.up);
+                    yield return new WaitForSeconds(3f);
+                    yield return Shot(folder, "jardins_" + name);
+                }
+
+            // o meio do piso cede, e a beira de fora aguenta
+            var floor = Only<FallingFloor>("Falling Floor");
+            Assert.IsTrue(floor.Holds(Ring(314f, 315f)));
+            Assert.IsFalse(floor.Holds(Ring(265f, 315f)));
+            player.Teleport(Ring(265f, 315f), Vector2.right);
+            for (float limit = Time.time + 5f; (player.CanAct && !floor.Holds(player.transform.position)) && Time.time < limit;) yield return null;
+            for (float limit = Time.time + 5f; !player.CanAct && Time.time < limit;) yield return null;
+            Assert.IsTrue(floor.Holds(player.transform.position), "quem cai volta ao começo do trecho");
+
+            // a porta por dentro vira atalho
+            player.Teleport((Vector2)south.transform.position + Vector2.up * 0.4f, Vector2.down);
+            yield return new WaitForSeconds(0.3f);
+            south.Interact(player);
+            yield return null;
+            Assert.IsTrue(WayFinder.IsFree(At(704f, 1118f)), "a porta do sul abriu");
+
+            var first = Only<ElfBell>("jardins_1");
+            var last = Only<ElfBell>("jardins_2");
+            first.Interact(player);
+            Assert.AreEqual("Tocar", first.HintFor(player));
+            player.Teleport((Vector2)last.transform.position + Vector2.down * 0.7f, Vector2.up);
+            yield return new WaitForSeconds(0.3f);
+            last.Interact(player);
+            yield return Watch("jardins_tranca", ("a mão encaixa", "jardins_fecho"), (jar == "ouvir" ? "não dorme" : "pergunto pra quê", "jardins_garrick"));
+            Assert.IsNull(GoalNow("jardins"));
+            last.Interact(player);
+            yield return new WaitForSeconds(1.5f);
+            Assert.Less(Vector2.Distance(player.transform.position, first.transform.position), 2f, "um sino leva ao outro");
+            PlaceDoor.Between("jardins", "mata", "frente").Interact(player);
+            yield return Settle("mata");
+            Assert.IsTrue(WayFinder.IsFree(player.transform.position), "sai em chão livre");
+        }
+
         /// <summary>Capítulo 5, missão 3: a receita com três amigos do pai, a panela, o assobio, e as noites com a Lina.</summary>
         [UnityTest, Timeout(600000)]
         public IEnumerator ASopaDoPaiEAsNoitesComALina([Values(1, 2, 3)] int answer)

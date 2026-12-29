@@ -360,6 +360,16 @@ comeca Cena:sopa_panela
   O Rowan vai fazer uma peça dele. Se o pai abrir a boca, ele vai embora. O problema é que o pai nunca abre.
 fim {se Escolha:orgulho=falar;O Garrick disse que tinha medo de estragar. Não era do gancho que ele falava.;O gancho saiu torto e ficou na parede, onde todo mundo vê.} A pedra está inteira, com um aro em volta.
 
+[jardins] Os jardins de pedra
+comeca Cena:ferraria_dia
+- Chamar o Garrick | Cena:jardins_chamar
+  A pedra está inteira. O Garrick disse para chamar, e eu não estou com muita vontade de ir sozinho.
+- Pôr a pedra redonda no círculo da Mata Calada | Cena:jardins_porta
+  As pedras em roda ficam depois da encruzilhada. O Garrick já foi, com duas marmitas.
+- Chegar ao meio dos jardins | Sino:jardins_2, Cena:jardins_tranca
+  São anéis, um dentro do outro, e as portas só abrem por dentro. Tem alguém escrevendo no chão. É educado.
+fim No meio tem uma porta com o fecho do lado de fora. O Garrick olhou para ela e parou de falar.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -496,6 +506,10 @@ fim {se Escolha:orgulho=falar;O Garrick disse que tinha medo de estragar. Não e
 @fala GarrickFirstMeeting > ferraria_pedido | Cena:sopa_panela
 @fala RowanFirstMeeting > ferraria_rowan | Cena:ferraria_pedido
 @fala GarrickFirstMeeting > ferraria_dia | Cena:ferraria_rowan
+@fala GarrickFirstMeeting > jardins_chamar | Cena:ferraria_dia
+@quando Jardins:porta > jardins_porta | Cena:jardins_chamar
+@perto j:694,1290 3 0-24 > jardins_boa_tarde | Cena:jardins_porta, Tinta:boa_tarde
+@quando Sino:jardins_2 > jardins_tranca | Cena:jardins_porta
 # as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
 @dorme cama > noite_tres | Cena:sopa_panela
 @dorme cama > noite_dente | Cena:noite_tres
