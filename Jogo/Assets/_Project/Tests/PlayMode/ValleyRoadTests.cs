@@ -2646,6 +2646,90 @@ namespace EnchantedVale.Tests
             Assert.IsNull(GoalNow("pedacos"));
         }
 
+        /// <summary>Capítulo 5, missão 3: a receita com três amigos do pai, a panela, o assobio, e as noites com a Lina.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator ASopaDoPaiEAsNoitesComALina([Values(1, 2, 3)] int answer)
+        {
+            var folder = answer == 1 ? Environment.GetEnvironmentVariable("VALE_SHOTS") : null;
+            string Pic(string name) => folder == null ? null : name;
+            var key = answer == 1 ? Key.Digit1 : answer == 2 ? Key.Digit2 : Key.Digit3;
+            yield return BeginStory();
+            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim", "Cena:cap2_livro", "Cena:cap3_volta", "Cena:cap5_folha", "Cena:cap5_maelis", "Cena:cap5_edith", "Cena:cap5_ambrose", "Capitulo:5" }) player.Story.Add(mark);
+            var home = GameObject.Find("House Inside Arrival").transform.position;
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+
+            // responde com a mesma opção, ou com a última, quando há só duas
+            IEnumerator Answer(string shot = null, string line = null)
+            {
+                bool taken = shot == null || folder == null;
+                for (float limit = Time.time + 150f; (stageDirector.IsPlaying || !player.CanAct) && Time.time < limit;)
+                {
+                    if (!taken && stageDirector.IsPlaying && stageDirector.Line.Contains(line))
+                    {
+                        yield return new WaitForSeconds(1f);
+                        yield return Shot(folder, shot);
+                        taken = true;
+                    }
+                    if (stageDirector.IsAsking)
+                    {
+                        yield return Tap(key);
+                        if (stageDirector.IsAsking) yield return Tap(Key.Digit2);
+                    }
+                    else if (stageDirector.IsPlaying) yield return Tap(Key.E);
+                    else
+                    {
+                        // a cena acabou. Se o último E puxou conversa com quem ficou ao lado, passa por ela
+                        yield return new WaitForSeconds(1.5f);
+                        for (int i = 0; i < 20 && !player.CanAct; i++) yield return Tap(Key.E);
+                    }
+                }
+                Assert.IsFalse(stageDirector.IsPlaying);
+                Assert.IsTrue(player.CanAct);
+                Assert.IsTrue(taken, "a fala não apareceu: " + line);
+            }
+            IEnumerator Begins(string why)
+            {
+                for (float limit = Time.time + 6f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+                Assert.IsTrue(stageDirector.IsPlaying, why);
+            }
+
+            var recipe = UnityEngine.Object.FindObjectsByType<SpriteRenderer>(FindObjectsInactive.Include, FindObjectsSortMode.None).First(r => r.name == "Recipe");
+            Assert.IsFalse(recipe.gameObject.activeInHierarchy && recipe.enabled, "a receita ainda não existe");
+            player.Teleport(home, Vector2.up);
+            yield return Begins("a panela limpa");
+            yield return Answer("sopa_ideia", "saudade da sopa");
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position, Vector2.down);
+            yield return SetHour(10f);
+            yield return Use("Dalva", Pic("sopa_dalva"), "falta dele");
+            yield return Use("Bento", Pic("sopa_bento"), "melhor amigo");
+            yield return Use("Cecilia", Pic("sopa_cecilia"), "guardei todos");
+            yield return FinishTalking();
+            StringAssert.Contains("Cozinhar", GoalNow("sopa"));
+            player.Teleport(home, Vector2.up);
+            yield return Begins("a sopa");
+            yield return Answer("sopa_mesa", "esperando você");
+            Assert.IsNull(GoalNow("sopa"));
+            Assert.AreEqual(3, Owned("father_soup"));
+            Assert.AreEqual(0, Owned("tomato"));
+            Assert.AreEqual(answer switch { 1 => "chorar", 2 => "segurar", _ => "verdade" }, stageDirector.AnswerTo("chorou"));
+            Assert.IsTrue(recipe.gameObject.activeInHierarchy && recipe.enabled, "a receita está na parede");
+            player.Teleport(home, Vector2.up);
+            yield return new WaitForSeconds(0.5f);
+            if (folder != null) { stageDirector.TryPoint("c:170,190", out var near); player.Teleport(near, Vector2.up); yield return new WaitForSeconds(0.6f); yield return Shot(folder, "sopa_receita"); }
+
+            // três noites, uma por dia, e depois a cama volta a ser só cama
+            foreach (var (night, line) in new[] { ("noite_tres", "meu e seu"), ("noite_dente", "melhor amiga"), ("noite_voz", "não veio") })
+            {
+                int day = time.Clock.Day;
+                GameObject.Find("Hero Bed").GetComponent<Bed>().Interact(player);
+                yield return Begins(night);
+                yield return Answer(night, line);
+                Assert.IsTrue(player.Story.Has("Cena:" + night), night);
+                Assert.AreEqual(day + 1, time.Clock.Day, night);
+            }
+            yield return SleepAtHome();
+        }
+
         /// <summary>A Zeladora para na luz e, no escuro, põe na cama quem alcança.</summary>
         [UnityTest, Timeout(200000)]
         public IEnumerator ZeladoraParaNaLuzEPoeNaCama()

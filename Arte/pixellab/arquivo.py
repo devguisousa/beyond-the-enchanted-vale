@@ -85,9 +85,37 @@ def icone_pedaco():
     return im
 
 
+def receita():
+    """A receita da Lina, pregada na parede: título torto, quatro desenhos e uma nota de música. 22x26."""
+    im = Image.new("RGBA", (22, 26)); r = random.Random(4); c = m.base.c
+    for y in range(2, 25):
+        for x in range(2 + (y > 14), 20 + (y > 9)):
+            e = min(x - 2 - (y > 14), y - 2, 19 + (y > 9) - x, 24 - y); im.putpixel((x, y), LINHA if e == 0 else VELHO if e == 1 and r.random() < .5 else PAPEL)
+    for x in range(5, 17):
+        if x not in (8, 13):
+            im.putpixel((x, 5 + (x // 4) % 2), TINTA[0]); im.putpixel((x, 6 + (x // 4) % 2), TINTA[0]) if x % 3 == 0 else None
+    for x, y, k in ((6, 10, "#d9772f"), (7, 11, "#d9772f"), (8, 12, "#b9581f"), (5, 9, "#5f9a4a"), (6, 8, "#5f9a4a"), (13, 9, "#c8402f"), (14, 9, "#c8402f"), (13, 10, "#c8402f"), (14, 10, "#992c28"), (14, 8, "#5f9a4a"), (6, 16, "#6fae55"), (7, 15, "#6fae55"), (8, 16, "#4b803f"), (7, 17, "#4b803f"), (7, 16, "#8cc46a")):
+        im.putpixel((x, y), c(k))
+    for x, y in ((14, 15), (14, 16), (14, 17), (15, 15), (16, 16), (13, 18), (12, 18), (13, 17), (12, 17), (5, 21), (6, 21), (7, 21), (9, 21), (10, 21), (11, 21), (13, 21), (14, 21)):
+        im.putpixel((x, y), TINTA[2])
+    im.putpixel((10, 1), c("#c8402f")); im.putpixel((11, 1), c("#992c28")); im.putpixel((10, 2), c("#992c28"))
+    return im
+
+
+def icone_sopa():
+    """Tigela de barro com sopa e fumaça. 16x16."""
+    im = Image.new("RGBA", (16, 16)); c = m.base.c; B = [c(x) for x in ("#c98d5a", "#a46a42", "#7a4a34")]; dentro = {(x, y) for x in range(16) for y in range(7, 15) if ((x - 7.5) / (7.2 - max(0, y - 10) * .9)) ** 2 + ((y - 8) / 9) ** 2 < 1}
+    for x, y in dentro:
+        im.putpixel((x, y), LINHA if any((x + i, y + j) not in dentro for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))) else c("#d87a3a") if y == 8 else B[0] if x < 6 else B[1] if x < 11 else B[2])
+    for x, y, k in ((4, 8, "#6fae55"), (8, 8, "#f0a850"), (11, 8, "#c8402f"), (5, 5, "#e8dcc6"), (5, 4, "#e8dcc6"), (6, 3, "#e8dcc6"), (6, 2, "#cfc4b4"), (10, 5, "#e8dcc6"), (9, 4, "#e8dcc6"), (9, 3, "#cfc4b4"), (10, 2, "#cfc4b4")):
+        im.putpixel((x, y), c(k))
+    return im
+
+
 def exportar():
+    receita().save(f"{ret.PROJ}/Art/Environments/FamilyHouseInterior/receita.png"); icone_sopa().save(f"{ARTE}/Farming/icone_sopa.png")
     folha().save(f"{ARTE}/UI/Portraits/quadro_folha_0.png"); icone_pedaco().save(f"{ARTE}/Farming/icone_pedaco_chave.png")
 
 
 if __name__ == "__main__":
-    exportar(); W = Image.new("RGB", (990, 700), (28, 22, 38)); a = folha().resize((990, 570), 0); W.paste(a, (0, 0), a); b = icone_pedaco().resize((128, 128), 0); W.paste(b, (20, 566), b); b = icone_pedaco(); W.paste(b, (180, 600), b); W.save(sys.argv[1])
+    exportar(); W = Image.new("RGB", (990, 700), (28, 22, 38)); a = folha().resize((990, 570), 0); W.paste(a, (0, 0), a); b = icone_pedaco().resize((128, 128), 0); W.paste(b, (20, 566), b); b = icone_pedaco(); W.paste(b, (180, 600), b); [W.paste(q.resize((q.width * 7, q.height * 7), 0), (330 + 180 * k, 510)) for k, q in enumerate((receita(), icone_sopa()))]; W.save(sys.argv[1])

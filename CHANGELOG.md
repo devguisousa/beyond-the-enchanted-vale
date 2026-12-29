@@ -1,6 +1,8 @@
 # Mudanças
 
 ## 2026-12-29
+- Capítulo 5, missão 3: A sopa do pai. Três amigos dele contam lembranças boas, os irmãos cozinham juntos e choram pela primeira vez. A receita fica pregada na parede.
+- As três coisas: à noite, a Lina e o jogador contam o dia, e o café seguinte lembra o que foi dito. Três noites prontas.
 - Capítulo 5, missões 1 e 2: a folha arrancada que passa por baixo da porta, e os três pedaços da pedra redonda, com a Maelis, a Edith e o Ambrose.
 
 ## 2026-12-28

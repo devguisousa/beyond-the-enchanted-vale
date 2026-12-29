@@ -84,6 +84,13 @@ namespace EnchantedVale.EditorTools
             Gather(hero, time, "galho", WoodItem(), InValley(19.6f, 22.9f), InValley(22.5f, 23.2f), InValley(29.6f, 20f), InValley(38.4f, 22.8f), InValley(45.2f, 12.4f), InValley(48.6f, 15.5f), new(39f, top - 47.8f), new(45f, top - 47.9f), new(36.4f, top - 41f));
             Gather(hero, time, "seixos", StoneItem(), InValley(10.4f, 23.6f), InValley(22.4f, 20.5f), InValley(29f, 22.9f), InValley(34.8f, 22.9f), InValley(46f, 17.4f), InValley(41.5f, 20.4f), new(24.5f, top - 37.3f), new(33f, top - 45.4f));
             Examine(room, "desenhos", InRoom(181, 86), 48f, 66f);
+            // a receita da sopa, que a Lina prega em cima da cama dela depois do capítulo 5
+            var recipe = NewSprite("Recipe", ArtImporter.ImportSingle(InteriorArt + "/receita.png", 0.5f, 0f), -95);
+            recipe.transform.SetParent(room, false);
+            recipe.transform.position = InRoom(120, 62);
+            During(recipe.gameObject, "Receita", "");
+            Examine(room, "receita", InRoom(150, 104), 26f, 66f);
+            During(room.Find("receita").gameObject, "Receita", "");
             BuildDoors(room, fader);
             var lina = BuildNpc("Lina", Root + "/Art/Characters/Lina", "lina", 0.95f, 0.72f, 50f, TextFor("lina"), hero,
                 InRoom(176, 200), InRoom(200, 150, 3f), InRoom(240, 146), InRoom(258, 124, 4f), InRoom(240, 146), InRoom(176, 200, 3.5f));

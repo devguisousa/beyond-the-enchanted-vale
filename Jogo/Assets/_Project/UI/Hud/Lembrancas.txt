@@ -7,6 +7,8 @@
 # {o|a} funciona como nas falas. Sem número e sem barra.
 
 [lina] LinaFirstMeeting
+Cena:noite_voz | voz | Tem medo de esquecer a voz do pai. Eu lembro por ela, e ela lembra por mim.
+Cena:sopa_panela | voz | A sopa do pai. Ela estava esperando eu chorar primeiro.
 Cena:cap2_livro | chave | Não é ela. Ela nunca bate.
 FatherPhoto | foto | Disse que nunca viu o pai rir com dente.
 Cena:primeira_colheita | semente | Comeu a primeira colheita sem lavar.
@@ -17,6 +19,7 @@ Cena:cura | corda | Ouviu o Miguel contar antes de todo mundo.
 Cena:balanco_lina | balanco | Estava no balanço, às três da manhã.
 
 [dalva] DalvaFirstMeeting
+Cena:sopa_dalva | mao | Comeu dois pratos da sopa do meu pai. Tinha um botão dentro.
 Cena:cap3_dalva | voz | Foi visitar uma prima. Você tá comendo direito?
 Lugar:vila | voz | Disse que a gente não chegou. A gente voltou.
 Cena:nome_dalva | cavalo | Disse que o cavalinho era do pai.
@@ -26,6 +29,7 @@ PaoDaDalva | pao | Trouxe pão e perguntou da porta. Eu não tinha contado nada.
 Cena:colcha_fim | mao | Costurou uma colcha para a gente. Deixou um pedaço em branco.
 
 [cecilia] CeciliaFirstMeeting
+Cena:sopa_cecilia | presente | Guarda os versos dele na gaveta das contas.
 Cena:cap4_cecilia | pao | Broa. Ela disse broa.
 Cena:cap2_cecilia | foto | Nunca teve coreto. Vai querer tomate?
 Cena:pao_pedido | pao | Me deu três pães e nenhum endereço.
@@ -83,6 +87,7 @@ Cena:dizem_thorne | marco | Ele não conhece a mulher da mata. Conhece as pedras
 Cena:pao_bento | pao | Reconheceu o queixo do meu pai.
 
 [bento] BentoFirstMeeting
+Cena:sopa_bento | mao | Era o melhor amigo do meu pai. Também era o cavalo.
 Cena:pao_bento | pao | Não escuta. Nunca escuta.
 Cena:retalho_bento | voz | Atalho é por trás do celeiro.
 

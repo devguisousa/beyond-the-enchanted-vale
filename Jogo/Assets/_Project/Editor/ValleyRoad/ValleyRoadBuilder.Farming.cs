@@ -138,10 +138,11 @@ namespace EnchantedVale.EditorTools
         static ItemData ChapelKey() => Item("chapel_key", "Chave da sacristia", "chave_capela", ItemKind.Material, "Fria e molhada. O cordão é novo.", 1);
         static ItemData Crank() => Item("crank", "Manivela", "manivela", ItemKind.Material, "De ferro, com o cabo gasto por uma mão só.", 1);
         static ItemData KeyPiece() => Item("key_piece", "Pedaço de pedra redonda", "pedaco_chave", ItemKind.Material, "Um terço de alguma coisa. Fica gelado até no bolso.", 3);
+        static ItemData FatherSoup() => Food(Item("father_soup", "Sopa do pai", "sopa", ItemKind.Material, "Salgada, do jeito certo. Esquenta até o que não é frio."), 60);
         static ItemData WoodenChest() => Item("wooden_chest", "Baú de madeira", "bau", ItemKind.Material, "Do Thorne, e não range. Na mão, dá para pôr em casa ou no terreno.", 5);
         static ItemData WoodItem() => Item("wood", "Galho seco", "galho", ItemKind.Material, "Seco e firme. O Thorne ia gostar.");
 
-        static Object[] AllItems() => new Object[] { BreadItem(), WoodenHorse(), WoodItem(), FrostFlower(), MoonCap(), ClothScrap(), Parcel(), DoorLock(), BandstandPhoto(), Notebook(), ChapelKey(), Crank(), KeyPiece(), WoodenChest(), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
+        static Object[] AllItems() => new Object[] { BreadItem(), WoodenHorse(), WoodItem(), FrostFlower(), MoonCap(), ClothScrap(), Parcel(), DoorLock(), BandstandPhoto(), Notebook(), ChapelKey(), Crank(), KeyPiece(), FatherSoup(), WoodenChest(), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
 
         static Object[] AllCrops() => new Object[]
         {

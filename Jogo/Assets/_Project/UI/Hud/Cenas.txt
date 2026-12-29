@@ -3397,7 +3397,7 @@ morgana calma: A sálvia do lado da porta já tá pisada mesmo. Pode vir por ela
 @segue heroi
 @escuro
 @hora 23
-@poe heroi c:292,196 oeste
+@poe heroi c:292,215 oeste
 @poe lina c:150,176 leste
 @titulo Capítulo 5: As Marcas do Passado
 @claro
@@ -3569,3 +3569,457 @@ heroi: Por quê?
 ambrose fechada: Porque aí ele já está escrevendo.
 @espera 2
 ambrose triste: Não mente pra ele. Ele anota.
+
+[sopa_ideia]
+@segue heroi
+@poe lina c:330,146 norte
+@anda heroi c:216,166 1.6
+@anda heroi c:290,150 1.6
+@vira heroi lina
+@espera 0.6
+lina: A panela tá limpa.
+heroi: Que bom?
+lina: Não é bom. O pai nunca deixava limpa. Sempre tinha um restinho pro outro dia.
+@espera 1.4
+@vira lina heroi
+lina triste: Eu tô com saudade da sopa dele.
+@espera 1.6
+heroi: Eu também.
+@espera 1
+lina: Você sabe fazer?
+heroi: Cenoura, couve, tomate. E o segredo, que ele nunca contou.
+lina surpresa: O SEGREDO!
+heroi: Ele inventou isso pra você comer.
+lina fechada: Funcionou.
+@espera 0.8
+heroi: A dona Dalva, o Bento e a Cecília conheceram ele. Um deles deve lembrar.
+lina feliz: Eu fico tomando conta da panela.
+heroi: Ela tá vazia.
+lina: Por isso mesmo. Alguém tem que ficar com ela.
+
+[sopa_dalva]
+@segue heroi
+@vira heroi dalva
+@vira dalva heroi
+heroi: Dona Dalva, o meu pai fazia uma sopa.
+dalva feliz: Fazia mal.
+heroi: A gente gostava.
+@espera 0.8
+dalva calma: Com oito anos ele fez uma na minha cozinha, de surpresa, no meu aniversário. Com casca, com terra e com um botão da camisa.
+heroi: E a senhora comeu?
+dalva feliz: Dois pratos. Ele ficou olhando cada colherada.
+@espera 1.6
+dalva triste: Ele ria de boca aberta, igual à Lina. Eu ouço ela rir lá fora e tenho que largar o que estou fazendo.
+@espera 1.4
+dalva triste: Eu sinto muita falta dele. Eu nem me despedi.
+@espera 1.6
+heroi: Ele ia gostar de saber.
+@da carrot 2
+@espera 0.8
+dalva calma: Leva cenoura, meu bem. Já lavei. Dessa vez vai sem o botão.
+
+[sopa_bento]
+@segue heroi
+@vira heroi bento
+@vira bento heroi
+heroi: Bento, você conheceu o meu pai?
+bento: Ele me ensinou a nadar.
+heroi: Sério?
+bento: Me empurrou no rio. Eu aprendi no caminho.
+@espera 1
+bento: A gente tinha uma cabana. Ele era o rei, e eu era o cavalo.
+heroi: Por que você era o cavalo?
+bento: A cabana era dele.
+@espera 1.6
+@vira bento sul
+bento: Quando ele foi embora, eu já era homem feito. Chorei que nem bezerro, atrás do galinheiro, pra Rosa não ver.
+@espera 1.4
+heroi: E ela viu?
+bento: Trouxe um lenço e não falou nada. Casei bem.
+@espera 1.2
+@vira bento heroi
+bento: Era o meu melhor amigo. Eu devia ter escrito pra ele. A gente sempre acha que dá tempo.
+@da kale 2
+@espera 0.8
+bento: Leva couve. Leva mais uma. Ele comia crua, o doido.
+
+[sopa_cecilia]
+@segue heroi
+@vira heroi cecilia
+@vira cecilia heroi
+heroi: Dona Cecília, a senhora lembra da sopa do meu pai?
+cecilia feliz: Lembro do TOMATE! Ele comprava comigo e pagava com verso!
+heroi: Verso?
+cecilia: Verso RUIM! Rimava tomate com abacate!
+heroi: E com o que mais rima?
+cecilia surpresa: Foi o que ELE falou!
+@espera 1.6
+cecilia triste: Eu guardei todos. Tão na gaveta das contas, que é pra eu não chorar fazendo conta.
+@espera 1
+heroi: E adianta?
+cecilia triste: Não.
+@espera 1.6
+heroi: Ele tinha um segredo pra sopa. Ele contou pra senhora?
+cecilia calma: Falou que contava no dia que eu casasse.
+@espera 0.8
+cecilia feliz: Aí eu não casei, né? Fiquei sem marido e sem sopa!
+@da tomato 1
+@espera 0.8
+cecilia: Leva. Paga com verso.
+heroi: Tomate... abacate.
+cecilia feliz: Igualzinh{o|a}!
+
+[sopa_panela]
+@segue heroi
+@escuro
+@tira carrot 2
+@tira kale 2
+@tira tomato 1
+@poe lina c:334,146 norte
+@poe heroi c:376,146 norte
+@claro
+@espera 0.6
+lina: Eu corto.
+heroi: Você mexe. Eu corto.
+lina brava: Você sempre corta.
+heroi: Eu sempre tenho dez dedos.
+@som Water
+@espera 0.8
+@pergunta panela
+> Primeiro a cenoura, que é mais dura. | cenoura
+> Primeiro o tomate, pra fazer o caldo. | tomate
+> Tudo de uma vez. Ele era assim. | tudo
+:cenoura
+lina: Ele nunca fez assim.
+heroi: Assim dá certo.
+lina calma: É. Por isso que ele não fazia.
+@vai sal
+:tomate
+lina: Tomate, abacate...
+heroi: Você também?
+lina feliz: Ele cantava isso no banho.
+@vai sal
+:tudo
+@som Water
+lina feliz: Isso! E ele falava "vai com Deus" pra panela!
+heroi: Vai com Deus.
+@vai sal
+:sal
+@som BubblePop
+@espera 1.2
+lina: Agora o sal.
+@pergunta sal
+> Uma pitada. | pouco
+> Um punhado, igual a ele. | muito
+:pouco
+lina: Só isso?
+heroi: É o certo.
+@vai mesa
+:muito
+lina surpresa: TUDO ISSO?
+heroi: Ele fazia assim. De olho fechado.
+@vai mesa
+:mesa
+@som BubblePop
+@espera 0.8
+@escuro
+@espera 1
+@poe heroi c:312,228 norte
+@poe lina c:364,196 oeste
+@claro
+@espera 0.8
+@som Eat
+@espera 1.6
+@se Escolha:sal=muito salgada
+lina calma: Tá boa.
+heroi: Tá.
+@espera 2
+lina triste: Faltou alguma coisa.
+heroi: Sal?
+@vai falta
+:salgada
+lina surpresa: Tá HORRÍVEL.
+@espera 0.8
+heroi: Tá igual.
+@espera 0.8
+lina feliz: Tá IGUAL!
+@espera 2.2
+lina triste: Mas faltou alguma coisa.
+heroi: Mais sal?
+@vai falta
+:falta
+@espera 0.8
+lina: Não. Ele assobiando.
+@espera 2.4
+heroi: Eu esqueci a música.
+@espera 1.4
+lina calma: Eu não.
+@som WhistleOff
+@espera 3.8
+heroi: Isso aí é um passarinho caindo da árvore.
+lina feliz: É a MÚSICA! Faz melhor, então!
+@espera 1.4
+@som Whistle
+@espera 4
+lina surpresa: ...Você lembrou.
+@espera 2.2
+lina triste: Você não chorou no enterro.
+heroi: Nem você.
+@espera 2
+lina triste: Eu tava esperando você.
+@espera 2
+@pergunta chorou
+> Chorar. | chorar
+> Abraçar ela e segurar o choro. | segurar
+> Eu não podia. Eu tinha que cuidar de você. | verdade
+:chorar
+ninguem: Você chora. Sem jeito nenhum, com a colher na mão.
+@anda lina c:338,230 1.6
+@vira lina heroi
+@vira heroi lina
+@espera 1
+ninguem: A Lina encosta a testa no seu braço e chora também.
+@espera 1.4
+lina triste: Eu sinto falta dele todo dia. Até nos dias que eu esqueço.
+heroi: Eu também.
+@vai fim
+:segurar
+@anda lina c:338,230 1.6
+@vira lina heroi
+@vira heroi lina
+@espera 0.8
+ninguem: Você abraça a Lina com força. Ela chora. Você olha para o teto.
+@espera 1.4
+lina triste: Pode chorar também, tá? Eu não conto pra ninguém.
+heroi: Eu sei.
+@espera 1.2
+lina fechada: Você sempre fala que sabe.
+@vai fim
+:verdade
+@espera 1.6
+lina triste: Eu sou pequena. Eu não sou de vidro.
+@anda lina c:338,230 1.6
+@vira lina heroi
+@vira heroi lina
+@espera 1.2
+heroi: Desculpa.
+lina: Da próxima vez a gente chora junto. Combinado?
+heroi: Combinado.
+@espera 1
+ninguem: A próxima vez é agora mesmo.
+@vai fim
+:fim
+@espera 2
+@som WhistleBoth
+@espera 4.2
+lina feliz: A sopa esfriou.
+heroi: A dele também esfriava.
+@espera 1
+lina calma: Eu vou escrever a receita. Pra gente não perder.
+heroi: E o que você vai pôr?
+lina feliz: Cenoura, couve, tomate, sal demais. E assobiar.
+@escuro
+@som Page
+@lembra Receita
+@espera 1
+@poe lina c:176,196 oeste
+@da father_soup 3
+@claro
+@espera 0.4
+
+# ------------------------------------------------------------ as noites com a Lina: as três coisas, e o café do dia seguinte
+
+[noite_tres]
+@segue heroi
+@escuro
+@hora 22
+@poe heroi c:78,178 leste
+@poe lina c:150,178 oeste
+@claro
+@espera 0.8
+lina: Três coisas.
+heroi: Que três coisas?
+lina: O pai fazia comigo, quando você trabalhava até tarde. Cada um fala três coisas do dia. Não vale mentir, e não vale "nada".
+@espera 1
+heroi: Você nunca me contou.
+lina calma: Era meu e dele.
+@espera 1.4
+lina: Agora pode ser meu e seu.
+@espera 1.2
+lina feliz: Eu começo. Uma: a sopa. Duas: você sabe assobiar. Três: hoje eu não vou ter pesadelo.
+heroi: Você ainda nem dormiu.
+lina: Mas eu já sei.
+@espera 0.8
+heroi: Uma: os versos do pai. Duas: a sua receita. Três...
+@pergunta tres
+> Eu senti saudade, e foi bom. | saudade
+> Eu tenho medo de não saber cuidar de você. | medo
+> Tomate não rima com mais nada. | riso
+:saudade
+@espera 1
+lina calma: É, né? Dói gostoso.
+@vai dormir
+:medo
+@espera 1.4
+lina calma: Eu também tenho medo de não saber cuidar de você.
+@espera 1
+lina feliz: Mas a gente tá indo bem.
+@vai dormir
+:riso
+lina feliz: Eu vou achar. Você vai ver. Eu vou achar uma.
+@vai dormir
+:dormir
+@espera 1
+lina: Boa noite, {nome}.
+heroi: Boa noite, Lina.
+@escuro
+@espera 1
+@amanhece
+@poe heroi c:312,228 norte
+@poe lina c:364,196 oeste
+@claro
+@espera 0.6
+@se Escolha:tres=medo cuidado
+@se Escolha:tres=riso rima
+lina feliz: Eu sonhei com ele. Ele reclamou do sal.
+heroi: Faltou?
+lina: Faltou!
+@vai cafe
+:cuidado
+lina feliz: Eu fiz o café! Quer dizer, eu esquentei a água.
+heroi: Tá ótima essa água.
+lina calma: Viu? Eu cuido de você.
+@vai cafe
+:rima
+lina surpresa: CHOCOLATE!
+heroi: Bom dia.
+lina feliz: Tomate, abacate, CHOCOLATE! Eu pensei a noite inteira!
+@vai cafe
+:cafe
+@espera 0.8
+
+[noite_dente]
+@segue heroi
+@escuro
+@hora 22
+@poe heroi c:78,178 leste
+@poe lina c:150,178 oeste
+@claro
+@espera 0.6
+lina: Três coisas. Uma: o dente do Miguel caiu. Duas: ele perdeu o dente. Três: a gente achou, e ele me deu.
+heroi: Ele te deu um dente?
+lina feliz: Ele falou que é porque eu sou a melhor amiga dele.
+@espera 1.2
+lina calma: Eu nunca fui a melhor amiga de ninguém.
+@espera 1.6
+heroi: E como é?
+lina feliz: Dá vontade de correr.
+@espera 1.4
+lina: {nome}... a gente vai ficar aqui? De verdade?
+@pergunta ficar
+> Vai. Aqui é a nossa casa. | casa
+> Enquanto você estiver feliz. | feliz
+> Eu ainda não sei, Lina. | sei
+:casa
+lina feliz: Então eu posso pregar mais desenho?
+heroi: Pode pregar na parede toda.
+@vai dormir
+:feliz
+@espera 1
+lina calma: Eu tô. Só fico triste às vezes, no meio. Pode?
+heroi: Pode. Eu também fico.
+@vai dormir
+:sei
+@espera 1.4
+lina triste: Tá. Mas quando você souber, fala pra mim primeiro. Antes de falar "vai arrumar a mala".
+heroi: Prometo.
+@vai dormir
+:dormir
+@espera 1
+lina: Agora as suas.
+heroi: Uma: um dente. Duas: a sua cara contando do dente. Três: boa noite.
+lina brava: "Boa noite" não vale!
+@escuro
+@espera 1
+@amanhece
+@poe heroi c:312,228 norte
+@poe lina c:364,196 oeste
+@claro
+@espera 0.6
+@se Escolha:ficar=sei talvez
+lina feliz: Eu dei um lugar pro dente. Tá na janela, tomando sol.
+heroi: Dente toma sol?
+lina: Esse toma.
+@vai cafe
+:talvez
+lina: Eu pensei. Se a gente for embora, o Miguel pode ir junto?
+heroi: A mãe dele ia sentir falta.
+@espera 1
+lina calma: É. Falta é ruim.
+@vai cafe
+:cafe
+@espera 0.8
+
+[noite_voz]
+@segue heroi
+@escuro
+@hora 22
+@poe heroi c:78,178 leste
+@poe lina c:150,178 oeste
+@claro
+@espera 1
+lina triste: Hoje eu só tenho uma coisa.
+heroi: Uma vale.
+@espera 1.6
+lina triste: Eu tentei lembrar a voz do pai, e não veio. Veio o assobio. A voz, não.
+@espera 2
+lina triste: E se eu esquecer ele inteiro?
+@pergunta voz
+> Imitar o jeito dele de falar. | imitar
+> Contar uma história dele. | historia
+> Sentar do lado dela, sem dizer nada. | ficar
+:imitar
+heroi: "Lina, minha flor, quem foi que pôs o sapato no forno?"
+@espera 1.2
+lina surpresa: ...Faz de novo.
+heroi: "Foi o gato? A gente nem TEM gato!"
+lina feliz: É ASSIM! É assim mesmo!
+@espera 1.6
+lina triste: Obrigada.
+@vai dormir
+:historia
+heroi: No dia que você nasceu, ele saiu correndo pra contar pra rua inteira. De meia.
+lina: Só de meia?
+heroi: Uma só. A outra tava na mão, e ele abanava ela.
+lina feliz: Conta de novo a parte da meia.
+@espera 1.2
+heroi: Se você esquecer, eu lembro. Se eu esquecer, você lembra. Tá bom?
+lina calma: Tá bom.
+@vai dormir
+:ficar
+@anda heroi c:128,182 1.2
+@vira heroi lina
+@espera 2.4
+ninguem: A Lina deita a cabeça no seu ombro. O fogo estala.
+@espera 2
+lina calma: Ele também ficava assim. Sem falar.
+@espera 1.2
+lina feliz: ...Lembrei.
+@vai dormir
+:dormir
+@espera 1.4
+@som Whistle
+@espera 4
+@escuro
+@espera 1
+@amanhece
+@poe heroi c:312,228 norte
+@poe lina c:364,196 oeste
+@claro
+@espera 0.6
+lina feliz: Hoje eu lembrei dele antes de abrir o olho.
+heroi: E o que ele falou?
+lina: "Levanta, minha flor, que o sol já lavou o rosto."
+@espera 1.6
+heroi: É. Era assim que ele falava.
+@espera 0.8

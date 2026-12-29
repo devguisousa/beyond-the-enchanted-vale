@@ -340,6 +340,16 @@ comeca Cena:cap5_folha
   A Edith disse que ele vai jurar que jogou no rio.
 fim Os três pedaços se encaixam sem cola. O Ambrose guardou o dele no bolso esse tempo todo, e viu o meu pai procurar no rio.
 
+[sopa] A sopa do pai
+comeca Cena:cap5_ambrose
+- Voltar para casa e ver a Lina | Cena:sopa_ideia
+  A pedra pode esperar até amanhã. Hoje eu quero ir para casa.
+- Perguntar da receita ({feitos}/3): à Dalva, ao Bento e à Cecília | Cena:sopa_dalva, Cena:sopa_bento, Cena:sopa_cecilia
+  A Lina está com saudade da sopa dele. Eu também estou, e nunca tinha dito.
+- Cozinhar com a Lina, em casa | Cena:sopa_panela
+  Três pessoas que gostavam dele. Eu não sabia que ele fazia verso.
+fim {se Escolha:sal=muito;Ficou horrível. Ficou igual.;Ficou boa demais. A dele era pior, e era melhor.} A Lina escreveu a receita, e assobiar é um dos ingredientes.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -468,3 +478,12 @@ fim Os três pedaços se encaixam sem cola. O Ambrose guardou o dele no bolso es
 @fala MaelisFirstMeeting > cap5_maelis | Cena:cap5_folha
 @fala EdithFirstMeeting > cap5_edith | Cena:cap5_folha
 @fala AmbroseFirstMeeting > cap5_ambrose | Cena:cap5_maelis, Cena:cap5_edith
+@perto House_Inside_Arrival 4 0-24 > sopa_ideia | Cena:cap5_ambrose
+@fala DalvaFirstMeeting > sopa_dalva | Cena:sopa_ideia
+@fala BentoFirstMeeting > sopa_bento | Cena:sopa_ideia
+@fala CeciliaFirstMeeting > sopa_cecilia | Cena:sopa_ideia
+@perto House_Inside_Arrival 4 0-24 > sopa_panela | Cena:sopa_dalva, Cena:sopa_bento, Cena:sopa_cecilia
+# as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
+@dorme cama > noite_tres | Cena:sopa_panela
+@dorme cama > noite_dente | Cena:noite_tres
+@dorme cama > noite_voz | Cena:noite_dente
