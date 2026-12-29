@@ -42,7 +42,7 @@ def distancias(dentro, w, h):
     return D, cima, baixo
 
 
-def desenhar(w, h, forma, corrente=None, sem=1, pedras=(), barranco=7, fluxo=None, vau=None):
+def desenhar(w, h, forma, corrente=None, sem=1, pedras=(), barranco=7, fluxo=None, vau=None, passo_quadro=1):
     """fluxo(sorte, lado, t) devolve ponto e direção de um reflexo que segue o leito. vau(x, y) diz onde a água é rasa e dá pé.
 
     forma(x, y) > 0 é água. corrente(x, y) devolve a posição ao longo e através do rio; sem ela, é lago."""
@@ -54,7 +54,7 @@ def desenhar(w, h, forma, corrente=None, sem=1, pedras=(), barranco=7, fluxo=Non
     for _ in range(sum(map(sum, dentro)) // 260 if fluxo else w * h // (150 if corrente else 210)):
         tracos.append((r.randrange(w), r.randrange(h), r.randrange(4, 13), r.randrange(QUADROS), r.random()))
     quadros = []
-    for k in range(QUADROS):
+    for k in range(0, QUADROS, passo_quadro):
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); px = im.load(); f = k / QUADROS * 2 * math.pi
         for y in range(h):
             for x in range(w):

@@ -14,6 +14,7 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 import agua  # noqa: E402
+import lago  # noqa: E402,F401  (idem, para o Lago Fundo)
 import bosque  # noqa: E402,F401  (põe as peças do Bosque na lista de ruinas)
 import mapa  # noqa: E402
 import montar as m  # noqa: E402
@@ -94,6 +95,26 @@ REGIOES = {
         "veios": [("minerio_ferro", "mina", -7, 1), ("minerio_ferro", "mina", 7, 1), ("minerio_ferro", "mina", 6, -2), ("minerio_cobre", "mina", -6, -2), ("minerio_ferro", "gruta1", 3.4, 1), ("minerio_ferro", "gruta2", 4, 1), ("minerio_pedra", "mirante", 5, 1), ("minerio_ferro", "cume", 9, 1)],
         "baus": [("segredo1", 300, "iron_bar", 6), ("segredo2", 260, "iron_ore", 12), ("segredo3", 240, "cave_mushroom", 12), ("mina", 260, "iron_bar", 4, 8, 2.6), ("cume", 320, "iron_bar", 6, -5, -.6), ("vila_velha", 200, "iron_ore", 8, 11, -1)],
     },
+    # a água fica no meio e tudo se vê do outro lado: a casa de barcos aparece logo na chegada, e só se chega nela dando a volta
+    "lago": {
+        "nome": "Lago Fundo", "tam": (120, 88), "sem": 89, "bioma": "lago", "nivel": (10, 14), "mata": (("arvore1", 5), ("arvore3", 3), ("arvore4", 2), ("arvore7", 2)),
+        "lugares": {"chegada": (60, 6, 5, 4), "mirante": (60, 19, 7.5, 4.4), "praia": (60, 27.6, 5, 3), "vila": (31, 41, 12, 11), "secadouro": (19, 57, 8, 5), "ponta": (30, 69, 8.5, 5.6), "barcos": (62, 81, 10, 4.6), "salgueiros": (92, 64, 9, 6.4), "rancho": (97, 41, 10.5, 7.4), "pe_vila": (38.6, 49.6, 3, 2), "pe_rancho": (87, 45.4, 3, 2), "ilhota": (66, 46, 4.4, 3), "segredo1": (105, 14, 4, 3), "segredo2": (7, 76, 4, 3), "segredo3": (106, 80, 4, 3)},
+        "trilhas": [("chegada", "mirante", 1.1), ("mirante", "praia", .9), ("mirante", "vila", 1), ("mirante", "rancho", .9), ("vila", "secadouro", .8), ("vila", "pe_vila", .8), ("rancho", "pe_rancho", .8), ("secadouro", "ponta", .7), ("ponta", "barcos", .6), ("barcos", "salgueiros", .8), ("salgueiros", "rancho", .8), ("rancho", "segredo1", "s"), ("secadouro", "segredo2", "s"), ("salgueiros", "segredo3", "s")],
+        "saidas": [("vale", "chegada", (60, 0), "norte")],
+        # elipses (x, y, raio x, raio y), a ilha, os trapiches por onde se anda e o caminho que aparece quando a água baixa
+        "lago": {"formas": [(62, 47, 21, 16), (62, 64, 8.4, 9.4)], "ilha": (66, 46, 5, 3.6), "cais": [(39.6, 49, 51.4, 50.6), (76.8, 44.6, 85.4, 46.2), (59.2, 29, 60.8, 35)], "baixio": [(50.6, 50), (54, 50.6), (58, 49), (62, 47), (66, 46), (70.4, 46.6), (74, 46), (77.8, 45.4)]},
+        "objetos": [("mirante", "banco", -2.6, -1.2, "lago_vista"), ("mirante", "placa", 3.4, -1.8), ("chegada", "lampiao", -3.2, 1), ("praia", "cais_barcos", 0, 4.5), ("praia", "barco_virado", -3.6, .4, "lago_virado"),
+                    ("vila", "casa_estaca3", 11, -5.5, "lago_boias"), ("vila", "casa_estaca1", -2.5, -6, "lago_remos"), ("vila", "casa_fechada", 4.4, .9, "lago_fechada"), ("vila", "casa_estaca2", -7, 2.5, "lago_casa_rede"), ("vila", "poco", -1.8, 3.4), ("vila", "varal_rede", 2.6, 5.6, "lago_rede"), ("vila", "espinhel", 7.6, 5), ("vila", "barril", 1.2, -5.6), ("vila", "lampiao", 5.8, 7.4), ("vila", "barco_virado", 2.4, 10),
+                    ("vila", "cais_vila", 14.5, 9), ("vila", "barco_afundado1", 13.4, 7.3, "lago_amarrado"), ("vila", "barco_afundado2", 18.4, 11.6), ("vila", "barco_afundado3", 22.2, 8.6),
+                    ("secadouro", "varal_peixe", -3.4, -1.4, "lago_varal"), ("secadouro", "varal_peixe", 1.2, -2), ("secadouro", "varal_peixe", -1.4, 1.8), ("secadouro", "varal_rede", 4.6, 1.2), ("secadouro", "caixote", -5.6, .8),
+                    ("ponta", "casa_ponta", .6, -1.4, "lago_ponta"), ("ponta", "cerca", -5, 2.6), ("ponta", "salgueiro", 6.2, 1.4), ("barcos", "casa_barcos", 0, -.4, "lago_barcos"), ("barcos", "caixote", 5, .4), ("barcos", "barril", 6.2, .2), ("barcos", "espinhel", -5, .6), ("barcos", "lampiao", -4, 2.4),
+                    ("salgueiros", "salgueiro", -4.6, -1.6), ("salgueiros", "salgueiro", 2.2, -2.8), ("salgueiros", "salgueiro", 5.4, 2.6), ("salgueiros", "tora_assento", -1.4, 1.2, "lago_salgueiros"),
+                    ("rancho", "rancho", 1, -1.4), ("rancho", "fogueira", -4.6, 1.6), ("rancho", "tora_assento", -6.8, .4), ("rancho", "varal_rede", 6.8, 2.2, "lago_varal_otavio"), ("rancho", "barco_margem", -7.4, 5.4), ("rancho", "cais_rancho", -16, 4.8), ("rancho", "caixote", 5.4, -1.2), ("rancho", "espinhel", -2, 3.4), ("rancho", "salgueiro", 8.2, -3), ("ilhota", "salgueiro", .6, -.4)],
+        "textos": [("mirante", "lago_placa", 3.4, -1.8)],
+        "monstros": [("fungo", "secadouro", 3), ("afogado", "barcos", 2), ("enraizado", "salgueiros", 1), ("slime", "salgueiros", 2)],
+        "veios": [("minerio_ferro", "segredo2", 2, 0), ("minerio_cobre", "ponta", -6, -1.6), ("minerio_pedra", "salgueiros", 7, -1.4)],
+        "baus": [("segredo1", 130, "iron_ore", 6), ("segredo2", 150, "cave_mushroom", 8), ("segredo3", 170, "iron_bar", 3), ("ilhota", 260, "iron_bar", 5, -1.8, .9)],
+    },
 }
 RAIO = {"carpintaria": 4.4, "cabana": 4.0, "casa_pedra": 4.0, "moinho": 3.2, "gruta": 2.4, "carroca": 1.5, "toras": 1.5, "cerca": 2.2, "muro": 2.1, "poco": 1.4, "feno": 1.1, "banco": 1.0}
 GRANDES = ("carpintaria", "cabana", "casa_pedra", "moinho", "gruta")
@@ -114,7 +135,7 @@ class Regiao:
         s.id, s.d = id_, REGIOES[id_]; s.C, s.L = s.d["tam"]; s.r = random.Random(s.d["sem"]); s.n1, s.n2 = m.base.ruido(s.d["sem"], 5), m.base.ruido(s.d["sem"] + 1, 2.3); lug = s.d["lugares"]
         s.trilhas = [curva(lug[a][:2], lug[b_][:2], s.r, .55 if w == "s" else w) + (w == "s",) for a, b_, w in s.d["trilhas"]]
         s.trilhas += [([lug[de][:2], (p[0], p[1])], 1.1, False) for _, de, p, _ in s.d["saidas"]]
-        s.agua = agua.curva_suave([(x * T, y * T) for x, y in s.d["riacho"]["linha"]]) if "riacho" in s.d else []; s.perto_agua = {}
+        s.agua = agua.curva_suave([(x * T, y * T) for x, y in s.d["riacho"]["linha"]]) if "riacho" in s.d else []; s.perto_agua = {}; s.lago, s.rio_memo = s.d.get("lago"), {}
         for a, b_ in s.agua:
             s.perto_agua.setdefault((int(a // 128), int(b_ // 128)), []).append((a / T, b_ / T))
         s.segs = [(a, b_, w, sec) for P, w, sec in s.trilhas for a, b_ in zip(P, P[1:])]; s.memo = {}
@@ -130,16 +151,32 @@ class Regiao:
         k = (round(x * 4), round(y * 4))
         if k not in s.memo:
             s.memo[k] = min(s.lugar(x, y) + (s.n1(x, y) - .5) * 2.2, s.trilha(x, y) - .7 + (s.n2(x, y) - .5) * .5)
+            if s.lago:
+                s.memo[k] = min(s.memo[k], max(s.rio(x, y) - 3.4 + (s.n2(x, y) - .5) * 1.6, -2.2))
         return s.memo[k]
 
     def rio(s, x, y):
         """Distância até a margem, em tiles: negativa é água. Longe dela, um número grande."""
+        if s.lago:
+            return -s.lamina(x, y)
         i, j = int(x // 4), int(y // 4); q = [math.hypot(x - a, y - b_) for u in (-1, 0, 1) for v in (-1, 0, 1) for a, b_ in s.perto_agua.get((i + u, j + v), ())]
         return min(q) - s.d["riacho"]["meia"] if q else 99
 
+    def lamina(s, x, y):
+        """Quanto falta para a margem do lago, em tiles: positivo é dentro da água."""
+        d = max((1 - math.hypot((x - a) / rx, (y - b_) / ry)) * min(rx, ry) for a, b_, rx, ry in s.lago["formas"]) + (s.n1(x * 1.7, y * 1.7) - .5) * 2.4 + (s.n2(x * 2.2, y * 2.2) - .5) * .5
+        a, b_, rx, ry = s.lago["ilha"]; return min(d, (math.hypot((x - a) / rx, (y - b_) / ry) - 1) * min(rx, ry) + (s.n1(x * 2 + 40, y * 2) - .5) * 1.1)
+
+    def no_cais(s, x, y):
+        return bool(s.lago) and any(a <= x <= c_ and b_ <= y <= d for a, b_, c_, d in s.lago["cais"])
+
+    def no_baixio(s, x, y):
+        """O caminho entre a vila, a ilhota e o rancho, que só existe com a água baixa."""
+        P = s.lago["baixio"] if s.lago else []; return any(mapa.dist_segmento((x, y), a, b_) < 1.05 for a, b_ in zip(P, P[1:]))
+
     def seco(s, x, y):
         """Onde a água não barra: fora dela, na ponte e no vau."""
-        return s.rio(x, y) > .1 or any(abs(x - a) < l and abs(y - b_) < 2.6 for a, b_, l in s.passagens())
+        return s.rio(x, y) > .1 or s.no_cais(x, y) or any(abs(x - a) < l and abs(y - b_) < 2.6 for a, b_, l in s.passagens())
 
     def passagens(s):
         return [(a, b_, q - .55) for a, b_, q in s.d["riacho"]["vaus"]] + [(*s.d["lugares"]["ponte"][:2], .98)] if s.agua else []
@@ -178,9 +215,11 @@ class Regiao:
         def cabe(x, y, e):
             i, j = int(x // 4), int(y // 4)
             return all(math.hypot(x - a, (y - b_) * 1.5) > e for u in (-1, 0, 1) for v in (-1, 0, 1) for a, b_ in celas.get((i + u, j + v), ()))
-        aberto = s.d["bioma"] in ("vento", "cinza")
+        aberto = s.d["bioma"] in ("vento", "cinza"); mancha0 = m.base.ruido(s.d["sem"] + 31, 6)
         for _ in range(int(s.C * s.L * 3.2)):                          # mata fechada
             x, y = r.uniform(-1, s.C + 1), r.uniform(1, s.L + 4); f = s.fora(x, y)
+            if s.lago and s.rio(x, y) < 11 and not (s.rio(x, y) > 5.5 and mancha0(x, y) > .72):
+                continue
             if f < 1.0 or s.rio(x, y) < 1.1 or tapa(x, y, True) or not cabe(x, y, 2.5 if f < 6 else 3.0):
                 continue
             o.append((r.choices(nomes, pesos)[0], x, y)); celas.setdefault((int(x // 4), int(y // 4)), []).append((x, y))
@@ -198,6 +237,10 @@ class Regiao:
             x, y = r.uniform(.6, s.C - .6), r.uniform(1.2, s.L - .4)
             if (s.fora(x, y) < 1.2 or s.rio(x, y) < 3) and s.rio(x, y) > .35 and s.trilha(x, y, False) > .5 and mancha(x, y) > .42 and livre(x, y, .35):
                 o.append((r.choices(RASTEIRAS, (7, 7, 5, 5 if s.d["bioma"] == "sombra" else 1, 2, 2, 2, 2) if s.d["bioma"] not in ("neve", "cinza") else (6, 7, 6, 0, 0, 0, 0, 0))[0], x, y))
+        for _ in range(900 if s.lago else 0):                          # taboas em touceiras na beira, longe dos trapiches
+            x, y = r.uniform(38, 87), r.uniform(28, 76)
+            if -.9 < s.rio(x, y) < .8 and mancha(x, y) > .50 and not s.no_baixio(x, y) and livre(x, y, .5) and all(not (a - 1.4 < x < c_ + 1.4 and b_ - 1 < y < d + 1.8) for a, b_, c_, d in s.lago["cais"]) and all(math.hypot(x - a, y - b_) > .7 for n, a, b_ in o[-40:] if n == "taboa"):
+                o.append(("taboa", x, y))
         for l in s.d.get("trigo", ()):                                 # fileiras de trigo seco, com falhas
             a, b_, rx, ry = s.d["lugares"][l]
             for j in range(int(-ry * .8 / .7), int(ry * .8 / .7) + 1):
@@ -217,9 +260,12 @@ class Regiao:
 
     def paredes(s):
         """Caixas que fecham a mata: linhas de tiles bloqueados, juntas quando se repetem embaixo."""
-        mata = [[s.fora(i + .5, j + .5) > .9 for i in range(s.C)] for j in range(s.L)]; s.B = [[mata[j][i] or not s.seco(i + .5, j + .5) for i in range(s.C)] for j in range(s.L)]
+        mata = [[s.fora(i + .5, j + .5) > .9 and not (s.lago and (s.rio(i + .5, j + .5) < .1 or s.no_cais(i + .5, j + .5))) for i in range(s.C)] for j in range(s.L)]; s.B = [[mata[j][i] or not s.seco(i + .5, j + .5) for i in range(s.C)] for j in range(s.L)]
         tx, ty = s.d["riacho"]["tronco"] if s.agua else (0, 0); banda = lambda x, y: abs(x - tx) < 2.6 and abs(y - ty) < .5
-        s.caixas_agua = s.juntar([[not mata[j // 2][i // 2] and not s.seco(i / 2 + .25, j / 2 + .25) and not banda(i / 2 + .25, j / 2 + .25) for i in range(s.C * 2)] for j in range(s.L * 2)], T // 2) if s.agua else []
+        s.caixas_baixio = s.juntar([[s.no_baixio(i / 2 + .25, j / 2 + .25) and not s.seco(i / 2 + .25, j / 2 + .25) for i in range(s.C * 2)] for j in range(s.L * 2)], T // 2) if s.lago else []
+        if s.lago:
+            s.B_baixa = [[mata[j][i] or not (s.seco(i + .5, j + .5) or s.no_baixio(i + .5, j + .5)) for i in range(s.C)] for j in range(s.L)]; banda = s.no_baixio
+        s.caixas_agua = s.juntar([[not mata[j // 2][i // 2] and not s.seco(i / 2 + .25, j / 2 + .25) and not banda(i / 2 + .25, j / 2 + .25) for i in range(s.C * 2)] for j in range(s.L * 2)], T // 2) if s.agua or s.lago else []
         return s.juntar(mata, T)
 
     @staticmethod
@@ -244,14 +290,20 @@ class Regiao:
         return [(x0 * T, y0 * T, (x1 - x0) * T, (y1 - y0) * T) for x0, y0, x1, y1 in prontas]
 
     def conferir(s, _, pontos):
+        """Tudo precisa ser alcançado a pé. No lago, a ilhota só com a água baixa, e o resto sem depender disso."""
         solidos = {(int(x + dx), int(y - .3)) for n, x, y in s.fixos() if n not in RUINAS for dx in ((-RAIO[n] * .6, 0, RAIO[n] * .6) if n in GRANDES else (0,))} | {(i, j) for n, x, y in s.fixos() if n in RUINAS for a, d, w, h in RUINAS[n][2] for i in range(int(x + a / T + .3), int(x + (a + w) / T - .3) + 1) for j in range(int(y - (d + h) / T + .2), int(y - d / T - .1) + 1)}; x, y = s.d["lugares"][s.d["saidas"][0][1]][:2]; fila, visto = deque([(int(x), int(y))]), {(int(x), int(y))}
-        while fila:
+        def espalhar(B):
+          while fila:
             i, j = fila.popleft()
             for u, v in ((i + 1, j), (i - 1, j), (i, j + 1), (i, j - 1)):
-                if 0 <= u < s.C and 0 <= v < s.L and (u, v) not in visto and not s.B[v][u] and (u, v) not in solidos:
+                if 0 <= u < s.C and 0 <= v < s.L and (u, v) not in visto and not B[v][u] and (u, v) not in solidos:
                     visto.add((u, v)); fila.append((u, v))
-        perto = lambda x, y: any((int(x) + a, int(y) + b_) in visto for a in (-1, 0, 1) for b_ in (-1, 0, 1)); alvos = [(n, q[0], q[1]) for n, q in s.d["lugares"].items()] + [("saída " + d, min(s.C - 1, p[0]), min(s.L - 1, p[1])) for d, _, p, _ in s.d["saidas"]] + [("ponto", x, y) for x, y in pontos]
-        ruins = [a for a in alvos if not perto(a[1], a[2])]; assert not ruins, (s.id, ruins)
+        espalhar(s.B); perto = lambda x, y: any((int(x) + a, int(y) + b_) in visto for a in (-1, 0, 1) for b_ in (-1, 0, 1)); alvos = [(n, q[0], q[1]) for n, q in s.d["lugares"].items()] + [("saída " + d, min(s.C - 1, p[0]), min(s.L - 1, p[1])) for d, _, p, _ in s.d["saidas"]] + [("ponto", x, y) for x, y in pontos] + ([("trapiche", (a + c_) / 2, (b_ + d) / 2) for a, b_, c_, d in s.lago["cais"]] if s.lago else [])
+        ruins = [a for a in alvos if not perto(a[1], a[2])]
+        if s.lago:
+            na_ilha = lambda a: math.dist(a[1:], s.lago["ilha"][:2]) < 5.5
+            assert ruins and all(map(na_ilha, ruins)), (s.id, ruins); fila.append((int(x), int(y))); visto.clear(); visto.add(fila[0]); espalhar(s.B_baixa); ruins = [a for a in alvos if not perto(a[1], a[2])]
+        assert not ruins, (s.id, ruins)
 
 
 def sem_mexer_na_agua(im, feito):
@@ -267,6 +319,8 @@ def sem_mexer_na_agua(im, feito):
 def riachos(pasta_regioes, id_):
     """Desenha o riacho em pedaços, cada um recortado no seu tamanho. Devolve [{art, x, y, frames}]."""
     s = Regiao(id_); d = s.d.get("riacho"); lista = []
+    if s.lago:
+        return lagoa(s, f"{pasta_regioes}/{id_}")
     if not d:
         return lista
     qs, x0, y0 = agua.riacho(s.agua, lambda t: d["meia"] * T * (.82 + .30 * min(1, t * 2.2) + .07 * math.sin(t * 31)), 7, [(a * T, b_ * T, q * T) for a, b_, q in d["vaus"]], [(a * T, b_ * T, t) for a, b_, t in d["pedras"]]); P = f"{pasta_regioes}/{id_}"
@@ -278,6 +332,30 @@ def riachos(pasta_regioes, id_):
         for k, im in enumerate(qs):
             z = im.crop((a, q[1], min(im.width, a + 256), q[3])); sem_mexer_na_agua(z, recolorir(z, s.d["bioma"], True)).save(f"{P}/riacho{i}_{k}.png")
     return lista
+
+
+def lagoa(s, P):
+    """O lago em ladrilhos de 256, com quatro quadros: água parada se mexe pouco. Ladrilho vazio não é gravado."""
+    F = s.lago["formas"]; x0, y0 = int(min(a - rx for a, _, rx, _ in F) - 2) * T, int(min(b_ - ry for _, b_, _, ry in F) - 2) * T; w, h = int(max(a + rx for a, _, rx, _ in F) + 3) * T - x0, int(max(b_ + ry for _, b_, _, ry in F) + 3) * T - y0; lista = []
+    qs = agua.desenhar(w, h, lambda x, y: s.lamina((x + x0) / T, (y + y0) / T), None, s.d["sem"], [(int(a * T) - x0, int(b_ * T) - y0, t) for a, b_, t in s.lago.get("pedras", ())], 7, passo_quadro=2)
+    n9 = m.base.ruido(s.d["sem"] + 50, 44); prof = {}
+    def afundar(im, ox, oy):                                            # o meio é mais escuro, em duas faixas de borda dura
+        p = im.load()
+        for y in range(im.height):
+            for x in range(im.width):
+                if p[x, y] == agua.FUNDO:
+                    k = (ox + x) // 2, (oy + y) // 2
+                    if k not in prof:
+                        u, v = k[0] * 2 / T, k[1] * 2 / T; prof[k] = max((1 - math.hypot((u - a) / rx, (v - b_) / ry)) * min(rx, ry) for a, b_, rx, ry in ((60, 54, 17, 13), (62, 64, 7.4, 8))) + (n9(k[0] * 2, k[1] * 2) - .5) * 3.4
+                    if prof[k] > .8:
+                        p[x, y] = m.base.c("#1b3c58" if prof[k] > 5.6 else "#235270")
+        return im
+    for a in range(0, w, 256):
+        for z in range(0, h, 256):
+            cs = [q.crop((a, z, min(w, a + 256), min(h, z + 256))) for q in qs]
+            if cs[0].getbbox():
+                n = f"lago{len(lista)}"; lista.append({"art": n, "x": x0 + a, "y": y0 + z, "frames": len(cs)}); [afundar(sem_mexer_na_agua(q, recolorir(q, s.d["bioma"], True)), x0 + a, y0 + z).save(f"{P}/{n}_{k}.png") for k, q in enumerate(cs)]
+    im, bx, by = lago.baixio([(a * T, b_ * T) for a, b_ in s.lago["baixio"]]); im.save(f"{P}/baixio.png"); s.canto_baixio = (bx, by); return lista
 
 
 # ------------------------------------------------------------------ biomas: a arte do vale, recolorida
@@ -302,6 +380,9 @@ def recolorir(im, bioma, chao=False, neve=1):
                 elif bioma == "cinza":
                     if planta: H, S, V = 42 + (H - 100) * .05, S * (.62 if chao else .48), V * (.92 if chao else .74)
                     else: S, V = S * .8, V * .90
+                elif bioma == "lago":                                  # verde lavado, de quem vive na névoa
+                    if planta: H, S, V = 122 + (H - 110) * .34, S * (.60 if chao else .66), min(1, V * (.98 if chao else .94))
+                    elif not chao: S, V = S * .90, V * .97
                 elif bioma == "neve":
                     if chao and planta: H, S, V = 212, .05 + (1 - V) * .30, min(1, .80 + V * .22)
                     elif planta: H, S, V = (205, .10 + (.9 - min(.9, V)) * .4, min(1, V * 1.28 + .16)) if V > .47 else (178, S * .60, V * .82)
@@ -323,13 +404,13 @@ def arte(pasta_regioes):
     """Uma pasta por bioma, só com o que a região usa."""
     from exportar_unity import sombra as fazer_sombra
     for id_, d in REGIOES.items():
-        P = f"{pasta_regioes}/{id_}"; os.makedirs(P, exist_ok=True); usados = {n for n, _ in d["mata"]} | {n for _, n, *_ in d["objetos"] if n not in RUINAS} | set(MOITAS) | set(PEDRAS) | set(RASTEIRAS) | {"arvore7"}
+        P = f"{pasta_regioes}/{id_}"; os.makedirs(P, exist_ok=True); usados = {n for n, _ in d["mata"]} | {n for _, n, *_ in d["objetos"] if n not in RUINAS} | set(MOITAS) | set(PEDRAS) | set(RASTEIRAS) | {"arvore7"} | ({"taboa"} if "lago" in d else set())
         for n in sorted({n for _, n, *_ in d["objetos"] if n in RUINAS} | {"vulto"}):
             for q in (n, ruinas.MUDA.get(n), ruinas.APAGA.get(n)):
                 if q:
-                    ims, _ = ruinas.desenhar(q); [(sem_mexer_na_agua if q == "nascente" else lambda _, feito: feito)(im, recolorir(im, d["bioma"], neve=3 if im.width > 120 and q not in ("mesa", "mesa_apagada", "plateia", "plateia2", "arvore_bonecas") else 1)).save(f"{P}/{q}{f'_{i}' if RUINAS[q][1] else ''}.png") for i, im in enumerate(ims)]
-            if n not in ("vulto", "pegadas", "cova", "ponte_riacho", "ponte_caida", "pedras_vau", "nascente", "cedro_velho"):
-                fazer_sombra(ruinas.desenhar(n)[0][0].width * (.5 if n == "arvore_bonecas" else .3 if n == "gaiola" else .94), "casa" if ruinas.desenhar(n)[0][0].width > 100 else n).save(f"{P}/{n}_sombra.png")
+                    ims, _ = ruinas.desenhar(q); [(sem_mexer_na_agua if q == "nascente" else lambda _, feito: feito)(im, recolorir(im, d["bioma"], neve=3 if im.width > 120 and q not in ("mesa", "mesa_apagada", "plateia", "plateia2", "arvore_bonecas") else 1)).save(f"{P}/{q}{f'_{i}' if RUINAS[q][1] else ''}.png") for i, im in enumerate(ims)] if q not in lago.PLANAS else [im.save(f"{P}/{q}{f'_{i}' if RUINAS[q][1] else ''}.png") for i, im in enumerate(ims)]
+            if n not in ("vulto", "pegadas", "cova", "ponte_riacho", "ponte_caida", "pedras_vau", "nascente", "cedro_velho") + lago.PLANAS:
+                fazer_sombra(ruinas.desenhar(n)[0][0].width * (.5 if n in ("arvore_bonecas", "salgueiro") else .3 if n == "gaiola" else .94), "casa" if ruinas.desenhar(n)[0][0].width > 100 else n).save(f"{P}/{n}_sombra.png")
         for n in sorted(usados):
             origem = VALE if os.path.exists(f"{VALE}/{n}.png") or os.path.exists(f"{VALE}/{n}_0.png") else VILA
             for f in sorted(os.listdir(origem)):
@@ -360,7 +441,8 @@ def exportar(pasta_dados, pasta_regioes):
                       "objects": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in sorted(o, key=lambda q: q[2])], "monsters": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in bichos], "ores": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in veios],
                       "chests": [{"x": round(x * T), "baseY": round(y * T), "coins": c_, "item": i_, "count": q} for x, y, c_, i_, q in baus], "texts": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in s.textos()],
                       "solids": [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in caixas], "gates": [{"to": para, "x": round(p[0] * T), "y": round(p[1] * T), "side": lado, "insideX": round(q_[0] * T), "insideY": round(q_[1] * T)} for para, l, p, lado in d["saidas"] for q_ in [s.dentro(l, p)]],
-                      **({"water": riachos(pasta_regioes, id_), "waterSolids": [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in s.caixas_agua], "logX": round(d["riacho"]["tronco"][0] * T), "logY": round(d["riacho"]["tronco"][1] * T)} if s.agua else {})})
+                      **({"water": riachos(pasta_regioes, id_), "waterSolids": [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in s.caixas_agua], "logX": round(d["riacho"]["tronco"][0] * T), "logY": round(d["riacho"]["tronco"][1] * T)} if s.agua else {}),
+                      **({"water": riachos(pasta_regioes, id_), "waterSolids": [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in s.caixas_agua], "shoalSolids": [{"x": x, "y": y, "width": w, "height": h} for x, y, w, h in s.caixas_baixio], "shoalX": min(int(p[0] * T) for p in s.lago["baixio"]) - 46, "shoalY": min(int(p[1] * T) for p in s.lago["baixio"]) - 46} if s.lago else {})})
         print(id_, (s.C, s.L), "objetos", len(o), "bichos", len(bichos), "caixas", len(caixas))
     fichas = []
     for n, (_, quadros, solidos, cobre, luz) in RUINAS.items():
