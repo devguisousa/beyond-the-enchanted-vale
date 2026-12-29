@@ -4234,10 +4234,10 @@ heroi: Aqui?
 ninguem: Ele risca a laje com um pedaço de carvão do bolso e escolhe as pedrinhas uma por uma.
 @espera 1
 @pergunta lance
-> Avançar pelo meio. | meio
+> Avançar pelo centro. | centro
 > Avançar pela ponta. | ponta
 > Deixar ele comer uma. | isca
-:meio
+:centro
 garrick: Corajoso.
 @som Click
 garrick calma: Comi três.
