@@ -197,7 +197,7 @@ namespace EnchantedVale.EditorTools
         static readonly Dictionary<string, (string label, float bar, float body)> Shapes = new()
         {
             ["slime"] = ("Slime", 27f, 20f), ["fungo"] = ("Living Fungus", 34f, 20f), ["troll"] = ("Troll", 104f, 42f),
-            ["enraizado"] = ("Rooted", 104f, 34f), ["fantasma"] = ("Ghost", 92f, 20f), ["lobisomem"] = ("Werewolf", 82f, 28f), ["afogado"] = ("Drowned", 80f, 24f), ["sineiro"] = ("Bell Ringer", 112f, 34f), ["galhos"] = ("Branch Beast", 82f, 34f),
+            ["enraizado"] = ("Rooted", 104f, 34f), ["fantasma"] = ("Ghost", 92f, 20f), ["lobisomem"] = ("Werewolf", 82f, 28f), ["afogado"] = ("Drowned", 80f, 24f), ["sineiro"] = ("Bell Ringer", 112f, 34f), ["galhos"] = ("Branch Beast", 82f, 34f), ["zeladora"] = ("Caretaker", 108f, 24f),
         };
 
         // célula, pés, passada e onde começa cada movimento: gravado por Arte/pixellab/exportar_unity.py
@@ -276,7 +276,7 @@ namespace EnchantedVale.EditorTools
             Enemy enemy = name switch
             {
                 "slime" => go.AddComponent<Slime>(), "fungo" => go.AddComponent<LivingFungus>(), "fantasma" => go.AddComponent<Ghost>(),
-                "lobisomem" => go.AddComponent<Werewolf>(), "afogado" => go.AddComponent<Drowned>(), "sineiro" => go.AddComponent<BellRinger>(), "galhos" => go.AddComponent<BranchBeast>(), _ => go.AddComponent<Brute>()
+                "lobisomem" => go.AddComponent<Werewolf>(), "afogado" => go.AddComponent<Drowned>(), "sineiro" => go.AddComponent<BellRinger>(), "galhos" => go.AddComponent<BranchBeast>(), "zeladora" => go.AddComponent<Caretaker>(), _ => go.AddComponent<Brute>()
             };
             SetReferences(enemy, ("data", KindOf(name)), ("hero", hero), ("time", time), ("shadow", shadow), ("bar", bar), ("barFill", fill), ("effects", library));
             var data = new SerializedObject(enemy);
@@ -328,6 +328,8 @@ namespace EnchantedVale.EditorTools
             "fantasma" => EnemyKind("Ghost", (Sfx.GhostMurmur, Sfx.GhostWarn, Sfx.GhostCry, Sfx.GhostVoice, Sfx.GhostDeath, Sfx.None), "Mulher fantasma", 9, 75, 112f, 15f, false, 1.3f, 7f, 11f, 0.4f, 1.6f, Feels((DamageKind.Magic, 1.6f), (DamageKind.Physical, 0.4f))),
             // encharcado: o fogo mal pega, e a água é a casa dele
             "afogado" => EnemyKind("Drowned", (Sfx.Water, Sfx.Breath, Sfx.CastWater, Sfx.FungusVoice, Sfx.BubblePop, Sfx.None), "Afogado", 8, 72, 150f, 20f, false, 1.2f, 6.2f, 9f, 0.45f, 1.2f, Feels((DamageKind.Magic, 1.4f), (DamageKind.Fire, 0.6f), (DamageKind.Water, 0.2f)), (SlimeGoo(), 0.5f), (CopperOre(), 0.35f)),
+            // mármore: a lâmina mal arranha, e o fogo racha
+            "zeladora" => EnemyKind("Caretaker", (Sfx.GhostMurmur, Sfx.FarCreak, Sfx.Breath, Sfx.RockBreak, Sfx.RockBreak, Sfx.StepStone), "Zeladora", 8, 74, 170f, 14f, false, 1.75f, 5.5f, 14f, 0.45f, 0.1f, Feels((DamageKind.Physical, 0.35f), (DamageKind.Fire, 1.7f), (DamageKind.Magic, 0.7f))),
             // lenha seca: pega fogo fácil, e a água só a incha
             "galhos" => EnemyKind("BranchBeast", (Sfx.RootMurmur, Sfx.RootWarn, Sfx.TrollStrike, Sfx.RootVoice, Sfx.RootDeath, Sfx.HeavyStep), "Fera de galhos", 5, 46, 118f, 17f, false, 2.1f, 6f, 9f, 0.6f, 0.9f, Feels((DamageKind.Fire, 2f), (DamageKind.Water, 0.5f)), (WoodItem(), 1f), (WoodItem(), 0.6f)),
             // bronze por fora, ninguém por dentro

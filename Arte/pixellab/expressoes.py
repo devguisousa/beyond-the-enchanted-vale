@@ -10,7 +10,7 @@ from PIL import Image
 
 sys.dont_write_bytecode = True
 TRACO, DENTRO, LINGUA, DENTE = (26, 14, 22, 255), (104, 22, 36, 255), (214, 96, 96, 255), (250, 244, 232, 255)
-EXPRESSOES = ("feliz", "triste", "surpresa", "brava", "fechada")
+EXPRESSOES = ("feliz", "triste", "surpresa", "brava", "fechada", "calma")
 
 # olhos: centro e meia-medida. sobrancelhas: caixa e lado de dentro. boca: caixa a refazer, centro e meia-largura
 ROSTOS = {
@@ -152,11 +152,13 @@ def expressao(im, nome, qual):
         sobrancelhas(im, r, round(2.2 * f), -round(1.2 * f)); palpebras(im, r, .27, cai=-1); boca(im, r, "firme")
     elif qual == "fechada":
         sobrancelhas(im, r, -1, 1); palpebras(im, r, 1, -1); boca(im, r, "neutra")
+    elif qual == "calma":
+        boca(im, r, "neutra")
     return im
 
 
 if __name__ == "__main__":
-    pasta, saida = sys.argv[1:3]; nomes = sys.argv[3:] or list(ROSTOS); W = Image.new("RGB", (6 * 330, len(nomes) * 300), (70, 90, 60))
+    pasta, saida = sys.argv[1:3]; nomes = sys.argv[3:] or list(ROSTOS); W = Image.new("RGB", (7 * 330, len(nomes) * 300), (70, 90, 60))
     for j, n in enumerate(nomes):
         im = Image.open(f"{pasta}/{n}.png").convert("RGBA"); o = ROSTOS[n]["olhos"]; cx, cy = (o[0][0] + o[1][0]) // 2, o[0][1] + 14
         for i, q in enumerate((None,) + EXPRESSOES):

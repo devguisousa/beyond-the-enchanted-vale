@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Regions/Region_serraria.unity
     guid: 18b3c4a13b0a0bcbb8a078d347a57875
+  - enabled: 1
+    path: Assets/_Project/Scenes/Regions/Region_casas.unity
+    guid: 12c461d193a8860a28a02e4d1852b25c
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

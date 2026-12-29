@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 83da1167889131ee8b6c8034d12d7919, type: 3}
+  m_Name: Caretaker
+  m_EditorClassIdentifier: EnchantedVale::EnchantedVale.Combat.EnemyData
+  displayName: Zeladora
+  level: 8
+  experience: 74
+  health: 170
+  damage: 14
+  heavy: 0
+  speed: 1.75
+  sight: 5.5
+  territory: 14
+  radius: 0.45
+  recoil: 0.1
+  murmur: 91
+  warn: 60
+  attack: 62
+  voice: 27
+  death: 27
+  step: 25
+  affinities:
+  - kind: 0
+    factor: 0.35
+  - kind: 2
+    factor: 1.7
+  - kind: 1
+    factor: 0.7
+  drops: []

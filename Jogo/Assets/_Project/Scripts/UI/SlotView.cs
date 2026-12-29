@@ -25,9 +25,12 @@ namespace EnchantedVale.UI
             Add(label);
         }
 
+        public bool IsEmpty { get; private set; } = true;
+
         public void Show(ItemStack stack, bool selected)
         {
             EnableInClassList("selected", selected);
+            IsEmpty = stack.IsEmpty;
             icon.style.backgroundImage = stack.IsEmpty ? new StyleBackground(StyleKeyword.None) : new StyleBackground(stack.Item.Icon);
             marks.Show(stack);
             icon.style.opacity = stack.IsBroken ? 0.4f : 1f;

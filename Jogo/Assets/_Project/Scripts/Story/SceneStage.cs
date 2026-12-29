@@ -11,6 +11,9 @@ namespace EnchantedVale.Story
     public sealed class SceneStage
     {
         public const string Talk = "conversa";
+        /// <summary>As expressões que um retrato pode ter, na ordem em que são desenhadas (Arte/pixellab/expressoes.py).</summary>
+        public static readonly string[] Moods = { "feliz", "triste", "surpresa", "brava", "fechada", "calma" };
+        const string Hero = "heroi";
         const float PictureFps = 5f;
 
         [Serializable]
@@ -19,6 +22,7 @@ namespace EnchantedVale.Story
             [Tooltip("O nome usado no roteiro.")] public string key;
             [Tooltip("Como aparece na caixa. Vazio: o nome da pessoa no jogo.")] public string shownName;
             public Sprite portrait;
+            [Tooltip("Na ordem de Moods.")] public Sprite[] moods;
             public Color color;
             [Tooltip("Para quem não tem corpo no jogo.")] public float voice;
         }
@@ -33,6 +37,8 @@ namespace EnchantedVale.Story
         Sprite[] frames;
 
         public bool IsOpen { get; private set; }
+        /// <summary>O retrato à mostra, ou nulo.</summary>
+        public Sprite Portrait => portrait.ClassListContains("here") ? portrait.style.backgroundImage.value.sprite : null;
         /// <summary>Quantos desenhos o quadro à mostra tem.</summary>
         public int FrameCount => frames?.Length ?? 0;
         /// <summary>O quadro à mostra, ou vazio.</summary>
@@ -94,7 +100,8 @@ namespace EnchantedVale.Story
         }
 
         /// <summary>Quem fala agora. Sem retrato, como o protagonista, o rosto do outro continua à mostra, mais escuro: ele está ouvindo.</summary>
-        public void Speak(string key, string name)
+        /// <param name="mood">Uma de Moods, ou nulo para o rosto de sempre.</param>
+        public void Speak(string key, string name, string mood = null)
         {
             bool known = TryFace(key, out var face);
             speaker.text = known && !string.IsNullOrEmpty(face.shownName) ? face.shownName : name;
@@ -102,11 +109,13 @@ namespace EnchantedVale.Story
             speaker.style.display = string.IsNullOrEmpty(speaker.text) ? DisplayStyle.None : DisplayStyle.Flex;
             if (known && face.portrait != null)
             {
-                portrait.style.backgroundImage = new StyleBackground(face.portrait);
+                portrait.style.backgroundImage = new StyleBackground(mood == null || face.moods == null || face.moods.Length == 0 ? face.portrait : face.moods[Array.IndexOf(Moods, mood)]);
                 portrait.AddToClassList("here");
                 root.RemoveFromClassList("alone");
                 portrait.RemoveFromClassList("listening");
             }
+            // outra pessoa sem retrato: o rosto de antes não pode parecer o dela
+            else if (key != Hero && !(known && face.voice > 0f)) portrait.RemoveFromClassList("here");
             else portrait.AddToClassList("listening");
         }
 

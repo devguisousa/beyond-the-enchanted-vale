@@ -53,6 +53,8 @@ namespace EnchantedVale.UI
         DialogueBox talk;
         ShopWindow shop;
         StorageWindow storage;
+        PlacedChests placed;
+        Label eatHint;
         ForgeWindow forge;
         const float BannerDelay = 0.8f, BannerSeconds = 3.6f;
 
@@ -92,6 +94,7 @@ namespace EnchantedVale.UI
             talk = FindFirstObjectByType<DialogueBox>();
             shop = FindFirstObjectByType<ShopWindow>();
             storage = GetComponent<StorageWindow>();
+            placed = FindFirstObjectByType<PlacedChests>();
             forge = FindFirstObjectByType<ForgeWindow>();
             vitals = root.Q("vitals");
             health = root.Q("health-fill");
@@ -106,6 +109,7 @@ namespace EnchantedVale.UI
             bannerGains = root.Q<Label>("level-gains");
             player.Growth.LeveledUp += AnnounceLevel;
             eatRow = root.Q("eat-row");
+            eatHint = root.Q<Label>("eat-hint");
             eatRow.style.display = DisplayStyle.None;
             inventory.Received += ShowNotice;
             inventory.Warned += ShowWarning;
@@ -215,7 +219,9 @@ namespace EnchantedVale.UI
                 specialHint.style.display = combat.Special.IsFull ? DisplayStyle.Flex : DisplayStyle.None;
             }
             var held = inventory.Selected;
-            eatRow.style.display = !held.IsEmpty && held.Item.Healing > 0 && state.Health < state.MaxHealth && player.CanAct ? DisplayStyle.Flex : DisplayStyle.None;
+            bool canPlace = placed.IsHolding && player.CanAct;
+            eatHint.text = canPlace ? "Colocar" : "Comer";
+            eatRow.style.display = canPlace || !held.IsEmpty && held.Item.Healing > 0 && state.Health < state.MaxHealth && player.CanAct ? DisplayStyle.Flex : DisplayStyle.None;
             if (notice.text.Length > 0 && Time.time > noticeUntil) notice.text = string.Empty;
             saved.EnableInClassList("showing", Time.time < savedUntil);
             banner.EnableInClassList("showing", Time.time >= bannerFrom && Time.time < bannerFrom + BannerSeconds && !player.IsLocked);

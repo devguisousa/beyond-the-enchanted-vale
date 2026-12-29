@@ -19,6 +19,8 @@ namespace EnchantedVale.Shop
         Inventory chest;
         PlayerController player;
         int openedFrame;
+        Button pick;
+        System.Func<bool> takeAway;
 
         const string Help = "Clique para passar tudo. Botão direito passa um.";
 
@@ -29,6 +31,10 @@ namespace EnchantedVale.Shop
             root = GetComponent<UIDocument>().rootVisualElement.Q("storage");
             message = root.Q<Label>("storage-message");
             root.Q<Button>("storage-close").clicked += Close;
+            (pick = root.Q<Button>("storage-pick")).clicked += () =>
+            {
+                if (takeAway()) Close();
+            };
             chestSlots = Fill("storage-chest", World.HomeChest.Capacity, i => (chest, player.Inventory.Items));
             bagSlots = Fill("storage-bag", PlayerInventory.Capacity, i => (player.Inventory.Items, chest));
             root.style.display = DisplayStyle.None;
@@ -55,8 +61,10 @@ namespace EnchantedVale.Shop
             return slots;
         }
 
-        public void Open(Inventory items, PlayerController hero)
+        /// <param name="pickUp">Para baús que se recolhem: tira do lugar e devolve à mochila. Falso se não coube.</param>
+        public void Open(Inventory items, PlayerController hero, System.Func<bool> pickUp = null)
         {
+            takeAway = pickUp;
             chest = items;
             player = hero;
             player.Lock();
@@ -93,6 +101,8 @@ namespace EnchantedVale.Shop
         {
             for (int i = 0; i < chestSlots.Length; i++) chestSlots[i].Show(chest[i], false);
             for (int i = 0; i < bagSlots.Length; i++) bagSlots[i].Show(player.Inventory.Items[i], i == player.Inventory.SelectedIndex);
+            pick.style.display = takeAway == null ? DisplayStyle.None : DisplayStyle.Flex;
+            pick.SetEnabled(System.Array.TrueForAll(chestSlots, s => s.IsEmpty));
         }
     }
 }

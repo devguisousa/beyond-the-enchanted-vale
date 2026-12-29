@@ -1,6 +1,11 @@
 # Mudanças
 
 ## 2026-12-28
+- Capítulo 4, A Bruxa e Seus Segredos, completo em seis missões, com três segredos para escolher e um frasco para ouvir ou quebrar.
+- Casas de Cura, na Mata Calada: cinco portas, seis quartos, um que muda de lugar, lâmpadas que se acendem e a Zeladora, uma estátua que põe o jogador de volta na cama.
+- Duas magias da Morgana: a luz que revela (tecla V) e o fogo, pelo Grimório das brasas.
+- Toda fala de cena agora tem retrato grande e caixa escura. Cinco retratos novos (Edith, Ambrose, Rowan, Thorne e Miguel) e sete expressões para cada um dos dez.
+- O Thorne faz baús de madeira, que o jogador põe em casa ou no terreno.
 - Baú de casa para guardar itens, e as opções Soltar e Lixo na mochila. O que foi guardado ou solto fica no jogo salvo.
 - Capítulo 3, Sussurros na Escuridão, completo em seis missões: a Edith some, o vilarejo repete a mesma frase, e a busca leva à serraria e à capela.
 - Serraria do Bosque Dourado por dentro: comporta, roda d'água, serra e um carrinho que vira ponte até o sótão. Monstro novo: a fera de galhos, que se finge de lenha e investe em linha reta.

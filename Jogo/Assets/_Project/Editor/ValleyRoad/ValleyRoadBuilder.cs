@@ -330,6 +330,8 @@ namespace EnchantedVale.EditorTools
             SetHeroActions(root.GetComponent<HeroActions>(), view);
             SetReferences(root.AddComponent<HeroCombat>(), ("view", view), ("image", root.GetComponent<SpriteRenderer>()), ("effects", Effects()));
             SetReferences(root.AddComponent<HeroMagic>(), ("view", view), ("effects", Effects()));
+            var reveal = Glow(root.transform, "Reveal Light", root.transform.position + Vector3.up * 0.8f, new Color(0.66f, 0.92f, 1f), 0f, 6f);
+            SetReferences(root.AddComponent<HeroLight>(), ("player", root.GetComponent<PlayerController>()), ("combat", root.GetComponent<HeroCombat>()), ("glow", reveal), ("effects", Effects()));
             SetReferences(root.AddComponent<PlayerInteractor>(), ("interactAction", ActionReference("Player/Interact")));
             SetStartingItems(root.GetComponent<PlayerInventory>());
 

@@ -23,6 +23,7 @@ namespace EnchantedVale.Story
     [RequireComponent(typeof(UIDocument))]
     public sealed class SceneDirector : MonoBehaviour
     {
+        const string HasPrefix = "Tem:";
         const string ChoicePrefix = "Escolha:", HeroActor = "heroi", Accepted = "aceita";
         const float LettersPerSecond = 38f, SyllableGap = 0.105f, BubbleGap = 8f, ScreenEdge = 8f, StepIn = 0.5f, FarFromHome = 15f, AnotherMap = 45f;
         const float TitleSeconds = 3.6f;
@@ -63,10 +64,12 @@ namespace EnchantedVale.Story
         string followed;
 
         SceneStage stage;
+        bool openedForLine;
 
         public bool IsPlaying { get; private set; }
         /// <summary>O quadro de lembrança à mostra, ou vazio.</summary>
         public string Picture => stage.Shown;
+        public Sprite Portrait => stage.Portrait;
         public int PictureFrames => stage.FrameCount;
         /// <summary>O que está escrito no balão agora, ou vazio.</summary>
         public string Line { get; private set; } = string.Empty;
@@ -155,6 +158,14 @@ namespace EnchantedVale.Story
         /// <summary>Dá para pisar aqui? Gente não conta: ela abre espaço.</summary>
         static bool IsFree(Vector2 point) => Physics2D.OverlapCircleAll(point, 0.24f).All(c => c.isTrigger || c.GetComponentInParent<CharacterView>() != null);
 
+        /// <summary>Uma marca da história, ou "Tem:item=3" para o que há na mochila.</summary>
+        bool IsTrue(string mark)
+        {
+            if (!mark.StartsWith(HasPrefix)) return player.Story.Has(mark);
+            var parts = mark[HasPrefix.Length..].Split('=');
+            return bag.CountOf(parts[0]) >= int.Parse(parts[1]);
+        }
+
         /// <summary>A resposta dada em uma pergunta de cena, ou nulo.</summary>
         public string AnswerTo(string question)
         {
@@ -177,7 +188,7 @@ namespace EnchantedVale.Story
                 if (step.Kind == StepKind.Jump) i = scenes.MarkOf(scene, step.Target);
                 else if (step.Kind == StepKind.JumpIf)
                 {
-                    if (player.Story.Has(step.Text)) i = scenes.MarkOf(scene, step.Target);
+                    if (IsTrue(step.Text)) i = scenes.MarkOf(scene, step.Target);
                 }
                 else if (step.Kind == StepKind.Ask)
                 {
@@ -196,6 +207,7 @@ namespace EnchantedVale.Story
                 else yield return Perform(step);
             }
             while (moving > 0) yield return null;
+            openedForLine = false;
             stage.Close();
             Hide();
             view.Focus = null;
@@ -329,6 +341,12 @@ namespace EnchantedVale.Story
         // ---------------------------------------------------------------- ações
         IEnumerator Perform(SceneStep step)
         {
+            // a caixa que abriu só para a fala sai da frente quando a cena se mexe
+            if (openedForLine && step.Kind is StepKind.Walk or StepKind.Place or StepKind.Camera or StepKind.Dark or StepKind.Glimpse or StepKind.Carry or StepKind.Title or StepKind.Game or StepKind.Chase or StepKind.Snuff or StepKind.Stage)
+            {
+                openedForLine = false;
+                stage.Close();
+            }
             switch (step.Kind)
             {
                 case StepKind.Say: yield return Say(step); break;
@@ -521,6 +539,11 @@ namespace EnchantedVale.Story
         {
             if (skipping) yield break;
             // no quadro, fala também quem só existe na lembrança
+            if (!stage.IsOpen)
+            {
+                stage.Open(SceneStage.Talk);
+                openedForLine = true;
+            }
             bool onStage = stage.IsOpen, onlyVoice = stage.TryFace(step.Actor, out var face) && face.voice > 0f;
             var actor = onlyVoice ? null : Find(step.Actor);
             float tone = onlyVoice ? face.voice : actor.Voice;
@@ -529,7 +552,7 @@ namespace EnchantedVale.Story
             Line = TextTokens.Fill(step.Text, player.HeroName, player.Appearance.Feminine);
             if (onStage)
             {
-                stage.Speak(step.Actor, Speaker);
+                stage.Speak(step.Actor, Speaker, step.Mood);
                 stage.Wait(false);
             }
             else

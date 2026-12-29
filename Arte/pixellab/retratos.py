@@ -8,10 +8,11 @@ import math
 import os
 import random
 import sys
-from PIL import Image
+from PIL import Image, ImageOps
 
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
+import expressoes  # noqa: E402
 
 PROJ = os.path.join(m.AQUI, "..", "..", "Jogo", "Assets", "_Project")
 ORIGEM = f"{m.ORI}/retratos"
@@ -53,12 +54,41 @@ def rugas(im):
 CORES = {
     # vestido quase preto, xale verde-musgo e o roxo do cabelo do jogo
     "morgana": [(48, 80, .3, lambda h, s, v: (92, s * .52, v * .86)), (266, 300, .30, lambda h, s, v: (274, s * .24, v * .74) if v < .42 else (281, s * .80, v * .98)), (240, 266, .3, lambda h, s, v: (268, s * .62, v * .86))],
-    "lina": [], "cecilia": [], "garrick": [], "dalva": [(20, 45, .55, lambda h, s, v: (h, s * .72, v * .92))],
+    "lina": [], "cecilia": [], "garrick": [], "edith": [], "ambrose": [], "rowan": [], "thorne": [], "miguel": [], "dalva": [(20, 45, .55, lambda h, s, v: (h, s * .72, v * .92))],
 }
+
+
+def sem_papel(im):
+    """Tira o fundo claro que a geração deixou: só o que encosta na parte vazia."""
+    px = im.load(); w, h = im.size; fila = [(x, y) for x in range(w) for y in range(h) if not px[x, y][3]]; visto = set(fila)
+    while fila:
+        x, y = fila.pop()
+        for q in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+            if 0 <= q[0] < w and 0 <= q[1] < h and q not in visto and px[q][3] and px[q][0] > 225 and px[q][1] > 205 and px[q][2] > 180:
+                visto.add(q); fila.append(q)
+    for q in visto:
+        px[q] = (0, 0, 0, 0)
+    pessoa, resto = set(), {(x, y) for x in range(w) for y in range(h) if px[x, y][3]}
+    while resto:                                                        # fica só o pedaço maior
+        q = resto.pop(); grupo, fila = {q}, [q]
+        while fila:
+            x, y = fila.pop()
+            for v in ((x + a, y + b) for a in (-1, 0, 1) for b in (-1, 0, 1)):
+                if v in resto:
+                    resto.discard(v); grupo.add(v); fila.append(v)
+        if len(grupo) > len(pessoa):
+            pessoa, grupo = grupo, pessoa
+        for v in grupo:
+            px[v] = (0, 0, 0, 0)
+    return im
 
 
 def retrato(nome):
     im = troca(Image.open(f"{ORIGEM}/{nome}.png").convert("RGBA"), CORES[nome])
+    if nome == "rowan":
+        im = sem_papel(im)
+    if nome == "thorne":                                                # todos olham para a esquerda, para quem escuta
+        im = ImageOps.mirror(im)
     if nome == "dalva":
         im = rugas(im)
     return im
@@ -182,7 +212,7 @@ def caixa():
 def exportar():
     P = f"{PROJ}/Art/UI/Portraits"; os.makedirs(P, exist_ok=True)
     for n in CORES:
-        retrato(n).save(f"{P}/{n}.png")
+        im = retrato(n); im.save(f"{P}/{n}.png"); [expressoes.expressao(im, n, q).save(f"{P}/{n}_{q}.png") for q in expressoes.EXPRESSOES]
     for i, q in enumerate(balanco()):
         q.save(f"{P}/quadro_balanco_{i}.png")
     for i, q in enumerate(balanco(noite=True)):

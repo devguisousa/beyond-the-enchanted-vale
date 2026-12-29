@@ -14,6 +14,7 @@ import montar as m  # noqa: E402
 import agua  # noqa: E402
 import capela  # noqa: E402
 import serraria  # noqa: E402
+import casas_de_cura  # noqa: E402
 import caverna  # noqa: E402
 import combate  # noqa: E402
 import criaturas  # noqa: E402
@@ -164,7 +165,7 @@ def main():
     folhas = [{"name": n, "width": w, "height": h, "feet": pes, "stride": criaturas.PASSADA.get(n, 32), "motions": [{"name": k, "first": a, "count": q} for k, (a, q) in criaturas.QUADROS[n].items()]} for n, (w, h, pes) in criaturas.CELULAS.items()]
     json.dump({"monsters": folhas}, open(f"{PROJ}/Editor/ValleyRoad/monster_sheets.json", "w"), indent=1)
     efeitos.exportar(pasta("Effects")); evolucao.exportar(pasta("Farming"), pasta("Characters", "Monsters"), pasta("UI", "Frames"))
-    for n, w in (("slime", 24), ("fungo", 22), ("troll", 62), ("enraizado", 54), ("fantasma", 26), ("lobisomem", 48), ("afogado", 30), ("sineiro", 44), ("galhos", 60)):
+    for n, w in (("slime", 24), ("fungo", 22), ("troll", 62), ("enraizado", 54), ("fantasma", 26), ("lobisomem", 48), ("afogado", 30), ("sineiro", 44), ("galhos", 60), ("zeladora", 40)):
         sombra(w, n).save(f"{pasta('Characters', 'Monsters')}/{n}_sombra.png")
     aldeia = pasta("Environments", "Village")
     caverna.entrada().save(f"{aldeia}/gruta.png"); sombra(124, "casa").save(f"{aldeia}/gruta_sombra.png")
@@ -200,6 +201,7 @@ def main():
     caverna.exportar(pasta("Environments", "Cave"), f"{ed}/cave_layout.json")
     serraria.exportar(pasta("Environments", "Places", "serraria"), f"{ed}/Places/serraria.json")
     serraria.caderno_do_pai().save(f"{pasta('UI', 'Portraits')}/quadro_pai_0.png"); serraria.manivela().crop((1, 1, 17, 17)).save(f"{pasta('Farming')}/icone_manivela.png")
+    casas_de_cura.exportar(pasta("Environments", "Places", "casas"), f"{ed}/Places/casas.json")
     capela.exportar(pasta("Environments", "Places", "capela"), f"{ed}/Places/capela.json")
     json.dump({"rooms": [{"name": n, "width": w, "height": h, "furniture": [{"name": p, "x": x, "baseY": y, "width": a, "depth": d} for p, x, y, a, d in mob]} for n, (w, h, mob) in salas.MOBILIA.items()]}, open(f"{ed}/rooms_layout.json", "w"))
     tela_inicial.exportar(pasta("UI", "Title"))

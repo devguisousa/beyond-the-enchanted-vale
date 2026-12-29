@@ -135,6 +135,7 @@ namespace EnchantedVale.Combat
         /// <param name="onEnemy">Quem recebe o feitiço em cheio não deixa marca no chão.</param>
         void Burst(bool onEnemy)
         {
+            World.Burnable.Touch(shot.Kind, ground, shot.Splash);
             if (!onEnemy && shot.Kind != DamageKind.Physical) GroundScar.Leave(library, shot.Kind, ground, shot.Splash);
             if (shot.Impact != null) Effect.Play(library, shot.Impact, body.transform.position, 22);
             if (shot.Splash > 0f)

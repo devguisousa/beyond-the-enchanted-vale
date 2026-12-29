@@ -280,6 +280,52 @@ comeca Cena:cap3_edith
   {se Escolha:edith=casa;Ela vem comigo. Anda devagar e conhece cada pedra.;Ela fica até de manhã. Vou dizer que não achei ninguém.}
 fim O meu pai parou de procurar no dia em que eu nasci. Escreveu "volto já" e não voltou.
 
+[favor] Eu cobro
+comeca Cena:cap4_cobra
+- Ir até a casa da Morgana, na Mata Calada | Cena:cap4_prateleira
+  Ela veio até a cerca e não entrou. Eu devia um favor, e ela veio cobrar.
+fim A prateleira da Morgana está vazia. Dezessete frascos, dezessete segredos.
+
+[frascos] A prateleira vazia
+comeca Cena:cap4_prateleira
+- Reparar em quem pergunta pela bruxa ({feitos}/3): o Garrick, a Marina e a Cecília | Cena:cap4_garrick, Cena:cap4_marina, Cena:cap4_cecilia
+  Não é para perguntar nada. É para ver quem está com medo.
+- Voltar à casa da Morgana | Cena:cap4_preco
+  Três pessoas perguntaram por uma mulher que elas dizem que não existe.
+fim Paguei com um segredo. Ela me ensinou a segurar a luz.
+
+[pegada] A porta que não estava lá
+comeca Cena:cap4_preco
+- Acender a luz (tecla V) na gruta tapada, no canto sudoeste da Mata Calada | Casas:porta
+  As pegadas molhadas vão para lá. Sem a luz, é só pedra caída.
+- Falar com a Morgana na porta | Cena:cap4_porta
+  A pedra tinha uma porta. A Morgana chegou logo atrás de mim.
+fim Embaixo das letras dos elfos, tem letra de criança. É da irmã dela.
+
+[casas] As casas de cura
+comeca Cena:cap4_porta
+- Entrar nas casas de cura | Cena:cap4_atrio
+  Ela aprendeu tudo o que sabe em livros deste lugar, e nunca tinha achado a porta.
+- Achar o quarto que muda de lugar ({feitos}/3) | Casas:quarto1, Casas:quarto2, Casas:quarto3
+  Cinco portas e seis quartos. A luz mostra uma folha em cima da porta certa. As estátuas param na luz, e as lâmpadas que eu acendo não apagam mais.
+fim Na terceira vez, a saída não dava no corredor.
+
+[lado] Do outro lado
+comeca Casas:quarto3
+- Sair do quarto das camas vazias e seguir a luz | Cena:cap4_irma
+  Tem uma claridade que não é minha.
+- Queimar as raízes que fecharam a saída | Casas:raizes
+  O livro é quente. Com ele na mão, é mirar na raiz e soltar.
+- Falar com a Morgana na saída | Cena:cap4_saida
+  O caminho abriu.
+fim A irmã dela está viva. Do outro lado de uma pedra que não tem porta.
+
+[ninguem_fala] Ninguém fala
+comeca Cena:cap4_saida
+- Voltar à casa da Morgana, na Mata Calada | Cena:cap4_fim
+  Ela disse que ia na frente. Tem uma coisa que ela precisa tentar dizer.
+fim Ela sabe por que ninguém fala. Eu vi ela tentar.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -392,3 +438,15 @@ fim O meu pai parou de procurar no dia em que eu nasci. Escreveu "volto já" e n
 @perto k:320,790 5 0-24 > cap3_capela | Cena:cap3_pai, Cena:capela_entrada
 @perto k:1848,216 3.4 0-24 > cap3_edith | Cena:cap3_pai
 @perto a:5.4,35.5 5 0-24 > cap3_volta | Cena:cap3_edith
+@perto House_Outside_Arrival 3.5 6-20 > cap4_cobra | Capitulo:4
+@perto m:1728,930 5 0-24 > cap4_prateleira | Cena:cap4_cobra
+@fala GarrickFirstMeeting > cap4_garrick | Cena:cap4_prateleira
+@fala MarinaFirstMeeting > cap4_marina | Cena:cap4_prateleira
+@fala CeciliaFirstMeeting > cap4_cecilia | Cena:cap4_prateleira
+@fala MorganaFirstMeeting > cap4_preco | Cena:cap4_garrick, Cena:cap4_marina, Cena:cap4_cecilia
+@perto m:384,2560 3 0-24 > cap4_porta | Cena:cap4_preco, Casas:porta
+@perto h:168,560 4 0-24 > cap4_atrio | Cena:cap4_porta
+@fala CureJar > cap4_frasco | Cena:cap4_atrio
+@perto h:3240,1220 5.5 0-24 > cap4_irma | Casas:quarto3
+@perto h:3104,1330 3.4 0-24 > cap4_saida | Casas:raizes
+@perto m:1728,930 5 0-24 > cap4_fim | Cena:cap4_saida

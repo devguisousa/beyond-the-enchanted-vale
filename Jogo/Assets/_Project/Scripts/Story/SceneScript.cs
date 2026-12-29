@@ -11,6 +11,8 @@ namespace EnchantedVale.Story
     {
         public StepKind Kind;
         public string Actor, Text, Target;
+        /// <summary>A expressão do retrato nesta fala. Nulo: o rosto de sempre.</summary>
+        public string Mood;
         /// <summary>De onde medir o ponto: a chave antes dos dois-pontos, como em "v:12,20".</summary>
         public string Space;
         public float X, Y, Number;
@@ -76,7 +78,9 @@ namespace EnchantedVale.Story
         {
             int colon = line.IndexOf(':');
             if (colon <= 0) throw Wrong(number, "fala é quem: texto");
-            return new SceneStep { Kind = StepKind.Say, Actor = line[..colon].Trim(), Text = line[(colon + 1)..].Trim() };
+            var who = line[..colon].Trim().Split(' ');
+            if (who.Length > 2 || who.Length == 2 && Array.IndexOf(SceneStage.Moods, who[1]) < 0) throw Wrong(number, $"não existe a expressão {who[^1]}");
+            return new SceneStep { Kind = StepKind.Say, Actor = who[0], Mood = who.Length == 2 ? who[1] : null, Text = line[(colon + 1)..].Trim() };
         }
 
         static SceneStep ReadAction(string line, int number)

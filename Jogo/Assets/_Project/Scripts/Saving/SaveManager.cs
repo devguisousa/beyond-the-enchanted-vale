@@ -28,6 +28,7 @@ namespace EnchantedVale.Saving
         [SerializeField] Hud hud;
         [SerializeField] RegionLoader regions;
         [SerializeField] HomeChest chest;
+        [SerializeField] PlacedChests placed;
 
         const float DangerRange = 10f, ShelterSeconds = 3f, HeadRoom = 0.8f;
 
@@ -107,6 +108,8 @@ namespace EnchantedVale.Saving
             SoundPlayer.Play(Sfx.Pick);
         }
 
+        public int CountOf(string id) => player.Inventory.Items.CountOf(catalog.Item(id) ?? throw new ArgumentException("Cenas.txt: não existe o item " + id));
+
         /// <summary>Tira um item da mochila, ou o que houver dele.</summary>
         public void TakeAway(string id, int count)
         {
@@ -169,6 +172,7 @@ namespace EnchantedVale.Saving
                 coins = player.Inventory.Wallet.Coins,
                 inventory = Pack(bag),
                 chest = Pack(chest.Items),
+                boxes = placed.All.Select(b => new SaveData.Box { place = b.transform.position, slots = Pack(b.Items) }).ToArray(),
                 left = Loot.Left.Select(l => new SaveData.Left { slot = Pack(l.Stack), place = l.Place }).ToArray(),
                 garden = garden.Plots.Select(p => new SaveData.Plot { crop = p.State.Crop != null ? p.State.Crop.Id : null, grownDays = p.State.GrownDays, watered = p.State.Watered }).ToArray(),
                 level = player.Growth.Level,
@@ -189,6 +193,7 @@ namespace EnchantedVale.Saving
             // item que não existe mais no jogo vira espaço vazio, em vez de impedir o carregamento
             player.Inventory.Items.Load(data.inventory.Select(Unpack).ToArray());
             chest.Items.Load(data.chest.Select(Unpack).ToArray());
+            placed.Load(data.boxes.Select(b => (b.place, b.slots.Select(Unpack).ToArray())));
             foreach (var lost in data.left)
                 if (Unpack(lost.slot) is { IsEmpty: false } stack) Loot.Leave(stack, lost.place, player);
             player.Inventory.Select(data.selectedSlot);

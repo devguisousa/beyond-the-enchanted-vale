@@ -1,7 +1,8 @@
 # As cenas da história. É aqui que se muda fala, movimento e ritmo.
 #
 # [nome da cena]
-# quem: fala                        balão sobre a cabeça de quem fala. {nome} e {o|a} funcionam como em Falas.txt
+# quem: fala                        caixa escura com o retrato grande de quem fala. {nome} e {o|a} funcionam como em Falas.txt
+# quem emocao: fala                 o mesmo, com outra expressão: feliz, triste, surpresa, brava, fechada ou calma
 # @poe quem lugar:x,y lado          coloca alguém em um ponto, olhando para norte, sul, leste ou oeste
 # @anda quem lugar:x,y ritmo        anda até lá. 1.5 é passo calmo, 2.8 é correndo
 # @vira quem lado                   ou o nome de outra pessoa, para olhar para ela
@@ -16,7 +17,7 @@
 # @aceita missao                   o jogador aceita ou deixa para depois. Quem deixa vai para :depois, e pode voltar e falar de novo
 # @lembra Marca                     guarda uma marca da história, que Missoes.txt pode usar
 # @pergunta chave                   seguida das opções: > texto | destino. A resposta fica guardada
-# @se Marca destino                 vai para o destino se a marca existir
+# @se Marca destino                 vai para o destino se a marca existir. Tem:item=3 pergunta pela mochila
 # @passa 0.8                        adianta o relógio, em horas
 # @silencio 60                      a música para, e só volta depois desses segundos
 # @apaga 15 0.4                     apaga os lampiões até essa distância, um a cada tantos segundos. @acende devolve
@@ -26,9 +27,9 @@
 # @jogo pega Marca                  o Miguel foge pela praça. A marca fica guardada para quem o pega
 # :destino                          para onde uma opção leva. @vai destino pula direto
 # @& antes de uma ação              começa e já passa para a linha seguinte
-# @conversa                         retrato grande de quem fala, com a cena escurecida atrás
+# @conversa                         deixa a caixa aberta mesmo enquanto alguém anda. Sem isto, ela abre a cada fala e sai quando a cena se mexe
 # @quadro balanco                   o mesmo, com uma ilustração: Art/UI/Portraits/quadro_balanco_0.png em diante
-# @baloes                           volta aos balões
+# @baloes                           fecha a caixa ou o quadro
 #
 # lugares: v = vale, em tiles; a = vilarejo, em tiles; c = dentro de casa, em pixels; g = primeira gruta, e m = Mata Calada, em pixels
 # quem só existe em lembrança, como "menino", está em SceneFaces (ValleyRoadBuilder.Life.cs)
@@ -43,29 +44,29 @@
 @vira lina heroi
 lina: Anda, {nome}! Você anda igual gente velha!
 heroi: A carroça quebra, e quem carrega as suas duas malas sou eu. Claro que eu ando devagar.
-lina: Três. Tem a das pedras.
+lina calma: Três. Tem a das pedras.
 heroi: Você trouxe uma mala de pedra?
-lina: De pedras. É diferente.
+lina calma: De pedras. É diferente.
 @&anda lina v:17.5,22.7 2.8
 @anda heroi v:19.8,22.3 2
 @camera v:14,20.6 1.8
 @espera 0.5
-lina: É aquela. É aquela, né? Fala que é aquela.
+lina surpresa: É aquela. É aquela, né? Fala que é aquela.
 heroi: É. Igualzinha à foto.
-lina: Na foto ela tinha telhado.
+lina calma: Na foto ela tinha telhado.
 heroi: Detalhe.
 @anda lina v:12.8,21.2 2.2
 @vira lina norte
 @espera 0.8
 @vislumbre Environment/casa/Window_Glow 0.55
 @espera 1
-lina: {nome}... tinha alguém na janela.
+lina surpresa: {nome}... tinha alguém na janela.
 @segue heroi
 @anda heroi v:14.4,21.8 2.2
 @vira heroi norte
 heroi: A casa tá fechada faz anos, Lina. E a chave tá comigo.
 @vira lina heroi
-lina: Então alguém esqueceu de sair.
+lina calma: Então alguém esqueceu de sair.
 @som FarCreak
 @emocao heroi gota
 @espera 0.9
@@ -84,7 +85,7 @@ lina: Não vale! Eu já tô na frente!
 lina: Tem duas camas. Certinho!
 @anda heroi c:176,196 1.5
 @vira heroi oeste
-lina: E o lençol tá limpinho. Olha. Tá até cheirando.
+lina calma: E o lençol tá limpinho. Olha. Tá até cheirando.
 @espera 1.1
 @pergunta lencois
 > Alguém do vilarejo deve ter arrumado pra gente. | gentileza
@@ -95,19 +96,19 @@ lina: Então a gente tem que agradecer! Amanhã eu pergunto pra todo mundo quem 
 @vai fim
 :cuidado
 @vira lina heroi
-lina: Tá. Mas olha rápido, que eu tô com sono.
+lina calma: Tá. Mas olha rápido, que eu tô com sono.
 @espera 0.5
-lina: ...E olha debaixo da minha também.
+lina triste: ...E olha debaixo da minha também.
 @vai fim
 :vizinho
 @vira lina heroi
-lina: O pai nunca falou de vizinho nenhum.
+lina calma: O pai nunca falou de vizinho nenhum.
 heroi: O pai nunca falou de muita coisa.
 @vai fim
 :fim
 @espera 0.5
 @vira lina sul
-lina: Eu gostei daqui.
+lina feliz: Eu gostei daqui.
 @emocao lina coracao
 @espera 0.8
 
@@ -127,12 +128,12 @@ heroi: Lina?
 @anda heroi c:140,170 1.1
 heroi: São três da manhã. O que você tá fazendo aí?
 @espera 0.8
-lina: Ela pediu pra eu não te acordar.
+lina calma: Ela pediu pra eu não te acordar.
 @espera 1.2
 heroi: Ela quem?
 @espera 1.6
 @vira lina heroi
-lina: Ela quem o quê?
+lina calma: Ela quem o quê?
 @espera 0.8
 heroi: ...Nada. Volta pra cama.
 @anda lina c:150,166 1.2
@@ -158,20 +159,20 @@ heroi: ...Nada. Volta pra cama.
 @anda heroi a:42,47.6 1.6
 @vira lina norte
 @espera 0.4
-lina: Uau.
+lina surpresa: Uau.
 @camera a:42,40.4 3
 @som Forge
 @&anda clara a:44.2,43.6 2.4
 @anda miguel a:42.4,43.4 2.6
 @espera 0.5
 @segue lina
-lina: Tem GENTE! Olha, {nome}! Um monte de gente!
+lina surpresa: Tem GENTE! Olha, {nome}! Um monte de gente!
 heroi: É um vilarejo, Lina. Costuma ter.
 @anda lina a:41.4,45 2.2
 @camera a:42,43 1
 @vira miguel sul
 @emocao miguel exclama
-miguel: Clara. Clara! Tem gente NOVA!
+miguel surpresa: Clara. Clara! Tem gente NOVA!
 @vira clara sul
 @espera 0.3
 @vira cecilia sul
@@ -182,7 +183,7 @@ miguel: Clara. Clara! Tem gente NOVA!
 @espera 0.45
 @vira ambrose sul
 @espera 1.6
-lina: ...Eles tão olhando.
+lina triste: ...Eles tão olhando.
 heroi: Então acena.
 @anda lina a:41.6,44.4 1.6
 lina: OI! EU SOU A LINA! A GENTE MORA AQUI AGORA!
@@ -194,9 +195,9 @@ lina: OI! EU SOU A LINA! A GENTE MORA AQUI AGORA!
 @vira heroi dalva
 @conversa
 dalva: Olha só pra vocês! Chegaram a pé? Com esse vento?
-dalva: Eu sou a Dalva. Vem mais pra cá, minha filha, que aí bate sol.
-lina: A senhora tem cheiro de bolo.
-dalva: É porque tem bolo. Você é das minhas.
+dalva feliz: Eu sou a Dalva. Vem mais pra cá, minha filha, que aí bate sol.
+lina calma: A senhora tem cheiro de bolo.
+dalva feliz: É porque tem bolo. Você é das minhas.
 cecilia: Cecília, da banca ali. Tenho de tudo. O que eu não tenho, eu invento.
 @baloes
 @anda garrick a:43.9,42.8 1.3
@@ -210,12 +211,12 @@ garrick: ...Bem-vind{o|a}. A roda da carroça na estrada é de vocês? Amanhã e
 @vira miguel lina
 @vira lina miguel
 miguel: Você sabe assobiar com dois dedos?
-lina: Sei com QUATRO.
-miguel: Mentira!
+lina feliz: Sei com QUATRO.
+miguel surpresa: Mentira!
 @emocao clara nota
 @espera 0.6
 @conversa
-dalva: E vocês são filhos de quem, meu bem?
+dalva calma: E vocês são filhos de quem, meu bem?
 @pergunta de_quem
 > Do dono da casa velha, perto da estrada. Ele cresceu aqui. | casa
 > O pai nasceu aqui. Mas nunca falou muito do lugar. | calado
@@ -237,8 +238,8 @@ dalva: E vocês são filhos de quem, meu bem?
 @espera 1.7
 @segue heroi
 @conversa
-dalva: ...Claro. Claro que é. Tem o jeito dele de parar na porta.
-dalva: Então vocês não chegaram. Vocês voltaram. Bem-vindos.
+dalva triste: ...Claro. Claro que é. Tem o jeito dele de parar na porta.
+dalva feliz: Então vocês não chegaram. Vocês voltaram. Bem-vindos.
 cecilia: Bom! Quem tá com fome? Tem pão saindo, e eu com três entregas atrasadas. Passa na banca quando der, que eu te arranjo um trocado.
 @baloes
 @&anda cecilia a:38.6,38.6 1.7
@@ -260,7 +261,7 @@ cecilia: Veio! Olha, eu não tava brincando. São três pães, e eu não posso l
 heroi: É só entregar?
 cecilia: Só entregar. Mas aqui ninguém usa número de porta, então presta atenção.
 cecilia: Um é da casa colada no celeiro. O capacho diz "Volte sempre". Eles nunca atendem de primeira. Insiste.
-cecilia: Outro é na rua de baixo, lá na ponta. Você vai ouvir alguém cantando. Se doer o ouvido, é ali.
+cecilia feliz: Outro é na rua de baixo, lá na ponta. Você vai ouvir alguém cantando. Se doer o ouvido, é ali.
 cecilia: E o último é na clínica. O bilhete da porta manda gritar. Grita.
 heroi: Grito o quê?
 cecilia: "Pão." O Miguel aparece antes da mãe.
@@ -314,11 +315,11 @@ heroi: PÃO!
 @poe heroi a:28.2,47.7 norte
 @poe miguel a:28.2,46.8 sul
 @claro
-miguel: PÃO! Mãe, é PÃO!
+miguel surpresa: PÃO! Mãe, é PÃO!
 @poe marina a:27.3,46.8 sul
 marina: Miguel, não precisa gritar.
 @vira miguel marina
-miguel: {Ele|Ela} gritou primeiro!
+miguel brava: {Ele|Ela} gritou primeiro!
 @tira bread 1
 @vira marina heroi
 marina: Desculpa a bagunça. Marina. Cortou, caiu, deu febre, é aqui.
@@ -333,13 +334,13 @@ marina: ...Obrigada pelo pão.
 @segue heroi
 @vira cecilia heroi
 @conversa
-cecilia: Já? Eu apostei com o Garrick que você ia se perder.
+cecilia surpresa: Já? Eu apostei com o Garrick que você ia se perder.
 heroi: Apostou contra mim?
-cecilia: Contra. E perdi, então toma. Esse aqui é seu.
+cecilia feliz: Contra. E perdi, então toma. Esse aqui é seu.
 @moedas 30
 cecilia: Leva também umas sementes de tomate. Eu vi a horta de vocês quando passei. Dá até dó.
 @da tomato_seeds 3
-cecilia: Ah, e olha o telhado daquela casa antes de chover. O Thorne conserta. Fala pouco e cobra em madeira, mas conserta.
+cecilia calma: Ah, e olha o telhado daquela casa antes de chover. O Thorne conserta. Fala pouco e cobra em madeira, mas conserta.
 @baloes
 
 [barril]
@@ -389,7 +390,7 @@ thorne: Contou certo. Amanhã cedo tá pronto. Se ouvir martelo, sou eu.
 @vira heroi thorne
 thorne: Pronto. Pode chover.
 heroi: Já? Eu nem ouvi o martelo.
-thorne: A sua irmã ouviu. Ficou contando os pregos comigo. Ela conta bem.
+thorne feliz: A sua irmã ouviu. Ficou contando os pregos comigo. Ela conta bem.
 @espera 0.5
 thorne: Achei isso em cima da viga, enrolado num pano.
 @som Pick
@@ -440,18 +441,18 @@ heroi: Vazio. Só o cheiro de madeira velha.
 @anda lina c:206,134 1.9
 @vira lina norte
 @espera 0.5
-lina: Esse é o pai?
+lina calma: Esse é o pai?
 heroi: É. Mais novo do que eu.
 @espera 0.6
-lina: Ele tá rindo.
+lina feliz: Ele tá rindo.
 heroi: Tá.
 @espera 0.8
-lina: Eu nunca vi ele rir com dente.
+lina surpresa: Eu nunca vi ele rir com dente.
 @espera 1.1
 heroi: Nem eu.
 @vira lina heroi
 @espera 0.4
-lina: Deixa ele aí. Ele gosta daqui.
+lina calma: Deixa ele aí. Ele gosta daqui.
 @lembra FatherPhoto
 
 [manha]
@@ -461,22 +462,22 @@ lina: Deixa ele aí. Ele gosta daqui.
 @vira lina heroi
 @emocao lina exclama
 lina: Até que enfim! Eu já contei as janelas, os degraus e as telhas que caíram.
-lina: São três.
+lina calma: São três.
 heroi: Três telhas?
-lina: Três degraus. Telha eu parei no trinta.
+lina calma: Três degraus. Telha eu parei no trinta.
 @&anda lina v:9,22.3 2.6
 @camera v:7.5,22 1.8
 @vira lina oeste
 @espera 0.4
-lina: E tem uma HORTA! Olha! Tá toda dormindo.
+lina surpresa: E tem uma HORTA! Olha! Tá toda dormindo.
 heroi: Abandonada, você quer dizer.
-lina: Dormindo. A gente acorda ela.
+lina calma: Dormindo. A gente acorda ela.
 @segue heroi
 @vira lina heroi
 lina: Mas primeiro o vilarejo. Eu vi fumaça subindo. Fumaça é gente.
 heroi: Às vezes fumaça é incêndio.
 @espera 0.7
-lina: Incêndio também tem gente.
+lina calma: Incêndio também tem gente.
 @espera 0.6
 heroi: ...Tá. Pega o casaco.
 @emocao lina coracao
@@ -490,16 +491,16 @@ heroi: ...Tá. Pega o casaco.
 @poe lina v:9.4,20.6 oeste
 @anda lina v:8.8,21.6 2.4
 @vira heroi lina
-lina: E agora?
+lina calma: E agora?
 heroi: Agora rega. Depois espera.
-lina: Espera quanto?
+lina surpresa: Espera quanto?
 heroi: Uns dias.
 @espera 0.9
-lina: Tá. Eu vou sentar aqui.
+lina calma: Tá. Eu vou sentar aqui.
 heroi: Uns DIAS, Lina.
 @vira lina oeste
 @espera 0.6
-lina: Eu ouvi.
+lina calma: Eu ouvi.
 @espera 0.8
 
 [primeira_colheita]
@@ -508,14 +509,14 @@ lina: Eu ouvi.
 @anda lina v:8.8,21.6 3
 @vira heroi lina
 @emocao lina exclama
-lina: É a nossa? É a nossa MESMO? Posso?
+lina surpresa: É a nossa? É a nossa MESMO? Posso?
 heroi: Pode. Mas tem que lavar pri...
 @som Eat
 @espera 0.9
-lina: Já foi.
+lina feliz: Já foi.
 @espera 0.7
 heroi: Tinha terra nisso aí.
-lina: Tinha. Terra boa.
+lina feliz: Tinha. Terra boa.
 @emocao lina coracao
 @espera 0.8
 
@@ -530,29 +531,29 @@ lina: Tinha. Terra boa.
 rowan: Fala. Meu pai achou a roda da sua carroça.
 heroi: Que bom! Dá pra consertar?
 rowan: Dá. Só que falta cobre pra remendar o aro. Tem na gruta, depois da ponte.
-rowan: Ele me mandou ir lá buscar.
+rowan fechada: Ele me mandou ir lá buscar.
 @espera 1
 heroi: E você não foi.
-rowan: Eu vim falar com você, não vim?
+rowan brava: Eu vim falar com você, não vim?
 @anda lina v:13,21.6 2.4
 @vira lina rowan
-lina: Você tem medo de gruta?
+lina calma: Você tem medo de gruta?
 @vira rowan lina
 @emocao rowan gota
 rowan: Eu tenho juízo.
-lina: Eu não tenho medo de gruta.
+lina brava: Eu não tenho medo de gruta.
 @vira heroi lina
 heroi: Você também não vai.
 @emocao lina raiva
-lina: Eu nem falei nada!
+lina surpresa: Eu nem falei nada!
 @espera 0.7
 @vira rowan heroi
-rowan: ...Ela ia falar.
-rowan: Passa na ferraria antes. Do jeito que você segura essa espada, quem vai se cortar é você.
+rowan fechada: ...Ela ia falar.
+rowan brava: Passa na ferraria antes. Do jeito que você segura essa espada, quem vai se cortar é você.
 @anda rowan v:20.5,22.6 1.7
 @espera 0.4
 @vira lina heroi
-lina: Eu gostei dele.
+lina feliz: Eu gostei dele.
 @escuro
 @poe lina c:190,176 sul
 @claro
@@ -567,7 +568,7 @@ lina: Eu gostei dele.
 @conversa
 garrick: Então ele foi te chamar. Eu tinha mandado ele ir buscar.
 heroi: Ele disse que você mandou.
-garrick: ...Esse menino vai longe. Só não vai perto.
+garrick triste: ...Esse menino vai longe. Só não vai perto.
 garrick: A roda é fácil. O aro é que partiu, e remendo bom é de cobre. Quatro pedaços dão.
 garrick: Deixa eu ver essa espada.
 @baloes
@@ -581,7 +582,7 @@ garrick: Umas gosmas. Não são ruins, são teimosas. Bate e sai de perto. Escud
 @vira garrick norte
 @espera 0.6
 @conversa
-garrick: Vai de dia. E volta de dia.
+garrick brava: Vai de dia. E volta de dia.
 @baloes
 @som Forge
 @espera 0.6
@@ -600,9 +601,9 @@ heroi: Lina.
 heroi: Lina, eu tô vendo a sua trança.
 @anda lina a:36.2,16.4 1.7
 @vira lina heroi
-lina: Trança não conta.
+lina calma: Trança não conta.
 heroi: Eu falei que você não vinha.
-lina: Você falou que eu não ia na GRUTA. Isso aqui é uma ponte.
+lina brava: Você falou que eu não ia na GRUTA. Isso aqui é uma ponte.
 @vira otavio leste
 otavio: A menina tem razão.
 @emocao heroi gota
@@ -617,14 +618,14 @@ otavio: Pode segurar o balde.
 @vai fim
 :volta
 @espera 0.9
-lina: ...Tá.
+lina triste: ...Tá.
 @anda lina a:36,18.6 1.2
 lina: Tô voltando BEM devagar!
 @vai fim
 :combinado
-lina: Quanto é demorar?
+lina triste: Quanto é demorar?
 heroi: Quando o sol encostar naquela árvore.
-lina: Qual árvore?
+lina calma: Qual árvore?
 @espera 0.8
 otavio: Eu mostro pra ela.
 @vai fim
@@ -697,7 +698,7 @@ heroi: ...Vamos embora.
 @conversa
 garrick: Voltou inteir{o|a}. Cadê?
 @tira copper_ore 4
-garrick: Esse é bom. Esse também. Dá e sobra. Amanhã essa roda tá no lugar.
+garrick feliz: Esse é bom. Esse também. Dá e sobra. Amanhã essa roda tá no lugar.
 @moedas 40
 garrick: Pelo serviço. E nem começa a discutir.
 @baloes
@@ -710,7 +711,7 @@ heroi: Um cavalinho.
 @som Forge
 @espera 1.1
 @conversa
-garrick: ...Criança perde tudo.
+garrick triste: ...Criança perde tudo.
 heroi: Tinha um nome nele. Rasparam.
 @baloes
 @som Forge
@@ -718,7 +719,7 @@ heroi: Tinha um nome nele. Rasparam.
 @som Forge
 @espera 1.3
 @conversa
-garrick: Fecha a porta quando sair.
+garrick brava: Fecha a porta quando sair.
 @baloes
 @espera 1.2
 heroi: A gente tá na rua.
@@ -733,19 +734,19 @@ heroi: A gente tá na rua.
 @espera 0.7
 lina: Vrrrrum. Vrrrrum.
 heroi: Lina, isso não é carroça. É cavalo.
-lina: É cavalo de RODA. Faz os dois barulhos.
+lina brava: É cavalo de RODA. Faz os dois barulhos.
 @anda heroi c:168,188 1.5
 @vira heroi lina
 @vira lina heroi
-lina: Como ele chama?
+lina calma: Como ele chama?
 heroi: Não sei. O nome tá raspado.
 @espera 1
-lina: Quem raspa o nome de um cavalo?
+lina surpresa: Quem raspa o nome de um cavalo?
 @espera 1.4
 heroi: ...Também não sei.
-lina: Então a gente pergunta. Alguém tem que lembrar. Nome não some.
+lina calma: Então a gente pergunta. Alguém tem que lembrar. Nome não some.
 @espera 0.8
-lina: Até lá, ele chama Fubá.
+lina feliz: Até lá, ele chama Fubá.
 heroi: Por que Fubá?
 lina: Olha a cor dele.
 @emocao lina coracao
@@ -759,17 +760,17 @@ heroi: Dona Dalva, a senhora conhece isso?
 @emocao dalva reticencias
 @espera 1.4
 @conversa
-dalva: Ah. ...Ah, meu bem. Onde é que isso tava?
+dalva surpresa: Ah. ...Ah, meu bem. Onde é que isso tava?
 heroi: Na gruta. Lá no fundo.
-dalva: Era do seu pai. Ele puxava isso pela praça inteira. Fazia uma barulheira.
+dalva feliz: Era do seu pai. Ele puxava isso pela praça inteira. Fazia uma barulheira.
 heroi: E o nome?
-dalva: Que nome?
+dalva calma: Que nome?
 heroi: Na barriga. Tá raspado.
 @baloes
 @espera 1.6
 @conversa
-dalva: Menino estraga tudo, né?
-dalva: Se pesar na mochila, deixa comigo. Eu guardo.
+dalva triste: Menino estraga tudo, né?
+dalva feliz: Se pesar na mochila, deixa comigo. Eu guardo.
 @baloes
 @vira dalva sul
 @espera 0.6
@@ -803,18 +804,18 @@ sebastiao: ...Tá calor hoje, né?
 @segue heroi
 @vira ambrose heroi
 @vira heroi ambrose
-ambrose: O que foi?
+ambrose brava: O que foi?
 heroi: O senhor sabe de quem...
 ambrose: Nunca vi.
 @espera 1.2
 heroi: O senhor nem olhou.
 @espera 1.5
 @vira ambrose sul
-ambrose: Não preciso olhar pra saber que nunca vi.
+ambrose brava: Não preciso olhar pra saber que nunca vi.
 @espera 0.8
 heroi: É só um brinquedo.
 @espera 1.7
-ambrose: Então para de andar com ele por aí.
+ambrose brava: Então para de andar com ele por aí.
 @espera 0.7
 
 [nome_fim]
@@ -824,31 +825,31 @@ ambrose: Então para de andar com ele por aí.
 lina: E aí? Alguém lembrou?
 heroi: Cada um lembrou de um jeito.
 @espera 0.9
-lina: Isso não é lembrar. Isso é inventar.
+lina brava: Isso não é lembrar. Isso é inventar.
 @espera 1.2
-lina: E o Fubá? Pra onde ele vai agora?
+lina triste: E o Fubá? Pra onde ele vai agora?
 @pergunta cavalinho
 > Pra casa da Dalva. Ela disse que era do pai. | dalva
 > Pra lugar nenhum. Ele fica com a gente. | guarda
 > De volta pra gruta. Alguém acende vela pra ele. | gruta
 :dalva
-lina: Tá. Mas quem dá tchau sou eu.
+lina triste: Tá. Mas quem dá tchau sou eu.
 @escuro
 @poe dalva a:39.4,40.2 sul
 @poe heroi a:39,41.8 norte
 @poe lina a:40.1,41.8 norte
 @claro
 @espera 0.5
-lina: O nome dele é Fubá. É provisório.
+lina feliz: O nome dele é Fubá. É provisório.
 @tira wooden_horse 1
 @conversa
-dalva: ...Fubá. É um nome bom.
-dalva: Obrigada por trazer.
+dalva triste: ...Fubá. É um nome bom.
+dalva feliz: Obrigada por trazer.
 @baloes
 @vira dalva norte
 @espera 1.3
 @vira lina heroi
-lina: {nome}. Ela tá passando o dedo no lugar do nome.
+lina triste: {nome}. Ela tá passando o dedo no lugar do nome.
 @espera 1.8
 @escuro
 @poe lina c:190,176 sul
@@ -858,17 +859,17 @@ lina: {nome}. Ela tá passando o dedo no lugar do nome.
 :guarda
 @emocao lina exclama
 lina: Eu SABIA!
-lina: Ele dorme na janela. Cavalo gosta de janela.
+lina feliz: Ele dorme na janela. Cavalo gosta de janela.
 @anda lina c:96,120 2.2
 @vira lina norte
 @espera 0.8
-lina: Virado pra dentro. Que aí ele vê a gente.
+lina calma: Virado pra dentro. Que aí ele vê a gente.
 @vai fim
 :gruta
-lina: Sozinho?
+lina triste: Sozinho?
 heroi: Ele não tava sozinho. Tinha vela.
 @espera 1
-lina: ...Então leva um pedaço de bolo também.
+lina feliz: ...Então leva um pedaço de bolo também.
 @escuro
 @poe heroi g:209,406 norte
 @claro
@@ -902,12 +903,12 @@ lina: Tô! Cadê o Miguel?
 @espera 1.1
 clara: Ele não levantou pra pular corda.
 @espera 1.2
-lina: Ele nunca não pula corda.
+lina triste: Ele nunca não pula corda.
 clara: Minha mãe falou que é só febre. Ela fala "é só" quando não é só.
 @espera 1.2
 @vira heroi lina
 heroi: Lina, você espera aqui.
-lina: Não.
+lina triste: Não.
 @espera 0.9
 heroi: ...Tá. Vem.
 @&anda lina v:19.6,22.8 2.8
@@ -929,10 +930,10 @@ heroi: É grave?
 @espera 0.9
 marina: É uma febre que não desce. Já dei tudo o que tinha no armário.
 @espera 0.5
-lina: Ele contou até quanto ontem?
+lina calma: Ele contou até quanto ontem?
 @espera 1
 marina: ...Sessenta e dois.
-lina: Então ele vai querer contar o resto.
+lina feliz: Então ele vai querer contar o resto.
 @espera 1.3
 @emocao marina gota
 marina: Entra, meu bem. Segura a mão dele um pouquinho pra mim? Ele ia gostar.
@@ -966,20 +967,20 @@ heroi: ...Ninguém me mandou.
 heroi: Dona Edith, a senhora conhece alguém que planta erva na mata?
 @emocao edith exclama
 @espera 1
-edith: Fala baixo.
+edith surpresa: Fala baixo.
 @vira edith leste
 @espera 0.8
 @vira edith heroi
-edith: Não vai lá, querid{o|a}. A gente não vai lá.
+edith triste: Não vai lá, querid{o|a}. A gente não vai lá.
 heroi: É pro Miguel.
 @espera 1.4
-edith: ...O da corda.
+edith fechada: ...O da corda.
 @espera 1
-edith: No fim da rua do moinho começa uma trilha. Eu não te falei isso.
-edith: Dizem que a neblina chama a gente pelo nome.
+edith calma: No fim da rua do moinho começa uma trilha. Eu não te falei isso.
+edith surpresa: Dizem que a neblina chama a gente pelo nome.
 heroi: E chama?
 @espera 1.5
-edith: Nunca fiquei pra ouvir.
+edith fechada: Nunca fiquei pra ouvir.
 @espera 0.6
 
 [dizem_thorne]
@@ -1015,10 +1016,10 @@ heroi: É da mulher da mata.
 @espera 0.8
 @vira cecilia heroi
 @conversa
-cecilia: Que mulher? Aqui só tem tomate.
-cecilia: E ela nem atende de tarde.
+cecilia surpresa: Que mulher? Aqui só tem tomate.
+cecilia calma: E ela nem atende de tarde.
 heroi: Quem não atende de tarde?
-cecilia: Eu! Eu não atendo de tarde! Tô até fechando, olha!
+cecilia surpresa: Eu! Eu não atendo de tarde! Tô até fechando, olha!
 @baloes
 @emocao heroi reticencias
 @espera 1
@@ -1071,9 +1072,9 @@ heroi: Com licença...
 @espera 0.8
 @segue heroi
 @vira heroi morgana
-morgana: ...Você pisou na sálvia.
+morgana brava: ...Você pisou na sálvia.
 heroi: Eu...
-morgana: Não, no outro pé. Isso. Agora não se mexe.
+morgana brava: Não, no outro pé. Isso. Agora não se mexe.
 @anda morgana m:1728,858 2.1
 @som Door
 @vira morgana sul
@@ -1085,9 +1086,9 @@ heroi: É flor-de-geada. É pra um menino. Ele tá com febre faz dias, ele pula 
 @baloes
 @espera 1.6
 @conversa
-morgana: O que conta alto.
+morgana calma: O que conta alto.
 heroi: Você conhece ele?
-morgana: Quando o vento vem de lá, dá pra ouvir daqui. Parou faz três dias.
+morgana triste: Quando o vento vem de lá, dá pra ouvir daqui. Parou faz três dias.
 @baloes
 @espera 1.8
 @conversa
@@ -1110,7 +1111,7 @@ morgana: Três chapéus-de-lua. É um cogumelo azul, na beira da trilha. Se ele 
 @baloes
 @espera 1.6
 @conversa
-morgana: Nunca diga isso pra quem tá vendendo.
+morgana brava: Nunca diga isso pra quem tá vendendo.
 @baloes
 @som Door
 @poe morgana m:1728,846 norte
@@ -1118,7 +1119,7 @@ morgana: Nunca diga isso pra quem tá vendendo.
 @som Door
 @poe morgana m:1728,858 sul
 @conversa
-morgana: Toma. Três pétalas na água quente, uma vez só.
+morgana calma: Toma. Três pétalas na água quente, uma vez só.
 @baloes
 @da frost_flower 1
 @lembra Erva
@@ -1135,7 +1136,7 @@ morgana: Você me deve. Eu não cobro duas vezes, mas eu cobro.
 @vira heroi morgana
 heroi: Quatro galhos. Retos.
 @espera 1
-morgana: Esse aqui tá torto.
+morgana brava: Esse aqui tá torto.
 @tira wood 4
 heroi: Reto é uma questão de opinião.
 @escuro
@@ -1148,7 +1149,7 @@ heroi: Reto é uma questão de opinião.
 @poe heroi m:1660,905 leste
 @claro
 @espera 0.8
-morgana: ...Ficou melhor do que era.
+morgana surpresa: ...Ficou melhor do que era.
 @espera 0.8
 @conversa
 morgana: Toma. Três pétalas na água quente, uma vez só. Se ele reclamar do gosto, é porque tá melhorando.
@@ -1158,7 +1159,7 @@ morgana: Toma. Três pétalas na água quente, uma vez só. Se ele reclamar do g
 heroi: Obrigad{o|a}. De verdade.
 @espera 1
 @vira morgana norte
-morgana: Vai. Ele já perdeu três dias de conta.
+morgana calma: Vai. Ele já perdeu três dias de conta.
 @anda morgana m:1728,858 1.7
 @som Door
 @espera 0.6
@@ -1173,7 +1174,7 @@ morgana: E você?
 heroi: Fingi que não vi.
 @tira moon_cap 3
 @espera 1.2
-morgana: Hum. Você aprende rápido.
+morgana feliz: Hum. Você aprende rápido.
 @conversa
 morgana: Toma. Três pétalas na água quente, uma vez só. Se ele reclamar do gosto, é porque tá melhorando.
 @baloes
@@ -1182,7 +1183,7 @@ morgana: Toma. Três pétalas na água quente, uma vez só. Se ele reclamar do g
 heroi: Obrigad{o|a}. De verdade.
 @espera 1
 @vira morgana norte
-morgana: Vai. Ele já perdeu três dias de conta.
+morgana calma: Vai. Ele já perdeu três dias de conta.
 @anda morgana m:1728,858 1.7
 @som Door
 @espera 0.6
@@ -1212,11 +1213,11 @@ marina: ...É. Eu lembro.
 @som Door
 @poe miguel a:28.2,46.9 sul
 @espera 1
-miguel: Quarenta e um.
+miguel fechada: Quarenta e um.
 @espera 1.3
-miguel: Quarenta e dois.
+miguel fechada: Quarenta e dois.
 @emocao lina exclama
-lina: ELE TÁ CONTANDO!
+lina surpresa: ELE TÁ CONTANDO!
 @&anda lina a:26.8,47.6 3
 @emocao marina coracao
 @espera 1.4
@@ -1226,7 +1227,7 @@ marina: {nome}. Se perguntarem, foi chá.
 heroi: Foi chá.
 marina: Obrigada.
 @espera 0.8
-miguel: Quarenta e três. Mãe, esse chá é HORRÍVEL.
+miguel brava: Quarenta e três. Mãe, esse chá é HORRÍVEL.
 @espera 1.2
 @escuro
 @poe lina c:190,176 sul
@@ -1243,22 +1244,22 @@ miguel: Quarenta e três. Mãe, esse chá é HORRÍVEL.
 miguel: NOVENTA E DOIS!
 heroi: Bom dia, Miguel.
 miguel: Noventa e dois! Sem parar! A Clara contou junto!
-lina: Eu sabia que você ia passar de sessenta e dois.
+lina feliz: Eu sabia que você ia passar de sessenta e dois.
 @emocao miguel brilho
 miguel: Hoje tem festa! A da Colheita! Tem torta, tem fogueira, e pode ficar na rua até TARDE.
-lina: Tarde quanto?
+lina surpresa: Tarde quanto?
 miguel: Até as oito!
 @espera 1
 heroi: Oito é tarde?
 @espera 0.8
-miguel: É o mais tarde que tem.
+miguel calma: É o mais tarde que tem.
 @espera 1.2
 @vira miguel lina
 miguel: Você vem, né? Falta uma pessoa pra bater a corda.
 lina: EU VOU!
 @vira lina heroi
 @espera 0.6
-lina: ...Eu posso ir?
+lina triste: ...Eu posso ir?
 heroi: A gente vai junto.
 @emocao lina coracao
 @anda miguel v:20.5,22.6 3.2
@@ -1277,7 +1278,7 @@ heroi: A gente vai junto.
 @anda heroi a:42,46.6 1.6
 @camera a:42,43.6 2.4
 @espera 1.2
-lina: Uau.
+lina surpresa: Uau.
 @espera 0.5
 lina: Eles penduraram um monte de meia!
 heroi: É bandeirinha, Lina.
@@ -1295,12 +1296,12 @@ miguel: LINA! A corda!
 > Vai lá. Se diverte. | solta
 > Vai, mas fica onde eu te vejo. | perto
 :solta
-lina: OBRIGADA TCHAU!
+lina feliz: OBRIGADA TCHAU!
 @vai fim
 :perto
-lina: Onde você me vê é muito lugar?
+lina calma: Onde você me vê é muito lugar?
 heroi: É essa praça.
-lina: Dá.
+lina feliz: Dá.
 @vai fim
 :fim
 @anda lina a:39.8,45.6 2.8
@@ -1317,11 +1318,11 @@ clara: Ele vai contar alto. Não liga.
 @espera 0.5
 @passa 0.8
 @se Corda:bom bom
-miguel: Acontece. Eu já perdi no três.
+miguel calma: Acontece. Eu já perdi no três.
 clara: Você perdeu no três ONTEM.
 @vai fim
 :bom
-miguel: Você é {BOM|BOA}! Mais {bom|boa} que o Rowan!
+miguel feliz: Você é {BOM|BOA}! Mais {bom|boa} que o Rowan!
 clara: Ele nunca fala isso pra ninguém. Toma, eu achei no quintal.
 @da pumpkin_seeds 2
 @vai fim
@@ -1333,7 +1334,7 @@ clara: Ele nunca fala isso pra ninguém. Toma, eu achei no quintal.
 @poe miguel a:40.35,44.1 leste
 @poe clara a:43.65,44.1 oeste
 @poe heroi a:42,44.1 sul
-miguel: De novo? EBA!
+miguel feliz: De novo? EBA!
 @jogo corda Corda:bom
 @espera 0.6
 miguel: Mais uma?
@@ -1394,7 +1395,7 @@ heroi: Cadê a Lina?
 @camera a:37,42.6 2.6
 @espera 1.2
 viajante: E você conta até quanto?
-lina: Até onde precisar.
+lina calma: Até onde precisar.
 viajante: Que resposta bonita.
 @segue heroi
 @poe heroi a:40.6,44.2 oeste
@@ -1415,7 +1416,7 @@ heroi: Vi.
 @anda viajante a:37.6,45 1.1
 @vira lina viajante
 viajante: Que festa boa. Vocês são daqui?
-lina: A gente é de agora.
+lina calma: A gente é de agora.
 viajante: De agora. Gostei.
 @vai junto
 :junto
@@ -1423,16 +1424,16 @@ viajante: De agora. Gostei.
 @vira viajante lina
 viajante: Lina, né? É um nome bom. Cuida dele.
 @espera 1.6
-lina: ...Tá bom.
+lina triste: ...Tá bom.
 viajante: Boa festa pra vocês. Aproveitem até as oito.
 @anda viajante a:30.5,44.4 1.3
 @espera 0.5
 @vira heroi lina
 heroi: Quem era?
-lina: Um moço. Ele perguntou o meu nome, e eu falei.
+lina calma: Um moço. Ele perguntou o meu nome, e eu falei.
 @espera 1
 heroi: Lina...
-lina: O quê? Ele foi educado!
+lina surpresa: O quê? Ele foi educado!
 @espera 0.8
 
 [oito_horas]
@@ -1443,10 +1444,10 @@ lina: O quê? Ele foi educado!
 @vira cecilia heroi
 @vira heroi cecilia
 heroi: Cecília, quem era aquele moço de chapéu?
-cecilia: Que moço?
+cecilia calma: Que moço?
 heroi: O que tava falando com a Lina. Agora.
 @espera 1.1
-cecilia: {nome}, eu tô aqui desde as quatro. De chapéu, só tem o Bento.
+cecilia calma: {nome}, eu tô aqui desde as quatro. De chapéu, só tem o Bento.
 @espera 1.4
 @hora 20
 @silencio 120
@@ -1454,7 +1455,7 @@ cecilia: {nome}, eu tô aqui desde as quatro. De chapéu, só tem o Bento.
 @som FarBell
 @vira cecilia norte
 @espera 1.6
-lina: Por que a música parou?
+lina triste: Por que a música parou?
 @espera 1.2
 @&anda cecilia a:36.6,37.4 2.6
 @espera 0.6
@@ -1473,9 +1474,9 @@ lina: Por que a música parou?
 @espera 1.6
 @vira lina heroi
 @vira heroi lina
-lina: Ninguém deu tchau.
+lina triste: Ninguém deu tchau.
 @espera 1.6
-lina: A fogueira ainda tá acesa.
+lina triste: A fogueira ainda tá acesa.
 @espera 1.4
 @som MusicBox
 @espera 2.2
@@ -1487,9 +1488,9 @@ heroi: Vem. Me dá a mão.
 @poe lina c:150,166 oeste
 @poe heroi c:176,196 norte
 @claro
-lina: Foi a melhor festa do mundo.
+lina feliz: Foi a melhor festa do mundo.
 @espera 0.9
-lina: Até a parte que acabou.
+lina triste: Até a parte que acabou.
 @espera 0.8
 heroi: Dorme, Lina.
 
@@ -1536,9 +1537,9 @@ heroi: Ela não vem aqui no escuro. Ela não vem.
 @som FarCreak
 @camera a:36,43 3.4
 @espera 1.6
-lina: Não, agora é a sua vez.
+lina calma: Não, agora é a sua vez.
 @espera 2.2
-lina: Tá bom. Só mais uma.
+lina feliz: Tá bom. Só mais uma.
 @som FarCreak
 @espera 1.8
 @segue heroi
@@ -1551,20 +1552,20 @@ lina: Tá bom. Só mais uma.
 heroi: Lina.
 @espera 1.2
 @vira lina heroi
-lina: Oi. Você acordou.
+lina calma: Oi. Você acordou.
 heroi: O que você tá fazendo aqui?
-lina: Brincando. Ela me chamou.
+lina calma: Brincando. Ela me chamou.
 @espera 1.4
 heroi: Quem?
 @vira lina oeste
 @espera 1.8
-lina: Ela foi embora. Ela não gosta de gente grande.
+lina triste: Ela foi embora. Ela não gosta de gente grande.
 heroi: Que menina, Lina? Como ela chama?
 @espera 1.8
 @vira lina heroi
-lina: Eu perguntei.
+lina calma: Eu perguntei.
 @espera 1.2
-lina: Ela falou que tiraram.
+lina triste: Ela falou que tiraram.
 @espera 1.4
 @som MusicBox
 @quadro balanco_noite
@@ -1574,10 +1575,10 @@ lina: Ela falou que tiraram.
 heroi: Vem pra casa.
 @anda lina a:34.8,43.5 1.2
 @vira lina heroi
-lina: Ela pode vir também?
+lina triste: Ela pode vir também?
 @espera 2
 heroi: ...Hoje não.
-lina: Eu falei pra ela que você ia dizer isso.
+lina calma: Eu falei pra ela que você ia dizer isso.
 @espera 1
 @escuro
 @espera 1.4
@@ -1586,17 +1587,17 @@ lina: Eu falei pra ela que você ia dizer isso.
 @poe heroi c:168,188 oeste
 @claro
 @espera 1
-lina: Você não dormiu.
+lina calma: Você não dormiu.
 heroi: Nem um pouco.
 @espera 0.8
 @pergunta segredo
 > Vou contar pra Dalva. Alguém precisa saber. | contar
 > Não vou contar pra ninguém. Ainda não. | guardar
 :contar
-lina: Ela já sabe.
+lina triste: Ela já sabe.
 heroi: Como assim?
 @espera 1.2
-lina: Não sei. Ela tem cara de quem já sabe.
+lina triste: Não sei. Ela tem cara de quem já sabe.
 @escuro
 @poe dalva a:39.4,40.2 sul
 @poe heroi a:39.4,41.8 norte
@@ -1604,7 +1605,7 @@ lina: Não sei. Ela tem cara de quem já sabe.
 heroi: Ela tava no balanço. De madrugada, sozinha. Disse que uma menina chamou.
 @espera 1.6
 @conversa
-dalva: Criança sonha, meu bem.
+dalva fechada: Criança sonha, meu bem.
 heroi: O balanço tava mexendo.
 @baloes
 @espera 2
@@ -1612,16 +1613,16 @@ heroi: O balanço tava mexendo.
 @espera 1.4
 @vira dalva heroi
 @conversa
-dalva: Tranca a porta de noite. Dá as duas voltas.
+dalva triste: Tranca a porta de noite. Dá as duas voltas.
 @baloes
 @espera 1
 @vai fim
 :guardar
 heroi: Isso fica entre a gente. Tá?
 @espera 1
-lina: Tá.
+lina calma: Tá.
 @espera 1.4
-lina: Ela pediu a mesma coisa.
+lina triste: Ela pediu a mesma coisa.
 @espera 1.6
 @vai fim
 :fim
@@ -1642,15 +1643,15 @@ dalva: {nome}! Vem cá, meu bem. Abre os braços.
 @vira heroi dalva
 heroi: Assim?
 @espera 0.8
-dalva: Sete palmos. E a pequena, uns cinco.
+dalva calma: Sete palmos. E a pequena, uns cinco.
 heroi: A senhora tá me medindo?
 @conversa
-dalva: O frio vem cedo este ano, e naquela casa não tem uma coberta que preste.
+dalva calma: O frio vem cedo este ano, e naquela casa não tem uma coberta que preste.
 heroi: Tem duas.
-dalva: Tem duas FINAS.
+dalva brava: Tem duas FINAS.
 dalva: Costurar eu costuro. O que eu não tenho é pano. Mas cada casa daqui tem um retalho guardado. Pede. Ninguém nega pano.
 heroi: Só pano?
-dalva: Pede a história junto. Pano sem história não esquenta.
+dalva feliz: Pede a história junto. Pano sem história não esquenta.
 @baloes
 @vai pergunta
 :volta
@@ -1658,10 +1659,10 @@ dalva: Veio pelos retalhos, meu bem? O frio não desistiu.
 :pergunta
 @aceita colcha
 @emocao dalva nota
-dalva: Então vai. E não aceita pano com furo.
+dalva feliz: Então vai. E não aceita pano com furo.
 @vai fim
 :depois
-dalva: Sem pressa. Pano velho sabe esperar.
+dalva feliz: Sem pressa. Pano velho sabe esperar.
 :fim
 @espera 0.4
 
@@ -1754,13 +1755,13 @@ eleanor: Alguém arrancou. Bem direitinho, rente à costura. Eu só deixei a fit
 @vira heroi dalva
 @tira cloth_scrap 5
 @conversa
-dalva: Deixa eu ver. Esse é da Hazel. Esse é do Caio, coitado do joelho. Esse... ah. A Maelis ainda tinha isso.
+dalva calma: Deixa eu ver. Esse é da Hazel. Esse é do Caio, coitado do joelho. Esse... ah. A Maelis ainda tinha isso.
 heroi: A senhora conhece todos?
-dalva: Pano eu não esqueço.
+dalva triste: Pano eu não esqueço.
 @baloes
 @espera 1.2
 @conversa
-dalva: Amanhã você passa aqui. De noite eu costuro melhor.
+dalva feliz: Amanhã você passa aqui. De noite eu costuro melhor.
 @baloes
 @espera 0.5
 
@@ -1769,7 +1770,7 @@ dalva: Amanhã você passa aqui. De noite eu costuro melhor.
 @vira dalva heroi
 @vira heroi dalva
 @conversa
-dalva: Olha. Não é bonita?
+dalva feliz: Olha. Não é bonita?
 heroi: É linda.
 @baloes
 @espera 0.9
@@ -1779,12 +1780,12 @@ heroi: Ficou faltando um pedaço. Aqui, no canto.
 @espera 1
 @vira dalva heroi
 @conversa
-dalva: Não faltou, não. Esse eu sempre deixo em branco.
+dalva fechada: Não faltou, não. Esse eu sempre deixo em branco.
 heroi: Pra quem?
 @baloes
 @espera 2
 @conversa
-dalva: Põe na cama da pequena primeiro. Ela sente mais frio.
+dalva feliz: Põe na cama da pequena primeiro. Ela sente mais frio.
 @baloes
 @espera 0.8
 
@@ -1798,23 +1799,23 @@ heroi: Posso passar. Por quê?
 rowan: Fala pro meu pai que eu não vou jantar.
 heroi: Por que você não fala?
 @espera 1.1
-rowan: Porque aí ele pergunta por quê. Aí eu falo. Aí ele martela.
+rowan fechada: Porque aí ele pergunta por quê. Aí eu falo. Aí ele martela.
 @espera 0.8
 heroi: E por que você não vai jantar?
 @espera 1.3
 @vira rowan sul
-rowan: Ele quer que eu fique com a ferraria. Eu não vou fazer tranca a vida inteira.
+rowan brava: Ele quer que eu fique com a ferraria. Eu não vou fazer tranca a vida inteira.
 @vira rowan heroi
-rowan: Essa parte você não fala.
+rowan triste: Essa parte você não fala.
 @vai pergunta
 :volta
 rowan: E aí? Vai passar na ferraria hoje?
 :pergunta
 @aceita recado
-rowan: Valeu. Fala rápido e sai de perto.
+rowan feliz: Valeu. Fala rápido e sai de perto.
 @vai fim
 :depois
-rowan: Tá. Eu também ia dizer não.
+rowan fechada: Tá. Eu também ia dizer não.
 :fim
 @espera 0.4
 
@@ -1833,7 +1834,7 @@ garrick: Fala.
 > Ele vai chegar tarde. Pediu pra guardar um prato. | suave
 :seco
 @espera 1
-garrick: Ele falou por quê?
+garrick triste: Ele falou por quê?
 heroi: Pediu pra não falar.
 @som Forge
 @espera 1
@@ -1842,17 +1843,17 @@ garrick: Hum. Diz que a comida esfria.
 :inteiro
 @espera 1.8
 @vira garrick heroi
-garrick: Nem eu queria.
+garrick fechada: Nem eu queria.
 @espera 1.6
-garrick: Fala isso pra ele. Não. Não fala. Fala que a comida esfria.
+garrick triste: Fala isso pra ele. Não. Não fala. Fala que a comida esfria.
 @vai fim
 :suave
 @vira garrick heroi
 @espera 0.8
-garrick: Guardar um prato? Ele pediu isso?
+garrick surpresa: Guardar um prato? Ele pediu isso?
 heroi: Mais ou menos.
 @espera 1.2
-garrick: Diz que eu guardo. E que a comida esfria.
+garrick feliz: Diz que eu guardo. E que a comida esfria.
 @vai fim
 :fim
 @vira garrick norte
@@ -1863,7 +1864,7 @@ garrick: Diz que eu guardo. E que a comida esfria.
 @segue heroi
 @vira rowan heroi
 @vira heroi rowan
-rowan: E aí? O que ele falou?
+rowan calma: E aí? O que ele falou?
 @se Escolha:recado_ida=inteiro sabe
 @pergunta recado_volta
 > Que a comida esfria. | seco
@@ -1874,21 +1875,21 @@ rowan: E aí? O que ele falou?
 > Que ele também não queria ser ferreiro. | verdade
 :seco
 @espera 0.8
-rowan: Só isso?
+rowan triste: Só isso?
 @espera 1.2
-rowan: ...É a cara dele.
+rowan fechada: ...É a cara dele.
 @vai fim
 :suave
-rowan: Ele falou ISSO? Com essas palavras?
+rowan surpresa: Ele falou ISSO? Com essas palavras?
 heroi: Quase com essas palavras.
 @espera 1.2
-rowan: ...Qual era a janta?
+rowan triste: ...Qual era a janta?
 @vai fim
 :verdade
 @espera 1.8
-rowan: Ele nunca me falou isso.
+rowan triste: Ele nunca me falou isso.
 heroi: Falou pra mim.
-rowan: Por que pra você?
+rowan triste: Por que pra você?
 heroi: Porque eu perguntei.
 @espera 1.4
 @vai fim
@@ -1906,10 +1907,10 @@ heroi: Porque eu perguntei.
 @som Forge
 @espera 0.8
 rowan: Tá torto.
-garrick: Não tá.
+garrick brava: Não tá.
 rowan: Tá, sim. Olha daqui.
 @espera 1.2
-garrick: ...Tá.
+garrick fechada: ...Tá.
 @som Forge
 @espera 0.8
 garrick: Segura aí, então.
@@ -1919,13 +1920,13 @@ garrick: Segura aí, então.
 @espera 1
 @vira rowan heroi
 @se Escolha:recado_ida=inteiro inteiro
-rowan: Nem começa.
+rowan brava: Nem começa.
 @vai fim
 :inteiro
 @vira garrick heroi
 garrick: Você fala demais.
 @espera 1.2
-garrick: ...Obrigado.
+garrick feliz: ...Obrigado.
 @vai fim
 :fim
 @vira garrick heroi
@@ -1939,23 +1940,23 @@ garrick: Leva essa barra. Sobrou.
 @vira heroi cecilia
 @se Adiada:caixa volta
 @conversa
-cecilia: {nome}! Você que anda por aí. Não viu uma caixa, não?
+cecilia surpresa: {nome}! Você que anda por aí. Não viu uma caixa, não?
 heroi: Que caixa?
-cecilia: Minha encomenda! Caiu da carroça no caminho do vale. O moço só percebeu quando chegou aqui.
-cecilia: Uma caixinha assim, com barbante. Se achar, não abre.
+cecilia surpresa: Minha encomenda! Caiu da carroça no caminho do vale. O moço só percebeu quando chegou aqui.
+cecilia calma: Uma caixinha assim, com barbante. Se achar, não abre.
 heroi: Por quê? O que tem dentro?
-cecilia: Nada! Sal!
+cecilia surpresa: Nada! Sal!
 @baloes
 @emocao heroi reticencias
 @vai pergunta
 :volta
-cecilia: E a minha caixa? Arrumou um tempinho?
+cecilia calma: E a minha caixa? Arrumou um tempinho?
 :pergunta
 @aceita caixa
-cecilia: Você é um amor! No caminho entre a sua casa e o portão!
+cecilia feliz: Você é um amor! No caminho entre a sua casa e o portão!
 @vai fim
 :depois
-cecilia: Tudo bem. Ela não vai sair andando. ...Espero.
+cecilia triste: Tudo bem. Ela não vai sair andando. ...Espero.
 :fim
 @espera 0.4
 
@@ -1980,25 +1981,25 @@ heroi: Tá tudo aqui. Menos a boneca.
 @vira heroi cecilia
 @tira parcel 1
 @conversa
-cecilia: Minha caixa! Ai, que alívio. Você abriu?
+cecilia feliz: Minha caixa! Ai, que alívio. Você abriu?
 heroi: Ela já tava aberta. Falta uma coisa da lista.
 @baloes
 @espera 1.6
 @conversa
-cecilia: A boneca, né?
+cecilia triste: A boneca, né?
 heroi: Como você sabe?
 @baloes
 @vira cecilia sul
 @espera 2
 @conversa
-cecilia: Todo ano eu encomendo uma. Todo ano ela não chega.
+cecilia triste: Todo ano eu encomendo uma. Todo ano ela não chega.
 @baloes
 @espera 1.6
 heroi: Pra quem é?
 @espera 1.6
 @vira cecilia heroi
 @conversa
-cecilia: Olha esse sal! Que sal bonito! Toma aqui pelo trabalho, vai.
+cecilia feliz: Olha esse sal! Que sal bonito! Toma aqui pelo trabalho, vai.
 @baloes
 @moedas 35
 @espera 0.6
@@ -2014,10 +2015,10 @@ miguel: Então dá! É esconde-esconde! Eu, a Clara e quem mais aparecer!
 heroi: Agora?
 @vai pergunta
 :volta
-miguel: AGORA dá pra brincar?
+miguel surpresa: AGORA dá pra brincar?
 :pergunta
 @aceita esconde
-miguel: EBA! Na praça! Quem chegar por último conta!
+miguel feliz: EBA! Na praça! Quem chegar por último conta!
 @escuro
 @passa 0.3
 @poe heroi a:43.4,42.4 norte
@@ -2029,7 +2030,7 @@ miguel: EBA! Na praça! Quem chegar por último conta!
 @vira miguel heroi
 @vira clara heroi
 clara: A gente é dois. Um conta e só sobra um pra achar.
-miguel: E ela sempre me acha!
+miguel brava: E ela sempre me acha!
 clara: Você fica contando pulo.
 @&anda wren a:44.6,38.4 2.6
 @anda tomas a:45.9,41.4 2.6
@@ -2039,10 +2040,10 @@ clara: Você fica contando pulo.
 wren: Eu ouvi "esconder". E acabei o capítulo.
 @espera 0.5
 tomas: ...Eu posso?
-miguel: PODE! Agora a gente é quatro!
+miguel feliz: PODE! Agora a gente é quatro!
 @emocao tomas brilho
 @vira miguel heroi
-miguel: Vale a praça e em volta dela. Não vale dentro de casa. E tem que contar ALTO.
+miguel calma: Vale a praça e em volta dela. Não vale dentro de casa. E tem que contar ALTO.
 @vira clara heroi
 clara: E não vale lá.
 heroi: Lá onde?
@@ -2060,7 +2061,7 @@ heroi: Um. Dois. Três...
 @som StepGrass
 @espera 0.25
 @som StepGrass
-miguel: Esse lugar é MEU!
+miguel brava: Esse lugar é MEU!
 clara: Shhh!
 @som StepGrass
 @espera 0.3
@@ -2074,7 +2075,7 @@ heroi: ...vinte e nove, trinta. Lá vou eu!
 @claro
 @vai fim
 :depois
-miguel: Tá. Mas eu vou perguntar de novo. E de novo.
+miguel triste: Tá. Mas eu vou perguntar de novo. E de novo.
 :fim
 @espera 0.2
 
@@ -2131,29 +2132,29 @@ tomas: ...Tá.
 [esconde_miguel]
 @segue heroi
 @vira miguel sul
-miguel: ...quarenta e dois, quarenta e três...
+miguel fechada: ...quarenta e dois, quarenta e três...
 @vira heroi miguel
 heroi: Miguel. Você tá contando pulo escondido?
 @vira miguel heroi
 @emocao miguel exclama
-miguel: Eu não pulei! Eu só contei!
+miguel brava: Eu não pulei! Eu só contei!
 heroi: Achei você.
-miguel: Achar não vale! Tem que PEGAR!
+miguel brava: Achar não vale! Tem que PEGAR!
 heroi: Isso é outra brincadeira.
 miguel: Agora é ESSA!
 @anda miguel a:39.1,33.7 4.4
 @jogo pega MiguelPego
 @se MiguelPego pego
 @espera 0.4
-miguel: Cansou? Eu não cansei. Eu parei porque eu quis.
+miguel calma: Cansou? Eu não cansei. Eu parei porque eu quis.
 @vai fim
 :pego
 @som Hit
 @emocao miguel gota
-miguel: Não valeu! Meu sapato desamarrou!
+miguel brava: Não valeu! Meu sapato desamarrou!
 heroi: Seu sapato não tem cadarço.
 @espera 1.1
-miguel: Então foi por isso.
+miguel calma: Então foi por isso.
 @vai fim
 :fim
 @escuro
@@ -2167,10 +2168,10 @@ miguel: Então foi por isso.
 heroi: Viu alguma criança escondida por aqui?
 rowan: Aqui?
 @espera 1.2
-rowan: Aqui ninguém se esconde.
+rowan fechada: Aqui ninguém se esconde.
 @espera 0.8
 @vira rowan sul
-rowan: Tenta do outro lado.
+rowan feliz: Tenta do outro lado.
 @espera 0.5
 
 [esconde_fim]
@@ -2187,13 +2188,13 @@ rowan: Tenta do outro lado.
 clara: Um, dois, três, quatro.
 @espera 0.9
 clara: Quatro.
-miguel: De novo! Agora {o|a} {nome} se esconde!
+miguel feliz: De novo! Agora {o|a} {nome} se esconde!
 @anda marina a:45.6,39.4 1.6
 @vira marina clara
 marina: Clara. Miguel. Pra dentro.
 @vira miguel marina
 @vira clara marina
-miguel: Mas ainda tá sol!
+miguel surpresa: Mas ainda tá sol!
 @espera 1.2
 marina: É. Ainda tá.
 @espera 1
@@ -2231,7 +2232,7 @@ heroi: A gente dormiu até tarde.
 @baloes
 @espera 1.3
 @conversa
-dalva: Que bom. Que bom que dormiram.
+dalva feliz: Que bom. Que bom que dormiram.
 @da bread 2
 @lembra PaoDaDalva
 @baloes
@@ -2239,14 +2240,14 @@ dalva: Que bom. Que bom que dormiram.
 @vira dalva norte
 @espera 1.1
 @conversa
-dalva: Essa porta fecha direitinho, de noite?
+dalva triste: Essa porta fecha direitinho, de noite?
 heroi: Fecha. Por quê?
-dalva: Por nada. O vento tem andado forte.
+dalva calma: Por nada. O vento tem andado forte.
 @baloes
 @vira dalva heroi
 @espera 0.9
 @conversa
-dalva: Passa no Garrick hoje e pede uma tranca. Fala que é pra cá. Ele sabe.
+dalva calma: Passa no Garrick hoje e pede uma tranca. Fala que é pra cá. Ele sabe.
 @baloes
 @anda dalva v:20.5,22.6 1.4
 @vai fim
@@ -2267,7 +2268,7 @@ thorne: Passa no Garrick e pega. Eu ponho hoje ainda.
 heroi: Ela contou por quê?
 @vira thorne oeste
 @espera 1.5
-thorne: Não perguntei.
+thorne fechada: Não perguntei.
 @anda thorne v:20.5,22.6 1.9
 :fim
 @poe lina v:12,20 sul
@@ -2275,7 +2276,7 @@ thorne: Não perguntei.
 @anda lina v:13.2,21.2 1.8
 @vira lina heroi
 @espera 0.5
-lina: Por que todo mundo gosta tanto de porta?
+lina calma: Por que todo mundo gosta tanto de porta?
 @espera 1
 heroi: Vai pôr o sapato.
 @anda lina v:12,20 2.4
@@ -2297,7 +2298,7 @@ garrick: Tá aqui.
 @da door_lock 1
 heroi: Já tava pronta?
 @espera 1.2
-garrick: Fiz na semana que vocês chegaram.
+garrick triste: Fiz na semana que vocês chegaram.
 @espera 1.4
 heroi: Quanto é?
 garrick: Nada. Casa com criança eu não cobro.
@@ -2307,7 +2308,7 @@ heroi: Que coisa?
 @som Forge
 @vira garrick norte
 @espera 0.9
-garrick: Uma coisa que batia de noite.
+garrick triste: Uma coisa que batia de noite.
 @lembra BalancoPreso
 @espera 0.6
 
@@ -2325,22 +2326,22 @@ rowan: Meu pai mandou. Falou que o vento bate ele no tronco.
 heroi: Não ventou essa noite.
 @vira rowan sul
 @espera 1.8
-rowan: Eu sei.
+rowan fechada: Eu sei.
 @espera 0.8
 @vira rowan heroi
 rowan: Toma. É a chave da tranca.
 @som Pick
 @espera 0.6
-rowan: Ei. A sua irmã tá bem?
+rowan triste: Ei. A sua irmã tá bem?
 @se Escolha:segredo=contar contou
 heroi: Por que não ia estar?
 @espera 1.2
-rowan: Por nada. Só perguntei.
+rowan fechada: Por nada. Só perguntei.
 @vai fim
 :contou
 heroi: Tá. Quem te contou?
 @espera 1.2
-rowan: Ninguém contou. Só mandaram trazer corda.
+rowan triste: Ninguém contou. Só mandaram trazer corda.
 @vai fim
 :fim
 @espera 0.8
@@ -2362,36 +2363,36 @@ rowan: Ninguém contou. Só mandaram trazer corda.
 @vira thorne heroi
 thorne: Pronto. A de cima primeiro, depois a de baixo.
 @vira lina thorne
-lina: Eu não alcanço a de cima.
+lina triste: Eu não alcanço a de cima.
 @espera 1.3
 thorne: É.
 @espera 1
-lina: E se alguém bater?
+lina surpresa: E se alguém bater?
 thorne: De noite, aqui, ninguém bate.
 @espera 1.6
 @vira thorne oeste
-thorne: Se bater, não é ninguém.
+thorne brava: Se bater, não é ninguém.
 @espera 0.8
 @anda thorne v:12.6,21.8 1.7
 @anda thorne v:20.5,22.6 1.9
 @vira lina heroi
 @vira heroi lina
 @espera 0.8
-lina: Você vai fechar as duas?
+lina triste: Você vai fechar as duas?
 @pergunta voltas
 > As duas. Toda noite. | duas
 > Uma só. A outra é enfeite. | uma
 :duas
 @espera 1
-lina: Então ela vai ter que chamar mais alto.
+lina calma: Então ela vai ter que chamar mais alto.
 @espera 1.6
 @vai fim
 :uma
 @emocao lina coracao
-lina: Obrigada.
+lina feliz: Obrigada.
 @espera 1
 heroi: Não é pra abrir pra ninguém, Lina.
-lina: Eu sei. É só pra não parecer que a gente não quer.
+lina triste: Eu sei. É só pra não parecer que a gente não quer.
 @espera 1.4
 @vai fim
 :fim
@@ -2403,7 +2404,7 @@ lina: Eu sei. É só pra não parecer que a gente não quer.
 @segue heroi
 @poe lina c:206,134 norte
 @vira heroi lina
-lina: {nome}. O pai tá torto.
+lina calma: {nome}. O pai tá torto.
 @anda heroi c:232,146 1.7
 @vira heroi norte
 heroi: Foi o martelo do Thorne.
@@ -2412,11 +2413,11 @@ lina: Eu ajeito.
 @espera 0.5
 @som Block
 @espera 1
-lina: ...Eu não ajeitei.
+lina triste: ...Eu não ajeitei.
 @espera 0.5
 heroi: Não quebrou. Só soltou o fundo.
 @espera 0.8
-lina: Tem outra foto atrás dele.
+lina surpresa: Tem outra foto atrás dele.
 @espera 1
 @som Page
 @quadro coreto
@@ -2426,14 +2427,14 @@ ninguem: Embaixo tinha uma data. Cortaram com tesoura.
 @baloes
 @vira lina heroi
 @vira heroi lina
-lina: A praça não tem casinha.
+lina calma: A praça não tem casinha.
 heroi: É um coreto. Serve pra tocar música.
-lina: A praça não tem coreto.
+lina surpresa: A praça não tem coreto.
 @espera 1.4
 heroi: Não. Não tem.
 @da old_photo 1
 @espera 0.8
-lina: Dá pra esquecer um telhado?
+lina triste: Dá pra esquecer um telhado?
 @espera 1.2
 
 [cap2_cecilia]
@@ -2447,15 +2448,15 @@ heroi: E isso aqui no meio?
 @baloes
 @espera 1.3
 @conversa
-cecilia: Isso o quê?
+cecilia calma: Isso o quê?
 heroi: O coreto.
-cecilia: Nunca teve coreto aqui, não. Deve ser outra praça. Praça é tudo igual.
+cecilia surpresa: Nunca teve coreto aqui, não. Deve ser outra praça. Praça é tudo igual.
 heroi: Com o mesmo balanço?
 @baloes
 @emocao cecilia gota
 @espera 1.6
 @conversa
-cecilia: ...Vai querer tomate hoje?
+cecilia triste: ...Vai querer tomate hoje?
 @baloes
 @espera 0.5
 
@@ -2565,7 +2566,7 @@ nyra: Ela faz o "a" igual a um pãozinho. Eu vejo isso em bilhete todo dia.
 livia: Então a gente devolve pra ela.
 nyra: Ela vai dizer que tinha perdido, dar risada e jogar no fogão.
 @espera 1
-rowan: Meu pai também ia. Sem a risada.
+rowan triste: Meu pai também ia. Sem a risada.
 @espera 1
 caio: Tá. E quem lê?
 @pergunta livro
@@ -2574,7 +2575,7 @@ caio: Tá. E quem lê?
 :eu
 livia: Tudo bem. Mas depois você conta. Tudo.
 heroi: Conto.
-rowan: Eu não prometi que quero saber.
+rowan fechada: Eu não prometi que quero saber.
 @vai entrega
 :eles
 @som Page
@@ -2589,7 +2590,7 @@ nyra: Lê você. Eu não... lê você.
 :entrega
 @da notebook 1
 @espera 0.8
-rowan: Lê em casa. Com a porta fechada.
+rowan brava: Lê em casa. Com a porta fechada.
 @espera 0.8
 
 [cap2_livro]
@@ -2600,10 +2601,10 @@ rowan: Lê em casa. Com a porta fechada.
 @poe lina c:150,176 leste
 @claro
 @espera 0.8
-lina: Lê alto.
+lina calma: Lê alto.
 @vira heroi lina
 heroi: Vai dormir, Lina.
-lina: Eu durmo ouvindo.
+lina fechada: Eu durmo ouvindo.
 heroi: Esse não.
 @anda lina c:92,176 1.4
 @vira heroi leste
@@ -2646,10 +2647,10 @@ heroi: ...Quem é "ele"?
 @som Block
 @espera 1.8
 @vira heroi sul
-lina: {nome}?
+lina surpresa: {nome}?
 heroi: Fica aí.
 @espera 2
-lina: O Thorne falou que de noite ninguém bate.
+lina triste: O Thorne falou que de noite ninguém bate.
 @espera 1.4
 @se Escolha:voltas=duas trancada
 heroi: Eu só dei uma volta.
@@ -2664,9 +2665,9 @@ heroi: Pronto. Agora são duas.
 heroi: Tá trancada. As duas.
 :fim
 @espera 1.8
-lina: Não é ela.
+lina triste: Não é ela.
 @espera 1.6
-lina: Ela nunca bate.
+lina triste: Ela nunca bate.
 @espera 2.2
 @escuro
 @espera 1.2
@@ -2767,14 +2768,14 @@ heroi: Seu Ambrose, cadê a Edith?
 ambrose: Foi visitar uma prima.
 heroi: Que prima?
 @espera 1.6
-ambrose: Uma prima.
+ambrose brava: Uma prima.
 @vira ambrose sul
 @espera 0.8
 heroi: O senhor não vai atrás dela?
 @espera 1.8
-ambrose: Ela vai e volta.
+ambrose fechada: Ela vai e volta.
 @espera 1.2
-ambrose: Sempre voltou.
+ambrose triste: Sempre voltou.
 
 [cap3_dalva]
 @segue heroi
@@ -2784,12 +2785,12 @@ ambrose: Sempre voltou.
 heroi: Dona Dalva, a senhora viu a Edith?
 dalva: A Edith? Foi visitar uma prima.
 heroi: O Ambrose disse a mesma coisa.
-dalva: Então é isso, meu bem.
+dalva calma: Então é isso, meu bem.
 heroi: Com as mesmas palavras.
 @baloes
 @espera 1.8
 @conversa
-dalva: Você tá comendo direito?
+dalva triste: Você tá comendo direito?
 @baloes
 @espera 0.6
 
@@ -2814,13 +2815,13 @@ heroi: A Edith sumiu.
 thorne: Eu sei.
 heroi: Todo mundo diz que ela foi visitar uma prima.
 @espera 1.2
-thorne: Eu fiz a cama dela. Fiz a porta dela. Prima eu nunca vi.
+thorne brava: Eu fiz a cama dela. Fiz a porta dela. Prima eu nunca vi.
 @espera 0.8
 @poe garrick a:20.4,35.5 oeste
 @poe otavio a:21.4,35.8 oeste
 @&anda garrick a:12.2,35.3 2.4
 @anda otavio a:12.8,36 2.4
-garrick: O Rowan já saiu. Sem falar comigo, claro.
+garrick fechada: O Rowan já saiu. Sem falar comigo, claro.
 otavio: Eu vou pelo rio.
 garrick: Eu fico com a rua do moinho.
 thorne: Eu olho a gruta.
@@ -2843,19 +2844,19 @@ otavio: Ninguém gosta dela.
 @vira heroi rowan
 @espera 0.6
 heroi: Rowan?
-rowan: Eu tenho medo da MATA. Isso aqui é bosque.
+rowan brava: Eu tenho medo da MATA. Isso aqui é bosque.
 @espera 1
-rowan: É diferente. Não é?
+rowan triste: É diferente. Não é?
 heroi: É.
 @espera 0.8
-rowan: Achei isso num galho. É o xale da dona Edith.
+rowan triste: Achei isso num galho. É o xale da dona Edith.
 @som Rustle
 @espera 1
-rowan: E tem uma serraria lá embaixo, seguindo a trilha. Eu vi luz no sótão.
+rowan calma: E tem uma serraria lá embaixo, seguindo a trilha. Eu vi luz no sótão.
 heroi: Ela tá fechada?
 rowan: Desde antes do meu pai casar.
 @espera 1.2
-rowan: Vou levar o xale pro Ambrose. Pra ver se ele levanta.
+rowan brava: Vou levar o xale pro Ambrose. Pra ver se ele levanta.
 @anda rowan b:3074,120 2.6
 @escuro
 @poe rowan a:45,37 sul
@@ -2922,35 +2923,35 @@ heroi: Eu desço.
 @anda heroi k:1828,240 1.4
 @vira heroi edith
 @espera 1
-edith: Cuidado com o degrau. Escorrega.
+edith calma: Cuidado com o degrau. Escorrega.
 @espera 1.4
 heroi: Dona Edith. Tá todo mundo atrás da senhora.
 @vira edith heroi
 @espera 1.2
-edith: Todo mundo, não.
+edith triste: Todo mundo, não.
 @espera 1.2
 heroi: É a senhora que acende.
-edith: Só a última. As outras já tinham apagado quando eu tive coragem de vir.
+edith fechada: Só a última. As outras já tinham apagado quando eu tive coragem de vir.
 @vira edith norte
 @espera 1.6
 heroi: De quem é?
 @espera 2.2
-edith: Ela desenhava cavalo pior do que eu.
+edith feliz: Ela desenhava cavalo pior do que eu.
 @espera 2.2
 heroi: E como ela chamava?
 @vira edith heroi
 @espera 1.4
-edith: O nome dela é...
+edith surpresa: O nome dela é...
 @som Breath
 @espera 2.4
 @emocao edith gota
-edith: Não. Se eu falar, não acendo amanhã.
+edith triste: Não. Se eu falar, não acendo amanhã.
 @espera 1.8
 heroi: O meu pai chegou perto daqui. Eu achei o caderno dele.
 @espera 1.2
-edith: Ele me perguntou a mesma coisa. Na estrada, com o casaco no ombro. Eu disse que não podia, e ele chorou. Aí eu fiz chá.
+edith triste: Ele me perguntou a mesma coisa. Na estrada, com o casaco no ombro. Eu disse que não podia, e ele chorou. Aí eu fiz chá.
 @espera 1.6
-edith: Ele era bom de fazer pergunta. Igual a você.
+edith feliz: Ele era bom de fazer pergunta. Igual a você.
 @lembra Cena:capela_fim
 @pergunta edith
 > Eu levo a senhora pra casa. | casa
@@ -2958,13 +2959,13 @@ edith: Ele era bom de fazer pergunta. Igual a você.
 :casa
 @vira edith norte
 @espera 1.4
-edith: Deixa eu ver se pegou firme.
+edith calma: Deixa eu ver se pegou firme.
 @espera 1.6
-edith: Pegou. Vamos.
+edith feliz: Pegou. Vamos.
 @vai fim
 :fica
 @espera 1.2
-edith: Até de manhã. Depois eu vou sozinha. Esse caminho eu faço no escuro.
+edith calma: Até de manhã. Depois eu vou sozinha. Esse caminho eu faço no escuro.
 @vai fim
 :fim
 @espera 0.8
@@ -2982,17 +2983,17 @@ edith: Até de manhã. Depois eu vou sozinha. Esse caminho eu faço no escuro.
 @anda heroi a:11.4,35.2 1.2
 @vira ambrose edith
 @espera 2
-ambrose: Você tá gelada.
-edith: Eu sei.
+ambrose triste: Você tá gelada.
+edith fechada: Eu sei.
 @espera 1.6
 @anda ambrose a:12.6,36 1
 @espera 1.2
 ambrose: A cama tá feita.
-edith: Fui eu que fiz.
+edith fechada: Fui eu que fiz.
 @espera 1.4
 @poe thorne a:19.6,35.4 oeste
 @anda thorne a:14.2,34.9 2.4
-thorne: Achou. Onde?
+thorne surpresa: Achou. Onde?
 @pergunta contou
 > Na capela. | contar
 > Na estrada. | guardar
@@ -3001,15 +3002,15 @@ thorne: Achou. Onde?
 @vira thorne ambrose
 @espera 1.4
 @vira thorne heroi
-thorne: Aqui não tem capela.
+thorne brava: Aqui não tem capela.
 @espera 1.8
 @vai despedida
 :guardar
-thorne: Que bom.
+thorne feliz: Que bom.
 @anda thorne a:19.6,35.4 2
 @vira ambrose heroi
 @espera 1.6
-ambrose: Obrigado.
+ambrose fechada: Obrigado.
 @espera 1.2
 @vai despedida
 :sozinho
@@ -3021,24 +3022,371 @@ ambrose: Obrigado.
 @espera 1.4
 heroi: Eu não achei ninguém.
 @espera 2.2
-ambrose: Ela tá com frio?
+ambrose triste: Ela tá com frio?
 @espera 2
 heroi: ...Um pouco.
 @espera 1.4
-ambrose: No inverno eu deixo um cobertor na porta. Ela pensa que é do padre.
+ambrose triste: No inverno eu deixo um cobertor na porta. Ela pensa que é do padre.
 @espera 1.8
 :despedida
 @vira ambrose heroi
 @espera 1
-ambrose: Seu pai voltou por essa estrada com essa mesma cara.
+ambrose triste: Seu pai voltou por essa estrada com essa mesma cara.
 @espera 2.4
 heroi: E o que o senhor disse pra ele?
 @espera 1.8
-ambrose: Pra ir embora. Foi a única vez que alguém me ouviu.
+ambrose fechada: Pra ir embora. Foi a única vez que alguém me ouviu.
 @espera 2.2
 @escuro
 @espera 1
 @titulo Fim do capítulo 3
 @lembra Capitulo:4
+@claro
+@espera 0.5
+
+# ------------------------------------------------------------ carpintaria: encomendar um baú
+
+[bau_encomenda]
+@vira heroi thorne
+@vira thorne heroi
+thorne: Precisa de alguma coisa de madeira?
+@pergunta encomenda
+> Um baú. | bau
+> Hoje não. | nada
+:bau
+@se Tem:wood=8 madeira
+thorne calma: Baú leva oito galhos secos e duas barras de cobre. Junta e volta.
+@vai fim
+:madeira
+@se Tem:copper_bar=2 faz
+thorne calma: Madeira tem. Falta o cobre da dobradiça. Duas barras. O Garrick derrete.
+@vai fim
+:faz
+@tira wood 8
+@tira copper_bar 2
+@escuro
+@som Forge
+@passa 1
+@claro
+@da wooden_chest 1
+thorne feliz: Pronto. Não range. Põe em casa ou no terreno, onde tiver espaço.
+@vai fim
+:nada
+thorne: Hum.
+:fim
+@espera 0.3
+
+# ------------------------------------------------------------ capítulo 4: A Bruxa e Seus Segredos
+
+[cap4_cobra]
+@segue heroi
+@poe morgana v:20.4,22.4 oeste
+@titulo Capítulo 4: A Bruxa e Seus Segredos
+@vira heroi morgana
+@espera 0.8
+heroi: Morgana?
+morgana: Não vou entrar. A sua cerca tem sálvia plantada do lado errado.
+@espera 0.8
+heroi: Você nunca vem aqui.
+morgana fechada: Nunca. Por isso presta atenção.
+@espera 1
+morgana: Você me deve. Da febre do menino.
+heroi: Eu lembro.
+morgana calma: Eu falei que não cobro duas vezes. Vim cobrar a uma.
+@espera 1.2
+@vira morgana leste
+morgana triste: Vai na minha casa. Sozinh{o|a}. E não pisa na...
+heroi: Na sálvia.
+@espera 0.9
+morgana: ...Isso.
+@anda morgana v:27,22.4 2.2
+@escuro
+@poe morgana m:1760,878 sul
+@claro
+
+[cap4_prateleira]
+@segue heroi
+@poe morgana m:1760,878 sul
+@anda heroi m:1722,900 1.6
+@vira heroi morgana
+@vira morgana heroi
+morgana: A porta tá aberta. Olha daí mesmo.
+@camera m:1747,800 1.4
+@espera 1
+morgana triste: Dezessete frascos. Ontem estavam cheios. Hoje não tem nem a prateleira direito.
+@segue heroi
+heroi: Frasco de quê?
+morgana fechada: De segredo.
+@espera 1
+heroi: ...De segredo.
+morgana: Remédio não se paga com moeda. Você pagou com trabalho porque o menino tava com pressa.
+morgana calma: Os outros me contam uma coisa que nunca contaram pra ninguém. Eu tampo, amarro e guardo. Nunca abri nenhum.
+heroi: Que outros?
+@espera 1.2
+morgana: Dezessete pessoas que dizem que não me conhecem.
+@espera 1
+heroi: E quem levou?
+@vira morgana sul
+morgana brava: Olha o chão.
+@espera 1.2
+ninguem: Pegadas molhadas. Água parada, com cheiro de lago.
+morgana: Não choveu. E eu não moro perto de lago nenhum.
+@espera 1
+@vira morgana heroi
+morgana: Vai no vilarejo. Não pergunta nada. Repara em quem perguntar.
+heroi: Perguntar o quê?
+morgana fechada: Se eu tô bem. É assim que eles têm medo.
+
+[cap4_garrick]
+@segue heroi
+@vira heroi garrick
+@vira garrick heroi
+garrick: Você anda indo pra Mata.
+heroi: Às vezes.
+garrick calma: E aquela mulher. A casa dela... tá inteira?
+heroi: Que mulher?
+@espera 1.4
+garrick brava: Nenhuma.
+@espera 0.9
+garrick triste: Se a tranca dela quebrar, eu conserto. Fala isso.
+@vira garrick sul
+garrick fechada: Não. Não fala nada.
+
+[cap4_marina]
+@segue heroi
+@vira heroi marina
+@vira marina heroi
+marina: Posso te perguntar uma coisa? É de médica.
+heroi: Pode.
+marina: Se alguém guardasse uma coisa sua. Num vidro. E o vidro quebrasse.
+@espera 1.2
+marina: A coisa some, ou ela sai?
+@espera 1
+heroi: ...Eu não sei.
+marina: Claro. Esquece. É pergunta de quem dormiu pouco.
+
+[cap4_cecilia]
+@segue heroi
+@vira heroi cecilia
+@vira cecilia heroi
+cecilia surpresa: {nome}! Você viu se a bruxa tá em casa?
+heroi: Que bruxa?
+cecilia calma: Broa! Eu falei BROA! Você viu se a broa tá em casa!
+@espera 1.4
+heroi: Dona Cecília.
+@espera 1
+cecilia triste: Foi um xarope. Faz dois anos. Só isso.
+@espera 0.8
+cecilia: Quer um tomate?
+
+[cap4_preco]
+@segue heroi
+@vira heroi morgana
+@vira morgana heroi
+heroi: Três perguntaram.
+morgana calma: O Garrick, a Marina e a Cecília.
+heroi: Como você sabe?
+morgana triste: Foram os que pagaram mais caro.
+@espera 1.2
+morgana: Quem levou tá andando com o vilarejo inteiro no bolso. É só abrir um frasco na praça.
+heroi: Então a gente vai atrás.
+morgana: A pegada some na pedra. Tem coisa nesta mata que só aparece com a luz certa. Eu sei fazer essa luz.
+@espera 0.8
+morgana fechada: Mas eu não ensino de graça. Nem pra você.
+heroi: Um segredo.
+morgana: Um que seja seu.
+@pergunta segredo
+> O meu pai procurou a verdade daqui, e parou por minha causa. | pai
+> A minha irmã conversa com alguém que eu não vejo. | lina
+> A gente veio porque não sobrou outro lugar. | vinda
+:pai
+@espera 1.2
+morgana triste: Não foi por sua causa. Mas eu guardo do jeito que você contou.
+@vai dado
+:lina
+@espera 1.2
+morgana surpresa: E alguém responde?
+heroi: Ela diz que sim.
+morgana fechada: Então não deixa ela conversar com a janela aberta.
+@vai dado
+:vinda
+@espera 1.2
+morgana calma: Eu também. Pronto. Agora tem dois.
+:dado
+@som BubblePop
+@espera 0.8
+ninguem: Ela tampa o frasco, amarra com um raminho e põe na prateleira. É o único.
+morgana: Fecha a mão. Pensa em alguém que você ia procurar no escuro.
+@espera 1.4
+@som ReadyArcane
+@lembra Magia:luz
+morgana feliz: Isso. Agora não deixa cair.
+morgana calma: Aperta V quando quiser ver. Cansa, e dura pouco. O que vive no escuro não gosta.
+morgana: As pegadas vão pra gruta tapada, lá embaixo, no canto da mata. Vai na frente. Eu preciso trancar o que sobrou.
+
+[cap4_porta]
+@segue heroi
+@poe morgana m:470,2592 oeste
+@anda morgana m:430,2580 1.6
+@vira heroi morgana
+morgana surpresa: Eu passei por essa pedra a vida inteira.
+@vira heroi norte
+@vira morgana norte
+heroi: O que tá escrito?
+morgana: Em cima é a língua deles. "Quem dói, entra."
+@espera 0.9
+heroi: E embaixo?
+@espera 1.4
+morgana triste: Embaixo é letra de criança.
+@espera 1.4
+morgana fechada: É da minha irmã.
+@vira heroi morgana
+heroi: Você tem uma irmã?
+@espera 1.6
+morgana triste: Tenho. Faz tempo que eu não digo isso em voz alta.
+@espera 1.2
+morgana: Eu vou até o átrio. Dali pra frente, a luz é sua.
+@escuro
+@poe morgana h:216,540 leste
+@claro
+
+[cap4_atrio]
+@segue heroi
+@poe morgana h:216,540 leste
+@vira heroi morgana
+morgana calma: Casas de cura. Tudo o que eu sei de erva, eu aprendi em livro deste lugar.
+@camera h:620,540 1.8
+@camera h:1180,540 2.2
+heroi: Tem cinco portas.
+morgana: Cinco portas e seis quartos.
+@segue heroi
+@espera 1
+heroi: Como assim?
+morgana: Um deles anda. Com a luz, a porta certa mostra uma folha.
+@espera 0.8
+morgana brava: E as estátuas. Se tiver uma de mãos juntas, acende a luz e não dá as costas.
+heroi: Elas mordem?
+@espera 1
+morgana fechada: Elas cuidam.
+
+[cap4_frasco]
+@segue heroi
+@vira heroi norte
+ninguem: Um frasco dos dela, trincado. Caiu no caminho de alguém. Tem uma voz lá dentro, bem baixa.
+@espera 1
+heroi: É a voz do Garrick.
+@pergunta frasco
+> Ouvir. | ouvir
+> Quebrar sem ouvir. | quebrar
+:ouvir
+@som Whisper
+@espera 1
+garrick triste: Eu fiz a tranca. A que fecha por fora.
+@espera 1
+garrick triste: Me pediram, e eu não perguntei pra que porta era.
+@espera 1.6
+garrick fechada: Perguntei depois.
+@som BubblePop
+@espera 1.4
+heroi: ...Eu não devia ter ouvido.
+@vai fim
+:quebrar
+@som RockBreak
+@espera 0.8
+ninguem: A voz sai, passa por você e vai embora sem dizer nada.
+heroi: Não era meu.
+:fim
+@espera 0.5
+
+[cap4_irma]
+@segue heroi
+@poe morgana h:3130,1260 norte
+@anda morgana h:3186,1210 1.6
+@camera h:3256,1110 1.4
+@lembra Casas:irma_perto
+@som FarBell
+@espera 1.6
+morgana surpresa: Não se mexe.
+@espera 1.2
+morgana triste: Ela que me ensinou a segurar a luz assim. Com a mão virada.
+@anda morgana h:3222,1140 1.2
+@vira morgana norte
+@espera 1.2
+ninguem: Do outro lado da pedra, alguém encosta a mão. A Morgana encosta a dela no mesmo lugar.
+@espera 2
+morgana triste: Você emagreceu.
+@espera 2
+ninguem: A outra balança a cabeça. Aponta para vocês. Depois, para trás de vocês.
+@som RootWarn
+@espera 1
+@lembra Casas:irma_foi
+@vira morgana sul
+morgana brava: A porta!
+@camera h:3104,1330 0.9
+@espera 1.2
+@segue heroi
+@vira morgana heroi
+@vira heroi morgana
+morgana: Raiz não nasce em um minuto. Alguém mandou.
+heroi: Eu corto.
+morgana: Não. Isso se queima.
+@da ember_grimoire 1
+@espera 0.8
+morgana fechada: Eu ia te ensinar só uma. Fogo eu não ensino pra ninguém.
+morgana brava: Livro na mão, mira na raiz e solta. E sai da frente.
+
+[cap4_saida]
+@segue heroi
+@poe morgana h:3200,1290 oeste
+@vira heroi morgana
+@vira morgana heroi
+@espera 1
+morgana triste: Ela tá viva.
+@espera 1.6
+heroi: A gente volta.
+morgana calma: Volta. Agora vamos, antes que a casa mude de ideia. Eu vou na frente.
+@anda morgana h:3112,1348 2
+@escuro
+@poe morgana m:1760,878 sul
+@claro
+
+[cap4_fim]
+@segue heroi
+@poe morgana m:1760,878 sul
+@anda heroi m:1722,900 1.6
+@vira heroi morgana
+@vira morgana heroi
+@espera 0.8
+heroi: Você sabe por que ninguém fala.
+@espera 1.6
+morgana: Sei.
+@espera 1.2
+morgana calma: Eles não falam porque...
+@silencio 20
+@som Breath
+@espera 1.8
+morgana surpresa: Porque quem...
+@espera 2.2
+ninguem: A boca dela continua. A voz, não.
+@espera 2
+morgana fechada: ...
+@espera 1.6
+morgana triste: Viu? Não é que eu não queira. Eu não CONSIGO.
+@espera 1.4
+heroi: E os outros?
+morgana fechada: Os outros nem tentam mais.
+@espera 1.4
+heroi: E os frascos?
+morgana: Sete voltaram. Estavam no degrau, em fila, quando eu cheguei. Faltam dez.
+@espera 1
+morgana brava: Quem levou quer que eu saiba quantos faltam.
+@espera 1.6
+heroi: Eu passo aqui amanhã.
+@espera 1.2
+morgana calma: A sálvia do lado da porta já tá pisada mesmo. Pode vir por ela.
+@escuro
+@espera 1
+@titulo Fim do capítulo 4
+@lembra Capitulo:5
 @claro
 @espera 0.5

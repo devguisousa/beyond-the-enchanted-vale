@@ -21,7 +21,7 @@ namespace EnchantedVale.EditorTools
         [Serializable] class PlaceLayout { public string name; public float width, height; public CaveBox[] solids; public CaveSpot[] objects, marks; }
 
         // longe dos mapas e das regiões. Lugar novo entra no fim: a posição vai para o jogo salvo
-        static readonly string[] PlaceNames = { "capela", "serraria" };
+        static readonly string[] PlaceNames = { "capela", "serraria", "casas" };
         const float PlacesX = 600f, PlacesY = 400f, PlaceStep = 120f;
 
         static PlaceLayout LoadPlace(string name) => JsonUtility.FromJson<PlaceLayout>(File.ReadAllText($"{PlacesFolder}/{name}.json"));
@@ -35,7 +35,8 @@ namespace EnchantedVale.EditorTools
             {
                 var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
                 if (id == "capela") BuildChapel(LoadPlace(id), area, Effects());
-                else BuildSawmill(LoadPlace(id), area, Effects());
+                else if (id == "serraria") BuildSawmill(LoadPlace(id), area, Effects());
+                else BuildCureHouses(LoadPlace(id), area, Effects());
                 var path = $"{RegionScenes}/{RegionLoader.ScenePrefix}{id}.unity";
                 EditorSceneManager.SaveScene(scene, path);
                 paths.Add(path);
@@ -235,6 +236,178 @@ namespace EnchantedVale.EditorTools
 
             int index = 0;
             foreach (var m in place.marks.Where(k => k.name is "afogado" or "sineiro")) BuildMonster(root, m.name, InPlace(place, m.x, m.baseY), area, null, null, library, index++);
+        }
+
+        // ---------------------------------------------------------------- as casas de cura da Mata Calada
+        static void BuildCureHouses(PlaceLayout place, Rect area, EffectLibrary library)
+        {
+            const string Roots = "Casas:raizes", Near = "Casas:irma_perto", Gone = "Casas:irma_foi";
+            var root = BuildPlaceShell(place);
+            string art = $"{PlacesArt}/{place.name}/";
+            Sprite Art(string name, float bottom = 4f) => ArtImporter.ImportSingle(art + name + ".png", 0.5f, bottom);
+            Vector3 At(string mark) => MarkIn(place, mark);
+            SpriteRenderer Piece(string name, Vector3 position, int order = 0, float bottom = 4f)
+            {
+                var piece = NewSprite(name, Art(name, bottom), order);
+                piece.transform.SetParent(root, false);
+                piece.transform.position = position;
+                return piece;
+            }
+            var crystal = new Color(0.62f, 0.9f, 1f);
+
+            int lamps = 0;
+            foreach (var o in place.objects)
+            {
+                var position = InPlace(place, o.x, o.baseY);
+                bool onWall = o.name is "prateleira" or "prateleira_vazia" or "parede_clara";
+                var piece = Piece(o.name == "banheira" ? "banheira_0" : o.name, position, onWall ? -20 : 0);
+                piece.name = o.name;
+                if (o.name == "banheira") Animate(piece.gameObject, Enumerable.Range(0, 4).Select(i => Art("banheira_" + i)).ToArray(), 3f, 0f);
+                if (o.name == "lampada")
+                {
+                    var lamp = piece.gameObject.AddComponent<CrystalLamp>();
+                    SetReferences(lamp, ("image", piece), ("lit", Art("lampada_acesa")), ("glow", Glow(piece.transform, "Crystal Light", position + Vector3.up * 1.5f, crystal, 0f, 4.5f)));
+                    var data = new SerializedObject(lamp);
+                    data.FindProperty("mark").stringValue = "Casas:lampada" + ++lamps;
+                    data.ApplyModifiedPropertiesWithoutUndo();
+                }
+                if (o.name == "bau") BuildChest(root, piece, position, "Chest_casas_1", 90, IronBar(), 2);
+                if (o.name == "parede_clara") Examine(root, "casas_parede", position + Vector3.down * (10f / Ppu), 90f, 60f, "Olhar");
+                if (onWall) continue;
+                float half = piece.sprite.rect.width / 2f - 4f;
+                AddBox(piece.gameObject, new Rect(-half, 0f, half * 2f, o.name switch { "cama" or "cama_desfeita" => 62f, "caminha" => 46f, "banheira" => 72f, "canteiro1" or "canteiro2" or "canteiro3" => 16f, _ => 10f }), 4f);
+            }
+            // o quarto que anda: a cada volta, mais uma cama foi usada
+            var empty = place.objects.Where(o => o.name == "cama" && o.x > 3000f).ToArray();
+            for (int i = 0; i < 2; i++)
+            {
+                var used = Piece("cama_desfeita", InPlace(place, empty[i * 2].x, empty[i * 2].baseY), 1);
+                During(used.gameObject, CureRooms.MarkPrefix + (i + 2), "");
+            }
+
+            // luz de fora só no átrio e no jardim. O resto é a luz do herói
+            Glow(root, "Daylight", At("entrada") + Vector3.up * 1.5f, new Color(0.86f, 0.96f, 0.84f), 1.05f, 9f);
+            Glow(root, "Garden Light", At("irma") + Vector3.down * 3f, new Color(0.6f, 0.82f, 0.9f), 0.7f, 11f);
+            foreach (var (x, y) in new[] { (560f, 540f), (960f, 540f), (1320f, 540f), (232f, 1230f), (1232f, 1220f), (2240f, 540f), (2224f, 1220f), (3224f, 540f) }) Glow(root, "Dim Light", InPlace(place, x, y), new Color(0.56f, 0.74f, 0.74f), 0.34f, 9f);
+
+            PlaceGate(root, "casas", "mata", "frente", "Sair", At("entrada") + Vector3.down * (4f / Ppu), new Vector2(56f, 16f), 8f, At("entrada") + Vector3.up * 0.8f, Vector2.up);
+
+            // as cinco portas e as seis saídas
+            var rooms = new GameObject("Cure Rooms").AddComponent<CureRooms>();
+            rooms.transform.SetParent(root, false);
+            CureDoor Door(Vector3 where, int door, string room, float promptHeight)
+            {
+                var spot = Spot(root, door < 0 ? "Exit " + room : "Cure Door " + (door + 1), where, new Vector2(40f, 18f));
+                var part = spot.AddComponent<CureDoor>();
+                SetReferences(part, ("owner", rooms), ("prompt", AddPrompt(spot, promptHeight)));
+                var data = new SerializedObject(part);
+                data.FindProperty("door").intValue = door;
+                data.FindProperty("room").stringValue = room;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                return part;
+            }
+            Transform Spotted(string name, Vector3 where)
+            {
+                var mark = Marker(name, where);
+                mark.SetParent(root, true);
+                return mark;
+            }
+            var fronts = new List<Transform>();
+            for (int i = 0; i < 5; i++)
+            {
+                var where = At("porta" + (i + 1));
+                Piece("porta", where, -19).name = "Door Art " + (i + 1);
+                Door(where + Vector3.down * (8f / Ppu), i, "", 66f);
+                fronts.Add(Spotted("Front " + (i + 1), where + Vector3.down * 0.9f));
+            }
+            var leaf = Piece("marca_folha", At("porta3"), 12, 14f);
+            leaf.sharedMaterial = unlit;
+            SetReferences(leaf.gameObject.AddComponent<Revealed>(), ("image", leaf));
+            var wards = new[] { "enfermaria", "botica", "banho", "criancas", CureRooms.Moving, CureRooms.Garden };
+            SetReferences(rooms, ("leaf", leaf.transform));
+            SetList(rooms, "fronts", fronts.ToArray());
+            var roomData = new SerializedObject(rooms);
+            roomData.FindProperty("leafHeight").floatValue = 3.95f;
+            var list = roomData.FindProperty("rooms");
+            list.arraySize = wards.Length;
+            for (int i = 0; i < wards.Length; i++)
+            {
+                var exit = At("saida_" + wards[i]);
+                list.GetArrayElementAtIndex(i).FindPropertyRelative("name").stringValue = wards[i];
+                list.GetArrayElementAtIndex(i).FindPropertyRelative("arrival").objectReferenceValue = Spotted("Arrival " + wards[i], exit + Vector3.up * 0.9f);
+                if (wards[i] != CureRooms.Garden) Door(exit, -1, wards[i], 8f);
+            }
+            roomData.ApplyModifiedPropertiesWithoutUndo();
+
+            // o que só a luz mostra
+            foreach (var (name, mark, x, y) in new[] { ("marca_mao", "", 2210f, 1120f), ("marca_mao", "", 2300f, 1104f), ("recado", "Casas:recado", 330f, 1118f), ("marca_mao", "", 3224f, 416f), ("marca_pegada", "", 420f, 584f), ("marca_pegada", "", 610f, 560f), ("marca_pegada", "", 800f, 590f) })
+            {
+                var hidden = Piece(name, InPlace(place, x, y), name == "marca_pegada" ? -70 : -18);
+                hidden.sharedMaterial = unlit;
+                var shown = hidden.gameObject.AddComponent<Revealed>();
+                SetReferences(shown, ("image", hidden));
+                var data = new SerializedObject(shown);
+                data.FindProperty("mark").stringValue = mark;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
+            Examine(root, "casas_enfermaria", InPlace(place, 324f, 1226f), 40f, 50f, "Olhar");
+            Examine(root, "casas_botica", InPlace(place, 1150f, 1156f), 80f, 60f, "Olhar");
+            Examine(root, "casas_banho", InPlace(place, 2240f, 556f), 90f, 50f, "Olhar");
+            Examine(root, "casas_criancas", InPlace(place, 2250f, 1226f), 40f, 50f, "Olhar");
+            Examine(root, "casas_vazias", InPlace(place, 3224f, 522f), 40f, 50f, "Olhar");
+            var jar = Piece("frasco", InPlace(place, 1252f, 1190f), 2);
+            During(jar.gameObject, "", "Cena:cap4_frasco");
+            Examine(root, "casas_frasco", InPlace(place, 1246f, 1226f), 40f, 44f, "Ouvir");
+            During(root.Find("casas_frasco").gameObject, "", "Cena:cap4_frasco");
+
+            // a irmã, do outro lado da pedra
+            var wall = Piece("parede_clara_acesa", At("irma") + Vector3.down * (0f / Ppu), -19);
+            During(wall.gameObject, Near, Gone);
+            var sister = Piece("irma_0", At("irma") + Vector3.up * (2f / Ppu), -18);
+            sister.name = "Sister";
+            sister.sharedMaterial = unlit;
+            Animate(sister.gameObject, Enumerable.Range(0, 4).Select(i => Art("irma_" + i)).ToArray(), 4f, 0f);
+            During(sister.gameObject, Near, Gone);
+
+            // a saída do jardim, e as raízes que a fecham
+            PlaceStairs(root, "Garden Exit", "Sair", At("raizes") + Vector3.up * (4f / Ppu), At("entrada") + Vector3.up * 1.6f, Vector2.up, needs: Roots);
+            var roots = Piece("raizes", At("raizes"), 1);
+            var barrier = AddBox(roots.gameObject, new Rect(-48f, 0f, 96f, 26f), 4f);
+            var burning = roots.gameObject.AddComponent<Burnable>();
+            SetReferences(burning, ("image", roots), ("burned", Art("raizes_queimadas")), ("effects", library));
+            SetList(burning, "barriers", new Collider2D[] { barrier });
+            var burnData = new SerializedObject(burning);
+            burnData.FindProperty("mark").stringValue = Roots;
+            burnData.ApplyModifiedPropertiesWithoutUndo();
+            During(roots.gameObject, Gone, "");
+
+            var bed = Spotted("Tuck Bed", At("leito"));
+            int index = 0;
+            foreach (var m in place.marks.Where(k => k.name is "zeladora" or "fungo" or "fantasma"))
+            {
+                var enemy = BuildMonster(root, m.name, InPlace(place, m.x, m.baseY), area, null, null, library, index++);
+                if (enemy is Caretaker) SetReferences(enemy, ("bed", bed));
+            }
+        }
+
+        /// <summary>Do lado de fora, na Mata: a gruta tapada do canto sudoeste tem uma porta, e só a luz mostra.</summary>
+        static void LinkCureHouses(Transform root, RegionLayout region)
+        {
+            var cave = region.objects.First(o => o.name == "gruta" && o.x < 1000f);
+            string art = $"{PlacesArt}/casas/";
+            void Hidden(string name, float x, float y, string mark, int order)
+            {
+                var hidden = LifeSprite(root, name, ArtImporter.ImportSingle(art + name + ".png", 0.5f, 4f), order, ToWorld(x, y), shines: true);
+                var shown = hidden.gameObject.AddComponent<Revealed>();
+                SetReferences(shown, ("image", hidden));
+                var data = new SerializedObject(shown);
+                data.FindProperty("mark").stringValue = mark;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
+            Hidden("porta", cave.x, cave.baseY - 2f, "Casas:porta", 2);
+            Hidden("recado", cave.x, cave.baseY - 96f, "", 3);
+            foreach (var (x, y) in new[] { (1690f, 930f), (1640f, 980f), (1596f, 1040f), (cave.x + 40f, cave.baseY + 60f), (cave.x + 14f, cave.baseY + 34f) }) Hidden("marca_pegada", x, y, "", -20);
+            PlaceGate(root, "mata", "casas", "frente", "Entrar", ToWorld(cave.x, cave.baseY + 6f), new Vector2(40f, 16f), 62f, ToWorld(cave.x, cave.baseY + 30f), Vector2.down, needs: "Casas:porta");
         }
 
         // ---------------------------------------------------------------- a serraria do Bosque Dourado

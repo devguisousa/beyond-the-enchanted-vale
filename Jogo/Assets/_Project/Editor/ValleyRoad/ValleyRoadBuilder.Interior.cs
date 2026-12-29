@@ -75,7 +75,7 @@ namespace EnchantedVale.EditorTools
             var chestData = new SerializedObject(chest);
             chestData.FindProperty("mark").stringValue = "Cena:bau_vazio";
             chestData.ApplyModifiedPropertiesWithoutUndo();
-            SetReferences(saves, ("chest", chest));
+            SetReferences(saves, ("chest", chest), ("placed", BuildPlacedChests(hero)));
             var barrel = layout.objects.First(o => o.name == "barril");
             Examine(null, "barril_pai", ToWorld(barrel.x, barrel.baseY - 2f), 34f, 46f);
             // galhos e pedras para o telhado: no vale e, os últimos de cada linha, no vilarejo
@@ -120,6 +120,29 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("hint").stringValue = hint;
             data.FindProperty("arrivalLook").vector2Value = look;
             data.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>Os baús que o jogador põe. O modelo fica guardado, desligado, e cada baú novo é uma cópia dele.</summary>
+        static PlacedChests BuildPlacedChests(PlayerController hero)
+        {
+            var owner = new GameObject("Placed Chests").AddComponent<PlacedChests>();
+            var model = NewSprite("Chest Model", ArtImporter.ImportSingle(CaveArt + "/bau.png", 0.5f, 4f), 0);
+            model.transform.SetParent(owner.transform, false);
+            AddBox(model.gameObject, new Rect(-15f, 0f, 30f, 12f), 4f);
+            var reach = model.gameObject.AddComponent<BoxCollider2D>();
+            reach.isTrigger = true;
+            reach.size = new Vector2(34f, 26f) / Ppu;
+            var chest = model.gameObject.AddComponent<PlacedChest>();
+            SetReferences(chest, ("prompt", AddPrompt(model.gameObject, 44f)));
+            model.gameObject.SetActive(false);
+            SetReferences(owner, ("item", WoodenChest()), ("template", chest), ("player", hero));
+            var data = new SerializedObject(owner);
+            var zones = data.FindProperty("zones");
+            zones.arraySize = 2;
+            zones.GetArrayElementAtIndex(0).rectValue = new Rect(RoomOrigin, RoomSize / Ppu);
+            zones.GetArrayElementAtIndex(1).rectValue = new Rect(0f, 0f, layout.width / (float)Ppu, layout.height / (float)Ppu);
+            data.ApplyModifiedPropertiesWithoutUndo();
+            return owner;
         }
 
         static void Examine(Transform room, string text, Vector3 position, float width, float promptHeight, string hint = "Examinar")

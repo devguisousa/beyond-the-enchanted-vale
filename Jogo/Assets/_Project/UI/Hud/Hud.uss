@@ -225,7 +225,8 @@ Label { margin: 0; padding: 0; }
 .storage-grid .slot { width: 30px; height: 30px; margin: 0 2px 2px 0; }
 .storage-grid .slot-icon { left: 7px; top: 6px; }
 .storage-grid .slot-count { right: 3px; bottom: -1px; }
-#storage-message { position: absolute; left: 22px; top: 187px; width: 440px; font-size: 14px; color: rgb(244, 220, 180); text-shadow: 1px 1px 0 rgb(50, 28, 30); }
+#storage-message { position: absolute; left: 22px; top: 187px; width: 380px; font-size: 14px; color: rgb(244, 220, 180); text-shadow: 1px 1px 0 rgb(50, 28, 30); }
+#storage-pick { position: absolute; right: 86px; top: 185px; width: 74px; }
 #storage-close { position: absolute; right: 20px; top: 185px; width: 60px; }
 
 #notebook { position: absolute; left: 14px; top: 34px; width: 432px; height: 188px; background-image: url("../../Art/UI/Frames/caderno.png"); }

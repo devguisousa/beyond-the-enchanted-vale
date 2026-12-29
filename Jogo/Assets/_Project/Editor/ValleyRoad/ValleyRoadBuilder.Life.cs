@@ -276,6 +276,7 @@ namespace EnchantedVale.EditorTools
         static readonly (string key, string shown, Color color, float voice)[] SceneFaces =
         {
             ("lina", "", new(0.98f, 0.62f, 0.36f), 0f), ("dalva", "", new(0.62f, 0.84f, 0.80f), 0f), ("cecilia", "", new(0.62f, 0.86f, 0.52f), 0f), ("garrick", "", new(0.90f, 0.52f, 0.44f), 0f), ("morgana", "", new(0.78f, 0.58f, 0.96f), 0f),
+            ("edith", "", new(0.90f, 0.54f, 0.52f), 0f), ("ambrose", "", new(0.84f, 0.82f, 0.78f), 0f), ("rowan", "", new(0.96f, 0.48f, 0.42f), 0f), ("thorne", "", new(0.94f, 0.78f, 0.42f), 0f), ("miguel", "", new(0.54f, 0.78f, 0.92f), 0f),
             ("menino", "Um menino", new(0.93f, 0.82f, 0.60f), 1.5f), ("riscada", "...", new(0.70f, 0.66f, 0.62f), 1.62f), ("ninguem", " ", new(0.7f, 0.66f, 0.62f), 0.9f),
             ("letra_redonda", "Letra redonda", new(0.78f, 0.62f, 0.90f), 1.35f), ("letra_miuda", "Letra miúda", new(0.62f, 0.74f, 0.86f), 0.95f), ("letra_torta", "Letra torta", new(0.94f, 0.60f, 0.54f), 1.5f), ("letra_pai", "Letra apertada", new(0.72f, 0.78f, 0.62f), 0.86f),
         };
@@ -288,7 +289,7 @@ namespace EnchantedVale.EditorTools
             SetReferences(director, ("script", script), ("player", hero), ("view", UnityEngine.Object.FindFirstObjectByType<CameraFollow>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()), ("bag", UnityEngine.Object.FindFirstObjectByType<SaveManager>()));
             var data = new SerializedObject(director);
             var spaces = data.FindProperty("spaces");
-            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu), ("k", PlaceCorner("capela") + new Vector2(0f, LoadPlace("capela").height / Ppu), 1f / Ppu), ("s", PlaceCorner("serraria") + new Vector2(0f, LoadPlace("serraria").height / Ppu), 1f / Ppu), ("b", CornerOf(System.Array.FindIndex(Regions, r => r.id == "bosque")) + new Vector2(0f, Regions.First(r => r.id == "bosque").height / Ppu), 1f / Ppu) };
+            var known = new (string key, Vector2 corner, float unit)[] { ("v", new Vector2(0f, layout.height / Ppu), 1f), ("c", RoomOrigin + new Vector2(0f, RoomSize.y / Ppu), 1f / Ppu), ("a", VillageOrigin + new Vector2(0f, LoadLayout(VillageLayoutPath).height / Ppu), 1f), ("g", CavePlaces["gruta"] + new Vector2(0f, LoadCaves().First(c => c.name == "gruta").height / Ppu), 1f / Ppu), ("m", CornerOf(System.Array.FindIndex(Regions, r => r.id == "mata")) + new Vector2(0f, Regions.First(r => r.id == "mata").height / Ppu), 1f / Ppu), ("k", PlaceCorner("capela") + new Vector2(0f, LoadPlace("capela").height / Ppu), 1f / Ppu), ("h", PlaceCorner("casas") + new Vector2(0f, LoadPlace("casas").height / Ppu), 1f / Ppu), ("s", PlaceCorner("serraria") + new Vector2(0f, LoadPlace("serraria").height / Ppu), 1f / Ppu), ("b", CornerOf(System.Array.FindIndex(Regions, r => r.id == "bosque")) + new Vector2(0f, Regions.First(r => r.id == "bosque").height / Ppu), 1f / Ppu) };
             spaces.arraySize = known.Length;
             for (int i = 0; i < known.Length; i++)
             {
@@ -309,6 +310,7 @@ namespace EnchantedVale.EditorTools
                 face.FindPropertyRelative("voice").floatValue = voice;
                 var art = $"{Root}/Art/UI/Portraits/{key}.png";
                 face.FindPropertyRelative("portrait").objectReferenceValue = File.Exists(art) ? ArtImporter.ImportSingle(art) : null;
+                SetArray(face.FindPropertyRelative("moods"), File.Exists(art) ? SceneStage.Moods.Select(m => (UnityEngine.Object)ArtImporter.ImportSingle($"{Root}/Art/UI/Portraits/{key}_{m}.png")).ToArray() : Array.Empty<UnityEngine.Object>());
             }
             var pictures = data.FindProperty("pictures");
             var shots = Directory.GetFiles(Root + "/Art/UI/Portraits", "quadro_*_0.png").Select(f => Path.GetFileNameWithoutExtension(f)[7..^2]).ToArray();
@@ -336,6 +338,13 @@ namespace EnchantedVale.EditorTools
             BuildLinaDays();
             BuildLostBandstand(hero, director);
             BuildEdithAway(hero, director);
+            var orders = GameObject.Find("Thorne").AddComponent<CarpenterOrders>();
+            SetReferences(orders, ("director", director));
+            var orderData = new SerializedObject(orders);
+            orderData.FindProperty("bench").vector2Value = GameObject.Find("Thorne").transform.position;
+            orderData.FindProperty("mark").stringValue = "Cena:telhado_pago";
+            orderData.FindProperty("scene").stringValue = "bau_encomenda";
+            orderData.ApplyModifiedPropertiesWithoutUndo();
             BuildQuests(hero, hud, director);
             return director;
         }
@@ -447,16 +456,21 @@ namespace EnchantedVale.EditorTools
         {
             var chapel = LoadPlace("capela");
             var candles = chapel.objects.First(o => o.name == "nichos");
-            Away("Edith", "Cena:cap3_volta", InPlace(chapel, candles.x + 22f, candles.baseY + 62f), Vector2.up);
+            Away("Edith", "Cena:cap3_manha", "Cena:cap3_volta", InPlace(chapel, candles.x + 22f, candles.baseY + 62f), Vector2.up);
             int woods = System.Array.FindIndex(Regions, r => r.id == "bosque");
-            Away("Rowan", "Cena:cap3_xale", CornerOf(woods) + new Vector2(3110f, Regions[woods].height - 250f) / Ppu, Vector2.up);
+            Away("Rowan", "Cena:cap3_manha", "Cena:cap3_xale", CornerOf(woods) + new Vector2(3110f, Regions[woods].height - 250f) / Ppu, Vector2.up);
 
-            void Away(string who, string until, Vector2 place, Vector2 look)
+            // capítulo 4: a Morgana espera no átrio, e depois no jardim, até as raízes queimarem
+            var houses = LoadPlace("casas");
+            Away("Morgana", "Cena:cap4_atrio", "Cena:cap4_irma", InPlace(houses, 216f, 540f), Vector2.right);
+            Away("Morgana", "Cena:cap4_irma", "Cena:cap4_saida", InPlace(houses, 3226f, 1180f), Vector2.down);
+
+            void Away(string who, string from, string until, Vector2 place, Vector2 look)
             {
                 var away = new GameObject(who + " Away").AddComponent<Gathering>();
                 SetReferences(away, ("player", hero), ("director", director), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
                 var data = new SerializedObject(away);
-                data.FindProperty("from").stringValue = "Cena:cap3_manha";
+                data.FindProperty("from").stringValue = from;
                 data.FindProperty("until").stringValue = until;
                 data.FindProperty("holdsClock").boolValue = false;
                 data.FindProperty("spots").arraySize = 1;
@@ -589,7 +603,7 @@ namespace EnchantedVale.EditorTools
             var items = AllItems().Cast<ItemData>().Select(i => i.Id).ToHashSet();
             var talks = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsInactive.Include, FindObjectsSortMode.None).Where(t => t.Dialogue != null).Select(t => t.Dialogue.Id).ToHashSet();
             // quem fala dentro de um lugar está em outra cena, montada depois desta
-            foreach (var text in new[] { "capela_livro", "capela_nichos", "serraria_mesa" }) talks.Add(TextFor(text).Id);
+            foreach (var text in new[] { "capela_livro", "capela_nichos", "serraria_mesa", "casas_frasco" }) talks.Add(TextFor(text).Id);
             foreach (var meeting in book.Meetings)
             {
                 string wrong = meeting.Kind != MeetingKind.Dawn && !scenes.Has(meeting.Scene) ? "a cena " + meeting.Scene

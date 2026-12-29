@@ -20,6 +20,8 @@ namespace EnchantedVale.Saving
         [Serializable] public struct Slot { public string item; public int count, wear, level; }
         /// <summary>O que o herói soltou, e onde.</summary>
         [Serializable] public struct Left { public Slot slot; public Vector2 place; }
+        /// <summary>Um baú colocado pelo herói, com o que há dentro.</summary>
+        [Serializable] public struct Box { public Vector2 place; public Slot[] slots; }
         [Serializable] public struct Plot { public string crop; public int grownDays; public bool watered; }
 
         /// <summary>Minério ou criatura fora do lugar. brokenDay só existe em jogos salvos antigos.</summary>
@@ -55,6 +57,7 @@ namespace EnchantedVale.Saving
         /// <summary>O baú de casa. Vazio em jogos salvos antes dele.</summary>
         public Slot[] chest = Array.Empty<Slot>();
         public Left[] left = Array.Empty<Left>();
+        public Box[] boxes = Array.Empty<Box>();
         public Plot[] garden = Array.Empty<Plot>();
         /// <summary>Veios quebrados que ainda não voltaram.</summary>
         public Node[] nodes = Array.Empty<Node>();

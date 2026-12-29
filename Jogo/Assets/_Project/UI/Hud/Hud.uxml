@@ -70,6 +70,7 @@
             <ui:VisualElement name="storage-chest" class="storage-grid" />
             <ui:VisualElement name="storage-bag" class="storage-grid" />
             <ui:Label name="storage-message" />
+            <ui:Button name="storage-pick" text="Recolher" class="wood-button" />
             <ui:Button name="storage-close" text="Sair" class="wood-button" />
         </ui:VisualElement>
         <ui:VisualElement name="bag">
@@ -108,7 +109,7 @@
                 </ui:VisualElement>
                 <ui:VisualElement name="eat-row" class="hint-row wood-tag" picking-mode="Ignore">
                     <ui:Label name="eat-key" class="hint-key" text="F" picking-mode="Ignore" />
-                    <ui:Label text="Comer" picking-mode="Ignore" />
+                    <ui:Label name="eat-hint" text="Comer" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:Label name="item-name" class="wood-tag" picking-mode="Ignore" />

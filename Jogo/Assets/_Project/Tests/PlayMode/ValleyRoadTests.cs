@@ -2376,6 +2376,275 @@ namespace EnchantedVale.Tests
             Assert.IsEmpty(Loot.Left);
         }
 
+        /// <summary>O Thorne faz o baú com o material, e o herói põe, usa, salva e recolhe.</summary>
+        [UnityTest, Timeout(300000)]
+        public IEnumerator ThorneFazBauQueSeColoca()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Cena:telhado_pago", "ThorneFirstMeeting" }) player.Story.Add(mark);
+            var catalog = Resources.FindObjectsOfTypeAll<ItemData>();
+            ItemData Of(string id) => catalog.First(i => i.Id == id);
+            var bag = player.Inventory.Items;
+            IEnumerator Order(string line)
+            {
+                stageDirector.Play("bau_encomenda");
+                for (float limit = Time.time + 20f; !stageDirector.IsAsking && Time.time < limit;) yield return Tap(Key.E);
+                yield return Tap(Key.Digit1);
+                yield return Finish(null, line);
+            }
+            yield return SetHour(10f);
+            player.Teleport((Vector2)GameObject.Find("Thorne").transform.position + Vector2.down * 0.9f, Vector2.up);
+            yield return null;
+            yield return Order("Junta e volta");
+            Assert.AreEqual(0, Owned("wooden_chest"));
+            bag.Add(Of("wood"), 9);
+            yield return Order("Falta o cobre");
+            bag.Add(Of("copper_bar"), 2);
+            yield return Order("Não range");
+            Assert.AreEqual(1, Owned("wooden_chest"));
+            Assert.AreEqual(1, Owned("wood"));
+            Assert.AreEqual(0, Owned("copper_bar"));
+
+            // fora de casa e do terreno não pode; na sala, só onde cabe
+            var placed = UnityEngine.Object.FindFirstObjectByType<PlacedChests>();
+            int slot = Enumerable.Range(0, bag.Capacity).First(i => !bag[i].IsEmpty && bag[i].Item.Id == "wooden_chest");
+            bag.Move(slot, 7);
+            player.Inventory.Select(7);
+            Assert.IsFalse(placed.Place(), "no vilarejo não");
+            Assert.IsTrue(stageDirector.TryPoint("c:100,232", out var room));
+            player.Teleport(room, Vector2.left);
+            yield return new WaitForSeconds(0.3f);
+            yield return Tap(Key.F);
+            Assert.AreEqual(1, placed.All.Count);
+            Assert.AreEqual(0, Owned("wooden_chest"));
+            var chest = placed.All[0];
+            chest.Items.Add(Of("wood"), 5);
+            Assert.IsFalse(placed.PickUp(chest), "com coisa dentro, não sai do lugar");
+            var data = JsonUtility.FromJson<SaveData>(JsonUtility.ToJson(UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture()));
+            Assert.AreEqual("wood", data.boxes.Single().slots[0].item);
+            Assert.AreEqual(5, data.boxes[0].slots[0].count);
+            yield return new WaitForSeconds(0.3f);
+            if (folder != null) yield return Shot(folder, "bau_colocado");
+            chest.Interact(player);
+            yield return null;
+            yield return null;
+            if (folder != null) yield return Shot(folder, "bau_colocado_aberto");
+            chest.Items.RemoveAt(0, 5);
+            yield return Tap(Key.Escape);
+            chest.Interact(player);
+            yield return null;
+            Press(UnityEngine.Object.FindFirstObjectByType<StorageWindow>(), "storage-pick");
+            yield return null;
+            Assert.IsEmpty(placed.All);
+            Assert.AreEqual(1, Owned("wooden_chest"));
+            Assert.IsFalse(player.IsLocked);
+        }
+
+        /// <summary>Toda fala de cena abre o retrato, com a expressão pedida, e a caixa sai da frente quando alguém anda.</summary>
+        [UnityTest, Timeout(200000)]
+        public IEnumerator CenasMostramRetratoComExpressao()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            var stage = stageDirector.GetComponent<UIDocument>().rootVisualElement.Q("stage");
+            var seen = new HashSet<string>();
+            foreach (var scene in new[] { "recado_fim", "cap3_ambrose", "esconde_pedido", "colcha_fim" })
+            {
+                stageDirector.Play(scene);
+                for (float limit = Time.time + 90f; stageDirector.IsPlaying && Time.time < limit;)
+                {
+                    if (stageDirector.IsAsking) { yield return Tap(Key.Digit1); continue; }
+                    if (stageDirector.Line.Length > 0)
+                    {
+                        Assert.AreEqual(DisplayStyle.Flex, stage.resolvedStyle.display, "a fala aparece na caixa");
+                        if (stageDirector.Portrait != null && seen.Add(stageDirector.Portrait.name) && folder != null)
+                        {
+                            yield return new WaitForSeconds(0.5f);
+                            yield return Shot(folder, "retrato_" + stageDirector.Portrait.name);
+                        }
+                    }
+                    yield return Tap(Key.E);
+                }
+                yield return new WaitForSeconds(0.6f);
+                Assert.IsFalse(stageDirector.IsPlaying, scene);
+                Assert.AreEqual(DisplayStyle.None, stage.resolvedStyle.display, scene);
+                // o último E pode ter puxado conversa com quem ficou ao lado
+                for (int i = 0; i < 20 && !player.CanAct; i++) yield return Tap(Key.E);
+            }
+            foreach (var name in new[] { "rowan", "garrick", "garrick_fechada", "ambrose", "ambrose_fechada", "miguel", "dalva_fechada", "dalva_feliz" }) CollectionAssert.Contains(seen, name);
+        }
+
+        /// <summary>O capítulo 4 em sequência: o favor, o segredo, a luz, o quarto que anda, a irmã, o fogo e a voz que some.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator CapituloQuatroDoFavorAVozQueSome([Values("ouvir", "quebrar")] string jar)
+        {
+            var folder = jar == "ouvir" ? Environment.GetEnvironmentVariable("VALE_SHOTS") : null;
+            yield return BeginStory();
+            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Abre:mata", "Cena:mata_entrada", "Cena:trilha", "Cena:encontro", "Erva", "Cena:cura", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim", "Capitulo:4" }) player.Story.Add(mark);
+            var combat = player.GetComponent<HeroCombat>();
+            combat.Shelter(99999f);
+            var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
+            var light = player.GetComponent<HeroLight>();
+            Vector2 At(string place) => stageDirector.TryPoint(place, out var point) ? point : throw new ArgumentException(place);
+            T Only<T>(string name = null) where T : MonoBehaviour => UnityEngine.Object.FindObjectsByType<T>(FindObjectsSortMode.None).First(x => name == null || x.name.Contains(name));
+            IEnumerator Settle(string region)
+            {
+                for (float limit = Time.time + 25f; (loader.Loaded != region || loader.IsBusy) && Time.time < limit;) yield return null;
+                Assert.AreEqual(region, loader.Loaded);
+                yield return new WaitForSeconds(0.4f);
+            }
+            IEnumerator Free()
+            {
+                for (float limit = Time.time + 8f; !player.CanAct && Time.time < limit;) yield return null;
+                yield return new WaitForSeconds(0.2f);
+            }
+            IEnumerator Shine()
+            {
+                combat.Vitals.Restore();
+                for (float limit = Time.time + 12f; light.IsOn && Time.time < limit;) yield return null;
+                yield return Tap(Key.V);
+                Assert.IsTrue(light.IsOn, "a luz acende com V");
+                yield return new WaitForSeconds(0.9f);
+            }
+
+            Assert.IsFalse(light.Knows, "ninguém ensinou ainda");
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position, Vector2.down);
+            yield return Scene("a Morgana espera na cerca", ending(folder, "cap4_cerca"), "Vim cobrar a uma");
+            player.Teleport(RegionGate.Between("vila", "mata").transform.position);
+            yield return Settle("mata");
+            player.Teleport(At("m:1728,960"), Vector2.up);
+            yield return Scene("a prateleira vazia", ending(folder, "cap4_prateleira"), "Dezessete pessoas");
+            player.Teleport(RegionGate.Between("mata", "vila").transform.position);
+            for (float limit = Time.time + 25f; (loader.Loaded != null || loader.IsBusy) && Time.time < limit;) yield return null;
+            yield return SetHour(10f);
+            yield return Use("Garrick");
+            yield return Use("Marina");
+            yield return Use("Cecilia", ending(folder, "cap4_broa"), "BROA");
+            RegionLoader.Travel("vila", "mata");
+            yield return Settle("mata");
+            stageDirector.Play("cap4_preco");
+            for (float limit = Time.time + 90f; !stageDirector.IsAsking && Time.time < limit;) yield return Tap(Key.E);
+            yield return Tap(Key.Digit2);
+            yield return Finish();
+            player.Story.Add("Cena:cap4_preco");
+            Assert.AreEqual("lina", stageDirector.AnswerTo("segredo"));
+            Assert.IsTrue(light.Knows);
+
+            // sem a luz, só pedra
+            player.Teleport(At("m:384,2572"), Vector2.up);
+            yield return new WaitForSeconds(0.6f);
+            Assert.IsFalse(player.Story.Has("Casas:porta"));
+            var gate = PlaceDoor.Between("mata", "casas", "frente");
+            Assert.IsNull(gate.HintFor(player));
+            yield return Shine();
+            Assert.IsTrue(player.Story.Has("Casas:porta"), "a luz mostrou a porta");
+            if (folder != null) yield return Shot(folder, "cap4_porta");
+            yield return Scene("a letra de criança", null, "da minha irmã");
+            Assert.IsNotNull(gate.HintFor(player));
+            gate.Interact(player);
+            yield return Settle("casas");
+            yield return Scene("o átrio", ending(folder, "cap4_atrio"), "Elas cuidam");
+
+            // o quarto que anda: a folha muda de porta três vezes
+            var rooms = Only<CureRooms>();
+            CureDoor Door(int i) => UnityEngine.Object.FindObjectsByType<CureDoor>(FindObjectsSortMode.None).First(d => d.Door == i);
+            CureDoor Exit(string room) => UnityEngine.Object.FindObjectsByType<CureDoor>(FindObjectsSortMode.None).First(d => d.Door < 0 && d.Room == room);
+            Door(1).Interact(player);
+            yield return Free();
+            player.Teleport(At("h:1246,1240"), Vector2.up);
+            if (folder != null) { yield return Shine(); yield return Shot(folder, "casas_botica"); }
+            yield return Use("casas_frasco");
+            for (float limit = Time.time + 20f; !stageDirector.IsAsking && stageDirector.IsPlaying && Time.time < limit;) yield return Tap(Key.E);
+            if (stageDirector.IsAsking) yield return Tap(jar == "ouvir" ? Key.Digit1 : Key.Digit2);
+            yield return Finish();
+            Assert.IsNotNull(stageDirector.AnswerTo("frasco"));
+            Exit("botica").Interact(player);
+            yield return Free();
+            var seen = new HashSet<int>();
+            for (int turn = 1; turn <= 3; turn++)
+            {
+                int right = rooms.RightDoor;
+                Assert.IsTrue(seen.Add(right), "ele trocou de porta");
+                player.Teleport((Vector2)Door(right).transform.position + Vector2.down * 0.6f, Vector2.up);
+                yield return Shine();
+                Assert.IsTrue(UnityEngine.Object.FindObjectsByType<Revealed>(FindObjectsSortMode.None).Any(r => r.name == "marca_folha" && r.IsClear), "a folha aparece");
+                if (folder != null && turn == 1) yield return Shot(folder, "casas_corredor");
+                Door(right).Interact(player);
+                yield return Free();
+                Assert.AreEqual(turn, rooms.Found);
+                if (folder != null && turn == 3) { yield return Shine(); yield return Shot(folder, "casas_vazias"); }
+                Exit("vazias").Interact(player);
+                yield return Free();
+            }
+            Assert.Greater(player.transform.position.x, At("h:3000,1300").x, "a saída deu no jardim");
+            // um passo para dentro do jardim
+            player.Teleport(At("h:3160,1300"), Vector2.up);
+            yield return Scene("a irmã", ending(folder, "cap4_irma"), "Você emagreceu");
+            Assert.AreEqual(1, Owned("ember_grimoire"));
+
+            // as raízes só saem com fogo
+            var way = Only<InnerStairs>("Garden Exit");
+            Assert.IsNull(way.HintFor(player));
+            if (folder != null) { player.Teleport(At("h:3150,1280"), Vector2.down); yield return new WaitForSeconds(0.4f); yield return Shot(folder, "casas_raizes"); }
+            Burnable.Touch(DamageKind.Water, At("h:3104,1368"), 1f);
+            yield return new WaitForSeconds(0.3f);
+            Assert.IsFalse(player.Story.Has("Casas:raizes"));
+            var bag = player.Inventory.Items;
+            int book = Enumerable.Range(0, bag.Capacity).First(i => !bag[i].IsEmpty && bag[i].Item.Id == "ember_grimoire");
+            bag.Move(book, 0);
+            player.Inventory.Select(0);
+            player.Teleport(At("h:3104,1270"), Vector2.down);
+            combat.Vitals.Restore();
+            yield return new WaitForSeconds(0.3f);
+            yield return Tap(Key.J);
+            for (float limit = Time.time + 6f; !player.Story.Has("Casas:raizes") && Time.time < limit;) yield return null;
+            Assert.IsTrue(player.Story.Has("Casas:raizes"), "o fogo abriu o caminho");
+            yield return Scene("a saída", null, "A gente volta");
+            Assert.IsNotNull(way.HintFor(player));
+            way.Interact(player);
+            yield return Free();
+            gate = PlaceDoor.Between("casas", "mata", "frente");
+            gate.Interact(player);
+            yield return Settle("mata");
+            player.Teleport(At("m:1728,960"), Vector2.up);
+            yield return Scene("a voz que some", ending(folder, "cap4_fim"), "A boca dela continua");
+            Assert.IsTrue(player.Story.Has("Capitulo:5"));
+            foreach (var id in new[] { "favor", "frascos", "pegada", "casas", "lado", "ninguem_fala" }) Assert.IsNull(GoalNow(id), id);
+
+            static string ending(string where, string shot) => where == null ? null : shot;
+        }
+
+        /// <summary>A Zeladora para na luz e, no escuro, põe na cama quem alcança.</summary>
+        [UnityTest, Timeout(200000)]
+        public IEnumerator ZeladoraParaNaLuzEPoeNaCama()
+        {
+            RegionLoader.Travel("mata", "casas", "frente");
+            var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
+            for (float limit = Time.time + 25f; (loader.Loaded != "casas" || loader.IsBusy || !player.CanAct) && Time.time < limit;) yield return null;
+            var stage = UnityEngine.Object.FindFirstObjectByType<SceneDirector>();
+            var keeper = (Caretaker)Enemy.Alive.Where(e => e is Caretaker).OrderBy(e => e.transform.position.x).First();
+            Assert.IsTrue(keeper.IsStill);
+            var light = player.GetComponent<HeroLight>();
+            player.Teleport((Vector2)keeper.transform.position + Vector2.left * 3.4f, Vector2.right);
+            for (float limit = Time.time + 6f; keeper.IsStill && Time.time < limit;) yield return null;
+            yield return new WaitForSeconds(1.3f);
+            Assert.IsTrue(light.Cast());
+            yield return new WaitForSeconds(0.2f);
+            var held = keeper.transform.position;
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            if (folder != null) yield return Shot(folder, "zeladora_luz");
+            yield return new WaitForSeconds(2f);
+            Assert.Less(Vector2.Distance(held, keeper.transform.position), 0.05f, "na luz, não se mexe");
+            // apagou, e o herói não sai do lugar
+            stage.TryPoint("h:204,1232", out var bed);
+            for (float limit = Time.time + 40f; Vector2.Distance(player.transform.position, bed) > 1.5f && Time.time < limit;) yield return null;
+            Assert.Less(Vector2.Distance(player.transform.position, bed), 1.5f, "acordou na enfermaria");
+            for (float limit = Time.time + 6f; !player.CanAct && Time.time < limit;) yield return null;
+            Assert.IsTrue(player.CanAct);
+            Assert.Greater(player.GetComponent<HeroCombat>().Vitals.Health, 0f);
+        }
+
         /// <summary>A fera investe em linha reta: quem sai da frente a faz bater e ficar tonta.</summary>
         [UnityTest, Timeout(200000)]
         public IEnumerator FeraDeGalhosBateNaParede()

@@ -188,6 +188,21 @@ Quem desaparece é a Edith (decisão 159). **O resto é proposta**, ligado ao qu
 **Fecho:** quem investigava antes era o seu pai, e ele parou quando você nasceu.
 **Criatura nova:** a fera de galhos, que já estava na lista da Mata Calada.
 
+### Capítulo 4 em detalhe: A Bruxa e Seus Segredos
+Do diretor (decisão 166 e respostas de 28/12): os frascos sumiram, quem levou foi Fellen sem se mostrar, a luz leva até a irmã, vista de longe, o jogador escolhe um entre três segredos para pagar, a exploração é nas casas de cura, e ela ensina a luz que revela e o fogo. **O resto é proposta.**
+
+| Nº | Missão | O que acontece | Lugar |
+|---|---|---|---|
+| 1 | Eu cobro | A Morgana espera do lado de fora da cerca, de manhã, e não entra. Você deve um favor desde a febre do Miguel | Casa e estrada |
+| 2 | A prateleira vazia | Cada remédio foi pago com um segredo, guardado em um frasco. A prateleira está vazia, e o chão, molhado. Três moradores perguntam por ela sem admitir que a conhecem | Mata Calada e vilarejo |
+| 3 | O preço | Para aprender, você entrega um segredo: o caderno do pai, o que a Lina vê de noite, ou por que vieram. Ela ensina a **luz que revela**. A luz mostra pegadas de água e uma porta onde só havia pedra | Mata Calada |
+| 4 | As casas de cura | Quartos em corredor, e um deles muda de lugar. A luz mostra o que foi escondido. No caminho, um frasco trincado: você ouve o segredo que está dentro, ou quebra sem ouvir | **Casas de cura**, por dentro |
+| 5 | Do outro lado | A luz que ela segue é a da irmã. As duas se veem por uma parede de pedra clara, por alguns segundos. A saída se fecha com raízes, e ela ensina o **fogo** | Casas de cura |
+| 6 | Ninguém fala | De volta, a Morgana tenta dizer por que o vilarejo cala. A voz some no meio da palavra. Ela não consegue, e agora você sabe que não é escolha dela | Mata Calada |
+
+**Fecho:** ela sabe por que ninguém fala, e não pode dizer. Metade dos frascos não voltou.
+**Escolhas que ficam guardadas:** o segredo que você entregou, e se ouviu o do frasco trincado. As duas voltam no capítulo 6.
+
 ### O que mudou em relação à v0.3, e por quê
 | Na v0.3 | Aqui | Motivo |
 |---|---|---|
