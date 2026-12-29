@@ -355,7 +355,12 @@ def lagoa(s, P):
             cs = [q.crop((a, z, min(w, a + 256), min(h, z + 256))) for q in qs]
             if cs[0].getbbox():
                 n = f"lago{len(lista)}"; lista.append({"art": n, "x": x0 + a, "y": y0 + z, "frames": len(cs)}); [afundar(sem_mexer_na_agua(q, recolorir(q, s.d["bioma"], True)), x0 + a, y0 + z).save(f"{P}/{n}_{k}.png") for k, q in enumerate(cs)]
-    im, bx, by = lago.baixio([(a * T, b_ * T) for a, b_ in s.lago["baixio"]]); im.save(f"{P}/baixio.png"); s.canto_baixio = (bx, by); return lista
+    im, bx, by = lago.baixio([(a * T, b_ * T) for a, b_ in s.lago["baixio"]]); p = im.load()
+    for y in range(im.height):                                          # o lodo para onde começa a grama da ilhota e das margens
+        for x in range(im.width):
+            if p[x, y][3] and s.lamina((x + bx) / T, (y + by) / T) < .06:
+                p[x, y] = (0, 0, 0, 0)
+    im.save(f"{P}/baixio.png"); return lista
 
 
 # ------------------------------------------------------------------ biomas: a arte do vale, recolorida
