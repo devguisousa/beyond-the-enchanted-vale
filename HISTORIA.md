@@ -203,6 +203,21 @@ Do diretor (decisão 166 e respostas de 28/12): os frascos sumiram, quem levou f
 **Fecho:** ela sabe por que ninguém fala, e não pode dizer. Metade dos frascos não voltou.
 **Escolhas que ficam guardadas:** o segredo que você entregou, e se ouviu o do frasco trincado. As duas voltam no capítulo 6.
 
+### Capítulo 5 em detalhe: As Marcas do Passado
+Do diretor (decisões 168 e 169): quem era Metrius, o encontro por escrito, as certidões do pai sem confirmação e a escolha no fim da luta. **O resto é proposta.**
+
+| Nº | Missão | O que acontece | Lugar | Estado |
+|---|---|---|---|---|
+| 1 | A folha arrancada | De noite, três batidas, e a folha que faltava no caderno passa por baixo da porta. Atrás, "desculpa", em uma quarta letra | Casa | Pronta |
+| 2 | Três pedaços | A pedra redonda foi quebrada em três. A Maelis tentou gastar o dela, a Edith dorme com o dela, e o Ambrose mentiu para o seu pai sobre o dele | Vilarejo | Pronta |
+| 3 | Os jardins de pedra | Caverna em círculos, com portas que só abrem por dentro. Estreiam os sinos élficos (106) | Mata Calada, **Jardins de Pedra** | Falta |
+| 4 | O que não faz barulho | O som some aos poucos. No arquivo, Metrius copia registros e responde por escrito | Jardins de Pedra | Falta |
+| 5 | O arquivo | Os registros de quem foi entregue, os Elfos e as duas certidões | Arquivo soterrado | Falta |
+| 6 | O Silencioso | Três fases, cada uma com uma lembrança. A escolha da coroa, e a foice adormecida (079) | Arquivo soterrado | Falta |
+
+**Fecho:** duas certidões do mesmo dia, com a mesma letra e finais opostos.
+**Escolhas que ficam guardadas:** se a Nyra vai saber da avó, e o que você fez com a coroa.
+
 ### O que mudou em relação à v0.3, e por quê
 | Na v0.3 | Aqui | Motivo |
 |---|---|---|

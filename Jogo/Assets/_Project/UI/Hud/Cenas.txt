@@ -3390,3 +3390,182 @@ morgana calma: A sálvia do lado da porta já tá pisada mesmo. Pode vir por ela
 @lembra Capitulo:5
 @claro
 @espera 0.5
+
+# ------------------------------------------------------------ capítulo 5: As Marcas do Passado
+
+[cap5_folha]
+@segue heroi
+@escuro
+@hora 23
+@poe heroi c:292,196 oeste
+@poe lina c:150,176 leste
+@titulo Capítulo 5: As Marcas do Passado
+@claro
+@espera 0.8
+lina: Se você fosse um pão, você era qual?
+heroi: Dormido.
+@espera 0.8
+lina feliz: Essa foi boa.
+@espera 1.8
+@som Block
+@espera 0.55
+@som Block
+@espera 0.55
+@som Block
+@espera 1.6
+lina surpresa: {nome}.
+heroi: Eu ouvi.
+@espera 1.4
+@som Page
+ninguem: Alguma coisa passa por baixo da porta.
+@espera 0.8
+@anda heroi c:208,240 1.4
+@vira heroi sul
+@espera 1
+@som Page
+@quadro folha
+@espera 1.6
+letra_miuda: A gente voltou lá. Eu não queria.
+letra_redonda: O baú não estava mais vazio. Ele deixou um presente.
+letra_torta: É uma pedra redonda. Desenhei ela aqui. É mais bonita de verdade.
+letra_redonda: O Ambrose jogou no chão, com raiva, e ela quebrou em três. Direitinho. Como se já fosse para quebrar.
+letra_miuda: Um pedaço para cada um. Assim ninguém abre sozinho.
+letra_torta: Abre o quê?
+@espera 1.2
+letra_redonda: O lugar onde escrevem o nome da gente.
+@espera 1.6
+@som Page
+ninguem: Atrás, a lápis, tem uma palavra. A letra não é de nenhum dos três.
+ninguem: "Desculpa."
+@baloes
+@espera 1.6
+heroi: É a folha que faltava.
+@vira heroi lina
+@anda lina c:170,206 1.6
+@vira lina heroi
+lina: Quem trouxe?
+heroi: Quem arrancou.
+@espera 1.4
+lina fechada: Abre a porta.
+heroi: Não.
+@espera 0.8
+lina calma: Tá. Eu só queria saber se você ia abrir.
+@espera 1.6
+@escuro
+@espera 1
+@amanhece
+@poe lina c:120,170 leste
+@poe heroi c:168,188 oeste
+@claro
+@espera 0.5
+
+[cap5_maelis]
+@segue heroi
+@vira heroi maelis
+@vira maelis heroi
+maelis: Meu bem! Chegou na hora. Tem bolo de...
+@som Page
+@espera 1.4
+maelis: ...Essa letra redonda é bonita, né?
+heroi: É a da senhora.
+@espera 1
+maelis: Era. Depois eu aprendi a fazer feia.
+@espera 1.4
+heroi: Eu preciso do pedaço, dona Maelis.
+@espera 1.2
+maelis: Tá aqui no avental. Já calcei mesa com ele. Já bati massa. Pra ver se ele virava uma pedra qualquer.
+heroi: E virou?
+@espera 1.4
+maelis: Não.
+@da key_piece 1
+@espera 0.8
+maelis: Leva no pano, que é gelado. Fica gelado até em cima do forno.
+@espera 0.8
+maelis: Só não conta pra Nyra. Ela acha que eu só sei fazer bolo.
+@pergunta nyra
+> Eu não conto. | guardar
+> Ela já me perguntou. | contar
+:guardar
+@espera 0.8
+maelis: Você mente mal, viu? Igualzinh{o|a} ao seu pai. Mas obrigada.
+@espera 1.4
+maelis: Naquele dia eu levei bolo, sabia?
+@vai fim
+:contar
+@espera 1.4
+maelis: ...E o que você falou?
+heroi: Que a senhora levou bolo.
+@espera 1.4
+maelis: Levei.
+@vai fim
+:fim
+@vira maelis sul
+@espera 1.4
+maelis: Ele comeu dois pedaços.
+@espera 1.8
+maelis: E elogiou.
+
+[cap5_edith]
+@segue heroi
+@vira heroi edith
+@vira edith heroi
+heroi: Dona Edith. Eu posso perguntar uma coisa?
+edith calma: É da folha.
+@espera 0.8
+heroi: Foi a senhora que pôs na minha porta?
+edith: Eu, não. Eu tinha desenhado um cavalo.
+@espera 1.2
+edith fechada: Toma. Eu durmo com ele embaixo do travesseiro. Pra lembrar que não foi sonho.
+@da key_piece 1
+@espera 0.8
+heroi: Assim? Eu nem pedi.
+@espera 1.4
+edith triste: Eu passei a vida esperando alguém pedir.
+@espera 1.2
+@se Escolha:edith=fica segredo
+edith calma: Você me levou até a porta de casa, aquela noite. Essa porta aí eu não sei onde fica. Mas o Ambrose sabe.
+@vai rio
+:segredo
+edith calma: Você não contou onde eu estava. Eu também não vou contar aonde você vai.
+@vai rio
+:rio
+@espera 0.8
+edith feliz: Ele vai dizer que jogou no rio.
+heroi: E jogou?
+edith feliz: Ele não joga fora nem barbante.
+
+[cap5_ambrose]
+@segue heroi
+@vira heroi ambrose
+@vira ambrose heroi
+ambrose: O que foi?
+heroi: O seu pedaço, seu Ambrose.
+@espera 1.2
+ambrose fechada: Joguei no rio.
+@espera 1.4
+heroi: A Edith falou que o senhor ia dizer isso.
+ambrose brava: A Edith fala demais.
+@espera 1.6
+@vira ambrose sul
+ambrose triste: Eu falei a mesma coisa pro seu pai.
+@espera 1.4
+ambrose triste: Ele procurou quatro dias. Com água no peito. Eu fiquei olhando da ponte.
+@espera 2
+heroi: E estava onde?
+@espera 1.8
+ambrose fechada: No meu bolso.
+@espera 1.8
+@vira ambrose heroi
+@da key_piece 1
+@espera 1
+ambrose triste: Eu achei que estava cuidando dele.
+@espera 1.8
+heroi: Onde fica a porta?
+ambrose: Na mata. Onde as pedras ficam em roda. Embaixo delas tem um jardim.
+@espera 0.8
+ambrose brava: Se parar de ouvir passarinho, anda devagar. Se parar de ouvir o seu passo, não anda.
+heroi: Por quê?
+@espera 1.4
+ambrose fechada: Porque aí ele já está escrevendo.
+@espera 2
+ambrose triste: Não mente pra ele. Ele anota.

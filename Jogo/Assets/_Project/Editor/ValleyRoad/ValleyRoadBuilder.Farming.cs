@@ -96,7 +96,7 @@ namespace EnchantedVale.EditorTools
 
         // ------------------------------------------------------------ dados
         // o que é da história e não se acha de novo: a mochila não deixa soltar nem jogar fora
-        static readonly System.Collections.Generic.HashSet<string> Keepsakes = new() { "watering_can", "old_sword", "wooden_shield", "bread", "wooden_horse", "frost_flower", "moon_cap", "cloth_scrap", "parcel", "door_lock", "old_photo", "notebook", "chapel_key", "crank", "ember_grimoire" };
+        static readonly System.Collections.Generic.HashSet<string> Keepsakes = new() { "watering_can", "old_sword", "wooden_shield", "bread", "wooden_horse", "frost_flower", "moon_cap", "cloth_scrap", "parcel", "door_lock", "old_photo", "notebook", "chapel_key", "crank", "ember_grimoire", "key_piece" };
 
         static ItemData Item(string id, string displayName, string icon, ItemKind kind, string description, int maxStack = 99, int sellPrice = 0)
         {
@@ -137,10 +137,11 @@ namespace EnchantedVale.EditorTools
         static ItemData Notebook() => Item("notebook", "Caderno velho", "caderno", ItemKind.Material, "Três letras diferentes. Regra um: ninguém lê.", 1);
         static ItemData ChapelKey() => Item("chapel_key", "Chave da sacristia", "chave_capela", ItemKind.Material, "Fria e molhada. O cordão é novo.", 1);
         static ItemData Crank() => Item("crank", "Manivela", "manivela", ItemKind.Material, "De ferro, com o cabo gasto por uma mão só.", 1);
+        static ItemData KeyPiece() => Item("key_piece", "Pedaço de pedra redonda", "pedaco_chave", ItemKind.Material, "Um terço de alguma coisa. Fica gelado até no bolso.", 3);
         static ItemData WoodenChest() => Item("wooden_chest", "Baú de madeira", "bau", ItemKind.Material, "Do Thorne, e não range. Na mão, dá para pôr em casa ou no terreno.", 5);
         static ItemData WoodItem() => Item("wood", "Galho seco", "galho", ItemKind.Material, "Seco e firme. O Thorne ia gostar.");
 
-        static Object[] AllItems() => new Object[] { BreadItem(), WoodenHorse(), WoodItem(), FrostFlower(), MoonCap(), ClothScrap(), Parcel(), DoorLock(), BandstandPhoto(), Notebook(), ChapelKey(), Crank(), WoodenChest(), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
+        static Object[] AllItems() => new Object[] { BreadItem(), WoodenHorse(), WoodItem(), FrostFlower(), MoonCap(), ClothScrap(), Parcel(), DoorLock(), BandstandPhoto(), Notebook(), ChapelKey(), Crank(), KeyPiece(), WoodenChest(), WateringCan(), CarrotSeeds(), KaleSeeds(), CarrotItem(), KaleItem(), TomatoSeeds(), TomatoItem(), PumpkinSeeds(), PumpkinItem(), OldSword(), WoodenShield(), OldStaff(), SlimeGoo(), MushroomItem(), StoneItem(), CopperOre(), IronOre() }.Concat(MoreWeapons()).Concat(ForgedItems()).ToArray();
 
         static Object[] AllCrops() => new Object[]
         {

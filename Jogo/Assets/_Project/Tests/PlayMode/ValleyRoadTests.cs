@@ -2615,6 +2615,37 @@ namespace EnchantedVale.Tests
             static string ending(string where, string shot) => where == null ? null : shot;
         }
 
+        /// <summary>Capítulo 5, missões 1 e 2: a folha por baixo da porta e os três pedaços da pedra redonda.</summary>
+        [UnityTest, Timeout(400000)]
+        public IEnumerator CapituloCincoDaFolhaAosTresPedacos([Values("casa", "fica")] string edith)
+        {
+            var folder = edith == "casa" ? Environment.GetEnvironmentVariable("VALE_SHOTS") : null;
+            string Pic(string name) => folder == null ? null : name;
+            yield return BeginStory();
+            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Cena:pao_pedido", "Cena:pao_bento", "Cena:pao_maelis", "Cena:pao_marina", "Cena:pao_fim", "Cena:cap2_livro", "Cena:cap3_volta", "Escolha:edith=" + edith, "Capitulo:5" }) player.Story.Add(mark);
+            StringAssert.Contains("Descansar", GoalNow("folha"));
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            int day = time.Clock.Day;
+            GameObject.Find("Hero Bed").GetComponent<Bed>().Interact(player);
+            yield return Scene("a folha por baixo da porta", Pic("cap5_folha"), "bonita de verdade");
+            for (float limit = Time.time + 12f; !player.CanAct && Time.time < limit;) yield return null;
+            Assert.AreEqual(day + 1, time.Clock.Day, "dormiu depois da cena");
+            Assert.IsNull(GoalNow("folha"));
+
+            yield return SetHour(15f);
+            yield return Use("Ambrose");
+            Assert.AreEqual(0, Owned("key_piece"), "o Ambrose é o último");
+            yield return Use("Maelis", Pic("cap5_maelis"), "dois pedaços");
+            Assert.AreEqual(1, Owned("key_piece"));
+            Assert.IsNotNull(stageDirector.AnswerTo("nyra"));
+            yield return Use("Edith", Pic("cap5_edith"), edith == "casa" ? "porta de casa" : "aonde você vai");
+            Assert.AreEqual(2, Owned("key_piece"));
+            StringAssert.Contains("Ambrose", GoalNow("pedacos"));
+            yield return Use("Ambrose", Pic("cap5_ambrose"), "olhando da ponte");
+            Assert.AreEqual(3, Owned("key_piece"));
+            Assert.IsNull(GoalNow("pedacos"));
+        }
+
         /// <summary>A Zeladora para na luz e, no escuro, põe na cama quem alcança.</summary>
         [UnityTest, Timeout(200000)]
         public IEnumerator ZeladoraParaNaLuzEPoeNaCama()

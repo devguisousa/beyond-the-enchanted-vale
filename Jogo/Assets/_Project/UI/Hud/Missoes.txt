@@ -326,6 +326,20 @@ comeca Cena:cap4_saida
   Ela disse que ia na frente. Tem uma coisa que ela precisa tentar dizer.
 fim Ela sabe por que ninguém fala. Eu vi ela tentar.
 
+[folha] A folha arrancada
+comeca Capitulo:5
+- Descansar em casa | Cena:cap5_folha
+  Fiquei pensando na voz da Morgana. Ela parou no meio, como quem bate em uma porta fechada.
+fim Alguém passou uma folha por baixo da porta. É a que faltava no caderno.
+
+[pedacos] Três pedaços
+comeca Cena:cap5_folha
+- Mostrar a folha para quem escreveu ({feitos}/2): a Maelis e a Edith | Cena:cap5_maelis, Cena:cap5_edith
+  Uma pedra redonda, quebrada em três. Um pedaço para cada um, para ninguém abrir sozinho.
+- Pedir o pedaço do Ambrose | Cena:cap5_ambrose
+  A Edith disse que ele vai jurar que jogou no rio.
+fim Os três pedaços se encaixam sem cola. O Ambrose guardou o dele no bolso esse tempo todo, e viu o meu pai procurar no rio.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -450,3 +464,7 @@ fim Ela sabe por que ninguém fala. Eu vi ela tentar.
 @perto h:3240,1220 5.5 0-24 > cap4_irma | Casas:quarto3
 @perto h:3104,1330 3.4 0-24 > cap4_saida | Casas:raizes
 @perto m:1728,930 5 0-24 > cap4_fim | Cena:cap4_saida
+@dorme cama > cap5_folha | Capitulo:5
+@fala MaelisFirstMeeting > cap5_maelis | Cena:cap5_folha
+@fala EdithFirstMeeting > cap5_edith | Cena:cap5_folha
+@fala AmbroseFirstMeeting > cap5_ambrose | Cena:cap5_maelis, Cena:cap5_edith
