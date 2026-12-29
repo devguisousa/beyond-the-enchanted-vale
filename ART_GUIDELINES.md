@@ -111,3 +111,23 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 - Aguardando aprovação: crianças e parentes novos (`moradores.py`), interiores do vilarejo (`salas.py`) e janelas da loja, mochila e caderno (`interface.py`).
 - Em uso, sem ressalvas até agora: protagonista mulher (`heroina.py`).
 - Aprovados: construções e objetos do vilarejo (`vila.py` e `vila_casas.py`) e os sete primeiros moradores (`moradores.py`). A Lina mede 40 px com o contorno.
+
+## Referências do diretor (29/12/2026)
+
+Valem para o jogo todo, como **estilo**: composição, luz, silhueta e densidade. São arte de outras pessoas, sem licença conferida: nenhum arquivo entra no jogo e nenhuma peça é copiada. Tudo é desenhado no traço do jogo.
+
+| Nº | Referência | O que ensina | Onde usar |
+|---|---|---|---|
+| 1 | [Peças góticas](https://i.pinimg.com/736x/8a/43/d5/8a43d509d1c1529eb2ebf22c0faf830c.jpg) | Grade, cortina rasgada, candelabro, galho seco | Casarões, criptas e castelo |
+| 2 | [Estátuas e colunas](https://i.pinimg.com/736x/e9/c2/95/e9c295282a44055f7b1b43981198b68a.jpg) | Estátua como ponto focal, pedra em pedaços | Cemitérios, ruínas élficas |
+| 3 | [Casas cinzentas](https://i.pinimg.com/736x/c9/1b/fa/c91bfa3724970d6f68fbe785c80c1314.jpg) | Casa alta e torta, telhado pesado, ruína aberta | Vilas abandonadas |
+| 4 | [Construções escuras](https://i.pinimg.com/1200x/94/90/d3/9490d3bd721bb433ccc54959fd5e7f78.jpg) | Tudo escuro e uma janela laranja; igreja de torre alta | Marco de cada região |
+| 5 | [Masmorra azul](https://i.pinimg.com/736x/69/20/51/692051521c7d66c4f38af222cf23f2c7.jpg) | Uma cor só, e o fogo mostra o caminho | Cavernas e subterrâneos |
+| 6 | [Cripta com velas](https://i.pinimg.com/1200x/dd/71/6d/dd716dab2d585ce215007797c8249cc2.jpg) | Breu com poças de luz, raiz quebrando pedra | Criptas e salas de chefe |
+| 7 | [Floresta](https://i.pinimg.com/736x/ea/20/fe/ea20fea705f9f5c5697b2cad2afe51dc.jpg) | Desnível, ruína com musgo, muita variedade miúda | Regiões acolhedoras: Vale e Bosque |
+| 8 | [Ervas e relíquias](https://i.pinimg.com/736x/90/20/ee/9020ee9d26cbd73bfb19e40934e0ef81.jpg) | Ícone que se reconhece pela silhueta | Itens, remédios da Morgana |
+| 9 | [Torres de vigia](https://i.pinimg.com/736x/3d/66/e9/3d66e9fb0d4f504edc89e0756cf1ceba.jpg) | Uma torre para cada função | Postos e mirantes |
+| 10 | [Castelo em andares](https://i.pinimg.com/736x/00/10/ed/0010eda279cbf965f49248f9947bf58f.jpg) | Escadas ligando salas com função clara. O ângulo não serve: o jogo é visto de frente | Castelo e lugares de vários níveis |
+| 11 | [Fortaleza alagada](https://i.pinimg.com/736x/a8/ea/4e/a8ea4e27894b589fb3acf0c1e085a28e.jpg) | Passarela com água dos dois lados e níveis visíveis | Porto afundado |
+
+**Dose:** o terror cresce por capítulo. Os capítulos 1 e 2 e o vilarejo de dia continuam acolhedores, e cada região sombria tem ao menos um refúgio. Um conjunto marcante aparece em uma região só.
