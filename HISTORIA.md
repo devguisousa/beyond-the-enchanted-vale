@@ -204,19 +204,57 @@ Do diretor (decisão 166 e respostas de 28/12): os frascos sumiram, quem levou f
 **Escolhas que ficam guardadas:** o segredo que você entregou, e se ouviu o do frasco trincado. As duas voltam no capítulo 6.
 
 ### Capítulo 5 em detalhe: As Marcas do Passado
-Do diretor (decisões 168 e 169): quem era Metrius, o encontro por escrito, as certidões do pai sem confirmação e a escolha no fim da luta. **O resto é proposta.**
+Do diretor (decisões 168, 169 e 171 a 175): Metrius, as certidões, a escolha no fim da luta, o convívio e a saudade do pai. **O resto é proposta.**
+**Companhia:** Garrick, que entende de fechadura. **Emoção do capítulo:** saudade.
 
-| Nº | Missão | O que acontece | Lugar | Estado |
-|---|---|---|---|---|
-| 1 | A folha arrancada | De noite, três batidas, e a folha que faltava no caderno passa por baixo da porta. Atrás, "desculpa", em uma quarta letra | Casa | Pronta |
-| 2 | Três pedaços | A pedra redonda foi quebrada em três. A Maelis tentou gastar o dela, a Edith dorme com o dela, e o Ambrose mentiu para o seu pai sobre o dele | Vilarejo | Pronta |
-| 3 | Os jardins de pedra | Caverna em círculos, com portas que só abrem por dentro. Estreiam os sinos élficos (106) | Mata Calada, **Jardins de Pedra** | Falta |
-| 4 | O que não faz barulho | O som some aos poucos. No arquivo, Metrius copia registros e responde por escrito | Jardins de Pedra | Falta |
-| 5 | O arquivo | Os registros de quem foi entregue, os Elfos e as duas certidões | Arquivo soterrado | Falta |
-| 6 | O Silencioso | Três fases, cada uma com uma lembrança. A escolha da coroa, e a foice adormecida (079) | Arquivo soterrado | Falta |
+| Nº | Missão | Tipo | O que acontece | Emoção | Estado |
+|---|---|---|---|---|---|
+| 1 | A folha arrancada | Mistério | A folha que faltava no caderno passa por baixo da porta, com um "desculpa" em uma quarta letra | Inquietação | Pronta |
+| 2 | Três pedaços | Mistério | Maelis, Edith e Ambrose entregam os pedaços da pedra redonda | Vergonha | Pronta |
+| 3 | A sopa do pai | Convívio: Lina | Os irmãos tentam fazer a sopa dele de memória. Você colhe, escolhe os ingredientes e erra. Eles riem, e depois choram | Saudade | Falta |
+| 4 | Dia de ferraria | Convívio: Garrick e Rowan | Você passa o dia na forja, no ritmo do martelo. O Rowan faz a primeira peça sozinho, e o pai não sabe dizer que ficou orgulhoso. Você ajuda | Orgulho, alegria | Falta |
+| 5 | Os jardins de pedra | Mistério | Caverna em círculos, com portas que só abrem por dentro. Estreiam os sinos élficos (106). Diante de uma porta, o Garrick fica quieto demais | Encanto | Falta |
+| 6 | Perto do fogo | Convívio: Garrick | O descanso ao lado do primeiro sino. Ele divide a marmita da Hazel, conta do dia em que o Rowan nasceu e dorme sentado | Ternura | Falta |
+| 7 | O que não faz barulho | Mistério | O som some aos poucos. Metrius escreve que o arquivo só abre para quem entrega uma lembrança verdadeira | Medo | Falta |
+| 8 | Um ano a mais | Convívio: Marina, Clara, Miguel e Lina | O aniversário da Clara. Bolo torto, corrida na praça, e a Marina dança. No fim, você escolhe qual momento do jogo vai contar a Metrius | Alegria | Falta |
+| 9 | O arquivo | Mistério | Os registros, os Elfos e as duas certidões do mesmo dia. O nome está raspado, e a anotação diz "noite de chuva" | Choque | Falta |
+| 10 | O Silencioso | Mistério | Três fases, cada uma com uma lembrança dele, e a escolha da coroa. Em casa, a Lina pergunta o que você achou | Pena | Falta |
 
 **Fecho:** duas certidões do mesmo dia, com a mesma letra e finais opostos.
-**Escolhas que ficam guardadas:** se a Nyra vai saber da avó, e o que você fez com a coroa.
+**Escolhas que ficam guardadas:** se a Nyra vai saber da avó, se você chorou na frente da Lina, como ajudou o Garrick a falar, qual lembrança entregou, e o que fez com a coroa. Quem ouviu o frasco no capítulo 4 já desconfia da tranca, e a cena da porta muda.
+
+### Apego: como as pessoas entram no jogo (decisões 171 a 175)
+O que segue é proposta, a partir do pedido do diretor.
+
+**Regras de uma missão de convívio**
+1. O jogador faz alguma coisa com a pessoa. Não fica só ouvindo.
+2. A pessoa quer algo dela, que não tem a ver com a trama.
+3. Tem uma graça e uma verdade. O riso vem primeiro.
+4. O sentimento é dito em voz alta pelo menos uma vez, do jeito daquela pessoa.
+5. Não termina com pista, susto nem frase misteriosa.
+6. Deixa uma lembrança que volta depois, em outra luz.
+
+**A rotina com a Lina.** De manhã, uma fala dela no café, que muda com o que aconteceu ontem. À noite, as **três coisas** (127): cada um conta três coisas do dia, e o jogador escolhe as dele. Ela aprende com o que ouve. Nenhum capítulo passa sem uma missão com ela.
+
+**O jeito da Lina.** O jogo guarda como ela foi tratada, sem mostrar: se pode dizer a verdade para você, se aprendeu a pedir ajuda, e se se sente ouvida. No capítulo 7, isso decide se ela vai brigada ou de mão dada, e se deixa um sinal para ser achada.
+
+**Os arcos do núcleo**
+| Quem | Primeiro, o carinho | Depois, a rachadura |
+|---|---|---|
+| Garrick e Rowan | Cap. 5: a forja, e os dois se entendem | Cap. 6: o Rowan descobre a tranca, e escolhe se ainda fala com o pai |
+| Marina, Clara e Miguel | Cap. 5: o aniversário. Cap. 6: ela acompanha você | Cap. 6: a assinatura dela nos papéis |
+| Dalva e Thorne | Caps. 2 e 3, na correção: a cozinha da Dalva e um dia de pesca com o Thorne | Cap. 8: "Que irmã?". Cap. 9: a verdade dela |
+| Ambrose, Edith e Maelis | Cap. 5: o que cada um guardou | Cap. 8: quem dos três quebra o silêncio |
+
+**Quem acompanha:** cap. 1, Lina; cap. 2, Rowan; cap. 3, Thorne; cap. 4, Morgana; cap. 5, Garrick; cap. 6, Marina; cap. 7, Lina, no último dia bom.
+
+**Correção dos capítulos 1 a 4, depois do 5** (cada missão será apresentada antes)
+| Cap. | Convívio que entra |
+|---|---|
+| 1 | O primeiro café na casa nova, e as três coisas desde a primeira noite |
+| 2 | Dia de chuva: cabana de lençol com a Lina. A cozinha da Dalva |
+| 3 | A Lina com medo de você também sumir. Pesca com o Thorne, que quase não fala |
+| 4 | A Lina conhece a Morgana. Uma tarde na casa da mata, rindo |
 
 ### O que mudou em relação à v0.3, e por quê
 | Na v0.3 | Aqui | Motivo |
