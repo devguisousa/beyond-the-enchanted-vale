@@ -79,14 +79,15 @@ namespace EnchantedVale.EditorTools
             SwingDoor(root, "Archive Door", At("porta_salao"), Art("porta"), Art("porta_aberta"), ArchiveDoor);
             Piece("certidoes", At("certidoes"));
             AddBox(root.Find("certidoes").gameObject, new Rect(-13f, 0f, 26f, 10f), 4f);
-            During(root.Find("certidoes").gameObject, "", "Metrius:luta");
+            During(root.Find("certidoes").gameObject, "", Metrius.Fight);
 
             void Look(string text, string mark, float width, string hint) => Examine(root, text, At(mark) + Vector3.down * (6f / Ppu), width, 60f, hint);
             Look("arquivo_nascimentos", "nascimentos", 70f, "Ler");
             Look("arquivo_partidas", "partidas", 70f, "Ler");
             Look("arquivo_elfos", "elfos", 60f, "Ler");
             Look("arquivo_certidoes", "certidoes", 34f, "Olhar");
-            During(root.Find("arquivo_certidoes").gameObject, "", "Metrius:luta");
+            During(root.Find("arquivo_certidoes").gameObject, "", Metrius.Fight);
+            BuildMetrius(root, place, area, library, Art, Frames);
             Examine(root, "arquivo_cadeira", InPlace(place, 776f, 252f), 30f, 40f, "Olhar");
             
         }
@@ -138,6 +139,61 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("runs").boolValue = runs;
             data.ApplyModifiedPropertiesWithoutUndo();
             return hush;
+        }
+
+        /// <summary>Metrius à mesa, na luta e depois dela, com os três sinos em volta.</summary>
+        static void BuildMetrius(Transform root, PlaceLayout place, Rect area, EffectLibrary library, Func<string, float, Sprite> art, Func<string, int, float, Sprite[]> frames)
+        {
+            Vector3 At(string mark) => MarkIn(place, mark);
+            var crystal = new Color(0.62f, 0.9f, 1f);
+            SpriteRenderer Part(string name, Sprite sprite, int order)
+            {
+                var part = NewSprite(name, sprite, order);
+                part.sharedMaterial = unlit;
+                part.transform.SetParent(root, false);
+                return part;
+            }
+            foreach (var (name, from, until) in new[] { ("Metrius Copying", "Cena:arq_metrius", Metrius.Fight), ("Metrius Spared", "CoroaFica", "") })
+            {
+                var seated = NewSprite(name, art("metrius_mesa", 7f), 0);
+                seated.transform.SetParent(root, false);
+                seated.transform.position = At("metrius") + Vector3.up * (10f / Ppu);
+                During(seated.gameObject, from, until);
+            }
+
+            var bells = new[] { "sino_1", "sino_2", "sino_3" }.Select(mark =>
+            {
+                var image = NewSprite("Hall Bell", art("sino", 4f), 0);
+                image.transform.SetParent(root, false);
+                image.transform.position = At(mark);
+                AddBox(image.gameObject, new Rect(-19f, 0f, 38f, 8f), 4f);
+                var bell = Spot(root, "Boss Bell " + mark, At(mark) + Vector3.down * (6f / Ppu), new Vector2(44f, 18f)).AddComponent<BossBell>();
+                SetReferences(bell, ("image", image), ("awake", art("sino_aceso", 4f)), ("prompt", AddPrompt(bell.gameObject, 88f)), ("glow", Glow(image.transform, "Bell Light", image.transform.position + Vector3.up * 1.2f, crystal, 1f, 6f)));
+                return bell;
+            }).ToArray();
+
+            var hush = BuildHush(root, "Hush Fight", place, 208f, 176f, 1168f, 720f, null, art, frames, runs: false);
+            var boss = (Metrius)BuildMonster(root, "metrius", At("metrius") + Vector3.down * 2.2f, area, null, null, library, 0);
+            var door = new GameObject("Fight Door").AddComponent<BoxCollider2D>();
+            door.transform.SetParent(root, false);
+            door.transform.position = InPlace(place, 688f, 728f);
+            door.size = new Vector2(64f, 12f) / Ppu;
+            var desk = Marker("Metrius Desk", At("metrius") + Vector3.down * 2.2f);
+            desk.SetParent(root, true);
+            var flood = Part("Ink Flood", art("mancha", 16f), -62);
+            flood.drawMode = SpriteDrawMode.Tiled;
+            SetReferences(boss, ("desk", desk), ("hush", hush), ("door", door), ("phrase", Part("Fight Phrase", art("luta_consta", 14f), -29)), ("memory", Part("Memory", art("memoria_hoje", 44f), -61)),
+                ("flood", flood), ("blot", Part("Ink Blot", art("borrao", 34f), -60)), ("chips", Part("Crown Chips", art("lasca_0", 14f), 22)));
+            SetList(boss, "bells", bells);
+            SetList(boss, "chipFrames", frames("lasca", 4, 14f));
+            Sprite[] Lines(string prefix) => System.IO.Directory.GetFiles($"{PlacesArt}/arquivo", prefix + "_*.png").Select(System.IO.Path.GetFileNameWithoutExtension).OrderBy(n => n, StringComparer.Ordinal).Select(n => ArtImporter.ImportSingle($"{PlacesArt}/arquivo/{n}.png")).ToArray();
+            SetList(boss, "phrases", Lines("luta"));
+            SetList(boss, "memories", Lines("memoria"));
+            var data = new SerializedObject(boss);
+            Vector2 low = InPlace(place, 208f, 720f), high = InPlace(place, 1168f, 176f);
+            data.FindProperty("arena").rectValue = new Rect(low, high - low);
+            data.ApplyModifiedPropertiesWithoutUndo();
+            During(boss.gameObject, Metrius.Fight, "Cena:sil_coroa");
         }
 
         /// <summary>Do lado dos jardins: o fecho que o Garrick abre.</summary>

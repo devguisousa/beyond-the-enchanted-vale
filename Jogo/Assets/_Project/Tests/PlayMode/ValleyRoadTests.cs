@@ -3054,6 +3054,135 @@ namespace EnchantedVale.Tests
             StringAssert.Contains("certidões", GoalNow("arquivo"));
         }
 
+        /// <summary>Capítulo 5, missão 10: ler salva, repetir não acerta, o silêncio risca a tela, só os sinos vencem, e a coroa fica por conta do jogador.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator OSilencioso([Values("quebrar", "deixar")] string crown)
+        {
+            var folder = crown == "quebrar" ? Environment.GetEnvironmentVariable("VALE_SHOTS") : null;
+            yield return BeginStory();
+            foreach (var mark in new[] { "FatherPhoto", "primeira_manha", "Lugar:vila", "Abre:mata", "Cena:pao_fim", "Cena:cap2_livro", "Cena:cap3_volto", "Cena:cap4_fim", "Capitulo:5", "Cena:cap5_folha", "Cena:cap5_ambrose", "Cena:sopa_ideia", "Cena:sopa_panela", "Cena:noite_tres", "Cena:noite_dente", "Cena:noite_voz", "Cena:ferraria_dia", "Jardins:porta", "Jardins:fecho", "Cena:jardins_porta", "Cena:jardins_boa_tarde", "Cena:jardins_tranca", "Cena:fogo", "Cena:fogo_volta", "Cena:silencio_chamar", "Cena:silencio_fecho", "Cena:silencio_mesa", "Cena:ani_convite", "Cena:ani_thorne", "Cena:ani_festa", "Escolha:lembranca=gancho", "Cena:arq_entrega", "Arquivo:porta", "Cena:arq_nascimentos", "Cena:arq_partidas", "Cena:arq_elfos", "Cena:arq_metrius", "Certidoes", "Escolha:certidoes=sei" }) player.Story.Add(mark);
+            var fighter = player.GetComponent<HeroCombat>();
+            var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
+            Vector2 At(string place) => stageDirector.TryPoint(place, out var point) ? point : throw new ArgumentException(place);
+            IEnumerator Watch(string scene, Key answer, params (string line, string shot)[] shots)
+            {
+                for (float limit = Time.time + 10f; !stageDirector.IsPlaying && Time.time < limit;) yield return null;
+                var wanted = new Queue<(string line, string shot)>(shots);
+                for (float limit = Time.time + 240f; (stageDirector.IsPlaying || !player.CanAct) && Time.time < limit;)
+                {
+                    if (wanted.Count > 0 && stageDirector.Line.Contains(wanted.Peek().line))
+                    {
+                        var (_, shot) = wanted.Dequeue();
+                        yield return new WaitForSeconds(1f);
+                        if (folder != null) yield return Shot(folder, shot);
+                    }
+                    yield return Tap(stageDirector.IsAsking ? answer : Key.Enter);
+                }
+                Assert.IsTrue(player.Story.Has("Cena:" + scene), scene);
+                Assert.IsEmpty(wanted.Select(w => w.line), scene + ": faltou uma fala");
+            }
+            yield return SetHour(10f);
+            RegionLoader.Travel("jardins", "arquivo", "fecho");
+            for (float limit = Time.time + 25f; (loader.Loaded != "arquivo" || loader.IsBusy) && Time.time < limit;) yield return null;
+            yield return new WaitForSeconds(0.4f);
+            Assert.IsFalse(Enemy.Alive.Any(e => e is Metrius), "antes da luta, ele só copia");
+            var papers = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).First(d => d.name == "arquivo_certidoes");
+            player.Teleport((Vector2)papers.transform.position + Vector2.down * 0.6f, Vector2.up);
+            yield return new WaitForSeconds(0.3f);
+            papers.Interact(player);
+            yield return Watch("sil_pegar", Key.Digit2, ("primeira vez que alguém pede", "metrius_pegar"));
+            Assert.AreEqual(1, Owned("certificates"));
+
+            // ele avisa, e risca. Parado, apanha. Do outro lado, não
+            var boss = (Metrius)Enemy.Alive.First(e => e is Metrius);
+            player.Teleport(At("q:560,470"), Vector2.up);
+            for (float limit = Time.time + 4f; boss.LastPhrase == "" && Time.time < limit;) yield return null;
+            Assert.AreEqual("comeco", boss.LastPhrase);
+            for (float limit = Time.time + 8f; boss.LastPhrase != "aqui" && Time.time < limit;) yield return null;
+            float whole = fighter.Vitals.Health;
+            if (folder != null) { yield return new WaitForSeconds(0.7f); yield return Shot(folder, "metrius_aqui"); }
+            for (float limit = Time.time + 3f; fighter.Vitals.Health >= whole && Time.time < limit;) yield return null;
+            Assert.Less(fighter.Vitals.Health, whole, "quem fica no lugar é riscado");
+            fighter.Shelter(5f);
+            for (float limit = Time.time + 20f; boss.LastPhrase is not ("esquerda" or "direita" or "cima" or "baixo") && Time.time < limit;) { player.Teleport(At("q:560,470"), Vector2.up); yield return null; }
+            StringAssert.IsMatch("esquerda|direita|cima|baixo", boss.LastPhrase);
+            if (folder != null) { yield return new WaitForSeconds(0.8f); yield return Shot(folder, "metrius_metade"); }
+            string side = boss.LastPhrase;
+            player.Teleport(At(side switch { "esquerda" => "q:900,470", "direita" => "q:470,470", "cima" => "q:688,600", _ => "q:560,300" }), Vector2.up);
+            float after = fighter.Vitals.Health;
+            yield return new WaitForSeconds(3f);
+            Assert.GreaterOrEqual(fighter.Vitals.Health, after - 0.01f, "quem leu saiu a tempo");
+            fighter.Shelter(99999f);
+
+            // o mesmo golpe três vezes, e já consta
+            void Strike(string blow, float damage)
+            {
+                Enemy.Blow = blow;
+                boss.TakeHit(damage, Vector2.zero);
+            }
+            float full = boss.Health;
+            for (int i = 0; i < Metrius.SameBlow; i++) Strike("Sword", 5f);
+            float three = boss.Health;
+            Assert.Less(three, full);
+            Strike("Sword", 5f);
+            Assert.AreEqual(three, boss.Health, 0.001f, "já consta");
+            Assert.AreEqual("consta", boss.LastPhrase);
+            Strike("especial", 5f);
+            Strike("contragolpe", 5f);
+            three = boss.Health;
+            Strike("Sword", 5f);
+            Assert.Less(boss.Health, three, "variar libera o golpe antigo");
+            var blows = new[] { "Sword", "especial", "contragolpe", "magia Fire" };
+            for (int i = 0; i < 200 && boss.Phase == 1; i++) Strike(blows[i % 4], 12f);
+            Assert.AreEqual(2, boss.Phase);
+            Assert.AreEqual("silencio", boss.LastPhrase);
+            var hush = UnityEngine.Object.FindObjectsByType<Hush>(FindObjectsSortMode.None).First(h => h.name == "Hush Fight");
+            Assert.IsTrue(hush.Runs);
+            var hudRoot = UnityEngine.Object.FindFirstObjectByType<Hud>().GetComponent<UIDocument>().rootVisualElement;
+            yield return null;
+            Assert.AreEqual(DisplayStyle.Flex, hudRoot.Q("vitals-stroke").resolvedStyle.display, "a vida está riscada");
+            for (float limit = Time.time + 8f; !hush.IsSilent && Time.time < limit;) yield return null;
+            Assert.IsTrue(hush.IsSilent);
+            if (folder != null) { yield return new WaitForSeconds(0.5f); yield return Shot(folder, "metrius_silencio"); }
+
+            var bells = UnityEngine.Object.FindObjectsByType<BossBell>(FindObjectsSortMode.None).OrderBy(b => b.name).ToArray();
+            Assert.IsNull(bells[0].HintFor(player), "antes da última parte, o sino é mudo");
+            for (int i = 0; i < 300 && boss.Phase == 2; i++) Strike(blows[i % 4], 12f);
+            Assert.AreEqual(3, boss.Phase);
+            float left = boss.Health;
+            Strike("magia Water", 999f);
+            Assert.AreEqual(left, boss.Health, 0.001f, "bater não adianta mais");
+            player.Teleport(At("q:688,560"), Vector2.up);
+            yield return new WaitForSeconds(4f);
+            Assert.Greater(boss.LinesLeft, 0);
+            if (folder != null) yield return Shot(folder, "metrius_lembranca");
+            for (int i = 0; i < 3; i++)
+            {
+                Vector2 near = (Vector2)bells[i].transform.position + Vector2.down * 0.55f;
+                Assert.IsTrue(WayFinder.IsFree(near), bells[i].name);
+                player.Teleport(near, Vector2.up);
+                yield return new WaitForSeconds(0.4f);
+                Assert.IsNotNull(bells[i].HintFor(player));
+                bells[i].Interact(player);
+                Assert.AreEqual(i + 1, boss.Rung);
+                if (i == 1 && folder != null) yield return Shot(folder, "metrius_sino");
+            }
+            Assert.AreEqual(4, boss.Phase);
+            Assert.IsFalse(EnchantedVale.Sound.SoundPlayer.Muted, "o som voltou");
+            Assert.AreEqual(DisplayStyle.None, hudRoot.Q("vitals-stroke").style.display.value, "o painel voltou");
+            yield return Watch("sil_coroa", crown == "quebrar" ? Key.Digit1 : Key.Digit2, ("partida em três", "metrius_coroa"), (crown == "quebrar" ? "É assim que era" : "Pode fazer barulho", "metrius_fim"));
+            Assert.AreEqual(crown, stageDirector.AnswerTo("coroa"));
+            yield return null;
+            Assert.IsFalse(Enemy.Alive.Any(e => e is Metrius));
+            Assert.AreEqual(crown == "deixar", GameObject.Find("Metrius Spared") != null, "só fica quem não foi quebrado");
+            Assert.IsTrue(WayFinder.IsFree(At("q:688,722")), "a porta do salão abriu de novo");
+
+            player.Teleport(GameObject.Find("House Inside Arrival").transform.position, Vector2.up);
+            for (float limit = Time.time + 25f; (loader.Loaded != null || loader.IsBusy) && Time.time < limit;) yield return null;
+            yield return Watch("sil_casa", Key.Digit1, ("porque chovia", "metrius_casa"));
+            Assert.IsNull(GoalNow("silencioso"));
+        }
+
         /// <summary>Capítulo 5, missão 3: a receita com três amigos do pai, a panela, o assobio, e as noites com a Lina.</summary>
         [UnityTest, Timeout(600000)]
         public IEnumerator ASopaDoPaiEAsNoitesComALina([Values(1, 2, 3)] int answer)

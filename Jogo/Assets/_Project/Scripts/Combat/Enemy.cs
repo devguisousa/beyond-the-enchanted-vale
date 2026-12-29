@@ -94,6 +94,14 @@ namespace EnchantedVale.Combat
         public Attack? Order { get; set; }
         /// <summary>Só o primeiro ataque, para medir um golpe de cada vez.</summary>
         public static bool OnlyFirst { get; set; }
+        /// <summary>Com que o herói bateu agora: a arma, o especial, o contragolpe ou o elemento da magia.</summary>
+        public static string Blow { get; set; } = string.Empty;
+        /// <summary>Quanto da vida ainda tem, de 0 a 1.</summary>
+        protected float Share => health / fullHealth;
+        /// <summary>Quem tem regra própria decide quanto de um golpe passa.</summary>
+        protected virtual float Accepts(DamageKind kind) => 1f;
+        /// <summary>A vida que ela nunca perde por golpe. Zero: morre como as outras.</summary>
+        protected virtual float Floor => 0f;
 
         public Vector2 HeroPlace => hero.transform.position;
         /// <summary>O herói conversa, mexe na mochila ou caiu: o que está no ar espera.</summary>
@@ -157,7 +165,12 @@ namespace EnchantedVale.Combat
             image.enabled = shadow.enabled = false;
         }
 
-        void OnEnable() => time.DayStarted += StartDay;
+        void OnEnable()
+        {
+            time.DayStarted += StartDay;
+            // quem a história esconde e traz de volta precisa voltar também para a lista dos que apanham
+            if (present && !IsDead && !alive.Contains(this)) alive.Add(this);
+        }
 
         void OnDisable()
         {
@@ -412,8 +425,10 @@ namespace EnchantedVale.Combat
         public void TakeHit(float damage, Vector2 push, DamageKind kind = DamageKind.Physical)
         {
             if (!CanBeHit) return;
+            float passes = Accepts(kind);
+            if (passes <= 0f) return;
             float factor = data.FactorFor(kind);
-            health -= damage * factor;
+            health = Mathf.Max(Floor * fullHealth, health - damage * factor * passes);
             if (factor != 1f && Time.time > nextMark)
             {
                 nextMark = Time.time + MarkEvery;

@@ -417,6 +417,18 @@ comeca Cena:ani_festa
   > Eu sei de quem são, e não quero escrever. | sei
 fim {se Escolha:certidoes=sei;Deixei a linha em branco. Eu conheço aquela data.;Escrevi. Li de novo. Continuo sem saber se acredito.}
 
+[silencioso] O Silencioso
+comeca Certidoes
+- Decidir o que fazer com as certidões | Cena:sil_pegar
+  Os registros não podem sair dali. Eu preciso que saiam.
+- Enfrentar o Metrius | Metrius:vencido
+  Ele avisa antes. Ele sempre avisa antes. O que se repete já consta, e no silêncio não se anda.
+- Decidir sobre a coroa | Cena:sil_coroa
+  Ele parou. A coroa da boca está por um fio.
+- Voltar para casa | Cena:sil_casa
+  {se Escolha:coroa=quebrar;Ele falou. A voz dele era mais nova do que eu esperava.;Ele voltou para a mesa. A pena escreve mais devagar.}
+fim A Lina perguntou o que eu achei. Eu contei a parte que é minha. A outra eu ainda não sei de quem é.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -573,6 +585,9 @@ fim {se Escolha:certidoes=sei;Deixei a linha em branco. Eu conheço aquela data.
 @fala ArchiveDepartures > arq_partidas | Cena:arq_entrega
 @fala ArchiveElves > arq_elfos | Cena:arq_entrega
 @fala ArchivePapers > arq_metrius | Cena:arq_nascimentos, Cena:arq_partidas, Cena:arq_elfos
+@fala ArchivePapers > sil_pegar | Certidoes
+@quando Metrius:vencido > sil_coroa | Cena:sil_pegar
+@perto House_Inside_Arrival 4 0-24 > sil_casa | Cena:sil_coroa
 # as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
 @dorme cama > noite_tres | Cena:sopa_panela
 @dorme cama > noite_dente | Cena:noite_tres

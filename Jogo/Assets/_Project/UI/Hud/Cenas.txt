@@ -4610,11 +4610,11 @@ thorne: Fala pra ela que é seu. Eu não sei receber abraço.
 @escuro
 @poe clara a:43.2,43.4 leste
 @poe miguel a:42.1,42.4 leste
-@poe marina a:46.3,42.8 oeste
-@poe otavio a:47.2,43.6 oeste
+@poe marina a:44.9,41.2 sul
+@poe otavio a:43.6,40.9 sul
 @poe lina a:43.4,44.6 norte
-@poe dalva a:45.8,44.6 norte
-@poe thorne a:48.2,42.4 oeste
+@poe dalva a:42.2,44.7 leste
+@poe thorne a:41.2,41.5 leste
 @poe heroi a:44.6,44.7 norte
 @camera a:44.8,42.6 0
 @claro
@@ -4649,7 +4649,7 @@ lina: Em todos. Eu olhei todos.
 marina triste: Filha. Por que você não me falou?
 clara: Porque quando não dá, você fica triste.
 @espera 2
-@anda marina a:44.2,43.4 1.4
+@anda marina a:43.9,43.4 1.4
 marina triste: Eu fico. Mas eu fico muito mais triste quando você me esconde uma coisa pra me poupar.
 @espera 1.4
 clara calma: Então eu quero um cachorro.
@@ -4701,14 +4701,14 @@ otavio: Marina.
 marina: Não.
 otavio calma: Marina.
 marina triste: Otávio, eu nem sei mais.
-@anda otavio a:45.4,43.8 1.4
+@anda otavio a:42,41.4 1.4
 otavio feliz: Eu também não.
 @espera 1.4
-@anda marina a:46.2,43.8 1.4
-@&anda otavio a:45.8,43.2 1.6
-@anda marina a:46.8,44.2 1.6
-@&anda otavio a:46.6,43.8 1.6
-@anda marina a:45.7,43.6 1.6
+@anda marina a:42.9,41.3 1.4
+@&anda otavio a:42.4,40.7 1.6
+@anda marina a:43.3,41.4 1.6
+@&anda otavio a:43,41.2 1.6
+@anda marina a:42.2,41 1.6
 @emocao marina nota
 ninguem: Eles dançam mal. Ele pisa no pé dela, ela pisa no dele, e nenhum dos dois para.
 @espera 1.2
@@ -4870,6 +4870,191 @@ ninguem: "Eu sei o que ele é. Eu anotei. E ele perguntou se doía."
 @espera 2
 @baloes
 @espera 0.6
+
+# ------------------------------------------------------------ capítulo 5, missão 10: o Silencioso
+
+[sil_pegar]
+@segue heroi
+@vira heroi norte
+heroi: Eu preciso levar isso.
+@espera 1.2
+ninguem: "Não pode."
+heroi: Tem uma família procurando a resposta há trinta anos. Está nesta folha.
+@espera 1.6
+ninguem: "Eu sei. Fui eu que escrevi."
+@espera 1.6
+ninguem: "O que sai daqui some. Rasgam, queimam, raspam o nome. Aqui, pelo menos, aconteceu."
+@pergunta levar
+> Eu vou levar mesmo assim. | levar
+> Me desculpa. | desculpa
+:levar
+@espera 1
+ninguem: "Eu sei. Já anotei."
+@vai fim
+:desculpa
+@espera 1.4
+ninguem: "É a primeira vez que alguém pede. Anotado."
+@vai fim
+:fim
+@som Rustle
+@da certificates 1
+@espera 1
+@quadro metrius
+ninguem: Ele se levanta. É mais alto do que parecia sentado.
+@espera 1.2
+ninguem: "Eu não quero machucar você. Isso também é verdade."
+@baloes
+@lembra Metrius:luta
+
+[sil_coroa]
+@segue heroi
+@silencio 90
+@espera 1.2
+@quadro metrius
+ninguem: A coroa da boca está partida em três lugares. Ainda segura.
+@espera 1.6
+ninguem: A pena dele caiu. Ele não procura.
+@espera 1.6
+ninguem: Ele escreve com o dedo, na poeira: "Dói."
+@espera 2
+heroi: Se eu tirar isso, o que acontece?
+@espera 2
+ninguem: "Eu falo. E acabo. É ela que me segura em pé."
+@espera 1.6
+heroi: E se eu deixar?
+ninguem: "Eu continuo. Calado."
+@espera 2
+heroi: O que você quer?
+@espera 3
+ninguem: O dedo para no ar. Fica parado bastante tempo.
+ninguem: "Nunca me perguntaram. Não sei escrever isso."
+@pergunta coroa
+> Quebrar a coroa. | quebrar
+> Deixar a coroa. | deixar
+:quebrar
+@espera 1
+@som FarCreak
+@espera 1.2
+@som RockBreak
+@espera 2.4
+ninguem: Primeiro não sai nada. Depois sai um som pequeno, enferrujado.
+@espera 2
+metrius: Ah.
+@espera 2.4
+metrius: É assim que era.
+@espera 2.4
+metrius: Eu tinha esquecido que ela era fina.
+@espera 2
+heroi: Ela é bonita.
+@espera 1.8
+metrius: Obrigado. Escuta. Eu quero falar uma coisa em voz alta, antes que alguém peça silêncio.
+@espera 2
+metrius: Dezenove. Eu escrevi dezenove nomes. Eu lembro de todos.
+@espera 2.4
+metrius: Desculpa. Não dá tempo de falar todos. Leva a folha.
+@espera 1.6
+metrius: E fala pra ele que eu não me arrependo. Foi ele que perguntou se doía.
+@espera 3
+@escuro
+@baloes
+@som Rustle
+@espera 2.6
+@claro
+@espera 1
+ninguem: Sobrou o manto, e em cima dele, a pena. O silêncio agora é um silêncio comum.
+@vai fim
+:deixar
+@espera 1.6
+heroi: Eu não vou decidir isso por você.
+@espera 2.4
+ninguem: Ele olha para você por muito tempo.
+ninguem: "Então fica anotado que alguém não decidiu."
+@espera 2
+ninguem: "Leve a folha. Eu faço uma cópia. Eu lembro de cada letra."
+@espera 1.6
+heroi: Eu posso voltar aqui?
+@espera 2.4
+ninguem: "Pode fazer barulho."
+@espera 2
+@escuro
+@baloes
+@lembra CoroaFica
+@espera 1.4
+@claro
+ninguem: Ele volta para a mesa. A pena recomeça, mais devagar. Desta vez, dá para ouvir ela riscar o papel.
+@som Page
+@vai fim
+:fim
+@espera 1.6
+
+[sil_casa]
+@segue heroi
+@poe lina c:344,230 oeste
+@anda heroi c:216,180 1.6
+@anda heroi c:270,230 1.6
+@camera c:300,190 1
+@vira heroi lina
+@vira lina heroi
+@espera 0.6
+lina: Você demorou.
+heroi: Eu sei.
+@espera 1
+lina triste: Você tá com cara de biblioteca.
+heroi: Cara de biblioteca?
+lina: De quem leu e não gostou.
+@espera 1.8
+heroi: Eu achei uma coisa do pai. Eu acho que é do pai.
+@espera 1.2
+lina surpresa: O que é?
+@pergunta contar
+> Contar o que as folhas dizem. | tudo
+> Contar que ainda não entendeu. | parte
+> Dizer que é coisa de gente grande. | esconder
+:tudo
+@espera 1
+heroi: Duas folhas do mesmo dia. Uma fala que levaram uma criança. A outra fala que ela ficou.
+@espera 2
+lina calma: E qual é a do pai?
+heroi: O nome tá raspado.
+@espera 1.8
+lina: Mas você sabe.
+heroi: Eu conheço o dia. Ele ficava quieto, todo ano, nesse dia.
+@espera 2.2
+lina triste: Eu achava que era porque chovia.
+@vai mao
+:parte
+@espera 1
+heroi: Eu ainda não entendi. Quando eu entender, você é a primeira que vai saber.
+@espera 1.2
+lina calma: Primeira mesmo?
+heroi: Antes até de mim.
+lina feliz: Isso não dá.
+heroi: Eu dou um jeito.
+@vai mao
+:esconder
+@espera 1.4
+lina fechada: Ah.
+@espera 1.8
+lina fechada: O pai também falava assim.
+@espera 2
+heroi: ...Falava, né?
+@espera 1.6
+heroi: Desculpa. É uma folha com uma data. E eu fiquei triste quando li.
+@espera 1.2
+lina calma: Viu? Nem é tão grande.
+@vai mao
+:mao
+@espera 1.6
+@anda lina c:300,230 1.4
+ninguem: Ela põe a mão pequena em cima da sua, e fica.
+@espera 2
+lina: Quer que eu esquente a água?
+@espera 1
+heroi: Quero.
+@espera 1.2
+lina feliz: Eu faço o melhor café sem café do mundo.
+@espera 1.6
+@camera c:208,170 1
 
 # ------------------------------------------------------------ as noites com a Lina: as três coisas, e o café do dia seguinte
 

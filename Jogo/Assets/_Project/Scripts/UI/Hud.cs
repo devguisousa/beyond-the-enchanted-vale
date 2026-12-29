@@ -98,6 +98,20 @@ namespace EnchantedVale.UI
             forge = FindFirstObjectByType<ForgeWindow>();
             vitals = root.Q("vitals");
             health = root.Q("health-fill");
+            foreach (float top in new[] { 18f, 52f })
+            {
+                var stroke = new VisualElement { name = "vitals-stroke", pickingMode = PickingMode.Ignore };
+                stroke.style.position = Position.Absolute;
+                stroke.style.left = -6f;
+                stroke.style.right = -10f;
+                stroke.style.top = top;
+                stroke.style.height = 11f;
+                stroke.style.rotate = new Rotate(top < 30f ? -3f : 2f);
+                stroke.style.backgroundColor = new Color(0.07f, 0.08f, 0.17f, 0.97f);
+                stroke.style.display = DisplayStyle.None;
+                vitals.Add(stroke);
+                strokes.Add(stroke);
+            }
             energy = root.Q("energy-fill");
             special = root.Q("special-fill");
             specialHint = root.Q("special-hint");
@@ -196,6 +210,14 @@ namespace EnchantedVale.UI
             inventory.Received -= ShowNotice;
             inventory.Warned -= ShowWarning;
             player.Growth.LeveledUp -= AnnounceLevel;
+        }
+
+        readonly System.Collections.Generic.List<VisualElement> strokes = new();
+
+        /// <summary>O Metrius risca a vida e a energia: elas continuam lá, mas não dá para ler.</summary>
+        public void StrikeOut(bool value)
+        {
+            foreach (var stroke in strokes) stroke.style.display = value ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         /// <summary>As barras aparecem com a espada na mão ou quando falta vida ou energia.</summary>

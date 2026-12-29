@@ -173,6 +173,7 @@ namespace EnchantedVale.Combat
             LastFight = Time.time;
             // a magia já fez barulho ao estourar
             if (Weapon != null) SoundPlayer.PlayAt(Weapon.Style == WeaponStyle.Hammer ? Sfx.HeavyHit : Sfx.Hit, enemy.transform.position);
+            Enemy.Blow = CanCounter ? "contragolpe" : Weapon == null ? "magia " + kind : fills ? Weapon.Style.ToString() : "especial";
             enemy.TakeHit(damage, push, kind);
             if (fills) Special.Add(SpecialGauge.PerHit);
         }
