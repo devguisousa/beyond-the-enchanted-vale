@@ -50,6 +50,10 @@ namespace EnchantedVale.EditorTools
 
             var boss = (Fellen)BuildMonster(root, "fellen", MarkIn(place, "fellen"), area, null, null, library, 0);
             SetReferences(boss, ("notice", Part(root, "Fight Notice", Art("luta_escuta", 14f), 47, true)), ("spear", Part(root, "Water Spear", Art("lanca_0", 20f), -30, true)));
+            // atrás dos espelhos, no escuro, e de ponta-cabeça na água
+            var shadow = Part(root, "Looming", Art("vigia", 0f), -70, true);
+            var mirrored = Part(root, "Reflection", Art("vigia_reflexo", 130f), -69, true);
+            SetReferences(boss, ("looming", shadow), ("reflection", mirrored));
             SetList(boss, "faces", faces);
             SetList(boss, "looks", Named("copia", 12f));
             SetList(boss, "notices", Named("luta", 14f));

@@ -35,9 +35,11 @@ namespace EnchantedVale.Combat
         [SerializeField] Line[] lines;
         [SerializeField] Sprite[] looks, notices, lures, spearFrames;
         [SerializeField] SpriteRenderer notice, spear;
+        [Tooltip("Enquanto os rostos falam: ela, enorme, atrás dos espelhos, e o reflexo na água, que não mente.")]
+        [SerializeField] SpriteRenderer looming, reflection;
 
         Coroutine act;
-        float noticeUntil, exposedUntil, nextSpear;
+        float noticeUntil, exposedUntil, nextSpear, presence;
         bool started, fell, hidden = true;
 
         /// <summary>1 a 3, e 4 quando acabou.</summary>
@@ -60,17 +62,32 @@ namespace EnchantedVale.Combat
         {
             base.Awake();
             notice.enabled = spear.enabled = false;
+            Haunt(0f);
         }
 
         void LateUpdate()
         {
             SetVisible(!hidden);
+            presence = Mathf.MoveTowards(presence, started && hidden && Round < 4 ? 1f : 0f, Time.deltaTime * 0.7f);
+            Haunt(presence);
             if (Round < 4 && Target.Vitals.IsDown && !fell)
             {
                 fell = true;
                 hero.Story.Add(Fell);
             }
             if (notice.enabled && Time.time > noticeUntil) notice.enabled = false;
+        }
+
+        /// <summary>A sombra respira devagar. O reflexo treme com a água, sempre embaixo do herói.</summary>
+        void Haunt(float amount)
+        {
+            looming.enabled = reflection.enabled = amount > 0.01f;
+            if (amount <= 0.01f) return;
+            float breath = Mathf.Sin(Time.time * 0.9f);
+            looming.color = new Color(1f, 1f, 1f, amount * (0.86f + 0.14f * breath));
+            looming.transform.position = Snapped(arena.center + new Vector2(0f, 3.8f + 0.12f * breath));
+            reflection.color = new Color(1f, 1f, 1f, amount * (0.66f + 0.10f * Mathf.Sin(Time.time * 2.3f)));
+            reflection.transform.position = Snapped(HeroPlace + new Vector2(0.07f * Mathf.Sin(Time.time * 1.7f), -0.35f));
         }
 
         void Say(string name, float seconds)

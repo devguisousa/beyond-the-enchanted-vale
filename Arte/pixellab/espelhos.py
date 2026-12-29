@@ -18,6 +18,9 @@ from ruinas import FERRO, LINHA, PEDRA, VELHO, b, c, contorno, elipse, pt, tela 
 
 W, H, TAU = 1024, 704, 2 * math.pi
 CENTRO, RAIO = (512, 372), (424, 262)
+# o canto de cima de cada olho no quadro parado, de frente. A armação é a mesma para todos
+OLHOS = ((36, 26), (41, 26))
+
 CHAO = [c(x) for x in ("#24465a", "#1a3547", "#122735", "#0c1b27", "#07111a", "#040a10")]
 
 # quem: [(marca, fala)] quando a verdade depende da escolha; (None, certa, errada) quando todo mundo viveu o mesmo
@@ -76,18 +79,30 @@ def degrau():
 
 
 def copia(nome):
-    """O rosto emprestado: igual em tudo, menos na água que escorre. O verdadeiro também escorre: a cara não serve de prova."""
+    """O rosto emprestado: a pessoa inteira, mas sem cor de vivo, com dois buracos no lugar dos olhos e o preto escorrendo deles.
+
+    O verdadeiro é igual: a cara não serve de prova.
+    """
     if nome == "morgana": q = Image.open(f"{m.SAIDA}/morgana.png").convert("RGBA").crop((0, 0, 80, 80))
     else: q = moradores.folha(nome).crop((0, 0, 80, 80))
-    p = q.load(); r = random.Random(len(nome) * 7)
+    p = q.load(); topo = next(y for y in range(80) if any(p[x, y][3] for x in range(80))); r = random.Random(len(nome) * 7)
     for y in range(80):
         for x in range(80):
-            if p[x, y][3]: k = p[x, y]; p[x, y] = (int(k[0] * .72), int(k[1] * .90), int(min(255, k[2] * .98 + 14)), 255)
-    for _ in range(7):
-        x = r.randrange(28, 52); y = next((y for y in range(20, 78) if p[x, y][3]), None)
-        if y:
-            for j in range(r.randrange(6, 16)):
-                if y + 8 + j < 80 and p[x, y + 8 + j][3]: p[x, y + 8 + j] = po.AGUA[0]
+            k = p[x, y]
+            if k[3] and sum(k[:3]) > 60:
+                v = sum(k[:3]) / 3; pele = k[0] > 150 and k[0] > k[2] + 30 and y < topo + 24; f = .62 if not pele else .80
+                p[x, y] = tuple(int(min(255, (u * f + v * (1 - f)) * e)) for u, e in zip(k[:3], (.74, .88, .98) if not pele else (.86, .98, 1.06))) + (255,)
+    for lado, (x, y) in enumerate(OLHOS):                                                  # olho fundo, com um ponto de brasa lá dentro
+        for a in range(2):
+            for b_ in range(3): p[x + a, y + b_] = (8, 6, 14, 255)
+        p[x + 1 - lado, y + 1] = (226, 70, 44, 255)
+        for t in range(6 - lado * 2):
+            if p[x + lado, y + 3 + t][3]: p[x + lado, y + 3 + t] = (8, 6, 14, 255)
+    for x in range(20, 60):                                             # a barra da roupa pinga e vira poça
+        base = next((y for y in range(79, 20, -1) if p[x, y][3]), None)
+        if base and r.random() < .16:
+            for t in range(1, r.randrange(3, 6)):
+                if base + t < 80: p[x, base + t] = po.AGUA[1 if t < 3 else 0]
     return q
 
 
@@ -112,14 +127,42 @@ def lanca(q):
     elipse(im, 48, 84, 36, 9, lambda i, j, e: po.AGUA[0] if e > .8 else po.AGUA[1] if e > .5 else None); return im
 
 
+FITA = [c(x) for x in ("#1a0f1c", "#120a14", "#5a1a20", "#a83028")]
+
+
 def tira(texto):
-    """A frase em até duas linhas: três rostos lado a lado precisam caber na tela, com o que dizem."""
+    """O que o rosto diz: letra de osso em uma faixa escura e estreita, com um fio vermelho. Papel claro tapava a cena e não era dela."""
     import textwrap
-    linhas = textwrap.wrap(texto, max(14, len(texto) // 2 + 3)) if len(texto) > 19 else [texto]; q = rg.jd.frase("\n".join(linhas), False); w, h = q.width + 16, q.height + 8; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); n = b.ruido(len(texto) + 1490, 7)
+    linhas = textwrap.wrap(texto, max(14, len(texto) // 2 + 3)) if len(texto) > 19 else [texto]; q = rg.jd.frase("\n".join(linhas), False); w, h = q.width + 14, q.height + 4; im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); n = b.ruido(len(texto) + 1490, 7); px, t = im.load(), q.load()
     for y in range(h):
         for x in range(w):
-            if 2 + n(x, y) * 3 < x < w - 2 - n(x + 60, y) * 3 and 1 + n(x, 9) * 3 < y < h - 1 - n(x, 40) * 3: im.putpixel((x, y), rg.PAPEL[0] if n(x * .7, y * .7) < .66 else rg.PAPEL[1])
-    im = contorno(im); im.alpha_composite(q, (8, 4))
+            u = min(x, w - 1 - x) - 5 * n(x * .3, y); e = min(y, h - 1 - y) - 1.6 * n(x * .5, 9)
+            if u > 0 and e > 0: px[x, y] = FITA[0 if n(x, y) < .6 else 1][:3] + (232 if u > 6 else 190,)
+            if u > 3 and 0 < e <= 1: px[x, y] = FITA[3 if n(x * .4, 3) > .5 else 2]
+    for y in range(q.height):
+        for x in range(q.width):
+            k = t[x, y]
+            if k[3] > 200 and sum(k[:3]) < 300: px[x + 7, y + 2] = (240, 230, 208, 255)
+    return im
+
+
+def vigia():
+    """Ela, enorme, no escuro atrás dos espelhos, de asas abertas. Só a beira das asas pega luz, e os olhos. 520x300."""
+    import monstro_fellen as mf
+    g = mf.fellen(mf.muda(mf.BASE, dy=-5, alto=1, me=(66, 50), md=(134, 50), garra=1, olho=0, solto=.7)).crop((0, 0, 200, 138)); W_, H_ = 520, 359; a = g.getchannel("A").resize((W_, H_), Image.LANCZOS); cor = g.convert("RGB").resize((W_, H_), Image.LANCZOS).load(); al = a.load(); dentro = lambda x, y: 0 <= x < W_ and 0 <= y < H_ and al[x, y] > 128
+    im = Image.new("RGBA", (W_, H_), (0, 0, 0, 0)); px = im.load(); n = b.ruido(1761, 14); P = [c(x) for x in ("#7a1c22", "#430f18", "#260a12", "#14070e", "#0b0509")]
+    for y in range(H_):
+        for x in range(W_):
+            if not dentro(x, y): continue
+            k = cor[x, y]; pele = k[0] > k[1] * 1.7 and k[0] > 70; some = max(0, (y - 215) / 120)                       # embaixo, ela se desfaz no escuro
+            if n(x, y) < some * 1.25: continue
+            beira = not dentro(x, y - 2) or not dentro(x - 2, y - 1)
+            px[x, y] = P[0] if beira and some < .3 else (P[2] if n(x * .6, y * .6) > .5 else P[3]) if pele else P[4] if not beira else P[1]
+    cx, cy = int(100 * 2.6), int(42 * 2.6)
+    for lado in (-1, 1):                                                # os olhos: a única coisa acesa
+        for u in range(9):
+            for v in range(4):
+                if (u - 4) ** 2 / 20 + (v - 1.5) ** 2 / 4 < 1: px[cx + lado * (6 + u), cy + v - (u // 3)] = c("#ffd890") if 2 < u < 6 and v == 1 else c("#ff5a34") if 1 < u < 7 else c("#8e1a18")
     return im
 
 
@@ -134,11 +177,24 @@ def falas():
     return tiras, tabela
 
 
-ESPELHOS = [(i, int(CENTRO[0] + RAIO[0] * .92 * math.cos(a)), int(CENTRO[1] + RAIO[1] * .92 * math.sin(a))) for i, a in enumerate(math.radians(g) for g in (200, 232, 258, 282, 308, 340))]
+def reflexo():
+    """O que a água mostra embaixo do herói: ela, de ponta-cabeça, em fiapos que tremem. O pivô fica em cima."""
+    v = ImageOps.flip(vigia().crop((0, 0, 520, 250)).resize((270, 130), Image.LANCZOS)); p = v.load(); im = Image.new("RGBA", v.size, (0, 0, 0, 0)); q = im.load(); n = b.ruido(1771, 5)
+    for y in range(v.height):
+        d = int(round(2.4 * math.sin(y / 3.1) * (.4 + y / v.height)))
+        for x in range(v.width):
+            if 0 <= x - d < v.width and p[x - d, y][3] > 128 and n(x * .22, y * 1.7) < .80:
+                k = p[x - d, y]; q[x, y] = (min(255, int(k[0] * 1.35)), int(k[1] * 1.2), int(k[2] * 1.3 + 6), 255)
+    for lado in (-1, 1):                                                # os olhos passam pela água sem tremer
+        for u in range(5): q[135 + lado * (3 + u), 73 + u // 3] = c("#ffd890") if u in (1, 2) else c("#ff5a34")
+    return im
+
+
+ESPELHOS = [(i, int(CENTRO[0] + RAIO[0] * .78 * math.cos(a)), int(CENTRO[1] + RAIO[1] * .70 * math.sin(a))) for i, a in enumerate(math.radians(g) for g in (200, 232, 258, 282, 308, 340))]
 
 
 def exportar(pasta, dados):
-    os.makedirs(pasta, exist_ok=True); fundo().save(f"{pasta}/espelhos_fundo.png"); degrau().save(f"{pasta}/degrau.png"); [moldura(k).save(f"{pasta}/moldura{k}.png") for k in range(6)]; [respingo(q).save(f"{pasta}/respingo_{q}.png") for q in range(6)]; [lanca(q).save(f"{pasta}/lanca_{q}.png") for q in range(5)]; [copia(n).save(f"{pasta}/copia_{n}.png") for n in FATOS]
+    os.makedirs(pasta, exist_ok=True); fundo().save(f"{pasta}/espelhos_fundo.png"); degrau().save(f"{pasta}/degrau.png"); vigia().save(f"{pasta}/vigia.png"); reflexo().save(f"{pasta}/vigia_reflexo.png"); [moldura(k).save(f"{pasta}/moldura{k}.png") for k in range(6)]; [respingo(q).save(f"{pasta}/respingo_{q}.png") for q in range(6)]; [lanca(q).save(f"{pasta}/lanca_{q}.png") for q in range(5)]; [copia(n).save(f"{pasta}/copia_{n}.png") for n in FATOS]
     tiras, tabela = falas(); [q.save(f"{pasta}/{n}.png") for n, q in tiras.items()]; cel = 16; cx, cy = CENTRO
     from regioes import Regiao
     fora = [[math.hypot((i * cel + 8 - cx) / RAIO[0], (j * cel + 8 - cy) / RAIO[1]) > .93 for i in range(W // cel)] for j in range(H // cel)]; solidos = [dict(zip(("x", "y", "width", "height"), k)) for k in Regiao.juntar(fora, cel)]; lista = lambda q: [{"name": n, "x": x, "baseY": y} for n, x, y in q]

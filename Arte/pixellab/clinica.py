@@ -12,6 +12,7 @@ import interior as it  # noqa: E402
 import montar as m  # noqa: E402
 import salas  # noqa: E402
 import vila as v  # noqa: E402
+import vista  # noqa: E402
 from ruinas import CLARO, FERRO, FOGO, LINHA, PANO, PAU, b, c, contorno, elipse, pau, pt, tela  # noqa: E402
 
 W, H = 480, 320
@@ -88,34 +89,6 @@ def bilhete():
     return im
 
 
-def telhado(chamines=17):
-    """O vilarejo visto do telhado de casa, no fim da tarde. Dá para contar as chaminés, uma por uma. 330x190."""
-    im = Image.new("RGBA", (330, 190), (0, 0, 0, 255)); n = b.ruido(1561, 24); C = [c(x) for x in ("#f6d49a", "#eeb07a", "#d98a6c", "#a86a70", "#6e5272")]
-    for y in range(190):
-        for x in range(330): im.putpixel((x, y), C[max(0, min(4, int((104 - y) / 27 + n(x * .5, y * 2.4) * 1.5)))] if y < 112 else c("#3d4a4a"))
-    elipse(im, 252, 88, 13, 13, lambda i, j, e: c("#fff0c4") if e < .8 else c("#fbe0a4"))
-    for x in range(330):                                                        # serra e mata ao longe
-        for y in range(int(84 - 13 * n(x * .7, 3) - 8 * math.sin(x / 47)), 118): im.putpixel((x, y), c("#7b5f78") if y < 100 else c("#54506a"))
-    for x in range(330):
-        for y in range(int(104 - 5 * n(x * 3, 9)), 190): im.putpixel((x, y), c("#3f5a52") if y < 122 else c("#34504a") if n(x * 1.4, y * 1.4) < .55 else c("#3f5f52"))
-    def sorteio(sem):                                                           # três fileiras tortas; a do fundo é menor
-        r = random.Random(sem); return [(22 + k * (296 // qtd) + r.randrange(-6, 7) + fila * 7, y0 + r.randrange(-3, 4), w0 + r.randrange(-3, 4), fila) for fila, (y0, qtd, w0) in enumerate(((122, 7, 30), (142, 6, 38), (166, 4, 52))) for k in range(qtd)]
-    folga = lambda L: min(abs(a - z) for i, a in enumerate(L) for z in L[:i]); casas = max((sorteio(q) for q in range(4000)), key=lambda C_: folga([x + int(w * (.72 if i % 2 else .26)) for i, (x, _, w, _) in enumerate(C_)]))
-    T = [[c(x) for x in q] for q in (("#c0785a", "#94543f", "#6a3a34"), ("#a8745c", "#7e5146", "#583838"), ("#8f8078", "#6a5d60", "#483f4a"), ("#7d9480", "#5a7266", "#3d5050"))]; some = 9
-    for i, (x, y, w, fila) in enumerate(casas):
-        K = T[(i * 7 + fila) % 4]; h = w // 2; t = tela(330, 190); b.ret(t, x + 2, y, w - 4, h - 2, c("#8a6a56") if i % 3 else c("#a89a84")); [b.ret(t, x + 6 + q * (w - 16), y + 4, 5, 5, FOGO[1]) for q in (0, 1)]
-        for j in range(h):
-            [pt(t, x - 3 + j // 2 + q, y - j, K[0 if (q + j * 2) % 7 == 0 else 1 if q < w * .55 else 2]) for q in range(w + 6 - j)]
-        im.alpha_composite(contorno(t))
-        if chamines == 16 and i == some: continue
-        cx, cy = x + int(w * (.72 if i % 2 else .26)), y - h + (3 if fila else 2); t = tela(330, 190); b.ret(t, cx, cy - 9 - fila * 2, 5 + fila, 12 + fila * 2, c("#8b7f7a")); b.ret(t, cx - 1, cy - 10 - fila * 2, 7 + fila, 2, c("#b4a8a0")); im.alpha_composite(contorno(t))
-        for q in range(16):                                                     # fumaça fina, para achar cada uma
-            a = cx + 2 + int(2.4 * math.sin(q / 3 + i)) + q // 4; pt(im, a, cy - 13 - fila * 2 - q, (244, 232, 214, max(0, 230 - q * 13))); pt(im, a + 1, cy - 13 - fila * 2 - q, (244, 232, 214, max(0, 150 - q * 9)))
-    t = tela(330, 190)                                                          # a beira do nosso telhado, embaixo
-    for y in range(180, 190): [pt(t, x, y, c("#5a3a34") if (x // 11 + y // 5) % 2 else c("#72483c")) for x in range(330)]
-    im.alpha_composite(contorno(t)); return im
-
-
 def portinha():
     """A porta de serviço atrás do moinho: baixa demais, com a tranca do lado de fora. 30x36."""
     im = tela(30, 36); t = tela(30, 36); b.ret(t, 3, 3, 24, 31, PAU[3]); [b.ret(t, x, 5, 5, 29, PAU[1 if x % 2 else 2]) for x in (5, 11, 17, 22)]; im.alpha_composite(contorno(t)); t = tela(30, 36); b.ret(t, 2, 16, 26, 5, FERRO[1]); b.ret(t, 2, 16, 26, 1, FERRO[0]); b.ret(t, 11, 13, 9, 11, FERRO[2]); b.ret(t, 11, 13, 9, 1, FERRO[0]); im.alpha_composite(contorno(t)); b.ret(im, 15, 17, 1, 4, LINHA); return im
@@ -127,7 +100,7 @@ MARCAS = [("entrada", W // 2, H - 24), ("fogo", 436, 108), ("janela", 196, 80), 
 
 
 def exportar(pasta, dados):
-    P = os.path.join(m.AQUI, "..", "..", "Jogo", "Assets", "_Project", "Art", "UI", "Portraits"); bilhete().save(f"{P}/quadro_bilhete_0.png"); telhado(17).save(f"{P}/quadro_telhado_0.png"); telhado(16).save(f"{P}/quadro_dezesseis_0.png")
+    P = os.path.join(m.AQUI, "..", "..", "Jogo", "Assets", "_Project", "Art", "UI", "Portraits"); bilhete().save(f"{P}/quadro_bilhete_0.png"); vista.vista(17)[0].save(f"{P}/quadro_telhado_0.png"); vista.vista(16)[0].save(f"{P}/quadro_dezesseis_0.png")
     os.makedirs(pasta, exist_ok=True); fundo().save(f"{pasta}/clinica_fundo.png"); [f().save(f"{pasta}/{n}.png") for n, f in PECAS.items()]
     solidos = [(0, 0, W, it.PAREDE + 2), (0, 0, 14, H), (W - 14, 0, 14, H), (0, H - 12, W, 12)]; lista = lambda q: [{"name": n, "x": x, "baseY": y} for n, x, y in q]
     json.dump({"name": "clinica", "width": W, "height": H, "solids": [dict(zip(("x", "y", "width", "height"), k)) for k in solidos], "objects": lista(OBJETOS), "marks": lista(MARCAS)}, open(dados, "w"))
@@ -137,7 +110,7 @@ def previa(pasta, saida):
     im = Image.open(f"{pasta}/clinica_fundo.png").convert("RGBA")
     for n, x, y in sorted(OBJETOS, key=lambda o: (o[0] != "tapete", o[0] != "desenhos", o[2])):
         q = Image.open(f"{pasta}/{n}.png").convert("RGBA"); im.alpha_composite(q, (int(x - q.width / 2), int(y - q.height + (0 if n == "desenhos" else 4))))
-    im.alpha_composite(Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA").crop((14, 10, 66, 70)), (214, 210)); s = Image.new("RGB", (1640, 1060)); s.paste(im.convert("RGB").resize((W * 2, H * 2), 0), (0, 0)); s.paste(bilhete().convert("RGB").resize((660, 380), 0), (970, 0)); s.paste(telhado().convert("RGB").resize((660, 380), 0), (970, 390)); s.paste(telhado(16).convert("RGB").resize((660, 380), 0), (300, 670)); s.save(saida)
+    im.alpha_composite(Image.open(f"{m.SAIDA}/heroi.png").convert("RGBA").crop((14, 10, 66, 70)), (214, 210)); s = Image.new("RGB", (1640, 1060)); s.paste(im.convert("RGB").resize((W * 2, H * 2), 0), (0, 0)); s.paste(bilhete().convert("RGB").resize((660, 380), 0), (970, 0)); s.paste(vista.vista(17)[0].convert("RGB").resize((660, 380), 0), (970, 390)); s.paste(vista.vista(16)[0].convert("RGB").resize((660, 380), 0), (300, 670)); s.save(saida)
 
 
 if __name__ == "__main__":

@@ -459,8 +459,37 @@ def marina(humor):
 
 
 def estranha(humor):
-    """A mulher gentil do porto: o rosto que a Fellen usa quando não pega o de ninguém."""
-    r = Retrato("dalva", humor, {"cabelo": NOITE, "casaco": C("#4c6470", "#6e8a96", "#9ab4bc", "#b4ccd0"), "blusa": C("#6a7e88", "#92a8b0", "#c0d2d4", "#dce8e6"), "iris": C("#1c4a54", "#3a8490", "#8cd4d8")}, "clara"); return r.im
+    """A Fellen disfarçada de gente: o mesmo rosto da máscara, só que com pele. Cabelo preto encharcado, vestido antigo que pinga e olhos que não piscam."""
+    H = C("#0b0d16", "#161c2a", "#27324a", "#5a7898"); r = Retrato("morgana", humor, {"cabelo": H, "enfeite": H[:3], "xale": C("#18222c", "#263544", "#374a5c", "#4c6476"), "vestido": C("#1a242e", "#263440", "#34444f"), "broche": C("#121a22", "#263440", "#4c6476"), "iris": C("#0c4a56", "#2ea0ac", "#c4fff4")}, "clara", "calma"); im = r.im; sem_sardas(r); r.tirar("enfeite", dentro_de([(120, 30), (160, 30), (160, 60), (120, 60)]), H[1]); broche(r)
+    M = C("#7a8aa0", "#a9b4c0", "#d2d4d4", "#ece8e2", "#faf6f0")            # pele de quem ficou tempo demais na água
+    for q in list(r.da("pele")) + [q for q in dentro_de([(72, 40), (124, 40), (124, 122), (72, 122)]) if r.seg.get(q) not in ("cabelo", "linha", "iris", "olho")]:
+        k = im.getpixel(q)
+        if k[3] and sum(k[:3]) > 330:
+            v = (k[0] * .2 + k[1] * .6 + k[2] * .2) / 255; poe(im, [q], M[4 if v > .84 else 3 if v > .72 else 2 if v > .58 else 1 if v > .44 else 0])
+    antes = im.copy()
+    for cx, cy, rx, ry in ((85, 75, 9, 5.4), (113, 76, 11, 5.8)):       # olheira roxa, só embaixo
+        for x in range(int(cx - rx - 2), int(cx + rx + 3)):
+            for y in range(int(cy), int(cy + ry + 6)):
+                k = im.getpixel((x, y)); d = ((x - cx) / rx) ** 2 + ((y - cy - 2) / ry) ** 2
+                if d < 1.2 and k[3] and sum(k[:3]) > 480 and r.seg.get((x, y)) not in ("iris", "olho", "cabelo"): poe(im, [(x, y)], M[1] if d < .7 or (x + y) % 2 else M[2])
+    for x, y in dentro_de([(80, 96), (108, 96), (108, 112), (80, 112)]):   # boca azulada de frio
+        k = antes.getpixel((x, y))
+        if k[3] and k[0] > k[2] + 6 and sum(k[:3]) < 560: poe(im, [(x, y)], c("#5a4a66") if sum(k[:3]) < 400 else c("#8a7a94"))
+    # água: escorre do cabelo, da testa e do queixo, e nunca acaba
+    A, B_ = c("#e4fbf8"), c("#8accd0"); g = random.Random(91)
+    for x, y, h in ((97, 48, 17), (112, 92, 20), (84, 86, 12), (120, 56, 9), (101, 116, 9)):
+        for q in range(h): poe(im, [(x + (q // 6) % 2, y + q)], B_)
+        poe(im, [(x, y + h), (x + 1, y + h), (x, y + h + 1), (x + 1, y + h + 1)], B_); poe(im, [(x, y + h)], A)
+    px = im.load()
+    for _ in range(26):
+        x = g.randrange(56, 214); col = [y for y in range(60, 236) if px[x, y][3] and r.seg.get((x, y)) in ("cabelo", "xale", "vestido")]
+        if len(col) > 14:
+            y = g.choice(col[:-8]); L = g.randrange(4, 11)
+            for q in range(L):
+                if y + q < LADO and px[x, y + q][3]: px[x, y + q] = B_ if q < L - 2 else A
+    # mechas coladas no rosto e no colo
+    for p0, p1, p2, larg in (((92, 34), (76, 62), (82, 100), 5), ((126, 60), (134, 100), (122, 140), 7), ((66, 96), (60, 140), (72, 182), 8), ((60, 92), (44, 150), (56, 210), 9), ((136, 96), (128, 140), (138, 190), 10), ((168, 110), (182, 160), (176, 226), 11), ((150, 120), (152, 170), (160, 222), 9)): mecha(im, p0, p1, p2, larg, H, int(larg) + 60, ponta=.1)
+    baixo = Image.new("RGBA", im.size, (0, 0, 0, 0)); baixo.paste(im.crop((0, 0, LADO, LADO - 34)), (0, 34)); return baixo      # na mesma altura do retrato da Fellen
 
 
 def asa_de_fundo(im, lado):

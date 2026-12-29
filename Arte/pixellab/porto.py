@@ -17,7 +17,7 @@ import lago as lg  # noqa: E402
 import montar as m  # noqa: E402
 from ruinas import BREU, CORDA, FERRO, LINHA, PAU, VELHO, b, c, contorno, elipse, pau, pt, tela  # noqa: E402
 
-W, H, CEL, TAU = 1152, 1136, 8, 2 * math.pi
+W, H, CEL, TAU = 1152, 1296, 8, 2 * math.pi      # embaixo da câmara sobra vazio, para a câmera não bater no fim do mapa
 VAZIO = c("#04070c")
 PAREDE = [c(x) for x in ("#86a9b4", "#5f8492", "#446372", "#304956", "#213541", "#14232d")]
 PISO = {3: [c(x) for x in ("#7795a0", "#5a7884", "#455f6c", "#334955", "#253742", "#182730")], 2: [c(x) for x in ("#5e7c88", "#46626f", "#354d5a", "#273b47", "#1b2c37", "#111e27")], 1: [c(x) for x in ("#465f68", "#34494f", "#27393f", "#1c2b31", "#132025", "#0c161a")]}
