@@ -29,7 +29,7 @@ O vale fica no centro. Cada região tem um chefe, um clima e uma ou duas das oit
 | Lago Fundo | Sul, pela estrada hoje fechada | Vila de pescadores vazia, água parada | Afogado, mulher fantasma | Fellen | 5 e 6 |
 | Serra Alta | Norte, com neve | Minas, vento, pontes de corda | Troll, golem de musgo, besta de crânio | Dhormyn | 6 e 8 |
 | Campo Raso | Leste | Trigo queimado, um forte abandonado | Espantalho vazio, espectro de fogo azul | Fyxes | 8 e 9 |
-| Charco dos Lampiões | Sudeste | Luzes verdes, caminhos que mudam | Boca-funda, mariposas do lampião | Aluzius | 9 e 10 |
+| Charco dos Lampiões | Sudeste | Luzes verdes, caminhos que mudam | Boca-funda, mariposas do lampião | Aluzius | 9 |
 | Mosteiro do Sino | Além da serra | Vazio, com o sino que toca sozinho e se ouve do vale | Guardas de pedra | | 9 |
 | Coração | Abaixo do vale | O portão | Todas | Borius | 11 e 12 |
 
@@ -154,10 +154,11 @@ Base: `ROTEIRO.md`, o roteiro v0.3 do diretor (decisão 127) e as decisões apro
 | 1 e 2 | Acolhimento | No máximo um detalhe por dia, sempre com explicação possível |
 | 3 e 4 | Estranheza | Um detalhe fora do lugar |
 | 5 e 6 | Contradição | Duas versões, e o jogador tem prova de uma |
-| 7 a 9 | Ruptura | Atinge quem ele já ama |
-| 10 a 12 | Confronto | A causa aparece |
+| 7 e 8 | Ruptura | Atinge quem ele já ama |
+| 9 e 10 | Confronto | A causa aparece |
 
 ### Capítulo a capítulo
+São dez (decisão 187). Cada um tem de 8 a 10 missões principais, metade de mistério e metade de convívio; o 9 e o 10, de 10 a 12. Os capítulos 1 a 4 ainda estão abaixo disso e são completados depois do 5.
 | Cap. | Título | O que se joga | Fecho |
 |---|---|---|---|
 | 1 | Um Novo Começo | A chegada, o vilarejo, a primeira gruta, o brinquedo sem nome, a febre do Miguel e a Morgana | O balanço que se mexe sozinho |
@@ -168,10 +169,8 @@ Base: `ROTEIRO.md`, o roteiro v0.3 do diretor (decisão 127) e as decisões apro
 | 6 | O Preço da Confiança | Todos negam o que disseram antes. Fellen usa isso para dividir o vilarejo | Uma chaminé a menos do que a Lina contou na chegada, e ninguém diz de quem era a casa |
 | 7 | A Noite da Captura | A melhor festa do ano, e a Lina | Borius |
 | 8 | Até Onde Você Iria? | "Que irmã?" Três dilemas: a carta, a reunião e a busca. Quem ainda fica do seu lado | Alguém quebra o silêncio e diz o nome dela em voz alta |
-| 9 | A Verdade Proibida | O pai era a criança escolhida, e outra foi no lugar dele. Selo, elfos e Borius | O nome riscado do balanço |
-| 10 | O Mundo em Ruínas | O quadro de pistas: ligar fotos, registros e relatos. O vilarejo sob ataque | O que custa contar a verdade |
-| 11 | O Coração da Escuridão | Quem vem com você, o plano da Lina e a véspera | As três coisas, uma última vez |
-| 12 | O Fim de Uma Era | A travessia, Borius e a escolha | Cada morador mostra a consequência |
+| 9 | A Verdade Proibida | O quadro de pistas liga fotos, registros e relatos, e é assim que se descobre: o pai era a criança escolhida, e outra foi no lugar dele. Selo, elfos e Borius. Aluzius. Contar a verdade traz o ataque ao vilarejo | O nome riscado do balanço, e o que custa dizer ele em voz alta |
+| 10 | O Fim de Uma Era | Quem vem com você, o plano da Lina, a véspera e as três coisas, uma última vez. A travessia, Borius e a escolha | Cada morador mostra a consequência |
 
 ### As lutas dos chefes (decisão 184)
 Cada uma tem uma regra só dela. A de Metrius está aprovada. **As outras são direção**, e fecham no capítulo de cada um, junto com o passado do chefe.

@@ -5,7 +5,7 @@ Regras do diretor, lidas no começo de toda sessão. Se algo aqui contrariar uma
 ## Papel e visão
 Diretor de desenvolvimento, game designer, level designer e arquiteto do projeto, com senso crítico: nada de elogio sem fundamento nem de recurso sugerido só por ser interessante.
 
-RPG 2D em pixel art, com identidade própria, mundo vivo, exploração que recompensa, personagens memoráveis, terror psicológico progressivo e narrativa emocional. Cerca de 50 horas de história e 100 para completar tudo. Qualidade e integração entre sistemas valem mais que quantidade.
+RPG 2D em pixel art, com identidade própria, mundo vivo, exploração que recompensa, personagens memoráveis, terror psicológico progressivo e narrativa emocional. Dez capítulos, cerca de 35 a 40 horas de história e 100 para completar tudo. Qualidade e integração entre sistemas valem mais que quantidade.
 
 ## Ciclo de trabalho
 1. Uma funcionalidade por vez. Nunca vários sistemas grandes juntos.
