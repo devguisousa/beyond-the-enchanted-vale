@@ -207,6 +207,27 @@ Label { margin: 0; padding: 0; }
 #bag-help { position: absolute; left: 20px; top: 184px; width: 250px; font-size: 13px; white-space: normal; color: rgb(244, 220, 180); text-shadow: 1px 1px 0 rgb(70, 38, 34); }
 #bag-side { position: absolute; left: 298px; top: 52px; width: 136px; height: 160px; }
 
+/* soltar e jogar fora, no pé do cartão */
+#discard-amount, #discard-row { flex-direction: row; align-items: center; justify-content: space-between; height: 22px; }
+#discard-amount .wood-button, #discard-row .wood-button { height: 20px; margin-top: 0; margin-bottom: 0; padding-top: 0; }
+#discard-count { width: 28px; font-size: 18px; -unity-text-align: middle-center; color: rgb(74, 42, 38); }
+#discard-less, #discard-more { width: 24px; padding-left: 0; padding-right: 0; font-size: 18px; }
+#discard-all { width: 42px; padding-left: 0; padding-right: 0; }
+#bag-drop, #bag-trash { width: 65px; padding-left: 0; padding-right: 0; }
+#discard-keep { font-size: 13px; color: rgb(104, 76, 62); white-space: normal; }
+
+/* ---------------------------------------------------------------- baú de casa */
+#storage { position: absolute; left: 32px; top: 62px; width: 576px; height: 224px; background-image: url("../../Art/UI/Frames/janela_bau.png"); }
+.storage-title { position: absolute; top: 22px; font-size: 17px; color: rgb(255, 232, 190); text-shadow: 1px 1px 0 rgb(50, 28, 30); }
+.storage-grid { position: absolute; top: 48px; width: 258px; flex-direction: row; flex-wrap: wrap; }
+#storage-chest { left: 19px; }
+#storage-bag { left: 302px; }
+.storage-grid .slot { width: 30px; height: 30px; margin: 0 2px 2px 0; }
+.storage-grid .slot-icon { left: 7px; top: 6px; }
+.storage-grid .slot-count { right: 3px; bottom: -1px; }
+#storage-message { position: absolute; left: 22px; top: 187px; width: 440px; font-size: 14px; color: rgb(244, 220, 180); text-shadow: 1px 1px 0 rgb(50, 28, 30); }
+#storage-close { position: absolute; right: 20px; top: 185px; width: 60px; }
+
 #notebook { position: absolute; left: 14px; top: 34px; width: 432px; height: 188px; background-image: url("../../Art/UI/Frames/caderno.png"); }
 /* talentos: retrato e números à esquerda, três caminhos à direita, o escolhido embaixo */
 #hero-notes { position: absolute; left: 14px; top: 34px; width: 432px; height: 188px; background-image: url("../../Art/UI/Frames/caderno_talentos.png"); }

@@ -21,7 +21,7 @@ namespace EnchantedVale.EditorTools
         [Serializable] class PlaceLayout { public string name; public float width, height; public CaveBox[] solids; public CaveSpot[] objects, marks; }
 
         // longe dos mapas e das regiões. Lugar novo entra no fim: a posição vai para o jogo salvo
-        static readonly string[] PlaceNames = { "capela" };
+        static readonly string[] PlaceNames = { "capela", "serraria" };
         const float PlacesX = 600f, PlacesY = 400f, PlaceStep = 120f;
 
         static PlaceLayout LoadPlace(string name) => JsonUtility.FromJson<PlaceLayout>(File.ReadAllText($"{PlacesFolder}/{name}.json"));
@@ -34,7 +34,8 @@ namespace EnchantedVale.EditorTools
             foreach (var (id, area) in PlaceAreas())
             {
                 var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-                BuildChapel(LoadPlace(id), area, Effects());
+                if (id == "capela") BuildChapel(LoadPlace(id), area, Effects());
+                else BuildSawmill(LoadPlace(id), area, Effects());
                 var path = $"{RegionScenes}/{RegionLoader.ScenePrefix}{id}.unity";
                 EditorSceneManager.SaveScene(scene, path);
                 paths.Add(path);
@@ -234,6 +235,148 @@ namespace EnchantedVale.EditorTools
 
             int index = 0;
             foreach (var m in place.marks.Where(k => k.name is "afogado" or "sineiro")) BuildMonster(root, m.name, InPlace(place, m.x, m.baseY), area, null, null, library, index++);
+        }
+
+        // ---------------------------------------------------------------- a serraria do Bosque Dourado
+        static void BuildSawmill(PlaceLayout place, Rect area, EffectLibrary library)
+        {
+            const string Water = "Serraria:agua", Cart = "Serraria:carrinho", Rope = "Serraria:corda";
+            var root = BuildPlaceShell(place);
+            string art = $"{PlacesArt}/{place.name}/";
+            Sprite Art(string name, float bottom = 4f) => ArtImporter.ImportSingle(art + name + ".png", 0.5f, bottom);
+            Sprite[] Frames(string name, int count, float bottom = 4f) => Enumerable.Range(0, count).Select(i => Art($"{name}_{i}", bottom)).ToArray();
+            Vector3 At(string mark) => MarkIn(place, mark);
+            SpriteRenderer Piece(string name, Vector3 position, int order = 0, float bottom = 4f)
+            {
+                var piece = NewSprite(name, Art(name, bottom), order);
+                piece.transform.SetParent(root, false);
+                piece.transform.position = position;
+                return piece;
+            }
+
+            SpriteLoop saw = null, wheel = null;
+            SpriteRenderer gate = null;
+            foreach (var o in place.objects)
+            {
+                var position = InPlace(place, o.x, o.baseY);
+                bool onWall = o.name is "casaco" or "mapa_na_parede" or "escada_de_mao", flat = o.name == "alcapao";
+                int frames = o.name switch { "serra" => 4, "roda_dagua" => 8, _ => 0 };
+                var piece = Piece(frames > 0 ? o.name + "_0" : o.name, position, flat ? -60 : onWall ? -20 : 0);
+                piece.name = o.name;
+                if (frames > 0)
+                {
+                    Animate(piece.gameObject, Frames(o.name, frames), o.name == "serra" ? 18f : 7f, 0f);
+                    if (o.name == "serra") saw = piece.GetComponent<SpriteLoop>();
+                    else wheel = piece.GetComponent<SpriteLoop>();
+                    continue; // as duas ficam sobre um vão que já não deixa passar
+                }
+                if (o.name == "comporta") gate = piece;
+                if (onWall || flat) continue;
+                float half = piece.sprite.rect.width / 2f - 5f;
+                AddBox(piece.gameObject, new Rect(-half, 0f, half * 2f, o.name switch { "tabuas" => 18f, "toras" => 20f, "saco_de_dormir" => 12f, _ => 14f }), 4f);
+            }
+            Examine(root, "serraria_casaco", InPlace(place, 566f, 96f), 34f, 60f, "Olhar");
+            Examine(root, "serraria_bancada", InPlace(place, 232f, 128f), 60f, 50f, "Olhar");
+            Examine(root, "serraria_mapa", InPlace(place, 2750f + 268f, 100f), 30f, 50f, "Olhar");
+            Examine(root, "serraria_mesa", InPlace(place, 2750f + 204f, 142f), 44f, 48f, "Ler");
+            Examine(root, "serraria_saco", InPlace(place, 2750f + 92f, 172f), 60f, 40f, "Olhar");
+
+            // luz: a frente é aberta, e o resto é candeia e fresta
+            Glow(root, "Daylight", At("entrada") + Vector3.up * 1.2f, new Color(1f, 0.82f, 0.52f), 1.15f, 9f);
+            foreach (var (x, y, strength, radius) in new[] { (110f, 150f, 0.95f, 8f), (640f, 150f, 1f, 9f), (436f, 260f, 0.55f, 9f), (690f, 330f, 0.6f, 8f) }) Glow(root, "Crack Light", InPlace(place, x, y), new Color(1f, 0.8f, 0.5f), strength, radius);
+            Glow(root, "Wheel Light", InPlace(place, 1500f + 300f, 180f), new Color(0.6f, 0.76f, 0.78f), 0.85f, 10f);
+            Glow(root, "Loft Light", InPlace(place, 2750f + 380f, 130f), new Color(1f, 0.82f, 0.56f), 1.1f, 12f);
+            Glow(root, "Candle Light", InPlace(place, 2750f + 190f, 120f), new Color(1f, 0.62f, 0.3f), 0.55f, 4f).gameObject.AddComponent<FireFlicker>();
+
+            PlaceGate(root, "serraria", "bosque", "frente", "Sair", At("entrada") + Vector3.down * (6f / Ppu), new Vector2(50f, 16f), 8f, At("entrada") + Vector3.up * 0.7f, Vector2.up);
+            PlaceStairs(root, "Wheel Hatch", "Descer", At("alcapao_salao"), At("alcapao_roda") + Vector3.down * 1.1f, Vector2.down);
+            PlaceStairs(root, "Hall Hatch", "Subir", At("alcapao_roda"), At("alcapao_salao") + Vector3.up * 0.9f, Vector2.up);
+            PlaceStairs(root, "Loft Ladder", "Subir", At("escada_salao"), At("alcapao_sotao") + Vector3.left * 1.4f, Vector2.left);
+            PlaceStairs(root, "Loft Hatch", "Descer", At("alcapao_sotao"), At("escada_salao") + Vector3.down * 0.7f, Vector2.down);
+            // a corda da janela do sótão: atalho para fora, e depois para dentro
+            var rope = Piece("corda_na_janela", At("janela") + Vector3.up * (4f / Ppu), -15);
+            During(rope.gameObject, Rope, "");
+            PlaceGate(root, "serraria", "bosque", "janela", "Descer pela janela", At("janela") + Vector3.down * (6f / Ppu), new Vector2(40f, 16f), 48f, At("janela") + Vector3.down * 0.8f, Vector2.down, opens: Rope);
+
+            // a peça que falta na comporta
+            var crank = Piece("chao_manivela", At("manivela"));
+            Glow(crank.transform, "Shine", At("manivela") + Vector3.up * 0.2f, new Color(1f, 0.84f, 0.5f), 0.6f, 1.6f);
+            BuildChest(root, crank, At("manivela"), "Serraria:manivela", 0, Crank(), 1);
+            var pick = root.GetComponentsInChildren<TreasureChest>().Last();
+            SetReferences(pick, ("opened", Art("vazio")));
+            var words = new SerializedObject(pick);
+            words.FindProperty("hint").stringValue = "Pegar";
+            words.ApplyModifiedPropertiesWithoutUndo();
+
+            MachineLever Lever(string name, Vector3 where, float promptHeight, SpriteRenderer image, string off, string on, string mark, string hint, string needs, string idle, ItemData part, string missing)
+            {
+                var lever = Spot(root, name, where, new Vector2(40f, 16f)).AddComponent<MachineLever>();
+                SetReferences(lever, ("image", image), ("off", Art(off)), ("on", Art(on)), ("prompt", AddPrompt(lever.gameObject, promptHeight)));
+                if (part != null) SetReferences(lever, ("part", part));
+                var data = new SerializedObject(lever);
+                data.FindProperty("mark").stringValue = mark;
+                data.FindProperty("hint").stringValue = hint;
+                data.FindProperty("needs").stringValue = needs;
+                data.FindProperty("idleText").stringValue = idle;
+                data.FindProperty("missingText").stringValue = missing;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                return lever;
+            }
+            Lever("Sluice", InPlace(place, 1500f + 150f, 224f), 60f, gate, "comporta", "comporta_aberta", Water, "Abrir a comporta", "", "", Crank(), "Falta a manivela.\nSem ela, o eixo não gira.");
+            var handle = Piece("alavanca", At("alavanca"));
+            AddBox(handle.gameObject, new Rect(-10f, 0f, 20f, 8f), 4f);
+            Lever("Saw Lever", At("alavanca") + Vector3.down * (6f / Ppu), 54f, handle, "alavanca", "alavanca_baixa", Cart, "Puxar a alavanca", Water, "A alavanca desce solta.\nNão tem força nenhuma embaixo.", null, "");
+
+            void Moves(GameObject what, string mark, Vector2 slide, SpriteLoop[] loops, SpriteRenderer[] shows, SpriteRenderer[] hides, Collider2D[] barriers)
+            {
+                var part = what.AddComponent<MovesWithStory>();
+                SetList(part, "loops", loops);
+                SetList(part, "shows", shows);
+                SetList(part, "hides", hides);
+                SetList(part, "barriers", barriers);
+                var data = new SerializedObject(part);
+                data.FindProperty("mark").stringValue = mark;
+                data.FindProperty("slide").vector2Value = slide;
+                data.ApplyModifiedPropertiesWithoutUndo();
+            }
+            var none = Array.Empty<SpriteRenderer>();
+            var full = NewSprite("Flume", ArtImporter.ImportSingle(art + "calha_cheia_0.png"), -80);
+            full.transform.SetParent(root, false);
+            full.transform.position = At("calha");
+            Animate(full.gameObject, Enumerable.Range(0, 4).Select(i => ArtImporter.ImportSingle($"{art}calha_cheia_{i}.png")).ToArray(), 8f, 0f);
+            var dry = NewSprite("Dry Flume", ArtImporter.ImportSingle(art + "calha_seca.png"), -81);
+            dry.transform.SetParent(root, false);
+            dry.transform.position = At("calha");
+            Moves(new GameObject("Mill Race"), Water, Vector2.zero, new[] { wheel }, new[] { full }, new[] { dry }, Array.Empty<Collider2D>());
+
+            // o vão da serra: a tora no carrinho vira ponte. Acima e abaixo dela, continua fechado
+            BoxCollider2D Gap(string name, float y0, float y1)
+            {
+                var gap = new GameObject(name).AddComponent<BoxCollider2D>();
+                gap.transform.SetParent(root, false);
+                gap.transform.position = InPlace(place, 436f, (y0 + y1) / 2f);
+                gap.size = new Vector2(80f, y1 - y0) / Ppu;
+                return gap;
+            }
+            Gap("Gap North", 88f, 272f);
+            Gap("Gap South", 304f, 438f);
+            var bridge = Gap("Gap Bridge", 272f, 304f);
+            var cart = Piece("carrinho", At("carrinho"), -30);
+            var cartSolid = AddBox(cart.gameObject, new Rect(-72f, 0f, 144f, 34f), 4f);
+            Moves(cart.gameObject, Cart, (Vector2)(At("carrinho_fim") - At("carrinho")), new[] { saw }, none, none, new Collider2D[] { bridge, cartSolid });
+
+            int index = 0;
+            foreach (var m in place.marks.Where(k => k.name == "fera")) BuildMonster(root, "galhos", InPlace(place, m.x, m.baseY), area, null, null, library, index++);
+        }
+
+        /// <summary>Do lado de fora, no Bosque: a porta da serraria e a corda que desce do sótão.</summary>
+        static void LinkSawmill(Transform root, RegionLayout region)
+        {
+            var mill = region.objects.First(o => o.name == "serraria");
+            PlaceGate(root, "bosque", "serraria", "frente", "Entrar", ToWorld(mill.x + 97f, mill.baseY + 6f), new Vector2(40f, 16f), 62f, ToWorld(mill.x + 97f, mill.baseY + 28f), Vector2.down);
+            var rope = LifeSprite(root, "Rope", ArtImporter.ImportSingle($"{PlacesArt}/serraria/corda_na_janela.png", 0.5f, 4f), 1, ToWorld(mill.x - 118f, mill.baseY - 2f));
+            During(rope.gameObject, "Serraria:corda", "");
+            PlaceGate(root, "bosque", "serraria", "janela", "Subir pela corda", ToWorld(mill.x - 118f, mill.baseY + 6f), new Vector2(34f, 16f), 46f, ToWorld(mill.x - 118f, mill.baseY + 28f), Vector2.down, needs: "Serraria:corda");
         }
 
         /// <summary>Do lado de fora, na Mata: a porta entreaberta e o buraco da torre, que só serve depois de aberto por dentro.</summary>

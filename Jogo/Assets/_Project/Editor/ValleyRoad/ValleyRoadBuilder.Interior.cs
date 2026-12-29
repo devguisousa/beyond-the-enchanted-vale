@@ -68,6 +68,14 @@ namespace EnchantedVale.EditorTools
 
             Examine(room, "foto", InRoom(229, 86), 26f, 66f);
             Examine(room, "bau_pai", InRoom(168, 124), 34f, 46f);
+            // depois que a história o esvazia, o mesmo baú serve para guardar
+            var store = Spot(room, "Home Chest", InRoom(168, 124), new Vector2(34f, 14f));
+            var chest = store.AddComponent<HomeChest>();
+            SetReferences(chest, ("locked", room.Find("bau_pai").gameObject), ("player", hero), ("prompt", AddPrompt(store, 46f)));
+            var chestData = new SerializedObject(chest);
+            chestData.FindProperty("mark").stringValue = "Cena:bau_vazio";
+            chestData.ApplyModifiedPropertiesWithoutUndo();
+            SetReferences(saves, ("chest", chest));
             var barrel = layout.objects.First(o => o.name == "barril");
             Examine(null, "barril_pai", ToWorld(barrel.x, barrel.baseY - 2f), 34f, 46f);
             // galhos e pedras para o telhado: no vale e, os últimos de cada linha, no vilarejo

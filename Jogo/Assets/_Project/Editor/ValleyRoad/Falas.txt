@@ -480,6 +480,27 @@
 ~ Dá vontade de jogar uma moeda.
 * Está escuro lá embaixo. Dá para ouvir a água.
 
+[serraria_casaco] SawmillCoat | Casaco
+- O casaco do prego. De perto, ele tem cheiro da sua casa.
+- O bilhete ainda está no bolso. "Volto já."
+~ "Volto já."
+
+[serraria_bancada] SawmillBench | Bancada
+- Martelo, serrote, uma gaveta vazia com a forma de uma manivela marcada no pó.
+~ A gaveta continua vazia.
+
+[serraria_mapa] CampMap | Mapa
+- Pedras em pé, ligadas por um fio. A linha sai do vilarejo, atravessa a Mata e para em um xis.
+~ O xis fica em cima da capela.
+
+[serraria_mesa] CampTable | Papéis
+- Um caderno pequeno, preso debaixo de uma pedra. A caneca ainda tem borra de café.
+~ O caderno está onde ele deixou.
+
+[serraria_saco] CampBedroll | Saco de dormir
+- Uma pessoa só. Dobrado com cuidado, para quem voltaria na mesma noite.
+~ Ninguém deita aqui há muito tempo.
+
 [capela_bancos] ChapelPews | Bancos
 - Os bancos foram virados. Arrastaram, dá pra ver no chão. Quem senta aqui olha pra porta.
 ~ Olham todos pra porta.

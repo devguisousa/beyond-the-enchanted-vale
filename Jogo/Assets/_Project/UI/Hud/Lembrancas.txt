@@ -17,6 +17,7 @@ Cena:cura | corda | Ouviu o Miguel contar antes de todo mundo.
 Cena:balanco_lina | balanco | Estava no balanço, às três da manhã.
 
 [dalva] DalvaFirstMeeting
+Cena:cap3_dalva | voz | Foi visitar uma prima. Você tá comendo direito?
 Lugar:vila | voz | Disse que a gente não chegou. A gente voltou.
 Cena:nome_dalva | cavalo | Disse que o cavalinho era do pai.
 Escolha:cavalinho=dalva | mao | Ficou com o Fubá. Passou o dedo no lugar do nome.
@@ -42,6 +43,7 @@ Cena:cap2_hazel | foto | Ninguém se machucou. Foi isso que combinaram.
 Cena:retalho_hazel | chave | Quando o Rowan nasceu, fizeram três trancas e uma manta.
 
 [rowan] RowanFirstMeeting
+Cena:cap3_xale | mao | Veio sozinho até o Bosque, com medo, e veio.
 Cena:cap2_quatro | voz | Lê em casa. Com a porta fechada.
 Cena:roda | roda | Foi mandado à gruta. Veio me chamar.
 Cena:cap2_rowan | balanco | Amarrou o balanço. Sabia que não tinha ventado.
@@ -68,6 +70,7 @@ Cena:cura | corda | Voltou a contar, do quarenta e um.
 Corda:bom | corda | Disse que eu sou {bom|boa}. Ele nunca fala isso para ninguém.
 
 [thorne] ThorneFirstMeeting
+Cena:cap3_busca | marco | Fez a cama e a porta da Edith. Prima ele nunca viu.
 Cena:telhado_pago | telhado | Meus galhos passaram na inspeção. Quase todos.
 Cena:chave | chave | Achou a chave do pai em cima da viga.
 Cena:cap2_tranca | chave | De noite, aqui, ninguém bate.
@@ -87,6 +90,7 @@ Cena:retalho_teresa | mao | Torce para o Caio estar correndo de nada.
 Cena:cap2_marcas | marco | Falou baixo, pela primeira vez.
 
 [sebastiao] SebastiaoFirstMeeting
+Cena:cap3_sebastiao | voz | Respondeu antes de eu perguntar.
 Cena:cap2_sebastiao | foto | Tocava bumbo no coreto. Mal, mas alto.
 Cena:nome_sebastiao | cavalo | Quem o quê?
 Cena:festa_sebastiao | fogo | Contou cinco crianças. Fazia tempo que não dava cinco.
@@ -98,13 +102,16 @@ Cena:festa_torta | torta | Falta açúcar. Mas hoje podia faltar.
 Cena:retalho_maelis | mao | Lembra de tudo. Com um pano na mão, finge melhor.
 
 [nyra] NyraFirstMeeting
+Cena:cap3_manha | pao | Perguntou se a avó dela tinha feito alguma coisa ruim.
 Cena:cap2_quatro | voz | Reconheceu a letra da avó pelo "a".
 
 [ambrose] AmbroseFirstMeeting
+Cena:cap3_volta | voz | Mandou o meu pai ir embora. Foi a única vez que alguém o ouviu.
 Cena:cap2_livro | flor | Avisou para ninguém pisar na linha. Foi ele quem pisou.
 Cena:nome_ambrose | cavalo | Nunca viu, e nem precisou olhar.
 
 [edith] EdithFirstMeeting
+Cena:cap3_edith | fogo | Acende a última vela. Não pode dizer de quem é.
 Cena:cap2_livro | cavalo | Desenhou um cavalo, contra as regras.
 Cena:dizem_edith | neblina | Nunca ficou para ouvir a neblina.
 

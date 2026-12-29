@@ -12,13 +12,14 @@ import corpo_efeitos as fx  # noqa: E402
 import monstro_afogado  # noqa: E402
 import monstro_fantasma  # noqa: E402
 import monstro_fungo  # noqa: E402
+import monstro_galhos  # noqa: E402
 import monstro_lobo  # noqa: E402
 import monstro_raiz  # noqa: E402
 import monstro_sineiro  # noqa: E402
 import monstro_slime  # noqa: E402
 import monstro_troll  # noqa: E402
 
-PARTES = {"slime": monstro_slime.partes, "fungo": monstro_fungo.partes, "troll": monstro_troll.partes, "enraizado": monstro_raiz.partes, "fantasma": monstro_fantasma.partes, "lobisomem": monstro_lobo.partes, "afogado": monstro_afogado.partes, "sineiro": monstro_sineiro.partes}
+PARTES = {"slime": monstro_slime.partes, "fungo": monstro_fungo.partes, "troll": monstro_troll.partes, "enraizado": monstro_raiz.partes, "fantasma": monstro_fantasma.partes, "lobisomem": monstro_lobo.partes, "afogado": monstro_afogado.partes, "sineiro": monstro_sineiro.partes, "galhos": monstro_galhos.partes}
 
 # nome -> {movimento: (primeiro quadro, quantidade)}
 QUADROS = {
@@ -27,15 +28,16 @@ QUADROS = {
     "troll": {"parado": (0, 8), "andar": (8, 8), "aviso": (16, 4), "golpe": (20, 5), "cansado": (25, 3), "tonto": (28, 2), "morte": (30, 8), "dano": (38, 4), "aviso2": (42, 4), "golpe2": (46, 3), "aviso3": (49, 3), "golpe3": (52, 3)},
     "enraizado": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 8), "andar": (14, 8), "aviso": (22, 4), "golpe": (26, 5), "cansado": (31, 3), "tonto": (34, 2), "morte": (36, 8), "dano": (44, 4), "aviso2": (48, 3), "golpe2": (51, 2), "aviso3": (53, 3), "golpe3": (56, 2)},
     "fantasma": {"parado": (0, 8), "andar": (8, 8), "sumir": (16, 4), "aviso": (20, 3), "golpe": (23, 3), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 8), "dano": (39, 4), "aviso2": (43, 3), "golpe2": (46, 3), "aviso3": (49, 3), "golpe3": (52, 2)},
+    "galhos": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 8), "andar": (14, 8), "aviso": (22, 4), "golpe": (26, 4), "cansado": (30, 3), "tonto": (33, 2), "morte": (35, 8), "dano": (43, 4), "aviso2": (47, 3), "golpe2": (50, 2), "aviso3": (52, 3), "golpe3": (55, 2)},
     "afogado": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 8), "andar": (14, 8), "aviso": (22, 3), "golpe": (25, 4), "cansado": (29, 3), "tonto": (32, 2), "morte": (34, 8), "dano": (42, 4), "aviso2": (46, 3), "golpe2": (49, 3), "aviso3": (52, 3), "golpe3": (55, 3)},
     "sineiro": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 8), "andar": (14, 8), "aviso": (22, 4), "golpe": (26, 4), "cansado": (30, 3), "tonto": (33, 2), "morte": (35, 8), "dano": (43, 4), "aviso2": (47, 3), "golpe2": (50, 3), "aviso3": (53, 3), "golpe3": (56, 3)},
     "lobisomem": {"parado": (0, 8), "andar": (8, 8), "aviso": (16, 4), "golpe": (20, 4), "cansado": (24, 3), "tonto": (27, 2), "morte": (29, 8), "dano": (37, 4), "aviso2": (41, 2), "golpe2": (43, 4), "aviso3": (47, 2), "golpe3": (49, 3)},
 }
 # nome -> largura e altura da célula, e a distância dos pés até a base
-CELULAS = {"slime": (48, 48, 5), "fungo": (48, 48, 5), "troll": (152, 120, 7), "enraizado": (128, 112, 6), "fantasma": (128, 96, 6), "lobisomem": (128, 96, 7), "afogado": (128, 96, 6), "sineiro": (152, 120, 7)}
+CELULAS = {"slime": (48, 48, 5), "fungo": (48, 48, 5), "troll": (152, 120, 7), "enraizado": (128, 112, 6), "fantasma": (128, 96, 6), "lobisomem": (128, 96, 7), "afogado": (128, 96, 6), "sineiro": (152, 120, 7), "galhos": (136, 96, 7)}
 ASSENTO = {"fungo": 1, "troll": 1, "enraizado": 1, "lobisomem": 1}                       # desce a figura até a linha de chão que o jogo já usa
 # pixels que a criatura avança em um ciclo de "andar": nessa velocidade o pé não desliza
-PASSADA = {"fungo": 15, "troll": 43, "enraizado": 26, "lobisomem": 60, "afogado": 26, "sineiro": 34}
+PASSADA = {"fungo": 15, "troll": 43, "enraizado": 26, "lobisomem": 60, "afogado": 26, "sineiro": 34, "galhos": 48}
 clarao = fx.clarao
 
 
@@ -52,7 +54,7 @@ def com_dor(nome):
 
 
 # as criaturas grandes; slime e fungo saem por combate.py
-FOLHAS = {n: (lambda n=n: folha(n)) for n in ("lobisomem", "enraizado", "fantasma", "troll", "afogado", "sineiro")}
+FOLHAS = {n: (lambda n=n: folha(n)) for n in ("lobisomem", "enraizado", "fantasma", "troll", "afogado", "sineiro", "galhos")}
 
 
 def grade(L, col=6):

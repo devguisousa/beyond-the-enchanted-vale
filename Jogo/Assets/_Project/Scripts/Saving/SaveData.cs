@@ -18,6 +18,8 @@ namespace EnchantedVale.Saving
         public const string FirstJourney = "primeira";
 
         [Serializable] public struct Slot { public string item; public int count, wear, level; }
+        /// <summary>O que o herói soltou, e onde.</summary>
+        [Serializable] public struct Left { public Slot slot; public Vector2 place; }
         [Serializable] public struct Plot { public string crop; public int grownDays; public bool watered; }
 
         /// <summary>Minério ou criatura fora do lugar. brokenDay só existe em jogos salvos antigos.</summary>
@@ -50,6 +52,9 @@ namespace EnchantedVale.Saving
         /// <summary>Jogos salvos antes da loja começam com o valor inicial.</summary>
         public int coins = Wallet.StartingCoins;
         public Slot[] inventory = Array.Empty<Slot>();
+        /// <summary>O baú de casa. Vazio em jogos salvos antes dele.</summary>
+        public Slot[] chest = Array.Empty<Slot>();
+        public Left[] left = Array.Empty<Left>();
         public Plot[] garden = Array.Empty<Plot>();
         /// <summary>Veios quebrados que ainda não voltaram.</summary>
         public Node[] nodes = Array.Empty<Node>();

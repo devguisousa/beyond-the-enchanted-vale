@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.Sound;
@@ -5,32 +6,52 @@ using UnityEngine;
 
 namespace EnchantedVale.Combat
 {
-    /// <summary>Item caído no chão. Salta ao cair e vai para a mochila quando o herói chega perto.</summary>
+    /// <summary>
+    /// Item caído no chão. Salta ao cair e vai para a mochila quando o herói chega perto. O que o próprio herói soltou espera ele
+    /// se afastar antes de voltar para a mochila, e fica no jogo salvo.
+    /// </summary>
     public sealed class Loot : MonoBehaviour
     {
-        const float JumpSeconds = 0.4f, PickDistance = 0.75f;
+        const float JumpSeconds = 0.4f, PickDistance = 0.75f, AwayDistance = 1.3f;
 
-        ItemData item;
+        static readonly List<Loot> left = new();
+        /// <summary>O que o herói soltou e ainda está no chão.</summary>
+        public static IReadOnlyList<Loot> Left => left;
+
+        ItemStack stack;
         PlayerController hero;
         Vector2 from, to;
         float start;
-        bool warned;
+        bool warned, waitsAway;
 
-        public static void Drop(ItemData item, Vector2 position, PlayerController hero, Material material)
+        public ItemStack Stack => stack;
+        public Vector2 Place => to;
+
+        public static void Drop(ItemData item, Vector2 position, PlayerController hero, Material material) =>
+            Create(new ItemStack(item, 1), position, position + Random.insideUnitCircle * 0.5f, hero, material);
+
+        /// <summary>Solto de propósito, aos pés do herói.</summary>
+        public static void Leave(ItemStack stack, Vector2 position, PlayerController hero)
         {
-            var go = new GameObject("Loot " + item.Id);
+            var loot = Create(stack, position, position, hero, hero.GetComponentInChildren<SpriteRenderer>().sharedMaterial);
+            loot.waitsAway = true;
+            left.Add(loot);
+        }
+
+        static Loot Create(ItemStack stack, Vector2 from, Vector2 to, PlayerController hero, Material material)
+        {
+            var go = new GameObject("Loot " + stack.Item.Id);
             var image = go.AddComponent<SpriteRenderer>();
-            image.sprite = item.Icon;
+            image.sprite = stack.Item.Icon;
             image.sharedMaterial = material;
             image.spriteSortPoint = SpriteSortPoint.Pivot;
             var loot = go.AddComponent<Loot>();
-            loot.item = item;
-            loot.hero = hero;
-            loot.from = position;
-            loot.to = position + Random.insideUnitCircle * 0.5f;
-            loot.start = Time.time;
-            go.transform.position = position;
+            (loot.stack, loot.hero, loot.from, loot.to, loot.start) = (stack, hero, from, to, Time.time);
+            go.transform.position = from;
+            return loot;
         }
+
+        void OnDestroy() => left.Remove(this);
 
         void Update()
         {
@@ -42,21 +63,28 @@ namespace EnchantedVale.Combat
             }
             transform.position = to;
             if (hero.IsLocked) return;
-            if (Vector2.Distance(hero.transform.position, to) > PickDistance)
+            float distance = Vector2.Distance(hero.transform.position, to);
+            if (distance > AwayDistance) waitsAway = false;
+            if (distance > PickDistance)
             {
                 warned = false;
                 return;
             }
-            if (!hero.Inventory.Items.CanAdd(item, 1))
+            if (waitsAway) return;
+            int over = hero.Inventory.Items.Add(stack), taken = stack.Count - over;
+            if (taken > 0)
             {
-                if (!warned) hero.Inventory.Warn("Mochila cheia.");
-                warned = true; // um aviso a cada vez que chega perto
+                hero.Inventory.Announce(stack.Item, taken);
+                SoundPlayer.Play(Sfx.Pick);
+            }
+            if (over == 0)
+            {
+                Destroy(gameObject);
                 return;
             }
-            hero.Inventory.Items.Add(item, 1);
-            hero.Inventory.Announce(item, 1);
-            SoundPlayer.Play(Sfx.Pick);
-            Destroy(gameObject);
+            stack = new ItemStack(stack.Item, over, stack.Wear, stack.Level);
+            if (!warned) hero.Inventory.Warn("Mochila cheia.");
+            warned = true; // um aviso a cada vez que chega perto
         }
     }
 }

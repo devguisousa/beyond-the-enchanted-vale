@@ -261,6 +261,36 @@ def janela_mochila():
     b.ret(im, 14, 42, 262, 134, COURO[4]); b.ret(im, 15, 43, 260, 132, c("#2f2024")); folha_de_papel(im, 286, 40, 160, 184, 15); return im
 
 
+def janela_bau():
+    """O baú do pai aberto, visto de cima, com a mochila encostada do lado: madeira e cinta de ferro, couro e costura. 576x224."""
+    import objetos_vila as ov
+    im, n, n2 = tela(576, 224), b.ruido(83, 9), b.ruido(84, 3); COURO = [c(x) for x in ("#b07a4c", "#94613f", "#784b37", "#5a3630", "#3c2428")]; FERRO = [c(x) for x in ("#9aa4ac", "#6b7480", "#474e5e", "#2e3142", "#1d1c2c")]
+    for y in range(4, 224):                                         # mochila, atrás
+        for x in range(280, 576):
+            if math.hypot(max(0, x - 561), max(0, 20 - y, y - 209)) > 14 or y < 7 + 2 * math.sin(x / 37):
+                continue
+            borda = min(575 - x, y - 7, 223 - y); v = 1.4 + (n(x, y) - .5) * 1.1 + (n2(x, y) - .5) * .5 + (-.8 if y < 13 else .9 if y > 215 or x > 570 else 0) + max(0, (298 - x) / 9); im.putpixel((x, y), COURO[max(0, min(4, int(v)))])
+    im = b.contornar(im, LINHA)
+    for x in range(300, 562, 6):
+        for y in (14, 213):
+            b.ret(im, x, y + (x % 4 == 0), 3, 1, c("#e2c088")); b.ret(im, x, y + 1 + (x % 4 == 0), 3, 1, COURO[4])
+    for y in range(22, 208, 6):
+        b.ret(im, 567, y, 1, 3, c("#e2c088"))
+    t = tela(576, 224); b.ret(t, 8, 8, 276, 211, LINHA); im.alpha_composite(t)
+    for k, y in enumerate(range(18, 212, 21)):                      # tábuas do baú, cada uma com o seu tom
+        t = tela(576, 224); ov.pau(t, 12, y, 281, y + (k * 5 % 3) - 1, 22, (ov.PAU, ov.CLARO, ov.PAU, ov.PAU)[k * 3 % 4], 610 + k, .5); im.alpha_composite(b.contornar(t, LINHA))
+    for x in (3, 279):                                              # cintas de ferro com cravos
+        b.ret(im, x, 5, 12, 215, LINHA); b.ret(im, x + 1, 6, 10, 213, FERRO[2]); b.ret(im, x + 1, 6, 2, 213, FERRO[1]); b.ret(im, x + 9, 6, 2, 213, FERRO[3])
+        for k, y in enumerate((13, 52, 96, 141, 183, 209)):
+            b.ret(im, x + 4, y + k % 2, 4, 4, FERRO[4]); b.ret(im, x + 4, y + k % 2, 3, 3, FERRO[0]); b.ret(im, x + 5, y + 1 + k % 2, 2, 2, FERRO[1])
+        for y in range(8, 216):
+            if n(x * 3, y * 2) > .66:
+                b.ret(im, x + 3 + int(n2(x, y) * 5), y, 2, 1, c("#7a4a3a"))
+    for x, fundo, beira in ((17, "#241a20", FERRO[4]), (300, "#2f2024", COURO[4])):
+        b.ret(im, x - 1, 44, 262, 134, beira); b.ret(im, x, 45, 260, 132, c(fundo)); b.ret(im, x, 45, 260, 2, LINHA)
+    return im
+
+
 def caderno():
     """Página do caderno de pessoas, por cima da mochila. 432x186."""
     im = tela(432, 188); folha_de_papel(im, 1, 1, 430, 186, 23)
@@ -434,7 +464,7 @@ def balao_seta():
     return im
 
 
-PECAS = {"balao_cena": balao_cena, "balao_ponta": balao_ponta, "balao_seta": balao_seta, "janela_loja": janela_loja, "janela_ferraria": janela_ferraria, "gancho": gancho, "qualidade": lambda: estrela(True), "qualidade_vazia": lambda: estrela(False), "janela_mochila": janela_mochila, "caderno": caderno, "placa": lambda: placa(False), "placa_ativa": lambda: placa(True), "etiqueta": etiqueta, "cestinho": cestinho, "foco": foco, "balao_fala": balao_fala, "vitais": moldura_vitais, "vida_cheia": lambda: recheio("vida"), "energia_cheia": lambda: recheio("energia"), "especial_cheia": lambda: recheio("especial"), "coracao_cheio": lambda: coracaozinho(True), "coracao_vazio": lambda: coracaozinho(False),
+PECAS = {"balao_cena": balao_cena, "balao_ponta": balao_ponta, "balao_seta": balao_seta, "janela_loja": janela_loja, "janela_ferraria": janela_ferraria, "gancho": gancho, "qualidade": lambda: estrela(True), "qualidade_vazia": lambda: estrela(False), "janela_mochila": janela_mochila, "janela_bau": janela_bau, "caderno": caderno, "placa": lambda: placa(False), "placa_ativa": lambda: placa(True), "etiqueta": etiqueta, "cestinho": cestinho, "foco": foco, "balao_fala": balao_fala, "vitais": moldura_vitais, "vida_cheia": lambda: recheio("vida"), "energia_cheia": lambda: recheio("energia"), "especial_cheia": lambda: recheio("especial"), "coracao_cheio": lambda: coracaozinho(True), "coracao_vazio": lambda: coracaozinho(False),
          **{f"marca_{n}{f}": (lambda n=n, f=f: marca(n, not f)) for n in MARCAS for f in ("", "_vazia")}, "painel": painel, "papel": papel, "espaco": espaco, "espaco_escolhido": lambda: espaco(True), **{f"oferta_{e}": (lambda e=e: oferta(e)) for e in ("normal", "sobre", "escolhida")},
          **{f"botao_{e}": (lambda e=e: botao(e)) for e in ("normal", "sobre", "apertado", "apagado")}, "aba_ativa": lambda: aba(True), "aba": lambda: aba(False), "cesta": cesta, "prateleira": prateleira}
 

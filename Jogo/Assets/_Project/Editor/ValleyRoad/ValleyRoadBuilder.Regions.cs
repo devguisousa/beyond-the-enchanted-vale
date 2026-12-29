@@ -167,6 +167,7 @@ namespace EnchantedVale.EditorTools
                 var monster = region.monsters[i];
                 if (region.id == "mata" && Vector2.Distance(new Vector2(monster.x, monster.baseY), new Vector2(2283f, 1560f)) < 160f) During(enemy.gameObject, string.Empty, "Cena:cura", hides: true);
             }
+            if (region.id == "bosque") LinkSawmill(root, region);
             if (region.id == "mata")
             {
                 LinkChapel(root, region);
@@ -184,7 +185,7 @@ namespace EnchantedVale.EditorTools
                 BuildChest(root, sprite, place, $"Chest_{region.id}_{i + 1}", chest.coins, AllItems().Cast<ItemData>().First(x => x.Id == chest.item), chest.count);
             }
             // a porta da capela agora se abre: o texto dela fica na janela ao lado
-            foreach (var text in region.texts) Examine(root, text.name, ToWorld(text.x + (text.name == "mata_capela" ? -72f : 0f), text.baseY - 4f), text.name.StartsWith("porta") || text.name.StartsWith("boca") || text.name.StartsWith("casa") ? 46f : 34f, 60f, text.name.StartsWith("placa") ? "Ler" : text.name.EndsWith("_porta") || text.name.Contains("_casa") || text.name.EndsWith("_tapada") ? "Bater" : "Examinar");
+            foreach (var text in region.texts) Examine(root, text.name, ToWorld(text.x + (text.name == "mata_capela" ? -72f : text.name == "bosque_serraria" ? -40f : 0f), text.baseY - 4f), text.name.StartsWith("porta") || text.name.StartsWith("boca") || text.name.StartsWith("casa") ? 46f : 34f, 60f, text.name.StartsWith("placa") ? "Ler" : text.name.EndsWith("_porta") || text.name.Contains("_casa") || text.name.EndsWith("_tapada") ? "Bater" : "Examinar");
             foreach (var gate in region.gates)
             {
                 bool wide = gate.side is "norte" or "sul";

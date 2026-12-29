@@ -1,6 +1,9 @@
 # Mudanças
 
 ## 2026-12-28
+- Baú de casa para guardar itens, e as opções Soltar e Lixo na mochila. O que foi guardado ou solto fica no jogo salvo.
+- Capítulo 3, Sussurros na Escuridão, completo em seis missões: a Edith some, o vilarejo repete a mesma frase, e a busca leva à serraria e à capela.
+- Serraria do Bosque Dourado por dentro: comporta, roda d'água, serra e um carrinho que vira ponte até o sótão. Monstro novo: a fera de galhos, que se finge de lenha e investe em linha reta.
 - Capela Afundada, na Mata Calada: o primeiro lugar que se explora por dentro, com nave, sacristia, torre, cripta alagada e uma sala escondida. Dois monstros novos: o Afogado, que espera embaixo d'água e puxa, e o Sineiro, cego, que caça pelo barulho.
 - Corrigido: a lembrança do balanço piscava entre a tarde e a noite.
 - Regras das missões: quem tem missão mostra um sinal, dourado para a história e azul para as secundárias. Secundária pode ser aceita ou deixada para depois, não some e não segura a história. O diário sempre diz o que fazer agora, e guarda quem ficou esperando. Os bancos da praça e a cama deixam o tempo passar até a hora marcada.

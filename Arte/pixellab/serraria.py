@@ -302,6 +302,51 @@ def corda_na_janela():
     elipse(t, 13, 5, 6, 4, lambda i, j, e: PANO[1] if e > .4 else None); return contorno(t)
 
 
+def caderno_do_pai():
+    """O caderno do pai aberto: uma letra só, apertada, e o desenho das pedras em pé até o xis da capela. 330x190."""
+    import coreto
+    TINTA, CLARA, SOMBRA = c("#3a364a"), c("#c4baa4"), c("#8f8574"); im = coreto.caderno(); px = im.load(); r = random.Random(8); n = b.ruido(12, 14)
+    for y in range(16, 176):
+        for x in (*range(18, 158), *range(172, 312)):
+            px[x, y] = c("#dac498") if n(x, y) > .62 else c("#ecdcb6")
+    for lado, x0, x1 in ((0, 26, 152), (1, 178, 304)):
+        for k in range(12):
+            y = 32 + k * 12
+            if lado == 0 or k < 5:
+                for x in range(x0, x1):
+                    if r.random() < .93:
+                        px[x, y + 2] = c("#c4aa7e")
+            if lado == 1 and k > 3 or lado == 0 and k == 5:
+                continue
+            x, fim = x0 + r.randrange(0, 5), x1 - r.randrange(4, 50)
+            while x < fim:
+                for _ in range(r.randrange(2, 7)):
+                    for j in range(r.choice((1, 1, 2, 3))):
+                        px[x - j // 2, y - j] = TINTA
+                    x += 2
+                x += r.randrange(3, 6)
+    P = [(188, 164), (209, 154), (231, 149), (251, 137), (272, 130), (293, 113)]
+    for (x0, y0), (x1, y1) in zip(P, P[1:]):                            # o caminho, a traço de lápis
+        for i in range(22):
+            if i % 5 < 3:
+                px[int(x0 + (x1 - x0) * i / 22), int(y0 + (y1 - y0) * i / 22 + 1.6 * math.sin(i / 7))] = VINHO[1]
+    for i, (x, y) in enumerate(P[:-1]):                                 # cada pedra com a sua largura, tombo e rachadura
+        la, al, tomba = (4, 5, 4, 5, 4)[i], (17, 14, 19, 15, 18)[i], (-.10, .06, .02, .14, -.05)[i]
+        for j in range(al + 1):
+            t = la - max(0, j - al + 3) ** 2 * .45 + (n(i * 9, j * 3) - .5) * 1.2; cx = x + tomba * j
+            for u in range(int(cx - t), int(cx + t) + 1):
+                borda = u <= int(cx - t) or u >= int(cx + t) or j in (0, al); px[u, y - j] = TINTA if borda else SOMBRA if u > cx + t * .25 else CLARA
+        for j in range(4, 9):
+            px[int(x - 1 + tomba * j + (j % 3 == 0)), y - j - i % 3] = TINTA
+        for u in (-la - 2, -la - 1, la + 1, la + 3):                    # capim no pé
+            px[x + u, y] = TINTA; px[x + u + (u > 0), y - 1 - (u % 2)] = TINTA
+    x, y = P[-1]
+    for i in range(-5, 6):
+        for q in (0, 1):
+            px[x + i + q, y + i] = px[x + i + q, y - i] = VINHO[1]
+    return im
+
+
 PECAS = {**{f"serra_{q}": (lambda q=q: serra(q)) for q in range(4)}, **{f"roda_dagua_{q}": (lambda q=q: roda_dagua(q)) for q in range(8)}, **{f"calha_cheia_{q}": (lambda q=q: calha(q)) for q in range(4)}, "calha_seca": lambda: calha(0, False),
          "carrinho": carrinho, "alavanca": alavanca, "alavanca_baixa": lambda: alavanca(True), "comporta": comporta, "comporta_aberta": lambda: comporta(True), "chao_manivela": manivela, "vazio": lambda: tela(4, 4), "casaco": casaco, "saco_de_dormir": saco_de_dormir, "mapa_na_parede": mapa_na_parede,
          "mesa_do_pai": mesa_do_pai, "bancada": bancada, "tabuas": tabuas, "toras": ov.toras, "escada_de_mao": escada_de_mao, "alcapao": alcapao, "corda_na_janela": corda_na_janela, "caixote": caixote}

@@ -18,6 +18,8 @@ namespace EnchantedVale.Items
         [SerializeField, Min(0)] int sellPrice;
         [Tooltip("Vida recuperada ao comer. Zero: não é comida.")]
         [SerializeField, Min(0)] int healing;
+        [Tooltip("Coisa da história, que não se acha de novo: não pode ser solta nem jogada fora.")]
+        [SerializeField] bool keepsake;
         [Header("Só para armas")]
         [SerializeField] WeaponStyle style;
         [SerializeField] DamageKind element;
@@ -39,6 +41,7 @@ namespace EnchantedVale.Items
         public int MaxStack => maxStack;
         public int SellPrice => sellPrice;
         public int Healing => healing;
+        public bool IsKeepsake => keepsake;
         public WeaponStyle Style => style;
         public DamageKind Element => element;
         public float Damage => damage;

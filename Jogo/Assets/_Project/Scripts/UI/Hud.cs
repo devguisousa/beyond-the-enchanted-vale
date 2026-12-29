@@ -52,6 +52,7 @@ namespace EnchantedVale.UI
         HeroCombat combat;
         DialogueBox talk;
         ShopWindow shop;
+        StorageWindow storage;
         ForgeWindow forge;
         const float BannerDelay = 0.8f, BannerSeconds = 3.6f;
 
@@ -90,6 +91,7 @@ namespace EnchantedVale.UI
             bottom = root.Q("bottom");
             talk = FindFirstObjectByType<DialogueBox>();
             shop = FindFirstObjectByType<ShopWindow>();
+            storage = GetComponent<StorageWindow>();
             forge = FindFirstObjectByType<ForgeWindow>();
             vitals = root.Q("vitals");
             health = root.Q("health-fill");
@@ -148,13 +150,18 @@ namespace EnchantedVale.UI
                 });
             }
             root.Q("bag-side").Add(card = new ItemCard { name = "bag-card" });
+            BuildDiscard();
             var grid = root.Q("bag-grid");
             for (int i = 0; i < bag.Length; i++)
             {
                 int index = i;
                 grid.Add(bag[i] = new SlotView(null));
                 bag[i].RegisterCallback<PointerDownEvent>(_ => ClickSlot(index));
-                bag[i].RegisterCallback<PointerEnterEvent>(_ => ShowCard(index));
+                // com um item pego, o cartão é dele: passar por cima dos outros até os botões não troca
+                bag[i].RegisterCallback<PointerEnterEvent>(_ =>
+                {
+                    if (picked < 0) ShowCard(index);
+                });
             }
 
             inventory.Items.Changed += RefreshItems;
@@ -287,7 +294,7 @@ namespace EnchantedVale.UI
             if (embroidered >= 0 && stitched > embroidered) peopleTab.AddToClassList("news");
             embroidered = stitched;
             // conversas, a banca e a ferraria ocupam a parte de baixo da tela
-            bottom.style.display = talk.IsOpen || shop.IsOpen || forge.IsOpen ? DisplayStyle.None : DisplayStyle.Flex;
+            bottom.style.display = talk.IsOpen || shop.IsOpen || forge.IsOpen || storage.IsOpen ? DisplayStyle.None : DisplayStyle.Flex;
 
             clock.style.display = GameSettings.ShowClock ? DisplayStyle.Flex : DisplayStyle.None;
             hints.style.display = GameSettings.ShowHints ? DisplayStyle.Flex : DisplayStyle.None;
@@ -367,6 +374,7 @@ namespace EnchantedVale.UI
             IsBagOpen = open;
             SoundPlayer.Play(Sfx.Bag);
             picked = -1;
+            isSure = false;
             window.style.display = open ? DisplayStyle.Flex : DisplayStyle.None;
             if (open) ShowCard(inventory.SelectedIndex);
             if (open) ShowPage(Page.Bag);
@@ -378,6 +386,7 @@ namespace EnchantedVale.UI
         void ShowCard(int index)
         {
             var stack = inventory.Items[index];
+            RefreshDiscard();
             if (stack.IsEmpty)
             {
                 card.Show(null, string.Empty);
@@ -388,9 +397,94 @@ namespace EnchantedVale.UI
             card.Show(stack.Item, stack.Name, stack.Item.Description, stack.Item.Damage > 0f ? $"Dano {stack.Damage:0}   {wear}" : wear.Length > 0 ? wear : stack.Item.SellPrice > 0 ? $"A Cecília paga {stack.Item.SellPrice} em cada." : string.Empty);
         }
 
+        // ---------------------------------------------------------------- soltar e jogar fora
+        int amount = 1;
+        bool isSure;
+        VisualElement amountRow;
+        Label amountText, keepNote;
+        Button less, more, all, drop, trash;
+
+        void BuildDiscard()
+        {
+            Button Wood(string name, string text, System.Action onClick)
+            {
+                var button = new Button(onClick) { name = name, text = text };
+                button.AddToClassList("wood-button");
+                return button;
+            }
+            amountRow = new VisualElement { name = "discard-amount" };
+            amountRow.Add(less = Wood("discard-less", "-", () => SetAmount(amount - 1)));
+            amountRow.Add(amountText = new Label { name = "discard-count" });
+            amountRow.Add(more = Wood("discard-more", "+", () => SetAmount(amount + 1)));
+            amountRow.Add(all = Wood("discard-all", "Tudo", () => SetAmount(int.MaxValue)));
+            var row = new VisualElement { name = "discard-row" };
+            row.Add(drop = Wood("bag-drop", "Soltar", DropPicked));
+            row.Add(trash = Wood("bag-trash", "Lixo", TrashPicked));
+            keepNote = new Label("Isto não dá para largar por aí.") { name = "discard-keep" };
+            card.Footer.Add(amountRow);
+            card.Footer.Add(row);
+            card.Footer.Add(keepNote);
+        }
+
+        void SetAmount(int value)
+        {
+            amount = value;
+            isSure = false;
+            RefreshDiscard();
+        }
+
+        /// <summary>Os botões só aparecem com um item pego, e nunca para o que é da história.</summary>
+        void RefreshDiscard()
+        {
+            var stack = picked < 0 ? default : inventory.Items[picked];
+            bool canDiscard = !stack.IsEmpty && !stack.Item.IsKeepsake;
+            amount = Mathf.Clamp(amount, 1, Mathf.Max(1, stack.Count));
+            amountRow.style.display = canDiscard && stack.Count > 1 ? DisplayStyle.Flex : DisplayStyle.None;
+            drop.style.display = trash.style.display = canDiscard ? DisplayStyle.Flex : DisplayStyle.None;
+            keepNote.style.display = !stack.IsEmpty && !canDiscard ? DisplayStyle.Flex : DisplayStyle.None;
+            amountText.text = amount.ToString();
+            less.SetEnabled(amount > 1);
+            more.SetEnabled(amount < stack.Count);
+            all.SetEnabled(amount < stack.Count);
+            trash.text = isSure ? "Certeza?" : "Lixo";
+        }
+
+        void DropPicked()
+        {
+            var stack = inventory.Items[picked];
+            Loot.Leave(new ItemStack(stack.Item, amount, stack.Wear, stack.Level), player.transform.position + Vector3.down * 0.3f, player); // à frente dos pés, para se ver
+            SoundPlayer.Play(Sfx.Bag);
+            TakePicked();
+        }
+
+        /// <summary>Some de vez, então pergunta antes: só o segundo clique joga fora.</summary>
+        void TrashPicked()
+        {
+            if (!isSure)
+            {
+                isSure = true;
+                RefreshDiscard();
+                return;
+            }
+            SoundPlayer.Play(Sfx.Rustle);
+            TakePicked();
+        }
+
+        void TakePicked()
+        {
+            int index = picked, count = amount;
+            isSure = false;
+            amount = 1;
+            if (inventory.Items[index].Count == count) picked = -1;
+            inventory.Items.RemoveAt(index, count);
+            ShowCard(index);
+        }
+
         // primeiro clique pega, segundo solta
         void ClickSlot(int index)
         {
+            amount = 1;
+            isSure = false;
             if (picked < 0) picked = inventory.Items[index].IsEmpty ? -1 : index;
             else
             {
@@ -409,37 +503,6 @@ namespace EnchantedVale.UI
             var shown = IsBagOpen && picked >= 0 ? inventory.Items[picked] : inventory.Selected;
             itemName.text = shown.Name;
             itemName.style.display = string.IsNullOrEmpty(shown.Name) ? DisplayStyle.None : DisplayStyle.Flex;
-        }
-
-        sealed class SlotView : VisualElement
-        {
-            readonly VisualElement icon = new();
-            readonly Label count = new();
-            readonly QualityMarks marks = new();
-
-            public SlotView(string key)
-            {
-                AddToClassList("slot");
-                icon.AddToClassList("slot-icon");
-                count.AddToClassList("slot-count");
-                icon.pickingMode = count.pickingMode = PickingMode.Ignore;
-                Add(icon);
-                Add(count);
-                Add(marks);
-                if (key == null) return;
-                var label = new Label(key);
-                label.AddToClassList("slot-key");
-                Add(label);
-            }
-
-            public void Show(ItemStack stack, bool selected)
-            {
-                EnableInClassList("selected", selected);
-                icon.style.backgroundImage = stack.IsEmpty ? new StyleBackground(StyleKeyword.None) : new StyleBackground(stack.Item.Icon);
-                marks.Show(stack);
-                icon.style.opacity = stack.IsBroken ? 0.4f : 1f;
-                count.text = stack.IsEmpty || stack.Item.MaxStack == 1 ? string.Empty : stack.Count.ToString();
-            }
         }
     }
 }

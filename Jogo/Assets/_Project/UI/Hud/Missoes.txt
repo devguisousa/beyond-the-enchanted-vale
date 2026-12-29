@@ -242,6 +242,44 @@ lado
   O altar correu para o lado. Tem uma escada, e cheiro de água parada. A cripta alagou, mas deve haver como baixar.
 fim Dezenove velas, dezenove nomes, dezenove pedras lá fora. E embaixo das pedras não tem ninguém.
 
+[cadeira] A cadeira vazia
+comeca Cena:cap3_manha
+- Perguntar pela Edith ({feitos}/3): ao Ambrose, à Dalva e ao Sebastião | Cena:cap3_ambrose, Cena:cap3_dalva, Cena:cap3_sebastiao
+  A Edith não dormiu em casa. O Ambrose diz que ela foi visitar uma prima. A Nyra diz que ela não tem prima.
+fim Três pessoas, a mesma frase, na mesma ordem. O Sebastião respondeu antes de eu perguntar.
+
+[busca] A busca
+comeca Cena:cap3_ambrose, Cena:cap3_dalva, Cena:cap3_sebastiao
+- Falar com o Thorne, na carpintaria | Cena:cap3_busca
+  Alguém tem que ir procurar. Se ninguém fala dela, falo eu. O Thorne é de falar pouco e andar muito.
+- Descer a estrada do vale, para o sul, até o Bosque Dourado | Cena:cap3_xale
+  Cada um foi para um lado. Para mim ficou a estrada do sul, que ninguém quis. O Ambrose não saiu de casa.
+fim O Rowan achou o xale dela em um galho. Ele veio sozinho, morrendo de medo, e veio.
+
+[serraria] A serraria
+comeca Cena:cap3_xale
+- Entrar na serraria, seguindo a trilha do Bosque para o sul | Cena:cap3_serraria
+  Tem uma serraria velha no meio do Bosque. O Rowan viu luz lá em cima. Ela está fechada há mais tempo do que a gente tem de vida.
+- Atravessar o vão da serra | Serraria:carrinho
+  A escada para o sótão fica do outro lado do vão. Tem um carrinho com uma tora em cima dos trilhos, e uma alavanca. {se Serraria:agua;A roda está girando. Agora a alavanca deve ter força.;A máquina anda com água, e a roda está parada, embaixo do piso.}
+- Subir ao sótão | Cena:cap3_pai
+  A tora virou ponte. Quem dormia lá em cima não queria visita.
+fim Não era a Edith. Era o meu pai, antes de mim. Ele faz o sete com um corte no meio.
+
+[marcos] Marcos sem nome
+comeca Cena:cap3_pai
+- Seguir as pedras em pé da Mata Calada até a capela, a noroeste | Cena:cap3_capela
+  O mapa dele liga as pedras em pé. A linha termina na capela.
+- Chegar à sala das velas, depois da cripta | Cena:cap3_edith
+  {se Capela:altar;A escada debaixo do altar está aberta.;O caminho para baixo fica debaixo do altar. Os vitrais têm a ver com isso.} Alguém acende uma vela aqui, e acho que sei quem.
+fim A Edith acende a última vela. Ela sabe de quem é. Disse que, se falar o nome, não acende amanhã.
+
+[volto] Volto já
+comeca Cena:cap3_edith
+- Voltar ao vilarejo, pela trilha da Mata | Cena:cap3_volta
+  {se Escolha:edith=casa;Ela vem comigo. Anda devagar e conhece cada pedra.;Ela fica até de manhã. Vou dizer que não achei ninguém.}
+fim O meu pai parou de procurar no dia em que eu nasci. Escreveu "volto já" e não voltou.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -342,4 +380,15 @@ fim Dezenove velas, dezenove nomes, dezenove pedras lá fora. E embaixo das pedr
 @dorme cama > cap2_livro | Cena:cap2_quatro
 @perto k:320,790 4 0-24 > capela_entrada
 @fala ChapelBook > capela_livro | Cena:capela_entrada
-@fala ChapelNiches > capela_fim | Cena:capela_entrada
+@fala ChapelNiches > capela_fim | Cena:capela_entrada, !Cena:cap3_manha
+@perto House_Outside_Arrival 3.5 6-20 > cap3_manha | Capitulo:3
+@fala AmbroseFirstMeeting > cap3_ambrose | Cena:cap3_manha
+@fala DalvaFirstMeeting > cap3_dalva | Cena:cap3_manha
+@fala SebastiaoFirstMeeting > cap3_sebastiao | Cena:cap3_manha
+@fala ThorneFirstMeeting > cap3_busca | Cena:cap3_ambrose, Cena:cap3_dalva, Cena:cap3_sebastiao
+@perto b:3072,160 6 0-24 > cap3_xale | Cena:cap3_busca
+@perto s:216,390 4 0-24 > cap3_serraria | Cena:cap3_xale
+@fala CampTable > cap3_pai | Cena:cap3_xale
+@perto k:320,790 5 0-24 > cap3_capela | Cena:cap3_pai, Cena:capela_entrada
+@perto k:1848,216 3.4 0-24 > cap3_edith | Cena:cap3_pai
+@perto a:5.4,35.5 5 0-24 > cap3_volta | Cena:cap3_edith

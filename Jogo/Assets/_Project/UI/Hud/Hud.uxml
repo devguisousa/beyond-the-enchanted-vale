@@ -64,10 +64,18 @@
                 <ui:Button name="forge-close" text="Sair" class="wood-button" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="storage">
+            <ui:Label text="Baú" class="storage-title" style="left: 22px;" />
+            <ui:Label text="Mochila" class="storage-title" style="left: 304px;" />
+            <ui:VisualElement name="storage-chest" class="storage-grid" />
+            <ui:VisualElement name="storage-bag" class="storage-grid" />
+            <ui:Label name="storage-message" />
+            <ui:Button name="storage-close" text="Sair" class="wood-button" />
+        </ui:VisualElement>
         <ui:VisualElement name="bag">
             <ui:VisualElement name="bag-page" picking-mode="Ignore">
                 <ui:VisualElement name="bag-grid" />
-                <ui:Label name="bag-help" text="Clique para pegar e clique de novo para soltar. A primeira fileira fica na mão." />
+                <ui:Label name="bag-help" text="Clique em um item para mudar de lugar, soltar ou jogar fora. A primeira fileira fica na mão." />
                 <ui:VisualElement name="bag-side" />
             </ui:VisualElement>
             <ui:VisualElement name="notebook">

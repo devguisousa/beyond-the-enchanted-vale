@@ -2732,3 +2732,313 @@ heroi: Alguém vem aqui.
 @som FarBell
 @moedas 60
 @espera 1
+
+# ------------------------------------------------------------ capítulo 3: Sussurros na Escuridão
+
+[cap3_manha]
+@segue heroi
+@poe nyra v:20.4,22.4 oeste
+@titulo Capítulo 3: Sussurros na Escuridão
+@anda nyra v:14.8,21.4 3
+@vira nyra heroi
+@vira heroi nyra
+nyra: Você leu?
+heroi: Li.
+@espera 1
+nyra: Minha avó fez alguma coisa ruim?
+@espera 1.3
+heroi: Ela levou bolo.
+@espera 1
+nyra: ...É a cara dela.
+@espera 0.8
+nyra: Mas não foi por isso que eu vim. A dona Edith não dormiu em casa. Minha avó foi levar pão, e a cama tava feita.
+heroi: O que o Ambrose falou?
+nyra: Que ela foi visitar uma prima.
+@espera 1.2
+nyra: Ela não tem prima.
+@espera 0.6
+@anda nyra v:20.6,22.6 3
+
+[cap3_ambrose]
+@segue heroi
+@vira heroi ambrose
+@vira ambrose heroi
+heroi: Seu Ambrose, cadê a Edith?
+ambrose: Foi visitar uma prima.
+heroi: Que prima?
+@espera 1.6
+ambrose: Uma prima.
+@vira ambrose sul
+@espera 0.8
+heroi: O senhor não vai atrás dela?
+@espera 1.8
+ambrose: Ela vai e volta.
+@espera 1.2
+ambrose: Sempre voltou.
+
+[cap3_dalva]
+@segue heroi
+@vira heroi dalva
+@vira dalva heroi
+@conversa
+heroi: Dona Dalva, a senhora viu a Edith?
+dalva: A Edith? Foi visitar uma prima.
+heroi: O Ambrose disse a mesma coisa.
+dalva: Então é isso, meu bem.
+heroi: Com as mesmas palavras.
+@baloes
+@espera 1.8
+@conversa
+dalva: Você tá comendo direito?
+@baloes
+@espera 0.6
+
+[cap3_sebastiao]
+@segue heroi
+@vira heroi sebastiao
+@vira sebastiao heroi
+heroi: Seu Sebastião...
+sebastiao: Foi visitar uma prima.
+@espera 1.6
+heroi: Eu ainda não perguntei nada.
+@espera 2
+@vira sebastiao sul
+sebastiao: Ah.
+@espera 1
+
+[cap3_busca]
+@segue heroi
+@vira heroi thorne
+@vira thorne heroi
+heroi: A Edith sumiu.
+thorne: Eu sei.
+heroi: Todo mundo diz que ela foi visitar uma prima.
+@espera 1.2
+thorne: Eu fiz a cama dela. Fiz a porta dela. Prima eu nunca vi.
+@espera 0.8
+@poe garrick a:20.4,35.5 oeste
+@poe otavio a:21.4,35.8 oeste
+@&anda garrick a:12.2,35.3 2.4
+@anda otavio a:12.8,36 2.4
+garrick: O Rowan já saiu. Sem falar comigo, claro.
+otavio: Eu vou pelo rio.
+garrick: Eu fico com a rua do moinho.
+thorne: Eu olho a gruta.
+@espera 1
+@vira garrick heroi
+@vira otavio heroi
+@vira thorne heroi
+heroi: E sobrou o quê?
+@espera 1.4
+thorne: A estrada do sul.
+@espera 0.8
+otavio: Ninguém gosta dela.
+@lembra Abre:bosque
+@&anda otavio a:21.4,35.8 2.2
+@anda garrick a:20.4,35.5 2.2
+
+[cap3_xale]
+@segue heroi
+@poe rowan b:3110,250 norte
+@vira heroi rowan
+@espera 0.6
+heroi: Rowan?
+rowan: Eu tenho medo da MATA. Isso aqui é bosque.
+@espera 1
+rowan: É diferente. Não é?
+heroi: É.
+@espera 0.8
+rowan: Achei isso num galho. É o xale da dona Edith.
+@som Rustle
+@espera 1
+rowan: E tem uma serraria lá embaixo, seguindo a trilha. Eu vi luz no sótão.
+heroi: Ela tá fechada?
+rowan: Desde antes do meu pai casar.
+@espera 1.2
+rowan: Vou levar o xale pro Ambrose. Pra ver se ele levanta.
+@anda rowan b:3074,120 2.6
+@escuro
+@poe rowan a:45,37 sul
+@claro
+
+[cap3_serraria]
+@segue heroi
+@espera 0.8
+@camera s:436,220 2
+@espera 1
+@camera s:770,130 1.8
+@espera 1
+@segue heroi
+heroi: Edith?
+@espera 1.6
+@som RootMurmur
+@espera 1.2
+heroi: Tem uma escada do outro lado. E um buraco no meio.
+@espera 0.4
+
+[cap3_pai]
+@segue heroi
+@vira heroi norte
+heroi: Não é dela.
+@espera 0.8
+@som Page
+@quadro pai
+@espera 1.8
+ninguem: Um caderno pequeno. Uma letra só, apertada.
+letra_pai: As pedras em pé vão até a capela. Contei as lápides duas vezes. Dezenove. Nenhuma tem nome.
+letra_pai: O Ambrose me achou na estrada. Não brigou. Só ficou parado na frente, até eu dar meia-volta.
+letra_pai: Dia 17. Amanhã eu desço. Falei para ela que volto já.
+@espera 1
+@baloes
+@espera 1.4
+heroi: Esse sete.
+@espera 1.6
+heroi: Ele faz o sete com um corte no meio.
+@espera 2
+@som Page
+@quadro pai
+letra_pai: Não desci. Nasceu ontem. É {um menino|uma menina}.
+@espera 1.6
+letra_pai: Vim buscar as minhas coisas e não consegui levar nenhuma. Quem tem filho não procura isso. Quem tem filho vai embora.
+@baloes
+@espera 2.6
+heroi: ...Pai.
+@espera 2
+heroi: A capela. A Edith tá na capela.
+@espera 0.6
+
+[cap3_capela]
+@segue heroi
+@vira heroi norte
+@espera 0.8
+heroi: Dezenove. Foi aqui que você parou, pai.
+@espera 1.2
+@som FarCreak
+@espera 1
+heroi: Eu desço.
+
+[cap3_edith]
+@segue heroi
+@anda heroi k:1828,240 1.4
+@vira heroi edith
+@espera 1
+edith: Cuidado com o degrau. Escorrega.
+@espera 1.4
+heroi: Dona Edith. Tá todo mundo atrás da senhora.
+@vira edith heroi
+@espera 1.2
+edith: Todo mundo, não.
+@espera 1.2
+heroi: É a senhora que acende.
+edith: Só a última. As outras já tinham apagado quando eu tive coragem de vir.
+@vira edith norte
+@espera 1.6
+heroi: De quem é?
+@espera 2.2
+edith: Ela desenhava cavalo pior do que eu.
+@espera 2.2
+heroi: E como ela chamava?
+@vira edith heroi
+@espera 1.4
+edith: O nome dela é...
+@som Breath
+@espera 2.4
+@emocao edith gota
+edith: Não. Se eu falar, não acendo amanhã.
+@espera 1.8
+heroi: O meu pai chegou perto daqui. Eu achei o caderno dele.
+@espera 1.2
+edith: Ele me perguntou a mesma coisa. Na estrada, com o casaco no ombro. Eu disse que não podia, e ele chorou. Aí eu fiz chá.
+@espera 1.6
+edith: Ele era bom de fazer pergunta. Igual a você.
+@lembra Cena:capela_fim
+@pergunta edith
+> Eu levo a senhora pra casa. | casa
+> Pode ficar. Eu digo que não achei. | fica
+:casa
+@vira edith norte
+@espera 1.4
+edith: Deixa eu ver se pegou firme.
+@espera 1.6
+edith: Pegou. Vamos.
+@vai fim
+:fica
+@espera 1.2
+edith: Até de manhã. Depois eu vou sozinha. Esse caminho eu faço no escuro.
+@vai fim
+:fim
+@espera 0.8
+
+[cap3_volta]
+@segue heroi
+@escuro
+@hora 20.6
+@poe heroi a:7.9,35.5 leste
+@poe ambrose a:14.6,35.6 oeste
+@se Escolha:edith=fica sozinho
+@poe edith a:6.9,36.1 leste
+@claro
+@&anda edith a:11.2,36 1.2
+@anda heroi a:11.4,35.2 1.2
+@vira ambrose edith
+@espera 2
+ambrose: Você tá gelada.
+edith: Eu sei.
+@espera 1.6
+@anda ambrose a:12.6,36 1
+@espera 1.2
+ambrose: A cama tá feita.
+edith: Fui eu que fiz.
+@espera 1.4
+@poe thorne a:19.6,35.4 oeste
+@anda thorne a:14.2,34.9 2.4
+thorne: Achou. Onde?
+@pergunta contou
+> Na capela. | contar
+> Na estrada. | guardar
+:contar
+@espera 2
+@vira thorne ambrose
+@espera 1.4
+@vira thorne heroi
+thorne: Aqui não tem capela.
+@espera 1.8
+@vai despedida
+:guardar
+thorne: Que bom.
+@anda thorne a:19.6,35.4 2
+@vira ambrose heroi
+@espera 1.6
+ambrose: Obrigado.
+@espera 1.2
+@vai despedida
+:sozinho
+@poe edith a:31.8,25.9 sul
+@claro
+@anda heroi a:12.4,35.5 1.2
+@vira heroi ambrose
+@vira ambrose heroi
+@espera 1.4
+heroi: Eu não achei ninguém.
+@espera 2.2
+ambrose: Ela tá com frio?
+@espera 2
+heroi: ...Um pouco.
+@espera 1.4
+ambrose: No inverno eu deixo um cobertor na porta. Ela pensa que é do padre.
+@espera 1.8
+:despedida
+@vira ambrose heroi
+@espera 1
+ambrose: Seu pai voltou por essa estrada com essa mesma cara.
+@espera 2.4
+heroi: E o que o senhor disse pra ele?
+@espera 1.8
+ambrose: Pra ir embora. Foi a única vez que alguém me ouviu.
+@espera 2.2
+@escuro
+@espera 1
+@titulo Fim do capítulo 3
+@lembra Capitulo:4
+@claro
+@espera 0.5

@@ -27,6 +27,7 @@ namespace EnchantedVale.Saving
         [SerializeField] MusicDirector places;
         [SerializeField] Hud hud;
         [SerializeField] RegionLoader regions;
+        [SerializeField] HomeChest chest;
 
         const float DangerRange = 10f, ShelterSeconds = 3f, HeadRoom = 0.8f;
 
@@ -141,6 +142,10 @@ namespace EnchantedVale.Saving
             return true;
         }
 
+        static SaveData.Slot Pack(ItemStack s) => s.IsEmpty ? default : new SaveData.Slot { item = s.Item.Id, count = s.Count, wear = s.Wear, level = s.Level };
+        static SaveData.Slot[] Pack(Inventory items) => Enumerable.Range(0, items.Capacity).Select(i => Pack(items[i])).ToArray();
+        ItemStack Unpack(SaveData.Slot s) => new(catalog.Item(s.item), s.count, s.wear, s.level);
+
         public SaveData Capture()
         {
             var bag = player.Inventory.Items;
@@ -162,7 +167,9 @@ namespace EnchantedVale.Saving
                 heroPosition = player.transform.position,
                 selectedSlot = player.Inventory.SelectedIndex,
                 coins = player.Inventory.Wallet.Coins,
-                inventory = Enumerable.Range(0, bag.Capacity).Select(i => bag[i].IsEmpty ? default : new SaveData.Slot { item = bag[i].Item.Id, count = bag[i].Count, wear = bag[i].Wear, level = bag[i].Level }).ToArray(),
+                inventory = Pack(bag),
+                chest = Pack(chest.Items),
+                left = Loot.Left.Select(l => new SaveData.Left { slot = Pack(l.Stack), place = l.Place }).ToArray(),
                 garden = garden.Plots.Select(p => new SaveData.Plot { crop = p.State.Crop != null ? p.State.Crop.Id : null, grownDays = p.State.GrownDays, watered = p.State.Watered }).ToArray(),
                 level = player.Growth.Level,
                 experience = player.Growth.Experience,
@@ -180,7 +187,10 @@ namespace EnchantedVale.Saving
             player.Teleport(data.heroPosition);
             regions.Restore();
             // item que não existe mais no jogo vira espaço vazio, em vez de impedir o carregamento
-            player.Inventory.Items.Load(data.inventory.Select(s => new ItemStack(catalog.Item(s.item), s.count, s.wear, s.level)).ToArray());
+            player.Inventory.Items.Load(data.inventory.Select(Unpack).ToArray());
+            chest.Items.Load(data.chest.Select(Unpack).ToArray());
+            foreach (var lost in data.left)
+                if (Unpack(lost.slot) is { IsEmpty: false } stack) Loot.Leave(stack, lost.place, player);
             player.Inventory.Select(data.selectedSlot);
             player.Inventory.Wallet.Load(data.coins);
             player.Growth.Load(data.level, data.experience, data.talents);

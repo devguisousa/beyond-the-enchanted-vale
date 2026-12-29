@@ -133,7 +133,7 @@ namespace EnchantedVale.Saving
                 data.relations[i].points = Relationships.UpgradeTrust(data.relations[i].points, data.version);
             // as versões 4 a 6 trouxeram o combate, a magia e as outras armas: quem já jogava recebe o que falta
             foreach (var (version, items) in GearByVersion)
-                foreach (var id in items.Where(id => data.version < version && data.inventory.All(s => s.item != id)))
+                foreach (var id in items.Where(id => data.version < version && data.inventory.Concat(data.chest).All(s => s.item != id)))
                 {
                     int free = Array.FindIndex(data.inventory, s => string.IsNullOrEmpty(s.item));
                     if (free >= 0) data.inventory[free] = new SaveData.Slot { item = id, count = 1 };

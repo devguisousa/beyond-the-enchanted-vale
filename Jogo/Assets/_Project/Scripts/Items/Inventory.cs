@@ -77,6 +77,28 @@ namespace EnchantedVale.Items
             return left;
         }
 
+        /// <summary>Põe uma pilha sem perder o desgaste e a qualidade da peça. Devolve quantos não couberam.</summary>
+        public int Add(ItemStack stack)
+        {
+            if (stack.IsEmpty) return 0;
+            if (stack.Wear == 0 && stack.Level == 0) return Add(stack.Item, stack.Count);
+            int free = Array.FindIndex(slots, s => s.IsEmpty);
+            if (free < 0) return stack.Count;
+            Replace(free, stack);
+            return 0;
+        }
+
+        /// <summary>Passa parte de uma pilha, ou toda, para outro lugar. O que não couber fica. Devolve quantos passaram.</summary>
+        public int Give(int index, Inventory other, int count)
+        {
+            var s = slots[index];
+            count = Math.Min(count, s.Count);
+            if (s.IsEmpty || count <= 0) return 0;
+            int moved = count - other.Add(new ItemStack(s.Item, count, s.Wear, s.Level));
+            if (moved > 0) RemoveAt(index, moved);
+            return moved;
+        }
+
         /// <summary>Tira de várias pilhas, se preciso. Sem o suficiente, não tira nada.</summary>
         public bool Remove(ItemData item, int count)
         {
@@ -96,7 +118,7 @@ namespace EnchantedVale.Items
         {
             var s = slots[index];
             if (s.IsEmpty || s.Count < count) return false;
-            slots[index] = s.Count == count ? default : new ItemStack(s.Item, s.Count - count);
+            slots[index] = s.Count == count ? default : new ItemStack(s.Item, s.Count - count, s.Wear, s.Level);
             Changed?.Invoke();
             return true;
         }
