@@ -120,19 +120,19 @@ namespace EnchantedVale.Combat
             if (IsOver)
             {
                 Stand();
-                Loop(Motion.Tired, 3f);
+                Loop(Motion.Tired, 7f);
                 return;
             }
             if (Now < openUntil)
             {
                 Stand();
-                Loop(Motion.Dazed, 4f);
+                Loop(Motion.Dazed, 7f);
                 return;
             }
             if (Vector2.Distance(HeroPlace, Home) > Leash)
             {
                 if (ToHome.magnitude > 0.5f) Walk(ToHome, data.Speed);
-                else { Stand(); Loop(Motion.Idle, 6f); }
+                else { Stand(); Loop(Motion.Idle, 9f); }
                 return;
             }
             if (Current == Rule.Lantern) Darken();
@@ -141,7 +141,7 @@ namespace EnchantedVale.Combat
             {
                 Stand();
                 Face(ToHero.x);
-                Loop(Motion.Idle, 6f);
+                Loop(Motion.Idle, 9f);
                 return;
             }
             switch (Current)
@@ -158,6 +158,9 @@ namespace EnchantedVale.Combat
                     break;
             }
         }
+
+        /// <summary>A arma dispara, e o quadro do impacto fica parado mais que os outros: é ele que dá o peso.</summary>
+        static float Swing(float t) => t < 0.2f ? t / 0.2f * 0.29f : t < 0.55f ? 0.3f : 0.3f + (t - 0.55f) / 0.45f * 0.7f;
 
         // ---------------------------------------------------------------- Dhormyn
         IEnumerator Charge()
@@ -208,10 +211,10 @@ namespace EnchantedVale.Combat
                 float before = Target.Vitals.Health;
                 StrikeFrom((Vector2)transform.position + way * 1.3f, 1.5f, 0.8f, Aftermath.None, way);
                 landed |= Target.Vitals.Health < before;
-                yield return Wait(0.24f, t =>
+                yield return Wait(0.4f, t =>
                 {
-                    Act(Motion.Strike, t);
-                    Body.linearVelocity = way * 3.5f;
+                    Act(Motion.Strike, Swing(t));
+                    Body.linearVelocity = t < 0.35f ? way * 6f : Vector2.zero;
                 });
             }
             Stand();
@@ -245,12 +248,12 @@ namespace EnchantedVale.Combat
             Vector2 way = ToHero.normalized;
             Cry();
             if (ToHero.magnitude < 6f) Shove(-way);
-            yield return Wait(0.3f, t => Act(Motion.Strike, t));
+            yield return Wait(0.45f, t => Act(Motion.Strike, Swing(t)));
             TryHitAt((Vector2)transform.position + way * 0.9f, 1.5f);
             for (float t = 0f; t < 1.4f; t += IsPaused ? 0f : Time.deltaTime)
             {
                 if (ToHero.magnitude > 1.8f) Walk(ToHero, data.Speed);
-                else { Stand(); Loop(Motion.Tired, 4f); }
+                else { Stand(); Loop(Motion.Tired, 8f); }
                 yield return null;
             }
             restUntil = Now + 0.8f;

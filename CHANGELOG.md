@@ -1,6 +1,16 @@
 # Mudanças
 
 ## 2026-12-29
+- A história está completa, do capítulo 1 ao 10.
+- Capítulo 7, A Noite da Captura, com nove missões: o degrau que sobrou, o coreto reconstruído, o último dia bom, a melhor festa do ano e o músico que ninguém viu chegar.
+- Capítulo 8, Até Onde Você Iria?, com nove missões. "Que irmã?", a reunião, quem fica do seu lado, e o vilarejo que diz o nome dela em voz alta.
+- Capítulo 9, A Verdade Proibida, com onze missões. A parede de pistas, os três do caderno, a verdade da Dalva e a noite em que ninguém trancou a porta.
+- Capítulo 10, O Fim de Uma Era, com dez missões, a luta final e o final da Lina, que muda com as escolhas.
+- Cinco lugares novos: Oficinas da Serra, Quartel do Campo Raso, Mercado dos Lampiões, Mosteiro do Sino e O Coração.
+- Quatro chefes novos, desenhados a partir das referências do diretor, cada um com uma regra: Dhormyn só se machuca quando bate na pedra, Fyxes abre a guarda quando erra, Aluzius só apanha dentro da luz, e Borius junta as três e depende das vozes de quem ficou.
+- Os seis chefes redesenhados: armas bem empunhadas, aura que se mexe, 77 quadros cada um em vez de 43, e ataques com preparo, rastro e impacto.
+- Capítulos 2, 3 e 4 com oito missões cada: Cabana de lençol, A cozinha da Dalva, Você também, O que o Thorne não diz, A Lina e a bruxa e Uma tarde na mata.
+- Na noite da festa, a cor volta ao vilarejo. Quando a Lina some, ele escurece de vez.
 - Capítulo 6 completo, com as dez missões.
 - Missões 5 e 6: A estrada do lago, com três casas vazias para explorar, e Rede de dois, com a pesca no ritmo da ferraria e o almoço do Otávio.
 - Missão 7: O porto afundado. Um salão com a água em três alturas, duas jangadas, duas rodas e a moça que canta no fundo.

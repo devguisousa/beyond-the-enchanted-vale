@@ -201,7 +201,7 @@ def rachado(q):
     return im
 
 
-PECAS = {"mancha": mancha, "borrao": borrao, **{f"lasca_{q}": (lambda q=q: rachado(q)) for q in range(4)}, **{f"luta_{n}": (lambda t=t: aviso(t)) for n, t in LUTA.items()}, **{f"memoria_{n}": (lambda t=t: jd.frase(t)) for n, t in MEMORIA.items()}, "metrius_mesa": lambda: __import__("criaturas").folha("metrius")[6],
+PECAS = {"mancha": mancha, "borrao": borrao, **{f"lasca_{q}": (lambda q=q: rachado(q)) for q in range(4)}, **{f"luta_{n}": (lambda t=t: aviso(t)) for n, t in LUTA.items()}, **{f"memoria_{n}": (lambda t=t: jd.frase(t)) for n, t in MEMORIA.items()}, "metrius_mesa": lambda: __import__("chefes").metrius(),
          "estante1": estante, "estante2": lambda: estante(2), "estante_vazia": lambda: estante(5, True), "mesa": mesa, "certidoes": certidoes, "cadeirinha": cadeirinha, "borda": borda, "sino": jd.sino, "sino_aceso": lambda: jd.sino(True), "porta": lambda: cc.porta(False), "porta_aberta": lambda: cc.porta(True), "lampada": cc.lampada, "lampada_acesa": lambda: cc.lampada(True),
          **{f"pena_{q}": (lambda q=q: pena(q)) for q in range(4)}, **{f"poca_{q}": (lambda q=q: poca(q)) for q in range(6)}, **{f"passo_{q}": (lambda q=q: passo(q)) for q in range(4)}, **{f"tinta_{n}": (lambda t=t: jd.frase(t)) for n, t in FRASES.items()}}
 OBJETOS = [*[("estante1" if i % 2 else "estante2", x, SALAO[1] + 14) for i, x in enumerate((270, 366, 462, 914, 1010, 1106))], ("estante_vazia", 578, SALAO[1] + 14), ("estante_vazia", 798, SALAO[1] + 14), ("mesa", 688, 250), ("cadeirinha", 776, 246), ("lampada", 232, 700), ("lampada", 1144, 700),

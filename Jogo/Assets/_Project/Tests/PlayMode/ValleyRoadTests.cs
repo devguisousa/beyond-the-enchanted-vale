@@ -3594,10 +3594,10 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(together, player.Story.Has("MaosDadas"));
             yield return SetHour(17.5f);
             yield return Go("a:42,47.4", "cap_chegada", ("luz em TUDO", "c7_festa"));
+            yield return Meet("Dalva", "cap_danca", ("O seu pai dançava", "c7_danca"));
             yield return Meet("Miguel", "cap_corda");
             yield return Meet("Maelis", "cap_torta");
             yield return Meet("Garrick", "cap_garrick");
-            yield return Meet("Dalva", "cap_danca", ("O seu pai dançava", "c7_danca"));
             yield return Go("a:41,45.4", "cap_musica", ("Um homem de chapéu", "c7_musico"), ("Todos no mesmo passo", "c7_passo"), ("A torta ainda está quente", "c7_vazia"));
             Assert.IsTrue(player.Story.Has("LinaLevada"));
             yield return Go("a:35.4,43.4", "tri_balanco");

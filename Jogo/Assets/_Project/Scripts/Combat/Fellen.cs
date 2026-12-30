@@ -235,7 +235,7 @@ namespace EnchantedVale.Combat
             if (Round > 3)
             {
                 Stand();
-                if (act == null) Loop(Motion.Tired, 3f);
+                if (act == null) Loop(Motion.Tired, 7f);
                 return;
             }
             if (act != null) return;

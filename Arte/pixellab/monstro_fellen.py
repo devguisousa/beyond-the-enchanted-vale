@@ -21,6 +21,9 @@ BRASA = Escala(("#ffd890", "#ff5a34"), "#3a0a08")
 PELE_ASA = [(214, 62, 38, 255), (168, 30, 28, 255), (120, 18, 24, 255), (76, 10, 20, 255), (44, 6, 16, 255)]
 OSSO_ASA = [(118, 104, 130, 255), (64, 54, 74, 255), (36, 29, 44, 255), (10, 7, 14, 255)]
 
+ROSTO_H = Escala(("#f6e2dc", "#dcbcb8", "#b08c94", "#7a5c6c"), "#120a12", "#ffffff")
+FACE = ("...0000000...", "..000000001..", ".00000000001.", ".10000000001.", ".1bb00000bb1.", ".10bbb0bbb12.", ".1000000001..", ".1lll000lll2.", ".10rR010Rr02.", ".1100010001t.", ".t100010011t.", ".t10012001.t.", "..100000011t.", "..10vVVv012..", "...10vv012...", "....10012....", ".....112.....")
+
 # alto: abertura das asas (0 fechada, 1 aberta). olho: 0 fechado, 1 aberto em brasa. solto: quanto o cabelo levanta
 BASE = dict(dy=0.0, tx=0.0, me=(74, 104), md=(126, 104), alto=.62, f=0.0, cab=0.0, olho=0.0, solto=0.0, racha=0.0, cai=0.0, garra=0.0)
 
@@ -98,11 +101,10 @@ def mecha(sem):
 def fellen(p):
     im = asas(p); t = Cena(W, H, 999); f = p["f"]; X, y0 = CX + p["tx"], p["dy"] + p["cai"] * 18; s = lambda d, z=0.0: math.sin((f - d - z) * TAU); fio_ = mecha(61)
     hx, hy = X + p["cab"] * 5, 47 + y0 + abs(p["cab"]) * 2 + p["cai"] * 6
-    # cabelo que desce por trás, arrasta e enrola na ponta
-    for lado in (-1, 1):
-        o = p["solto"]; c = [(hx + lado * 5, hy - 2, 7), (X + lado * 12, 74 + y0, 7.4), (X + lado * (17 + 1.4 * s(.1)), 104 + y0, 7.6), (X + lado * (20 + 2 * s(.2) + o * 10), 130 + y0 * .6 - o * 8, 7.4), (X + lado * (31 + 2.4 * s(.3) + o * 16), 150 - o * 22, 6.4), (X + lado * (49 + 2.6 * s(.4) + o * 14), 158 - o * 34, 5), (X + lado * (62 + 2 * s(.5) + o * 8), 151 - o * 44, 3.4), (X + lado * (56 + 2 * s(.6)), 144 - o * 52, 1.2)]
-        t.massa([c], CABELO, fio_, forca=.95, luz=-.02, sem=61 + lado)
-        t.massa([[(X + lado * 19, 122 + y0 * .7, 3.6), (X + lado * (31 + 2 * s(.25)), 134 - o * 14, 2.6), (X + lado * (38 + 2 * s(.35)), 146 - o * 20, .8)]], CABELO, fio_, forca=.9, luz=.10, sem=65 + lado)
+    # cabelo comprido, em mechas presas à cabeça do começo ao fim. Cai junto do corpo, afina e termina perto dos pés
+    for i, (raiz, meio, ponta, fim_, g) in enumerate(((-6, -15, -19, 150, 6.4), (6, 15, 19, 150, 6.4), (-7, -19, -26, 136, 5.4), (7, 19, 26, 136, 5.4), (-3, -9, -11, 158, 6), (3, 9, 11, 158, 6))):
+        lado = 1 if raiz > 0 else -1; o = p["solto"]; v = lambda q: (1.2 + i * .25) * s(q + i * .06) + lado * o * 7 * q; y1 = fim_ - o * 10 * (1 if i < 4 else .4)
+        t.massa([[(hx + raiz, hy - 3, 6.4), (hx + raiz * 1.4, hy + 14, g), (X + meio + v(.2), 86 + y0, g), (X + (meio + ponta) / 2 + v(.45), 112 + y0 * .8, g * .92), (X + ponta + v(.7), y1 - 16 + y0 * .6, g * .62), (X + ponta * .96 + v(.95), min(CHAO - 1, y1 + y0 * .6), .4)]], CABELO, mecha(61 + i), forca=.95, luz=(.02, -.06, -.16, -.22, -.12, -.18)[i], farpa=.7, sem=61 + i)
     # pernas juntas, pés para baixo: ela não pisa
     for lado, luz in ((1, -.10), (-1, .06)):
         t.massa([[(X + lado * 5, 100 + y0, 7), (X + lado * 5.4, 118 + y0, 5.8), (X + lado * 4.8, 136 + y0, 4.6), (X + lado * 4.4, 150 + y0, 3.4), (X + lado * 4, 160 + y0, 1.8)]], COURO, k.pele(31), luz=luz, sem=31 + lado)
@@ -123,7 +125,7 @@ def fellen(p):
         t.massa([[(x, y, r)]], GEMA, k.lisa, luz=.12, sem=51, forca=0)
     # braços, manoplas e ombreiras com chifre
     for lado, m_, luz in ((1, p["md"], -.12), (-1, p["me"], .06)):
-        ox, oy, mx, my = X + lado * 14, 66 + y0, m_[0] + p["tx"], m_[1] + y0; jx, jy = junta(ox, oy, mx, my, 21, 21, lado); a = math.atan2(my - jy, mx - jx); e = k.eixo(mx, my, a)
+        ox, oy, mx, my = X + lado * 14, 66 + y0, m_[0] + p["tx"], m_[1] + y0; jx, jy = junta(ox, oy, mx, my, 21, 21, lado if my < oy else -lado); a = math.atan2(my - jy, mx - jx); e = k.eixo(mx, my, a)
         t.massa([[(ox, oy, 5), (jx, jy, 4.2), ((jx + mx) / 2, (jy + my) / 2, 4.4), (mx, my, 3.4)]], COURO, k.pele(53), luz=luz, sem=53)
         t.massa([[((jx * 2 + mx) / 3, (jy * 2 + my) / 3, 4), ((jx + mx * 3) / 4, (jy + my * 3) / 4, 3.6)]], PRATA, k.lisa, luz=luz - .06, sem=55)
         for v in (-2.6, -.9, .9, 2.6):                                  # dedos em garra
@@ -141,17 +143,15 @@ def cabeca(t, p, x, y):
     t.massa([[P(0, -2, 6.4), P(0, 4, 5.2), P(0, 9.4, 2.8)]], MASCARA, k.lisa, luz=.16, sem=69, forca=0)                     # a máscara, comprida e lisa
     for lado in (-1, 1):                                                # franja repartida ao meio, que cai na frente
         t.massa([[P(lado * 1.4, -10, 2.6), P(lado * 6, -7, 3.4), P(lado * 8.4, 1, 3.4), P(lado * 9.4, 12, 3), P(lado * (9.6 + .8 * math.sin(f * TAU)), 25, 1.2)]], CABELO, mecha(71), luz=.10 if lado < 0 else -.02, sem=71 + lado)
-    for lado in (-1, 1):                                                # olheiras fundas; no golpe, a brasa
-        for u, w, q in ((1.6, -1, 3), (2.6, -1, 2), (3.6, -1.4, 2), (4.6, -2, 3), (1.8, 0, 1), (2.8, .2, 1), (3.8, 0, 1), (4.6, -.8, 2)): t.pt(*e(lado * u, w), MASCARA if q > 1 else VAZIO, 4 if q > 1 else 0, True)
-        for u in (1.4, 2.4, 3.4, 4.4): t.pt(*e(lado * u, -3 - (u - 1.4) * .5), MASCARA, 3, True)                             # sobrancelha dura
-        if p["olho"] > .5:
-            for u, q in ((2.2, 1), (3.2, 0), (4, 1)): t.pt(*e(lado * u, -.6), BRASA, q, True)
-        t.pt(*e(lado * 4.2, 3), MASCARA, 2, True); t.pt(*e(lado * 3.6, 5), MASCARA, 2, True)
-    for w in (0, 1, 2, 3): t.pt(*e(.8, w), MASCARA, 2, True)
-    t.pt(*e(-.6, 3.6), MASCARA, 3, True); t.pt(*e(.8, 3.8), MASCARA, 3, True)
-    for u in (-2, -1, 0, 1, 2): t.pt(*e(u, 6), COURO, 2 if abs(u) < 2 else 1, True)                                         # boca escura
-    for u in (-1, 0, 1): t.pt(*e(u, 7), COURO, 1, True)
-    t.pt(*e(-2.4, 2), VAZIO, 0, True)                                  # a sarda, embaixo do olho esquerdo dela
+    LETRA = {"0": (ROSTO_H, 0), "1": (ROSTO_H, 1), "2": (ROSTO_H, 2), "3": (ROSTO_H, 3), "b": (CABELO, 4), "l": (VAZIO, 0), "r": (GEMA, 1), "R": (BRASA, 0), "w": (MASCARA, 0), "v": (GEMA, 3), "V": (GEMA, 2), "t": (VAZIO, 0)}
+    for j, l in enumerate(FACE):                                        # um rosto de gente: sobrancelha, cílio, íris, nariz e boca
+        for i, c in enumerate(l):
+            if c in LETRA:
+                q = LETRA[c]
+                if c == "r" and p["olho"] > .5: q = (BRASA, 1)
+                t.pt(*e(i - 6, j - 8), *q)
+    if p["olho"] > .5:
+        for lado in (-1, 1): t.pt(*e(lado * 3, 0), BRASA, 0, True)
     if p["racha"]:
         x_, w = 3.6, -6.0
         while w < 9: t.pt(*e(x_, w), VAZIO, 0, True); w += .8; x_ += .8 * math.sin(w * 1.7)
@@ -166,15 +166,17 @@ def desfaz(im, q, sem=9):
 
 
 def partes():
-    B = BASE; s = lambda f, z=0.0: math.sin((f - z) * TAU); L = {}; F = fellen
-    fecha = muda(B, me=(90, 92), md=(110, 92), alto=.12, cab=.0); L["disfarce"] = [F(fecha), F(muda(fecha, f=.5))]
-    L["acordar"] = [F(fecha), F(muda(fecha, alto=.4, f=.2, me=(82, 98), md=(118, 98))), F(muda(B, alto=.9, olho=1, f=.4)), F(muda(B, alto=1, olho=1, f=.6, solto=.3))]
-    L["parado"] = [F(muda(B, dy=1.6 * s(i / 6), f=i / 6, me=(74 + s(i / 6), 104), md=(126 - s(i / 6), 104))) for i in range(6)]
-    L["andar"] = [F(muda(B, dy=-2 + 1.8 * s(i / 8), alto=.74 + .16 * s(i / 8), f=i / 8, cab=.35, tx=1.5, me=(68, 100 + s(i / 8)), md=(130, 96), solto=.35, olho=1)) for i in range(8)]
-    a = muda(B, dy=-5, alto=1, me=(66, 50), md=(134, 50), garra=1, olho=1, solto=.7, f=.1); L["aviso"] = [F(muda(a, alto=.86, me=(68, 66), md=(132, 66))), F(a), F(muda(a, dy=-7, f=.35, me=(64, 46), md=(136, 46), solto=.9))]
-    g = muda(B, dy=3, tx=5, alto=.8, me=(100, 112), md=(142, 84), garra=1.2, olho=1, cab=.6, solto=.6, f=.6); L["golpe"] = [F(muda(g, md=(140, 70), me=(92, 92))), F(g), F(muda(g, dy=2, md=(132, 104), me=(96, 118), f=.8, alto=.66))]
-    L["cansado"] = [F(muda(B, dy=4 + s(i / 3), alto=.34, cab=-.5, me=(84, 108), md=(116, 110), f=i / 3)) for i in range(3)]
-    d = muda(B, dy=5, alto=.26, cab=-.9, racha=1, me=(88, 58), md=(112, 60), garra=.6, f=.2); L["tonto"] = [F(d), F(muda(d, cab=-.7, dy=6, f=.6))]
-    fim = F(muda(d, cai=.5, alto=.14, dy=8)); L["morte"] = [F(d), F(muda(d, cai=.25, alto=.2)), fim] + [desfaz(fim, q) for q in (.30, .42, .54, .66, .80)]
-    h = muda(B, dy=2, tx=-4, alto=.5, cab=-.7, me=(70, 92), md=(120, 90), garra=.7, olho=1, f=.1); L["dano"] = [fx.clarao(F(h)), F(muda(h, tx=-3)), F(muda(B, tx=-1.5, cab=-.3)), F(B)]
-    return L
+    import chefes
+    B, s, F = BASE, chefes.s_, fellen; sai, entra = chefes.sai, chefes.entra; mix = lambda a, z, u: {n: tuple(p + (q - p) * u for p, q in zip(a[n], z[n])) if isinstance(a[n], tuple) else a[n] + (z[n] - a[n]) * u for n in a}
+    fecha = muda(B, me=(76, 104), md=(124, 104), alto=.12, cab=.0); alto_ = muda(B, dy=-7, alto=1.0, me=(64, 46), md=(136, 46), garra=1, olho=1, solto=.9); recua = muda(B, dy=4, alto=.40, me=(66, 96), md=(134, 96), olho=.6, tx=-3); baixo = muda(B, dy=4, tx=6, alto=.72, me=(62, 112), md=(146, 98), garra=1.2, olho=1, cab=.6, solto=.6); L = {}
+    flutua = lambda i, n, amp=1.8: dict(dy=amp * s(i / n), f=i / n)
+    L["disfarce"] = [F(fecha), F(muda(fecha, f=.5))]; L["acordar"] = [F(muda(mix(fecha, muda(B, alto=1.0, olho=1, solto=.3), sai(i / 5)), f=i / 6)) for i in range(6)]
+    L["parado"] = [F(muda(B, me=(70 + 2.6 * s(i / 12 + .2), 104 + 2.4 * s(i / 12 + .32)), md=(130 - 2.6 * s(i / 12 + .24), 104 + 2.4 * s(i / 12 + .38)), alto=.62 + .05 * s(i / 12 + .1), **flutua(i, 12))) for i in range(12)]
+    L["andar"] = [F(muda(B, dy=-2 + 2 * s(i / 12), alto=.74 + .20 * s(i / 12 + .1), f=i / 12, cab=.35, tx=1.5 + s(i / 12), me=(64 + 3 * s(i / 12 + .1), 98 + 4 * s(i / 12 + .2)), md=(134 + 3 * s(i / 12 + .2), 94 + 4 * s(i / 12 + .35)), solto=.35, olho=1)) for i in range(12)]
+    L["aviso"] = [F(muda(mix(B, recua, .9), f=.05)), F(muda(mix(recua, alto_, .28), f=.2))] + [F(muda(mix(recua, alto_, u), f=.3 + i * .12, tx=t)) for i, (u, t) in enumerate(((.72, -1), (1.06, 0), (1.0, .8), (1.02, -.8), (1.0, .8)))]
+    L["golpe"] = [F(muda(mix(alto_, baixo, u), f=.1 + i / 7)) for i, u in enumerate((.24, .72, 1.12, 1.05, .97, 1.0, .9))]
+    L["cansado"] = [F(muda(B, dy=4 + 1.6 * s(i / 8), alto=.34 + .03 * s(i / 8 + .2), cab=-.5, me=(71, 111 + 2 * s(i / 8 + .3)), md=(129, 112 + 2 * s(i / 8 + .4)), f=i / 8)) for i in range(8)]
+    d = muda(B, dy=5, alto=.26, cab=-.9, racha=1, me=(88, 58), md=(112, 60), garra=.6, f=.2); L["tonto"] = [F(muda(d, cab=-.8 + .15 * s(i / 6), dy=5.5 + s(i / 6), f=i / 6)) for i in range(6)]
+    cai = [F(muda(d, cai=.5 * entra(i / 5), alto=.26 - .12 * sai(i / 5), dy=5 + 3 * i / 5, f=.2 + i / 8)) for i in range(6)]; L["morte"] = cai + [desfaz(cai[-1], q) for q in (.28, .38, .50, .62, .74, .84)]
+    h = muda(B, dy=2, tx=-5, alto=.5, cab=-.7, me=(62, 84), md=(136, 80), garra=.7, olho=1, f=.1); L["dano"] = [fx.clarao(F(h)), F(muda(h, tx=-4)), F(muda(mix(h, B, .5), f=.2)), F(muda(mix(h, B, 1.1), f=.3)), F(B)]
+    return {n: [chefes.aura(q, chefes.SANGUE, i / len(l) + .1, 22, 61) for i, q in enumerate(l)] for n, l in L.items()}   # a mesma aura dos outros chefes

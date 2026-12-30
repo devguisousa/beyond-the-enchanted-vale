@@ -158,7 +158,7 @@ namespace EnchantedVale.Combat
             if (Phase == 4)
             {
                 Stand();
-                Loop(Motion.Dazed, 3f);
+                Loop(Motion.Dazed, 7f);
                 return;
             }
             if (act != null) return;
@@ -170,7 +170,7 @@ namespace EnchantedVale.Combat
                 {
                     Stand();
                     Face(ToHero.x);
-                    Loop(Motion.Idle, 5f);
+                    Loop(Motion.Idle, 9f);
                 }
             }
             else if (ToHero.magnitude > 3.4f) Walk(ToHero, data.Speed);
@@ -179,7 +179,7 @@ namespace EnchantedVale.Combat
             {
                 Stand();
                 Face(ToHero.x);
-                Loop(Motion.Idle, 5f);
+                Loop(Motion.Idle, 9f);
             }
             if (Now < nextAct) return;
             act = StartCoroutine(turn++ % 3 == 2 ? Half() : Here());

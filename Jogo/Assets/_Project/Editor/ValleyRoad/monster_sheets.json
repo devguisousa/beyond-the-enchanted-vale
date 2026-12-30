@@ -732,9 +732,9 @@
   },
   {
    "name": "metrius",
-   "width": 104,
-   "height": 120,
-   "feet": 7,
+   "width": 280,
+   "height": 222,
+   "feet": 8,
    "stride": 40,
    "motions": [
     {
@@ -745,47 +745,47 @@
     {
      "name": "acordar",
      "first": 2,
-     "count": 4
-    },
-    {
-     "name": "parado",
-     "first": 6,
      "count": 6
     },
     {
+     "name": "parado",
+     "first": 8,
+     "count": 12
+    },
+    {
      "name": "andar",
-     "first": 12,
-     "count": 8
+     "first": 20,
+     "count": 12
     },
     {
      "name": "aviso",
-     "first": 20,
-     "count": 3
+     "first": 32,
+     "count": 7
     },
     {
      "name": "golpe",
-     "first": 23,
-     "count": 3
+     "first": 39,
+     "count": 7
     },
     {
      "name": "cansado",
-     "first": 26,
-     "count": 3
-    },
-    {
-     "name": "tonto",
-     "first": 29,
-     "count": 2
-    },
-    {
-     "name": "morte",
-     "first": 31,
+     "first": 46,
      "count": 8
     },
     {
+     "name": "tonto",
+     "first": 54,
+     "count": 6
+    },
+    {
+     "name": "morte",
+     "first": 60,
+     "count": 12
+    },
+    {
      "name": "dano",
-     "first": 39,
-     "count": 4
+     "first": 72,
+     "count": 5
     }
    ]
   },
@@ -804,230 +804,53 @@
     {
      "name": "acordar",
      "first": 2,
-     "count": 4
-    },
-    {
-     "name": "parado",
-     "first": 6,
      "count": 6
     },
     {
+     "name": "parado",
+     "first": 8,
+     "count": 12
+    },
+    {
      "name": "andar",
-     "first": 12,
-     "count": 8
+     "first": 20,
+     "count": 12
     },
     {
      "name": "aviso",
-     "first": 20,
-     "count": 3
+     "first": 32,
+     "count": 7
     },
     {
      "name": "golpe",
-     "first": 23,
-     "count": 3
+     "first": 39,
+     "count": 7
     },
     {
      "name": "cansado",
-     "first": 26,
-     "count": 3
-    },
-    {
-     "name": "tonto",
-     "first": 29,
-     "count": 2
-    },
-    {
-     "name": "morte",
-     "first": 31,
+     "first": 46,
      "count": 8
     },
     {
+     "name": "tonto",
+     "first": 54,
+     "count": 6
+    },
+    {
+     "name": "morte",
+     "first": 60,
+     "count": 12
+    },
+    {
      "name": "dano",
-     "first": 39,
-     "count": 4
+     "first": 72,
+     "count": 5
     }
    ]
   },
   {
    "name": "dhormyn",
-   "width": 288,
-   "height": 200,
-   "feet": 8,
-   "stride": 60,
-   "motions": [
-    {
-     "name": "disfarce",
-     "first": 0,
-     "count": 2
-    },
-    {
-     "name": "acordar",
-     "first": 2,
-     "count": 4
-    },
-    {
-     "name": "parado",
-     "first": 6,
-     "count": 6
-    },
-    {
-     "name": "andar",
-     "first": 12,
-     "count": 8
-    },
-    {
-     "name": "aviso",
-     "first": 20,
-     "count": 3
-    },
-    {
-     "name": "golpe",
-     "first": 23,
-     "count": 3
-    },
-    {
-     "name": "cansado",
-     "first": 26,
-     "count": 3
-    },
-    {
-     "name": "tonto",
-     "first": 29,
-     "count": 2
-    },
-    {
-     "name": "morte",
-     "first": 31,
-     "count": 8
-    },
-    {
-     "name": "dano",
-     "first": 39,
-     "count": 4
-    }
-   ]
-  },
-  {
-   "name": "fyxes",
-   "width": 252,
-   "height": 190,
-   "feet": 6,
-   "stride": 50,
-   "motions": [
-    {
-     "name": "disfarce",
-     "first": 0,
-     "count": 2
-    },
-    {
-     "name": "acordar",
-     "first": 2,
-     "count": 4
-    },
-    {
-     "name": "parado",
-     "first": 6,
-     "count": 6
-    },
-    {
-     "name": "andar",
-     "first": 12,
-     "count": 8
-    },
-    {
-     "name": "aviso",
-     "first": 20,
-     "count": 3
-    },
-    {
-     "name": "golpe",
-     "first": 23,
-     "count": 3
-    },
-    {
-     "name": "cansado",
-     "first": 26,
-     "count": 3
-    },
-    {
-     "name": "tonto",
-     "first": 29,
-     "count": 2
-    },
-    {
-     "name": "morte",
-     "first": 31,
-     "count": 8
-    },
-    {
-     "name": "dano",
-     "first": 39,
-     "count": 4
-    }
-   ]
-  },
-  {
-   "name": "aluzius",
-   "width": 268,
-   "height": 210,
-   "feet": 6,
-   "stride": 44,
-   "motions": [
-    {
-     "name": "disfarce",
-     "first": 0,
-     "count": 2
-    },
-    {
-     "name": "acordar",
-     "first": 2,
-     "count": 4
-    },
-    {
-     "name": "parado",
-     "first": 6,
-     "count": 6
-    },
-    {
-     "name": "andar",
-     "first": 12,
-     "count": 8
-    },
-    {
-     "name": "aviso",
-     "first": 20,
-     "count": 3
-    },
-    {
-     "name": "golpe",
-     "first": 23,
-     "count": 3
-    },
-    {
-     "name": "cansado",
-     "first": 26,
-     "count": 3
-    },
-    {
-     "name": "tonto",
-     "first": 29,
-     "count": 2
-    },
-    {
-     "name": "morte",
-     "first": 31,
-     "count": 8
-    },
-    {
-     "name": "dano",
-     "first": 39,
-     "count": 4
-    }
-   ]
-  },
-  {
-   "name": "borius",
-   "width": 316,
+   "width": 348,
    "height": 250,
    "feet": 10,
    "stride": 60,
@@ -1040,47 +863,224 @@
     {
      "name": "acordar",
      "first": 2,
-     "count": 4
-    },
-    {
-     "name": "parado",
-     "first": 6,
      "count": 6
     },
     {
+     "name": "parado",
+     "first": 8,
+     "count": 12
+    },
+    {
      "name": "andar",
-     "first": 12,
-     "count": 8
+     "first": 20,
+     "count": 12
     },
     {
      "name": "aviso",
-     "first": 20,
-     "count": 3
+     "first": 32,
+     "count": 7
     },
     {
      "name": "golpe",
-     "first": 23,
-     "count": 3
+     "first": 39,
+     "count": 7
     },
     {
      "name": "cansado",
-     "first": 26,
-     "count": 3
-    },
-    {
-     "name": "tonto",
-     "first": 29,
-     "count": 2
-    },
-    {
-     "name": "morte",
-     "first": 31,
+     "first": 46,
      "count": 8
     },
     {
+     "name": "tonto",
+     "first": 54,
+     "count": 6
+    },
+    {
+     "name": "morte",
+     "first": 60,
+     "count": 12
+    },
+    {
      "name": "dano",
+     "first": 72,
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "fyxes",
+   "width": 428,
+   "height": 306,
+   "feet": 8,
+   "stride": 50,
+   "motions": [
+    {
+     "name": "disfarce",
+     "first": 0,
+     "count": 2
+    },
+    {
+     "name": "acordar",
+     "first": 2,
+     "count": 6
+    },
+    {
+     "name": "parado",
+     "first": 8,
+     "count": 12
+    },
+    {
+     "name": "andar",
+     "first": 20,
+     "count": 12
+    },
+    {
+     "name": "aviso",
+     "first": 32,
+     "count": 7
+    },
+    {
+     "name": "golpe",
      "first": 39,
-     "count": 4
+     "count": 7
+    },
+    {
+     "name": "cansado",
+     "first": 46,
+     "count": 8
+    },
+    {
+     "name": "tonto",
+     "first": 54,
+     "count": 6
+    },
+    {
+     "name": "morte",
+     "first": 60,
+     "count": 12
+    },
+    {
+     "name": "dano",
+     "first": 72,
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "aluzius",
+   "width": 300,
+   "height": 220,
+   "feet": 8,
+   "stride": 44,
+   "motions": [
+    {
+     "name": "disfarce",
+     "first": 0,
+     "count": 2
+    },
+    {
+     "name": "acordar",
+     "first": 2,
+     "count": 6
+    },
+    {
+     "name": "parado",
+     "first": 8,
+     "count": 12
+    },
+    {
+     "name": "andar",
+     "first": 20,
+     "count": 12
+    },
+    {
+     "name": "aviso",
+     "first": 32,
+     "count": 7
+    },
+    {
+     "name": "golpe",
+     "first": 39,
+     "count": 7
+    },
+    {
+     "name": "cansado",
+     "first": 46,
+     "count": 8
+    },
+    {
+     "name": "tonto",
+     "first": 54,
+     "count": 6
+    },
+    {
+     "name": "morte",
+     "first": 60,
+     "count": 12
+    },
+    {
+     "name": "dano",
+     "first": 72,
+     "count": 5
+    }
+   ]
+  },
+  {
+   "name": "borius",
+   "width": 376,
+   "height": 254,
+   "feet": 10,
+   "stride": 60,
+   "motions": [
+    {
+     "name": "disfarce",
+     "first": 0,
+     "count": 2
+    },
+    {
+     "name": "acordar",
+     "first": 2,
+     "count": 6
+    },
+    {
+     "name": "parado",
+     "first": 8,
+     "count": 12
+    },
+    {
+     "name": "andar",
+     "first": 20,
+     "count": 12
+    },
+    {
+     "name": "aviso",
+     "first": 32,
+     "count": 7
+    },
+    {
+     "name": "golpe",
+     "first": 39,
+     "count": 7
+    },
+    {
+     "name": "cansado",
+     "first": 46,
+     "count": 8
+    },
+    {
+     "name": "tonto",
+     "first": 54,
+     "count": 6
+    },
+    {
+     "name": "morte",
+     "first": 60,
+     "count": 12
+    },
+    {
+     "name": "dano",
+     "first": 72,
+     "count": 5
     }
    ]
   }
