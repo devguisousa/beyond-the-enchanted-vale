@@ -256,7 +256,7 @@ Conferido no código em 30/12/2026.
 - Colinas, Campo Raso e Serra Alta ainda repetem o mesmo molde (etapa 8).
 
 **Não existe**
-- As cinco habilidades e os finais que dependem delas, estado emocional do protagonista, clima, culinária, pesca, ferimentos, romance, bestiário, cartas e mural, Novo Jogo+ e duas secundárias do capítulo 1 (Cheiro de chuva e Uma partida).
+- As cinco habilidades e os finais que dependem delas, clima, culinária, pesca, ferimentos, romance, bestiário, cartas e mural, Novo Jogo+ e duas secundárias do capítulo 1 (Cheiro de chuva e Uma partida).
 
 ## 5. Problemas conhecidos
 | Problema | Detalhe | Tratado na fase |
