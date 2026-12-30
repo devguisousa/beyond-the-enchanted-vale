@@ -29,6 +29,7 @@ namespace EnchantedVale.EditorTools
             ["morgana"] = 1.12f, ["viajante"] = 0.93f, ["marina"] = 1.18f, ["eleanor"] = 1.14f, ["cecilia"] = 1.26f, ["vessa"] = 1.1f, ["hazel"] = 1.16f, ["rosa"] = 1.24f, ["teresa"] = 1.2f, ["ysla"] = 1.13f,
             ["garrick"] = 0.74f, ["bento"] = 0.82f, ["orvell"] = 0.88f, ["davi"] = 0.9f, ["thorne"] = 0.76f, ["otavio"] = 0.8f, ["jonas"] = 0.85f,
             ["ambrose"] = 0.78f, ["sebastiao"] = 0.72f, ["maelis"] = 1.04f, ["edith"] = 1.02f, ["dalva"] = 0.98f, ["naevra"] = 0.95f,
+            ["estranha"] = 1.02f, // a mesma da Fellen: é ela, disfarçada
         };
 
         static DialogueData TextFor(string key)

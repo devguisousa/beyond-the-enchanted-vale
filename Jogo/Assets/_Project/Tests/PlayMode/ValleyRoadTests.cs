@@ -135,13 +135,14 @@ namespace EnchantedVale.Tests
             StringAssert.StartsWith("Para a esquerda", box.Session.Line);
         }
 
+        /// <summary>No modo Teste, a estrada do lago não tem cerca. Na história, quem cuida disso é NaHistoriaAEstradaDoLagoTemCerca.</summary>
         [UnityTest]
-        public IEnumerator EstradaDoSulEstaFechada()
+        public IEnumerator EstradaDoSulPassaNoTeste()
         {
             yield return Place(34.6f, 24f);
             Hold(Key.S);
             yield return new WaitForSeconds(2f);
-            Assert.Greater(player.transform.position.y, MapHeight - 25.6f);
+            Assert.Less(player.transform.position.y, MapHeight - 25.6f);
         }
 
         [UnityTest]
@@ -2538,7 +2539,7 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(ending, stageDirector.AnswerTo("edith"));
             Assert.IsNull(GoalNow("marcos"));
 
-            Only<PlaceDoor>("frente").Interact(player);
+            PlaceDoor.Between("capela", "mata", "frente").Interact(player); // a clínica do vilarejo também tem porta da frente
             yield return Settle("mata");
             player.Teleport(RegionGate.Between("mata", "vila").transform.position);
             for (float limit = Time.time + 25f; (loader.Loaded != null || loader.IsBusy) && Time.time < limit;) yield return null;
