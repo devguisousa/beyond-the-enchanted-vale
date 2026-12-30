@@ -27,8 +27,9 @@ namespace EnchantedVale.EditorTools
 
         [Serializable] class RegionList { public RegionLayout[] regions; public Ruin[] ruins; }
         /// <summary>Uma construção de Arte/pixellab/ruinas.py. x e y a partir do meio da base, em pixels.</summary>
-        [Serializable] class Ruin { public string name, changesTo, snuffsTo, sound; public int frames; public float sort, covers, width, height, light, lightX, lightY, lightRadius; public Box[] solids; }
-        [Serializable] class RegionLayout : Layout { public string id, title; public int minLevel, maxLevel; public float logX, logY, shoalX, shoalY; public Placement[] monsters, ores, texts; public Box[] solids, shoalSolids; public ChestSpot[] chests; public GateSpot[] gates; }
+        [Serializable] class Ruin { public string name, changesTo, snuffsTo, sound, tint; public int frames; public float sort, covers, width, height, light, lightX, lightY, lightRadius; public Box[] solids; }
+        [Serializable] class RegionLayout : Layout { public ReliefSpot[] relief; public string id, title; public int minLevel, maxLevel; public float logX, logY, shoalX, shoalY; public Placement[] monsters, ores, texts; public Box[] solids, shoalSolids; public ChestSpot[] chests; public GateSpot[] gates; }
+        [Serializable] class ReliefSpot { public string art; public float x, y; }
         [Serializable] class ChestSpot { public float x, baseY; public int coins, count; public string item; }
         [Serializable] class GateSpot { public string to, side; public float x, y, insideX, insideY; }
 
@@ -147,6 +148,7 @@ namespace EnchantedVale.EditorTools
             var root = new GameObject("Region " + region.id).transform;
             string art = $"{RegionArt}/{region.id}";
             BuildGround(art, art);
+            BuildRelief(root, region, art);
             BuildRegionObjects(root, region, art);
             if (region.water is { Length: > 0 }) BuildWater(art, root);
             var walls = new GameObject("Walls");
@@ -211,6 +213,18 @@ namespace EnchantedVale.EditorTools
             BuildLurker(root, art, region.id == "mata");
         }
 
+        /// <summary>Os paredões de pedra, desenhados sobre o chão e por baixo de tudo. Quem barra a passagem são as paredes da região.</summary>
+        static void BuildRelief(Transform root, RegionLayout region, string art)
+        {
+            foreach (var cliff in region.relief ?? Array.Empty<ReliefSpot>())
+            {
+                var sprite = ArtImporter.ImportSingle($"{art}/{cliff.art}.png");
+                var face = NewSprite(cliff.art, sprite, -60);
+                face.transform.SetParent(root, false);
+                face.transform.position = ToWorld(cliff.x + sprite.pivot.x, cliff.y + sprite.rect.height - sprite.pivot.y);
+            }
+        }
+
         static Vector3 Snap(Vector3 place) => new(Mathf.Round(place.x * Ppu) / Ppu, Mathf.Round(place.y * Ppu) / Ppu);
 
         static void BuildRegionObjects(Transform root, RegionLayout region, string art)
@@ -246,7 +260,7 @@ namespace EnchantedVale.EditorTools
         {
             var frames = Enumerable.Range(0, Mathf.Max(1, ruin.frames)).Select(i => RuinSprite(art, ruin.name + (ruin.frames > 0 ? "_" + i : ""), ruin.sort)).ToArray();
             bool flat = ruin.solids.Length == 0;
-            var image = LifeSprite(root, ruin.name, frames[0], flat ? -45 : 0, place);
+            var image = LifeSprite(root, ruin.name, frames[0], ruin.name.StartsWith("musgo") ? -47 : flat ? -45 : 0, place);
             if (ruin.frames > 0) Animate(image.gameObject, frames, ruin.name is "mesa" or "altar" ? 7f : 5f);
             if (File.Exists($"{art}/{ruin.name}_sombra.png"))
             {
@@ -263,7 +277,7 @@ namespace EnchantedVale.EditorTools
             UnityEngine.Rendering.Universal.Light2D flame = null;
             if (ruin.light > 0f)
             {
-                flame = NewLight(image.gameObject, "Flame", UnityEngine.Rendering.Universal.Light2D.LightType.Point, new Color(1f, 0.62f, 0.3f), ruin.light);
+                flame = NewLight(image.gameObject, "Flame", UnityEngine.Rendering.Universal.Light2D.LightType.Point, FlameColor(ruin.tint), ruin.light);
                 flame.transform.localPosition = new Vector3(ruin.lightX, ruin.lightY) / Ppu;
                 flame.pointLightInnerRadius = 0.2f;
                 flame.pointLightOuterRadius = ruin.lightRadius;
@@ -283,6 +297,8 @@ namespace EnchantedVale.EditorTools
             sound.FindProperty("sound").intValue = (int)Enum.Parse(typeof(Sfx), ruin.sound);
             sound.ApplyModifiedPropertiesWithoutUndo();
         }
+
+        static Color FlameColor(string tint) => tint switch { "roxo" => new Color(0.66f, 0.42f, 1f), "ciano" => new Color(0.4f, 0.9f, 1f), _ => new Color(1f, 0.62f, 0.3f) };
 
         static Sprite RuinSprite(string art, string name, float sort) => ArtImporter.ImportSingle($"{art}/{name}.png", 0.5f, sort);
 

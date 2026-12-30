@@ -233,25 +233,28 @@ Só personagens adultos elegíveis podem ter romance.
 - História e poderes dos cinco chefes. Nomes e traços iniciais estão em `ROTEIRO.md`.
 
 ## 4. O que existe hoje
-Conferido no código em 28/12/2026.
+Conferido no código em 30/12/2026.
 
 **Funciona**
-- Movimento em 8 direções, corrida, câmera, relógio de 16 minutos por dia, luz e noite.
+- História do capítulo 1 ao 10: 98 missões, contando as secundárias, 277 cenas e 66 escolhas.
+- Movimento em 8 direções, corrida, câmera, relógio, luz e noite.
 - Criação do protagonista: corpo, pele, penteado, cores, roupa e acessórios. Roupas e armaduras achadas no jogo ainda não mudam o visual.
-- Combate com dez armas, escudo, esquiva, especiais, magia de três elementos, fraquezas e seis criaturas.
+- Combate com dez tipos de arma, escudo, esquiva, especiais, magia de três elementos, fraquezas, dez criaturas e seis chefes com regra própria.
 - Nível até 200, 12 talentos, desgaste, quatro qualidades e ferraria.
-- Horta, mineração, loja, mochila, presentes e páginas de pessoas.
-- Vilarejo com 29 moradores com rotina. Interiores: casa, estalagem e biblioteca.
-- Gruta de aprender, ruína de teste e cinco regiões, estas só no modo Teste.
+- Horta, mineração, duas bancas, mochila, baús, presentes, gestos e página de pessoas com lembranças.
+- Vilarejo com 29 moradores com rotina, que escurece com a história e volta no fim.
+- Seis regiões, quinze lugares que se exploram por dentro e a gruta de aprender. A ruína é só do modo Teste.
 - Mapa do mundo, 16 espaços de salvamento, menu, configurações, música por lugar e hora.
 
 **Incompleto**
-- Relações: a página Pessoas mostra uma palavra, os gostos descobertos e as lembranças (144). Por dentro, a confiança continua contada como antes. Os gestos (108) estão na tecla C. Faltam as perguntas dos moradores.
-- Cenas da história: duas, a chegada e a primeira noite. Só dentro delas há escolhas.
-- Roda de feitiços: as regras existem e têm testes, mas nada no jogo as usa.
+- Escolhas: 35 das 66 só mudam a resposta na hora. Nada volta a lembrar delas (etapa 2).
+- Relações: só sobem, e só mudam falas, reações e gestos (etapa 2).
+- Criaturas: só o Sineiro ouve barulho (etapa 5).
+- Roda de feitiços: as regras existem e têm testes, mas nada no jogo as usa (etapa 7).
+- Colinas, Campo Raso e Serra Alta ainda repetem o mesmo molde (etapa 8).
 
 **Não existe**
-- Duas missões secundárias do capítulo 1 (Cheiro de chuva e Uma partida), cartas e mural, as cinco habilidades dos finais, chefes, as oito cavernas, clima, eventos, romance, pesca, culinária, bestiário, finais e Novo Jogo+.
+- As cinco habilidades e os finais que dependem delas, estado emocional do protagonista, clima, culinária, pesca, ferimentos, romance, bestiário, cartas e mural, Novo Jogo+ e duas secundárias do capítulo 1 (Cheiro de chuva e Uma partida).
 
 ## 5. Problemas conhecidos
 | Problema | Detalhe | Tratado na fase |

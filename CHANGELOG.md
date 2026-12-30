@@ -1,5 +1,11 @@
 # Mudanças
 
+## 2026-12-30
+- Mata Calada refeita: dá para ver paredões de pedra, uma arcada de encapuzados na entrada, a estufa e os canteiros da Morgana, uma aldeia engolida pelas raízes, o brejo com água de verdade, um tanque élfico, a toca, a torre de vigia e o santuário. São 19 textos novos.
+- Na Mata, a distância média até algo interessante caiu de 6,3 para 5,0 tiles, e os trechos vazios, de 26% para 11%.
+- Quem passa pela arcada e volta depois encontra alguém no pedestal que estava vazio.
+- Corrigido: sete pontos de cena dos capítulos 7 a 10 em cima de arbusto ou pedra, e duas falas compridas demais para a caixa.
+
 ## 2026-12-29
 - A história está completa, do capítulo 1 ao 10.
 - Capítulo 7, A Noite da Captura, com nove missões: o degrau que sobrou, o coreto reconstruído, o último dia bom, a melhor festa do ano e o músico que ninguém viu chegar.

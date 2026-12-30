@@ -7367,7 +7367,7 @@ lina feliz: Aí eu aperto uma!
 lina surpresa: Tem luz em TUDO.
 @espera 1.6
 @poe miguel a:40.35,44.1 sul
-@poe dalva a:43.4,45.4 sul
+@poe dalva a:43.2,45.2 sul
 dalva feliz: Chegaram! Gente, chegaram!
 miguel: LINA! Você tem SETE bolsos?
 lina feliz: E dois tão VAZIOS!
@@ -7412,7 +7412,7 @@ maelis surpresa: Tá?
 heroi: Tá MUITO boa.
 @espera 1.4
 maelis triste: É a primeira que eu faço sem pensar em outra coisa. Em... quantos anos, Edith?
-@poe edith a:45.6,43 oeste
+@poe edith a:45.6,42.7 oeste
 edith calma: Não conta. Hoje não conta.
 @espera 1.2
 maelis feliz: Hoje não conta.
@@ -7475,7 +7475,7 @@ ninguem: Alguém já está tocando. Um homem de chapéu, no coreto. Ninguém viu
 miguel: Eu conheço essa!
 ninguem: Todo mundo conhece essa.
 @espera 2
-@&anda dalva a:43.6,45.6 1
+@&anda dalva a:43.5,45.9 1
 @&anda garrick a:38.6,44.4 1
 @anda marina a:41.4,44.6 1
 ninguem: Eles dançam. Todos no mesmo passo. Ninguém ri mais.
@@ -7566,7 +7566,7 @@ ninguem: Tem uma luz do lado da rua. Uma luz de janela, onde não tem casa.
 [cap_borius]
 @segue heroi
 @silencio 240
-@poe heroi a:47.6,49 norte
+@poe heroi a:47.7,48.7 norte
 @espera 1.4
 @som FarCreak
 @espera 1.6
@@ -7793,7 +7793,7 @@ heroi: Se é pra me comprar, que seja na frente de todo mundo.
 @poe dalva a:45.6,43.8 oeste
 @poe thorne a:38.8,45 leste
 @poe rowan a:39.6,46 leste
-@poe eleanor a:45.4,45.4 oeste
+@poe eleanor a:45.2,45.2 oeste
 @poe heroi a:42,47.4 norte
 @claro
 @espera 1
@@ -7995,7 +7995,7 @@ fyxes: A menina me pediu uma coisa. Que, se eu encontrasse você, dissesse "dois
 @poe thorne a:38.8,45 leste
 @poe rowan a:39.6,46 leste
 @poe miguel a:41,44 sul
-@poe cecilia a:46,45.2 oeste
+@poe cecilia a:46.1,44.9 oeste
 @poe heroi a:42,47 norte
 @claro
 @espera 1
@@ -8182,7 +8182,8 @@ dalva: Ele foi dançando. Achou que o casaco do irmão era presente.
 @espera 4
 heroi: E o meu pai?
 @espera 2
-dalva: Acordou sem casaco e entendeu tudo. Nunca mais me chamou de mãe. Foi embora assim que pôde, e fez bem. E eu disse a todo mundo que nunca tive filho nenhum, porque, se eu tivesse tido, eu ia ter que dizer quantos.
+dalva: Acordou sem casaco e entendeu tudo. Nunca mais me chamou de mãe. Foi embora assim que pôde, e fez bem.
+dalva: E eu disse a todo mundo que nunca tive filho nenhum, porque, se eu tivesse tido, eu ia ter que dizer quantos.
 @espera 4
 dalva triste: Quando vocês dois chegaram, eu quis avisar. Eu quis todo dia. E todo dia eu fiz sopa.
 @espera 3
@@ -8271,7 +8272,8 @@ morgana triste: Ela passou por aqui. A que era minha. Passou, e parou, e eu cons
 @espera 2.6
 heroi: Você pode falar agora?
 @espera 1.6
-morgana: Uma parte. Os Elfos não trancaram um monstro. Eles trancaram alguém que dizia a verdade sobre eles. Ele passou tanto tempo lá embaixo, ouvindo ninguém, que virou exatamente o que eles diziam que ele era.
+morgana: Uma parte. Os Elfos não trancaram um monstro. Eles trancaram alguém que dizia a verdade sobre eles.
+morgana: Ele passou tanto tempo lá embaixo, ouvindo ninguém, que virou exatamente o que eles diziam que ele era.
 @espera 2.6
 heroi: Isso não desculpa nada.
 morgana brava: Não. Não desculpa nem um dia. Explica a fechadura.
@@ -8470,7 +8472,7 @@ heroi: Boa noite, Lina.
 @hora 10
 @poe heroi a:47.6,48.4 norte
 @poe garrick a:45.6,48.6 leste
-@poe rowan a:45.8,49.6 leste
+@poe rowan a:45.8,49.2 leste
 @poe marina a:49.6,48.6 oeste
 @poe miguel a:49.8,49.6 oeste
 @poe thorne a:46.4,50.2 norte

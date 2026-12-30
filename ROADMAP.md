@@ -12,9 +12,22 @@ Uma fase por vez (decisão 117). Cada uma é detalhada e aprovada antes de come�
 | 5 | Capítulos 2 a 5, primeira caverna e Metrius | 3 e 4 | Muito alta | Essencial | Caverna e chefe completos servem de modelo | Capítulos 2 a 4 prontos, a completar depois da história principal (187). Capítulo 5 pronto, com dez missões, os Jardins de Pedra e Metrius. Capítulo 6 pronto, com dez missões, o Lago Fundo, o porto afundado e Fellen. Capítulos 2 a 4 completados com oito missões cada. Capítulos 7 a 10 jogáveis do começo ao fim, com cinco lugares e quatro chefes. Falta a mudança de mapa em Mata, Colinas, Campo e Serra |
 | 6 | Clima, eventos, interiores e moradores de fora | 3 | Média | Importante | Cada região tem atividade própria | Não começou |
 | 6b | Estruturas exploráveis: interiores, andares, segredos e puzzles, em quatro escalas (regras em `CLAUDE.md`) | 1 e 5 | Muito alta | Importante | Uma estrutura de cada escala serve de modelo, aprovada antes de repetir | Em andamento. Prontas: Capela Afundada (média, o modelo) e a serraria do Bosque Dourado (média). Faltam Colinas, Campo Raso, Serra Alta e as regiões que ainda não existem |
-| 7 | Demais capítulos, regiões, chefes e finais | 5 | Muito alta | Essencial | A história termina | Não começou |
+| 7 | Demais capítulos, regiões, chefes e finais | 5 | Muito alta | Essencial | A história termina | Os dez capítulos têm começo e fim, com seis chefes. Faltam os finais que dependem das cinco habilidades (fase 2) |
 | 8 | Segredo dos brinquedos (112), pesca, culinária e romance | 5 | Média | Importante | Cada um serve à progressão | Não começou |
 | 9 | Bestiário e decoração da casa | 7 | Baixa | Opcional | Aprovação do diretor | Não começou |
+
+## Evolução aprovada em 30/12/2026 (decisão 207)
+| Etapa | O que entra | Estado |
+|---|---|---|
+| 0 | Mata Calada, protótipo da melhoria visual | Pronta, à espera da validação do diretor |
+| 1 | Acontecimentos vivos: o vilarejo segue sem o protagonista | Em andamento |
+| 2 | Escolhas que voltam, e relações que esfriam e se consertam | Não começou |
+| 3 | Mente do protagonista: medo, culpa, solidão e pensamentos | Não começou |
+| 4 | Cinco habilidades e os finais que dependem delas | Não começou |
+| 5 | Criaturas e bichos que percebem ruído, luz e rastro | Não começou |
+| 6 | Clima, economia, cozinha e remédios | Não começou |
+| 7 | Ferimentos, furtividade e magia fora do combate | Não começou |
+| 8 | Colinas, Campo Raso, Serra Alta, vilarejo e interiores, um por vez | Depende da validação da etapa 0 |
 
 ## Proposta: congelar por enquanto
 As quatro regiões que faltam, as armas 12 a 30, a roda de feitiços e os monstros novos. Continuam aprovados, mas não aproximam a história de ficar pronta.
