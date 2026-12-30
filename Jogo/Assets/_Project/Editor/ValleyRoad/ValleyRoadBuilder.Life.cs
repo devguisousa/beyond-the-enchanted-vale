@@ -281,7 +281,7 @@ namespace EnchantedVale.EditorTools
             ("otavio", "", new(0.58f, 0.78f, 0.82f), 0f), ("caio", "", new(0.62f, 0.82f, 0.62f), 0f), ("hazel", "", new(0.88f, 0.54f, 0.62f), 0f), ("bento", "", new(0.94f, 0.80f, 0.48f), 0f), ("wren", "", new(0.62f, 0.70f, 0.94f), 0f),
             ("tomas", "", new(0.94f, 0.60f, 0.42f), 0f), ("livia", "", new(0.76f, 0.80f, 0.50f), 0f), ("rosa", "", new(0.96f, 0.64f, 0.52f), 0f), ("teresa", "", new(0.58f, 0.82f, 0.80f), 0f), ("eleanor", "", new(0.58f, 0.70f, 0.94f), 0f),
             ("orvell", "", new(0.72f, 0.82f, 0.52f), 0f), ("davi", "", new(0.90f, 0.66f, 0.42f), 0f), ("vessa", "", new(0.94f, 0.54f, 0.46f), 0f), ("ysla", "", new(0.74f, 0.68f, 0.94f), 0f), ("naevra", "", new(0.60f, 0.78f, 0.72f), 0f), ("jonas", "", new(0.90f, 0.60f, 0.60f), 0f),
-            ("estranha", "", new(0.66f, 0.86f, 0.90f), 0f), ("fellen", "Fellen", new(0.94f, 0.46f, 0.42f), 1.02f), ("voz", "Voz da Marina", new(0.52f, 0.84f, 0.78f), 1.18f), ("metrius", "Metrius", new(0.62f, 0.89f, 0.94f), 1.2f), ("menino", "Um menino", new(0.93f, 0.82f, 0.60f), 1.5f), ("riscada", "...", new(0.70f, 0.66f, 0.62f), 1.62f), ("ninguem", " ", new(0.7f, 0.66f, 0.62f), 0.9f),
+            ("estranha", "", new(0.66f, 0.86f, 0.90f), 0f), ("fellen", "Fellen", new(0.94f, 0.46f, 0.42f), 1.02f), ("voz", "Voz da Marina", new(0.52f, 0.84f, 0.78f), 1.18f), ("borius", "Borius", new(0.78f, 0.76f, 1f), 0.62f), ("metrius", "Metrius", new(0.62f, 0.89f, 0.94f), 1.2f), ("menino", "Um menino", new(0.93f, 0.82f, 0.60f), 1.5f), ("riscada", "...", new(0.70f, 0.66f, 0.62f), 1.62f), ("ninguem", " ", new(0.7f, 0.66f, 0.62f), 0.9f),
             ("letra_redonda", "Letra redonda", new(0.78f, 0.62f, 0.90f), 1.35f), ("letra_miuda", "Letra miúda", new(0.62f, 0.74f, 0.86f), 0.95f), ("letra_torta", "Letra torta", new(0.94f, 0.60f, 0.54f), 1.5f), ("letra_pai", "Letra apertada", new(0.72f, 0.78f, 0.62f), 0.86f),
         };
 
@@ -342,6 +342,7 @@ namespace EnchantedVale.EditorTools
             BuildLinaDays();
             BuildLostBandstand(hero, director);
             BuildEdithAway(hero, director);
+            BuildCaptureNight();
             var orders = GameObject.Find("Thorne").AddComponent<CarpenterOrders>();
             SetReferences(orders, ("director", director));
             var orderData = new SerializedObject(orders);
@@ -361,25 +362,28 @@ namespace EnchantedVale.EditorTools
             Vector3 In(float x, float y) => Snap(new Vector3(VillageOrigin.x + x, top - y));
             Sprite[] Frames(string art, float bottom) => Directory.GetFiles(VillageArt, art + "_??.png").OrderBy(f => f, StringComparer.Ordinal).Select(f => ArtImporter.ImportSingle(f.Replace('\\', '/'), 0.5f, bottom)).ToArray();
 
-            var root = new GameObject("Festival").transform;
-            SpriteRenderer Prop(string name, Sprite sprite, Vector3 place, int order = 0)
+            foreach (var (from, until) in new[] { ("dia_da_festa", "depois_da_festa"), ("FestaGrande", "Capitulo:8") })
             {
-                var prop = NewSprite(name, sprite, order);
-                prop.transform.SetParent(root, false);
-                prop.transform.position = place;
-                return prop;
+                var root = new GameObject("Festival").transform;
+                SpriteRenderer Prop(string name, Sprite sprite, Vector3 place, int order = 0)
+                {
+                    var prop = NewSprite(name, sprite, order);
+                    prop.transform.SetParent(root, false);
+                    prop.transform.position = place;
+                    return prop;
+                }
+                var bunting = Frames("bandeirinhas", 0f);
+                foreach (var (x, y) in new[] { (38.8f, 37.4f), (45.2f, 37.4f), (42f, 45.6f) }) Animate(Prop("Bunting", bunting[0], In(x, y), 6).gameObject, bunting, 6f);
+                foreach (float x in new[] { 38.55f, 45.45f }) AddBox(Prop("Pole", ArtImporter.ImportSingle(VillageArt + "/mastro.png", 0.5f, 2f), In(x, 47f)).gameObject, new Rect(-4f, 0f, 8f, 6f), 2f);
+                AddBox(Prop("Pie Table", ArtImporter.ImportSingle(VillageArt + "/mesa_festa.png", 0.5f, 5f), In(45.1f, 41.7f)).gameObject, new Rect(-50f, 0f, 100f, 16f), 5f);
+                var fire = Frames("fogueira", 6f);
+                var bonfire = Prop("Bonfire", fire[0], In(39.1f, 42.6f));
+                bonfire.sharedMaterial = unlit;
+                Animate(bonfire.gameObject, fire, 9f);
+                AddBox(bonfire.gameObject, new Rect(-20f, 0f, 40f, 12f), 6f);
+                Glow(bonfire.transform, "Bonfire Light", bonfire.transform.position + Vector3.up * 0.7f, new Color(1f, 0.62f, 0.28f), 1.2f, 9f).gameObject.AddComponent<FireFlicker>();
+                During(root.gameObject, from, until);
             }
-            var bunting = Frames("bandeirinhas", 0f);
-            foreach (var (x, y) in new[] { (38.8f, 37.4f), (45.2f, 37.4f), (42f, 45.6f) }) Animate(Prop("Bunting", bunting[0], In(x, y), 6).gameObject, bunting, 6f);
-            foreach (float x in new[] { 38.55f, 45.45f }) AddBox(Prop("Pole", ArtImporter.ImportSingle(VillageArt + "/mastro.png", 0.5f, 2f), In(x, 47f)).gameObject, new Rect(-4f, 0f, 8f, 6f), 2f);
-            AddBox(Prop("Pie Table", ArtImporter.ImportSingle(VillageArt + "/mesa_festa.png", 0.5f, 5f), In(45.1f, 41.7f)).gameObject, new Rect(-50f, 0f, 100f, 16f), 5f);
-            var fire = Frames("fogueira", 6f);
-            var bonfire = Prop("Bonfire", fire[0], In(39.1f, 42.6f));
-            bonfire.sharedMaterial = unlit;
-            Animate(bonfire.gameObject, fire, 9f);
-            AddBox(bonfire.gameObject, new Rect(-20f, 0f, 40f, 12f), 6f);
-            Glow(bonfire.transform, "Bonfire Light", bonfire.transform.position + Vector3.up * 0.7f, new Color(1f, 0.62f, 0.28f), 1.2f, 9f).gameObject.AddComponent<FireFlicker>();
-            During(root.gameObject, "dia_da_festa", "depois_da_festa");
 
             var turns = Frames("corda", 6f);
             var rope = NewSprite("Skipping Rope", turns[0], 0);
@@ -405,28 +409,31 @@ namespace EnchantedVale.EditorTools
 
             BuildNpc("Estranha", Root + "/Art/Characters/Estranha", "estranha", 1f, 1.15f, 62f, TextFor("estranha"), hero, new Vector3(-60f, -64f, 5f));
 
-            var party = new GameObject("Festival Guests").AddComponent<Gathering>();
-            SetReferences(party, ("player", hero), ("director", director), ("time", time));
-            var data = new SerializedObject(party);
-            data.FindProperty("from").stringValue = "Cena:festa";
-            data.FindProperty("until").stringValue = "Cena:oito_horas";
-            data.FindProperty("excuse").stringValue = "A festa ainda não acabou.";
-            var guests = new (string who, float x, float y, float lookX, float lookY)[]
+            foreach (var (from, until) in new[] { ("Cena:festa", "Cena:oito_horas"), ("Cena:cap_chegada", "LinaLevada") })
             {
-                ("Dalva", 42.6f, 41.4f, 0f, -1f), ("Maelis", 44.3f, 42.8f, -0.4f, -1f), ("Cecilia", 44.4f, 38.6f, -0.3f, -1f), ("Garrick", 37.1f, 41.4f, 1f, 0f), ("Hazel", 36.4f, 42.3f, 1f, 0f), ("Rowan", 37.3f, 43.9f, 1f, 0.4f),
-                ("Marina", 40.4f, 41.1f, 0f, -1f), ("Otavio", 41.3f, 40.9f, 0f, -1f), ("Miguel", 40.35f, 44.1f, 1f, 0f), ("Clara", 43.65f, 44.1f, -1f, 0f), ("Lina", 40.4f, 45.8f, 0f, 1f), ("Wren", 39f, 46.2f, 0.6f, 1f), ("Tomas", 37.8f, 46f, 1f, 0.6f),
-                ("Sebastiao", 46.6f, 39.72f, 0f, -1f), ("Bento", 38.2f, 41f, 0.5f, -1f), ("Teresa", 44.9f, 40.2f, 0f, -1f), ("Caio", 36.6f, 45f, 1f, 0.4f), ("Edith", 48.3f, 40.6f, -1f, 0f), ("Ambrose", 49.4f, 40.9f, -1f, 0f), ("Thorne", 49.2f, 43f, -1f, 0f), ("Eleanor", 35.6f, 41.2f, 1f, 0f),
-            };
-            var spots = data.FindProperty("spots");
-            spots.arraySize = guests.Length;
-            for (int i = 0; i < guests.Length; i++)
-            {
-                var spot = spots.GetArrayElementAtIndex(i);
-                spot.FindPropertyRelative("who").objectReferenceValue = GameObject.Find(guests[i].who).GetComponent<NpcController>();
-                spot.FindPropertyRelative("place").vector2Value = In(guests[i].x, guests[i].y);
-                spot.FindPropertyRelative("look").vector2Value = new Vector2(guests[i].lookX, guests[i].lookY);
+                var party = new GameObject("Festival Guests").AddComponent<Gathering>();
+                SetReferences(party, ("player", hero), ("director", director), ("time", time));
+                var data = new SerializedObject(party);
+                data.FindProperty("from").stringValue = from;
+                data.FindProperty("until").stringValue = until;
+                data.FindProperty("excuse").stringValue = "A festa ainda não acabou.";
+                var guests = new (string who, float x, float y, float lookX, float lookY)[]
+                {
+                    ("Dalva", 42.6f, 41.4f, 0f, -1f), ("Maelis", 44.3f, 42.8f, -0.4f, -1f), ("Cecilia", 44.4f, 38.6f, -0.3f, -1f), ("Garrick", 37.1f, 41.4f, 1f, 0f), ("Hazel", 36.4f, 42.3f, 1f, 0f), ("Rowan", 37.3f, 43.9f, 1f, 0.4f),
+                    ("Marina", 40.4f, 41.1f, 0f, -1f), ("Otavio", 41.3f, 40.9f, 0f, -1f), ("Miguel", 40.35f, 44.1f, 1f, 0f), ("Clara", 43.65f, 44.1f, -1f, 0f), ("Lina", 40.4f, 45.8f, 0f, 1f), ("Wren", 39f, 46.2f, 0.6f, 1f), ("Tomas", 37.8f, 46f, 1f, 0.6f),
+                    ("Sebastiao", 46.6f, 39.72f, 0f, -1f), ("Bento", 38.2f, 41f, 0.5f, -1f), ("Teresa", 44.9f, 40.2f, 0f, -1f), ("Caio", 36.6f, 45f, 1f, 0.4f), ("Edith", 48.3f, 40.6f, -1f, 0f), ("Ambrose", 49.4f, 40.9f, -1f, 0f), ("Thorne", 49.2f, 43f, -1f, 0f), ("Eleanor", 35.6f, 41.2f, 1f, 0f),
+                };
+                var spots = data.FindProperty("spots");
+                spots.arraySize = guests.Length;
+                for (int i = 0; i < guests.Length; i++)
+                {
+                    var spot = spots.GetArrayElementAtIndex(i);
+                    spot.FindPropertyRelative("who").objectReferenceValue = GameObject.Find(guests[i].who).GetComponent<NpcController>();
+                    spot.FindPropertyRelative("place").vector2Value = In(guests[i].x, guests[i].y);
+                    spot.FindPropertyRelative("look").vector2Value = new Vector2(guests[i].lookX, guests[i].lookY);
+                }
+                data.ApplyModifiedPropertiesWithoutUndo();
             }
-            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>A madrugada da missão 11: o relógio para às três até a Lina aparecer.</summary>
@@ -526,22 +533,23 @@ namespace EnchantedVale.EditorTools
             var houses = LoadPlace("casas");
             Away("Morgana", "Cena:cap4_atrio", "Cena:cap4_irma", InPlace(houses, 216f, 540f), Vector2.right);
             Away("Morgana", "Cena:cap4_irma", "Cena:cap4_saida", InPlace(houses, 3226f, 1180f), Vector2.down);
+        }
 
-            void Away(string who, string from, string until, Vector2 place, Vector2 look)
-            {
-                var away = new GameObject(who + " Away").AddComponent<Gathering>();
-                SetReferences(away, ("player", hero), ("director", director), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
-                var data = new SerializedObject(away);
-                data.FindProperty("from").stringValue = from;
-                data.FindProperty("until").stringValue = until;
-                data.FindProperty("holdsClock").boolValue = false;
-                data.FindProperty("spots").arraySize = 1;
-                var spot = data.FindProperty("spots").GetArrayElementAtIndex(0);
-                spot.FindPropertyRelative("who").objectReferenceValue = GameObject.Find(who).GetComponent<NpcController>();
-                spot.FindPropertyRelative("place").vector2Value = place;
-                spot.FindPropertyRelative("look").vector2Value = look;
-                data.ApplyModifiedPropertiesWithoutUndo();
-            }
+        /// <summary>Entre duas marcas, a pessoa fica em outro lugar em vez de seguir a rotina.</summary>
+        static void Away(string who, string from, string until, Vector2 place, Vector2 look)
+        {
+            var away = new GameObject(who + " Away").AddComponent<Gathering>();
+            SetReferences(away, ("player", UnityEngine.Object.FindFirstObjectByType<PlayerController>()), ("director", UnityEngine.Object.FindFirstObjectByType<SceneDirector>()), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
+            var data = new SerializedObject(away);
+            data.FindProperty("from").stringValue = from;
+            data.FindProperty("until").stringValue = until;
+            data.FindProperty("holdsClock").boolValue = false;
+            data.FindProperty("spots").arraySize = 1;
+            var spot = data.FindProperty("spots").GetArrayElementAtIndex(0);
+            spot.FindPropertyRelative("who").objectReferenceValue = GameObject.Find(who).GetComponent<NpcController>();
+            spot.FindPropertyRelative("place").vector2Value = place;
+            spot.FindPropertyRelative("look").vector2Value = look;
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         /// <summary>Capítulo 2, missão 4: o coreto só existe na foto. No lugar dele, seis tocos embaixo do mato.</summary>
@@ -553,7 +561,7 @@ namespace EnchantedVale.EditorTools
             stumps.transform.position = In(37.8f, 46.1f);
             SetReferences(AddDialogue(Spot(stumps.transform, "tocos", In(37.8f, 45.6f), new Vector2(60f, 18f)), 30f, "Olhar"), ("dialogue", TextFor("tocos")), ("box", UnityEngine.Object.FindFirstObjectByType<DialogueBox>()));
             stumps.transform.GetChild(0).position = In(37.8f, 45.6f);
-            During(stumps.gameObject, "MarcasDoCoreto", "");
+            During(stumps.gameObject, "MarcasDoCoreto", "CoretoNovo");
 
             var match = new GameObject("Photo Match").AddComponent<PhotoMatch>();
             var ghost = NewSprite("Bandstand Ghost", ArtImporter.ImportSingle(VillageArt + "/coreto_foto.png", 0.5f, 6f), 18);

@@ -3540,6 +3540,76 @@ namespace EnchantedVale.Tests
             Assert.IsNull(GoalNow("mesa"));
         }
 
+        static readonly string[] UntilChapterSeven = { "Cena:ass_mesa", "Cena:ass_rio", "Cena:ass_recado", "Julguei", "Cena:fel_casa", "Cena:fel_espelho", "Fellen:vencida", "Cena:fel_rosto", "FellenVista", "Cena:mes_ideia", "Cena:mes_cecilia", "Cena:mes_bento", "Cena:mes_garrick", "Cena:mes_eleanor", "Cena:mes_sopa", "Cena:mes_jantar", "DepoisDoJantar", "Cena:mes_dezesseis", "Capitulo:7", "CoretoSumiu", "MarcasDoCoreto" };
+
+        /// <summary>Capítulo 7 do começo ao fim, de mãos dadas ou brigados.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator CapituloSeteANoiteDaCaptura([Values(true, false)] bool together)
+        {
+            var folder = together ? Environment.GetEnvironmentVariable("VALE_SHOTS") : null;
+            var answer = together ? Key.Digit1 : Key.Digit2;
+            yield return BeginStory();
+            foreach (var mark in UntilChapterSix.Concat(UntilThePort).Concat(UntilChapterSeven).Concat(new[] { together ? "RowanVolta" : "GanchoTirado" })) player.Story.Add(mark);
+            IEnumerator Go(string place, string scene, params (string, string)[] shots)
+            {
+                player.Teleport(InScene(place), Vector2.up);
+                yield return WatchScene(folder, scene, answer, shots);
+            }
+            IEnumerator Home(bool inside, string scene, params (string, string)[] shots)
+            {
+                player.Teleport(GameObject.Find(inside ? "House Inside Arrival" : "House Outside Arrival").transform.position, Vector2.up);
+                yield return WatchScene(folder, scene, answer, shots);
+            }
+            IEnumerator Meet(string who, string scene, params (string, string)[] shots)
+            {
+                yield return TalkTo(who);
+                yield return WatchScene(folder, scene, answer, shots);
+            }
+            yield return Home(false, "deg_lina");
+            yield return Meet("degrau_casa", "deg_degrau", ("mediu uma criança", "c7_degrau"));
+            yield return Meet("Hazel", "deg_hazel");
+            yield return Meet("Bento", "deg_bento");
+            yield return Meet("Teresa", "deg_teresa");
+            yield return Meet("Thorne", "cor_thorne");
+            yield return Meet("Rowan", "cor_rowan");
+            yield return Go("a:40.4,46.6", "cor_bater", ("igual da foto", "c7_coreto"));
+            yield return Meet("Dalva", "rou_dalva");
+            yield return SetHour(18f);
+            yield return Home(true, "rou_bolsos", ("os bolsos giram", "c7_bolsos"));
+            yield return SetHour(10f);
+            yield return Meet("estante_falha", "dia_estante");
+            yield return Meet("Sebastiao", "dia_sebastiao");
+            yield return Meet("Morgana", "dia_morgana");
+            player.Story.Add("DiaBom");
+            yield return SetHour(8f);
+            yield return Home(true, "bom_manha");
+            yield return Go("a:42,29.6", "bom_livro", ("MINGAU", "c7_livro"));
+            yield return Go("a:40.4,46.6", "bom_coreto");
+            yield return Go("v:19.8,22.3", "bom_estrada", ("Uma pedra comum", "c7_estrada"));
+            yield return SetHour(17f);
+            yield return Home(false, "bom_fim");
+            yield return SetHour(21.5f);
+            UnityEngine.Object.FindFirstObjectByType<Bed>().Interact(player);
+            yield return WatchScene(folder, "mao_lina", answer);
+            Assert.AreEqual(together, player.Story.Has("MaosDadas"));
+            yield return SetHour(17.5f);
+            yield return Go("a:42,47.4", "cap_chegada", ("luz em TUDO", "c7_festa"));
+            yield return Meet("Miguel", "cap_corda");
+            yield return Meet("Maelis", "cap_torta");
+            yield return Meet("Garrick", "cap_garrick");
+            yield return Meet("Dalva", "cap_danca", ("O seu pai dançava", "c7_danca"));
+            yield return Go("a:41,45.4", "cap_musica", ("Um homem de chapéu", "c7_musico"), ("Todos no mesmo passo", "c7_passo"), ("A torta ainda está quente", "c7_vazia"));
+            Assert.IsTrue(player.Story.Has("LinaLevada"));
+            yield return Go("a:35.4,43.4", "tri_balanco");
+            yield return Go("a:42,49.6", "tri_portao", ("onde não tem casa", "c7_janela"));
+            yield return Go("a:47.6,48", "cap_borius", ("Eu não estou segurando", "c7_frente"), ("Eu tive um nome", "c7_borius"), ("Grama. Um degrau", "c7_grama"));
+            yield return Home(true, "xic_mesa", ("duas xícaras", "c7_xicaras"));
+            Assert.Greater(Vector2.Distance(GameObject.Find("Lina").transform.position, player.transform.position), 30f, "a Lina não está em casa");
+            yield return SetHour(10f);
+            yield return Meet("Dalva", "xic_dalva", ("Que Lina?", "c7_que_lina"));
+            foreach (var quest in new[] { "degrau", "coreto_novo", "bolsos", "festas", "ultimo_dia", "mao", "captura", "ultima_danca", "xicaras" }) Assert.IsNull(GoalNow(quest), quest);
+        }
+
         /// <summary>Capítulo 6, missões 1 a 4: os bilhetes, as chaminés, o plantão e a tranca, com os dois desfechos entre pai e filho.</summary>
         [UnityTest, Timeout(900000)]
         public IEnumerator CapituloSeisDosBilhetesATranca([Values("volta", "longe")] string ending)

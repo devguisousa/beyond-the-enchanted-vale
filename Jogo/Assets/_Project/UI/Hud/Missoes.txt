@@ -558,6 +558,88 @@ comeca Cena:fel_rosto
   Leram os bilhetes em voz alta. Agora são só papel.
 fim Dezesseis chaminés. Eu tenho certeza de que eram dezessete. Ninguém lembra de quem era a casa.
 
+[degrau] O degrau
+comeca Capitulo:7
+- Falar com a Lina, na frente de casa | Cena:deg_lina
+  Dezesseis. Eu contei de novo hoje cedo, para ter certeza de que estava errado.
+- Achar o lugar da casa que falta, no vilarejo | Cena:deg_degrau
+  A Lina diz que era amarela, do lado da rua, perto da entrada.
+- Perguntar aos vizinhos ({feitos}/3): a Hazel, o Bento e a Teresa | Cena:deg_hazel, Cena:deg_bento, Cena:deg_teresa
+  Tem um degrau no meio da grama. Um degrau não leva a nada sozinho.
+fim Três pessoas, a mesma frase. "Ali sempre foi grama." Nenhuma olhou para o lugar enquanto falava.
+
+[coreto_novo] O coreto de volta
+comeca Cena:deg_hazel, Cena:deg_bento, Cena:deg_teresa
+- Procurar o Thorne | Cena:cor_thorne
+  Ele está medindo a praça com os pés.
+- Chamar o Rowan | Cena:cor_rowan
+  Seis colunas pedem quatro braços. O Thorne disse que conta como dois.
+- Levantar as colunas, na praça | Cena:cor_bater
+  Os tocos ainda estão lá. É só pôr em cima.
+fim O coreto voltou. O Thorne ficou olhando de longe, com o chapéu na mão, como quem pede desculpa a uma casa.
+
+[bolsos] Uma roupa com bolso
+comeca Cena:cor_bater
+- Falar com a Dalva | Cena:rou_dalva
+  Festa pede roupa. A Lina já avisou que não usa nada que pinique.
+- Provar a roupa com a Lina, em casa, à tardinha | Cena:rou_bolsos
+  Sete bolsos. A Dalva riu até ter que sentar.
+fim Ela pôs uma coisa minha em um dos bolsos, para não perder. Não sei se a coisa ou eu.
+
+[festas] O dia seguinte à festa
+comeca Cena:rou_bolsos
+- Olhar os registros, na biblioteca | Cena:dia_estante
+  A Eleanor anota tudo. Até a chuva.
+- Perguntar ao Sebastião | Cena:dia_sebastiao
+  Ele se lembra de todas as festas. Ele disse isso uma vez, se gabando.
+- Falar com a Morgana, na Mata Calada | Cena:dia_morgana
+  Dezenove partidas. Dezenove festas. Sempre no dia seguinte.
+fim Ela não pode dizer. Então me deu uma vela e falou do tempo. "Vai fazer uma noite linda. Não gosto quando faz."
+
+[ultimo_dia] O último dia bom
+comeca Cena:dia_morgana
+- Tomar café com a Lina | Cena:bom_manha
+  Ela fez uma lista. Tem desenho do lado de cada coisa, para eu não me perder.
+- Cumprir a lista ({feitos}/3): a escada da biblioteca, o coreto e a estrada por onde a gente chegou | Cena:bom_livro, Cena:bom_coreto, Cena:bom_estrada
+  A regra é não falar de coisa triste até o sol se pôr.
+- Voltar para casa com ela, no fim da tarde | Cena:bom_fim
+  A lista tem um quarto item. Está dobrado, e ela não deixa ver.
+fim O quarto item era "de novo amanhã".
+
+[mao] Não larga a minha mão
+comeca Cena:bom_fim
+- Conversar com a Lina, na hora de dormir | Cena:mao_lina
+  Amanhã é a festa. Eu sei o que vem no dia seguinte, e ela não sabe.
+fim {se MaosDadas;Ela pediu para combinar um sinal. Dois apertos: estou aqui. Três: vem me buscar.;Eu disse que era cansaço. Ela disse "tá". Foi o menor "tá" que eu já ouvi.}
+
+[captura] A melhor festa do ano
+comeca FestaGrande
+- Ir à praça com a Lina, no fim da tarde | Cena:cap_chegada
+  Penduraram todas as lanternas. Até as que não acendem.
+- Aproveitar a festa ({feitos}/4): a corda, a torta, o Garrick e a dança da Dalva | Cena:cap_corda, Cena:cap_torta, Cena:cap_garrick, Cena:cap_danca
+  Ninguém está ensaiando nada. Dá para ouvir a diferença.
+- Ouvir a música, perto do coreto | Cena:cap_musica
+  Falta só a música.
+fim Tocaram oito horas. Eu não ouvi oito horas. Eu ouvi a cantiga.
+
+[ultima_danca] A última dança
+comeca Cena:cap_musica
+- Procurar a Lina, perto do balanço | Cena:tri_balanco
+  A praça ficou vazia no tempo de uma lanterna apagar.
+- Seguir para o portão do vilarejo | Cena:tri_portao
+  Ela deixou cair de propósito. Eu sei que foi de propósito.
+- Ir até o degrau | Cena:cap_borius
+  Tem uma luz onde não tem casa.
+fim {se MaosDadas;Três apertos. Eu senti, e ela já estava longe demais para a mão dela alcançar.;A última coisa que eu disse a ela, antes da festa, foi que era cansaço.}
+
+[xicaras] Duas xícaras
+comeca Cena:cap_borius
+- Voltar para casa | Cena:xic_mesa
+  Eu não lembro do caminho.
+- Pedir ajuda à Dalva | Cena:xic_dalva
+  Alguém tem que ter visto. A praça inteira dançou com ela.
+fim Eu pus duas xícaras na mesa. A minha esfriou primeiro.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -763,7 +845,40 @@ fim Dezesseis chaminés. Eu tenho certeza de que eram dezessete. Ninguém lembra
 @amanhece DepoisDoJantar | Cena:mes_jantar
 @perto House_Outside_Arrival 4 15-18 > mes_dezesseis | DepoisDoJantar
 @amanhece Capitulo:7 | Cena:mes_dezesseis
+# capítulo 7
+@perto House_Outside_Arrival 4 6-20 > deg_lina | Capitulo:7
+@fala YellowStep > deg_degrau | Cena:deg_lina
+@fala HazelFirstMeeting > deg_hazel | Cena:deg_degrau
+@fala BentoFirstMeeting > deg_bento | Cena:deg_degrau
+@fala TeresaFirstMeeting > deg_teresa | Cena:deg_degrau
+@fala ThorneFirstMeeting > cor_thorne | Cena:deg_hazel, Cena:deg_bento, Cena:deg_teresa
+@fala RowanFirstMeeting > cor_rowan | Cena:cor_thorne
+@perto a:40.4,46.6 4 7-20 > cor_bater | Cena:cor_rowan
+@fala DalvaFirstMeeting > rou_dalva | Cena:cor_bater
+@perto House_Inside_Arrival 4 16-24 > rou_bolsos | Cena:rou_dalva
+@fala LibraryGap > dia_estante | Cena:rou_bolsos
+@fala SebastiaoFirstMeeting > dia_sebastiao | Cena:dia_estante
+@fala MorganaFirstMeeting > dia_morgana | Cena:dia_sebastiao
+@amanhece DiaBom | Cena:dia_morgana
+@perto House_Inside_Arrival 5 5-14 > bom_manha | DiaBom
+@perto a:42,29.6 3 6-18 > bom_livro | Cena:bom_manha
+@perto a:40.4,46.6 3 6-18 > bom_coreto | Cena:bom_manha
+@perto v:19.8,22.3 3 6-18 > bom_estrada | Cena:bom_manha
+@perto House_Outside_Arrival 4 15-22 > bom_fim | Cena:bom_livro, Cena:bom_coreto, Cena:bom_estrada
+@dorme cama > mao_lina | Cena:bom_fim
+@perto a:42,47.4 6 16-24 > cap_chegada | FestaGrande
+@fala MiguelFirstMeeting > cap_corda | Cena:cap_chegada, !LinaLevada
+@fala MaelisFirstMeeting > cap_torta | Cena:cap_chegada, !LinaLevada
+@fala GarrickFirstMeeting > cap_garrick | Cena:cap_chegada, !LinaLevada
+@fala DalvaFirstMeeting > cap_danca | Cena:cap_chegada, !LinaLevada
+@perto a:41,45.4 3.4 0-24 > cap_musica | Cena:cap_corda, Cena:cap_torta, Cena:cap_garrick, Cena:cap_danca
+@perto a:35.4,43.4 3 0-24 > tri_balanco | Cena:cap_musica
+@perto a:42,49.6 3 0-24 > tri_portao | Cena:tri_balanco
+@perto a:47.6,48 2.6 0-24 > cap_borius | Cena:tri_portao
+@perto House_Inside_Arrival 5 0-24 > xic_mesa | Cena:cap_borius
+@fala DalvaFirstMeeting > xic_dalva | Cena:xic_mesa
+@amanhece Capitulo:8 | Cena:xic_dalva
 # as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
-@dorme cama > noite_tres | Cena:sopa_panela
-@dorme cama > noite_dente | Cena:noite_tres
-@dorme cama > noite_voz | Cena:noite_dente
+@dorme cama > noite_tres | Cena:sopa_panela, !LinaLevada
+@dorme cama > noite_dente | Cena:noite_tres, !LinaLevada
+@dorme cama > noite_voz | Cena:noite_dente, !LinaLevada
