@@ -9,6 +9,11 @@
 - O Bento tem um galinheiro, com sete nomes a giz.
 - Escolhas que voltam: 74 lembranças faladas. Quem ouviu uma resposta sua comenta dias depois, e as mais fortes voltam no capítulo 10.
 - Mágoa: quatro respostas ferem alguém. A pessoa fica distante, e só cuidado conserta.
+- A mente do protagonista: medo, culpa e solidão nascem do que você viveu, sem barra na tela, e decidem o que há de estranho no dia.
+- Pensamentos: 62 frases curtas passam pela cabeça dele, na rua e nas conversas. Algumas ajudam, e outras mentem.
+- Quatro pesadelos, um para cada peso, e outro para quando a Lina não está em casa.
+- A casa às vezes amanhece com uma coisa fora do lugar, e ela volta sozinha quando você sai.
+- Sons sem explicação e vultos agora aparecem no máximo uma vez por dia, e só para quem carrega alguma coisa.
 - Corrigido: sete pontos de cena dos capítulos 7 a 10 em cima de arbusto ou pedra, e duas falas compridas demais para a caixa.
 
 ## 2026-12-29

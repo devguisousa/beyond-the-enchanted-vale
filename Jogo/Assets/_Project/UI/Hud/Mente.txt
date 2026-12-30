@@ -1,0 +1,124 @@
+# O que o protagonista sente por dentro. Nada disto aparece em número nem em barra, e nada vale no modo de teste.
+#
+# [pesos]        sentimento número Marca ate Marca
+#                medo, culpa ou solidao. O peso vale da primeira marca até a segunda; sem "ate", para sempre.
+#                Somam-se. Abaixo de 30 ele está em paz; de 50 em diante há mentiras e pesadelos; de 70 em diante, todo dia pesa.
+#                O dia a dia soma por conta própria: cair em luta, virar a noite, ficar no escuro e passar o dia sem ninguém.
+#                Aliviam: dormir em casa, comer, conversar, fazer companhia e a Lina, que vale por duas pessoas.
+#
+# [pensamentos]  sentimento condições | frase
+#                calma é quando nada pesa. Condições: lugar:vila, dia, noite, com:PessoaFirstMeeting (só ao conversar com ela),
+#                Marca e !Marca. Cada frase vem uma vez, no máximo quatro por dia.
+# mente sentimento condições | frase
+#                a voz que mente. REGRA: ela diz "você"; o que é dele mesmo diz "eu", ou não diz ninguém. O jogo nunca explica isso.
+#
+# Pensamento não comenta o detalhe estranho do dia, e não conta fato novo.
+
+[pesos]
+# ---- medo: sobe com a história, e com o que ele respondeu
+medo 10 Capitulo:3 ate Vilarejo:curado
+medo 10 Capitulo:5 ate Vilarejo:curado
+medo 12 Capitulo:7 ate Vilarejo:curado
+medo 15 LinaLevada ate LinaVolta
+medo 12 Escolha:lencois=cuidado ate Capitulo:3
+medo 10 Escolha:lina_festa=perto ate Capitulo:4
+medo 12 Escolha:voltas=duas ate Capitulo:6
+medo 15 Escolha:tres=medo ate Capitulo:7
+medo 10 Escolha:respira=verdade ate LinaVolta
+medo 10 Escolha:respira=vezes ate LinaVolta
+medo 10 Escolha:fellen=virar ate Capitulo:9
+
+# ---- culpa: vem das respostas, e passa quando ele conserta ou quando a história anda
+culpa 15 Escolha:segredo=contar ate Capitulo:4
+culpa 12 Escolha:contou=contar ate Capitulo:5
+culpa 15 Escolha:nyra=contar ate Capitulo:6
+culpa 12 Escolha:levar=levar ate Capitulo:7
+culpa 20 Escolha:contar=esconder ate Capitulo:7
+culpa 20 Escolha:contei=calei ate Capitulo:8
+culpa 20 Escolha:mao=esconder ate LinaVolta
+culpa 30 Magoou:raiva=irmao ate Perdoou:raiva=irmao
+culpa 30 Magoou:assinou=sair ate Perdoou:assinou=sair
+culpa 30 Magoou:reuniao=acusar ate Perdoou:reuniao=acusar
+culpa 30 Magoou:GalinhasPerdidas ate Perdoou:GalinhasPerdidas
+culpa 20 LinaLevada ate LinaVolta
+culpa 15 Escolha:borius=atacar ate LinaVolta
+culpa 12 Escolha:perdao=nao ate Capitulo:10
+
+# ---- solidão
+solidao 12 Escolha:de_quem=luto ate Capitulo:3
+solidao 15 Escolha:segredo=vinda ate Capitulo:6
+solidao 15 Escolha:ficar=sei ate Capitulo:7
+solidao 12 Escolha:chorou=segurar ate Capitulo:7
+solidao 25 Capitulo:6 ate Cena:mes_jantar
+solidao 35 LinaLevada ate LinaVolta
+
+[pensamentos]
+# ---- em paz
+calma lugar:vale dia !Capitulo:3 | A estrada parece mais curta na volta.
+calma lugar:casa dia !Capitulo:3 | Hoje eu acordei sem susto.
+calma lugar:vila dia !LinaLevada DalvaFirstMeeting | Já tem gente que me chama pelo nome.
+calma lugar:vila dia !LinaLevada | Cheiro de pão. Vou levar um pra Lina.
+calma lugar:bosque dia | Se eu me perder aqui, é só seguir o barulho da água.
+calma lugar:colinas dia | Aqui em cima dá pra respirar até o fundo.
+calma lugar:casa noite !LinaLevada | A casa fica grande quando a Lina para de falar.
+calma noite | Nunca vi tanta estrela junta.
+calma lugar:casa Cena:sopa_panela !LinaLevada | Acho que hoje eu acerto o sal.
+calma Vilarejo:curado lugar:vila | Olha só. Dá pra ouvir passarinho daqui.
+calma Vilarejo:curado LinaVolta | Ela tá correndo na frente. Eu vou devagar, só pra olhar.
+
+# ---- medo
+medo noite | É só escuro. De dia isso aqui é um caminho.
+medo | Respira. Um pé, depois o outro.
+medo dia | De dia é mais fácil. Vou fazer as coisas agora, com luz.
+medo lugar:vila dia | Vou ficar mais um pouco perto de gente. Ajuda.
+medo lugar:casa noite !LinaLevada | Ela tá respirando. Eu ouvi. Já posso dormir.
+medo Capitulo:2 !LinaLevada | Comida quente e cama. Metade disso passa.
+medo Escolha:voltas=duas | Duas voltas na chave. Eu lembro das duas.
+medo Escolha:tres=medo !LinaLevada | "Mas a gente tá indo bem." Foi ela que falou, não eu.
+medo Capitulo:9 | Ele quer que eu tenha medo. Então hoje eu vou com medo mesmo.
+mente medo | Você não trancou a porta.
+mente medo noite | Não olha pra trás. Você já sabe.
+mente medo !LinaLevada lugar:vila | Ela tá quieta demais hoje. Você não reparou?
+mente medo !LinaLevada noite | Você deixou ela sozinha.
+mente medo Escolha:tres=medo !LinaLevada | Você falou que não ia saber cuidar dela. Acertou.
+mente medo lugar:vila Capitulo:6 | Eles param de falar quando você chega.
+mente medo LinaLevada !LinaVolta | Você tá indo devagar.
+mente medo com:AmbroseFirstMeeting | Ele tá escolhendo as palavras. Você percebeu.
+mente medo com:DalvaFirstMeeting | Ela sorri igual pra todo mundo. Até pra você.
+
+# ---- culpa
+culpa | Errar não apaga o que eu fiz de certo. Eu acho.
+culpa lugar:vila | Pedir desculpa com a mão ocupada é mais fácil. Eu levo alguma coisa.
+culpa Magoou:assinou=sair !Perdoou:assinou=sair | A Marina não precisa que eu fale. Eu podia só ficar por perto.
+culpa Magoou:raiva=irmao !Perdoou:raiva=irmao | Eu usei o irmão dele pra ganhar uma discussão. O Otávio não merecia.
+culpa Magoou:reuniao=acusar !Perdoou:reuniao=acusar | O que eu disse pro Ambrose era verdade. O jeito é que foi feio.
+culpa Magoou:GalinhasPerdidas !Perdoou:GalinhasPerdidas | O Tomás ainda olha quando eu passo. Dá pra consertar.
+culpa Escolha:contar=esconder !Capitulo:7 | "Coisa de gente grande." Falei igual ao pai. Da próxima vez eu conto.
+culpa Escolha:contei=calei !Capitulo:8 | Eu ainda devo uma conversa pro Rowan.
+culpa Escolha:segredo=contar !Capitulo:4 | Contei pra ajudar. Mas era dela, e eu nem perguntei.
+culpa LinaLevada !LinaVolta MaosDadas | Eu não soltei. Eu tava segurando.
+culpa LinaLevada !LinaVolta Escolha:mao=esconder | Eu disse que era cansaço. Quando ela voltar, eu sento e conto tudo.
+mente culpa | Você pede desculpa pra se sentir melhor. Não é por eles.
+mente culpa lugar:vila | Todo mundo sabe o que você fez. Só não falam por educação.
+mente culpa Escolha:segredo=contar !Capitulo:4 | Ela te contou um segredo. Você não aguentou uma noite.
+mente culpa LinaLevada !LinaVolta MaosDadas | Você soltou a mão dela.
+mente culpa LinaLevada !LinaVolta | Se você fosse o seu pai, ela ainda tava aqui.
+mente culpa com:MarinaFirstMeeting Magoou:assinou=sair !Perdoou:assinou=sair | Ela nunca mais vai querer falar com você.
+mente culpa com:RowanFirstMeeting Escolha:contei=calei !Capitulo:8 | Ele já sabe que você sabia.
+mente culpa com:OtavioFirstMeeting Magoou:raiva=irmao !Perdoou:raiva=irmao | Ele só responde porque você insiste.
+
+# ---- solidão
+solidao !LinaLevada | Hoje eu janto com a Lina. Sem pressa.
+solidao lugar:vila dia | Faz tempo que eu não fico à toa com alguém.
+solidao noite lugar:vale | Tem uma luz acesa lá longe. Alguém também não dormiu.
+solidao Cena:noite_tres | O assobio do pai ainda sai. Meio torto, mas sai.
+solidao Escolha:chorou=segurar !LinaLevada | Eu podia ter chorado junto. Ela não ia quebrar.
+solidao LinaLevada !LinaVolta MaosDadas | Três apertos é "vem me buscar". Eu tô indo.
+solidao LinaLevada !LinaVolta Cena:xic_dalva | Eu lembro dela. Ninguém tira isso de mim.
+solidao LinaLevada !LinaVolta lugar:casa Cena:xic_mesa | Pus duas xícaras de novo. Vou deixar as duas.
+mente solidao lugar:vila | Se você não viesse hoje, ninguém ia notar.
+mente solidao !LinaLevada Capitulo:4 | Ela tem amigos agora. Já não precisa tanto de você.
+mente solidao LinaLevada !LinaVolta Cena:xic_dalva | Que Lina? Você não tem irmã.
+mente solidao LinaLevada !LinaVolta lugar:casa Cena:xic_dalva | Você sempre morou sozinh{o|a} nesta casa.
+mente solidao com:GarrickFirstMeeting | Ele fala assim com qualquer um. Não é com você.
+mente solidao com:CeciliaFirstMeeting | Ela sorri porque você paga.

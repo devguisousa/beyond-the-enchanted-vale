@@ -34,7 +34,8 @@ namespace EnchantedVale.World
             // longe o bastante para o desenho inteiro estar fora da tela
             bool hidden = Mathf.Abs(toHero.x) > HalfWidth || Mathf.Abs(toHero.y) > HalfHeight;
             away = seen && hidden ? away + Time.deltaTime : 0f;
-            if (away < AwaySeconds) return;
+            if (away < AwaySeconds || !WorldAnchor.Hero.Mind.AllowsChange) return;
+            WorldAnchor.Hero.Mind.Unsettle();
             WorldAnchor.Hero.Story.Add(Flag + id);
             Change();
         }

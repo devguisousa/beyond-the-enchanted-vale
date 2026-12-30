@@ -243,6 +243,7 @@ Conferido no código em 30/12/2026.
 - Nível até 200, 12 talentos, desgaste, quatro qualidades e ferraria.
 - Acontecimentos do vilarejo, que andam sozinhos a cada amanhecer e mexem em preço, conversa, bichos, objetos e rotina. Há um: As galinhas do Bento.
 - Escolhas que voltam: quem ouviu comenta dias depois, e o capítulo 10 lembra. Quatro respostas magoam, e dá para consertar.
+- Mente do protagonista: medo, culpa e solidão por dentro, sem barra. Decidem os pensamentos, os quatro pesadelos e o único detalhe estranho do dia.
 - Horta, mineração, duas bancas, mochila, baús, presentes, gestos e página de pessoas com lembranças.
 - Vilarejo com 29 moradores com rotina, que escurece com a história e volta no fim.
 - Seis regiões, quinze lugares que se exploram por dentro e a gruta de aprender. A ruína é só do modo Teste.

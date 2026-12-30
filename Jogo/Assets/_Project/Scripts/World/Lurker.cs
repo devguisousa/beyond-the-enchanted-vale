@@ -39,7 +39,8 @@ namespace EnchantedVale.World
             {
                 if (Time.time < next) return;
                 bool dark = anyHour || DayLighting.DarknessAt(WorldAnchor.Time.Clock.Hour) > 0.6f;
-                if (!dark || !WorldAnchor.Hero.CanAct || !Appear()) next = Time.time + 5f;
+                if (!dark || !WorldAnchor.Hero.CanAct || !WorldAnchor.Hero.Mind.AllowsLurker || !Appear()) next = Time.time + 5f;
+                else WorldAnchor.Hero.Mind.Unsettle();
                 return;
             }
             float toHero = WorldAnchor.Hero.transform.position.x - transform.position.x;

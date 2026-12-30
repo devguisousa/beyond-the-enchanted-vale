@@ -22,6 +22,7 @@
 # @silencio 60                      a música para, e só volta depois desses segundos
 # @apaga 15 0.4                     apaga os lampiões até essa distância, um a cada tantos segundos. @acende devolve
 # @amanhece                         começa o dia seguinte
+# @vazio                            some com quem não é da cena, até ela acabar
 # @titulo Palavras                  letreiro no meio da tela, por alguns segundos
 # @jogo corda Marca                 pular corda. A marca fica guardada para quem pula bem
 # @jogo pega Marca                  o Miguel foge pela praça. A marca fica guardada para quem o pega
@@ -9307,3 +9308,248 @@ bento triste: ...Fica um silêncio, né?
 @lembra GalinhasPerdidas
 @lembra GalinhasDecidido
 
+# ============================================================ os pesadelos: uma vez cada, só em casa e depois do capítulo 1 (Mente.txt)
+# "Sonho:cama" faz aparecer alguém coberto na cama do protagonista, e "Sonho:acordou" tira. "sonho" é a voz da Lina, sem ela
+
+[pesadelo_medo]
+@segue heroi
+@escuro
+@hora 3
+@silencio 60
+@poe heroi c:80,206 sul
+@se LinaVolta perto
+@se LinaLevada quarto
+:perto
+@poe lina c:364,196 norte
+:quarto
+@claro
+@espera 1.4
+ninguem: Você esqueceu de trancar a porta.
+@anda heroi c:208,246 1.2
+@vira heroi sul
+@espera 0.8
+ninguem: Está trancada.
+@espera 1.6
+@som StepsBehind
+@espera 1.4
+@vira heroi norte
+@espera 1.2
+ninguem: Você esqueceu de trancar a porta.
+@vira heroi sul
+@espera 1
+ninguem: Está trancada. Por dentro e por fora.
+@lembra Sonho:cama
+@espera 1.6
+@vira heroi norte
+@espera 0.8
+@anda heroi c:84,206 1
+@vira heroi oeste
+@espera 1.2
+ninguem: Tem alguém na sua cama, coberto até a cabeça.
+@som Breath
+@espera 2.4
+heroi: ...Quem tá aí?
+@espera 2.6
+ninguem: "Você."
+@escuro
+@lembra Sonho:acordou
+@espera 1.4
+@hora 4
+@poe heroi c:78,178 leste
+@se LinaVolta junto
+@se LinaLevada so
+:junto
+@poe lina c:150,178 oeste
+@claro
+@espera 0.8
+lina triste: Você tava falando dormindo.
+heroi: O que eu falei?
+lina: Que a porta tava aberta. Eu fui ver. Tá fechada.
+@espera 1.2
+lina calma: Pode dormir. Eu fico olhando ela um pouco.
+heroi: Quem fica olhando a porta sou eu, Lina.
+lina calma: Hoje não.
+@espera 1.4
+@vai fim
+:so
+@claro
+@espera 2
+ninguem: A outra cama está arrumada. A porta está trancada.
+@espera 1.6
+ninguem: Você vai conferir mesmo assim.
+@espera 1
+:fim
+@escuro
+@espera 0.6
+
+[pesadelo_culpa]
+@segue heroi
+@escuro
+@hora 19.4
+@silencio 80
+@poe heroi a:42,50.6 norte
+@poe garrick a:40.35,44.1 norte
+@poe dalva a:43.65,44.1 norte
+@poe ambrose a:42,42.6 norte
+@poe cecilia a:38.4,43.8 norte
+@poe clara a:45.6,43.8 norte
+@claro
+@espera 1
+@&camera a:42,45.4 3
+@anda heroi a:42,47.6 1.3
+@espera 0.8
+heroi: Oi.
+@espera 1.8
+ninguem: Ninguém se vira.
+@anda heroi a:42,46.6 1
+heroi: Dalva? Garrick?
+@espera 2
+@se Magoou:assinou=sair marina
+@se Magoou:raiva=irmao otavio
+@se Magoou:reuniao=acusar reuniao
+@se Magoou:GalinhasPerdidas galinhas
+@se Escolha:contar=esconder esconder
+@se Escolha:contei=calei calei
+ninguem: "Você sabe o que você fez." É a sua voz, saindo da boca de todos.
+@vai apaga
+:marina
+ninguem: "Você não consegue olhar pra gente." É a sua voz, saindo da boca de todos. "Então não olha."
+@vai apaga
+:otavio
+ninguem: "Fala do irmão dele de novo." É a sua voz, saindo da boca de todos. "Mais alto. Lá do fundo não deu pra ouvir."
+@vai apaga
+:reuniao
+ninguem: "Vocês entregaram." É a sua voz, saindo da boca de todos. "Vocês entregaram. Vocês entregaram."
+@vai apaga
+:galinhas
+ninguem: No chão tem uma pena. Depois outra. A fila de penas vem até os seus pés.
+@vai apaga
+:esconder
+ninguem: "É coisa de gente grande." É a sua voz, saindo da boca de todos.
+@vai apaga
+:calei
+ninguem: "Eu já sabia." É a sua voz, saindo da boca de todos. "Eu já sabia. Eu já sabia."
+:apaga
+@espera 1.4
+heroi: Eu não quis...
+@apaga 40 0.12
+@espera 1.6
+@escuro
+@acende
+@espera 1.2
+@hora 4
+@poe heroi c:78,178 leste
+@se LinaVolta junto
+@se LinaLevada so
+:junto
+@poe lina c:150,178 oeste
+@claro
+@espera 0.8
+lina: Três coisas.
+heroi: Lina, são quatro da manhã.
+lina calma: Então só uma. Fala a ruim.
+@espera 1.4
+heroi: Eu acho que eu fiz mal pra uma pessoa.
+lina: De propósito?
+@espera 1.2
+heroi: Não sei.
+@espera 1
+lina calma: Então amanhã você fica um pouco com ela. Não precisa nem falar.
+@espera 1.6
+@vai fim
+:so
+@claro
+@espera 2.4
+ninguem: Você fica olhando para o teto até ele voltar a ser teto.
+@espera 1.4
+:fim
+@escuro
+@espera 0.6
+
+[pesadelo_solidao]
+@segue heroi
+@escuro
+@hora 12
+@vazio
+@silencio 90
+@poe heroi a:42,46.6 norte
+@claro
+@espera 1.6
+heroi: Bom dia!
+@espera 2.4
+@anda heroi a:42,42.6 1.5
+@vira heroi oeste
+@espera 1
+@vira heroi leste
+@espera 1
+heroi: Dalva? ...Garrick?
+@espera 2.4
+ninguem: É meio-dia. O vilarejo cheira a almoço, e não tem ninguém.
+@vira heroi norte
+@espera 1.4
+heroi: Lina?
+@espera 2.6
+ninguem: "Lina?" Alguém respondeu de dentro de uma casa, com a sua voz.
+@vira heroi leste
+@espera 1.6
+heroi: Sou eu!
+@espera 1.8
+ninguem: "Sou eu!" De outra casa. Mais perto.
+@vira heroi oeste
+@espera 2.2
+ninguem: Todas as portas se abrem ao mesmo tempo.
+@som Door
+@escuro
+@espera 1.4
+@hora 4
+@poe heroi c:78,178 leste
+@poe lina c:150,178 oeste
+@claro
+@espera 0.8
+lina: Você me chamou?
+heroi: Chamei?
+lina: Quatro vezes.
+@espera 1.6
+lina calma: Eu respondi todas.
+@espera 1.8
+@escuro
+@espera 0.6
+
+[pesadelo_lina]
+@segue heroi
+@escuro
+@hora 20
+@poe heroi c:208,246 norte
+@claro
+@espera 1.4
+ninguem: A casa cheira a sopa.
+@espera 1
+sonho: Você demorou.
+@espera 1.8
+heroi: ...Lina?
+sonho: Três coisas. Uma: a sopa tá pronta. Duas: eu não provei. Provei só um pouco.
+@anda heroi c:312,232 1.5
+@vira heroi oeste
+@espera 1
+heroi: Cadê você?
+@espera 1.6
+sonho: Três: não procura muito.
+heroi: Por quê?
+@espera 2.6
+sonho: Porque aí você acorda.
+@espera 3
+heroi: ...Tá bom.
+@vira heroi norte
+@espera 2
+ninguem: Você fica parad{o|a} o máximo que consegue.
+@espera 3
+@escuro
+@espera 2
+@hora 4
+@poe heroi c:78,178 leste
+@claro
+@espera 3
+ninguem: A outra cama está arrumada.
+@espera 2.4
+@escuro
+@espera 0.6

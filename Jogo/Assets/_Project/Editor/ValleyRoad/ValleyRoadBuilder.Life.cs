@@ -282,7 +282,7 @@ namespace EnchantedVale.EditorTools
             ("tomas", "", new(0.94f, 0.60f, 0.42f), 0f), ("livia", "", new(0.76f, 0.80f, 0.50f), 0f), ("rosa", "", new(0.96f, 0.64f, 0.52f), 0f), ("teresa", "", new(0.58f, 0.82f, 0.80f), 0f), ("eleanor", "", new(0.58f, 0.70f, 0.94f), 0f),
             ("orvell", "", new(0.72f, 0.82f, 0.52f), 0f), ("davi", "", new(0.90f, 0.66f, 0.42f), 0f), ("vessa", "", new(0.94f, 0.54f, 0.46f), 0f), ("ysla", "", new(0.74f, 0.68f, 0.94f), 0f), ("naevra", "", new(0.60f, 0.78f, 0.72f), 0f), ("jonas", "", new(0.90f, 0.60f, 0.60f), 0f),
             ("estranha", "", new(0.66f, 0.86f, 0.90f), 0f), ("fellen", "Fellen", new(0.94f, 0.46f, 0.42f), 1.02f), ("voz", "Voz da Marina", new(0.52f, 0.84f, 0.78f), 1.18f), ("borius", "Borius", new(0.78f, 0.76f, 1f), 0.62f), ("dhormyn", "Dhormyn", new(0.92f, 0.60f, 0.42f), 0.56f), ("fyxes", "Fyxes", new(0.96f, 0.50f, 0.38f), 1.06f), ("aluzius", "Aluzius", new(0.52f, 0.94f, 0.68f), 1.3f), ("metrius", "Metrius", new(0.62f, 0.89f, 0.94f), 1.2f), ("menino", "Um menino", new(0.93f, 0.82f, 0.60f), 1.5f), ("riscada", "...", new(0.70f, 0.66f, 0.62f), 1.62f), ("ninguem", " ", new(0.7f, 0.66f, 0.62f), 0.9f),
-            ("letra_redonda", "Letra redonda", new(0.78f, 0.62f, 0.90f), 1.35f), ("letra_miuda", "Letra miúda", new(0.62f, 0.74f, 0.86f), 0.95f), ("letra_torta", "Letra torta", new(0.94f, 0.60f, 0.54f), 1.5f), ("letra_pai", "Letra apertada", new(0.72f, 0.78f, 0.62f), 0.86f),
+            ("sonho", "Lina", new(0.98f, 0.62f, 0.36f), 1.62f), ("letra_redonda", "Letra redonda", new(0.78f, 0.62f, 0.90f), 1.35f), ("letra_miuda", "Letra miúda", new(0.62f, 0.74f, 0.86f), 0.95f), ("letra_torta", "Letra torta", new(0.94f, 0.60f, 0.54f), 1.5f), ("letra_pai", "Letra apertada", new(0.72f, 0.78f, 0.62f), 0.86f),
         };
 
         static SceneDirector BuildDirector(PlayerController hero, GameObject hud)
@@ -352,6 +352,7 @@ namespace EnchantedVale.EditorTools
             orderData.ApplyModifiedPropertiesWithoutUndo();
             BuildQuests(hero, hud, director);
             BuildHappenings(hero, hud);
+            BuildInnerLife(hero, hud);
             return director;
         }
 

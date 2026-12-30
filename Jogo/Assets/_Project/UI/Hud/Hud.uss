@@ -386,6 +386,11 @@ Label { margin: 0; padding: 0; }
 #goal { position: absolute; left: 10px; top: 58px; max-width: 250px; padding: 3px 9px 4px 9px; font-size: 13px; white-space: normal; color: rgb(250, 236, 204); opacity: 0; translate: -14px 0; transition-property: opacity, translate; transition-duration: 0.4s; }
 #goal.showing { opacity: 1; translate: 0 0; }
 
+/* o que passa pela cabeça dele: no alto do meio, sobre uma sombra leve, e some devagar */
+#thought { position: absolute; left: 50%; translate: -50% 0; max-width: 380px; top: 74px; padding: 2px 14px 4px 14px; border-radius: 9px; background-color: rgba(12, 10, 24, 0.58); -unity-text-align: upper-center; white-space: normal; font-size: 16px; color: rgb(222, 226, 246); opacity: 0; transition-property: opacity; transition-duration: 0.9s; }
+#thought.showing { opacity: 1; }
+.in-scene #thought { opacity: 0; }
+
 /* letreiro de fim de capítulo */
 #scene-title { position: absolute; left: 0; right: 0; top: 150px; -unity-text-align: middle-center; font-size: 34px; color: rgb(255, 240, 204); -unity-text-outline-width: 1px; -unity-text-outline-color: rgb(40, 24, 34); opacity: 0; transition-property: opacity; transition-duration: 0.6s; }
 #scene-title.showing { opacity: 1; }

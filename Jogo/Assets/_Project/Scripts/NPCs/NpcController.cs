@@ -82,6 +82,7 @@ namespace EnchantedVale.NPCs
         bool isPuppet;
         /// <summary>Há uma cena, e ele não é dela: não passeia, e só anda para abrir espaço.</summary>
         public bool IsExtra { get; set; }
+        bool isAway;
         /// <summary>Com quem está de prosa: fica parado, de frente para ele.</summary>
         public NpcController Partner { get; set; }
         /// <summary>Na rua ou em uma sala, sem o herói por perto e sem ir a lugar nenhum.</summary>
@@ -331,6 +332,7 @@ namespace EnchantedVale.NPCs
         /// <summary>Entrou em uma cena: se estava dentro de casa, aparece.</summary>
         public void StepOut()
         {
+            SetAway(false);
             if (IsInside) SetInside(false);
             errand = null;
             path.Clear();
@@ -389,9 +391,23 @@ namespace EnchantedVale.NPCs
         void SetInside(bool inside)
         {
             IsInside = inside;
-            GetComponent<SpriteRenderer>().enabled = !inside;
-            GetComponent<Collider2D>().enabled = !inside;
-            transform.Find("Shadow").gameObject.SetActive(!inside);
+            Show();
+        }
+
+        /// <summary>Não está em lugar nenhum enquanto a cena quiser um vilarejo vazio. A rotina espera.</summary>
+        public void SetAway(bool value)
+        {
+            if (isAway == value) return;
+            isAway = value;
+            Show();
+        }
+
+        void Show()
+        {
+            bool visible = !IsInside && !isAway;
+            GetComponent<SpriteRenderer>().enabled = visible;
+            GetComponent<Collider2D>().enabled = visible;
+            transform.Find("Shadow").gameObject.SetActive(visible);
         }
     }
 }

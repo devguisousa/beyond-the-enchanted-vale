@@ -93,6 +93,7 @@
             <ui:Button name="tab-diary" text="Diário" class="sign" />
         </ui:VisualElement>
         <ui:Label name="goal" class="wood-tag" picking-mode="Ignore" />
+        <ui:Label name="thought" picking-mode="Ignore" />
         <ui:VisualElement name="bottom" picking-mode="Ignore">
             <ui:VisualElement name="hints" picking-mode="Ignore">
                 <ui:VisualElement name="hint-row" class="hint-row wood-tag" picking-mode="Ignore">

@@ -36,6 +36,8 @@ namespace EnchantedVale.Dialogue
         /// <summary>O retrato à mostra, ou nulo.</summary>
         public Sprite Portrait { get; private set; }
         public DialogueSession Session => session;
+        /// <summary>Com quem, ou com o quê, é a conversa aberta.</summary>
+        public DialogueData With { get; private set; }
         public int Day => time.Clock.Day;
 
         void OnEnable()
@@ -66,6 +68,7 @@ namespace EnchantedVale.Dialogue
             bool feminine = player.Appearance != null && player.Appearance.Feminine;
             var lines = rawLines.Select(l => TextTokens.Fill(l, player.HeroName, feminine)).ToArray();
             session = new DialogueSession(lines, lettersPerSecond * GameSettings.DialogueSpeedFactor);
+            With = data;
             spoken = 0;
             voice = data.Voice;
             nextSyllable = 0f;

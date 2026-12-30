@@ -9,6 +9,7 @@ using EnchantedVale.Combat;
 using EnchantedVale.Dialogue;
 using EnchantedVale.Forge;
 using EnchantedVale.Farming;
+using EnchantedVale.Inner;
 using EnchantedVale.Interaction;
 using EnchantedVale.Items;
 using EnchantedVale.NPCs;
@@ -1998,6 +1999,115 @@ namespace EnchantedVale.Tests
             time.SleepUntilMorning();
             player.Story.Add("LinaLevada");
             Assert.IsNull(DialogueTrigger.News("OtavioFirstMeeting"), "sem a Lina, ninguém puxa assunto pequeno");
+        }
+
+        /// <summary>Quem viveu coisas diferentes tem um pesadelo diferente e acorda com outra coisa fora do lugar. Uma por dia, e ela some sozinha.</summary>
+        [UnityTest, Timeout(400000)]
+        public IEnumerator AMenteDecideOPesadeloEACasa([Values("medo", "culpa", "solidao", "lina")] string way)
+        {
+            const string Marina = "MarinaFirstMeeting";
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:primeira_noite", "Cena:cap2_manha", "Cena:cap3_manha", Marina }) player.Story.Add(mark);
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            var life = UnityEngine.Object.FindFirstObjectByType<InnerLife>();
+            var mind = player.Mind;
+            Vector2 home = GameObject.Find("House Inside Arrival").transform.position;
+            void Suffer()
+            {
+                if (way != "medo") return;
+                mind.Met(10); // acompanhado, para sobrar só o susto
+                for (int i = 0; i < 3; i++) mind.Fainted();
+            }
+            yield return null;
+            Assert.IsNull(mind.Strongest, "no começo, ele está em paz");
+            Assert.IsFalse(mind.AllowsSound);
+            player.Teleport(home, Vector2.up);
+            Suffer();
+            yield return SleepAtHome();
+            Assert.IsEmpty(life.WrongAtHome, "no capítulo 1, nada amanhece errado");
+
+            player.Story.Add("Capitulo:2");
+            if (way == "culpa")
+            {
+                player.Relations.Ensure(Marina, RelationLevel.Friend);
+                foreach (var mark in new[] { "Capitulo:3", "Escolha:contar=esconder", "Escolha:contei=calei", "Escolha:assinou=sair" }) player.Story.Add(mark);
+            }
+            if (way == "lina") foreach (var mark in new[] { "LinaLevada", "LinaSumiu", "Cena:xic_dalva" }) player.Story.Add(mark);
+            if (way is "solidao" or "lina") for (int i = 0; i < 4; i++) time.SleepUntilMorning();
+            Suffer();
+            yield return null;
+            yield return null;
+            Assert.AreEqual(way switch { "medo" => Feeling.Fear, "culpa" => Feeling.Guilt, _ => Feeling.Loneliness }, mind.Strongest);
+
+            GameSettings.Scenes = true; // o pesadelo respeita a mesma opção da primeira noite
+            yield return SetHour(22f);
+            int day = time.Clock.Day;
+            GameObject.Find("Hero Bed").GetComponent<Bed>().Interact(player);
+            var scenes = way switch
+            {
+                "medo" => new[] { ("Está trancada.", "porta"), ("alguém na sua cama", "cama"), ("falando dormindo", "acorda") },
+                "culpa" => new[] { ("Ninguém se vira", "costas"), ("Então não olha", "vozes"), ("Fala a ruim", "acorda") },
+                "solidao" => new[] { ("não tem ninguém", "vazio"), ("Mais perto", "eco"), ("Eu respondi todas", "acorda") },
+                _ => new[] { ("cheira a sopa", "sopa"), ("você acorda", "voz"), ("está arrumada", "acorda") }
+            };
+            yield return WatchScene(folder, "pesadelo_" + way, Key.Digit1, scenes.Select(s => (s.Item1, $"pesadelo_{way}_{s.Item2}")).ToArray());
+            Assert.AreEqual(day + 1, time.Clock.Day, "depois do pesadelo, a noite passa");
+            foreach (var npc in Residents()) Assert.AreEqual(!npc.IsInside, npc.GetComponent<SpriteRenderer>().enabled, npc.name + " volta depois do sonho");
+            Assert.IsFalse(mind.AllowsChange, "o pesadelo é o detalhe do dia");
+            Assert.IsEmpty(life.WrongAtHome);
+            Assert.AreEqual(day + 1, UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture().mind.strangeDay, "vai para o jogo salvo");
+
+            for (int night = 0; night < 3 && life.WrongAtHome.Length == 0; night++)
+            {
+                Suffer();
+                yield return SleepAtHome();
+            }
+            Assert.AreEqual(way switch { "medo" => "Chair By The Bed", "culpa" => "Turned Photo", _ => "Third Plate" }, life.WrongAtHome);
+            Assert.IsFalse(mind.AllowsSound, "um por dia");
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "casa_" + way);
+            player.Teleport(GameObject.Find("House Outside Arrival").transform.position, Vector2.down);
+            yield return new WaitForSeconds(1.2f);
+            if (stageDirector.IsPlaying) yield return Finish();
+            Assert.IsEmpty(life.WrongAtHome, "saiu, e tudo volta ao lugar");
+            Assert.IsNotNull(GameObject.Find("cadeira"));
+            Assert.IsNotNull(GameObject.Find("foto"));
+
+            yield return SetHour(10f);
+            for (float limit = Time.time + 170f; life.Thinking.Length == 0 && Time.time < limit;)
+            {
+                yield return null;
+                if (stageDirector.IsPlaying) yield return Finish();
+            }
+            Assert.IsNotEmpty(life.Thinking);
+            yield return new WaitForSeconds(1.2f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "pensamento_" + way);
+            if (way == "culpa")
+            {
+                for (float limit = Time.time + 15f; life.Thinking.Length > 0 && Time.time < limit;) yield return null;
+                var trigger = GameObject.Find("Marina").GetComponent<DialogueTrigger>();
+                // chegar perto pode abrir uma cena da história: ela vem antes da conversa
+                for (int i = 0; i < 3; i++)
+                {
+                    player.Teleport((Vector2)trigger.transform.position + Vector2.down * 0.8f, Vector2.up);
+                    yield return new WaitForSeconds(0.8f);
+                    if (stageDirector.IsPlaying) yield return Finish();
+                }
+                trigger.Interact(player);
+                yield return new WaitForSeconds(1.2f);
+                StringAssert.Contains("nunca mais", life.Thinking, "a voz que mente aparece na conversa");
+                if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "pensamento_conversa");
+            }
+            if (way != "medo") yield break;
+            Suffer();
+            time.SleepUntilMorning();
+            time.SleepUntilMorning();
+            Suffer();
+            yield return SetHour(23f);
+            yield return PlaceInVillage(42f, 38.6f);
+            Assert.IsTrue(mind.AllowsSound);
+            for (float limit = Time.time + 130f; mind.AllowsSound && Time.time < limit;) yield return null;
+            Assert.IsFalse(mind.AllowsSound || mind.AllowsLurker, "ouviu uma vez, e hoje não há mais nada");
         }
 
         /// <summary>As galinhas do Bento, pelas quatro saídas: contar ao pai, guardar segredo, pôr uma tranca e não fazer nada.</summary>

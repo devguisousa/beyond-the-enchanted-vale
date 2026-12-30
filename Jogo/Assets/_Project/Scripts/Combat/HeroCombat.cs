@@ -58,6 +58,8 @@ namespace EnchantedVale.Combat
         public float Edge => player.Inventory.Selected.IsEmpty ? 0f : player.Inventory.Selected.Damage * player.Growth.DamageWith(player.Inventory.Selected.Item.Kind);
         public static int FrameIndex(int group, FacingView view, int frame) => (group * Views + (int)view) * Frames + frame;
         public event Action<GuardResult> Guarded;
+        /// <summary>Caiu sem vida; e terminou de comer.</summary>
+        public event Action Fell, Ate;
 
         public bool IsFree => player.CanAct && !swinging && !player.IsDriven;
 

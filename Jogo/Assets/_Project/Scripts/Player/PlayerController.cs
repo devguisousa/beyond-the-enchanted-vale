@@ -1,6 +1,7 @@
 using EnchantedVale.Characters;
 using EnchantedVale.Items;
 using EnchantedVale.Progress;
+using EnchantedVale.Inner;
 using EnchantedVale.Relations;
 using EnchantedVale.Saving;
 using EnchantedVale.Sound;
@@ -48,6 +49,7 @@ namespace EnchantedVale.Player
         public StoryFlags Story { get; } = new();
         public Relationships Relations { get; } = new();
         public HeroGrowth Growth { get; } = new();
+        public MindState Mind { get; } = new();
         public string HeroName { get; set; } = GameSession.DefaultName;
         public HeroAppearance Appearance { get; private set; }
 

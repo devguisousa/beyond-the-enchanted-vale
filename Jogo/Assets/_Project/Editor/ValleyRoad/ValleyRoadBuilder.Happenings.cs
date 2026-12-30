@@ -93,8 +93,8 @@ namespace EnchantedVale.EditorTools
             SetReferences(hud.AddComponent<TownTalk>(), ("script", echoes), ("player", hero), ("time", time), ("happenings", log));
         }
 
-        /// <summary>Pessoa, pergunta ou resposta que não existe aparece já na montagem.</summary>
-        static void CheckEchoes(EchoBook book, System.Collections.Generic.HashSet<string> people)
+        /// <summary>Quais marcas a história pode deixar: resposta de pergunta, cena, @lembra e o que as missões escrevem.</summary>
+        static Func<string, bool> StoryMarks()
         {
             string scenes = System.IO.File.ReadAllText(Root + "/UI/Hud/Cenas.txt"), quests = System.IO.File.ReadAllText(Root + "/UI/Hud/Missoes.txt");
             var answers = new System.Collections.Generic.HashSet<string>();
@@ -105,9 +105,15 @@ namespace EnchantedVale.EditorTools
                 else if (line.StartsWith(">") && question != null) answers.Add($"Escolha:{question}={line[(line.LastIndexOf('|') + 1)..].Trim()}");
                 else question = null;
             }
-            bool Exists(string mark) => mark.StartsWith("Escolha:") ? answers.Contains(mark) : mark.StartsWith("Cena:") ? scenes.Contains($"[{mark[5..]}]") : scenes.Contains("@lembra " + mark) || quests.Contains(mark);
+            return mark => mark.StartsWith("Escolha:") ? answers.Contains(mark) : mark.StartsWith("Cena:") ? scenes.Contains($"[{mark[5..]}]") : scenes.Contains("@lembra " + mark) || quests.Contains(mark);
+        }
+
+        /// <summary>Pessoa, pergunta ou resposta que não existe aparece já na montagem.</summary>
+        static void CheckEchoes(EchoBook book, System.Collections.Generic.HashSet<string> people)
+        {
+            var exists = StoryMarks();
             var marks = book.Echoes.SelectMany(e => e.Needs.Select(n => n.TrimStart('!')).Append(e.Cause)).Concat(book.Wounds.SelectMany(w => new[] { w.Cause, w.Until }.Where(m => m.Length > 0)));
-            string wrong = book.Echoes.Select(e => e.Person).Concat(book.Wounds.Select(w => w.Person)).FirstOrDefault(p => !people.Contains(p)) ?? marks.FirstOrDefault(m => !Exists(m));
+            string wrong = book.Echoes.Select(e => e.Person).Concat(book.Wounds.Select(w => w.Person)).FirstOrDefault(p => !people.Contains(p)) ?? marks.FirstOrDefault(m => !exists(m));
             if (wrong != null) throw new ArgumentException($"Ecos.txt: não existe {wrong}");
         }
     }

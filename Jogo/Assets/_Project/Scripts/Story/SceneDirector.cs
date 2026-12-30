@@ -228,7 +228,11 @@ namespace EnchantedVale.Story
             // só agora: antes disso, quem tem lugar marcado em uma festa já sairia andando
             foreach (var actor in actors.Values) Free(actor);
             actors.Clear();
-            foreach (var npc in extras) npc.IsExtra = false;
+            foreach (var npc in extras)
+            {
+                npc.IsExtra = false;
+                npc.SetAway(false);
+            }
             extras = Array.Empty<NpcController>();
             player.Unlock();
             IsPlaying = false;
@@ -384,6 +388,9 @@ namespace EnchantedVale.Story
                 case StepKind.Dawn: time.SleepUntilMorning(); break;
                 case StepKind.Title: yield return ShowTitle(step.Text); break;
                 case StepKind.Silence: music.Hush(step.Number); break;
+                case StepKind.Empty:
+                    foreach (var npc in extras) if (!npc.IsPuppet) npc.SetAway(true);
+                    break;
                 case StepKind.Relight: foreach (var glow in Glows()) glow.Snuff(false); break;
                 case StepKind.Snuff: yield return SnuffAround(step.X, step.Number); break;
                 case StepKind.Game: yield return SkipRope(step.Target); break;

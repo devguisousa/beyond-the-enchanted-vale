@@ -4,7 +4,7 @@ using System.Globalization;
 
 namespace EnchantedVale.Story
 {
-    public enum StepKind { Say, Place, Walk, Turn, Wait, Camera, Follow, Sound, Emote, Glimpse, Dark, Bright, Hour, Ask, Jump, Remember, Carry, Stage, Give, Take, Pay, JumpIf, Pass, Silence, Snuff, Relight, Game, Chase, Hammer, Net, Offer, Dawn, Title }
+    public enum StepKind { Say, Place, Walk, Turn, Wait, Camera, Follow, Sound, Emote, Glimpse, Dark, Bright, Hour, Ask, Jump, Remember, Carry, Stage, Give, Take, Pay, JumpIf, Pass, Silence, Snuff, Relight, Game, Chase, Hammer, Net, Offer, Dawn, Title, Empty }
 
     /// <summary>Uma linha do roteiro, já entendida.</summary>
     public sealed class SceneStep
@@ -124,6 +124,7 @@ namespace EnchantedVale.Story
                 case "amanhece": step.Kind = StepKind.Dawn; break;
                 case "titulo": step.Kind = StepKind.Title; step.Text = line[7..].Trim(); break;
                 case "acende": step.Kind = StepKind.Relight; break;
+                case "vazio": step.Kind = StepKind.Empty; break;
                 case "jogo": step.Kind = At(1) switch { "corda" => StepKind.Game, "pega" => StepKind.Chase, "martelo" => StepKind.Hammer, "rede" => StepKind.Net, _ => throw Wrong(number, "os jogos são corda, pega, martelo e rede") }; step.Target = At(2); break;
                 // aceitar ou deixar para depois. Quem deixa vai para o destino :depois, e o pedido continua de pé
                 case "aceita": step.Kind = StepKind.Offer; step.Text = At(1); step.Target = "depois"; break;

@@ -181,7 +181,8 @@ namespace EnchantedVale.Saving
                 nodes = Comeback.Gone.Select(n => new SaveData.Node { id = n.Key, minutes = n.Value }).ToArray(),
                 owed = owed.ToArray(),
                 story = player.Story.ToArray(),
-                relations = player.Relations.ToArray()
+                relations = player.Relations.ToArray(),
+                mind = player.Mind.ToRecord()
             };
         }
 
@@ -215,6 +216,7 @@ namespace EnchantedVale.Saving
             owed.AddRange(data.owed);
             player.Story.Load(data.story);
             player.Relations.Load(data.relations);
+            player.Mind.Load(data.mind);
             // jogos salvos antes das relações: quem já conversou vira conhecido
             foreach (var id in data.story.Where(s => s.EndsWith("FirstMeeting"))) player.Relations.Ensure(id, RelationLevel.Acquaintance);
         }

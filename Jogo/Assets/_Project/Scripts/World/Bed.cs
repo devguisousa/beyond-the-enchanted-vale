@@ -1,6 +1,7 @@
 using EnchantedVale.Story;
 using EnchantedVale.Settings;
 using EnchantedVale.Combat;
+using EnchantedVale.Inner;
 using EnchantedVale.Interaction;
 using EnchantedVale.Player;
 using EnchantedVale.Saving;
@@ -47,12 +48,19 @@ namespace EnchantedVale.World
             {
                 director.Choose(new[] { ($"Descansar até as {hour:0} horas.", "espera"), ("Dormir até amanhã.", "dorme"), ("Levantar.", "nada") }, id =>
                 {
-                    if (id == "dorme") Sleep(player);
+                    if (id == "dorme") LieDown(player);
                     if (id == "espera") Rest(player, hour);
                 });
                 return;
             }
-            Sleep(player);
+            LieDown(player);
+        }
+
+        /// <summary>Uma noite comum, a não ser que algo pese: aí vem o pesadelo antes.</summary>
+        void LieDown(PlayerController player)
+        {
+            var mind = FindFirstObjectByType<InnerLife>();
+            if (mind == null || !mind.TryDream(() => Sleep(player))) Sleep(player);
         }
 
         void Rest(PlayerController player, float hour)
@@ -70,6 +78,7 @@ namespace EnchantedVale.World
             player.Lock();
             fader.FadeThrough(() =>
             {
+                player.Mind.SleptHome = true;
                 time.SleepUntilMorning();
                 player.GetComponent<HeroCombat>().Vitals.Restore();
                 if (!GameSession.IsSaved) return $"Dia {time.Clock.Day}";

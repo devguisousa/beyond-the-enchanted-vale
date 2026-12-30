@@ -1,5 +1,6 @@
 using System.Collections;
 using EnchantedVale.Combat;
+using EnchantedVale.Inner;
 using EnchantedVale.Player;
 using UnityEngine;
 
@@ -7,7 +8,7 @@ namespace EnchantedVale.Sound
 {
     /// <summary>
     /// O lado inquieto do vale. De vez em quando, à noite ou debaixo da terra, tudo se cala e algo é ouvido
-    /// ao longe, sem explicação. É raro, baixo e sorteado: assusta pela dúvida, não pelo volume.
+    /// ao longe, sem explicação. É raro e baixo: assusta pela dúvida, não pelo volume. Na história, quem decide é a mente dele.
     /// Com pouca vida, o herói ouve o próprio coração.
     /// </summary>
     [RequireComponent(typeof(MusicDirector))]
@@ -36,7 +37,7 @@ namespace EnchantedVale.Sound
             Beat();
             if (Time.time < next) return;
             next = Time.time + Random.Range(ShortestWait, LongestWait);
-            if (!director.IsFightOn && !player.IsLocked) TryHaunt();
+            if (!director.IsFightOn && !player.IsLocked && player.Mind.AllowsSound && TryHaunt()) player.Mind.Unsettle();
         }
 
         /// <summary>Faz algo ser ouvido agora, se o lugar e a hora permitirem.</summary>
@@ -44,6 +45,8 @@ namespace EnchantedVale.Sound
         {
             var oddities = director.OdditiesHere();
             if (oddities.Length == 0) return false;
+            // na história, ele ouve o que combina com o que sente; se nada do lugar combina, ouve o que houver
+            if (player.Mind.IsAwake && player.Mind.Strongest is { } feeling && System.Array.FindAll(oddities, o => System.Array.IndexOf(VoicesOf(feeling), o) >= 0) is { Length: > 0 } fitting) oddities = fitting;
             var sound = oddities[Random.Range(0, oddities.Length)];
             // a mesma coisa duas vezes seguidas viraria truque
             if (sound == last) sound = oddities[(System.Array.IndexOf(oddities, sound) + 1) % oddities.Length];
@@ -51,6 +54,13 @@ namespace EnchantedVale.Sound
             StartCoroutine(Haunt(sound));
             return true;
         }
+
+        static Sfx[] VoicesOf(Feeling feeling) => feeling switch
+        {
+            Feeling.Fear => new[] { Sfx.StepsBehind, Sfx.Breath, Sfx.FarCreak },
+            Feeling.Guilt => new[] { Sfx.Whisper, Sfx.FarBell },
+            _ => new[] { Sfx.MusicBox, Sfx.FarCry }
+        };
 
         IEnumerator Haunt(Sfx sound)
         {

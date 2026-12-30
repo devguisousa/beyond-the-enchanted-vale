@@ -48,7 +48,11 @@ namespace EnchantedVale.Combat
                 food.enabled = bites < 3;
                 if (i is 3 or 5 or 7) SoundPlayer.Play(Sfx.Eat);
                 if (food.enabled) food.sprite = Bitten(item.Icon, bites + (i >= FirstBite - 1 ? 1 : 0));
-                if (i == SwallowFrame && player.Inventory.Items.Remove(item, 1)) Vitals.Heal(item.Healing * player.Growth.FoodPower);
+                if (i == SwallowFrame && player.Inventory.Items.Remove(item, 1))
+                {
+                    Vitals.Heal(item.Healing * player.Growth.FoodPower);
+                    Ate?.Invoke();
+                }
                 yield return new WaitForSeconds(EatFrameSeconds);
             }
             StopEating();
@@ -86,6 +90,7 @@ namespace EnchantedVale.Combat
             player.Busy = false;
             if (IsGuarding) Lower();
             player.Lock();
+            Fell?.Invoke();
             StartCoroutine(Fall());
         }
 

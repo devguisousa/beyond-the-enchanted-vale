@@ -1,6 +1,7 @@
 using System;
 using EnchantedVale.Player;
 using EnchantedVale.Items;
+using EnchantedVale.Inner;
 using EnchantedVale.Relations;
 using UnityEngine;
 
@@ -65,5 +66,7 @@ namespace EnchantedVale.Saving
         public string[] owed = Array.Empty<string>();
         public string[] story = Array.Empty<string>();
         public RelationRecord[] relations = Array.Empty<RelationRecord>();
+        /// <summary>O que ele sente. Zerado em jogos salvos antes da mente: em paz.</summary>
+        public MindRecord mind;
     }
 }
