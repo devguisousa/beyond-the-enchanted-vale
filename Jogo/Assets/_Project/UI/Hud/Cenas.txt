@@ -8495,10 +8495,93 @@ miguel: Lina.
 @espera 1.6
 ninguem: Onde só havia grama, há uma porta amarela. Está aberta. Desce.
 @espera 2.6
+@se Escolha:casaco=casaco abrigo
+@vai peca
+:abrigo
+garrick: Toma o casaco. O seu ficou curto em mim. O meu vai ficar comprido em você.
+@espera 1.6
+:peca
+@se Escolha:peca=outra gancho
+@vai banquinho
+:gancho
+rowan: É aquela peça. A que não era pra ele. Eu não sabia pra quem era. Agora eu sei.
+@espera 1.6
+:banquinho
+@se Escolha:assinou=ficar senta
+@se Escolha:assinou=sair olha
+@vai corre
+:senta
+marina: Quando você voltar, eu puxo o banquinho.
+@espera 1.6
+@vai corre
+:olha
+marina: Você não conseguia olhar pra mim. Tá olhando agora.
+@espera 1.6
+:corre
+@se Escolha:corrida=correr rapido
+@vai segura
+:rapido
+miguel: Corre mais que da outra vez, tá?
+@espera 1.4
+:segura
 morgana: Vai. A gente segura a porta.
 garrick: Por dentro e por fora.
 @lembra DegrauAberto
 @espera 1
+
+[cor_descida]
+@segue heroi
+@vira heroi norte
+@espera 0.8
+ninguem: A escada desce mais do que deveria caber embaixo de uma praça.
+@camera w:704,1456 1.8
+@espera 1.6
+@se Escolha:aluzius=deixar lampiao
+@se Escolha:aluzius=levar gancho
+@vai martelo
+:lampiao
+ninguem: No primeiro degrau tem um lampião aceso. É o seu. Alguém encheu o óleo.
+@espera 2
+@vai martelo
+:gancho
+ninguem: No primeiro degrau tem um gancho de lampião, vazio. Você segura o seu mais alto.
+@espera 2
+:martelo
+@se Escolha:dhormyn=parar pedra
+@se Escolha:dhormyn=soltar algema
+@vai espada
+:pedra
+ninguem: Mais abaixo, um martelo de pedra encostado na parede. Está frio. Faz tempo que ninguém o carrega.
+@espera 2
+@vai espada
+:algema
+ninguem: Mais abaixo, uma corrente partida a martelo. Um golpe só, de quem demorou para decidir.
+@espera 2
+:espada
+@se Escolha:fyxes=mao luva
+@se Escolha:fyxes=respeito ponta
+@vai anotado
+:luva
+ninguem: Ao lado da última porta, uma luva preta no chão, com a palma para cima.
+@espera 2
+@vai anotado
+:ponta
+ninguem: Ao lado da última porta, uma espada fina, fincada de pé. A ponta para baixo, como manda a reverência.
+@espera 2
+:anotado
+@se Escolha:levar=desculpa escrito
+@se Escolha:levar=levar levou
+@vai fim
+:escrito
+ninguem: Na pedra, em letra de escrivão: "Desceu por vontade própria. Pediu desculpa a quem não precisava. Anotado."
+@espera 2
+@vai fim
+:levou
+ninguem: Na pedra, em letra de escrivão: "Levou mesmo assim. Voltou mesmo assim. Anotado."
+@espera 2
+:fim
+@segue heroi
+@espera 0.6
 
 [tra_fundo]
 @segue heroi

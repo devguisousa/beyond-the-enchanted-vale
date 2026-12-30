@@ -1947,6 +1947,59 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(1, Owned("iron_bar"));
         }
 
+        /// <summary>Uma resposta volta no dia seguinte, uma vez. Outra magoa: a pessoa esfria, e só cuidado a traz de volta.</summary>
+        [UnityTest, Timeout(200000)]
+        public IEnumerator RespostasVoltamEMagoasSeConsertam()
+        {
+            const string Marina = "MarinaFirstMeeting", Garrick = "GarrickFirstMeeting";
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", Marina, Garrick }) player.Story.Add(mark);
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            player.Relations.Ensure(Marina, RelationLevel.Close);
+            player.Story.Add("Escolha:casaco=casaco");
+            Assert.IsNull(DialogueTrigger.News(Garrick), "no mesmo dia, ninguém comenta");
+            time.SleepUntilMorning();
+            yield return SetHour(10f);
+            yield return null;
+            if (stageDirector.IsPlaying) yield return Finish();
+            StringAssert.Contains("casaco", DialogueTrigger.News(Garrick)[0]);
+            Assert.IsNull(DialogueTrigger.News(Garrick));
+
+            player.Story.Add("Escolha:assinou=sair");
+            Assert.AreEqual(RelationLevel.Acquaintance, player.Relations.LevelOf(Marina));
+            StringAssert.Contains("Obrigada", DialogueTrigger.News(Marina)[0]);
+            StringAssert.Contains("Obrigada", DialogueTrigger.News(Marina)[0], "magoada, responde sempre assim");
+            Assert.IsTrue(UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture().relations.First(q => q.person == Marina).hurt, "vai para o jogo salvo");
+            if (!string.IsNullOrEmpty(folder))
+            {
+                var hud = UnityEngine.Object.FindFirstObjectByType<Hud>();
+                yield return Tap(KeyMap.Of(Command.Bag));
+                Press(hud, "tab-people");
+                yield return null;
+                Press(hud, "person-" + Marina);
+                yield return new WaitForSeconds(0.4f);
+                yield return Shot(folder, "ficha_distante");
+                yield return Tap(Key.Escape);
+            }
+            for (int day = 1; day <= Relationships.CareToMend; day++) player.Relations.KeepCompany(Marina, 40 + day);
+            Assert.AreEqual(RelationLevel.Close, player.Relations.LevelOf(Marina));
+            StringAssert.Contains("Eu também não conseguia", DialogueTrigger.News(Marina)[0]);
+            Assert.IsNull(DialogueTrigger.News(Marina), "perdoou, e não se fala mais nisso hoje");
+
+            player.Relations.Ensure("AmbroseFirstMeeting", RelationLevel.Friend);
+            player.Story.Add("Escolha:reuniao=acusar");
+            Assert.IsTrue(player.Relations.IsHurt("AmbroseFirstMeeting"));
+            player.Story.Add("Cena:nom_praca");
+            Assert.AreEqual(RelationLevel.Friend, player.Relations.LevelOf("AmbroseFirstMeeting"), "a história resolveu");
+            StringAssert.Contains("quarenta anos", DialogueTrigger.News("AmbroseFirstMeeting")[0]);
+
+            player.Story.Add("Escolha:raiva=duas");
+            time.SleepUntilMorning();
+            player.Story.Add("LinaLevada");
+            Assert.IsNull(DialogueTrigger.News("OtavioFirstMeeting"), "sem a Lina, ninguém puxa assunto pequeno");
+        }
+
         /// <summary>As galinhas do Bento, pelas quatro saídas: contar ao pai, guardar segredo, pôr uma tranca e não fazer nada.</summary>
         [UnityTest, Timeout(300000)]
         public IEnumerator AsGalinhasDoBento([Values("contar", "segredo", "tranca", "nada")] string way)
@@ -3879,6 +3932,9 @@ namespace EnchantedVale.Tests
             var key = together ? Key.Digit1 : Key.Digit2;
             yield return BeginStory();
             foreach (var mark in UntilChapterSix.Concat(UntilThePort).Concat(UntilChapterSeven).Concat(AfterTheCapture).Concat(AfterTheNames).Concat(new[] { "Cena:par_parede", "Cena:man_livia", "Cena:col_thorne", "Cena:tre_ambrose", "Cena:tre_edith", "Cena:tre_maelis", "Cena:gua_clara", "Cena:fei_dalva", "Cena:ver_balanco", "Cena:alu_frente", "Aluzius:vencido", "Cena:alu_fim", "Cena:sel_morgana", "Cena:ata_praca", "Cena:teo_balanco", "Capitulo:10", together ? "MaosDadas" : "Brigados" })) player.Story.Add(mark);
+            // o que se respondeu antes volta na despedida e na descida
+            foreach (var answer in together ? new[] { "casaco=casaco", "peca=outra", "assinou=ficar", "corrida=correr", "aluzius=deixar", "dhormyn=parar", "fyxes=mao", "levar=desculpa" }
+                : new[] { "casaco=luz", "assinou=sair", "aluzius=levar", "dhormyn=soltar", "fyxes=respeito", "levar=levar" }) player.Story.Add("Escolha:" + answer);
             foreach (var (who, scene) in new[] { ("Garrick", "vem_garrick"), ("Marina", "vem_marina"), ("Rowan", "vem_rowan") }) yield return Meet(folder, key, who, scene);
             yield return GoTo(folder, key, "dentro", "pla_lina", ("Plano para se me levarem", "c10_plano"));
             yield return SetHour(10f);
@@ -3897,6 +3953,7 @@ namespace EnchantedVale.Tests
             yield return WatchScene(folder, "ves_tres", key);
             yield return Meet(folder, key, "degrau_casa", "tra_degrau", ("há uma porta amarela", "c10_degrau"));
             yield return EnterPlace("vila", "coracao", "degrau");
+            yield return GoTo(folder, key, "w:704,1500", "cor_descida", (together ? "É o seu" : "vazio", "c10_descida"));
             yield return GoTo(folder, key, "w:704,1180", "tra_fundo", ("com as mãos nos bolsos", "c10_coracao"));
             yield return BeatWarlord(folder, "c10_luta_borius");
             yield return WatchScene(folder, "cor_escolha", key, (together ? "quatro mil e doze" : "É cansaço", "c10_lina"));

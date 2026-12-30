@@ -1,0 +1,128 @@
+# O que as pessoas ainda lembram do que você respondeu. Nada disto vale no modo de teste.
+#
+# [apelido] NomeDoArquivo                   a pessoa, como em Falas.txt
+# escolha=resposta | fala | fala            comenta uma vez, a partir do dia seguinte. Um eco por pessoa por dia
+# escolha=resposta Marca !Outra | fala      só se Marca existir e Outra não. Use para calar o que já passou
+#
+# magoa escolha=resposta ate Marca          a resposta feriu. A pessoa esfria: some da ficha a palavra que ela tinha, ela
+#                                           finge que não vê você e responde curto. Presente de que ela gosta e companhia
+#                                           consertam; conversa, não. "ate" é a marca em que a história resolve sozinha
+#   fria fala | fala                        o que diz enquanto está magoada
+#   perdao fala | fala                      o que diz na primeira conversa depois
+#
+# No lugar de escolha=resposta também pode ir uma marca qualquer da história.
+# Nada disto dá bônus. Quem se lembra só se lembra.
+
+[lina] LinaFirstMeeting
+lencois=gentileza | Perguntei pra rua inteira quem arrumou a nossa cama. | Todo mundo falou que foi outra pessoa.
+lencois=cuidado | Olhei embaixo da minha cama de novo. Só tem a minha meia. | Eu sei que você olha também. Eu escuto o joelho estalar.
+lencois=vizinho | Perguntei qual era o vizinho bom do pai. | Um moço falou "que pai?".
+cabana=entrava | Se você pôr só a cabeça na cabana hoje, eu finjo que levo susto.
+cabana=sozinha | Eu não faço mais a voz de duas pessoas. | Só às vezes, pra não esquecer como era.
+sapato=lado | Olhei a porta hoje cedo. Tá os dois pares.
+sapato=avisar | Você avisou hoje? "Tchau" não conta. Tem que falar pra onde.
+panela=cenoura | Com a cenoura primeiro fica mais sopa. Mas não fica dele.
+panela=tomate | Agora toda vez que eu vejo um tomate eu penso "abacate" e rio sozinha.
+panela=tudo | Falei "vai com Deus" pra chaleira hoje. | Ela apitou.
+chorou=chorar | Você chora feio. | Eu gostei.
+chorou=segurar | Você não chorou aquele dia. Eu vi. | Eu tô guardando a sua vez.
+chorou=verdade | Eu pensei no que você falou. Eu posso cuidar de você às terças.
+chamines=certo !Cena:mes_dezesseis | Eu conto as chaminés toda noite. Continua dezessete.
+chamines=menos !Cena:mes_dezesseis | Dezessete. Eu fui lá conferir. Você conta mal, viu?
+chamines=mais !Cena:mes_dezesseis | Dezessete. Eu fui lá conferir. Você conta a nossa todo dia.
+respira=verdade | Ontem você não veio ver se eu tava respirando. | ...Mentira. Veio duas vezes.
+respira=vezes | Ontem foram três de novo. Eu falei que contava.
+respira=agua | Deixei um copo de água do seu lado da cama. Pronto. Agora você não tem desculpa.
+mesa=come Cena:mes_jantar | Deu certo, né? Eles cansaram.
+mesa=le Cena:mes_jantar | Você leu em voz alta mesmo. Eu fiquei com orgulho e com vergonha. As duas coisas.
+mesa=panela Cena:mes_jantar | Eu tinha deixado a panela perto da rua, pra fugir rápido. Não precisou.
+voz=imitar | Faz a voz de novo? Só o "minha flor".
+voz=historia | Contei pro Miguel que o pai correu de meia. Ele falou que o dele corre de bota.
+voz=ficar | Eu lembrei de uma palavra com a voz dele. "Devagar". | Já é uma.
+
+[dalva] DalvaFirstMeeting
+de_quem=casa !Cena:ves_tres | Da casa velha, então. Eu sempre passei por ela depressa, sabia? | Não sei por quê. A ladeira ajuda.
+de_quem=calado !Cena:ves_tres | O seu pai não falava daqui, então. | ...Nem de ninguém?
+de_quem=luto !Cena:ves_tres | Eu fiquei pensando no seu pai, meu bem. | Ele comia direito, no fim?
+teo=sentar | Eu achei que ia doer, ver alguém naquele balanço. | Rangeu igualzinho.
+teo=empurrar | Fui lá hoje cedo e empurrei também. | Até o céu.
+
+[otavio] OtavioFirstMeeting
+lina_ponte=fica | A sua irmã pescou três botas e uma folha. A folha ela levou.
+lina_ponte=volta | A menina passou por mim batendo o pé. Contei duzentas pisadas até a praça. Todas com raiva.
+lina_ponte=combinado | A sua irmã ficou olhando aquela árvore até o sol encostar. Aí ela levantou. | Se você demora mais um pouco, ia ter ferreiro naquela gruta.
+raiva=duas | Duas raivas, né? Eu tentei ficar com uma só, pra pesar menos. Não deu. | Levei as duas pra pescar.
+raiva=hoje | "Ninguém obrigou." Eu falo isso pra mim toda manhã, enquanto faço o café dela. | Forte. Ela gosta forte.
+magoa raiva=irmao ate Cena:mes_jantar
+  fria A rede não vai se consertar sozinha. Com licença.
+  perdao Você falou do meu irmão na pior hora que tinha. | E tava certo. As duas coisas. Toma, segura o balde.
+
+[rowan] RowanFirstMeeting
+recado_volta=seco | Meu pai deixou o prato na mesa até de manhã. Frio. | Eu comi. Não conta.
+recado_volta=suave | Perguntei pro meu pai se ele falou aquilo da mesa vazia. Ele ficou vermelho até a orelha. | Você inventou, né? ...Valeu.
+recado_volta=verdade | Perguntei o que ele queria ser, então. Ele martelou uns dez minutos antes de responder. | Não vou te contar o quê. É dele.
+peca=outra | Fiz uma coisa que não é pra ele. Ainda não sei pra quem é. | Ele olhou, e não desmanchou.
+peca=melhor | Tô tentando fazer uma que ele não saiba fazer melhor. Já desmanchei onze. | Eu mesmo. Agora eu sei como é.
+
+[garrick] GarrickFirstMeeting
+marmita=minha | A Hazel perguntou se você gostou da marmita grande. Falei que o cheiro era bom.
+marmita=troca | A Hazel descobriu da marmita. Tinha molho no meu avental. Molho da grande.
+marmita=meio | Contei pra Hazel que a gente dividiu no meio. Agora ela faz três. Uma é pra dividir.
+casaco=casaco | Acordei com um casaco em cima de mim, lá embaixo. Não cobria nem a barriga. | ...Dormi bem.
+casaco=luz | Você apagou a lanterna. Acordei no escuro e achei que tinha morrido. | Tirando isso, dormi bem.
+lance=centro | Você joga pelo centro. O Rowan também jogava, com seis anos. | Perdia igual.
+lance=ponta | Quem joga pela ponta demora mais pra perder. Volta quando quiser demorar.
+lance=isca | Aquela pedra que você deixou eu comer. Fiquei pensando nela a noite inteira. | Não faz isso com um homem da minha idade.
+reuniao=pedir | Eu segurei a manga do Rowan naquela reunião. Ele tinha dado meio passo. | Da próxima vez, eu dou o outro meio.
+
+[thorne] ThorneFirstMeeting
+contou=contar | Aquele lugar que você falou. Não fala de novo. | ...Não perto do Ambrose.
+contou=guardar | Na estrada, né? Com barro de cripta na bota. | Hum. Eu varri. Ninguém viu.
+orelha=caida | A Clara dorme com o cachorro embaixo do queixo. A orelha caída já lascou. | Cachorro bom é assim.
+orelha=pe | Uma em pé e uma caída. Você demorou pra acertar. | Mas acertou.
+
+[maelis] MaelisFirstMeeting
+nyra=guardar | A Nyra me perguntou do bolo de novo. Você não contou mesmo, viu? | Que bom. Agora eu tenho que contar eu.
+nyra=contar | A Nyra não ficou brava com o bolo, não. Ela pediu a receita. | Eu chorei em cima da farinha. Deu certo do mesmo jeito.
+
+[marina] MarinaFirstMeeting
+cha=verde | Contei pro Otávio que você quase deu remédio de vaca pro seu Sebastião. Ele mugiu o jantar inteiro.
+cha=azul | Se cansar da enxada, tem vaga na clínica. Não paga nada, mas o chá é de graça.
+cha=sem | Perguntei pra todo mundo de quem era aquele vidro sem nome. Ninguém sabe. | Agora ele tem etiqueta. Tá escrito "não".
+contava=sim !Cena:ass_mesa | Fiquei pensando no que você falou. Que você contava. | Queria ter a sua certeza.
+contava=depende !Cena:ass_mesa | "Depende de quem se machucou." Eu escrevi isso num papel. | Depois queimei o papel.
+contava=fez !Cena:ass_mesa | Você me fez uma pergunta, e eu mudei de assunto. Eu reparei. | Você também, né?
+frascomarina=espera !Cena:ass_mesa | Obrigada por não ter insistido, lá naquela casa. | Eu vou contar. Só preciso achar por onde começa.
+frascomarina=dentro !Cena:ass_mesa | Você perguntou o que tinha no frasco. Eu tô procurando por onde começa. | Quando eu achar, você é a primeira pessoa.
+tirar=descolar | Você descolou aquele papel por mim. | Eu ia ficar a noite inteira olhando pra cola.
+tirar=esperar | Você esperou eu puxar. Ninguém espera. | Todo mundo termina as coisas por mim, de tanto que eu corro.
+assinou=ficar | Aquele banquinho range porque a Clara balança nele. Eu nunca consertei. | Naquela noite eu fiquei feliz de ele ranger.
+assinou=agora | Você perguntou por que agora, e eu dei uma resposta bonita. | A verdade é que eu tava cansada.
+magoa assinou=sair ate Cena:mes_jantar
+  fria Oi. ...A Clara tá ótima. Obrigada. | Tem gente esperando. Licença.
+  perdao Você falou que não conseguia olhar pra mim. Eu também não conseguia. | Hoje eu penteei o cabelo na frente do espelho. Foi estranho. Foi bom.
+
+[miguel] MiguelFirstMeeting
+corrida=correr | Você corre igual galinha. Eu falei pra todo mundo.
+corrida=ficar | Você não correu, e o meu bolo ficou com formiga. | Eu comi a formiga.
+
+[sebastiao] SebastiaoFirstMeeting
+semana=semana | Sabe a pomba? Voltou. | Com OUTRA pomba.
+semana=partida | Eu roubei três vezes naquele dia, e você viu duas. | ...Ou viu as três?
+
+[eleanor] EleanorFirstMeeting
+dragao=dividiu | Fui ver como o livro do dragão acaba de verdade. A última página não está lá. | Então fica valendo a de vocês.
+dragao=mesmo | "Ninguém desconfia do dragão." Eu anotei isso na ficha do livro. A lápis.
+
+[edith] EdithFirstMeeting
+reuniao=ler | Eu pedi pra você parar de ler. Não para, não. | Lê de novo, qualquer dia. Eu fico sentada.
+
+[ambrose] AmbroseFirstMeeting
+magoa reuniao=acusar ate Cena:nom_praca
+  fria Você disse o que tinha pra dizer. Na frente de todo mundo.
+  perdao "Vocês entregaram." Eu passei quarenta anos procurando outra palavra. | Não tem outra.
+
+[tomas] TomasFirstMeeting
+magoa GalinhasPerdidas
+  fria Tá.
+  perdao Eu sonhei com a Pipoca. Ela tava gorda. | Quer ver o desenho?

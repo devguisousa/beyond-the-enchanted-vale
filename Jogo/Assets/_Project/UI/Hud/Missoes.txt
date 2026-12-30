@@ -1182,6 +1182,7 @@ fim {se GalinhasPerdidas;O Bento achou as galinhas antes de mim, e vendeu todas.
 @fala MorganaFirstMeeting > ves_morgana | Cena:jan_livia
 @dorme cama > ves_tres | Cena:ves_morgana
 @fala YellowStep > tra_degrau | Cena:ves_tres
+@perto w:704,1500 4 0-24 > cor_descida | Cena:tra_degrau, !Cena:tra_fundo
 @perto w:704,1180 4 0-24 > tra_fundo | Cena:tra_degrau
 @quando Borius:vencido > cor_escolha | Cena:tra_fundo
 @perto House_Outside_Arrival 6 0-24 > vol_casa | Cena:cor_escolha

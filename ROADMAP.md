@@ -19,15 +19,15 @@ Uma fase por vez (decisão 117). Cada uma é detalhada e aprovada antes de come�
 ## Evolução aprovada em 30/12/2026 (decisão 207)
 | Etapa | O que entra | Estado |
 |---|---|---|
-| 0 | Mata Calada, protótipo da melhoria visual | Pronta, à espera da validação do diretor |
-| 1 | Acontecimentos vivos: o vilarejo segue sem o protagonista | Pronta, com As galinhas do Bento como modelo. À espera da validação do diretor |
-| 2 | Escolhas que voltam, e relações que esfriam e se consertam | Não começou |
+| 0 | Mata Calada, protótipo da melhoria visual | Pronta e aprovada: é o modelo das outras regiões |
+| 1 | Acontecimentos vivos: o vilarejo segue sem o protagonista | Pronta, com As galinhas do Bento como modelo. Aprovada |
+| 2 | Escolhas que voltam, e relações que esfriam e se consertam | Pronta, à espera da validação do diretor |
 | 3 | Mente do protagonista: medo, culpa, solidão e pensamentos | Não começou |
 | 4 | Cinco habilidades e os finais que dependem delas | Não começou |
 | 5 | Criaturas e bichos que percebem ruído, luz e rastro | Não começou |
 | 6 | Clima, economia, cozinha e remédios | Não começou |
 | 7 | Ferimentos, furtividade e magia fora do combate | Não começou |
-| 8 | Colinas, Campo Raso, Serra Alta, vilarejo e interiores, um por vez | Depende da validação da etapa 0 |
+| 8 | Colinas, Campo Raso, Serra Alta, vilarejo e interiores, um por vez | Liberada, com a Mata como modelo |
 
 ## Proposta: congelar por enquanto
 As quatro regiões que faltam, as armas 12 a 30, a roda de feitiços e os monstros novos. Continuam aprovados, mas não aproximam a história de ficar pronta.

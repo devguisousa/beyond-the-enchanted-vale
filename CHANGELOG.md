@@ -7,6 +7,8 @@
 - Acontecimentos vivos: o vilarejo agora segue sem o protagonista. O primeiro é As galinhas do Bento, no capítulo 3 ou 4, com quatro desfechos.
 - Enquanto ele dura, cenoura, couve e sementes mudam de preço, os vizinhos comentam, as galinhas somem do quintal e o Tomás fica preso em casa.
 - O Bento tem um galinheiro, com sete nomes a giz.
+- Escolhas que voltam: 74 lembranças faladas. Quem ouviu uma resposta sua comenta dias depois, e as mais fortes voltam no capítulo 10.
+- Mágoa: quatro respostas ferem alguém. A pessoa fica distante, e só cuidado conserta.
 - Corrigido: sete pontos de cena dos capítulos 7 a 10 em cima de arbusto ou pedra, e duas falas compridas demais para a caixa.
 
 ## 2026-12-29

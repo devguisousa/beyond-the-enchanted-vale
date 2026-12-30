@@ -66,6 +66,15 @@ namespace EnchantedVale.EditorTools
                 else if (mark.name.StartsWith("monstro_")) BuildMonster(root, mark.name[8..], position, area, null, null, library, 0);
             }
 
+            // o que cada chefe deixou na descida, conforme o que ouviu do protagonista. Os desenhos vêm de despedidas.py
+            foreach (var (name, answer, x, y) in new[] { ("lampiao", "aluzius=deixar", 672f, 1478f), ("gancho", "aluzius=levar", 662f, 1478f), ("martelo", "dhormyn=parar", 740f, 1412f), ("corrente", "dhormyn=soltar", 734f, 1408f), ("luva", "fyxes=mao", 674f, 1344f), ("espada", "fyxes=respeito", 674f, 1344f) })
+            {
+                if (place.name != "coracao") break;
+                var left = Piece("resta_" + name, InPlace(place, x, y));
+                if (name == "lampiao") Glow(left.transform, "Lamp Light", left.transform.position + Vector3.up * 0.4f, new Color(1f, 0.72f, 0.38f), 1.2f, 4.2f).gameObject.AddComponent<FireFlicker>();
+                During(left.gameObject, "Escolha:" + answer, "");
+            }
+
             var entry = MarkIn(place, "entrada");
             var (region, via, needs) = place.name == "coracao" ? ("vila", "degrau", "") : FinalDoors.Where(d => d.place == place.name).Select(d => (d.region, d.via, "")).First();
             PlaceGate(root, place.name, region, via, "Sair", entry + Vector3.down * (12f / Ppu), new Vector2(60f, 18f), 6f, entry + Vector3.up * 0.7f, Vector2.up, needs: needs);

@@ -22,6 +22,10 @@ namespace EnchantedVale.Relations
         public string lastGift;
         /// <summary>Gostou de um presente e ainda vai retribuir.</summary>
         public bool owes;
+        /// <summary>Algo que o protagonista disse ou fez feriu a pessoa.</summary>
+        public bool hurt;
+        /// <summary>Quanto cuidado ela já recebeu desde então.</summary>
+        public int mending;
     }
 
     /// <summary>
@@ -33,6 +37,8 @@ namespace EnchantedVale.Relations
         public const int MaxHearts = 10;
         public const int TalkTrust = 2, CompanyTrust = 3, DaysBetweenGifts = 3;
         const int FriendHearts = 4, CloseHearts = 8;
+        /// <summary>Cuidado que desfaz uma mágoa: um presente que a pessoa adora, um de que gosta e um dia de companhia, ou três dias por perto.</summary>
+        public const int CareToMend = 3;
 
         readonly Dictionary<string, RelationRecord> people = new();
 
@@ -55,8 +61,38 @@ namespace EnchantedVale.Relations
         public RelationLevel LevelOf(string person)
         {
             if (!Knows(person)) return RelationLevel.Stranger;
+            // quem está magoado trata o herói como um conhecido, seja quem for
+            if (people[person].hurt) return RelationLevel.Acquaintance;
             int hearts = Hearts(person);
             return hearts >= CloseHearts ? RelationLevel.Close : hearts >= FriendHearts ? RelationLevel.Friend : RelationLevel.Acquaintance;
+        }
+
+        public bool IsHurt(string person) => people.TryGetValue(person, out var record) && record.hurt;
+
+        /// <summary>A pessoa se magoou. A confiança de antes não se perde, mas para de crescer e de aparecer até isso passar.</summary>
+        public void Hurt(string person)
+        {
+            var record = RecordOf(person);
+            record.hurt = true;
+            record.mending = 0;
+            people[person] = record;
+        }
+
+        public void Forgive(string person)
+        {
+            if (!IsHurt(person)) return;
+            var record = people[person];
+            record.hurt = false;
+            people[person] = record;
+        }
+
+        /// <summary>Conversa não conserta: o que conserta é ficar por perto e lembrar do que a pessoa gosta.</summary>
+        bool Mend(RelationRecord record, int care)
+        {
+            record.mending += care;
+            record.hurt = record.mending < CareToMend;
+            people[record.person] = record;
+            return false;
         }
 
         /// <param name="limit">Até onde a relação pode ir neste ponto da história.</param>
@@ -76,7 +112,7 @@ namespace EnchantedVale.Relations
             if (!Knows(person) || KeptCompanyOn(person, day)) return false;
             var record = people[person];
             record.lastCompanyDay = day;
-            return Trust(record, CompanyTrust, limit);
+            return record.hurt ? Mend(record, 1) : Trust(record, CompanyTrust, limit);
         }
 
         /// <summary>Um gesto bem recebido. Vale uma vez por dia; os outros são só carinho.</summary>
@@ -103,7 +139,7 @@ namespace EnchantedVale.Relations
             record.lastGift = item;
             record.lastGiftDay = day;
             record.owes |= taste >= GiftTaste.Liked;
-            return Trust(record, trust, limit);
+            return record.hurt ? Mend(record, (int)taste) : Trust(record, trust, limit);
         }
 
         /// <summary>Quem gostou de um presente retribui em outro dia.</summary>
@@ -155,6 +191,7 @@ namespace EnchantedVale.Relations
 
         bool Trust(RelationRecord record, int amount, RelationLevel limit)
         {
+            if (record.hurt) amount = 0;
             int before = HeartsFor(record.points);
             int ceiling = limit == RelationLevel.Close ? TrustFor(MaxHearts) : TrustFor(HeartsOf(limit + 1)) - 1;
             record.points = Math.Min(record.points + amount, Math.Max(record.points, ceiling));

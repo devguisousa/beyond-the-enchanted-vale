@@ -242,14 +242,14 @@ Conferido no código em 30/12/2026.
 - Combate com dez tipos de arma, escudo, esquiva, especiais, magia de três elementos, fraquezas, dez criaturas e seis chefes com regra própria.
 - Nível até 200, 12 talentos, desgaste, quatro qualidades e ferraria.
 - Acontecimentos do vilarejo, que andam sozinhos a cada amanhecer e mexem em preço, conversa, bichos, objetos e rotina. Há um: As galinhas do Bento.
+- Escolhas que voltam: quem ouviu comenta dias depois, e o capítulo 10 lembra. Quatro respostas magoam, e dá para consertar.
 - Horta, mineração, duas bancas, mochila, baús, presentes, gestos e página de pessoas com lembranças.
 - Vilarejo com 29 moradores com rotina, que escurece com a história e volta no fim.
 - Seis regiões, quinze lugares que se exploram por dentro e a gruta de aprender. A ruína é só do modo Teste.
 - Mapa do mundo, 16 espaços de salvamento, menu, configurações, música por lugar e hora.
 
 **Incompleto**
-- Escolhas: 35 das 66 só mudam a resposta na hora. Nada volta a lembrar delas (etapa 2).
-- Relações: só sobem, e só mudam falas, reações e gestos (etapa 2).
+- Relações: mudam falas, reações e gestos, e podem esfriar por mágoa. Ainda não mudam preço, ajuda na luta nem acesso.
 - Criaturas: só o Sineiro ouve barulho (etapa 5).
 - Roda de feitiços: as regras existem e têm testes, mas nada no jogo as usa (etapa 7).
 - Colinas, Campo Raso e Serra Alta ainda repetem o mesmo molde (etapa 8).

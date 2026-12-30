@@ -64,8 +64,10 @@ namespace EnchantedVale.UI
             var name = new Label(data.SpeakerName) { pickingMode = PickingMode.Ignore };
             name.AddToClassList("person-name");
             row.Add(name);
-            var word = new Label(WordFor(level)) { pickingMode = PickingMode.Ignore };
+            bool hurt = player.Relations.IsHurt(id);
+            var word = new Label(hurt ? "Distante" : WordFor(level)) { pickingMode = PickingMode.Ignore };
             word.AddToClassList("person-level");
+            word.EnableInClassList("hurt", hurt);
             word.EnableInClassList("friend", level == RelationLevel.Friend);
             word.EnableInClassList("close", level == RelationLevel.Close);
             row.Add(word);
@@ -103,6 +105,7 @@ namespace EnchantedVale.UI
             marks.Add(Mark("gift", !player.Relations.CanGift(person.Id, day)));
             head.Add(marks);
             card.Add(head);
+            if (player.Relations.IsHurt(person.Id)) Write("person-card-hurt", "Eu magoei. Conversa não vai resolver. Ficar por perto, talvez, ou lembrar de uma coisa de que gosta.");
             var tastes = GiftReceiver.KnownTastes(player.Story, person.Id);
             Write("person-card-seam", tastes.Length > 0 ? "Gosta de " + string.Join(", ", tastes) + "." : "Ainda não sei do que gosta.");
 

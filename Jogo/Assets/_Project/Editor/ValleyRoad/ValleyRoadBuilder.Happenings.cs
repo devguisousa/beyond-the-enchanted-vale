@@ -84,7 +84,31 @@ namespace EnchantedVale.EditorTools
                         ?? phase.Greetings.Keys.FirstOrDefault(s => AssetDatabase.LoadAssetAtPath<ShopData>($"{Root}/ScriptableObjects/Shops/{s}.asset") == null);
                     if (wrong != null) throw new ArgumentException($"Acontecimentos.txt, [{happening.Id}] {phase.Name}: não existe {wrong}");
                 }
-            SetReferences(hud.AddComponent<HappeningLog>(), ("script", script), ("player", hero), ("time", UnityEngine.Object.FindFirstObjectByType<GameTime>()));
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            var log = hud.AddComponent<HappeningLog>();
+            SetReferences(log, ("script", script), ("player", hero), ("time", time));
+
+            var echoes = AssetDatabase.LoadAssetAtPath<TextAsset>(Root + "/UI/Hud/Ecos.txt");
+            CheckEchoes(EchoBook.Parse(echoes.text), people);
+            SetReferences(hud.AddComponent<TownTalk>(), ("script", echoes), ("player", hero), ("time", time), ("happenings", log));
+        }
+
+        /// <summary>Pessoa, pergunta ou resposta que não existe aparece já na montagem.</summary>
+        static void CheckEchoes(EchoBook book, System.Collections.Generic.HashSet<string> people)
+        {
+            string scenes = System.IO.File.ReadAllText(Root + "/UI/Hud/Cenas.txt"), quests = System.IO.File.ReadAllText(Root + "/UI/Hud/Missoes.txt");
+            var answers = new System.Collections.Generic.HashSet<string>();
+            string question = null;
+            foreach (var line in scenes.Split('\n').Select(l => l.Trim()))
+            {
+                if (line.StartsWith("@pergunta ")) question = line[10..].Trim();
+                else if (line.StartsWith(">") && question != null) answers.Add($"Escolha:{question}={line[(line.LastIndexOf('|') + 1)..].Trim()}");
+                else question = null;
+            }
+            bool Exists(string mark) => mark.StartsWith("Escolha:") ? answers.Contains(mark) : mark.StartsWith("Cena:") ? scenes.Contains($"[{mark[5..]}]") : scenes.Contains("@lembra " + mark) || quests.Contains(mark);
+            var marks = book.Echoes.SelectMany(e => e.Needs.Select(n => n.TrimStart('!')).Append(e.Cause)).Concat(book.Wounds.SelectMany(w => new[] { w.Cause, w.Until }.Where(m => m.Length > 0)));
+            string wrong = book.Echoes.Select(e => e.Person).Concat(book.Wounds.Select(w => w.Person)).FirstOrDefault(p => !people.Contains(p)) ?? marks.FirstOrDefault(m => !Exists(m));
+            if (wrong != null) throw new ArgumentException($"Ecos.txt: não existe {wrong}");
         }
     }
 }

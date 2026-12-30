@@ -266,6 +266,8 @@ Label { margin: 0; padding: 0; }
 .person .person-face { width: 28px; height: 28px; margin-right: 6px; flex-shrink: 0; }
 .person-name { font-size: 15px; flex-grow: 1; -unity-text-align: middle-left; color: rgb(74, 42, 38); }
 .person-level { font-size: 13px; -unity-text-align: middle-right; color: rgb(140, 104, 80); }
+.person-level.hurt { color: rgb(92, 96, 122); }
+.person-card-hurt { font-size: 14px; white-space: normal; color: rgb(92, 96, 122); margin-bottom: 4px; }
 .person-level.friend { color: rgb(150, 72, 46); }
 .person-level.close { color: rgb(176, 58, 62); }
 .badge { width: 13px; height: 13px; flex-shrink: 0; }

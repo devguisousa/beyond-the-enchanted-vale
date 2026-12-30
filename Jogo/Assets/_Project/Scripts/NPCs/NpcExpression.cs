@@ -111,7 +111,8 @@ namespace EnchantedVale.NPCs
         void Notice()
         {
             if (!IsReacting) level = player.Relations.LevelOf(npc.Talker.Dialogue.Id);
-            npc.NoticeDistance = NoticeDistances[(int)level];
+            // magoado, finge que não viu
+            npc.NoticeDistance = player.Relations.IsHurt(npc.Talker.Dialogue.Id) ? 0f : NoticeDistances[(int)level];
             bool near = npc.NoticesPlayer && !npc.IsTravelling;
             if (near && !wasNear && !npc.IsTalking && Time.time > nextGreeting)
             {

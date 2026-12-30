@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using EnchantedVale.Dialogue;
 using EnchantedVale.Items;
 using EnchantedVale.Player;
 using EnchantedVale.Saving;
@@ -33,7 +32,6 @@ namespace EnchantedVale.Story
         void Start()
         {
             time.DayStarted += Dawn;
-            DialogueTrigger.News = NewsOf;
             ShopWindow.Rate = RateOf;
             ShopWindow.Greeting = GreetingOf;
         }
@@ -41,7 +39,6 @@ namespace EnchantedVale.Story
         void OnDestroy()
         {
             time.DayStarted -= Dawn;
-            if (DialogueTrigger.News == NewsOf) DialogueTrigger.News = null;
             if (ShopWindow.Rate == RateOf) ShopWindow.Rate = null;
             if (ShopWindow.Greeting == GreetingOf) ShopWindow.Greeting = null;
         }
@@ -58,7 +55,8 @@ namespace EnchantedVale.Story
 
         string GreetingOf(ShopData shop) => Now.Select(p => p.Greetings.TryGetValue(shop.name, out var text) ? text : null).FirstOrDefault(t => t != null);
 
-        IReadOnlyList<string> NewsOf(string person)
+        /// <summary>O que a pessoa comenta sobre o que está acontecendo, uma vez por dia. Quem decide a vez é o `TownTalk`.</summary>
+        public IReadOnlyList<string> NewsOf(string person)
         {
             var lines = told.Contains(person) ? null : Now.Select(p => p.Lines.TryGetValue(person, out var said) ? said : null).FirstOrDefault(l => l != null);
             if (lines != null) told.Add(person);
