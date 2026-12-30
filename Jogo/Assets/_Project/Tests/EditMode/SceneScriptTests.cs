@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using EnchantedVale.Sound;
@@ -34,6 +35,27 @@ namespace EnchantedVale.Tests
         [TestCase("[a]\n@jogo dama Marca")]
         [TestCase("[a]\n@aceita colcha")]
         public void ErroDizALinha(string text) => StringAssert.Contains("linha", Assert.Throws<FormatException>(() => SceneScript.Parse(text)).Message);
+
+        /// <summary>Quando a cena clareia em outro lugar, a câmera tem de ter ido junto com o protagonista.</summary>
+        [Test]
+        public void ACameraVaiJuntoQuandoACenaMudaDeLugar()
+        {
+            var script = SceneScript.Parse(File.ReadAllText("Assets/_Project/UI/Hud/Cenas.txt"));
+            var lost = new List<string>();
+            foreach (var scene in script.Names)
+            {
+                string camera = null, hero = null;
+                foreach (var step in script.StepsOf(scene))
+                    switch (step.Kind)
+                    {
+                        case StepKind.Camera: camera = step.Space; break;
+                        case StepKind.Follow: camera = null; break;
+                        case StepKind.Place or StepKind.Walk when step.Actor == "heroi": hero = step.Space ?? hero; break;
+                        case StepKind.Bright when camera != null && hero != null && camera != hero: lost.Add($"{scene}, linha {step.Line}"); break;
+                    }
+            }
+            Assert.IsEmpty(lost, string.Join("; ", lost));
+        }
 
         [Test]
         public void AsCenasDoJogoEstaoInteiras()

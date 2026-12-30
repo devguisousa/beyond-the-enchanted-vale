@@ -5450,6 +5450,7 @@ marina calma: Você ficou. Quase ninguém fica.
 @amanhece
 @espera 1
 @poe heroi a:28.2,48.6 sul
+@segue heroi
 @claro
 @espera 0.6
 
@@ -9439,6 +9440,7 @@ heroi: Eu não quis...
 @espera 1.2
 @hora 4
 @poe heroi c:78,178 leste
+@segue heroi
 @se LinaVolta junto
 @se LinaLevada so
 :junto

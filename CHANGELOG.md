@@ -14,6 +14,7 @@
 - Quatro pesadelos, um para cada peso, e outro para quando a Lina não está em casa.
 - A casa às vezes amanhece com uma coisa fora do lugar, e ela volta sozinha quando você sai.
 - Sons sem explicação e vultos agora aparecem no máximo uma vez por dia, e só para quem carrega alguma coisa.
+- Corrigido: a câmera ficava no lugar anterior quando a cena mudava de lugar no escuro, no pesadelo da culpa e no fim do plantão da clínica.
 - Corrigido: sete pontos de cena dos capítulos 7 a 10 em cima de arbusto ou pedra, e duas falas compridas demais para a caixa.
 
 ## 2026-12-29
