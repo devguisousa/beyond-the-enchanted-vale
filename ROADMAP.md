@@ -22,7 +22,7 @@ Uma fase por vez (decisão 117). Cada uma é detalhada e aprovada antes de come�
 | 0 | Mata Calada, protótipo da melhoria visual | Pronta e aprovada: é o modelo das outras regiões |
 | 1 | Acontecimentos vivos: o vilarejo segue sem o protagonista | Pronta, com As galinhas do Bento como modelo. Aprovada |
 | 2 | Escolhas que voltam, e relações que esfriam e se consertam | Pronta, à espera da validação do diretor |
-| 3 | Mente do protagonista: medo, culpa, solidão e pensamentos | Pronta, à espera da validação do diretor |
+| 3 | Mente do protagonista: medo, culpa, solidão e pensamentos | Pronta. Aprovada |
 | 4 | Cinco habilidades e os finais que dependem delas | Não começou |
 | 5 | Criaturas e bichos que percebem ruído, luz e rastro | Não começou |
 | 6 | Clima, economia, cozinha e remédios | Não começou |
