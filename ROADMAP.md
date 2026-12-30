@@ -20,7 +20,7 @@ Uma fase por vez (decisão 117). Cada uma é detalhada e aprovada antes de come�
 | Etapa | O que entra | Estado |
 |---|---|---|
 | 0 | Mata Calada, protótipo da melhoria visual | Pronta, à espera da validação do diretor |
-| 1 | Acontecimentos vivos: o vilarejo segue sem o protagonista | Em andamento |
+| 1 | Acontecimentos vivos: o vilarejo segue sem o protagonista | Pronta, com As galinhas do Bento como modelo. À espera da validação do diretor |
 | 2 | Escolhas que voltam, e relações que esfriam e se consertam | Não começou |
 | 3 | Mente do protagonista: medo, culpa, solidão e pensamentos | Não começou |
 | 4 | Cinco habilidades e os finais que dependem delas | Não começou |

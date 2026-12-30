@@ -54,6 +54,8 @@ namespace EnchantedVale.Dialogue
         public bool Open(DialogueData data, bool alreadyMet, PlayerController player, Action onClosed)
         {
             var lines = data.LinesFor(alreadyMet, time.Clock.Hour, player.Relations.LevelOf(data.Id), out bool isMeeting);
+            // o que aconteceu no vilarejo vem antes da conversa de sempre, mas nunca antes de se conhecer
+            if (alreadyMet && DialogueTrigger.News?.Invoke(data.Id) is { } news) lines = news;
             Show(data, lines, player, onClosed);
             return isMeeting;
         }

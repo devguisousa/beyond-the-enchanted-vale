@@ -33,6 +33,9 @@ namespace EnchantedVale.NPCs
 
         [Tooltip("Opcional: a rotina só vale entre estas duas marcas da história. Fora disso, fica no lugar de sempre, como a Lina em casa.")]
         [SerializeField] string routineFrom, routineUntil;
+        [Tooltip("Um acontecimento do vilarejo prende a pessoa em casa, desta marca até qualquer uma das outras.")]
+        [SerializeField] string keptInFrom = "";
+        [SerializeField] string[] keptInUntil = System.Array.Empty<string>();
         [Tooltip("O que sai para fazer no meio do dia, antes de voltar ao lugar dele.")]
         [SerializeField] Errand[] errands;
 
@@ -254,6 +257,9 @@ namespace EnchantedVale.NPCs
             return Vector2.zero;
         }
 
+        bool IsKeptIn => keptInFrom.Length > 0 && player.Story.Has(keptInFrom) && !System.Array.Exists(keptInUntil, player.Story.Has);
+        int BlockNow() => IsKeptIn ? System.Array.FindLastIndex(routine, b => b.indoors) : day.IndexAt(time.Clock.Hour);
+
         void FollowRoutine()
         {
             double minutes = time.Clock.ElapsedMinutes;
@@ -261,7 +267,7 @@ namespace EnchantedVale.NPCs
             lastMinutes = minutes;
             if (talker.IsOpen) return;
 
-            int now = day.IndexAt(time.Clock.Hour);
+            int now = BlockNow();
             if (now == block && (!jumped || IsFamily)) return;
             if (IsFamily && (InSight(body.position) || block < 0 && InSight(routine[now].stops[0].position))) return;
             int before = block;
@@ -340,7 +346,7 @@ namespace EnchantedVale.NPCs
                 StayAround();
                 return true;
             }
-            block = day.IndexAt(time.Clock.Hour);
+            block = BlockNow();
             lastMinutes = time.Clock.ElapsedMinutes;
             route = Wander(routine[block].stops);
             errand = null;

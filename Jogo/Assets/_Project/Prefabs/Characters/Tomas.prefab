@@ -215,6 +215,8 @@ MonoBehaviour:
   time: {fileID: 0}
   routineFrom: 
   routineUntil: 
+  keptInFrom: 
+  keptInUntil: []
   errands: []
 --- !u!1 &4178114161284989307
 GameObject:

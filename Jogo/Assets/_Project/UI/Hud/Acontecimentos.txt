@@ -1,0 +1,69 @@
+# O que acontece no vilarejo com ou sem o protagonista. Anda um trecho a cada amanhecer. Nada disto vale no modo de teste.
+#
+# [chave] Título
+# comeca marca, !marca              pode começar quando tudo isso já aconteceu, e o que tem ! ainda não
+# espera 1                          dias entre as marcas existirem e o primeiro trecho
+# acaba marca, marca                alguém resolveu, de qualquer um destes jeitos: pula para os trechos "depois" no amanhecer seguinte
+# fase nome dias                    um trecho. Sem ninguém resolver, vem o próximo. Guarda a marca Acontece:chave:nome
+# depois nome dias                  um trecho que só vem se foi resolvido
+#   preco item +20                  quanto o item sobe ou desce nas bancas, para comprar e para vender, em porcentagem
+#   banca Cecilia: texto            como a banca recebe o freguês. O nome é o do arquivo da loja
+#   fala BentoFirstMeeting: texto   o que a pessoa comenta, uma vez por dia. Duas linhas com o mesmo nome são duas falas seguidas
+#
+# As marcas ficam guardadas para sempre: StoryProp, Missoes.txt, Cenas.txt e Lembrancas.txt podem usar todas.
+# Quem fica em casa por causa de um acontecimento está em ValleyRoadBuilder.Happenings.cs.
+
+[galinhas] As galinhas do Bento
+comeca Cena:cap3_volta, !Capitulo:6
+espera 1
+acaba BentoSabe, SegredoDoTomas, TrancaNova
+
+fase falta 3
+preco carrot +20
+preco kale +20
+preco carrot_seeds +25
+preco kale_seeds +25
+banca Cecilia: O Bento só trouxe metade hoje. Vai ter que ser um pouquinho mais caro, tá?
+fala RosaFirstMeeting: O Bento levantou quatro vezes essa noite pra contar galinha.
+fala RosaFirstMeeting: Eu contei quantas vezes ele levantou. Olha a que ponto a gente chega.
+fala TomasFirstMeeting: A Pipoca tá bem.
+fala TomasFirstMeeting: ...Quer dizer. Deve tá.
+fala SebastiaoFirstMeeting: Foi raposa. No meu tempo também era sempre raposa.
+fala SebastiaoFirstMeeting: A gente dizia que era raposa, e todo mundo ia dormir.
+fala VessaFirstMeeting: Já me perguntaram duas vezes onde eu dormi. Com sorriso, e tudo.
+fala VessaFirstMeeting: Na estalagem, ué. O Jonas anota até a hora que eu ronco.
+
+fase medo 3
+preco carrot +45
+preco kale +45
+preco tomato +15
+preco carrot_seeds +50
+preco kale_seeds +50
+banca Cecilia: Eu sei, eu sei, tá caro. O Bento passa a noite no galinheiro e o dia dormindo em pé.
+fala RosaFirstMeeting: Agora o Tomás fica dentro de casa. Foi o Bento que quis.
+fala RosaFirstMeeting: Ele não reclamou. Eu queria que ele tivesse reclamado.
+fala SebastiaoFirstMeeting: Quatro, já.
+fala SebastiaoFirstMeeting: Fecha a janela, {nome}. Por causa da raposa.
+fala VessaFirstMeeting: Hoje ninguém me deu bom-dia até eu chegar no poço.
+fala VessaFirstMeeting: Engraçado. Quando eu cheguei aqui, todo mundo dava.
+fala MarinaFirstMeeting: Se você passar no chalé do Bento, acena pra janela. O Tomás fica contando quem passa.
+
+fase perda 4
+preco carrot +30
+preco kale +30
+banca Cecilia: Fiquei com as galinhas do Bento. Ele não quis nem escolher o preço. Pegou o que eu dei.
+fala RosaFirstMeeting: A casa ficou quieta de manhã. Eu acordo na mesma hora, esperando barulho.
+fala TomasFirstMeeting: Tá.
+fala VessaFirstMeeting: Ninguém me pediu desculpa. Mas a Cecília me deu um pão. Acho que era isso.
+fala SebastiaoFirstMeeting: Eu dei uma galinha pro Bento quando ele tinha a idade do Tomás. Ele chorou três dias quando ela morreu.
+
+depois alivio 4
+preco carrot -15
+preco kale -15
+preco carrot_seeds -20
+preco kale_seeds -20
+banca Cecilia: O Bento trouxe três cestos hoje, e cantando! Aproveita, que isso não dura.
+fala RosaFirstMeeting: O Bento dormiu a noite inteira. Roncou tanto que acordou as galinhas.
+fala TomasFirstMeeting: São sete. Eu contei hoje, lá de fora.
+fala SebastiaoFirstMeeting: Era raposa, sim. Devolveu, mas era raposa.
+fala VessaFirstMeeting: O Bento veio me pedir desculpa. Gritando, coitado. A rua inteira ouviu.

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Linq;
 using EnchantedVale.Player;
 using EnchantedVale.UI;
@@ -107,9 +108,10 @@ namespace EnchantedVale.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        static void Chickens(PlayerController hero, GameTime time, params (float column, float row, int kind)[] places)
+        static Critter[] Chickens(PlayerController hero, GameTime time, params (float column, float row, int kind)[] places)
         {
             var parent = new GameObject("Chickens").transform;
+            var all = new List<Critter>();
             foreach (var (column, row, kind) in places)
             {
                 var frames = Enumerable.Range(0, 3).Select(i => ArtImporter.ImportSingle($"{VillageArt}/galinhas_{kind}_{i}.png", 0.5f, 1f)).ToArray();
@@ -117,11 +119,13 @@ namespace EnchantedVale.EditorTools
                 chicken.transform.SetParent(parent, false);
                 chicken.transform.position = At(column, row);
                 var critter = chicken.gameObject.AddComponent<Critter>();
+                all.Add(critter);
                 SetReferences(critter, ("player", hero.transform), ("time", time));
                 var data = new SerializedObject(critter);
                 SetArray(data.FindProperty("frames"), frames.ToArray<Object>());
                 data.ApplyModifiedPropertiesWithoutUndo();
             }
+            return all.ToArray();
         }
 
         static void BuildVillage(PlayerController hero, GameTime time, ScreenFader fader)
@@ -155,7 +159,9 @@ namespace EnchantedVale.EditorTools
             BuildRooms(hero, time, fader);
             BuildCaves(hero, time, fader);
             BuildVillagers(hero, time);
-            Chickens(hero, time, (75.4f, 36.8f, 0), (76.2f, 36f, 1), (70.4f, 37f, 0), (79.4f, 38.4f, 1), (14.4f, 38f, 0), (13.4f, 38.6f, 1), (62.6f, 38.4f, 0));
+            Chickens(hero, time, (14.4f, 38f, 0), (13.4f, 38.6f, 1));
+            // as do Bento somem e voltam com a história
+            BuildHenHouse(hero, time);
 
             layout = valley;
             origin = Vector2.zero;

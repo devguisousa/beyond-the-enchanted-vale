@@ -886,6 +886,17 @@ comeca Cena:vol_casa
   Ela quer contar uma coisa. Ela quer contar todas.
 fim De novo amanhã.
 
+[galinhas] As galinhas do Bento
+comeca Cena:gal_pedido
+lado É do Bento. De dia, ele fica na horta, perto do celeiro.
+- Olhar o galinheiro do Bento, depois da carroça | Cena:gal_rastro
+  Eram sete galinhas. O Bento conta toda manhã, e cada vez dá menos. Todo mundo já tem o seu culpado, e ninguém viu nada.
+- Descobrir quem deu o laço, atrás do celeiro, ou pedir uma tranca ao Thorne ({item:wood/3} galhos) | GalinhasDecidido
+  O trinco estava fechado com um cadarço. Raposa não dá laço. As penas vão para trás do celeiro.
+- Passar na horta do Bento amanhã | Cena:gal_fim
+  {se TrancaNova;O Thorne vai pôr a tranca antes de escurecer. Perguntou se era por dentro ou por fora.;O Tomás escondeu as galinhas porque ouviu que levam sempre os pequenos. Prometeu levar de volta. Eu prometi não contar.}
+fim {se GalinhasPerdidas;O Bento achou as galinhas antes de mim, e vendeu todas. O Tomás não pergunta por elas. Eu achei que dava tempo.;As sete estão em casa.}{se BentoSabe; O Bento sabe por quê. Ele ainda dá três voltas na chave, mas agora avisa antes.;}{se TrancaNova; Ninguém explicou como elas entraram com a porta trancada.;}
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -1187,3 +1198,12 @@ fim De novo amanhã.
 @fala ThorneFirstMeeting > pes_thorne | Cena:cap3_volta
 @fala MorganaFirstMeeting > vis_morgana | Cena:cap4_fim, !LinaLevada
 @fala MorganaFirstMeeting > tar_morgana | Cena:vis_morgana
+# As galinhas do Bento (Acontecimentos.txt)
+@fala BentoFirstMeeting > gal_pedido | Acontece:galinhas:falta, !Acontece:galinhas:perda, !GalinhasDecidido
+@fala HenHouse > gal_rastro | Acontece:galinhas:falta, !Acontece:galinhas:perda, !GalinhasDecidido
+@fala HenNest > gal_ninho | Acontece:galinhas:falta, !Acontece:galinhas:perda, !GalinhasDecidido
+@fala ThorneFirstMeeting > gal_tranca | Cena:gal_rastro, !Acontece:galinhas:perda, !GalinhasDecidido | wood 3
+@amanhece GalinhasVoltam | SegredoDoTomas
+@amanhece GalinhasVoltam | TrancaNova
+@fala BentoFirstMeeting > gal_fim | GalinhasVoltam
+@fala BentoFirstMeeting > gal_perda | Acontece:galinhas:perda, !GalinhasDecidido

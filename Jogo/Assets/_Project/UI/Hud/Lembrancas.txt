@@ -114,6 +114,9 @@ Cena:pao_bento | pao | Reconheceu o queixo do meu pai.
 Cena:sopa_bento | mao | Era o melhor amigo do meu pai. Também era o cavalo.
 Cena:pao_bento | pao | Não escuta. Nunca escuta.
 Cena:retalho_bento | voz | Atalho é por trás do celeiro.
+BentoSabe | chave | Dá três voltas na chave. O Tomás conta.
+TrancaNova | chave | Não perguntou como as galinhas entraram.
+GalinhasPerdidas | voz | Vendeu as galinhas. Fica um silêncio, né?
 
 [teresa] TeresaFirstMeeting
 Cena:retalho_teresa | mao | Torce para o Caio estar correndo de nada.
@@ -152,6 +155,9 @@ Cena:dizem_edith | neblina | Nunca ficou para ouvir a neblina.
 
 [tomas] TomasFirstMeeting
 Cena:esconde_tomas | voz | Saiu do esconderijo com medo de eu ter ido embora.
+BentoSabe | mao | Contou ao pai que escondeu as galinhas. Eu fui junto.
+SegredoDoTomas | semente | São sete. A Pipoca eu conto duas vezes, que ela é pequena.
+GalinhasPerdidas | voz | Falou "tá". Só isso.
 
 [wren] WrenFirstMeeting
 Cena:esconde_wren | foto | Se escondeu atrás da ferraria, para ler em paz.

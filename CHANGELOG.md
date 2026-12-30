@@ -4,6 +4,9 @@
 - Mata Calada refeita: dá para ver paredões de pedra, uma arcada de encapuzados na entrada, a estufa e os canteiros da Morgana, uma aldeia engolida pelas raízes, o brejo com água de verdade, um tanque élfico, a toca, a torre de vigia e o santuário. São 19 textos novos.
 - Na Mata, a distância média até algo interessante caiu de 6,3 para 5,0 tiles, e os trechos vazios, de 26% para 11%.
 - Quem passa pela arcada e volta depois encontra alguém no pedestal que estava vazio.
+- Acontecimentos vivos: o vilarejo agora segue sem o protagonista. O primeiro é As galinhas do Bento, no capítulo 3 ou 4, com quatro desfechos.
+- Enquanto ele dura, cenoura, couve e sementes mudam de preço, os vizinhos comentam, as galinhas somem do quintal e o Tomás fica preso em casa.
+- O Bento tem um galinheiro, com sete nomes a giz.
 - Corrigido: sete pontos de cena dos capítulos 7 a 10 em cima de arbusto ou pedra, e duas falas compridas demais para a caixa.
 
 ## 2026-12-29

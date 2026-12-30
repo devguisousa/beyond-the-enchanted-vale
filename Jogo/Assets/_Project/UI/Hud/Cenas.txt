@@ -8738,6 +8738,16 @@ bento triste: Eu tenho o nome de um deles. Você sabia? Meu pai pôs em mim, par
 bento: O primeiro Bento gostava de bolo pequeno. Um só dele. Eu asso um todo ano, e como sozinho, e digo que é teste.
 @espera 1.8
 bento feliz: Leva a forminha. Eu compro outra. Não. Eu não compro, não. Traz de volta.
+@espera 1.4
+@se BentoSabe voltas
+@se GalinhasPerdidas vazio
+@vai fim
+:voltas
+bento calma: Ontem eu esqueci de trancar a porta. Esqueci mesmo. O Tomás veio me lembrar, e eu falei: deixa.
+@vai fim
+:vazio
+bento triste: O galinheiro continua vazio. Se você voltar, me lembra de encher.
+:fim
 @espera 1
 
 [dez_teresa]
@@ -9011,3 +9021,206 @@ heroi: Combina com você.
 @espera 2.2
 morgana fechada: Amanhã eu nego.
 @espera 1.2
+
+# ---------------------------------------------------------------- As galinhas do Bento, um acontecimento do vilarejo (Acontecimentos.txt)
+
+[gal_pedido]
+@segue heroi
+@vira bento heroi
+@vira heroi bento
+@se Adiada:galinhas volta
+@conversa
+bento surpresa: {nome}! Você sabe contar?
+heroi: Até onde?
+bento: Até sete.
+heroi: Até sete dá.
+bento calma: Então conta essas galinhas pra mim. Eu contei três vezes, e não deu sete em nenhuma.
+@espera 0.8
+bento triste: Sumiu a Pipoca, que é a do Tomás. E as outras, que são só galinha.
+heroi: Raposa?
+bento surpresa: Que moça?
+heroi: RAPOSA!
+bento calma: Ah. O meu pai acha que é. E já tem gente olhando torto pra Vessa, só porque ela é de fora.
+@espera 0.8
+bento fechada: Eu não acho nada. Só que raposa deixa sujeira. Lá não tem nada.
+@vai pergunta
+:volta
+bento calma: Contei hoje de novo. Continua não dando sete.
+:pergunta
+@aceita galinhas
+bento feliz: Dá uma olhada no galinheiro, então. Fica ali, depois da carroça. Eu já olhei tanto que não enxergo mais.
+@vai fim
+:depois
+bento calma: Tá certo. Cada um com as suas galinhas.
+:fim
+@espera 0.4
+
+[gal_rastro]
+@segue heroi
+@vira heroi norte
+@espera 0.8
+heroi: Nenhuma tábua quebrada. Nenhum buraco no chão.
+@espera 0.8
+ninguem: O trinco está fechado com um cadarço vermelho. Duas voltas e um nó apertado demais, de quem aprendeu faz pouco tempo.
+@espera 1.6
+heroi: Raposa não fecha a porta quando sai.
+@espera 1
+ninguem: As penas vão para trás do celeiro. Uma a cada passo. Passos curtos.
+@espera 0.8
+
+[gal_tranca]
+@segue heroi
+@vira thorne heroi
+@vira heroi thorne
+@conversa
+heroi: Thorne, dá pra fazer uma tranca pro galinheiro do Bento?
+thorne calma: Dá. Por dentro ou por fora?
+@espera 1.2
+heroi: ...Galinheiro tranca por dentro?
+@espera 1.8
+thorne fechada: Não. Por fora, então. É que eu já fiz das duas.
+@tira wood 3
+thorne calma: Deixa a madeira aí. Eu passo lá antes de escurecer.
+@lembra TrancaNova
+@lembra GalinhasDecidido
+@espera 0.6
+
+[gal_ninho]
+@segue heroi
+@vira heroi norte
+@espera 0.6
+ninguem: Três tábuas, a manta da sala e uma tigela de milho. Alguém varreu a entrada.
+@espera 1
+@som Rustle
+@poe tomas a:76.4,28.9 oeste
+@anda tomas a:74.4,28.3 1.3
+@vira tomas heroi
+@vira heroi tomas
+@emocao tomas exclama
+@espera 0.8
+@conversa
+tomas surpresa: Não conta pro meu pai.
+@espera 1.2
+heroi: Foi você que trouxe elas pra cá?
+tomas triste: Uma de cada vez. Elas não gostam de correr.
+heroi: Por quê, Tomás?
+@espera 1.8
+tomas fechada: Porque elas são as menores.
+@espera 1.4
+heroi: As menores do quê?
+tomas triste: Eu ouvi, atrás da porta. Que leva sempre os pequenos. A Lina é pequena, e sumiu. Depois ela voltou. Mas sumiu.
+@espera 1.6
+tomas triste: E ninguém fala quem leva. Só fecham a janela. A Pipoca não tem janela.
+@baloes
+@silencio 30
+@espera 2.4
+ninguem: Um dos sapatos dele está sem cadarço.
+@espera 1.6
+@lembra Cena:gal_pedido
+@lembra Cena:gal_rastro
+@pergunta gal_segredo
+> Vamos contar pro seu pai. Eu vou com você. | contar
+> Fica entre nós. Mas elas precisam voltar pra casa. | segredo
+:contar
+@conversa
+tomas triste: Ele vai ficar bravo.
+heroi: Vai. Uns dois minutos.
+@baloes
+@escuro
+@espera 1
+@poe bento a:72,37.2 leste
+@poe tomas a:73.2,37.4 oeste
+@poe heroi a:74.2,37.8 oeste
+@claro
+@espera 0.8
+@conversa
+bento surpresa: A PIPOCA! Onde é que ela...
+tomas: Fui eu.
+@espera 1.6
+tomas triste: Eu escondi. Pra não levarem.
+@baloes
+@espera 2.8
+ninguem: O Bento escuta mal. Isso ele escutou.
+@espera 2
+@conversa
+bento triste: Toda noite eu fecho a sua janela e penso: pronto, ele nem percebe.
+@espera 2
+tomas: Eu conto as voltas da chave. São três.
+@espera 2.6
+bento calma: Amanhã cedo você me ajuda com elas? Eu não levo jeito. Elas não me respeitam.
+tomas feliz: É que você grita.
+bento surpresa: HEIN?
+@espera 1.2
+@baloes
+@da kale 3
+@lembra BentoSabe
+@lembra Cena:gal_fim
+@lembra GalinhasVoltam
+@lembra GalinhasDecidido
+@vai fim
+:segredo
+@conversa
+heroi: Eu não conto. Mas o seu pai não dorme faz dias, contando galinha.
+tomas surpresa: Ele também conta?
+@espera 1.6
+tomas: Se eu levar de volta, você olha elas? De noite, quando passar?
+heroi: Olho.
+tomas calma: São sete. A Pipoca você conta duas vezes, que ela é pequena.
+@baloes
+@lembra SegredoDoTomas
+@lembra GalinhasDecidido
+:fim
+@espera 0.6
+
+[gal_fim]
+@segue heroi
+@vira bento heroi
+@vira heroi bento
+@conversa
+bento feliz: SETE! Conta, conta! Sete!
+@espera 0.8
+heroi: Sete.
+@se TrancaNova tranca
+bento calma: Voltaram sozinhas, com o trinco fechado e tudo. Raposa arrependida, foi o que o meu pai disse.
+heroi: Acontece.
+bento surpresa: Esquece? Esqueço nada!
+@vai paga
+:tranca
+bento calma: O Thorne pôs a tranca de noite. De manhã, tava todo mundo lá dentro.
+@espera 1.4
+bento fechada: Eu não sei como elas entraram com a porta trancada. E também não vou perguntar.
+@espera 1.4
+ninguem: Na frente do chalé, o Tomás está amarrando o sapato.
+@espera 1
+:paga
+@conversa
+bento feliz: Toma. E leva couve! Quem conta galinha merece couve!
+@moedas 25
+@da kale 2
+@espera 0.6
+
+[gal_perda]
+@segue heroi
+@vira bento heroi
+@vira heroi bento
+@espera 0.6
+@conversa
+bento fechada: Achei. Tavam atrás do celeiro, embaixo da manta da sala.
+heroi: Quem foi?
+@espera 1.6
+bento triste: O meu menino. Escondeu uma por uma, pra não levarem.
+@espera 2
+bento triste: Eu gritei com ele. Eu grito o dia inteiro, mas não com ele. Ele falou "tá" e foi pra dentro.
+@espera 2.4
+heroi: E as galinhas?
+bento fechada: Vendi. Se é por causa de galinha que ele sai sozinho, não tem mais galinha.
+@baloes
+@espera 2.4
+bento triste: ...Fica um silêncio, né?
+@espera 1.4
+@lembra Cena:gal_pedido
+@lembra Cena:gal_rastro
+@lembra Cena:gal_fim
+@lembra GalinhasPerdidas
+@lembra GalinhasDecidido
+

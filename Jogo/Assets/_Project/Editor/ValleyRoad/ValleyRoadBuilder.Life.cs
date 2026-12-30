@@ -351,6 +351,7 @@ namespace EnchantedVale.EditorTools
             orderData.FindProperty("scene").stringValue = "bau_encomenda";
             orderData.ApplyModifiedPropertiesWithoutUndo();
             BuildQuests(hero, hud, director);
+            BuildHappenings(hero, hud);
             return director;
         }
 

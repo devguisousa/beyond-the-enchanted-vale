@@ -1947,6 +1947,94 @@ namespace EnchantedVale.Tests
             Assert.AreEqual(1, Owned("iron_bar"));
         }
 
+        /// <summary>As galinhas do Bento, pelas quatro saídas: contar ao pai, guardar segredo, pôr uma tranca e não fazer nada.</summary>
+        [UnityTest, Timeout(300000)]
+        public IEnumerator AsGalinhasDoBento([Values("contar", "segredo", "tranca", "nada")] string way)
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            yield return BeginStory();
+            foreach (var mark in new[] { "primeira_manha", "Lugar:vila", "Cena:cap3_volta", "Cena:pes_thorne", "BentoFirstMeeting", "TomasFirstMeeting", "RosaFirstMeeting", "ThorneFirstMeeting" }) player.Story.Add(mark);
+            var time = UnityEngine.Object.FindFirstObjectByType<GameTime>();
+            var boy = GameObject.Find("Tomas").GetComponent<NpcController>();
+            ItemData Of(string id) => Resources.FindObjectsOfTypeAll<ItemData>().First(i => i.Id == id);
+            int Rate(string item) => ShopWindow.Rate(Of(item));
+            IEnumerator Nights(int count)
+            {
+                for (int i = 0; i < count; i++) time.SleepUntilMorning();
+                yield return SetHour(10f);
+                yield return null;
+                if (stageDirector.IsPlaying) yield return Finish();
+            }
+            Assert.IsNull(GameObject.Find("Hideout"));
+            yield return Nights(2);
+            Assert.IsTrue(player.Story.Has("Acontece:galinhas:falta"));
+            Assert.AreEqual(20, Rate("carrot"));
+            Assert.AreEqual(0, Rate("pumpkin"));
+            Assert.IsNotNull(GameObject.Find("Hideout"));
+            Assert.AreEqual("A Pipoca tá bem.", DialogueTrigger.News("TomasFirstMeeting")[0]);
+            Assert.IsNull(DialogueTrigger.News("TomasFirstMeeting"), "o assunto sai uma vez por dia");
+            var saved = UnityEngine.Object.FindFirstObjectByType<SaveManager>().Capture();
+            Assert.IsTrue(saved.story.Contains("Acontece:galinhas:falta") && saved.story.Any(m => m.StartsWith("Dia:galinhas=")), "vai para o jogo salvo");
+
+            if (way == "nada")
+            {
+                yield return Nights(3);
+                Assert.AreEqual(45, Rate("carrot"));
+                yield return new WaitForSeconds(0.5f);
+                Assert.IsTrue(boy.IsInside, "o Bento não deixa o Tomás sair");
+                yield return Nights(3);
+                Assert.IsTrue(player.Story.Has("Acontece:galinhas:perda"));
+                Assert.IsNull(GameObject.Find("ninho"), "o Bento já desmanchou o esconderijo");
+                yield return Use("Bento", "galinhas_perda", "não com ele");
+                Assert.IsTrue(player.Story.Has("GalinhasPerdidas"));
+                Assert.IsNull(GoalNow("galinhas"));
+                yield return new WaitForSeconds(0.5f);
+                Assert.IsFalse(boy.IsInside);
+                yield return Nights(4);
+                Assert.AreEqual(0, Rate("carrot"));
+                Assert.IsFalse(player.Story.Has("Acontece:galinhas:alivio"), "ninguém resolveu");
+                yield break;
+            }
+
+            yield return Use("Bento", "galinhas_pedido", "não deu sete");
+            Assert.IsNotNull(GoalNow("galinhas"));
+            yield return Use("galinheiro", "galinhas_rastro", "cadarço");
+            if (way == "tranca")
+            {
+                player.Inventory.Items.Add(Of("wood"), 3);
+                yield return Use("Thorne", "galinhas_tranca", "das duas");
+                Assert.AreEqual(0, Owned("wood"));
+            }
+            else
+            {
+                var trigger = GameObject.Find("ninho").GetComponent<DialogueTrigger>();
+                player.Teleport((Vector2)trigger.transform.position + Vector2.down * 0.8f, Vector2.up);
+                yield return new WaitForSeconds(0.4f);
+                if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "galinhas_esconderijo");
+                trigger.Interact(player);
+                if (way == "segredo")
+                {
+                    yield return Tap(Key.Escape);
+                    for (float limit = Time.time + 20f; !stageDirector.IsAsking && Time.time < limit;) yield return null;
+                    yield return Tap(Key.Digit2);
+                    yield return Finish();
+                    Assert.AreEqual("segredo", stageDirector.AnswerTo("gal_segredo"));
+                }
+                else yield return Finish("galinhas_ninho", "os pequenos");
+            }
+            Assert.AreEqual(0, Rate("carrot"), "resolvido, o preço volta");
+            Assert.AreEqual(way == "contar", player.Story.Has("BentoSabe"));
+            Assert.AreEqual(way == "contar", player.Story.Has("GalinhasVoltam"), "as outras saídas esperam a manhã");
+            yield return Nights(1);
+            Assert.IsNull(GameObject.Find("Hideout"));
+            Assert.AreEqual(-15, Rate("carrot"));
+            if (way != "contar") yield return Use("Bento", "galinhas_fim", "SETE");
+            Assert.IsNull(GoalNow("galinhas"));
+            yield return Nights(4);
+            Assert.AreEqual(0, Rate("carrot"));
+            Assert.IsFalse(player.Story.Has("Acontece:galinhas:medo"));
+        }
+
         [UnityTest, Timeout(200000)]
         public IEnumerator ALinaPassaODiaNoVilarejo()
         {

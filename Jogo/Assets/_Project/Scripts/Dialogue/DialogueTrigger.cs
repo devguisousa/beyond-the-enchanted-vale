@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using EnchantedVale.Interaction;
 using EnchantedVale.Player;
 using EnchantedVale.Relations;
@@ -26,9 +27,11 @@ namespace EnchantedVale.Dialogue
         public static Func<DialogueTrigger, PlayerController, bool> Interceptor;
         /// <summary>A história espera por esta conversa agora? Quem interage dá preferência a ela.</summary>
         public static Func<DialogueTrigger, bool> Awaited { get; set; }
+        /// <summary>O assunto do dia de alguém, pelo nome do arquivo de falas. Nulo: fala da vida, como sempre.</summary>
+        public static Func<string, IReadOnlyList<string>> News { get; set; }
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        static void Clear() => (Interceptor, Awaited) = (null, null);
+        static void Clear() => (Interceptor, Awaited, News) = (null, null, null);
 
         const float PromptOverHero = 2.35f;
 

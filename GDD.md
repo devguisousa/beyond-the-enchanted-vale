@@ -241,6 +241,7 @@ Conferido no código em 30/12/2026.
 - Criação do protagonista: corpo, pele, penteado, cores, roupa e acessórios. Roupas e armaduras achadas no jogo ainda não mudam o visual.
 - Combate com dez tipos de arma, escudo, esquiva, especiais, magia de três elementos, fraquezas, dez criaturas e seis chefes com regra própria.
 - Nível até 200, 12 talentos, desgaste, quatro qualidades e ferraria.
+- Acontecimentos do vilarejo, que andam sozinhos a cada amanhecer e mexem em preço, conversa, bichos, objetos e rotina. Há um: As galinhas do Bento.
 - Horta, mineração, duas bancas, mochila, baús, presentes, gestos e página de pessoas com lembranças.
 - Vilarejo com 29 moradores com rotina, que escurece com a história e volta no fim.
 - Seis regiões, quinze lugares que se exploram por dentro e a gruta de aprender. A ruína é só do modo Teste.

@@ -19,6 +19,15 @@ namespace EnchantedVale.Shop
     [RequireComponent(typeof(UIDocument))]
     public sealed class ShopWindow : MonoBehaviour
     {
+        const string Welcome = "O que vai ser hoje?";
+
+        /// <summary>Quanto o preço de um item mudou hoje, em porcentagem, e como a banca recebe o freguês. Vazios: tudo como sempre.</summary>
+        public static Func<ItemData, int> Rate { get; set; }
+        public static Func<ShopData, string> Greeting { get; set; }
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void Clear() => (Rate, Greeting) = (null, null);
+
         // medidas da banca desenhada em janela_loja.png
         const int PerShelf = 4, MaxOffers = 8;
         const float OfferWidth = 74f, ShelfHeight = 82f;
@@ -81,7 +90,7 @@ namespace EnchantedVale.Shop
             root.Q("shop-keeper").style.backgroundImage = new StyleBackground(data.Keeper);
             root.style.display = DisplayStyle.Flex;
             ShowTab(false);
-            message.text = "O que vai ser hoje?";
+            message.text = Greeting?.Invoke(shop) ?? Welcome;
         }
 
         void Update()
@@ -101,15 +110,18 @@ namespace EnchantedVale.Shop
         {
             isSelling = sell;
             chosen = null;
-            message.text = sell ? "Mostra aí o que você trouxe." : "O que vai ser hoje?";
+            message.text = sell ? "Mostra aí o que você trouxe." : Welcome;
             Choose(Products().Select(p => p.item).FirstOrDefault());
         }
 
         IEnumerable<(ItemData item, int price)> Products()
         {
-            if (!isSelling) return shop.Offers.Select(o => (o.item, o.price));
-            return Enumerable.Range(0, Bag.Capacity).Select(i => Bag[i]).Where(s => !s.IsEmpty && s.Item.SellPrice > 0).Select(s => (s.Item, s.Item.SellPrice)).Distinct();
+            if (!isSelling) return shop.Offers.Select(o => (o.item, PriceNow(o.item, o.price)));
+            return Enumerable.Range(0, Bag.Capacity).Select(i => Bag[i]).Where(s => !s.IsEmpty && s.Item.SellPrice > 0).Select(s => (s.Item, PriceNow(s.Item, s.Item.SellPrice))).Distinct();
         }
+
+        /// <summary>O preço de hoje: o de sempre, mais o que os acontecimentos do vilarejo mudaram. Nunca chega a zero.</summary>
+        static int PriceNow(ItemData item, int price) => Rate == null ? price : Mathf.Max(1, Mathf.RoundToInt(price * (100 + Rate(item)) / 100f));
 
         int PriceOf(ItemData item) => Products().First(p => p.item == item).price;
 
