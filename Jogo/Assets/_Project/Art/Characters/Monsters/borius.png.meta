@@ -1,0 +1,1986 @@
+fileFormatVersion: 2
+guid: ad07940e47b61aa5493918c37595fbfc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4181809395152354488
+    second: borius_0
+  - first:
+      213: -5768143281041679792
+    second: borius_1
+  - first:
+      213: 1095132213880180510
+    second: borius_2
+  - first:
+      213: -3515827578496402700
+    second: borius_3
+  - first:
+      213: 4102832138968867046
+    second: borius_4
+  - first:
+      213: -5239338805365040613
+    second: borius_5
+  - first:
+      213: 1975447735379486342
+    second: borius_6
+  - first:
+      213: -2011378103126280364
+    second: borius_7
+  - first:
+      213: -4986292579472971500
+    second: borius_8
+  - first:
+      213: 6046721445792110415
+    second: borius_9
+  - first:
+      213: -6797617777924159600
+    second: borius_10
+  - first:
+      213: 6935469201046245330
+    second: borius_11
+  - first:
+      213: -4886793774496140887
+    second: borius_12
+  - first:
+      213: 741381162302485133
+    second: borius_13
+  - first:
+      213: 2735408070146381007
+    second: borius_14
+  - first:
+      213: -4939791079443620738
+    second: borius_15
+  - first:
+      213: 1430375553022191623
+    second: borius_16
+  - first:
+      213: 6322600835517839164
+    second: borius_17
+  - first:
+      213: 7907501337219634483
+    second: borius_18
+  - first:
+      213: -1845611029820234259
+    second: borius_19
+  - first:
+      213: -5494222548742033084
+    second: borius_20
+  - first:
+      213: -6551074511862968890
+    second: borius_21
+  - first:
+      213: 1076049519473590475
+    second: borius_22
+  - first:
+      213: 4088143310014168834
+    second: borius_23
+  - first:
+      213: 5605803729403272779
+    second: borius_24
+  - first:
+      213: 5027997809954625789
+    second: borius_25
+  - first:
+      213: -1849099435202280532
+    second: borius_26
+  - first:
+      213: -7001415391952220612
+    second: borius_27
+  - first:
+      213: -4508289987303308865
+    second: borius_28
+  - first:
+      213: -3298304415566696759
+    second: borius_29
+  - first:
+      213: 4386867550331420253
+    second: borius_30
+  - first:
+      213: 6653525054836385758
+    second: borius_31
+  - first:
+      213: 3947745074337576659
+    second: borius_32
+  - first:
+      213: 4738335780615176290
+    second: borius_33
+  - first:
+      213: 6536091944052736700
+    second: borius_34
+  - first:
+      213: -1800454085338884598
+    second: borius_35
+  - first:
+      213: -3229071522102318944
+    second: borius_36
+  - first:
+      213: -4488376276492757729
+    second: borius_37
+  - first:
+      213: -5894395981392284903
+    second: borius_38
+  - first:
+      213: 1623168597982908448
+    second: borius_39
+  - first:
+      213: 4037734290526736106
+    second: borius_40
+  - first:
+      213: -8662936199173185469
+    second: borius_41
+  - first:
+      213: 4168947926723449251
+    second: borius_42
+  - first:
+      213: -2972015085053100690
+    second: borius_43
+  - first:
+      213: 7814411950968977951
+    second: borius_44
+  - first:
+      213: 7518080589253728338
+    second: borius_45
+  - first:
+      213: 2579198201509917407
+    second: borius_46
+  - first:
+      213: 4124544216761851441
+    second: borius_47
+  - first:
+      213: -8253225602987943869
+    second: borius_48
+  - first:
+      213: 8540405303850313404
+    second: borius_49
+  - first:
+      213: 6782864501877487668
+    second: borius_50
+  - first:
+      213: 6732601038415434968
+    second: borius_51
+  - first:
+      213: -7566568923510892375
+    second: borius_52
+  - first:
+      213: 8043543490038805048
+    second: borius_53
+  - first:
+      213: 1429983498207256834
+    second: borius_54
+  - first:
+      213: -966854752773502118
+    second: borius_55
+  - first:
+      213: 3765735261424467141
+    second: borius_56
+  - first:
+      213: 3170471090093586343
+    second: borius_57
+  - first:
+      213: -8334357305324983507
+    second: borius_58
+  - first:
+      213: 813750210336897953
+    second: borius_59
+  - first:
+      213: -168317343580764346
+    second: borius_60
+  - first:
+      213: 4472537890749864495
+    second: borius_61
+  - first:
+      213: 4651810800564982701
+    second: borius_62
+  - first:
+      213: -5664222502120756673
+    second: borius_63
+  - first:
+      213: 5030755378437655146
+    second: borius_64
+  - first:
+      213: -8987484196006602763
+    second: borius_65
+  - first:
+      213: -7175258615704770910
+    second: borius_66
+  - first:
+      213: -8809366242689357138
+    second: borius_67
+  - first:
+      213: -7716314054221992767
+    second: borius_68
+  - first:
+      213: 5398300745791427803
+    second: borius_69
+  - first:
+      213: 7616824819075572592
+    second: borius_70
+  - first:
+      213: -3709647312104305635
+    second: borius_71
+  - first:
+      213: 2592331521755237532
+    second: borius_72
+  - first:
+      213: 4003374476508323810
+    second: borius_73
+  - first:
+      213: -6821237801318312012
+    second: borius_74
+  - first:
+      213: 5437909035064647319
+    second: borius_75
+  - first:
+      213: -1690263702345070530
+    second: borius_76
+  - first:
+      213: 9106545321156908868
+    second: borius_77
+  - first:
+      213: 3855947785738038859
+    second: borius_78
+  - first:
+      213: -545231362288597083
+    second: borius_79
+  - first:
+      213: 4612763042174536927
+    second: borius_80
+  - first:
+      213: -7959636621113849170
+    second: borius_81
+  - first:
+      213: 868372395769890578
+    second: borius_82
+  - first:
+      213: -5009383569217382007
+    second: borius_83
+  - first:
+      213: -7412922747380500002
+    second: borius_84
+  - first:
+      213: -5904136311354745445
+    second: borius_85
+  - first:
+      213: -526870034776451703
+    second: borius_86
+  - first:
+      213: -4586792047546838486
+    second: borius_87
+  - first:
+      213: -9101576549356262466
+    second: borius_88
+  - first:
+      213: -6976210933362115002
+    second: borius_89
+  - first:
+      213: -8430964726266823924
+    second: borius_90
+  - first:
+      213: 6019786051673911264
+    second: borius_91
+  - first:
+      213: -4120488113377496694
+    second: borius_92
+  - first:
+      213: -7199986356590501090
+    second: borius_93
+  - first:
+      213: -2197189055428526147
+    second: borius_94
+  - first:
+      213: -6886771982154899347
+    second: borius_95
+  - first:
+      213: -6568335786499049035
+    second: borius_96
+  - first:
+      213: -536494606584057485
+    second: borius_97
+  - first:
+      213: 3187850888779187070
+    second: borius_98
+  - first:
+      213: 3738101169384657691
+    second: borius_99
+  - first:
+      213: -2755581658659659204
+    second: borius_100
+  - first:
+      213: 7594707721698728797
+    second: borius_101
+  - first:
+      213: -5193264754508027945
+    second: borius_102
+  - first:
+      213: 8055967503257842598
+    second: borius_103
+  - first:
+      213: -5835340748066236907
+    second: borius_104
+  - first:
+      213: 6649567354798230317
+    second: borius_105
+  - first:
+      213: 7311827239638541491
+    second: borius_106
+  - first:
+      213: -5855544307206180977
+    second: borius_107
+  - first:
+      213: -7082612452253974337
+    second: borius_108
+  - first:
+      213: 6243509571760902022
+    second: borius_109
+  - first:
+      213: -8489031005759855125
+    second: borius_110
+  - first:
+      213: -3121001055730450794
+    second: borius_111
+  - first:
+      213: -5293897700041467619
+    second: borius_112
+  - first:
+      213: -7312145601178437203
+    second: borius_113
+  - first:
+      213: 4896899387526955556
+    second: borius_114
+  - first:
+      213: 3050471772157863909
+    second: borius_115
+  - first:
+      213: 8718304467972690369
+    second: borius_116
+  - first:
+      213: 2221922867153140769
+    second: borius_117
+  - first:
+      213: 1877886348117548092
+    second: borius_118
+  - first:
+      213: 8746165147868897107
+    second: borius_119
+  - first:
+      213: -8758070109196943604
+    second: borius_120
+  - first:
+      213: -3890891034463810230
+    second: borius_121
+  - first:
+      213: 6157460919481430859
+    second: borius_122
+  - first:
+      213: 9020894329496594993
+    second: borius_123
+  - first:
+      213: -5876493531567803214
+    second: borius_124
+  - first:
+      213: 98437926512957900
+    second: borius_125
+  - first:
+      213: 4861025313838118251
+    second: borius_126
+  - first:
+      213: -297053344003111526
+    second: borius_127
+  - first:
+      213: 5943535628122513960
+    second: borius_128
+  - first:
+      213: -5060106793857982700
+    second: borius_129
+  - first:
+      213: 558511686397021083
+    second: borius_130
+  - first:
+      213: 1583435213514565873
+    second: borius_131
+  - first:
+      213: -7228714940656934286
+    second: borius_132
+  - first:
+      213: -5124120650130118854
+    second: borius_133
+  - first:
+      213: -8107285096275295946
+    second: borius_134
+  - first:
+      213: -8018047179245274309
+    second: borius_135
+  - first:
+      213: 5881229269594064466
+    second: borius_136
+  - first:
+      213: 4800870268712589803
+    second: borius_137
+  - first:
+      213: -4410359376128144991
+    second: borius_138
+  - first:
+      213: -2915986094492323124
+    second: borius_139
+  - first:
+      213: 6465888931510199577
+    second: borius_140
+  - first:
+      213: -8768942949270802739
+    second: borius_141
+  - first:
+      213: -4371277091466880707
+    second: borius_142
+  - first:
+      213: -4581878297134288136
+    second: borius_143
+  - first:
+      213: -7824717559725412871
+    second: borius_144
+  - first:
+      213: 1200455514982327613
+    second: borius_145
+  - first:
+      213: 8576894332051403757
+    second: borius_146
+  - first:
+      213: -9050308459334126701
+    second: borius_147
+  - first:
+      213: 4630372804920386652
+    second: borius_148
+  - first:
+      213: -7150803922768113595
+    second: borius_149
+  - first:
+      213: 7987142906695136690
+    second: borius_150
+  - first:
+      213: -6977895030057675210
+    second: borius_151
+  - first:
+      213: -8128043735923736720
+    second: borius_152
+  - first:
+      213: -9137102705883779407
+    second: borius_153
+  - first:
+      213: -5002497284605092659
+    second: borius_154
+  - first:
+      213: -4542302119714314280
+    second: borius_155
+  - first:
+      213: -4851642627288855610
+    second: borius_156
+  - first:
+      213: 1230753661567275019
+    second: borius_157
+  - first:
+      213: 8689884750317916023
+    second: borius_158
+  - first:
+      213: 8145214033457322153
+    second: borius_159
+  - first:
+      213: -118236381776085589
+    second: borius_160
+  - first:
+      213: -6355409004934965602
+    second: borius_161
+  - first:
+      213: 5779603196226059364
+    second: borius_162
+  - first:
+      213: 620909264832191336
+    second: borius_163
+  - first:
+      213: -5512865734776182719
+    second: borius_164
+  - first:
+      213: -4736906248361292993
+    second: borius_165
+  - first:
+      213: 2131447360690386755
+    second: borius_166
+  - first:
+      213: -7751648863521404365
+    second: borius_167
+  - first:
+      213: 4600934584216550096
+    second: borius_168
+  - first:
+      213: -7485472158640425237
+    second: borius_169
+  - first:
+      213: 5735206202916697216
+    second: borius_170
+  - first:
+      213: -240401994857195446
+    second: borius_171
+  - first:
+      213: -3875430822530316830
+    second: borius_172
+  - first:
+      213: 7582056147870991246
+    second: borius_173
+  - first:
+      213: -8264897882422352860
+    second: borius_174
+  - first:
+      213: 8169615866404074379
+    second: borius_175
+  - first:
+      213: 4151687069916938865
+    second: borius_176
+  - first:
+      213: -265233565838544119
+    second: borius_177
+  - first:
+      213: -8856837217227558870
+    second: borius_178
+  - first:
+      213: 1296554148396743536
+    second: borius_179
+  - first:
+      213: -3026645334239415758
+    second: borius_180
+  - first:
+      213: -4418287277159306951
+    second: borius_181
+  - first:
+      213: -7652901217592109437
+    second: borius_182
+  - first:
+      213: 6577326522323718926
+    second: borius_183
+  - first:
+      213: 5334165506961164074
+    second: borius_184
+  - first:
+      213: -9207781576406097005
+    second: borius_185
+  - first:
+      213: -7506069799488309970
+    second: borius_186
+  - first:
+      213: 3695249200412675520
+    second: borius_187
+  - first:
+      213: 4340591088369362102
+    second: borius_188
+  - first:
+      213: 404543327178654417
+    second: borius_189
+  - first:
+      213: -977892564788520851
+    second: borius_190
+  - first:
+      213: 7319060233645876695
+    second: borius_191
+  - first:
+      213: -2270672719219734461
+    second: borius_192
+  - first:
+      213: -5793451240381601356
+    second: borius_193
+  - first:
+      213: -8271292507768595075
+    second: borius_194
+  - first:
+      213: -2244585459618278767
+    second: borius_195
+  - first:
+      213: 1650734271388732509
+    second: borius_196
+  - first:
+      213: 2361971167926608669
+    second: borius_197
+  - first:
+      213: 5110801748983861253
+    second: borius_198
+  - first:
+      213: -2887798054355416095
+    second: borius_199
+  - first:
+      213: 6098226836579977636
+    second: borius_200
+  - first:
+      213: -713685382889271555
+    second: borius_201
+  - first:
+      213: 2376713517821325615
+    second: borius_202
+  - first:
+      213: 4558834293504709219
+    second: borius_203
+  - first:
+      213: 7812454001036632081
+    second: borius_204
+  - first:
+      213: 3562645368141794697
+    second: borius_205
+  - first:
+      213: -1898685097523810271
+    second: borius_206
+  - first:
+      213: -4586826283179962014
+    second: borius_207
+  - first:
+      213: -8689035944537528909
+    second: borius_208
+  - first:
+      213: -5863085171385311011
+    second: borius_209
+  - first:
+      213: 2890143948476390979
+    second: borius_210
+  - first:
+      213: -2329952069612291440
+    second: borius_211
+  - first:
+      213: 4596238813375646151
+    second: borius_212
+  - first:
+      213: -3601506560349353661
+    second: borius_213
+  - first:
+      213: -7749279642527851542
+    second: borius_214
+  - first:
+      213: 2248040243173916332
+    second: borius_215
+  - first:
+      213: -6634818528664340777
+    second: borius_216
+  - first:
+      213: -639085747883142135
+    second: borius_217
+  - first:
+      213: -4090511022420509894
+    second: borius_218
+  - first:
+      213: -1887361340220914265
+    second: borius_219
+  - first:
+      213: -905449126262266092
+    second: borius_220
+  - first:
+      213: 9092172608160029504
+    second: borius_221
+  - first:
+      213: -5580821533019968308
+    second: borius_222
+  - first:
+      213: -801433184529030032
+    second: borius_223
+  - first:
+      213: 5771749566115773268
+    second: borius_224
+  - first:
+      213: -7433770870534063065
+    second: borius_225
+  - first:
+      213: -1530100834676137947
+    second: borius_226
+  - first:
+      213: 1082944347841771327
+    second: borius_227
+  - first:
+      213: 8589907333722818232
+    second: borius_228
+  - first:
+      213: 2083411920641015646
+    second: borius_229
+  - first:
+      213: -5841019432140759817
+    second: borius_230
+  - first:
+      213: 8707251982799199312
+    second: borius_231
+  - first:
+      213: 861932300022367770
+    second: borius_232
+  - first:
+      213: 8055291842391874939
+    second: borius_233
+  - first:
+      213: -5865474947405651931
+    second: borius_234
+  - first:
+      213: -1602046782727384397
+    second: borius_235
+  - first:
+      213: -2675004168292913996
+    second: borius_236
+  - first:
+      213: 1840249958006111029
+    second: borius_237
+  - first:
+      213: 1190198027769376584
+    second: borius_238
+  - first:
+      213: 4467559216276973152
+    second: borius_239
+  - first:
+      213: -6151740364664017838
+    second: borius_240
+  - first:
+      213: 2290821059996772441
+    second: borius_241
+  - first:
+      213: 5870338021693266797
+    second: borius_242
+  - first:
+      213: -9045759129709196287
+    second: borius_243
+  - first:
+      213: 4880066401502774212
+    second: borius_244
+  - first:
+      213: 2369974325986110990
+    second: borius_245
+  - first:
+      213: -4196703954150707990
+    second: borius_246
+  - first:
+      213: -508083466627472979
+    second: borius_247
+  - first:
+      213: -6558866292656082769
+    second: borius_248
+  - first:
+      213: -1215736971414095122
+    second: borius_249
+  - first:
+      213: -416437889274292097
+    second: borius_250
+  - first:
+      213: -5912854420256536597
+    second: borius_251
+  - first:
+      213: 3370589883874185877
+    second: borius_252
+  - first:
+      213: -6626819844596312902
+    second: borius_253
+  - first:
+      213: 1013597621440957348
+    second: borius_254
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: borius_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60de117a51b91527caa098bb184bf971
+      internalID: -1256830698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_001
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a21ecf367fa9b1c781069238e08748d
+      internalID: 1249118696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_002
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 1750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31a935790955d9b9d95e5891546612df
+      internalID: 1116404779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_003
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f8f9a6f06209e78d80b071b8ebf5974
+      internalID: -923568495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_004
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 295e24ef8320771338a25b506ebd71de
+      internalID: 1010970611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_005
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 1750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3add0940bc97f7d859fb6312e789da27
+      internalID: 1525920395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d4e2250fda0a5968dbb6dc2127f6dbc0
+      internalID: -1763358905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_007
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee80cfd643d574642824aaf3a3c7b88d
+      internalID: 345277666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_008
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 1500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db4adb553cdff692eb21ab44ffcd357c
+      internalID: -1737174461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_009
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e0137f7c2b74a92481bd1dbc7630f4e
+      internalID: 348183888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_010
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63ee3e30d7884990a9d81595a53177c3
+      internalID: -829541117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_011
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 1500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb8d9f02ebb638d898819685d1d300cd
+      internalID: -541255494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91222d236616a94aca88724b063a2196
+      internalID: -620228209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_013
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b6837ac8cf559dbeb6cb7532da6e89c
+      internalID: -1861440879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_014
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 1250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5b3e9f987c52e88ca537436cab1529d
+      internalID: -670225692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_015
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0f9f07ba04149d218ca62772312f268
+      internalID: 1823356694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_016
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f11231d43f85aa0c382aea28595277d7
+      internalID: -581688430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_017
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 1250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df8e8b9a9f0574b38a15c0cc1fe93980
+      internalID: 1685289241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_018
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1000
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1062066fb433c76ebeaae9c4e5ca1d5
+      internalID: -411819397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_019
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 1000
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cc5d6827b3f576599c327ac655fcc14
+      internalID: 1768332145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_020
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 1000
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b265030e21c41af188bdd1a9af8d978
+      internalID: -902720904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_021
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 1000
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1d75afa174c4e3fcb371bfb4a34a34d
+      internalID: 1571830427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_022
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 1000
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 499b3f057b831e584a39df1bc51ccd7b
+      internalID: -1103145269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_023
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 1000
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a21fe2a785a5686ff979bbba5957c3af
+      internalID: 20688860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95c6697f96cb60339b2d6744f379ffd5
+      internalID: 2115540926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_025
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7ccf4919cedcaf1f962fbde832185c4
+      internalID: 1933798843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_026
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae3131b27dad03250978da64fa498eac
+      internalID: -343162110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_027
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5247d974d9c5edafba4e57875bfd990
+      internalID: -524204825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_028
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a5ab9acb4e73b940bccfcc3dbfce6ad
+      internalID: -1851087017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_029
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 750
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dfefcdcc019c5f1b9070bd57bf4f01f
+      internalID: -1784290620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_030
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16fcc034df2e328ba8969c66350e03de
+      internalID: -1345536703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_031
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35d4268c8aa61ff65a9db5245cb93082
+      internalID: 1236192251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_032
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34341d2fb93d1961d96bb9a8839c27eb
+      internalID: 1830080037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_033
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eee41c6c6a0545e5fae28290b3d1b312
+      internalID: 443292008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_034
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc1914de2ad3c6116b03d79572c2650a
+      internalID: 1328851255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_035
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 500
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 016087140b2a98137bed3c18cfde5e09
+      internalID: 161548567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_036
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6713c2111cd8ccd69a2d762f45b425d4
+      internalID: 742961670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_037
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 904658d3df44e243b882218f6b4d5c72
+      internalID: 2130081201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_038
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b695671341af9377886d20e1a91db671
+      internalID: 728421201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_039
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1f655499dec40c278beab42b49041d6
+      internalID: 530678832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_040
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37ea6025ce0de7857b8ed6ba002fef66
+      internalID: -50635096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_041
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 250
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9dbce10bf4fbbfabaf915b63be0eaaf
+      internalID: 333044629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_042
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11c7ace9f1f56aee7ad29e90f3168b38
+      internalID: -1495312538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_043
+      rect:
+        serializedVersion: 2
+        x: 316
+        y: 0
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dafaf5e4edf5dd297b8dd12d25aece29
+      internalID: 405430718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_044
+      rect:
+        serializedVersion: 2
+        x: 632
+        y: 0
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56d1d712b359629588622c5685ee9809
+      internalID: -1950786102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_045
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 0
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91f56d9555694343db204b04d1fd09f9
+      internalID: 202846356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_046
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 0
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16575547083c344ef929404053dc57d1
+      internalID: 1960251947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: borius_047
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 0
+        width: 316
+        height: 250
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78d4452ce89c1f835a431481d3e4eeba
+      internalID: -726514343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 797d1e451f4259f9b80bbfba8b135f0b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      borius_000: -1256830698
+      borius_001: 1249118696
+      borius_002: 1116404779
+      borius_003: -923568495
+      borius_004: 1010970611
+      borius_005: 1525920395
+      borius_006: -1763358905
+      borius_007: 345277666
+      borius_008: -1737174461
+      borius_009: 348183888
+      borius_010: -829541117
+      borius_011: -541255494
+      borius_012: -620228209
+      borius_013: -1861440879
+      borius_014: -670225692
+      borius_015: 1823356694
+      borius_016: -581688430
+      borius_017: 1685289241
+      borius_018: -411819397
+      borius_019: 1768332145
+      borius_020: -902720904
+      borius_021: 1571830427
+      borius_022: -1103145269
+      borius_023: 20688860
+      borius_024: 2115540926
+      borius_025: 1933798843
+      borius_026: -343162110
+      borius_027: -524204825
+      borius_028: -1851087017
+      borius_029: -1784290620
+      borius_030: -1345536703
+      borius_031: 1236192251
+      borius_032: 1830080037
+      borius_033: 443292008
+      borius_034: 1328851255
+      borius_035: 161548567
+      borius_036: 742961670
+      borius_037: 2130081201
+      borius_038: 728421201
+      borius_039: 530678832
+      borius_040: -50635096
+      borius_041: 333044629
+      borius_042: -1495312538
+      borius_043: 405430718
+      borius_044: -1950786102
+      borius_045: 202846356
+      borius_046: 1960251947
+      borius_047: -726514343
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

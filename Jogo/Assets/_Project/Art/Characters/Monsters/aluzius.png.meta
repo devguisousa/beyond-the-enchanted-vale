@@ -1,0 +1,1701 @@
+fileFormatVersion: 2
+guid: f37795b25a0fb009884b0225f30ec3b7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -73725177004993748
+    second: aluzius_0
+  - first:
+      213: 177687763659378123
+    second: aluzius_1
+  - first:
+      213: 6642903059172672005
+    second: aluzius_2
+  - first:
+      213: 1457330210463656539
+    second: aluzius_3
+  - first:
+      213: -1228534420335177331
+    second: aluzius_4
+  - first:
+      213: 4295178095133995137
+    second: aluzius_5
+  - first:
+      213: 1157216843900788592
+    second: aluzius_6
+  - first:
+      213: 9147811861237294040
+    second: aluzius_7
+  - first:
+      213: 4648166573551981816
+    second: aluzius_8
+  - first:
+      213: 7252883566821729151
+    second: aluzius_9
+  - first:
+      213: -5989092615872569395
+    second: aluzius_10
+  - first:
+      213: -5068207736393660858
+    second: aluzius_11
+  - first:
+      213: 360432360344563
+    second: aluzius_12
+  - first:
+      213: -4406132380386444756
+    second: aluzius_13
+  - first:
+      213: 2035199932571090877
+    second: aluzius_14
+  - first:
+      213: 6411904015041896568
+    second: aluzius_15
+  - first:
+      213: -5190582626812171846
+    second: aluzius_16
+  - first:
+      213: 6318571846225491521
+    second: aluzius_17
+  - first:
+      213: 5941420083247573793
+    second: aluzius_18
+  - first:
+      213: -7031664168939853998
+    second: aluzius_19
+  - first:
+      213: 7583132788919068132
+    second: aluzius_20
+  - first:
+      213: 1303776213295838123
+    second: aluzius_21
+  - first:
+      213: 582833493152207740
+    second: aluzius_22
+  - first:
+      213: -8007690260492001319
+    second: aluzius_23
+  - first:
+      213: -8207005534794194907
+    second: aluzius_24
+  - first:
+      213: -5794429237614297195
+    second: aluzius_25
+  - first:
+      213: -9207105804869661134
+    second: aluzius_26
+  - first:
+      213: -4399297262435549237
+    second: aluzius_27
+  - first:
+      213: 6562183082080320554
+    second: aluzius_28
+  - first:
+      213: 214910773954460216
+    second: aluzius_29
+  - first:
+      213: -453078080482174052
+    second: aluzius_30
+  - first:
+      213: -2487039176021731031
+    second: aluzius_31
+  - first:
+      213: -6452327991557967454
+    second: aluzius_32
+  - first:
+      213: -8179468689182545633
+    second: aluzius_33
+  - first:
+      213: -6115254954014925478
+    second: aluzius_34
+  - first:
+      213: 502039223724245795
+    second: aluzius_35
+  - first:
+      213: 5942855178699443232
+    second: aluzius_36
+  - first:
+      213: -9092968292256442841
+    second: aluzius_37
+  - first:
+      213: 1446217322079477978
+    second: aluzius_38
+  - first:
+      213: 5120974207815946594
+    second: aluzius_39
+  - first:
+      213: -8381309676449376231
+    second: aluzius_40
+  - first:
+      213: 8067259250049502234
+    second: aluzius_41
+  - first:
+      213: -810556711096804309
+    second: aluzius_42
+  - first:
+      213: 2215602827158556777
+    second: aluzius_43
+  - first:
+      213: -8395156512082482313
+    second: aluzius_44
+  - first:
+      213: 7005187553999098335
+    second: aluzius_45
+  - first:
+      213: 349626134596434124
+    second: aluzius_46
+  - first:
+      213: 3337985097045954877
+    second: aluzius_47
+  - first:
+      213: -3218300866703035325
+    second: aluzius_48
+  - first:
+      213: -6767943055364905621
+    second: aluzius_49
+  - first:
+      213: 1103218276086373232
+    second: aluzius_50
+  - first:
+      213: 6937833823443050983
+    second: aluzius_51
+  - first:
+      213: -282329883084345080
+    second: aluzius_52
+  - first:
+      213: -7254299883668462783
+    second: aluzius_53
+  - first:
+      213: 5358319585320751820
+    second: aluzius_54
+  - first:
+      213: -4679650949906949734
+    second: aluzius_55
+  - first:
+      213: 3605349609440387320
+    second: aluzius_56
+  - first:
+      213: 7820867017053213460
+    second: aluzius_57
+  - first:
+      213: 541364480071985663
+    second: aluzius_58
+  - first:
+      213: 3139370412401219259
+    second: aluzius_59
+  - first:
+      213: 3660528276673288855
+    second: aluzius_60
+  - first:
+      213: 4567353827275861458
+    second: aluzius_61
+  - first:
+      213: -2212952945865508644
+    second: aluzius_62
+  - first:
+      213: -4025199076820234623
+    second: aluzius_63
+  - first:
+      213: -3217463810258157418
+    second: aluzius_64
+  - first:
+      213: 4903008974715598424
+    second: aluzius_65
+  - first:
+      213: 1047230848545255430
+    second: aluzius_66
+  - first:
+      213: -4102605199708713168
+    second: aluzius_67
+  - first:
+      213: 7266051268140207383
+    second: aluzius_68
+  - first:
+      213: -8222744818820082673
+    second: aluzius_69
+  - first:
+      213: -8292478469898816529
+    second: aluzius_70
+  - first:
+      213: -2537166333019462559
+    second: aluzius_71
+  - first:
+      213: 8829841087337273900
+    second: aluzius_72
+  - first:
+      213: -1549553445760993923
+    second: aluzius_73
+  - first:
+      213: -8399069140850160629
+    second: aluzius_74
+  - first:
+      213: 8432717021033328334
+    second: aluzius_75
+  - first:
+      213: -1689736511240578774
+    second: aluzius_76
+  - first:
+      213: 3191309477237176725
+    second: aluzius_77
+  - first:
+      213: 7918198238307226197
+    second: aluzius_78
+  - first:
+      213: -3077802847544714861
+    second: aluzius_79
+  - first:
+      213: -5361105092967591490
+    second: aluzius_80
+  - first:
+      213: 5766309020651279540
+    second: aluzius_81
+  - first:
+      213: -6711572288832287862
+    second: aluzius_82
+  - first:
+      213: 2266358694112432235
+    second: aluzius_83
+  - first:
+      213: -4627225631956165805
+    second: aluzius_84
+  - first:
+      213: -7624481785289233225
+    second: aluzius_85
+  - first:
+      213: -5705333496012890940
+    second: aluzius_86
+  - first:
+      213: 8388977537515589652
+    second: aluzius_87
+  - first:
+      213: -9029738133374166946
+    second: aluzius_88
+  - first:
+      213: -3511280204958931632
+    second: aluzius_89
+  - first:
+      213: 8561947198095164362
+    second: aluzius_90
+  - first:
+      213: -3614177112526879750
+    second: aluzius_91
+  - first:
+      213: 5500531568815775801
+    second: aluzius_92
+  - first:
+      213: 7894843172852894110
+    second: aluzius_93
+  - first:
+      213: 6716926623871142319
+    second: aluzius_94
+  - first:
+      213: -6827327096549643834
+    second: aluzius_95
+  - first:
+      213: -5748641809305262977
+    second: aluzius_96
+  - first:
+      213: -6097307039208011324
+    second: aluzius_97
+  - first:
+      213: -1955746899616684363
+    second: aluzius_98
+  - first:
+      213: 5994431091135976717
+    second: aluzius_99
+  - first:
+      213: 5638263223408481410
+    second: aluzius_100
+  - first:
+      213: -3979358203513735176
+    second: aluzius_101
+  - first:
+      213: -4584843186369524141
+    second: aluzius_102
+  - first:
+      213: -1524979020718323983
+    second: aluzius_103
+  - first:
+      213: 9210962323200722141
+    second: aluzius_104
+  - first:
+      213: 4619952113215571096
+    second: aluzius_105
+  - first:
+      213: -4243147877638598217
+    second: aluzius_106
+  - first:
+      213: 8635861870150052078
+    second: aluzius_107
+  - first:
+      213: -258475315906360595
+    second: aluzius_108
+  - first:
+      213: 6369011246637835252
+    second: aluzius_109
+  - first:
+      213: -859613672929361524
+    second: aluzius_110
+  - first:
+      213: 2075649068725507714
+    second: aluzius_111
+  - first:
+      213: 1882701838046677785
+    second: aluzius_112
+  - first:
+      213: 3512944923687732801
+    second: aluzius_113
+  - first:
+      213: 4378598371556637732
+    second: aluzius_114
+  - first:
+      213: 5643670073424602664
+    second: aluzius_115
+  - first:
+      213: -728249537849658437
+    second: aluzius_116
+  - first:
+      213: 7066990344494511701
+    second: aluzius_117
+  - first:
+      213: 719110765457016177
+    second: aluzius_118
+  - first:
+      213: -7380803327101992396
+    second: aluzius_119
+  - first:
+      213: 6992468815545808851
+    second: aluzius_120
+  - first:
+      213: -5396078512271476478
+    second: aluzius_121
+  - first:
+      213: 3854063972484320164
+    second: aluzius_122
+  - first:
+      213: 6019444056523412871
+    second: aluzius_123
+  - first:
+      213: -1461765597017110066
+    second: aluzius_124
+  - first:
+      213: 3552130307355456718
+    second: aluzius_125
+  - first:
+      213: 5591173022765695678
+    second: aluzius_126
+  - first:
+      213: -444962193358335803
+    second: aluzius_127
+  - first:
+      213: 4838751643841083986
+    second: aluzius_128
+  - first:
+      213: 7690990178720357838
+    second: aluzius_129
+  - first:
+      213: -1806913838568082762
+    second: aluzius_130
+  - first:
+      213: -8539312553076231524
+    second: aluzius_131
+  - first:
+      213: 2243119266161976937
+    second: aluzius_132
+  - first:
+      213: -9150442400490327683
+    second: aluzius_133
+  - first:
+      213: -7410546021769798254
+    second: aluzius_134
+  - first:
+      213: 472937941533325841
+    second: aluzius_135
+  - first:
+      213: 1537997580276212459
+    second: aluzius_136
+  - first:
+      213: -4760656822381355424
+    second: aluzius_137
+  - first:
+      213: 6146683147039389802
+    second: aluzius_138
+  - first:
+      213: -8717833948817733149
+    second: aluzius_139
+  - first:
+      213: -362836619812118421
+    second: aluzius_140
+  - first:
+      213: 8232596687864880641
+    second: aluzius_141
+  - first:
+      213: -8169874797233420725
+    second: aluzius_142
+  - first:
+      213: -4169335340810728020
+    second: aluzius_143
+  - first:
+      213: 897862881882114111
+    second: aluzius_144
+  - first:
+      213: -6519399294648320669
+    second: aluzius_145
+  - first:
+      213: -5057836199805470710
+    second: aluzius_146
+  - first:
+      213: 3483179992383250675
+    second: aluzius_147
+  - first:
+      213: 7238503090192638482
+    second: aluzius_148
+  - first:
+      213: 4328018814564578229
+    second: aluzius_149
+  - first:
+      213: 4993076730125316761
+    second: aluzius_150
+  - first:
+      213: -2049661551780086164
+    second: aluzius_151
+  - first:
+      213: -2926343428735154933
+    second: aluzius_152
+  - first:
+      213: 5662037223959714537
+    second: aluzius_153
+  - first:
+      213: -3035884294420820378
+    second: aluzius_154
+  - first:
+      213: -5890471885518455473
+    second: aluzius_155
+  - first:
+      213: 8956277012391101858
+    second: aluzius_156
+  - first:
+      213: -7557612429121509356
+    second: aluzius_157
+  - first:
+      213: 8729199280666837030
+    second: aluzius_158
+  - first:
+      213: 5782409230229470012
+    second: aluzius_159
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: aluzius_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1470
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c9c0051edc4ed5449f80100ead813dc
+      internalID: 1442657678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_001
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 1470
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3130c6edcbc13696ba45d8de908e09ca
+      internalID: 1176510749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_002
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1470
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3121a52181a6da36a804004e3ac2bffc
+      internalID: -680010826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_003
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1470
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c573fd09c3260503b734e3e8118c65f
+      internalID: 1936193991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_004
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 1470
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2f97a36bf0eb87569e12159da927e40
+      internalID: -211975231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_005
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 1470
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be086eb545f3263508b77865cfa901b6
+      internalID: 1355512463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1260
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daeae9405f9a4464683807b2e6b3854c
+      internalID: 1883174892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_007
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 1260
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8e024532d20a2652a7d9e9fa300f6cf
+      internalID: 1821540740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_008
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1260
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7475c79d822e64fd5ae61a86bdddb4ce
+      internalID: 1624730065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_009
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1260
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7966b7d606890f34871abc5dccbdaee
+      internalID: 1057793133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_010
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 1260
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd5e43a8d2b7e79f1b554f57614cc36f
+      internalID: 960692201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_011
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 1260
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73dfb0bd86256a1d0bcc8260794a4261
+      internalID: -1395109476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1050
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1210242931434917d9f3d9135e52ea20
+      internalID: -1605876454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_013
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 1050
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89767608b2fe38051b55c388e58cecbf
+      internalID: -350544432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_014
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1050
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81b2e20418e6b9f0e93206564db9168e
+      internalID: 100650603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_015
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1050
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2b1629d8e98d1d06832109694aaa5d8
+      internalID: 1684401712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_016
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 1050
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a870c4462209ff5888e8285e31872ddb
+      internalID: -2092583397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_017
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 1050
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47846a9b2e1a1a0c0b582a137f17e9f1
+      internalID: -1782850031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_018
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 840
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89f70f4955273995297fd3c7be020c09
+      internalID: -319785676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_019
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 840
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d18bd780aa481546b2ac06d4670a574
+      internalID: 878022750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_020
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 840
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7bf4dc1a0ffe1b9d83e0b82810a64fb
+      internalID: -238769719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_021
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 840
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a392f40a9ad8786396fd77c4c8c1bd4
+      internalID: 1223856956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_022
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 840
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8453e4dd1788c4375a72bab5c733f989
+      internalID: -1356720164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_023
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 840
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 251b7d439b8bfc32aa12f512e62fa304
+      internalID: 1398570071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 630
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a168ee9cee5eab79286d23f4884fc08d
+      internalID: 1666188606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_025
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 630
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c76f65631b6ab520af25ecf04c22f34
+      internalID: 963972866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_026
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 630
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ba3dbd53e029aba99086ee79e334aca
+      internalID: 958401523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_027
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 630
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 354d8781781443af092fa90b154ac2d3
+      internalID: -1404689359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_028
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 630
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be53823e078684bbbb1032cd24835748
+      internalID: -1095263030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_029
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 630
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a42c056281523aedea9c94a1d8553d73
+      internalID: -626365439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_030
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 420
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa3813794bffd705ca84d24099a0ff9a
+      internalID: 1893530626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_031
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 420
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f8c8c2b04107fd0ab041f36f552b023
+      internalID: 1101726343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_032
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 420
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b4f076cb30183376bc732a90739961f
+      internalID: -408349295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_033
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 420
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbc0df0b15b67f3059160b280609fff3
+      internalID: -404316423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_034
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 420
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cbef376399aa2fdaa1c19ed8c63e2d1
+      internalID: -1075930881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_035
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 420
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07f87d58868cb3f04b6c5ff54b321033
+      internalID: -259033496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_036
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 210
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba6849a09177d3bdca8ce0a2a9258201
+      internalID: -274642832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_037
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 210
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aef272eb882029e8e92f782d656d9608
+      internalID: -78577254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_038
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 210
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec1e6b702f52e291b8334d4f16091ca3
+      internalID: 504511442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_039
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 210
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66eb9ca887b10a2ec862fb7b28aebc18
+      internalID: 1486930216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_040
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 210
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35e46364636efa4a9af3a6aec574b243
+      internalID: -206815736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_041
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 210
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c53db90cf230edb1a86e4f0afa44b8ec
+      internalID: 1327430630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_042
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11f6490d759c8bb3c9eb97c30cb2348a
+      internalID: 274611270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_043
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 0
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e353cdbd36da3d62bb87da7d52451066
+      internalID: 405157719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_044
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 0
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e18ee4c514eed47e3be3d9b5919e1573
+      internalID: -79724271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_045
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 0
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f9f47c1cd323c4919bfd162a27ccbe9
+      internalID: 1018721362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_046
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 0
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95e3cb521f42ce8ae8186e16fcf9b191
+      internalID: 551404077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aluzius_047
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 0
+        width: 268
+        height: 210
+      alignment: 9
+      pivot: {x: 0.5, y: 0.028571429}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 344219ddca8539411874a214c8d4a048
+      internalID: 394757882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: dbd5bd456d4fc3e91b68d1512ce30354
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      aluzius_000: 1442657678
+      aluzius_001: 1176510749
+      aluzius_002: -680010826
+      aluzius_003: 1936193991
+      aluzius_004: -211975231
+      aluzius_005: 1355512463
+      aluzius_006: 1883174892
+      aluzius_007: 1821540740
+      aluzius_008: 1624730065
+      aluzius_009: 1057793133
+      aluzius_010: 960692201
+      aluzius_011: -1395109476
+      aluzius_012: -1605876454
+      aluzius_013: -350544432
+      aluzius_014: 100650603
+      aluzius_015: 1684401712
+      aluzius_016: -2092583397
+      aluzius_017: -1782850031
+      aluzius_018: -319785676
+      aluzius_019: 878022750
+      aluzius_020: -238769719
+      aluzius_021: 1223856956
+      aluzius_022: -1356720164
+      aluzius_023: 1398570071
+      aluzius_024: 1666188606
+      aluzius_025: 963972866
+      aluzius_026: 958401523
+      aluzius_027: -1404689359
+      aluzius_028: -1095263030
+      aluzius_029: -626365439
+      aluzius_030: 1893530626
+      aluzius_031: 1101726343
+      aluzius_032: -408349295
+      aluzius_033: -404316423
+      aluzius_034: -1075930881
+      aluzius_035: -259033496
+      aluzius_036: -274642832
+      aluzius_037: -78577254
+      aluzius_038: 504511442
+      aluzius_039: 1486930216
+      aluzius_040: -206815736
+      aluzius_041: 1327430630
+      aluzius_042: 274611270
+      aluzius_043: 405157719
+      aluzius_044: -79724271
+      aluzius_045: 1018721362
+      aluzius_046: 551404077
+      aluzius_047: 394757882
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

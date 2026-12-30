@@ -178,6 +178,7 @@ namespace EnchantedVale.EditorTools
                 LinkWoods(root, region, art);
             }
             if (region.id == "lago") LinkLake(root, region, art);
+            LinkFinalPlaces(root, region);
             if (region.id == "mata")
             {
                 LinkChapel(root, region);

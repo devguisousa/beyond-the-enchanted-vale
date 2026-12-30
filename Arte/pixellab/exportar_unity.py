@@ -175,7 +175,7 @@ def main():
     folhas = [{"name": n, "width": w, "height": h, "feet": pes, "stride": criaturas.PASSADA.get(n, 32), "motions": [{"name": k, "first": a, "count": q} for k, (a, q) in criaturas.QUADROS[n].items()]} for n, (w, h, pes) in criaturas.CELULAS.items()]
     json.dump({"monsters": folhas}, open(f"{PROJ}/Editor/ValleyRoad/monster_sheets.json", "w"), indent=1)
     efeitos.exportar(pasta("Effects")); evolucao.exportar(pasta("Farming"), pasta("Characters", "Monsters"), pasta("UI", "Frames"))
-    for n, w in (("slime", 24), ("fungo", 22), ("troll", 62), ("enraizado", 54), ("fantasma", 26), ("lobisomem", 48), ("afogado", 30), ("sineiro", 44), ("galhos", 60), ("zeladora", 40), ("metrius", 42), ("fellen", 74)):
+    for n, w in (("slime", 24), ("fungo", 22), ("troll", 62), ("enraizado", 54), ("fantasma", 26), ("lobisomem", 48), ("afogado", 30), ("sineiro", 44), ("galhos", 60), ("zeladora", 40), ("metrius", 42), ("fellen", 74), ("dhormyn", 96), ("fyxes", 50), ("aluzius", 56), ("borius", 92)):
         sombra(w, n).save(f"{pasta('Characters', 'Monsters')}/{n}_sombra.png")
     aldeia = pasta("Environments", "Village")
     for n, im in (("gruta", caverna.entrada()), ("gruta_tapada", caverna.gruta(True))):

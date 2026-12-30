@@ -1,0 +1,1725 @@
+fileFormatVersion: 2
+guid: c80f70d8034e5583d89f334cdd764890
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3162012401007201466
+    second: dhormyn_0
+  - first:
+      213: -5813632699047570135
+    second: dhormyn_1
+  - first:
+      213: 6225929633157879043
+    second: dhormyn_2
+  - first:
+      213: 5572714488990666066
+    second: dhormyn_3
+  - first:
+      213: -6697084141961167175
+    second: dhormyn_4
+  - first:
+      213: 5060652663861220009
+    second: dhormyn_5
+  - first:
+      213: -7431072403299337444
+    second: dhormyn_6
+  - first:
+      213: -7211747344547796971
+    second: dhormyn_7
+  - first:
+      213: 9007194878422182532
+    second: dhormyn_8
+  - first:
+      213: 3553310823726524669
+    second: dhormyn_9
+  - first:
+      213: -5637610826410147715
+    second: dhormyn_10
+  - first:
+      213: -7002963029972414509
+    second: dhormyn_11
+  - first:
+      213: 9052250671726934836
+    second: dhormyn_12
+  - first:
+      213: 8109170671924138721
+    second: dhormyn_13
+  - first:
+      213: 7819129780743209036
+    second: dhormyn_14
+  - first:
+      213: -3839684484378420905
+    second: dhormyn_15
+  - first:
+      213: 7640900425360361267
+    second: dhormyn_16
+  - first:
+      213: -6649125118983697370
+    second: dhormyn_17
+  - first:
+      213: -6312764693536998194
+    second: dhormyn_18
+  - first:
+      213: -5079801242183000332
+    second: dhormyn_19
+  - first:
+      213: 273281381530735028
+    second: dhormyn_20
+  - first:
+      213: -6993812976541053084
+    second: dhormyn_21
+  - first:
+      213: -4519534314725142556
+    second: dhormyn_22
+  - first:
+      213: -3438677032990988295
+    second: dhormyn_23
+  - first:
+      213: 3833082099671899
+    second: dhormyn_24
+  - first:
+      213: 7340937738881117265
+    second: dhormyn_25
+  - first:
+      213: 3065515092950167400
+    second: dhormyn_26
+  - first:
+      213: -6978711265564529461
+    second: dhormyn_27
+  - first:
+      213: -1221320131720023626
+    second: dhormyn_28
+  - first:
+      213: 6033485395512295829
+    second: dhormyn_29
+  - first:
+      213: 6279863744416061429
+    second: dhormyn_30
+  - first:
+      213: 1998919407398234223
+    second: dhormyn_31
+  - first:
+      213: -646121544890963706
+    second: dhormyn_32
+  - first:
+      213: -8498007400294328916
+    second: dhormyn_33
+  - first:
+      213: -5255033378342854164
+    second: dhormyn_34
+  - first:
+      213: 1515419904360503443
+    second: dhormyn_35
+  - first:
+      213: 3809559157304115366
+    second: dhormyn_36
+  - first:
+      213: 7593306012295491762
+    second: dhormyn_37
+  - first:
+      213: 6554466627367094843
+    second: dhormyn_38
+  - first:
+      213: 7530157808990487287
+    second: dhormyn_39
+  - first:
+      213: -8252135040175510091
+    second: dhormyn_40
+  - first:
+      213: -3336105470464603099
+    second: dhormyn_41
+  - first:
+      213: -2875344908483868510
+    second: dhormyn_42
+  - first:
+      213: -8859362744834901952
+    second: dhormyn_43
+  - first:
+      213: -8419883023187814822
+    second: dhormyn_44
+  - first:
+      213: 1375745636832290309
+    second: dhormyn_45
+  - first:
+      213: -5582241197242074232
+    second: dhormyn_46
+  - first:
+      213: 6815180857216142472
+    second: dhormyn_47
+  - first:
+      213: -6027086980309088904
+    second: dhormyn_48
+  - first:
+      213: 6724473505853543343
+    second: dhormyn_49
+  - first:
+      213: 2634587271463421649
+    second: dhormyn_50
+  - first:
+      213: 4754295338980720630
+    second: dhormyn_51
+  - first:
+      213: -1348742708869937839
+    second: dhormyn_52
+  - first:
+      213: -8075155268027474747
+    second: dhormyn_53
+  - first:
+      213: 3464049427200697964
+    second: dhormyn_54
+  - first:
+      213: 6053839678714150888
+    second: dhormyn_55
+  - first:
+      213: -1621557494993816068
+    second: dhormyn_56
+  - first:
+      213: -551873868509715465
+    second: dhormyn_57
+  - first:
+      213: 6380409366693742212
+    second: dhormyn_58
+  - first:
+      213: 4386099353277083990
+    second: dhormyn_59
+  - first:
+      213: 6431307866173720513
+    second: dhormyn_60
+  - first:
+      213: -6800870289602464963
+    second: dhormyn_61
+  - first:
+      213: 8290730389551213228
+    second: dhormyn_62
+  - first:
+      213: -3614119183801681464
+    second: dhormyn_63
+  - first:
+      213: 6237798394125244928
+    second: dhormyn_64
+  - first:
+      213: -6050587690895937530
+    second: dhormyn_65
+  - first:
+      213: 2574983753160473399
+    second: dhormyn_66
+  - first:
+      213: -2470693226885493326
+    second: dhormyn_67
+  - first:
+      213: 558378715226051478
+    second: dhormyn_68
+  - first:
+      213: 3324185922337450981
+    second: dhormyn_69
+  - first:
+      213: -6230510287433220309
+    second: dhormyn_70
+  - first:
+      213: -178058778171260819
+    second: dhormyn_71
+  - first:
+      213: 7531565983668203383
+    second: dhormyn_72
+  - first:
+      213: -3568825858777528078
+    second: dhormyn_73
+  - first:
+      213: -8694528982368061998
+    second: dhormyn_74
+  - first:
+      213: -862638287927690559
+    second: dhormyn_75
+  - first:
+      213: 6133875681043618998
+    second: dhormyn_76
+  - first:
+      213: -1233470251840770948
+    second: dhormyn_77
+  - first:
+      213: 3022311454596247905
+    second: dhormyn_78
+  - first:
+      213: 4019991667809968245
+    second: dhormyn_79
+  - first:
+      213: -2484936982610816096
+    second: dhormyn_80
+  - first:
+      213: 8741996637410450574
+    second: dhormyn_81
+  - first:
+      213: -2612028549672863782
+    second: dhormyn_82
+  - first:
+      213: 6715541796991369329
+    second: dhormyn_83
+  - first:
+      213: -3295768116182735871
+    second: dhormyn_84
+  - first:
+      213: -8323847485910094739
+    second: dhormyn_85
+  - first:
+      213: -7934531142302669552
+    second: dhormyn_86
+  - first:
+      213: -5896776648336746528
+    second: dhormyn_87
+  - first:
+      213: -6332603401103131783
+    second: dhormyn_88
+  - first:
+      213: 8319280015649374498
+    second: dhormyn_89
+  - first:
+      213: 2943747446787138800
+    second: dhormyn_90
+  - first:
+      213: 1403656818358014120
+    second: dhormyn_91
+  - first:
+      213: -7860634408891405095
+    second: dhormyn_92
+  - first:
+      213: 8049819394178466728
+    second: dhormyn_93
+  - first:
+      213: 7326816939315851698
+    second: dhormyn_94
+  - first:
+      213: -2815832949307922087
+    second: dhormyn_95
+  - first:
+      213: 9016526944178014113
+    second: dhormyn_96
+  - first:
+      213: -5612751433839835463
+    second: dhormyn_97
+  - first:
+      213: -3875418750933274700
+    second: dhormyn_98
+  - first:
+      213: 9115757127669488543
+    second: dhormyn_99
+  - first:
+      213: 3600784948583275163
+    second: dhormyn_100
+  - first:
+      213: 3490394381491009510
+    second: dhormyn_101
+  - first:
+      213: -3472235890116859052
+    second: dhormyn_102
+  - first:
+      213: -927794469457668594
+    second: dhormyn_103
+  - first:
+      213: 1653028747096208562
+    second: dhormyn_104
+  - first:
+      213: -5911314297612388858
+    second: dhormyn_105
+  - first:
+      213: 2220029834034473524
+    second: dhormyn_106
+  - first:
+      213: 2069558936678055769
+    second: dhormyn_107
+  - first:
+      213: -5628715127191483849
+    second: dhormyn_108
+  - first:
+      213: -3783081942060657129
+    second: dhormyn_109
+  - first:
+      213: 8939390411646809432
+    second: dhormyn_110
+  - first:
+      213: 574395700127942547
+    second: dhormyn_111
+  - first:
+      213: 258310866867995277
+    second: dhormyn_112
+  - first:
+      213: 2187504901881678051
+    second: dhormyn_113
+  - first:
+      213: -4922441698189578466
+    second: dhormyn_114
+  - first:
+      213: -8036655935174150439
+    second: dhormyn_115
+  - first:
+      213: 4547460855851435978
+    second: dhormyn_116
+  - first:
+      213: -5834066656752821882
+    second: dhormyn_117
+  - first:
+      213: -810260398437134123
+    second: dhormyn_118
+  - first:
+      213: 5691297104627527255
+    second: dhormyn_119
+  - first:
+      213: -1073403416721342300
+    second: dhormyn_120
+  - first:
+      213: 1353384241422154904
+    second: dhormyn_121
+  - first:
+      213: 5197661348695197548
+    second: dhormyn_122
+  - first:
+      213: -1685784133541156464
+    second: dhormyn_123
+  - first:
+      213: -4503519374684415116
+    second: dhormyn_124
+  - first:
+      213: -3056954200437591873
+    second: dhormyn_125
+  - first:
+      213: 2516713641716209149
+    second: dhormyn_126
+  - first:
+      213: -7600779451457974458
+    second: dhormyn_127
+  - first:
+      213: 8650965476791963139
+    second: dhormyn_128
+  - first:
+      213: -1473500404089432349
+    second: dhormyn_129
+  - first:
+      213: 4651761293003278689
+    second: dhormyn_130
+  - first:
+      213: 1926186174825793830
+    second: dhormyn_131
+  - first:
+      213: 8075184952376188106
+    second: dhormyn_132
+  - first:
+      213: 6697831835117252792
+    second: dhormyn_133
+  - first:
+      213: 7522759498453798436
+    second: dhormyn_134
+  - first:
+      213: 5273615770351033095
+    second: dhormyn_135
+  - first:
+      213: -2547534639286969393
+    second: dhormyn_136
+  - first:
+      213: 95418144176540370
+    second: dhormyn_137
+  - first:
+      213: 6443007350453769320
+    second: dhormyn_138
+  - first:
+      213: -338162168437035688
+    second: dhormyn_139
+  - first:
+      213: -5227096014224584002
+    second: dhormyn_140
+  - first:
+      213: 3407427472076016974
+    second: dhormyn_141
+  - first:
+      213: -430455400423267476
+    second: dhormyn_142
+  - first:
+      213: 8466740803533295913
+    second: dhormyn_143
+  - first:
+      213: 5764894159998169147
+    second: dhormyn_144
+  - first:
+      213: 7786092952603218691
+    second: dhormyn_145
+  - first:
+      213: 8357381767048632616
+    second: dhormyn_146
+  - first:
+      213: -8005595086692539605
+    second: dhormyn_147
+  - first:
+      213: 4131558630666613086
+    second: dhormyn_148
+  - first:
+      213: -1058153301812272779
+    second: dhormyn_149
+  - first:
+      213: -1380926956550529355
+    second: dhormyn_150
+  - first:
+      213: 6876585044885674716
+    second: dhormyn_151
+  - first:
+      213: -4854514845521479016
+    second: dhormyn_152
+  - first:
+      213: -574190235315147444
+    second: dhormyn_153
+  - first:
+      213: 2207490245132565069
+    second: dhormyn_154
+  - first:
+      213: 5266146614194862340
+    second: dhormyn_155
+  - first:
+      213: -1454152496349938959
+    second: dhormyn_156
+  - first:
+      213: 6789299990624117141
+    second: dhormyn_157
+  - first:
+      213: -7595278493463541850
+    second: dhormyn_158
+  - first:
+      213: -9108851786451495653
+    second: dhormyn_159
+  - first:
+      213: 4430842108932093163
+    second: dhormyn_160
+  - first:
+      213: 4733821803717226994
+    second: dhormyn_161
+  - first:
+      213: -686659881148082458
+    second: dhormyn_162
+  - first:
+      213: -5367235530944784529
+    second: dhormyn_163
+  - first:
+      213: -7205622517413020381
+    second: dhormyn_164
+  - first:
+      213: -8868881876217902340
+    second: dhormyn_165
+  - first:
+      213: 6237194108410736225
+    second: dhormyn_166
+  - first:
+      213: -4220085566135029340
+    second: dhormyn_167
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dhormyn_000
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 984152accfb4c47aca80587943ae4bcf
+      internalID: -469475919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_001
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77827de1af3910bde922c746fe182cf3
+      internalID: -1793461976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_002
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f281f8975c48bf4cabf15ac036d7b1e
+      internalID: 1273621403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_003
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fe2545fffe12187a800ddd37d754826
+      internalID: 2143104902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_004
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df7ea6eb923f7665fb47f638ae1b513c
+      internalID: -292725335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_005
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a73f9aa2db3be3349adfc0bb38198f5d
+      internalID: -1982524191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_006
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56a9fa0b6947ab60d92258ad744c0ebc
+      internalID: 312494233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_007
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce310570459cb92d09c8df12456b2fce
+      internalID: -887864212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_008
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5571abb6f12a7676fa9313aab2a7803d
+      internalID: -720424786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_009
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0afd3b863fffe923e8045411fe9bc018
+      internalID: 856421386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_010
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b834b773d03012bfa558698c664f4d6
+      internalID: 1255816137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_011
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ca88ebb2c3ad48898c55434bae0e245
+      internalID: -1891873568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_012
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1000
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0401f6bac55e9de4a99511725005e630
+      internalID: -374874757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_013
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 1000
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83da050db6142215c9b165cfb2299cd8
+      internalID: 1899086628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_014
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1000
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c7d5a8d1acffcb9fbc9b07dff412961
+      internalID: 77125526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_015
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 1000
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 502ef70ef5021b40298a6df8bb065690
+      internalID: 390661951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_016
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1000
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 854c5161d1dab2b92921581a12ed7c38
+      internalID: -384327626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_017
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1000
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50df84b343cfdcdfd947154706a9ad9c
+      internalID: -221412324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_018
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 800
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b86f605b34098b725b9f6b8d9d172a5c
+      internalID: 1479060620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_019
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 800
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8457297417fcb44ac95fb5bc79971ad1
+      internalID: 52776274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_020
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 800
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e577d49c149178338bdf46722055f113
+      internalID: 608818693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_021
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 800
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f32a4391cd6c08958ac588921b29f35
+      internalID: 1028153234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_022
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 800
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6779e619ff287fa668ab69cdd3bbda64
+      internalID: -235265998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_023
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 800
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b14d93af4fcba576bd048c18892bd73
+      internalID: -1395665780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_024
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 600
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 346320e7b7f58f55f870b296bc4f2578
+      internalID: 596744524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_025
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 600
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4a7d88e1a3e91f72b08b3e4291dfde5
+      internalID: -1936160899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_026
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 600
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1f930dd5fb67bd61ac4f1ff1514cef5
+      internalID: 2050782738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_027
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 600
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d6d6de983ee8e8408fd19d4a29fa407
+      internalID: -1900524554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_028
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 600
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 181e208579d54975ab1ee349eb9da93b
+      internalID: -2118232586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_029
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 600
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a82bdcfc4aa6590da9a60a6a3ad43f0
+      internalID: -697567314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_030
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9754f8a2eae873694841129c052ed606
+      internalID: -1952941857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_031
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a7c9903aed71fa1489c3bbd08fc3c4d
+      internalID: 1709255307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_032
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3ef99a2aa8c61bb5abceaeff74abd43
+      internalID: -1755924838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_033
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d4c651dcc5180cdb8c117456e2b06db
+      internalID: 16108513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_034
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af1b77add097d464b86a20a9fe0cd422
+      internalID: 787926199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_035
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 400
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3d52d54b91ca7861a601c7ee08e7cba
+      internalID: 403911921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_036
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef37b2c79f313e2ca81f8fd232bebe9b
+      internalID: 1846509670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_037
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36bc87e9e8f7ed44eb6a44ea6a2f0184
+      internalID: -872019735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_038
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41b0b6018942ef7af87140c2b655e43e
+      internalID: -1700005652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_039
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db1d53ba7aaf9bdf0b23d01f7b4c9706
+      internalID: 1489517225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_040
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3944c561ebea975099c89fc860fa616
+      internalID: 2008297389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_041
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 200
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d8d0a6260af5e6a3857e3facf931e99
+      internalID: -1024009211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_042
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84417a9b0bcfb103d9707dc62adf96cf
+      internalID: 954556227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_043
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 333bded724e3cf29fac27c6487d40f5f
+      internalID: -1219632354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_044
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edc0495e00039e696a6d639e5bddade9
+      internalID: -857693763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_045
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c40cd6bd1128bd40a81e10b5aa8ae731
+      internalID: 2005091885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_046
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92564a6a6e0b7be7b870aea2481c73cc
+      internalID: 1094457256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dhormyn_047
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 288
+        height: 200
+      alignment: 9
+      pivot: {x: 0.5, y: 0.04}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6087f394741ccca8a895060f3ad99228
+      internalID: 1471214928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 40cf34ed66d2ea06193540cb15e1249d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dhormyn_000: -469475919
+      dhormyn_001: -1793461976
+      dhormyn_002: 1273621403
+      dhormyn_003: 2143104902
+      dhormyn_004: -292725335
+      dhormyn_005: -1982524191
+      dhormyn_006: 312494233
+      dhormyn_007: -887864212
+      dhormyn_008: -720424786
+      dhormyn_009: 856421386
+      dhormyn_010: 1255816137
+      dhormyn_011: -1891873568
+      dhormyn_012: -374874757
+      dhormyn_013: 1899086628
+      dhormyn_014: 77125526
+      dhormyn_015: 390661951
+      dhormyn_016: -384327626
+      dhormyn_017: -221412324
+      dhormyn_018: 1479060620
+      dhormyn_019: 52776274
+      dhormyn_020: 608818693
+      dhormyn_021: 1028153234
+      dhormyn_022: -235265998
+      dhormyn_023: -1395665780
+      dhormyn_024: 596744524
+      dhormyn_025: -1936160899
+      dhormyn_026: 2050782738
+      dhormyn_027: -1900524554
+      dhormyn_028: -2118232586
+      dhormyn_029: -697567314
+      dhormyn_030: -1952941857
+      dhormyn_031: 1709255307
+      dhormyn_032: -1755924838
+      dhormyn_033: 16108513
+      dhormyn_034: 787926199
+      dhormyn_035: 403911921
+      dhormyn_036: 1846509670
+      dhormyn_037: -872019735
+      dhormyn_038: -1700005652
+      dhormyn_039: 1489517225
+      dhormyn_040: 2008297389
+      dhormyn_041: -1024009211
+      dhormyn_042: 954556227
+      dhormyn_043: -1219632354
+      dhormyn_044: -857693763
+      dhormyn_045: 2005091885
+      dhormyn_046: 1094457256
+      dhormyn_047: 1471214928
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

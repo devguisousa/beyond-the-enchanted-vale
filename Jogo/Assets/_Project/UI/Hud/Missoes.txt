@@ -218,6 +218,18 @@ comeca Cena:cap2_marcas
   O Caio viu os tocos e falou baixo pela primeira vez na vida. Disse que eles também acharam uma coisa.
 fim {se Escolha:livro=eles;A Nyra leu duas linhas e parou.;Fiquei com o caderno. Prometi contar tudo.} Uma das letras é da avó dela.
 
+[cabana] Cabana de lençol
+comeca Cena:cap2_marcas
+- Falar com a Lina | Cena:cab_lina
+  Ela sumiu com todos os lençóis da casa. Os meus também.
+fim A senha é "abacate". Eu não devia ter escrito isto aqui.
+
+[cozinha] A cozinha da Dalva
+comeca Cena:cap2_marcas
+- Falar com a Dalva | Cena:coz_dalva
+  Ela disse que ninguém devia morar em um lugar sem saber fazer o pão dele.
+fim Ela sova com a palma, e não com os dedos. "Com raiva não. Com vontade."
+
 [livro] O livro
 comeca Cena:cap2_quatro
 - Ler o caderno em casa, antes de dormir | Cena:cap2_livro
@@ -280,6 +292,18 @@ comeca Cena:cap3_edith
   {se Escolha:edith=casa;Ela vem comigo. Anda devagar e conhece cada pedra.;Ela fica até de manhã. Vou dizer que não achei ninguém.}
 fim O meu pai parou de procurar no dia em que eu nasci. Escreveu "volto já" e não voltou.
 
+[medo] Você também
+comeca Cena:cap3_volta
+- Falar com a Lina | Cena:med_lina
+  Ela está sentada perto da porta desde que eu cheguei. Com o sapato nos pés.
+fim Prometi avisar sempre que sair. Ela prometeu não dormir de sapato.
+
+[pescaria] O que o Thorne não diz
+comeca Cena:cap3_volta
+- Falar com o Thorne | Cena:pes_thorne
+  Ele me chamou para pescar. Foi assim: "Pescar."
+fim Uma tarde inteira e onze palavras. Eu contei. Foi uma das melhores conversas que eu já tive.
+
 [favor] Eu cobro
 comeca Cena:cap4_cobra
 - Ir até a casa da Morgana, na Mata Calada | Cena:cap4_prateleira
@@ -325,6 +349,18 @@ comeca Cena:cap4_saida
 - Voltar à casa da Morgana, na Mata Calada | Cena:cap4_fim
   Ela disse que ia na frente. Tem uma coisa que ela precisa tentar dizer.
 fim Ela sabe por que ninguém fala. Eu vi ela tentar.
+
+[visita] A Lina e a bruxa
+comeca Cena:cap4_fim
+- Levar a Lina à casa da Morgana | Cena:vis_morgana
+  Ela quer ver se bruxa tem mesmo cheiro de vela.
+fim Tem. E a Morgana ficou preocupada com isso a tarde toda.
+
+[tarde] Uma tarde na mata
+comeca Cena:vis_morgana
+- Falar com a Morgana de novo | Cena:tar_morgana
+  Ela pediu ajuda para mudar um armário de lugar. Não tinha armário nenhum para mudar.
+fim Ela riu. Um segundo, e tapou a boca, como se tivesse quebrado alguma coisa. Não quebrou nada.
 
 [folha] A folha arrancada
 comeca Capitulo:5
@@ -640,6 +676,216 @@ comeca Cena:cap_borius
   Alguém tem que ter visto. A praça inteira dançou com ela.
 fim Eu pus duas xícaras na mesa. A minha esfriou primeiro.
 
+[que_irma] "Que irmã?"
+comeca Capitulo:8
+- Perguntar pela Lina ({feitos}/3): o Garrick, a Marina e a Cecília | Cena:irm_garrick, Cena:irm_marina, Cena:irm_cecilia
+  A Dalva não foi a única. Eu preciso ouvir dos outros para acreditar.
+fim Três respostas iguais, com as mesmas pausas. Isso não é esquecer. Isso é ensaio.
+
+[melhor_amigo] O melhor amigo
+comeca Cena:irm_garrick, Cena:irm_marina, Cena:irm_cecilia
+- Falar com o Miguel | Cena:ami_miguel
+  Ele atravessou a rua para não passar por mim. Ele nunca atravessa a rua.
+fim Ele tem sete anos e disse a verdade no meu ouvido. É mais do que a praça inteira.
+
+[carta] Trinta moedas
+comeca Cena:ami_miguel
+- Voltar para casa | Cena:car_carta
+  Tem um papel embaixo da porta. De novo.
+fim {se Escolha:carta=pregar;Preguei no quadro da praça, com o dinheiro junto. Ninguém tirou nenhum dos dois.;Foi escrita com letra de quem estava chorando. Isso não muda o que está escrito.}
+
+[reuniao] A reunião
+comeca Cena:car_carta
+- Ir à praça, no fim da tarde | Cena:reu_praca
+  Chamaram todo mundo. Menos eu.
+fim Ninguém me olhou nos olhos. Uns quatro, quase.
+
+[quem_fica] Quem fica
+comeca Cena:reu_praca
+- Falar com quem quase olhou ({feitos}/3): o Rowan, o Thorne e a Eleanor | Cena:fic_rowan, Cena:fic_thorne, Cena:fic_eleanor
+  Eu não vou pedir que lembrem. Só que não me impeçam.
+fim Um martelo, um mapa e um lampião. É assim que se diz "eu acredito em você" por aqui.
+
+[pao_escondido] Pão para dois
+comeca Cena:reu_praca
+- Falar com a Cecília, antes de a loja abrir | Cena:pao_cecilia
+  Todo dia de manhã tem um pãozinho na minha janela. Com olhos de passa.
+fim Ela não consegue dizer. Então faz pão. Dois, todo dia.
+
+[serra_alta] O que quebra pedra
+comeca Cena:fic_rowan, Cena:fic_thorne, Cena:fic_eleanor
+- Entrar na velha mina, na Serra Alta, ao norte do vilarejo, e olhar em volta ({feitos}/2): a corrente e as marcas na parede | WorkshopChain, WorkshopMarks
+  A Eleanor achou pegadas de casco no mapa da neve. Vão até a mina. Fundas demais. Isto nunca foi uma mina. Alguém trabalhava aqui, e não era por querer.
+- Seguir até o fundo | Cena:ser_frente
+  Tem alguma coisa respirando lá em cima. Devagar, como um fole.
+- Vencer Dhormyn | Dhormyn:vencido
+  Ele não desvia de nada. As pedras também não.
+- Ouvir o que ele tem a dizer | Cena:ser_fim
+  Ele parou de lutar antes de cair.
+fim Ele carregou a Lina pela serra, no ombro, e pôs a mão na frente do vento para ela não sentir frio.
+
+[forte] A que não mente
+comeca Cena:ser_fim
+- Entrar pelo portão do forte, no Campo Raso, depois das Colinas, e olhar as celas ({feitos}/2): a cama desfeita e o cavalinho | QuartersBed, QuartersHorse
+  Dhormyn disse: "A de espada sabe o caminho. Ela só conta para quem fica em pé." É um quartel por fora. Por dentro, as camas são pequenas.
+- Ir até o salão das espadas | Cena:for_frente
+  A luz do fim do corredor se mexe como fogo. Não tem fogo.
+- Vencer Fyxes | Fyxes:vencida
+  Ela só abre a guarda depois de errar.
+- Ouvir o caminho | Cena:for_fim
+  Ela guardou a espada primeiro.
+fim O caminho é o degrau. Sempre foi. Só abre quando alguém de lá diz um nome em voz alta.
+
+[voz_alta] Em voz alta
+comeca Cena:for_fim
+- Voltar à praça, com todo mundo lá | Cena:nom_praca
+  Eu não preciso que eles lutem. Eu preciso que eles digam.
+fim Lina. Trinta e uma vezes, cada um com a sua voz.
+
+[parede] A parede de pistas
+comeca Capitulo:9
+- Juntar tudo na parede de casa | Cena:par_parede
+  A foto, as certidões, as datas, o bilhete. O pai está em todas.
+fim Ele era a criança escolhida. Alguém foi no lugar dele.
+
+[manta] A manta do armário
+comeca Cena:par_parede
+- Falar com a Lívia | Cena:man_livia
+  Ela achou uma manta de bebê na casa da avó, e nunca acreditou na resposta.
+fim Duas mantas iguais. Uma com a letra do meu pai. A outra com um T.
+
+[coluna] A coluna do meio
+comeca Cena:man_livia
+- Perguntar ao Thorne sobre o nome na madeira | Cena:col_thorne
+  "Eu tinha serrado bem do lado, para não cortar."
+fim Téo. O irmão do meu pai se chamava Téo.
+
+[tres_amigos] Os três do caderno
+comeca Cena:col_thorne
+- Ouvir os três ({feitos}/3): o Ambrose, a Edith e a Maelis | Cena:tre_ambrose, Cena:tre_edith, Cena:tre_maelis
+  Eles não podem dizer o que soltaram. Podem dizer quem eram antes.
+fim Tinham dezesseis anos e queriam ver o que havia no fundo. Só isso. Foi só isso.
+
+[guardioes] Os guardiões da janela
+comeca Cena:tre_ambrose, Cena:tre_edith, Cena:tre_maelis
+- Falar com a Clara | Cena:gua_clara
+  Tem uma vela acesa na janela da Lina. Eu não acendi.
+fim Eles se revezam. Fizeram uma escala, com desenho. O Miguel pegou o turno da noite e dormiu nele.
+
+[feijao] Feijão de domingo
+comeca Cena:gua_clara
+- Aceitar o almoço da Dalva | Cena:fei_dalva
+  Ela me chamou para cozinhar. Ela sabe que eu sei. Eu sei que ela sabe.
+fim Ela pôs três pratos. Olhou. Não tirou nenhum.
+
+[verdade] A verdade da Dalva
+comeca Cena:fei_dalva
+- Encontrar a Dalva no balanço, de noite | Cena:ver_balanco
+  Ela pediu que fosse lá, e que fosse no escuro.
+fim {se Escolha:perdao=sim;Eu disse que perdoava. Ela chorou como quem larga um peso, e não como quem ganha um presente.;Eu não disse que perdoava. Ela agradeceu por eu não mentir.}
+
+[lanternas] O homem das lanternas
+comeca Cena:ver_balanco
+- Seguir a luz verde até a gruta tapada, no sul da Mata Calada, e olhar o mercado ({feitos}/2): a lista e os brinquedos | MarketList, MarketToys
+  Tem uma luz andando na mata. A Morgana pediu para eu não ir atrás. Depois pediu desculpa, e pediu para eu ir. As bancas ainda estão montadas. As luzes ainda estão acesas. Ninguém compra nada há trezentos anos.
+- Ir ao meio da praça | Cena:alu_frente
+  Ele está cantarolando.
+- Vencer Aluzius | Aluzius:vencido
+  Fora da luz dele, o escuro morde.
+- Abrir as lanternas | Cena:alu_fim
+  Tem alguma coisa dentro. Tem alguém.
+fim Dezenove luzes subiram por cima da mata. Uma parou perto de mim antes de ir.
+
+[selo] O que os elfos trancaram
+comeca Cena:alu_fim
+- Falar com a Morgana | Cena:sel_morgana
+  Ela já pode dizer uma parte. Uma lanterna era dela.
+fim Selo não é porta. É promessa. E promessa quebra quando ninguém lembra para quem foi feita.
+
+[ataque] A noite sem tranca
+comeca Cena:sel_morgana
+- Defender a praça com todo mundo, de noite | Cena:ata_praca
+  Ele perdeu as lanternas. Ele vem buscar outra coisa.
+fim Ninguém trancou a porta. Trinta portas abertas, e luz em todas.
+
+[teo] O nome no balanço
+comeca Cena:ata_praca
+- Voltar ao balanço com a Dalva, de manhã | Cena:teo_balanco
+  Ela levou uma faca pequena, dessas de descascar laranja.
+fim Agora está escrito fundo. Quem sentar ali vai ler.
+
+[quem_vem] Quem vem comigo
+comeca Capitulo:10
+- Falar com cada um ({feitos}/3): o Garrick, a Marina e o Rowan | Cena:vem_garrick, Cena:vem_marina, Cena:vem_rowan
+  O degrau só deixa passar um. Eles vão até onde der.
+fim Nenhum deles sabe lutar contra uma coisa dessas. Nenhum deles perguntou se precisava.
+
+[plano] O plano da Lina
+comeca Cena:vem_garrick, Cena:vem_marina, Cena:vem_rowan
+- Olhar a cama dela, em casa | Cena:pla_lina
+  Eu ainda não tinha mexido em nada.
+fim O plano tem cinco passos. O quinto é "aí a gente volta e janta".
+
+[dezenove] Dezenove nomes
+comeca Cena:pla_lina
+- Pedir uma lembrança de quem foi ({feitos}/3): ao Sebastião, ao Bento e à Teresa | Cena:dez_sebastiao, Cena:dez_bento, Cena:dez_teresa
+  Nome sozinho é pouco. Eu quero levar alguma coisa deles.
+fim Um boi de madeira, uma forminha de bolo e uma fita. Coisas que ninguém jogou fora e ninguém admitiu guardar.
+
+[sino] O sino que toca sozinho
+comeca Cena:dez_sebastiao, Cena:dez_bento, Cena:dez_teresa
+- Entrar no Mosteiro do Sino, pela capela do pico, na Serra Alta | Cena:sin_nave
+  Dá para ouvir daqui. Sempre deu. A gente dizia que era o vento.
+- Olhar o mosteiro ({feitos}/2): os nichos e o altar | MonasteryNiches, MonasteryAltar
+  Foi aqui que fizeram o selo.
+- Tocar o sino | Cena:sin_sino
+  Ele toca sozinho porque ninguém vem tocar.
+fim Dezenove badaladas e mais uma. O vale inteiro parou para contar.
+
+[jantar_vo] Jantar de família
+comeca Cena:sin_sino
+- Falar com a Lívia | Cena:jan_livia
+  Ela disse que não aceita "não" e que já pôs o meu prato.
+fim Quatro pratos. O quarto a gente deixou vazio, e ninguém fingiu que era engano.
+
+[vespera] A véspera
+comeca Cena:jan_livia
+- Falar com a Morgana, na beira da mata | Cena:ves_morgana
+  Ela disse que não sabe se despedir. Eu disse que não era despedida.
+- Dormir | Cena:ves_tres
+  Três coisas. Uma última vez deste jeito.
+fim Uma: eles disseram o nome dela. Duas: tem luz em toda janela. Três: amanhã eu vou buscar.
+
+[travessia] A travessia
+comeca Cena:ves_tres
+- Ir ao degrau, com todo mundo | Cena:tra_degrau
+  Pedra não range. Esta range.
+- Descer | Cena:tra_fundo
+  Do outro lado é igual ao espelho da Fellen, só que sem o espelho.
+fim Ela estava de pé, com as mãos nos bolsos. Do mesmo jeito.
+
+[coracao] O coração
+comeca Cena:tra_fundo
+- Vencer Borius | Borius:vencido
+  Ele luta como os outros quatro. Aprendi com cada um.
+- Decidir | Cena:cor_escolha
+  Ele está de joelhos. Continua contando.
+fim {se Escolha:borius_fim=fechar;Eu fechei o portão com dezenove nomes. Ele ouviu todos.;Eu dei a ele o que ele nunca deu a ninguém: um fim.}
+
+[volta] Passo cinco
+comeca Cena:cor_escolha
+- Voltar para casa com a Lina | Cena:vol_casa
+  Três apertos. Desta vez era a minha mão.
+fim O passo cinco era "aí a gente volta e janta". Ela conferiu no papel.
+
+[amanha] De novo amanhã
+comeca Cena:vol_casa
+- Tomar café com ela | Cena:vol_cafe
+  Duas xícaras. Nenhuma vai esfriar.
+- Ver o pôr do sol, em casa | Cena:vol_fim
+  Ela quer contar uma coisa. Ela quer contar todas.
+fim De novo amanhã.
+
 [encontros]
 @amanhece primeira_manha
 @fala FatherPhoto > foto_parede | inicio
@@ -878,7 +1124,66 @@ fim Eu pus duas xícaras na mesa. A minha esfriou primeiro.
 @perto House_Inside_Arrival 5 0-24 > xic_mesa | Cena:cap_borius
 @fala DalvaFirstMeeting > xic_dalva | Cena:xic_mesa
 @amanhece Capitulo:8 | Cena:xic_dalva
+# capítulo 8
+@fala GarrickFirstMeeting > irm_garrick | Capitulo:8
+@fala MarinaFirstMeeting > irm_marina | Capitulo:8
+@fala CeciliaFirstMeeting > irm_cecilia | Capitulo:8
+@fala MiguelFirstMeeting > ami_miguel | Cena:irm_garrick, Cena:irm_marina, Cena:irm_cecilia
+@perto House_Inside_Arrival 5 0-24 > car_carta | Cena:ami_miguel
+@perto a:42,46.4 5 16-22 > reu_praca | Cena:car_carta
+@fala RowanFirstMeeting > fic_rowan | Cena:reu_praca
+@fala ThorneFirstMeeting > fic_thorne | Cena:reu_praca
+@fala EleanorFirstMeeting > fic_eleanor | Cena:reu_praca
+@fala CeciliaFirstMeeting > pao_cecilia | Cena:reu_praca
+@perto r:896,660 3 0-24 > ser_frente | WorkshopChain, WorkshopMarks
+@quando Dhormyn:vencido > ser_fim | Cena:ser_frente
+@perto f:640,760 3 0-24 > for_frente | Cena:ser_fim, QuartersBed, QuartersHorse
+@quando Fyxes:vencida > for_fim | Cena:for_frente
+@perto a:42,46.4 6 7-21 > nom_praca | Cena:for_fim
+@amanhece Capitulo:9 | Cena:nom_praca
+# capítulo 9
+@perto House_Inside_Arrival 5 0-24 > par_parede | Capitulo:9
+@fala LiviaFirstMeeting > man_livia | Cena:par_parede
+@fala ThorneFirstMeeting > col_thorne | Cena:man_livia
+@fala AmbroseFirstMeeting > tre_ambrose | Cena:col_thorne
+@fala EdithFirstMeeting > tre_edith | Cena:col_thorne
+@fala MaelisFirstMeeting > tre_maelis | Cena:col_thorne
+@fala DalvaFirstMeeting > fei_dalva | Cena:gua_clara
+@perto a:35.4,43.4 3.4 18-24 > ver_balanco | Cena:fei_dalva
+@fala ClaraFirstMeeting > gua_clara | Cena:tre_ambrose, Cena:tre_edith, Cena:tre_maelis
+@perto u:752,900 4 0-24 > alu_frente | Cena:ver_balanco, MarketList, MarketToys
+@quando Aluzius:vencido > alu_fim | Cena:alu_frente
+@fala MorganaFirstMeeting > sel_morgana | Cena:alu_fim
+@perto a:42,46.4 6 18-24 > ata_praca | Cena:sel_morgana
+@perto a:35.4,43.4 3.4 5-18 > teo_balanco | Cena:ata_praca
+@amanhece Capitulo:10 | Cena:teo_balanco
+# capítulo 10
+@fala GarrickFirstMeeting > vem_garrick | Capitulo:10
+@fala MarinaFirstMeeting > vem_marina | Capitulo:10
+@fala RowanFirstMeeting > vem_rowan | Capitulo:10
+@perto House_Inside_Arrival 5 0-24 > pla_lina | Cena:vem_garrick, Cena:vem_marina, Cena:vem_rowan
+@fala SebastiaoFirstMeeting > dez_sebastiao | Cena:pla_lina
+@fala BentoFirstMeeting > dez_bento | Cena:pla_lina
+@fala TeresaFirstMeeting > dez_teresa | Cena:pla_lina
+@perto t:600,1700 4 0-24 > sin_nave | Cena:dez_sebastiao, Cena:dez_bento, Cena:dez_teresa
+@fala MonasteryBell > sin_sino | Cena:sin_nave, MonasteryNiches, MonasteryAltar
+@fala LiviaFirstMeeting > jan_livia | Cena:sin_sino
+@fala MorganaFirstMeeting > ves_morgana | Cena:jan_livia
+@dorme cama > ves_tres | Cena:ves_morgana
+@fala YellowStep > tra_degrau | Cena:ves_tres
+@perto w:704,1180 4 0-24 > tra_fundo | Cena:tra_degrau
+@quando Borius:vencido > cor_escolha | Cena:tra_fundo
+@perto House_Outside_Arrival 6 0-24 > vol_casa | Cena:cor_escolha
+@perto House_Inside_Arrival 6 0-24 > vol_cafe | Cena:vol_casa
+@perto House_Outside_Arrival 5 15-22 > vol_fim | Cena:vol_cafe
 # as noites com a Lina: uma por vez, na ordem, quando a história não tem outros planos para a noite
 @dorme cama > noite_tres | Cena:sopa_panela, !LinaLevada
 @dorme cama > noite_dente | Cena:noite_tres, !LinaLevada
 @dorme cama > noite_voz | Cena:noite_dente, !LinaLevada
+# convívio dos capítulos 2 a 4: no fim, porque a história vem primeiro
+@fala LinaFirstMeeting > cab_lina | Cena:cap2_marcas, !LinaLevada
+@fala DalvaFirstMeeting > coz_dalva | Cena:cap2_marcas
+@fala LinaFirstMeeting > med_lina | Cena:cap3_volta, !LinaLevada
+@fala ThorneFirstMeeting > pes_thorne | Cena:cap3_volta
+@fala MorganaFirstMeeting > vis_morgana | Cena:cap4_fim, !LinaLevada
+@fala MorganaFirstMeeting > tar_morgana | Cena:vis_morgana

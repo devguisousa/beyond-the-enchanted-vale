@@ -32,7 +32,11 @@ namespace EnchantedVale.EditorTools
                 Glow(lanterns, "Festival Lantern", In(x, y) + Vector3.up * 1.4f, new Color(1f, 0.72f, 0.38f), 1.25f, 6f).gameObject.AddComponent<FireFlicker>();
             During(lanterns.gameObject, "FestaGrande", "LinaLevada");
 
-            Away("Lina", "LinaLevada", "LinaVolta", new Vector2(-60f, -72f), Vector2.down);
+            // capítulo 10: a porta amarela, que só abre com os nomes
+            var door = In(47.6f, 47.1f);
+            PlaceGate(new GameObject("Yellow Door").transform, "vila", "coracao", "degrau", "Descer", door, new Vector2(44f, 20f), 40f, door + Vector3.down * 1f, Vector2.down, needs: "DegrauAberto");
+
+            During(GameObject.Find("Lina"), "LinaSumiu", "LinaVolta", hides: true);
         }
     }
 }

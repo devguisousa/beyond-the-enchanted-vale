@@ -7628,6 +7628,7 @@ borius: Amanhã você vai pedir ajuda. É a parte de que eu mais gosto.
 @baloes
 @poe viajante v:-60,-60 sul
 @poe lina v:-60,-60 sul
+@lembra LinaSumiu
 @som FarBell
 @espera 2
 @claro
@@ -7682,3 +7683,1324 @@ dalva calma: Você sempre morou sozinh{o|a} naquela casa, meu bem.
 @titulo Fim do capítulo 7
 @espera 2
 @claro
+
+# ============================================================ capítulo 8, Até Onde Você Iria?
+
+[irm_garrick]
+heroi: Garrick. Cadê a minha irmã?
+@espera 2
+garrick calma: Que irmã?
+@espera 1.6
+heroi: Ela bateu um prego com o martelo que você fez.
+@espera 2.6
+ninguem: O Garrick olha para a própria mão. Fecha. Abre.
+@espera 1.6
+garrick triste: Você sempre morou sozinh{o|a} naquela casa.
+@espera 1.4
+heroi: A Dalva disse igual. A mesma frase.
+garrick fechada: É porque é verdade.
+@espera 1.6
+heroi: Então olha pra mim e fala de novo.
+@espera 2.6
+ninguem: Ele volta para a bigorna. Bate em ferro frio.
+@som Forge
+
+[irm_marina]
+heroi: Marina, você cuidou dela. Ela desenhou na sua parede.
+@espera 1.6
+marina calma: Que irmã?
+@espera 1.6
+heroi: Não faz isso. Você, não. Você escreveu embaixo dos papéis.
+@espera 3
+marina triste: Se eu disser que não me lembro, é só o meu nome no papel. Se eu disser que lembro, é o da Clara no próximo.
+@espera 2.6
+marina fechada: Que irmã?
+
+[irm_cecilia]
+heroi: Cecília, você já fez pão pra dois hoje?
+cecilia feliz: Claro que n... pra um. Pra um! Você come por dois, é isso.
+@espera 1.8
+heroi: Que irmã, né?
+@espera 2
+cecilia triste: Que irmã.
+@espera 1.4
+ninguem: No balcão há um pãozinho pequeno, com dois olhos de passa. Ela cobre com o pano.
+
+[ami_miguel]
+@espera 0.4
+miguel fechada: Minha mãe falou que eu não posso.
+heroi: Não pode o quê?
+miguel: Conversar com você. Se eu conversar, eu vou falar.
+@espera 1.6
+heroi: Então não fala. Eu falo, e você só fica aqui.
+@espera 1.6
+heroi: Ela me contou que nunca tinha sido a melhor amiga de ninguém. Aí você deu um dente pra ela.
+@espera 2.4
+miguel triste: Era o da frente. O melhor.
+@espera 1.8
+ninguem: Ele olha para os dois lados da rua. Fica na ponta do pé e fala no seu ouvido.
+@espera 1.6
+miguel: Lina.
+@espera 2.4
+miguel triste: Eu falo toda noite, embaixo do cobertor. Pra não gastar.
+@espera 1.8
+heroi: Obrigad{o|a}, Miguel.
+miguel: Você vai buscar ela?
+heroi: Vou.
+miguel calma: Fala que o próximo dente também é dela.
+
+[car_carta]
+@segue heroi
+@espera 0.6
+ninguem: Um envelope, embaixo da porta. Dentro, trinta moedas e uma folha.
+@som Page
+@espera 1.4
+ninguem: "Vá embora hoje. A estrada está aberta. Você é jovem, e ainda dá para começar em outro lugar. Não procure. Quem procura leva mais um. Perdão."
+@espera 2.6
+ninguem: Não está assinada. A tinta está borrada em três lugares redondos.
+@espera 1.8
+@pergunta carta
+> Queimar. | queimar
+> Guardar. Um dia alguém vai ter que ler isto em voz alta. | guardar
+> Pregar no quadro de avisos, com o dinheiro. | pregar
+:queimar
+@som CastFire
+ninguem: O papel se enrola devagar. As moedas ficam pretas, e continuam sendo trinta.
+@vai fim
+:guardar
+ninguem: Você guarda junto com a lista do dia bom. As duas no mesmo bolso.
+@vai fim
+:pregar
+heroi: Se é pra me comprar, que seja na frente de todo mundo.
+@vai fim
+:fim
+@espera 0.8
+
+[reu_praca]
+@segue heroi
+@escuro
+@hora 18.2
+@poe ambrose a:42,42.6 sul
+@poe edith a:43.2,42.8 sul
+@poe maelis a:44.4,43 sul
+@poe garrick a:39.4,43.6 leste
+@poe marina a:40.2,42.8 sul
+@poe dalva a:45.6,43.8 oeste
+@poe thorne a:38.8,45 leste
+@poe rowan a:39.6,46 leste
+@poe eleanor a:45.4,45.4 oeste
+@poe heroi a:42,47.4 norte
+@claro
+@espera 1
+ambrose: A gente não te chamou.
+heroi: Eu percebi.
+@espera 1.6
+ambrose triste: Você está sofrendo, e a gente sente muito. Mas não existe...
+heroi: Cuidado com o fim dessa frase.
+@espera 2.6
+@pergunta reuniao
+> "Vocês entregaram a minha irmã." | acusar
+> "Eu não quero culpado. Eu quero ajuda." | pedir
+> Ler os dezenove nomes que estão nas certidões. | ler
+:acusar
+@espera 2
+marina triste: Ninguém entregou. A gente só... não segurou.
+@espera 1.6
+dalva brava: Marina.
+@espera 2
+heroi: Obrigad{o|a}. É a primeira coisa verdadeira que eu escuto hoje.
+@vai fim
+:pedir
+@espera 2.4
+ninguem: Ninguém responde. O Rowan dá meio passo. O Garrick segura a manga dele.
+@espera 2
+rowan fechada: Você está me segurando por dentro ou por fora, pai?
+@vai fim
+:ler
+heroi: Alma. Bento, o primeiro. Cícero. Dora...
+@espera 2
+edith triste: Para.
+heroi: Elias. Flora...
+@espera 1.8
+edith brava: PARA!
+@espera 2.6
+heroi: Você sabe qual vem depois.
+@vai fim
+:fim
+@espera 2
+ambrose: Se você for atrás, ele vem buscar outra. Foi sempre assim.
+@espera 2
+heroi: E se ninguém for, ele não vem?
+@espera 3
+ninguem: Ninguém diz nada. É a resposta mais longa que o vilarejo já deu.
+@espera 1.8
+
+[fic_rowan]
+rowan: Eu sonhei que alguém batia prego torto e ria.
+@espera 1.6
+rowan triste: Eu acordei sabendo o nome. E aí eu desci, e o meu pai falou "bom dia" com aquela cara. E eu fingi que não sabia.
+@espera 2
+rowan: Toma. É o martelo dela. O pequeno.
+heroi: Seu pai fez?
+rowan: Ele fez ontem. "Pra nada, pra ter."
+@lembra Fica:rowan
+@espera 1
+
+[fic_thorne]
+thorne: Me pediram pra serrar o coreto de novo.
+@espera 1.6
+heroi: E?
+thorne: Emprestei a serra pro rio.
+@espera 2
+thorne calma: Eu não vou lutar, {nome}. Eu tenho medo, e sou velho. Mas eu vou ficar sentado no coreto. Quem quiser derrubar vai ter que me pedir licença.
+@lembra Fica:thorne
+@espera 1
+
+[fic_eleanor]
+eleanor: Eu anoto tudo. Até a chuva. Você sabe disso.
+heroi: Eu sei.
+@espera 1.6
+eleanor: "Leitura na escada. O dragão comeu o próprio mingau. Ouvintes: dois." Está na minha letra. Eu li hoje cedo quatro vezes.
+@espera 2
+eleanor triste: Dois ouvintes. Eu era um.
+@espera 2
+eleanor calma: O mapa da Serra Alta. Há pegadas de casco na neve. A passagem do norte está aberta, e a das Colinas também. Eu mesma tirei a corrente.
+@lembra Abre:serra
+@lembra Abre:colinas
+@lembra Abre:campo
+@lembra Fica:eleanor
+@espera 0.6
+
+[ser_frente]
+@segue heroi
+@silencio 60
+@som HeavyStep
+@espera 1
+@som HeavyStep
+@espera 1.4
+@quadro dhormyn
+@som TrollVoice
+@espera 2.4
+dhormyn: Pequeno. Volta.
+heroi: Uma menina. De roupa com bolso. Você viu?
+@espera 2
+dhormyn: Carreguei.
+@espera 2.4
+heroi: Pra onde?
+dhormyn: Eu quebrei pedra para os Elfos por duzentos anos. Um dia veio um que quebrou a minha corrente. Eu não pergunto para onde. Eu carrego.
+@espera 2.6
+dhormyn: Sai da frente, ou vira pedra.
+@espera 1.6
+@baloes
+ninguem: Ele investe em linha reta e não sabe parar. Deixe as pedras entre vocês dois.
+@espera 0.6
+
+[ser_fim]
+@segue heroi
+@som HeavyStep
+@espera 2
+dhormyn: Chega.
+@espera 1.6
+dhormyn: Ela não chorou. Ela perguntou se a corrente doía.
+@espera 2.6
+heroi: E doía?
+@espera 2.6
+dhormyn: Ninguém tinha perguntado.
+@espera 2
+@pergunta dhormyn
+> "Você pode parar de carregar." | parar
+> "Você podia ter soltado ela." | soltar
+:parar
+@espera 2.4
+dhormyn: Não sei fazer outra coisa com a mão.
+heroi: Senta. É um começo.
+@som Slam
+@espera 1.6
+ninguem: A serra treme quando ele se senta. Ele fica olhando para as próprias mãos, abertas.
+@vai fim
+:soltar
+@espera 2.6
+dhormyn: Podia.
+@espera 2.4
+ninguem: Ele diz isso como quem descobre uma porta em uma casa onde sempre morou.
+@vai fim
+:fim
+@espera 1.6
+dhormyn: A de espada, no forte do campo. Ela sabe o caminho. Ela só conta para quem fica em pé.
+
+[for_frente]
+@segue heroi
+@silencio 60
+@som ImpactFire
+@espera 1.4
+@quadro fyxes
+@espera 2.4
+fyxes: Você demorou. Eu apostei que viria. Os outros riram.
+heroi: Onde ela está?
+fyxes: Eu nunca minto. Também nunca conto de graça.
+@espera 2
+fyxes: Este campo era a minha casa. Os Elfos mandaram queimar porque alguém tinha escondido uma criança. Eu era a criança.
+@espera 2.8
+heroi: E agora você leva crianças.
+@espera 2.6
+fyxes: ...Levanta a arma.
+@baloes
+ninguem: Ela corta três vezes. Desvie ou defenda as três, e ela abre a guarda.
+@espera 0.6
+
+[for_fim]
+@segue heroi
+@espera 1.4
+fyxes: Você ficou em pé.
+@espera 1.6
+heroi: Você errou de propósito. O último.
+@espera 2.6
+fyxes: Eu não minto. Não me pergunta isso.
+@espera 2.2
+fyxes: Ela está viva. Está embaixo do vale, no coração. O caminho é o degrau da casa que vocês fingiram que não existia. Só abre com um nome dito em voz alta, por alguém daquele vilarejo.
+@espera 2.6
+heroi: Por que ele precisa que fiquem quietos?
+fyxes: Porque uma criança que ninguém procura já está entregue.
+@espera 2.6
+@pergunta fyxes
+> Estender a mão para ela. | mao
+> Fazer uma reverência, como se faz depois de um duelo. | respeito
+:mao
+@espera 2.4
+ninguem: Ela olha para a sua mão por muito tempo. Não pega. Mas também não recua.
+@vai fim
+:respeito
+@espera 1.6
+ninguem: Ela devolve a reverência. Perfeita, de quem aprendeu em criança, em uma casa que já não existe.
+@vai fim
+:fim
+@espera 1.4
+fyxes: A menina me pediu uma coisa. Que, se eu encontrasse você, dissesse "dois apertos".
+
+[nom_praca]
+@segue heroi
+@escuro
+@hora 11
+@poe ambrose a:42,42.6 sul
+@poe edith a:43.2,42.8 sul
+@poe maelis a:44.4,43 sul
+@poe garrick a:39.4,43.6 leste
+@poe marina a:40.2,42.8 sul
+@poe dalva a:45.6,43.8 oeste
+@poe thorne a:38.8,45 leste
+@poe rowan a:39.6,46 leste
+@poe miguel a:41,44 sul
+@poe cecilia a:46,45.2 oeste
+@poe heroi a:42,47 norte
+@claro
+@espera 1
+heroi: Ela está viva.
+@espera 2.4
+heroi: Eu não preciso que ninguém lute. Eu preciso que alguém diga o nome dela. Só isso. Dizer um nome não é contar segredo nenhum.
+@espera 3
+ambrose fechada: Você não sabe o que está pedindo.
+@espera 2.4
+ninguem: O silêncio de sempre. Você já conhece o tamanho dele.
+@espera 3
+edith: Lina.
+@espera 2.8
+ambrose surpresa: Edith...
+edith triste: Lina. Ela me perguntou por que eu acendo vela se é de dia. Eu acendo há cinquenta anos, e foi a primeira que perguntou.
+@espera 2.2
+edith brava: Eu fiquei quieta dezenove vezes. Eu não tenho mais vinte dentro de mim. LINA!
+@espera 1.8
+miguel: LINA!
+@espera 0.8
+rowan: Lina.
+@espera 0.8
+garrick triste: Lina. Bateu um prego torto. Lina.
+@espera 1
+cecilia triste: Lina! Pão com olho de passa! Lina!
+@espera 1
+marina: Lina. Quarto dois, garganta inflamada, desenhou um cavalo de cinco pernas. Lina.
+@espera 1.6
+thorne: Lina.
+@espera 2.4
+ninguem: Falta uma. Todo mundo olha para a Dalva.
+@espera 3.4
+dalva triste: ...Sete bolsos.
+@espera 2.4
+dalva: Dois de sobra. Lina.
+@espera 2
+@som FarCreak
+@espera 1.6
+ninguem: Lá do lado da rua, no meio da grama, uma pedra range.
+@espera 2.6
+@escuro
+@titulo Fim do capítulo 8
+@espera 1.6
+@hora 18
+@claro
+
+# ============================================================ capítulo 9, A Verdade Proibida
+
+[par_parede]
+@segue heroi
+@escuro
+@hora 9
+@poe heroi c:208,150 norte
+@claro
+@espera 0.8
+ninguem: Você prega tudo na parede dos desenhos. A foto do coreto. As duas certidões. As datas das festas. A letra do pai, com o sete cortado.
+@espera 1.8
+@som Page
+heroi: A primeira partida depois do caderno. O pai tinha oito anos.
+@espera 1.6
+heroi: "Prometeram-me um menino. Entregaram outro."
+@espera 2.6
+ninguem: Você passa o barbante de um papel ao outro. Todos os fios terminam no mesmo lugar: a foto do seu pai.
+@espera 2.6
+heroi: Era você. Era para ser você.
+@espera 2.6
+ninguem: Na certidão do outro menino, o nome está riscado. Sobrou a primeira letra.
+@espera 2
+heroi: T.
+@espera 1.6
+
+[man_livia]
+livia: A manta? Eu guardei. Eu sabia que um dia alguém ia perguntar direito.
+@espera 1.4
+livia calma: Minha avó falou que era minha. Só que a minha é azul. Eu tenho foto.
+@espera 1.6
+ninguem: Lã amarela, ponto miúdo. No canto, um T bordado. Você conhece o ponto. É o mesmo da manta em que o seu pai embrulhava a Lina.
+@espera 2.6
+heroi: Meu pai tinha uma igual. Com a letra dele.
+@espera 2.4
+livia surpresa: Quem faz duas mantas iguais?
+@espera 2
+heroi: Uma mãe com dois filhos.
+@espera 3
+livia triste: Então a minha avó...
+@espera 1.6
+heroi: É a minha também.
+@espera 2.6
+livia feliz: Eu sempre quis {um primo|uma prima} que não roubasse o meu pente.
+@espera 1.2
+livia triste: Vai devagar com ela. Por favor. Não por ela. Por você.
+
+[col_thorne]
+heroi: O nome na coluna do meio. Qual era?
+@espera 2.4
+thorne: Você já sabe a primeira letra, pela sua cara.
+heroi: T.
+@espera 2
+thorne triste: Téo. Seis anos. Me seguia pela oficina. Eu dava toquinho de madeira pra ele, e ele fazia de conta que era boi.
+@espera 2.4
+heroi: Aquele cavalinho, na gruta...
+@espera 2
+thorne: Fui eu que fiz. Ele falou que boi já tinha muito.
+@espera 3
+thorne triste: No dia seguinte à festa, a Dalva veio comprar madeira. Pra um balanço. Eu perguntei pra quem. Ela falou: "Pra ninguém."
+@espera 2.6
+thorne: Eu fiz o balanço mais bonito que eu sei fazer. Pra ninguém.
+
+[tre_ambrose]
+ambrose: A gente tinha dezesseis anos. Eu queria ser o primeiro a chegar no fundo de alguma coisa.
+@espera 2
+ambrose triste: Eu cheguei.
+@espera 2
+ambrose: O que eu não posso dizer, eu não digo. Mas pega isto. É a chave do baú. Eu ando com ela no pescoço para lembrar que fui eu que girei.
+@som Chest
+@espera 1
+
+[tre_edith]
+edith: Eu segurei a lanterna. Só isso. Passei a vida me dizendo "eu só segurei a lanterna".
+@espera 2.4
+edith calma: Desde que eu disse o nome dela na praça, eu durmo. Você acredita? Cinquenta anos, e eu durmo.
+@espera 1.6
+edith: Toma o meu fósforo. É o último da caixa daquela noite.
+
+[tre_maelis]
+maelis: Eu escrevi o caderno. E eu arranquei a folha.
+@espera 2
+heroi: O "desculpa" não era a sua letra.
+maelis triste: Não. Era da Dalva. Ela me pediu para arrancar, e depois se arrependeu, e passou embaixo da sua porta.
+@espera 2.6
+maelis: A gente soltou. Mas quem pagou primeiro foi ela. E ela nunca falou nada para nós três. Nem uma vez. Só parou de vir tomar café.
+@espera 2
+
+[fei_dalva]
+@segue heroi
+dalva feliz: Domingo é feijão! Vem, que feijão sozinho queima.
+@escuro
+@hora 12
+@poe dalva c:250,170 oeste
+@poe heroi c:206,176 leste
+@claro
+@espera 0.8
+dalva: Pica a couve fininha. Mais. Mais. Assim. Seu pai picava grosso, de pirraça.
+@espera 1.4
+heroi: Você cozinhava com ele?
+@espera 2
+dalva calma: Todo domingo.
+@espera 2.4
+ninguem: Vocês cozinham. Ela canta baixinho uma música que não é a cantiga. É só uma música.
+@espera 2
+heroi: Tá salgado.
+dalva feliz: Tá ótimo.
+heroi: Tá salgado, Dalva.
+dalva feliz: É de família!
+@espera 2.6
+ninguem: Ela ouve o que acabou de dizer. Continua mexendo a panela, muito devagar.
+@espera 3
+dalva triste: Hoje de noite. No balanço. Vai no escuro, que no claro eu não consigo.
+@espera 2.6
+dalva calma: Agora come. Primeiro a gente come.
+
+[ver_balanco]
+@segue heroi
+@escuro
+@hora 21
+@silencio 240
+@poe dalva a:35.4,43 sul
+@poe heroi a:36.4,43.6 oeste
+@claro
+@espera 2
+dalva: Eu tinha dois meninos.
+@espera 3
+dalva: O seu pai, com oito. E o Téo, com seis. O seu pai era forte. O Téo tinha asma, e medo de galinha.
+@espera 2.6
+dalva triste: Disseram o nome do seu pai. Era ele, o mais velho. Era para eu levar até o coreto, dar a mão dele, e ir para casa.
+@espera 3
+dalva: E eu pensei... Deus me perdoe, eu pensei: "O Téo não vai durar o inverno."
+@espera 3.6
+dalva triste: Eu troquei os casacos.
+@espera 4
+ninguem: O balanço se mexe um pouco. Não tem vento.
+@espera 3
+dalva: Ele foi dançando. Achou que o casaco do irmão era presente.
+@espera 4
+heroi: E o meu pai?
+@espera 2
+dalva: Acordou sem casaco e entendeu tudo. Nunca mais me chamou de mãe. Foi embora assim que pôde, e fez bem. E eu disse a todo mundo que nunca tive filho nenhum, porque, se eu tivesse tido, eu ia ter que dizer quantos.
+@espera 4
+dalva triste: Quando vocês dois chegaram, eu quis avisar. Eu quis todo dia. E todo dia eu fiz sopa.
+@espera 3
+@pergunta perdao
+> "Eu te perdoo, vó." | sim
+> "Eu não te perdoo." | nao
+> "Eu ainda não sei." | ainda
+:sim
+@espera 3
+ninguem: Ela põe as duas mãos no rosto. Faz um som pequeno, de coisa que estava trancada há sessenta anos.
+@espera 2.6
+dalva triste: Me chama de novo. Só mais uma vez.
+heroi: Vó.
+@vai fim
+:nao
+@espera 3
+dalva calma: Obrigada por não mentir.
+@espera 2
+dalva: Eu não pedi para ser perdoada. Eu pedi para você saber.
+@vai fim
+:ainda
+@espera 2.4
+dalva calma: Eu espero. Eu sou boa nisso.
+@vai fim
+:fim
+@espera 2.6
+dalva brava: Agora escuta. Quem levou os meninos até ele, todos, foi uma luz verde, na mata. Vai lá e apaga aquele desgraçado.
+
+[alu_frente]
+@segue heroi
+@silencio 60
+@som Whisper
+@espera 1.8
+@quadro aluzius
+@espera 2.4
+aluzius: Boa noite, boa noite! Perdid{o|a}? Todo mundo está. Eu sou só quem segura a luz.
+heroi: Tem gente dentro dessas lanternas.
+@espera 2
+aluzius: Tem calor dentro delas. Eu acendia os postes da cidade dos Elfos. No dia em que ela afundou, eles trancaram as portas, e me deixaram do lado de fora, no escuro, batendo.
+@espera 2.6
+aluzius: Nunca mais fico no escuro. Está vendo? Dezenove. A vigésima é tão pequena, e brilha tanto...
+@espera 1.6
+heroi: O nome dela é Lina.
+aluzius: Não me diga nomes. Com nome elas apagam.
+@baloes
+ninguem: O escuro machuca. Fique perto da lanterna acesa, e faça com que ele entre na luz também.
+@espera 0.6
+
+[alu_fim]
+@segue heroi
+@espera 1.6
+aluzius: Não abre. Por favor. Está escuro lá fora.
+@espera 2.4
+heroi: Alma. Bento. Cícero. Dora.
+@som MusicBox
+@espera 1.8
+ninguem: A cada nome, uma lanterna se abre sozinha. Uma luz sai, dá uma volta e sobe por cima das árvores.
+@espera 2.6
+heroi: Elias. Flora. Gil...
+@espera 2.4
+ninguem: Você sabe todos. Você leu tantas vezes que sabe todos.
+@espera 2.6
+heroi: Téo.
+@espera 3
+ninguem: A última é amarela. Ela desce, chega perto do seu rosto, morna, e fica um pouco. Depois vai na direção do vilarejo.
+@espera 3
+@pergunta aluzius
+> Deixar o seu lampião com ele. | deixar
+> Ir embora com a sua luz. | levar
+:deixar
+@espera 2
+aluzius: ...Este não tem ninguém dentro.
+heroi: Tem óleo. Ilumina igual.
+@espera 2.4
+ninguem: Ele segura o lampião com as duas mãos, como quem segura um passarinho.
+@vai fim
+:levar
+@espera 2
+ninguem: Você anda até não ouvir mais. Ele está batendo em uma árvore, como quem bate em uma porta.
+@vai fim
+:fim
+@espera 1
+
+[sel_morgana]
+morgana triste: Ela passou por aqui. A que era minha. Passou, e parou, e eu consegui dizer o nome da minha irmã sem que doesse a garganta.
+@espera 2.6
+heroi: Você pode falar agora?
+@espera 1.6
+morgana: Uma parte. Os Elfos não trancaram um monstro. Eles trancaram alguém que dizia a verdade sobre eles. Ele passou tanto tempo lá embaixo, ouvindo ninguém, que virou exatamente o que eles diziam que ele era.
+@espera 2.6
+heroi: Isso não desculpa nada.
+morgana brava: Não. Não desculpa nem um dia. Explica a fechadura.
+@espera 2
+morgana: Selo é uma promessa. "Nós vamos nos lembrar do que fizemos." Quando ninguém mais lembrou, abriu. Para fechar, o vilarejo inteiro tem que lembrar.
+@espera 2.4
+heroi: Eles disseram o nome dela.
+morgana calma: Eu ouvi. Daqui. Eu nunca tinha ouvido este vale gritar.
+@espera 2
+morgana: Ele também ouviu. Ele vem hoje. E eu vou estar na praça. Não na beira da mata. Na praça.
+
+[ata_praca]
+@segue heroi
+@escuro
+@hora 20
+@silencio 200
+@poe morgana a:40.6,45 sul
+@poe garrick a:39,46.4 sul
+@poe rowan a:40,47 sul
+@poe thorne a:37.6,45.6 sul
+@poe marina a:44.4,46 sul
+@poe dalva a:43.4,44.6 sul
+@poe edith a:45.4,44.8 sul
+@poe miguel a:42.6,43.6 sul
+@poe heroi a:42,46.6 sul
+@claro
+@espera 1
+ninguem: Oito horas. É a hora em que todas as portas batem.
+@espera 3
+ninguem: Nenhuma bate.
+@espera 2.4
+garrick: Eu fiz trinta trancas nesta vida. Hoje de tarde eu derreti as trinta.
+@espera 2
+@som FarBell
+@apaga 40 0.12
+@espera 1.6
+miguel triste: Apagou tudo.
+@espera 1.6
+edith: Não apagou, não. Eu tenho fósforo.
+@som CastFire
+@acende 12 0.2
+@espera 1.6
+borius: Que bonito. Vocês aprenderam a fazer barulho.
+@espera 2.4
+borius: Dalva. Troca o casaco de novo?
+@espera 3.4
+dalva brava: O nome dele é Téo. Tinha seis anos, asma, e medo de galinha. E eu não tenho mais medo de você.
+@espera 2.6
+@som Heartbeat
+@espera 1.6
+ninguem: Na escuridão, alguma coisa muito grande dá um passo para trás.
+@espera 2.6
+marina: Cícero!
+thorne: Alma!
+rowan: Dora! Elias!
+garrick: Flora!
+@som LeviathanRoar
+@espera 2
+@acende 40 0.06
+@espera 1.6
+ninguem: Janela por janela, o vilarejo acende.
+@espera 2.6
+morgana surpresa: Ele foi embora. Ele nunca foi embora de lugar nenhum.
+heroi: Então agora ele sabe como é. Amanhã eu desço.
+@espera 1.6
+
+[teo_balanco]
+@segue heroi
+@escuro
+@hora 8
+@poe dalva a:35.4,43 norte
+@poe heroi a:36.4,43.6 oeste
+@claro
+@espera 1
+ninguem: No assento do balanço há um nome riscado, por cima de outros riscos. A Dalva passa o dedo.
+@espera 2
+dalva: Fui eu que risquei. Com esta faca aqui.
+@espera 2
+ninguem: Ela escreve de novo, bem fundo. T. É. O. Assopra o pó.
+@espera 2.6
+@pergunta teo
+> Sentar no balanço. | sentar
+> Empurrar o balanço vazio. | empurrar
+:sentar
+@som FarCreak
+@espera 1.6
+dalva feliz: Seu pai empurrava ele até o céu. Eu gritava da janela. "Baixo, menino!"
+@vai fim
+:empurrar
+@som FarCreak
+@espera 1.6
+ninguem: O balanço vai alto. Por um instante, parece que pesa.
+@vai fim
+:fim
+@espera 2
+dalva calma: Traz ela, {nome}. Eu fiz um bolso novo. Oito.
+@espera 2
+@escuro
+@titulo Fim do capítulo 9
+@espera 1.6
+@hora 18
+@claro
+
+# ============================================================ capítulo 10, O Fim de Uma Era
+
+[vem_garrick]
+garrick: Dá aqui a sua arma. Não vou te mandar para lá com fio cego.
+@som Forge
+@espera 1.4
+garrick calma: Eu não sou bom de falar. Eu pus o que eu queria dizer no aço. Se você bater com força, ele fala.
+@espera 1.6
+heroi: E o que ele diz?
+@espera 1.6
+garrick triste: "Volta."
+@espera 1.4
+garrick: Eu vou até o degrau. Se ele deixasse, eu ia até o fim.
+
+[vem_marina]
+marina: Três frascos. Este é para corte, este é para febre, e este é chá com sal, porque você vai chorar e vai ficar sem água.
+heroi: Você já deixou a cama dela arrumada, né?
+@espera 2
+marina triste: Desde o dia seguinte. Eu dizia "que irmã?" e trocava o lençol.
+@espera 2.4
+marina calma: Traz ela para eu brigar com ela por causa da garganta.
+
+[vem_rowan]
+rowan: Eu quero ir junto.
+heroi: Só passa um.
+rowan: Eu sei. Eu queria falar mesmo assim, pra você saber que eu queria.
+@espera 2
+rowan feliz: Fala pra ela que o prego torto é o que segura melhor. O Thorne mediu.
+@espera 1.6
+rowan: E toma cuidado. Você é, tipo... você é {meu amigo|minha amiga}. Pronto. Falei.
+
+[pla_lina]
+@segue heroi
+@espera 0.6
+@poe heroi c:128,182 oeste
+@espera 0.8
+ninguem: A cama dela, com a colcha dobrada do jeito errado que ela dobra. Embaixo do travesseiro, um papel cheio de giz.
+@espera 1.8
+heroi: "Plano para se me levarem."
+@espera 2.6
+ninguem: "Um: não chorar na frente dele, que ele gosta. Dois: deixar cair as coisas. Três: contar os passos. Quatro: ficar com a mão no bolso, porque aí ele não pega a minha mão."
+@espera 3.4
+ninguem: "Cinco: {nome} vem. Aí a gente volta e janta."
+@espera 3.4
+heroi: Você sabia.
+@espera 2.4
+ninguem: No canto, bem pequeno: "Não fica triste de não ter visto. Eu escondi bem."
+@espera 3
+heroi: Cinco. Tá bom. Eu faço o cinco.
+@espera 1.4
+
+[ves_morgana]
+morgana: Eu não sei me despedir. Quando eu gosto de alguém, eu falo mal da roupa da pessoa e vou embora.
+@espera 1.6
+heroi: E o que tem de errado com a minha roupa?
+@espera 1.6
+morgana calma: Nada. É esse o problema.
+@espera 2.4
+morgana: Ele vai lutar como os que mandou. Você já venceu os quatro. E, no fim, quando a força não bastar, não bate mais. Escuta. Nós vamos estar em volta do degrau, falando sem parar.
+@espera 2
+heroi: Falando o quê?
+morgana feliz: Mal da sua roupa. Bem de você.
+@espera 1.6
+
+[ves_tres]
+@segue heroi
+@escuro
+@hora 22
+@poe heroi c:78,178 leste
+@claro
+@espera 1.6
+heroi: Três coisas.
+@espera 2
+heroi: Uma: eles disseram o seu nome. Todos. A Edith gritou.
+@espera 2
+heroi: Duas: a gente tem vó. Ela salga tudo. É de família.
+@espera 2.6
+heroi: Três: eu tô com medo de não saber te trazer.
+@espera 3.4
+ninguem: O fogo estala. No lugar onde ela dormia, o cobertor está morno. É só o fogo. Deve ser só o fogo.
+@espera 3
+heroi: Boa noite, Lina.
+@escuro
+@espera 1
+@amanhece
+@poe heroi c:312,228 norte
+@claro
+@espera 0.8
+
+[tra_degrau]
+@segue heroi
+@escuro
+@hora 10
+@poe heroi a:47.6,48.4 norte
+@poe garrick a:45.6,48.6 leste
+@poe rowan a:45.8,49.6 leste
+@poe marina a:49.6,48.6 oeste
+@poe miguel a:49.8,49.6 oeste
+@poe thorne a:46.4,50.2 norte
+@poe edith a:48.8,50.2 norte
+@poe dalva a:48.6,48.8 oeste
+@poe morgana a:46.6,48.9 leste
+@claro
+@espera 1.2
+dalva: Quem morava aqui eram os pais da Alma. Foram embora e deixaram o degrau, para ela saber onde era, se voltasse.
+@espera 2.6
+dalva: Alma.
+@som FarCreak
+@espera 1.4
+edith: Cícero. Dora.
+@som FarCreak
+@espera 1.4
+miguel: Lina.
+@espera 1.6
+@som Door
+@espera 1.6
+ninguem: Onde só havia grama, há uma porta amarela. Está aberta. Desce.
+@espera 2.6
+morgana: Vai. A gente segura a porta.
+garrick: Por dentro e por fora.
+@lembra DegrauAberto
+@espera 1
+
+[tra_fundo]
+@segue heroi
+@silencio 60
+@espera 1.6
+heroi: Lina?
+@espera 2.6
+ninguem: Água escura, sem fundo. E lá no meio, de pé, com as mãos nos bolsos, ela.
+@espera 2
+heroi: LINA!
+@espera 2
+@quadro borius
+@som LeviathanRoar
+@espera 2.6
+borius: Vinte. Com ela, abrem-se os portões, e nenhuma raça hipócrita vai sobrar para fingir que esqueceu.
+@espera 2.6
+heroi: Dezenove. Eles subiram ontem. Você não tem mais nenhum.
+@espera 3
+borius: Eu odiei quem decidia que vidas valiam. Depois entendi que alguém precisa decidir.
+@espera 2.6
+heroi: Você virou eles.
+@espera 3.4
+borius: Levanta a arma.
+@baloes
+@espera 0.6
+
+[cor_escolha]
+@segue heroi
+@silencio 240
+@espera 2
+borius: Dezesseis. Dezessete. Dezoito...
+@espera 2.6
+ninguem: Ele está de joelhos, contando. A coroa rachou no meio.
+@espera 2.4
+borius: Ninguém veio, quando eu gritei. Trezentos anos. Ninguém veio.
+@espera 3
+@pergunta borius_fim
+> Fechar o portão, com os nomes de todos. | fechar
+> Acabar com ele. | acabar
+:fechar
+heroi: Alma. Bento. Cícero. Dora. Elias. Flora. Gil.
+@som FarBell
+@espera 2
+ninguem: Lá em cima, trinta vozes repetem cada nome. O portão desce um palmo a cada um.
+@espera 2.6
+heroi: E Téo.
+@som Slam
+@espera 2.6
+borius: ...Vocês vão esquecer de novo.
+@espera 2
+heroi: Então a gente vai ter que fazer festa todo ano.
+@vai fim
+:acabar
+@espera 2.4
+ninguem: O aço do Garrick fala uma palavra só.
+@som Critical
+@espera 2.6
+ninguem: Não sobra corpo. Sobra uma coroa vazia, e um silêncio que, pela primeira vez, não quer dizer nada.
+@vai fim
+:fim
+@espera 2.6
+@lembra LinaVolta
+@espera 0.2
+@poe heroi w:680,640 leste
+@poe lina w:728,640 oeste
+@espera 0.4
+ninguem: A Lina continua de olhos abertos, sem piscar. Você pega a mão dela dentro do bolso.
+@espera 2.4
+ninguem: Um aperto. Dois. Três.
+@espera 3.4
+@se MaosDadas aperta
+@se LinaRespondeu aperta
+ninguem: Nada. Você senta do lado dela e espera, como ela te ensinou.
+@espera 4
+lina: ...É cansaço?
+@espera 2
+heroi: Não. É que eu errei, e tava com saudade.
+@espera 2.6
+lina: Tá.
+@vai casa
+:aperta
+@espera 1.6
+ninguem: Um. Dois. Pequenos, e fortes.
+@espera 2
+lina: Eu contei os passos. Foram quatro mil e doze. Você demorou.
+@espera 1.6
+heroi: Demorei.
+@espera 1.6
+lina feliz: Mas veio.
+:casa
+@espera 2.4
+@escuro
+@lembra Vilarejo:curado
+@lembra VoltaDoCoracao
+@espera 1.6
+@claro
+
+[vol_casa]
+@segue heroi
+@escuro
+@hora 9.5
+@poe heroi v:13.6,21.6 oeste
+@poe lina v:12.4,21.6 leste
+@poe dalva v:15.6,22.4 oeste
+@claro
+@espera 1.6
+dalva triste: Oito bolsos. Eu fiz... eu fiz oito...
+@espera 2
+@anda lina v:14.8,22.2 2.4
+ninguem: A Lina abraça a Dalva pela cintura, com força.
+@espera 2.4
+lina: O Téo mandou dizer que gostou do casaco.
+@espera 4
+ninguem: A Dalva não diz nada. Ela segura a cabeça da Lina com as duas mãos, e olha para o céu, e ri, e chora.
+@espera 3.4
+lina calma: E que ele não tem mais medo de galinha.
+@espera 2.4
+heroi: Vem. Você deve estar com fome.
+lina feliz: Passo cinco!
+
+[vol_cafe]
+@segue heroi
+@escuro
+@hora 8
+@poe heroi c:312,228 norte
+@poe lina c:364,196 oeste
+@poe miguel c:200,250 norte
+@claro
+@espera 1.2
+ninguem: Duas xícaras.
+@espera 2.4
+@se MaosDadas falante
+@se LinaRespondeu falante
+ninguem: Ela ainda fala pouco. Segura a xícara com as duas mãos, olhando a fumaça.
+@espera 2.4
+lina calma: Hoje eu só tenho uma coisa.
+heroi: Uma vale.
+lina: Tá quente.
+@espera 2
+heroi: O café?
+lina feliz: Tudo.
+@vai fim
+:falante
+lina: E aí eu falei pro grandão "tá doendo essa corrente?", e a moça da espada me ensinou a ficar em pé, e o das lanternas é CHATO, e eu deixei o pão de emergência, você viu?
+heroi: Eu vi.
+lina: E o giz?
+heroi: Vi.
+lina feliz: Eu sou MUITO boa nisso.
+:fim
+@espera 1.6
+@som Door
+miguel: LINA! CAIU OUTRO!
+@espera 1.6
+
+[vol_fim]
+@segue heroi
+@escuro
+@hora 17.6
+@poe heroi v:13.2,21.4 sul
+@poe lina v:12.2,21.4 sul
+@claro
+@quadro telhado
+@espera 2
+lina: Um, dois, três...
+@espera 3.4
+heroi: E?
+@espera 2
+lina feliz: Dezessete.
+@espera 2.4
+ninguem: Do lado da rua há uma casa amarela sendo levantada. O Thorne disse que ainda não é de ninguém. Que é para quem chegar.
+@espera 2.6
+heroi: Três coisas.
+lina: Uma: a Edith vai fazer festa ano que vem, e quem vai tocar é o Rowan, e ele não sabe tocar. Duas: a vó salgou o doce. O DOCE.
+@espera 2
+heroi: E a três?
+@espera 2.6
+ninguem: Ela põe a mão no bolso de sobra e tira um papel dobrado. O sol, desenhado a giz. Você já sabe o que está escrito.
+@espera 3
+lina: De novo amanhã?
+@espera 2.4
+heroi: De novo amanhã.
+@espera 3
+@baloes
+@escuro
+@titulo Fim
+@espera 3
+@hora 18.6
+@poe lina v:12.4,21.6 sul
+@poe heroi v:13.4,21.6 sul
+@claro
+
+# ------------------------------------------------------------ convívio que completa os capítulos 8, 9 e 10
+
+[pao_cecilia]
+heroi: É você que deixa o pão na minha janela.
+@espera 1.6
+cecilia fechada: Que pão?
+heroi: Cecília.
+@espera 2
+cecilia triste: Eu acordo às quatro. Eu ponho a massa para um. Quando eu olho, a mão fez dois, e o segundo já tem olho.
+@espera 2.4
+cecilia: Eu não consigo falar, {nome}. A minha boca fecha. Mas a mão, a mão não sabe mentir. Então eu deixo a mão.
+@espera 2
+heroi: Continua fazendo.
+@espera 1.6
+cecilia feliz: Eu ia fazer de qualquer jeito!
+@da bread 2
+@espera 0.8
+
+[gua_clara]
+clara: Você não pode apagar a vela.
+heroi: Eu não ia. Quem acendeu?
+clara feliz: Eu, no turno da tarde. A Wren é de manhã, o Tomás depois do almoço, e o Miguel é de noite.
+@espera 1.2
+heroi: O Miguel aguenta a noite?
+@espera 1
+clara calma: Ele dorme em cinco minutos. Aí eu levanto e faço o turno dele, e não conto.
+@espera 1.8
+clara: É pra ela saber qual janela é. De longe todas são iguais.
+@espera 2
+clara triste: Eu escrevi embaixo dos papéis também. Junto com a minha mãe. A minha letra é mais bonita.
+@espera 1.4
+
+[dez_sebastiao]
+heroi: Quantas crianças eram, Sebastião?
+@espera 3
+sebastiao triste: Dezenove.
+@espera 2.4
+ninguem: Ele nunca tinha conseguido dizer o número. Fica olhando para os próprios dedos, como se faltassem.
+@espera 1.8
+sebastiao calma: Um deles me ganhava no tabuleiro. Elias. Sete anos, e me ganhava. Leva este boi. Era a peça dele.
+@espera 1
+
+[dez_bento]
+bento triste: Eu tenho o nome de um deles. Você sabia? Meu pai pôs em mim, para não deixar o nome sem dono.
+@espera 2.4
+bento: O primeiro Bento gostava de bolo pequeno. Um só dele. Eu asso um todo ano, e como sozinho, e digo que é teste.
+@espera 1.8
+bento feliz: Leva a forminha. Eu compro outra. Não. Eu não compro, não. Traz de volta.
+@espera 1
+
+[dez_teresa]
+teresa: Eu varro o degrau porque ela pedia. A Alma. "Tia, varre, que eu vou sentar." Vestido branco. Todo dia.
+@espera 2.4
+teresa triste: Eu fui a última que varreu antes. E a primeira que varreu depois.
+@espera 2
+teresa calma: Esta fita era dela. Agora pode sujar o degrau. Pode sentar todo mundo.
+@espera 1
+
+[sin_nave]
+@segue heroi
+@som FarBell
+@espera 2
+ninguem: O sino toca. Não há corda, e não há ninguém.
+@espera 2
+heroi: Dá para ouvir isso da minha cama.
+@espera 1.6
+ninguem: Bancos em fila, limpos. Quem fez este lugar esperava que alguém viesse.
+@espera 1.2
+
+[sin_sino]
+@segue heroi
+ninguem: Bronze élfico. Na borda, em volta toda, uma frase só: "Que toque quem se lembrar."
+@espera 2.6
+heroi: Alma.
+@som FarBell
+@espera 1.6
+heroi: Bento. Cícero. Dora. Elias.
+@som FarBell
+@espera 1.6
+ninguem: Dezenove nomes. Dezenove vezes. Lá embaixo, no vale, as pessoas saem das casas para ouvir.
+@espera 2.6
+heroi: Lina.
+@som FarBell
+@espera 3
+ninguem: O sino para. Pela primeira vez em trezentos anos, está quieto porque alguém veio.
+@espera 2
+
+[jan_livia]
+livia feliz: Eu já pus o seu prato. "Não" não é resposta em casa de vó.
+@escuro
+@hora 19.5
+@poe livia c:260,176 oeste
+@poe dalva c:228,150 sul
+@poe heroi c:196,176 leste
+@claro
+@espera 1
+dalva: Eu pus pouco sal.
+@espera 1.4
+livia: Vó.
+dalva brava: Pouco!
+@espera 1
+heroi: Tá... tá presente, o sal.
+livia feliz: "Presente"!
+@espera 2
+dalva feliz: O pai de vocês dizia "está vivo". "Mãe, este feijão está vivo."
+@espera 2.6
+ninguem: É a primeira vez que ela conta uma história dele até o fim.
+@espera 2.4
+dalva calma: Amanhã eu cozinho para quatro. E vou errar o sal de propósito, para ela reclamar.
+@espera 2
+
+# ============================================================ convívio dos capítulos 2 a 4
+
+[cab_lina]
+@segue heroi
+@escuro
+@hora 19
+@poe heroi c:128,182 oeste
+@poe lina c:84,182 leste
+@claro
+@espera 0.8
+lina: Para. Senha.
+heroi: Que senha?
+lina brava: Se você não sabe, não mora aqui.
+heroi: Eu pago o telhado.
+@espera 1
+lina calma: ...Tá. A senha é "abacate". Agora você sabe. Entra de novo.
+@espera 1
+heroi: Abacate.
+lina feliz: Bem-vind{o|a} à Cabana! Cuidado com a parede, que a parede é o seu cobertor.
+@espera 1.6
+ninguem: Dentro cabem duas pessoas, uma vela e uma tigela de biscoito. Lá fora começa a chover, e aqui dentro parece longe.
+@espera 1.6
+lina calma: Na outra casa eu fazia no meu quarto. Quando o pai ficava ruim.
+@espera 1.6
+@pergunta cabana
+> E ele entrava? | entrava
+> Você ficava sozinha aqui dentro? | sozinha
+:entrava
+lina feliz: Ele não cabia! Ele punha só a cabeça. Aí ficava um pai sem corpo, falando de biscoito.
+@vai fim
+:sozinha
+lina calma: Eu fazia a voz de duas pessoas. Aí não era sozinha.
+@espera 1.4
+heroi: Agora tem duas de verdade.
+@vai fim
+:fim
+@espera 1.6
+lina: {nome}? Eu gosto quando chove e a gente tá dentro.
+@espera 1.2
+heroi: Eu também.
+@espera 1.4
+
+[coz_dalva]
+@segue heroi
+dalva feliz: Lava a mão. Não pergunta para quê. Lava.
+@escuro
+@hora 15
+@poe dalva c:250,170 oeste
+@poe heroi c:206,176 leste
+@claro
+@espera 0.8
+dalva: Farinha, água, sal, e paciência. A paciência não vem no saco.
+heroi: Quanto de sal?
+dalva: Até a mão dizer "chega".
+@espera 1.2
+heroi: A minha mão não fala.
+dalva feliz: Fala, sim. Você que não escuta. Mais um pouco. Aí. Viu? Chega.
+@espera 1.6
+dalva calma: Eu ensinei isso a pouca gente. É que a pessoa aprende e vai embora, e a gente fica com receita para dois.
+@espera 1.8
+heroi: Eu não vou embora.
+@espera 2
+ninguem: Ela sova a massa um pouco mais do que precisava.
+@espera 1.4
+dalva feliz: Então amanhã você acorda às quatro. Quero ver.
+@da bread 1
+@espera 0.8
+
+[med_lina]
+@segue heroi
+@escuro
+@hora 20
+@poe heroi c:208,200 norte
+@poe lina c:208,232 norte
+@claro
+@espera 0.8
+heroi: Lina, por que você tá de sapato?
+@espera 1.6
+lina fechada: Pra não perder tempo.
+heroi: Tempo de quê?
+@espera 2
+lina triste: A dona Edith sumiu. O pai sumiu também, quando você era pequen{o|a}, e a mãe ficou esperando. Se você sumir, eu não vou ficar esperando. Eu vou atrás. Já tô pronta.
+@espera 2.6
+@pergunta sapato
+> Tirar o seu sapato e pôr do lado do dela. | lado
+> Prometer que sempre vai avisar. | avisar
+:lado
+ninguem: Você tira os seus. Põe perto da porta, um par encostado no outro.
+@espera 1.6
+heroi: Se um for, o outro vê que falta.
+@espera 1.4
+lina calma: ...Tá. Mas os seus têm chulé.
+@vai fim
+:avisar
+heroi: Eu vou sair, sim. Mas eu vou sempre dizer pra onde, e quando eu volto.
+lina: E se você não voltar na hora?
+heroi: Aí você põe o sapato.
+@espera 1.4
+lina feliz: Combinado!
+@vai fim
+:fim
+@espera 1.2
+lina: Agora janta. Eu fiz pão com pão.
+@espera 0.8
+
+[pes_thorne]
+thorne: Pescar.
+heroi: Agora?
+thorne: É.
+@segue heroi
+@escuro
+@hora 16
+@poe thorne a:21,38 oeste
+@poe heroi a:22.2,38.6 oeste
+@claro
+@espera 3
+@som Water
+@espera 3
+heroi: Tá bom o tempo, né?
+@espera 3
+thorne: Tá.
+@espera 3.4
+heroi: Você vinha aqui com alguém?
+@espera 4
+thorne triste: Vinha.
+@espera 3
+ninguem: Ele põe a segunda isca no seu anzol, sem você pedir. Aperta o nó do jeito que se ensina a uma criança: duas vezes, devagar.
+@espera 3
+@som Water
+heroi: PUXOU!
+@espera 1.2
+thorne: Calma. Deixa ele cansar.
+@espera 2.4
+ninguem: É um peixe do tamanho de um dedo. O Thorne olha para ele com muito respeito.
+@espera 2
+thorne feliz: Grande.
+@espera 1.6
+heroi: Enorme.
+@espera 2.4
+thorne calma: Solta. Ano que vem ele volta maior.
+@espera 1.4
+
+[vis_morgana]
+@segue heroi
+@escuro
+@hora 14
+@poe morgana m:1728,858 sul
+@poe heroi m:1700,920 norte
+@poe lina m:1752,920 norte
+@claro
+@espera 0.8
+lina: Oi. Você é a bruxa?
+morgana fechada: Depende. Você veio pedir ou veio reclamar?
+lina: Vim cheirar.
+@espera 1.6
+morgana surpresa: Como é?
+lina feliz: O Miguel falou que bruxa tem cheiro de vela. Eu falei que ia conferir.
+@anda lina m:1744,892 1.4
+@espera 1.6
+lina: Tem!
+@espera 1.2
+morgana brava: Isso é ALECRIM.
+@espera 1.2
+lina calma: Alecrim com vela.
+@espera 1.6
+morgana: ...{nome}, a sua irmã é sempre assim?
+heroi: Hoje ela tá tímida.
+@espera 1.6
+lina: Você mora sozinha?
+@espera 1.8
+morgana calma: Moro.
+lina: Quer um desenho? Aí tem mais alguém na parede.
+@espera 2.6
+ninguem: A Morgana segura o papel como se ele fosse quebrar. São três pessoas de mãos dadas. Uma tem um chapéu enorme.
+@espera 2
+morgana: Eu não uso chapéu.
+lina feliz: Devia!
+@espera 1.4
+
+[tar_morgana]
+@segue heroi
+@escuro
+@hora 16
+@poe morgana m:1728,858 sul
+@poe heroi m:1728,912 norte
+@claro
+@espera 0.8
+morgana: Eu preciso de ajuda para mudar um armário de lugar.
+heroi: Que armário?
+@espera 1.8
+morgana fechada: Eu mudei antes de você chegar.
+@espera 1.4
+heroi: Então eu vou indo.
+morgana surpresa: Não! Quer dizer. Tem chá. Já que veio.
+@espera 1.6
+ninguem: O chá é horrível. Vocês dois bebem até o fim.
+@espera 1.4
+heroi: O que tem nisso?
+morgana: Raiz, casca, e um erro de tradução.
+@espera 1.6
+heroi: Dá pra sentir o erro.
+@espera 1.4
+@emocao morgana brilho
+ninguem: Ela ri. É uma risada curta, meio enferrujada, e ela tapa a boca na mesma hora.
+@espera 2.4
+morgana calma: Faz tempo.
+heroi: Combina com você.
+@espera 2.2
+morgana fechada: Amanhã eu nego.
+@espera 1.2

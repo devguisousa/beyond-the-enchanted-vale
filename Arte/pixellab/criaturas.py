@@ -17,12 +17,13 @@ import monstro_zeladora  # noqa: E402
 import monstro_lobo  # noqa: E402
 import monstro_raiz  # noqa: E402
 import monstro_sineiro  # noqa: E402
+import chefes  # noqa: E402
 import monstro_fellen  # noqa: E402
 import monstro_metrius  # noqa: E402
 import monstro_slime  # noqa: E402
 import monstro_troll  # noqa: E402
 
-PARTES = {"slime": monstro_slime.partes, "fungo": monstro_fungo.partes, "troll": monstro_troll.partes, "enraizado": monstro_raiz.partes, "fantasma": monstro_fantasma.partes, "lobisomem": monstro_lobo.partes, "afogado": monstro_afogado.partes, "sineiro": monstro_sineiro.partes, "galhos": monstro_galhos.partes, "zeladora": monstro_zeladora.partes, "metrius": monstro_metrius.partes, "fellen": monstro_fellen.partes}
+PARTES = {"slime": monstro_slime.partes, "fungo": monstro_fungo.partes, "troll": monstro_troll.partes, "enraizado": monstro_raiz.partes, "fantasma": monstro_fantasma.partes, "lobisomem": monstro_lobo.partes, "afogado": monstro_afogado.partes, "sineiro": monstro_sineiro.partes, "galhos": monstro_galhos.partes, "zeladora": monstro_zeladora.partes, "metrius": monstro_metrius.partes, "fellen": monstro_fellen.partes, "dhormyn": lambda: chefes.partes("dhormyn"), "fyxes": lambda: chefes.partes("fyxes"), "aluzius": lambda: chefes.partes("aluzius"), "borius": lambda: chefes.partes("borius")}
 
 # nome -> {movimento: (primeiro quadro, quantidade)}
 QUADROS = {
@@ -34,16 +35,20 @@ QUADROS = {
     "zeladora": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 6), "andar": (12, 8), "aviso": (20, 3), "golpe": (23, 3), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 8), "dano": (39, 4)},
     "metrius": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 6), "andar": (12, 8), "aviso": (20, 3), "golpe": (23, 3), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 8), "dano": (39, 4)},
     "fellen": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 6), "andar": (12, 8), "aviso": (20, 3), "golpe": (23, 3), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 8), "dano": (39, 4)},
+    "dhormyn": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 6), "andar": (12, 8), "aviso": (20, 3), "golpe": (23, 3), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 8), "dano": (39, 4)},
+    "fyxes": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 6), "andar": (12, 8), "aviso": (20, 3), "golpe": (23, 3), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 8), "dano": (39, 4)},
+    "aluzius": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 6), "andar": (12, 8), "aviso": (20, 3), "golpe": (23, 3), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 8), "dano": (39, 4)},
+    "borius": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 6), "andar": (12, 8), "aviso": (20, 3), "golpe": (23, 3), "cansado": (26, 3), "tonto": (29, 2), "morte": (31, 8), "dano": (39, 4)},
     "galhos": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 8), "andar": (14, 8), "aviso": (22, 4), "golpe": (26, 4), "cansado": (30, 3), "tonto": (33, 2), "morte": (35, 8), "dano": (43, 4), "aviso2": (47, 3), "golpe2": (50, 2), "aviso3": (52, 3), "golpe3": (55, 2)},
     "afogado": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 8), "andar": (14, 8), "aviso": (22, 3), "golpe": (25, 4), "cansado": (29, 3), "tonto": (32, 2), "morte": (34, 8), "dano": (42, 4), "aviso2": (46, 3), "golpe2": (49, 3), "aviso3": (52, 3), "golpe3": (55, 3)},
     "sineiro": {"disfarce": (0, 2), "acordar": (2, 4), "parado": (6, 8), "andar": (14, 8), "aviso": (22, 4), "golpe": (26, 4), "cansado": (30, 3), "tonto": (33, 2), "morte": (35, 8), "dano": (43, 4), "aviso2": (47, 3), "golpe2": (50, 3), "aviso3": (53, 3), "golpe3": (56, 3)},
     "lobisomem": {"parado": (0, 8), "andar": (8, 8), "aviso": (16, 4), "golpe": (20, 4), "cansado": (24, 3), "tonto": (27, 2), "morte": (29, 8), "dano": (37, 4), "aviso2": (41, 2), "golpe2": (43, 4), "aviso3": (47, 2), "golpe3": (49, 3)},
 }
 # nome -> largura e altura da célula, e a distância dos pés até a base
-CELULAS = {"slime": (48, 48, 5), "fungo": (48, 48, 5), "troll": (152, 120, 7), "enraizado": (128, 112, 6), "fantasma": (128, 96, 6), "lobisomem": (128, 96, 7), "afogado": (128, 96, 6), "sineiro": (152, 120, 7), "galhos": (136, 96, 7), "zeladora": (104, 120, 7), "metrius": (104, 120, 7), "fellen": (200, 176, 14)}
+CELULAS = {"slime": (48, 48, 5), "fungo": (48, 48, 5), "troll": (152, 120, 7), "enraizado": (128, 112, 6), "fantasma": (128, 96, 6), "lobisomem": (128, 96, 7), "afogado": (128, 96, 6), "sineiro": (152, 120, 7), "galhos": (136, 96, 7), "zeladora": (104, 120, 7), "metrius": (104, 120, 7), "fellen": (200, 176, 14), "dhormyn": (288, 200, 8), "fyxes": (252, 190, 6), "aluzius": (268, 210, 6), "borius": (316, 250, 10)}
 ASSENTO = {"fungo": 1, "troll": 1, "enraizado": 1, "lobisomem": 1}                       # desce a figura até a linha de chão que o jogo já usa
 # pixels que a criatura avança em um ciclo de "andar": nessa velocidade o pé não desliza
-PASSADA = {"fungo": 15, "troll": 43, "enraizado": 26, "lobisomem": 60, "afogado": 26, "sineiro": 34, "galhos": 48, "zeladora": 40, "metrius": 40, "fellen": 40}
+PASSADA = {"fungo": 15, "troll": 43, "enraizado": 26, "lobisomem": 60, "afogado": 26, "sineiro": 34, "galhos": 48, "zeladora": 40, "metrius": 40, "fellen": 40, "dhormyn": 60, "fyxes": 50, "aluzius": 44, "borius": 60}
 clarao = fx.clarao
 
 
@@ -60,7 +65,7 @@ def com_dor(nome):
 
 
 # as criaturas grandes; slime e fungo saem por combate.py
-FOLHAS = {n: (lambda n=n: folha(n)) for n in ("lobisomem", "enraizado", "fantasma", "troll", "afogado", "sineiro", "galhos", "zeladora", "metrius", "fellen")}
+FOLHAS = {n: (lambda n=n: folha(n)) for n in ("lobisomem", "enraizado", "fantasma", "troll", "afogado", "sineiro", "galhos", "zeladora", "metrius", "fellen", "dhormyn", "fyxes", "aluzius", "borius")}
 
 
 def grade(L, col=6):

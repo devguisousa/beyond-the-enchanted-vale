@@ -1270,3 +1270,46 @@
 
 [degrau_casa] YellowStep | Degrau
 - Um degrau de pedra, gasto no meio. Alguém varre ele todo dia.
+
+# ------------------------------------------------------------ os lugares dos capítulos 8 a 10
+
+[oficinas_corrente] WorkshopChain | Corrente
+- Elos do tamanho de um braço. O último foi arrancado com raiva, por alguém de fora.
+
+[oficinas_marcas] WorkshopMarks | Parede
+- Riscos na pedra, em grupos de sete. Vão até o teto e continuam na outra parede.
+- No fim, um desenho recente, a giz: uma menina de mão dada com um boi enorme. O boi sorri.
+
+[oficinas_carrinho] WorkshopCart | Carrinho
+- Cheio de pedra cortada. Ninguém veio buscar.
+
+[quartel_cama] QuartersBed | Cama
+- Uma cama pequena, com o lençol dobrado do jeito errado. Alguém dormiu aqui há pouco.
+
+[quartel_cavalo] QuartersHorse | Cavalinho
+- Um cavalinho de madeira com a crina queimada. O outro lado foi lixado e pintado de novo, com cuidado.
+
+[quartel_parede] QuartersWall | Parede
+- Três riscos de espada, na altura de uma criança. Embaixo, outros três, mais tortos. Alguém estava ensinando.
+
+[mercado_banca] MarketStall | Banca
+- Preços em élfico. Uma etiqueta diz: "calor, por hora".
+
+[mercado_lista] MarketList | Lista
+- Dezenove linhas. Não há nomes, só um traço no lugar de cada um.
+- Na vigésima, alguém escreveu a giz, por cima do traço: LINA.
+
+[mercado_brinquedos] MarketToys | Prateleira
+- Peões, bonecas, um tambor. Tudo na altura de quem é pequeno. Tudo sem uso.
+
+[mosteiro_nichos] MonasteryNiches | Nichos
+- Um lugar para cada povo que os Elfos prometeram lembrar. Estão todos vazios. Nunca puseram nada.
+
+[mosteiro_altar] MonasteryAltar | Altar
+- O selo foi feito aqui. A pedra ainda tem a marca de duas mãos, de lados opostos. Uma empurrava.
+
+[mosteiro_sino] MonasteryBell | Sino
+- Um sino sem corda.
+
+[coracao_cadeira] HeartChair | Cadeirinha
+- Uma cadeira de criança, virada para a parede. Tem dezenove riscos embaixo.

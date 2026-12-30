@@ -18,6 +18,7 @@ namespace EnchantedVale.World
         static readonly (string mark, float gloom)[] Steps =
         {
             ("Capitulo:2", 0.10f), ("Capitulo:3", 0.20f), ("Capitulo:4", 0.31f), ("Capitulo:5", 0.43f), ("Capitulo:6", 0.55f), ("Cena:mes_dezesseis", 0.62f),
+            ("FestaGrande", 0f), ("LinaLevada", 0.74f), // a melhor noite do ano, e o que vem depois dela
             ("Capitulo:8", 0.80f), ("Capitulo:9", 0.90f), ("Capitulo:10", 1f), (Healed, -1f),
         };
         /// <summary>A marca do fim da história: a vida volta.</summary>

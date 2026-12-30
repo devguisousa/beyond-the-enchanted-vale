@@ -3396,7 +3396,7 @@ namespace EnchantedVale.Tests
 
         IEnumerator TalkTo(string who)
         {
-            var person = GameObject.Find(who).GetComponent<DialogueTrigger>();
+            var person = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).First(d => d.name == who); // o móvel pode ter o mesmo nome
             player.Teleport((Vector2)person.transform.position + Vector2.down * 0.8f, Vector2.up);
             yield return new WaitForSeconds(0.3f);
             person.Interact(player);
@@ -3540,7 +3540,7 @@ namespace EnchantedVale.Tests
             Assert.IsNull(GoalNow("mesa"));
         }
 
-        static readonly string[] UntilChapterSeven = { "Cena:ass_mesa", "Cena:ass_rio", "Cena:ass_recado", "Julguei", "Cena:fel_casa", "Cena:fel_espelho", "Fellen:vencida", "Cena:fel_rosto", "FellenVista", "Cena:mes_ideia", "Cena:mes_cecilia", "Cena:mes_bento", "Cena:mes_garrick", "Cena:mes_eleanor", "Cena:mes_sopa", "Cena:mes_jantar", "DepoisDoJantar", "Cena:mes_dezesseis", "Capitulo:7", "CoretoSumiu", "MarcasDoCoreto" };
+        static readonly string[] UntilChapterSeven = { "Cena:ass_mesa", "Cena:ass_rio", "Cena:ass_recado", "Julguei", "Cena:fel_casa", "Cena:fel_espelho", "Fellen:vencida", "Cena:fel_rosto", "FellenVista", "Cena:mes_ideia", "Cena:mes_cecilia", "Cena:mes_bento", "Cena:mes_garrick", "Cena:mes_eleanor", "Cena:mes_sopa", "Cena:mes_jantar", "DepoisDoJantar", "Cena:mes_dezesseis", "Capitulo:7", "CoretoSumiu", "MarcasDoCoreto", "Cena:cap5_edith", "Cena:cap5_maelis", "Cena:dizem_edith", "Cena:festa_torta", "Cena:retalho_maelis" };
 
         /// <summary>Capítulo 7 do começo ao fim, de mãos dadas ou brigados.</summary>
         [UnityTest, Timeout(900000)]
@@ -3604,10 +3604,221 @@ namespace EnchantedVale.Tests
             yield return Go("a:42,49.6", "tri_portao", ("onde não tem casa", "c7_janela"));
             yield return Go("a:47.6,48", "cap_borius", ("Eu não estou segurando", "c7_frente"), ("Eu tive um nome", "c7_borius"), ("Grama. Um degrau", "c7_grama"));
             yield return Home(true, "xic_mesa", ("duas xícaras", "c7_xicaras"));
-            Assert.Greater(Vector2.Distance(GameObject.Find("Lina").transform.position, player.transform.position), 30f, "a Lina não está em casa");
+            Assert.IsNull(GameObject.Find("Lina"), "a Lina não está em lugar nenhum");
             yield return SetHour(10f);
             yield return Meet("Dalva", "xic_dalva", ("Que Lina?", "c7_que_lina"));
             foreach (var quest in new[] { "degrau", "coreto_novo", "bolsos", "festas", "ultimo_dia", "mao", "captura", "ultima_danca", "xicaras" }) Assert.IsNull(GoalNow(quest), quest);
+        }
+
+        IEnumerator Meet(string folder, Key answer, string who, string scene, params (string, string)[] shots)
+        {
+            yield return TalkTo(who);
+            yield return WatchScene(folder, scene, answer, shots);
+        }
+
+        IEnumerator GoTo(string folder, Key answer, string place, string scene, params (string, string)[] shots)
+        {
+            player.Teleport(place is "dentro" or "fora" ? GameObject.Find(place == "dentro" ? "House Inside Arrival" : "House Outside Arrival").transform.position : InScene(place), Vector2.up);
+            yield return WatchScene(folder, scene, answer, shots);
+        }
+
+        IEnumerator EnterPlace(string from, string to, string via)
+        {
+            var loader = UnityEngine.Object.FindFirstObjectByType<RegionLoader>();
+            if (from != "vila")
+            {
+                player.Teleport((from == "campo" ? RegionGate.Between("colinas", "campo") ?? RegionGate.Between("vila", "colinas") : RegionGate.Between("vila", from)).transform.position);
+                if (from == "campo" && loader.Loaded != "campo")
+                {
+                    yield return SettleIn("colinas");
+                    player.Teleport(RegionGate.Between("colinas", "campo").transform.position);
+                }
+                yield return SettleIn(from);
+            }
+            var door = PlaceDoor.Between(from, to, via);
+            Assert.IsNotNull(door.HintFor(player), to + ": a porta está aberta");
+            door.Interact(player);
+            yield return SettleIn(to);
+        }
+
+        IEnumerator LeavePlace(string from, string to, string via)
+        {
+            PlaceDoor.Between(from, to, via).Interact(player);
+            yield return SettleIn(to == "vila" ? null : to);
+            if (to == "vila") yield break;
+            player.Teleport(InScene("a:42,50"));
+            yield return SettleIn(null);
+        }
+
+        IEnumerator ReadHere(params string[] texts)
+        {
+            foreach (var text in texts)
+            {
+                var thing = UnityEngine.Object.FindObjectsByType<DialogueTrigger>(FindObjectsSortMode.None).First(d => d.name == text);
+                player.Teleport((Vector2)thing.transform.position + Vector2.down * 0.5f, Vector2.up);
+                yield return new WaitForSeconds(0.3f);
+                thing.Interact(player);
+                yield return Finish();
+                Assert.IsTrue(player.Story.Has(thing.Dialogue.Id), text);
+            }
+        }
+
+        /// <summary>Joga pela regra de cada chefe: fora dela o golpe quase não pega, e dentro dela a luta anda até o fim.</summary>
+        IEnumerator BeatWarlord(string folder, string shot)
+        {
+            yield return new WaitForSeconds(0.5f);
+            var boss = UnityEngine.Object.FindFirstObjectByType<Warlord>();
+            var fighter = player.GetComponent<HeroCombat>();
+            fighter.Shelter(99999f);
+            if (boss.Current != Warlord.Rule.Lantern)
+            {
+                float before = boss.Health;
+                boss.TakeHit(50f, Vector2.zero);
+                Assert.Less(before - boss.Health, 12f, "fora da regra, quase não pega");
+            }
+            bool seen = false;
+            for (float limit = Time.time + 150f; !boss.IsOver && Time.time < limit;)
+            {
+                Vector2 from = boss.transform.position;
+                if (boss.Current == Warlord.Rule.Terrain)
+                {
+                    var stone = boss.Pieces.Where(p => p.enabled).OrderBy(p => Vector2.Distance(p.transform.position, from)).First();
+                    player.Teleport((Vector2)stone.transform.position + ((Vector2)stone.transform.position - from).normalized * 1.6f);
+                }
+                else if (boss.Current == Warlord.Rule.Lantern) player.Teleport(boss.LitPlace + Vector2.down * 0.6f);
+                else if (boss.Current == Warlord.Rule.All) foreach (var voice in boss.Pieces) { player.Teleport((Vector2)voice.transform.position + Vector2.down * 0.5f); yield return new WaitForSeconds(0.3f); }
+                else player.Teleport(from + Vector2.down * 1.6f);
+                if (!seen && !string.IsNullOrEmpty(folder)) { seen = true; yield return new WaitForSeconds(0.7f); yield return Shot(folder, shot); }
+                for (float wait = Time.time + 6f; !boss.IsOpen && Time.time < wait;) yield return null;
+                if (boss.IsOpen) boss.TakeHit(9999f, Vector2.zero);
+                yield return new WaitForSeconds(0.3f);
+            }
+            Assert.IsTrue(boss.IsOver, "a luta termina");
+        }
+
+        void AllDone(params string[] missions) { foreach (var quest in missions) Assert.IsNull(GoalNow(quest), quest); }
+
+        static readonly string[] AfterTheCapture = { "Cena:deg_lina", "Cena:deg_degrau", "Cena:deg_hazel", "Cena:deg_bento", "Cena:deg_teresa", "Cena:cor_thorne", "Cena:cor_rowan", "Cena:rou_dalva", "Cena:rou_bolsos", "Cena:dia_estante", "Cena:dia_sebastiao", "Cena:dia_morgana", "DiaBom", "Cena:bom_manha", "Cena:bom_livro", "Cena:bom_coreto", "Cena:bom_estrada", "Cena:bom_fim", "Cena:mao_lina", "Cena:cap_corda", "Cena:cap_torta", "Cena:cap_garrick", "Cena:cap_danca", "Cena:tri_balanco", "Cena:tri_portao", "Cena:cor_bater", "CoretoNovo", "FestaGrande", "Cena:cap_chegada", "LinaLevada", "LinaSumiu", "Cena:cap_musica", "Cena:cap_borius", "Cena:xic_mesa", "Cena:xic_dalva", "Capitulo:8" };
+        static readonly string[] AfterTheNames = { "Cena:irm_garrick", "Cena:irm_marina", "Cena:irm_cecilia", "Cena:ami_miguel", "Cena:car_carta", "Cena:reu_praca", "Cena:pao_cecilia", "Cena:fic_rowan", "Cena:fic_thorne", "Cena:fic_eleanor", "Abre:serra", "Abre:colinas", "Abre:campo", "Cena:ser_frente", "Dhormyn:vencido", "Cena:ser_fim", "Cena:for_frente", "Fyxes:vencida", "Cena:for_fim", "Cena:nom_praca", "Capitulo:9" };
+
+        /// <summary>As duas missões de convívio de cada um dos capítulos 2 a 4.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator ConvivioDosCapitulosDoisATres()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            var key = Key.Digit1;
+            yield return BeginStory();
+            foreach (var mark in UntilChapterSix.Concat(UntilThePort).Concat(new[] { "Cena:cap2_marcas", "Cena:cap2_quatro", "Cena:cap3_volta", "Cena:bil_morgana" })) player.Story.Add(mark);
+            foreach (var (who, scene, line) in new[] { ("Lina", "cab_lina", "Dentro cabem"), ("Dalva", "coz_dalva", "A paciência"), ("Lina", "med_lina", "Pra não perder"), ("Thorne", "pes_thorne", "tamanho de um dedo"), ("Morgana", "vis_morgana", "São três pessoas"), ("Morgana", "tar_morgana", "O chá é horrível") })
+            {
+                yield return SetHour(10f);
+                yield return Meet(folder, key, who, scene, (line, "conv_" + scene));
+            }
+            AllDone("cabana", "cozinha", "medo", "pescaria", "visita", "tarde");
+        }
+
+        [UnityTest, Timeout(900000)]
+        public IEnumerator CapituloOitoAteOndeVoceIria()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            var key = Key.Digit1;
+            yield return BeginStory();
+            foreach (var mark in UntilChapterSix.Concat(UntilThePort).Concat(UntilChapterSeven).Concat(AfterTheCapture)) player.Story.Add(mark);
+            yield return Meet(folder, key, "Garrick", "irm_garrick");
+            yield return Meet(folder, key, "Marina", "irm_marina");
+            yield return Meet(folder, key, "Cecilia", "irm_cecilia");
+            yield return Meet(folder, key, "Miguel", "ami_miguel", ("Lina.", "c8_miguel"));
+            yield return GoTo(folder, key, "dentro", "car_carta");
+            yield return SetHour(18f);
+            yield return GoTo(folder, key, "a:42,46.4", "reu_praca", ("não te chamou", "c8_reuniao"));
+            yield return SetHour(10f);
+            yield return Meet(folder, key, "Cecilia", "pao_cecilia");
+            yield return Meet(folder, key, "Rowan", "fic_rowan");
+            yield return Meet(folder, key, "Thorne", "fic_thorne");
+            yield return Meet(folder, key, "Eleanor", "fic_eleanor");
+            yield return EnterPlace("serra", "oficinas", "mina");
+            yield return new WaitForSeconds(0.5f);
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "c8_oficinas");
+            yield return ReadHere("oficinas_corrente", "oficinas_marcas");
+            yield return GoTo(folder, key, "r:896,660", "ser_frente", ("Pequeno. Volta", "c8_dhormyn"));
+            yield return BeatWarlord(folder, "c8_luta_dhormyn");
+            yield return WatchScene(folder, "ser_fim", key);
+            yield return LeavePlace("oficinas", "serra", "mina");
+            yield return EnterPlace("campo", "quartel", "portao");
+            yield return ReadHere("quartel_cama", "quartel_cavalo");
+            if (!string.IsNullOrEmpty(folder)) yield return Shot(folder, "c8_quartel");
+            yield return GoTo(folder, key, "f:640,760", "for_frente", ("Você demorou", "c8_fyxes"));
+            yield return BeatWarlord(folder, "c8_luta_fyxes");
+            yield return WatchScene(folder, "for_fim", key);
+            yield return LeavePlace("quartel", "campo", "portao");
+            yield return SetHour(11f);
+            yield return GoTo(folder, key, "a:42,46.4", "nom_praca", ("não tenho mais vinte", "c8_edith"));
+            AllDone("que_irma", "melhor_amigo", "carta", "reuniao", "quem_fica", "pao_escondido", "serra_alta", "forte", "voz_alta");
+        }
+
+        [UnityTest, Timeout(900000)]
+        public IEnumerator CapituloNoveAVerdadeProibida()
+        {
+            var folder = Environment.GetEnvironmentVariable("VALE_SHOTS");
+            var key = Key.Digit1;
+            yield return BeginStory();
+            foreach (var mark in UntilChapterSix.Concat(UntilThePort).Concat(UntilChapterSeven).Concat(AfterTheCapture).Concat(AfterTheNames)) player.Story.Add(mark);
+            yield return GoTo(folder, key, "dentro", "par_parede", ("Era para ser você", "c9_parede"));
+            yield return SetHour(10f);
+            foreach (var (who, scene) in new[] { ("Livia", "man_livia"), ("Thorne", "col_thorne"), ("Ambrose", "tre_ambrose"), ("Edith", "tre_edith"), ("Maelis", "tre_maelis"), ("Clara", "gua_clara"), ("Dalva", "fei_dalva") }) yield return Meet(folder, key, who, scene);
+            yield return SetHour(21f);
+            yield return GoTo(folder, key, "a:35.4,43.4", "ver_balanco", ("troquei os casacos", "c9_balanco"));
+            yield return EnterPlace("mata", "mercado", "gruta");
+            yield return new WaitForSeconds(0.5f);
+            yield return ReadHere("mercado_lista", "mercado_brinquedos");
+            yield return GoTo(folder, key, "u:752,900", "alu_frente", ("Boa noite", "c9_aluzius"));
+            yield return BeatWarlord(folder, "c9_luta_aluzius");
+            yield return WatchScene(folder, "alu_fim", key);
+            yield return LeavePlace("mercado", "mata", "gruta");
+            yield return SetHour(10f);
+            yield return Meet(folder, key, "Morgana", "sel_morgana");
+            yield return SetHour(19.5f);
+            yield return GoTo(folder, key, "a:42,46.4", "ata_praca", ("medo de galinha", "c9_praca"));
+            yield return SetHour(8f);
+            yield return GoTo(folder, key, "a:35.4,43.4", "teo_balanco", ("bem fundo", "c9_teo"));
+            AllDone("parede", "manta", "coluna", "tres_amigos", "guardioes", "feijao", "verdade", "lanternas", "selo", "ataque", "teo");
+        }
+
+        [UnityTest, Timeout(900000)]
+        public IEnumerator CapituloDezOFimDeUmaEra([Values(true, false)] bool together)
+        {
+            var folder = together ? Environment.GetEnvironmentVariable("VALE_SHOTS") : null;
+            var key = together ? Key.Digit1 : Key.Digit2;
+            yield return BeginStory();
+            foreach (var mark in UntilChapterSix.Concat(UntilThePort).Concat(UntilChapterSeven).Concat(AfterTheCapture).Concat(AfterTheNames).Concat(new[] { "Cena:par_parede", "Cena:man_livia", "Cena:col_thorne", "Cena:tre_ambrose", "Cena:tre_edith", "Cena:tre_maelis", "Cena:gua_clara", "Cena:fei_dalva", "Cena:ver_balanco", "Cena:alu_frente", "Aluzius:vencido", "Cena:alu_fim", "Cena:sel_morgana", "Cena:ata_praca", "Cena:teo_balanco", "Capitulo:10", together ? "MaosDadas" : "Brigados" })) player.Story.Add(mark);
+            foreach (var (who, scene) in new[] { ("Garrick", "vem_garrick"), ("Marina", "vem_marina"), ("Rowan", "vem_rowan") }) yield return Meet(folder, key, who, scene);
+            yield return GoTo(folder, key, "dentro", "pla_lina", ("Plano para se me levarem", "c10_plano"));
+            yield return SetHour(10f);
+            foreach (var (who, scene) in new[] { ("Sebastiao", "dez_sebastiao"), ("Bento", "dez_bento"), ("Teresa", "dez_teresa") }) yield return Meet(folder, key, who, scene);
+            yield return EnterPlace("serra", "mosteiro", "pico");
+            yield return GoTo(folder, key, "t:600,1700", "sin_nave", ("Bancos em fila", "c10_mosteiro"));
+            yield return ReadHere("mosteiro_nichos", "mosteiro_altar");
+            yield return Meet(folder, key, "mosteiro_sino", "sin_sino");
+            yield return LeavePlace("mosteiro", "serra", "pico");
+            yield return SetHour(10f);
+            yield return Meet(folder, key, "Livia", "jan_livia");
+            yield return SetHour(10f);
+            yield return Meet(folder, key, "Morgana", "ves_morgana");
+            yield return SetHour(21.5f);
+            UnityEngine.Object.FindFirstObjectByType<Bed>().Interact(player);
+            yield return WatchScene(folder, "ves_tres", key);
+            yield return Meet(folder, key, "degrau_casa", "tra_degrau", ("há uma porta amarela", "c10_degrau"));
+            yield return EnterPlace("vila", "coracao", "degrau");
+            yield return GoTo(folder, key, "w:704,1180", "tra_fundo", ("com as mãos nos bolsos", "c10_coracao"));
+            yield return BeatWarlord(folder, "c10_luta_borius");
+            yield return WatchScene(folder, "cor_escolha", key, (together ? "quatro mil e doze" : "É cansaço", "c10_lina"));
+            Assert.IsTrue(player.Story.Has("Vilarejo:curado") && player.Story.Has("LinaVolta"));
+            yield return LeavePlace("coracao", "vila", "degrau");
+            yield return GoTo(folder, key, "fora", "vol_casa", ("gostou do casaco", "c10_volta"));
+            yield return GoTo(folder, key, "dentro", "vol_cafe");
+            yield return SetHour(16f);
+            yield return GoTo(folder, key, "fora", "vol_fim", ("Dezessete", "c10_fim"));
+            AllDone("quem_vem", "plano", "dezenove", "sino", "jantar_vo", "vespera", "travessia", "coracao", "volta", "amanha");
         }
 
         /// <summary>Capítulo 6, missões 1 a 4: os bilhetes, as chaminés, o plantão e a tranca, com os dois desfechos entre pai e filho.</summary>

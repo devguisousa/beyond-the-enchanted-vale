@@ -146,7 +146,7 @@ def borius():
 
 
 # ------------------------------------------------------------------ Dhormyn
-CARNE = Escala(("#a08a86", "#75605f", "#544049", "#392a38", "#231926", "#150f1a"), "#08060b", "#a9a2b8")
+CARNE = Escala(("#7d6a74", "#574756", "#3d3042", "#2a2032", "#1b1423", "#100c17"), "#08060b", "#a9a2b8")
 FERRUGEM = Escala(("#d9d4cf", "#9a9496", "#676069", "#443b48", "#2a2330"), "#08070c", "#ffffff")
 CABO = Escala(("#9a6a48", "#6e4632", "#472c25", "#2a1a1a"), "#0a0709")
 BRASA = Escala(("#fff0b0", "#ff9a3c", "#e0401c", "#7c1812"), "#2a0808")
@@ -164,7 +164,7 @@ def dhormyn():
     for i in range(9): u = -26 + i * 6.4; t.fio([(X + u, 116), (X + u * 1.1 + r.randint(-4, 4), 134), (X + u * 1.05, 142 + r.randint(0, 20))], CARNE, (2, 3, 4), 4, 1.6)
     # costas enormes, tronco aberto
     t.massa([[(X - 38, 66, 25), (X, 50, 30), (X + 38, 66, 25)], [(X, 60, 30), (X, 96, 24), (X, 118, 22)]], CARNE, k.pele(13), luz=-.06, sem=13, forca=.8)
-    for i in range(15): u = -58 + i * 8.2; h_ = 44 - 24 * math.cos(u / 60 * 1.4); espinho(t, (X + u, h_ + 2), (X + u * 1.16, h_ - 13 - 6 * (i % 3)), 3.2, OSSO, 2)
+    for i in range(15): u = -58 + i * 8.2; h_ = 44 - 24 * math.cos(u / 60 * 1.4); espinho(t, (X + u, h_ + 15), (X + u * 1.16, h_ - 13 - 6 * (i % 3)), 3.6, OSSO, 2)
     t.massa([[(X, 78, 17), (X, 102, 15)]], NADA, k.lisa, sem=15, linha=1)
     t.massa([[(X, 90, 7), (X, 100, 5)]], BRASA, k.pele(17), luz=-.25, sem=17)                         # o que arde no lugar do coração
     for q in range(6):                                                                                 # costelas que se abrem como boca
@@ -321,8 +321,59 @@ def quadro_borius():
     return o
 
 
+def quadro(nome, tons, brilho):
+    """O chefe inteiro na ilustração da cena, contra a cor do lugar dele."""
+    W, H = 330, 190; o = Image.new("RGBA", (W, H)); px = o.load(); n, n2 = k.base.ruido(len(nome) + 21, 24), k.base.ruido(len(nome) + 22, 6); F = [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) + (255,) for c in tons]; q = TODOS[nome](); dx, dy = (W - q.width) // 2, max(2, H - q.height)
+    for y in range(H):
+        for x in range(W):
+            d = math.hypot((x - W / 2) / 1.5, y - 70); px[x, y] = F[max(0, min(4, int(4.4 - d / 30 + (n(x * .6, y * 1.4) - .5) * 2.6 + (n2(x, y * 2) - .5) * .6)))]
+    r = random.Random(len(nome))
+    for _ in range(46): x, y = r.randrange(W), r.randrange(H); px[x, y] = brilho
+    o.alpha_composite(q.crop((0, 0, q.width, min(q.height, H - dy))), (dx, dy)); return o
+
+
 def exportar():
     P = "Jogo/Assets/_Project/Art/UI/Portraits"; quadro_borius().save(f"{P}/quadro_borius_0.png")
+    quadro("dhormyn", ("#0f0a10", "#1c1218", "#2e1c20", "#472a28", "#6a3c30"), (255, 154, 60, 255)).save(f"{P}/quadro_dhormyn_0.png")
+    quadro("fyxes", ("#150a0c", "#2a1114", "#4a1c1a", "#74301f", "#a34c28"), (255, 226, 150, 255)).save(f"{P}/quadro_fyxes_0.png")
+    quadro("aluzius", ("#050d0d", "#0a1a19", "#102b28", "#184239", "#235c4c"), (157, 255, 176, 255)).save(f"{P}/quadro_aluzius_0.png")
+
+
+# ------------------------------------------------------------------ folha de movimento
+CENTRO = {"borius": 146, "dhormyn": 118, "fyxes": 96, "aluzius": 108}
+PES = {"borius": 10, "dhormyn": 8, "fyxes": 6, "aluzius": 6}
+
+
+def partes(nome):
+    """Todos os movimentos a partir da pose. O corpo respira, se inclina e avança em pixels inteiros, com os pés no mesmo lugar."""
+    import corpo_efeitos as fx
+    base_ = TODOS[nome](); cx = CENTRO[nome]; W = 2 * max(cx, base_.width - cx) + 24; b = Image.new("RGBA", (W, base_.height)); b.alpha_composite(base_, (W // 2 - cx, 0)); H = b.height; chao = H - PES[nome]; ruido = k.base.ruido(77, 5)
+
+    def pose(incl=0.0, sobe=0, anda=0, onda=0.0):
+        o = Image.new("RGBA", b.size)
+        for y in range(H):                                              # cada linha anda inteira: quanto mais alta, mais longe
+            alto = max(0, chao - y) / chao; de = y + int(round(sobe * alto))
+            if 0 <= de < H: o.paste(b.crop((0, de, W, de + 1)), (int(round(incl * alto * alto + anda + onda * math.sin(y * .09) * alto)), y))
+        return o
+
+    def acesa(q, f=.35):
+        p = q.load()
+        for y in range(H):
+            for x in range(W):
+                c = p[x, y]
+                if c[3] and max(c[:3]) - min(c[:3]) > 90 or c[3] and min(c[:3]) > 215: p[x, y] = tuple(int(v + (255 - v) * f) for v in c[:3]) + (255,)
+        return q
+
+    def some(q, f):
+        o = q.copy(); p = o.load()
+        for y in range(H):
+            for x in range(W):
+                if p[x, y][3] and ruido(x, y) + (y / H - .5) * .4 < f: p[x, y] = (0, 0, 0, 0)
+        return o
+    s = lambda f: math.sin(f * 2 * math.pi); tonto = [pose(-9, -4, 0, 1.5), pose(-6, -5, 0, -1.5)]; fim = pose(-14, -12)
+    return {"disfarce": [pose(), pose(0, 1)], "acordar": [pose(0, -5), pose(0, -2), acesa(pose(0, 2)), acesa(pose(0, 4))], "parado": [pose(.8 * s(i / 6), 1.4 * s(i / 6), 0, .8 * s(i / 6 + .2)) for i in range(6)],
+            "andar": [pose(5 + 1.5 * s(i / 8), 1.8 * abs(s(i / 8)), 0, 1.4 * s(i / 8)) for i in range(8)], "aviso": [acesa(pose(-7, 3)), acesa(pose(-11, 6), .55), acesa(pose(-13, 7), .75)], "golpe": [acesa(pose(16, 0, 4)), pose(22, -4, 7), pose(12, -3, 4)],
+            "cansado": [pose(5 + s(i / 3), -6 + s(i / 3)) for i in range(3)], "tonto": tonto, "morte": [tonto[0], pose(-12, -8), fim] + [some(fim, q) for q in (.30, .42, .54, .66, .80)], "dano": [fx.clarao(pose(-6)), pose(-6), pose(-3), pose()]}
 
 
 TODOS = {"borius": borius, "dhormyn": dhormyn, "fyxes": fyxes, "aluzius": aluzius}
