@@ -33,10 +33,13 @@ BRANCO = [(246, 240, 232)]
 LAGRIMA = [(168, 216, 232)]
 # Cores de cada pessoa. Nada fora desta lista aparece no retrato, e cada grupo só vale na sua parte do corpo:
 # a pele não pega cor de roupa. queixo: altura em que o rosto termina. luz: (contraste, brilho) aplicados ao estudo.
+# enfeite: fita, chapéu ou brinco, só fora do rosto. fundo: tolerância menor para quem veste cor parecida com a do fundo.
 FICHAS = {
     "morgana": dict(pele=PELE, cabelo=[(178, 110, 214), (134, 76, 172), (96, 52, 132), (62, 34, 90)], olhos=[(96, 164, 240), (48, 92, 168)], roupa=rampa((134, 150, 98)) + [(96, 88, 106), (64, 56, 74), (42, 36, 52)] + [(226, 222, 214)], queixo=37, luz=(1.32, 30)),
     "lina": dict(pele=PELE, cabelo=[(240, 148, 78), (206, 104, 56), (158, 70, 46), (106, 46, 40)], olhos=[(104, 172, 106), (48, 100, 72)], roupa=[(236, 186, 84), (214, 152, 50), (164, 106, 44), (108, 68, 40)] + [(104, 172, 200), (60, 120, 156), (40, 78, 114)] + [(168, 220, 232)] + [(70, 48, 52)], queixo=37, luz=(1.15, 16)),
     "garrick": dict(pele=PELE, cabelo=[(134, 106, 90), (98, 74, 70), (66, 49, 52), (44, 31, 40)], olhos=[(164, 104, 52), (92, 54, 38)], roupa=rampa((184, 84, 74)) + rampa((162, 110, 72)), queixo=33, luz=(1.25, 24)),
+    "ambrose": dict(pele=PELE[1:], cabelo=[(244, 236, 222), (216, 206, 200), (170, 162, 168), (120, 112, 126)], olhos=[(128, 158, 182), (70, 92, 116)], roupa=rampa((128, 118, 124)) + rampa((150, 70, 74)), queixo=33, luz=(1.18, 20), fundo=17),
+    "cecilia": dict(pele=PELE[1:], enfeite=[(240, 228, 200), (196, 180, 156)], cabelo=[(104, 86, 100), (72, 56, 70), (50, 38, 52), (34, 25, 40)], olhos=[(112, 160, 92), (60, 94, 60)], roupa=rampa((132, 176, 110)) + rampa((240, 228, 200)), queixo=42, luz=(1.15, 14)),
 }
 
 
@@ -45,13 +48,13 @@ def celulas(folha):
     return [folha.crop((round(i % COLUNAS * w), round(i // COLUNAS * h), round((i % COLUNAS + 1) * w), round((i // COLUNAS + 1) * h))) for i in range(COLUNAS * LINHAS)]
 
 
-def recorte(c):
+def recorte(c, tolerancia=TOLERANCIA):
     """Máscara da pessoa: o fundo é tudo o que se alcança da borda com a cor dele. Os fios finos soltos também saem."""
     px, (w, h) = c.load(), c.size; r = Counter(px[x, y] for x in range(0, w, 3) for y in range(3)).most_common(1)[0][0]; visto = bytearray(w * h)
     fila = [(x, y) for x in range(w) for y in (0, h - 1)] + [(x, y) for y in range(h) for x in (0, w - 1)]
     while fila:
         x, y = fila.pop()
-        if not (0 <= x < w and 0 <= y < h) or visto[y * w + x] or sum(abs(a - b) for a, b in zip(px[x, y], r)) > TOLERANCIA:
+        if not (0 <= x < w and 0 <= y < h) or visto[y * w + x] or sum(abs(a - b) for a, b in zip(px[x, y], r)) > tolerancia:
             continue
         visto[y * w + x] = 1; fila += [(x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)]
     m = Image.new("L", (w, h)); m.putdata([0 if v else 255 for v in visto])
@@ -100,7 +103,7 @@ def quadro(c, m, b, escala, ficha, chora):
 
     Linha escura e íris valem mais que a pele em volta: ocupam pouco espaço e são o que dá expressão."""
     px, mp, memo = c.load(), m.load(), {}; meio = (b[0] + b[2]) / 2; o = {}; q = ficha["queixo"]; contraste, brilho = ficha["luz"]; passo = 1 / escala
-    rosto = ficha["pele"] + ficha["cabelo"] + [LINHA]; olhos = rosto + ficha["olhos"] + BRANCO + (LAGRIMA if chora else []); boca = rosto + BOCA + BRANCO + (LAGRIMA if chora else []); corpo = ficha["cabelo"] + ficha["roupa"] + [LINHA]; pescoco = corpo + ficha["pele"]; beirada = [k for k in corpo if min(k) < 190]
+    rosto = ficha["pele"] + ficha["cabelo"] + [LINHA]; fora = rosto + ficha.get("enfeite", []); olhos = rosto + ficha["olhos"] + BRANCO + (LAGRIMA if chora else []); boca = rosto + BOCA + BRANCO + (LAGRIMA if chora else []); corpo = ficha["cabelo"] + ficha["roupa"] + [LINHA]; pescoco = corpo + ficha["pele"]; beirada = [k for k in corpo if min(k) < 190]
     peso = {LINHA: 1.7, **{k: 2.3 for k in ficha["olhos"]}, BOCA[1]: 1.4, **({LAGRIMA[0]: 1.5} if chora else {})}
 
     def tom(p, zona):
@@ -111,7 +114,7 @@ def quadro(c, m, b, escala, ficha, chora):
     for j in range(LADO):
         for i in range(LADO):
             x0, y0 = meio + (i - LADO / 2) * passo, b[3] - 3 - (LADO - j) * passo; votos, cheio, n = Counter(), 0, 0; beira = round(x0 + 5 * passo); centro = i > LADO * .34 and 0 <= y0 < c.height and beira < c.width and mp[beira, int(y0)]
-            zona = (rosto if j < q * .42 or not centro else olhos if j < q * .76 else boca) if j < q else pescoco if j < q + 9 else corpo if centro else beirada
+            zona = (fora if j < q * .42 or not centro else olhos if j < q * .76 else boca) if j < q else (pescoco if centro else corpo) if j < q + 9 else corpo if centro else beirada
             for y in range(int(y0), int(y0 + passo) + 1):
                 for x in range(int(x0), int(x0 + passo) + 1):
                     n += 1
@@ -143,7 +146,7 @@ def montar(o):
 
 
 def folha(nome):
-    cs = celulas(Image.open(f"{AQUI}/original/{nome}.png").convert("RGB")); ms = [recorte(c) for c in cs]; bb = [m.getbbox() for m in ms]
+    cs = celulas(Image.open(f"{AQUI}/original/{nome}.png").convert("RGB")); ms = [recorte(c, FICHAS[nome].get("fundo", TOLERANCIA)) for c in cs]; bb = [m.getbbox() for m in ms]
     escala = min((LADO - 1) / max(b[3] - b[1] for b in bb), LADO / max(b[2] - b[0] for b in bb)); f = Image.new("RGBA", (LADO * 10, LADO), (0, 0, 0, 0))
     for i, (c, m, b) in enumerate(zip(cs, ms, bb)):
         o, fica = quadro(sem_contraluz(c, m), m, b, escala, FICHAS[nome], EXPRESSOES[i] in ("chorando", "emocionado")); f.paste(montar(limpar(o, fica)), (i * LADO, 0))

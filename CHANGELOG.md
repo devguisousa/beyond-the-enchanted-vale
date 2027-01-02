@@ -1,7 +1,7 @@
 # Mudanças
 
 ## 2027-01-02
-- Retratos de diálogo em pixel art, com dez expressões que acompanham a fala. Prontos: Morgana, Lina e Garrick.
+- Retratos de diálogo em pixel art, com dez expressões que acompanham a fala. Prontos: Morgana, Lina, Garrick, Ambrose e Cecília.
 - O herói não entra mais na mata fechada, não contorna o portão nem passa pela estrada do lago, e não sai mais do enquadramento nas bordas.
 - Sebes novas ao lado do portão, da estrada fechada e da entrada do vilarejo.
 - Correção da passagem do portão, que podia ser atravessada sem trocar de mapa.

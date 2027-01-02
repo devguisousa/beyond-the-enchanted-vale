@@ -51,18 +51,18 @@
 < [desconfiado] Couve... Tá. A Hazel vai gostar.
 
 [cecilia] CeciliaFirstMeeting | Cecília
-- Oi, oi! Chega mais, pode mexer. Só não aperta o pão.
-- Você é da casa velha! Eu sou a Cecília. Vendo semente e compro o que sair da sua horta, pago na hora.
-- E a menina que veio com você, é sua irmã? Que gracinha. Traz ela aqui um dia. ...De manhã, que é melhor.
-~ Voltou! Vai levar o quê hoje?
-+ {nome}! Guardei um pão pra você, tá meio torto mas é bom.
-+ Hoje já vendi dois metros de pano pra Maelis. Não me pergunte pra quê.
-++ Ai, que bom que é você! Fica aqui um pouco, me ajuda a fingir que tem movimento.
-++ Sua irmã tá bem? Tá mesmo? Tá. Desculpa, eu pergunto demais.
+- [feliz] Oi, oi! Chega mais, pode mexer. Só não aperta o pão.
+- [surpreso] Você é da casa velha! Eu sou a Cecília. Vendo semente e compro o que sair da sua horta, pago na hora.
+- [pensativo] E a menina que veio com você, é sua irmã? Que gracinha. Traz ela aqui um dia. ...De manhã, que é melhor.
+~ [feliz] Voltou! Vai levar o quê hoje?
++ [feliz] {nome}! Guardei um pão pra você, tá meio torto mas é bom.
++ [pensativo] Hoje já vendi dois metros de pano pra Maelis. Não me pergunte pra quê.
+++ [feliz] Ai, que bom que é você! Fica aqui um pouco, me ajuda a fingir que tem movimento.
+++ [triste] Sua irmã tá bem? Tá mesmo? Tá. Desculpa, eu pergunto demais.
 * Ih, já guardei tudo. Volta amanhã?
->> Abóbora! Que linda! Essa eu não vendo, essa é minha.
-> Ai, que gentil! Obrigada!
-< Ah... tomate me dá coceira. Mas obrigada, viu?
+>> [emocionado] Abóbora! Que linda! Essa eu não vendo, essa é minha.
+> [feliz] Ai, que gentil! Obrigada!
+< [pensativo] Ah... tomate me dá coceira. Mas obrigada, viu?
 
 [dalva] DalvaFirstMeeting | Dalva
 - Vem cá, deixa eu te ver. Nossa. É o jeito do seu pai mesmo.
@@ -122,18 +122,18 @@
 < Couve... Não posso perto das páginas, solta água. Mas obrigada!
 
 [ambrose] AmbroseFirstMeeting | Ambrose
-- O que foi?
-- Ambrose. Pronto, já sabe meu nome. Mais alguma coisa?
-- Você veio pela estrada, né? E trouxe criança. ...Hum.
-~ Você de novo.
+- [desconfiado] O que foi?
+- [irritado] Ambrose. Pronto, já sabe meu nome. Mais alguma coisa?
+- [desconfiado] Você veio pela estrada, né? E trouxe criança. ...Hum.
+~ [irritado] Você de novo.
 + Hum. É você. Tudo bem.
-+ A Edith disse que você é boa gente. Ela erra pouco.
++ [pensativo] A Edith disse que você é boa gente. Ela erra pouco.
 ++ Senta. Não precisa falar nada.
-++ ...Você me lembra um amigo. Ele também fazia pergunta demais.
+++ [triste] ...Você me lembra um amigo. Ele também fazia pergunta demais.
 * Vai dormir. Eu também já vou.
->> ...Abóbora. A Edith fazia doce disso. Obrigado.
+>> [emocionado] ...Abóbora. A Edith fazia doce disso. Obrigado.
 > Hum. Obrigado.
-< Não como isso.
+< [irritado] Não como isso.
 
 [marina] MarinaFirstMeeting | Marina
 - Oi! Espera, deixa eu ver seu olho. Tá, tá tudo certo. Desculpa, é mania.
