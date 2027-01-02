@@ -37,6 +37,7 @@ namespace EnchantedVale.EditorTools
             document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(Root + "/UI/Hud/Hud.uxml");
             SetReferences(go.AddComponent<Hud>(), ("player", hero), ("interactor", hero.GetComponent<PlayerInteractor>()), ("time", time));
             go.AddComponent<ShopWindow>();
+            go.AddComponent<PixelPanel>();
             return go.AddComponent<ScreenFader>();
         }
 

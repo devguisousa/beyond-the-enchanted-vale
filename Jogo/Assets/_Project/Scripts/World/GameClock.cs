@@ -34,6 +34,6 @@ namespace EnchantedVale.World
 
         /// <summary>Muda a hora sem trocar de dia.</summary>
         public void SetHour(float hour) =>
-            elapsed = (Math.Floor(elapsed / MinutesPerDay) + (hour - MorningHour + 24) % 24 / 24) * MinutesPerDay;
+            elapsed = (Math.Floor(elapsed / MinutesPerDay) + (hour - MorningHour + 24d) % 24d / 24d) * MinutesPerDay;
     }
 }

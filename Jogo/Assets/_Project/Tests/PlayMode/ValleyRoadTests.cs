@@ -127,10 +127,98 @@ namespace EnchantedVale.Tests
         [UnityTest]
         public IEnumerator EstradaDoSulEstaFechada()
         {
-            yield return Place(34.6f, 24f);
-            Hold(Key.S);
-            yield return new WaitForSeconds(2f);
-            Assert.Greater(player.transform.position.y, MapHeight - 25.6f);
+            // no meio da cerca, no vão ao lado da placa e na ponta, junto da mata
+            foreach (float x in new[] { 34.6f, 37.4f, 29f, 42.6f })
+            {
+                yield return Place(x, 24f);
+                Hold(Key.S);
+                yield return new WaitForSeconds(1.2f);
+                Hold();
+                Assert.Greater(player.transform.position.y, MapHeight - 25.8f, $"passou pela cerca em x = {x}");
+            }
+        }
+
+        /// <summary>Corre contra o limite dos dois mapas em dezenas de pontos. O herói fica dentro e inteiro na tela.</summary>
+        [UnityTest]
+        public IEnumerator HeroiNaoSaiDaAreaJogavel()
+        {
+            Time.timeScale = 3f;
+            int tried = 0;
+            foreach (var points in Limits())
+                for (int i = 0; i < points.Length - 1; i += 4)
+                {
+                    Vector2 middle = (points[i] + points[i + 1]) / 2f, along = (points[i + 1] - points[i]).normalized;
+                    var outward = new Vector2(along.y, -along.x);
+                    if (IsInside(points, middle + outward * 0.1f)) outward = -outward;
+                    var start = middle - outward * 0.8f;
+                    if (!IsInside(points, start) || Physics2D.OverlapCircleAll(start, 0.35f).Any(c => !c.isTrigger)) continue;
+
+                    player.Teleport(start);
+                    yield return null;
+                    var keys = new System.Collections.Generic.List<Key> { Key.LeftShift };
+                    if (Mathf.Abs(outward.x) > 0.38f) keys.Add(outward.x > 0f ? Key.D : Key.A);
+                    if (Mathf.Abs(outward.y) > 0.38f) keys.Add(outward.y > 0f ? Key.W : Key.S);
+                    Hold(keys.ToArray());
+                    yield return new WaitForSeconds(0.6f);
+                    Hold();
+                    if (!player.CanAct) // entrou em uma passagem de verdade
+                    {
+                        yield return WaitUntilFree();
+                        continue;
+                    }
+                    Vector2 stopped = player.transform.position;
+                    Assert.IsTrue(IsInside(points, stopped), $"saiu da área em {stopped}");
+                    yield return null;
+                    foreach (var part in new[] { stopped, stopped + Vector2.up * 1.5f })
+                    {
+                        var seen = Camera.main.WorldToViewportPoint(part);
+                        Assert.That(seen.x, Is.InRange(0f, 1f), $"fora da tela em {stopped}");
+                        Assert.That(seen.y, Is.InRange(0f, 1f), $"fora da tela em {stopped}");
+                    }
+                    tried++;
+                }
+            Assert.Greater(tried, 25);
+        }
+
+        [UnityTest]
+        public IEnumerator MoradoresFicamDentroDosLimites()
+        {
+            var limits = Limits().ToArray();
+            for (float hour = 6.5f; hour < 24f; hour += 1.5f)
+            {
+                yield return SetHour(hour);
+                foreach (var npc in UnityEngine.Object.FindObjectsByType<NpcController>(FindObjectsSortMode.None))
+                {
+                    Vector2 place = npc.transform.position;
+                    if (npc.IsInside || place.x > 95f) continue; // em casa ou dentro de uma sala
+                    Assert.IsTrue(limits.Any(l => IsInside(l, place)), $"{npc.name} fora do mapa às {hour}h, em {place}");
+                }
+            }
+        }
+
+        /// <summary>Entrar na passagem com os controles travados não pode fazer o herói atravessá-la sem trocar de mapa.</summary>
+        [UnityTest]
+        public IEnumerator PassagemFuncionaDepoisDeDestravar()
+        {
+            yield return Place(47f, 7.4f);
+            player.Lock();
+            player.Teleport(new Vector2(47f, MapHeight - 6.4f));
+            yield return new WaitForSeconds(0.3f);
+            player.Unlock();
+            yield return WalkUntil(Key.W, () => player.transform.position.y > 100f);
+            Assert.Greater(player.transform.position.y, 100f);
+        }
+
+        static System.Collections.Generic.IEnumerable<Vector2[]> Limits() =>
+            UnityEngine.Object.FindObjectsByType<EdgeCollider2D>(FindObjectsSortMode.None).Where(e => e.name == "Bounds").Select(e => e.points);
+
+        static bool IsInside(Vector2[] outline, Vector2 point)
+        {
+            bool inside = false;
+            for (int i = 0, k = outline.Length - 1; i < outline.Length; k = i++)
+                if (outline[i].y > point.y != outline[k].y > point.y &&
+                    point.x < (outline[k].x - outline[i].x) * (point.y - outline[i].y) / (outline[k].y - outline[i].y) + outline[i].x) inside = !inside;
+            return inside;
         }
 
         [UnityTest]

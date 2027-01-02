@@ -4,6 +4,7 @@ using EnchantedVale.Farming;
 using EnchantedVale.Menu;
 using EnchantedVale.Player;
 using EnchantedVale.Saving;
+using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -84,6 +85,7 @@ namespace EnchantedVale.EditorTools
             document.panelSettings = GamePanel();
             document.sortingOrder = order;
             document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(uxml);
+            document.gameObject.AddComponent<PixelPanel>();
             return document;
         }
     }

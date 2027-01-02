@@ -37,6 +37,7 @@ namespace EnchantedVale.NPCs
         double lastMinutes;
         Vector2 post, meetingPoint;
         bool approaching, returning;
+        bool visiting; // dentro de uma sala, longe da rua
 
         public bool IsInside { get; private set; }
         /// <summary>De quão longe percebe o herói; quem gosta dele nota antes.</summary>
@@ -129,11 +130,14 @@ namespace EnchantedVale.NPCs
             if (jumped)
             {
                 MoveTo(destination);
+                visiting = current.throughDoor;
                 SetInside(current.indoors);
                 return;
             }
             SetInside(false);
-            if (routine[before].throughDoor) MoveTo(routine[before].door);
+            // se o horário virou com ele ainda a caminho, continua da rua, sem saltar para a porta
+            if (visiting) MoveTo(routine[before].door);
+            visiting = false;
             foreach (var point in roads.Graph.FindPath(body.position, current.StreetEnd)) path.Enqueue(point);
         }
 
@@ -145,7 +149,11 @@ namespace EnchantedVale.NPCs
             path.Dequeue();
             if (path.Count > 0) return Vector2.zero;
             if (routine[block].indoors) SetInside(true);
-            if (routine[block].throughDoor) MoveTo(routine[block].stops[0].position);
+            if (routine[block].throughDoor)
+            {
+                MoveTo(routine[block].stops[0].position);
+                visiting = true;
+            }
             return Vector2.zero;
         }
 

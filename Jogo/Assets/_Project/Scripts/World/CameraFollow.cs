@@ -14,16 +14,20 @@ namespace EnchantedVale.World
         [Tooltip("Metade da área visível, em unidades.")]
         [SerializeField] Vector2 halfView = new(10f, 5.625f);
 
+        int current;
+
         void LateUpdate()
         {
-            Vector2 center = CenterFor((Vector2)target.position + offset, AreaOf(target.position), halfView);
+            current = AreaIndex(areas, target.position, current);
+            Vector2 center = CenterFor((Vector2)target.position + offset, areas[current], halfView);
             transform.position = new Vector3(center.x, center.y, transform.position.z);
         }
 
-        Rect AreaOf(Vector2 point)
+        /// <summary>Área que contém o ponto. Fora de todas, continua a atual: a câmera nunca troca de mapa por engano.</summary>
+        public static int AreaIndex(Rect[] areas, Vector2 point, int current)
         {
-            foreach (var area in areas) if (area.Contains(point)) return area;
-            return areas[0];
+            for (int i = 0; i < areas.Length; i++) if (areas[i].Contains(point)) return i;
+            return current;
         }
 
         public static Vector2 CenterFor(Vector2 focus, Rect area, Vector2 halfView) => new(

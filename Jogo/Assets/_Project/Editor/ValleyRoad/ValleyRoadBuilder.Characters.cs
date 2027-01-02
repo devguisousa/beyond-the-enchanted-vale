@@ -4,6 +4,7 @@ using EnchantedVale.Characters;
 using EnchantedVale.Dialogue;
 using EnchantedVale.NPCs;
 using EnchantedVale.Player;
+using EnchantedVale.UI;
 using EnchantedVale.World;
 using UnityEditor;
 using UnityEngine;
@@ -137,6 +138,7 @@ namespace EnchantedVale.EditorTools
             var go = new GameObject("Dialogue Box");
             var document = go.AddComponent<UIDocument>();
             document.panelSettings = GamePanel();
+            go.AddComponent<PixelPanel>();
             document.sortingOrder = 10;
             document.visualTreeAsset = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>(DialogueUi + "/DialogueBox.uxml");
             var box = go.AddComponent<DialogueBox>();

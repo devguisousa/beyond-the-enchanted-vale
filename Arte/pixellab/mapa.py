@@ -9,6 +9,7 @@ import sys
 from PIL import Image
 
 sys.dont_write_bytecode = True
+import limites  # noqa: E402
 import montar as m  # noqa: E402
 import pecas  # noqa: E402
 import vegetacao  # noqa: E402
@@ -24,6 +25,13 @@ CAMINHOS = [
     [(12, 21.5), (9.4, 24.4), (8.6, 27)],                    # trilha curta até o fundo do terreno
 ]
 LARGURAS = [1.05, .8, .62]
+# limites.py: de onde parte a área jogável, onde uma sebe fecha o vão entre a mata e uma cerca ou muro,
+# o que fecha sem desenho (o vão entre a cerca e a placa, e atrás do portão, depois da passagem) e o que fica sempre livre (x, y, raio)
+VAO = 4.2                                 # troncos mais perto que isto formam uma parede; três deles, mata cheia
+PARTIDA = (12, 21.5)
+SEBES = [[(28.7, 25.8), (27.6, 26.9), (26.6, 28.2)], [(41.9, 25.8), (43.3, 25.5)], [(36.1, 7.2), (35.2, 7.3)], [(57.9, 7.2), (59.4, 6.4)]]
+BARREIRAS = [((36.4, 25.6), (37.8, 25.6)), ((45.0, 7.4), (45.0, 5.6)), ((45.0, 5.6), (49.0, 5.6)), ((49.0, 5.6), (49.0, 7.4)), ((43.6, 7.1), (45.1, 7.1)), ((48.9, 7.1), (50.4, 7.1))]
+LIVRES = [(5.7, 22.4, 4.2), (25.4, 18.4, 3.4), (12, 20, 3)]
 
 
 def dist_segmento(p, a, b):
@@ -111,6 +119,7 @@ def cena():
         return dist_caminho((x, y)) > .75 and all(abs(x - a) > c + .2 or not -.5 < b - y + .4 < (6.8 if c > 3 else 1.1) for a, b, c in fixos)
     o = [q for q in o if not q[0].startswith("flores") or pode(q[1], q[2])]
     o += vegetacao.semear(230, COLUNAS, LINHAS, pode, 12)
+    o = limites.plantar(o, SEBES, 3)
     return {"linhas": tiles(), "objetos": sorted(o, key=lambda p: p[2])}
 
 

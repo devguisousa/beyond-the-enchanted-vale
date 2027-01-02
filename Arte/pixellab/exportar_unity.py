@@ -4,6 +4,7 @@ Além das imagens, grava a disposição do mapa em JSON, lida pelo
 construtor de cena do editor.
 """
 import json
+import multiprocessing
 import os
 import shutil
 import sys
@@ -18,6 +19,7 @@ import heroina  # noqa: E402
 import horta  # noqa: E402
 import interface  # noqa: E402
 import interior  # noqa: E402
+import limites  # noqa: E402
 import lina  # noqa: E402
 import mapa  # noqa: E402
 import moradores  # noqa: E402
@@ -112,7 +114,8 @@ def fundo_menu(mapa_vale):
     return im
 
 
-def main():
+def protagonista():
+    """Herói, heroína, Lina e Morgana."""
     acoes.folha().save(f"{m.SAIDA}/heroi_acoes.png")
     heroina.folha().save(f"{m.SAIDA}/heroina.png")
     heroina.folha_acoes().save(f"{m.SAIDA}/heroina_acoes.png")
@@ -132,28 +135,43 @@ def main():
     rosto.piscar(Image.open(f"{m.SAIDA}/lina.png"), guia, len(lina.FILEIRAS)).save(f"{pasta('Characters', 'Lina')}/lina_piscar.png")
     sombra(14, "lina").save(f"{pasta('Characters', 'Lina')}/lina_sombra.png")
     Image.open(f"{m.SAIDA}/lina.png").crop((25, 25, 53, 53)).save(f"{pasta('Characters', 'Lina')}/lina_rosto.png")
-    interior.exportar(f"{m.SAIDA}/interior")
-    interior.exportar(pasta("Environments", "FamilyHouseInterior"))
     sombra(20, "heroi").save(f"{pasta('Characters', 'Hero')}/heroi_sombra.png")
     mor = pasta("Characters", "Morgana")
     shutil.copy(f"{m.SAIDA}/morgana.png", mor)
     sombra(18, "morgana").save(f"{mor}/morgana_sombra.png")
     # rosto provisório para o diálogo: recorte do próprio sprite, até existir um retrato
     Image.open(f"{m.SAIDA}/morgana.png").convert("RGBA").crop((26, 15, 54, 43)).save(f"{mor}/morgana_rosto.png")
+
+
+def morador(n):
+    x, y = 26, {"cecilia": 11, "bento": 12, "sebastiao": 13, "rowan": 20, "livia": 21, "nyra": 20, "caio": 21, "clara": 24, "miguel": 22, "wren": 24, "tomas": 25}.get(n, 15)
+    f, d = moradores.folha(n), pasta("Characters", n.capitalize())
+    f.save(f"{m.SAIDA}/{n}.png"); f.save(f"{d}/{n}.png"); f.crop((x, y, x + 28, y + 28)).save(f"{d}/{n}_rosto.png")
+    sombra(20, n).save(f"{d}/{n}_sombra.png")
+    gestos.folha(n).save(f"{d}/{n}_gestos.png")
+    if n in moradores.IRIS:
+        moradores.piscar(n).save(f"{d}/{n}_piscar.png")
+
+
+def todos_moradores():
+    with multiprocessing.Pool() as p:
+        p.map(morador, list(moradores.QUEM))
+
+
+def telas():
+    """Interface, balões e a casa da família por dentro."""
     tecla("E").save(f"{pasta('UI')}/tecla_e.png")
-    for n in moradores.QUEM:
-        x, y = 26, {"cecilia": 11, "bento": 12, "sebastiao": 13, "rowan": 20, "livia": 21, "nyra": 20, "caio": 21, "clara": 24, "miguel": 22, "wren": 24, "tomas": 25}.get(n, 15)
-        f, d = moradores.folha(n), pasta("Characters", n.capitalize())
-        f.save(f"{m.SAIDA}/{n}.png"); f.save(f"{d}/{n}.png"); f.crop((x, y, x + 28, y + 28)).save(f"{d}/{n}_rosto.png")
-        sombra(20, n).save(f"{d}/{n}_sombra.png")
-        gestos.folha(n).save(f"{d}/{n}_gestos.png")
-        if n in moradores.IRIS:
-            moradores.piscar(n).save(f"{d}/{n}_piscar.png")
     interface.exportar(pasta("UI", "Frames"))
     for cheio in (True, False):
         gestos.coracao(cheio).save(f"{pasta('UI')}/coracao_{'cheio' if cheio else 'vazio'}.png")
     for n in gestos.BALOES:
         gestos.balao(n).save(f"{pasta('UI', 'Emotes')}/{n}.png")
+    interior.exportar(f"{m.SAIDA}/interior")
+    interior.exportar(pasta("Environments", "FamilyHouseInterior"))
+
+
+def cenario():
+    """Construções, plantas, água e chão."""
     aldeia = pasta("Environments", "Village")
     vila.exportar(f"{m.SAIDA}/vila"); vila.exportar(aldeia)
     for n in list(vila.PREDIOS) + [k for k in vila.OBJETOS if k not in vila_mapa.CHAO]:
@@ -182,6 +200,10 @@ def main():
     shutil.copy(f"{m.SAIDA}/tile_grama_lisa.png", f"{chao}/grama_lisa.png")
     shutil.copy(f"{m.SAIDA}/manchas_grama.png", f"{chao}/manchas_grama.png")
 
+
+def mapas():
+    """Disposição dos dois mapas e das salas, e o fundo do menu, que usa a arte do cenário."""
+    aldeia = pasta("Environments", "Village"); aguas, caixas = vila_mapa.aguas()
     # grade do chão: 0 a 15 = tile da folha; 16 = grama lisa; 17 = grama com tufos espelhada
     indice = {}
     for t in json.load(open(f"{m.ORI}/tileset/grama_terra.json"))["tileset_data"]["tiles"]:
@@ -190,9 +212,11 @@ def main():
     T = mapa.T
 
     def disposicao(mod, dados):
+        """Tudo o que o construtor da cena precisa saber de um mapa."""
         tiles = [16 if v == "liso" else 17 if v == "espelhado" else indice[k] for l in dados["linhas"] for k, v in l]
         return {"width": mod.COLUNAS * T, "height": mod.LINHAS * T, "tile": T, "columns": mod.COLUNAS, "rows": mod.LINHAS, "fullGrass": indice[(True,) * 4], "tiles": tiles,
-                "objects": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in dados["objetos"]]}
+                "objects": [{"name": n, "x": round(x * T), "baseY": round(y * T)} for n, x, y in dados["objetos"]],
+                "bounds": [{"x": x, "y": y} for x, y in limites.do_mapa(mod, dados["objetos"])]}
 
     mapa_vale = mapa.cena()
     ed = os.path.join(PROJ, "Editor", "ValleyRoad")
@@ -208,8 +232,16 @@ def main():
     json.dump({"rooms": [{"name": n, "width": w, "height": h, "furniture": [{"name": p, "x": x, "baseY": y, "width": a, "depth": d} for p, x, y, a, d in mob]} for n, (w, h, mob) in salas.MOBILIA.items()]}, open(f"{ed}/rooms_layout.json", "w"))
     json.dump(aldeia_mapa, open(f"{ed}/village_layout.json", "w"))
     fundo_menu(mapa_vale).save(f"{pasta('UI')}/fundo_menu.png")
-    print("exportado:", sum(len(f) for _, _, f in os.walk(ART)), "imagens")
+
+
+PARTES = {"protagonista": protagonista, "moradores": todos_moradores, "telas": telas, "cenario": cenario, "mapas": mapas}
+
+
+def main(partes):
+    for n in partes or PARTES:
+        PARTES[n]()
+    print("exportado:", ", ".join(partes or PARTES))
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])                    # sem nada: tudo. Ou só algumas partes: python3 exportar_unity.py moradores mapas

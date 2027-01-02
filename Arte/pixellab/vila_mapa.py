@@ -7,6 +7,7 @@ from PIL import Image
 sys.dont_write_bytecode = True
 import montar as m  # noqa: E402
 import agua  # noqa: E402
+import limites  # noqa: E402
 import mapa  # noqa: E402
 import vegetacao  # noqa: E402
 import vila_casas as casas  # noqa: E402
@@ -47,6 +48,12 @@ CAMINHOS = [
     [(72, 35.4), (72.4, 38), (72.4, 45.4)],                                  # entre as plantações
 ]
 LARGURAS = [1.1, 1.0, .95, .95, .8, .8, .8, .8, .7, .6, .62, .6]
+# limites.py: o mesmo que em mapa.py
+VAO = 3.3                                 # troncos mais perto que isto formam uma parede; três deles, mata cheia
+PARTIDA = (42, 50)
+SEBES = [[(39.5, 53.2), (39.0, 54.2), (38.7, 55.6)], [(44.7, 53.2), (45.2, 54.2), (45.5, 55.6)]]
+BARREIRAS = []
+LIVRES = [(36, 5.3, 2.6), (33, 13.1, 1.2)]
 PREDIOS = [("biblioteca", 42, 27.2), ("loja", 30.2, 33.9), ("moradia1", 21.2, 33.7), ("ferraria", 54.6, 33.9), ("clinica", 28.2, 46.1), ("moradia2", 55.8, 46.1),
            ("estalagem", 55.2, 24.2), ("sobrado", 30.6, 24.2), ("cabana", 21.2, 24.2), ("casa_pedra", 11.4, 24.2), ("moinho", 8.6, 42.6), ("casa_l", 66.4, 24.2), ("chale", 65.0, 33.8),
            ("carpintaria", 10.6, 33.8), ("celeiro", 74.6, 33.6), ("chale_alto", 17.6, 46.0), ("chale2", 66.6, 46.0)]
@@ -167,6 +174,7 @@ def cena():
         if abs(x - PONTE_X) > 2.2:
             o.append(("taboa", x, (rio_centro(x * T) + (rio_meia(x * T) + 5 if sul else 9 - rio_meia(x * T))) / T))
     o += [("taboa", 19.6, 41.5), ("taboa", 20.2, 41.8), ("taboa", 24.3, 41.4), ("taboa", 24.8, 40.9)]
+    o = limites.plantar(o, SEBES, 9)
     o.append(("ponte", PONTE_X, (rio_centro(PONTE_X * T) + ponte_comp() / 2) / T))
     return {"linhas": tiles(), "objetos": sorted(o, key=lambda p: p[2])}
 

@@ -43,10 +43,12 @@ namespace EnchantedVale.EditorTools
             public Building[] buildings;
             public Water[] water;
             public Box[] waterSolids;
+            public Point[] bounds;
         }
 
         /// <summary>Canto do alto à esquerda, em pixels do mapa.</summary>
         [Serializable] class Water { public string art; public float x, y; public int frames; }
+        [Serializable] class Point { public float x, y; }
         [Serializable] class Box { public float x, y, width, height; }
 
         /// <summary>Medidas em pixels, relativas ao centro e à base do desenho.</summary>
@@ -318,12 +320,14 @@ namespace EnchantedVale.EditorTools
         // distância coberta em um ciclo de passos; acompanha as velocidades de MovementSettings
         const float HeroWalkCycle = 1.6f, HeroRunCycle = 2.6f;
 
+        /// <summary>
+        /// Até onde se anda. O contorno acompanha a mata, os muros e as cercas desenhados, e vem de Arte/pixellab/limites.py.
+        /// É só do movimento: a câmera tem as próprias áreas e pode mostrar a mata além dele.
+        /// </summary>
         static void BuildBounds()
         {
             var edge = new GameObject("Bounds").AddComponent<EdgeCollider2D>();
-            float right = layout.width - 4f, bottom = layout.height - 4f;
-            Vector2 a = ToWorld(4, 40), b = ToWorld(right, 40), c = ToWorld(right, bottom), d = ToWorld(4, bottom);
-            edge.points = new[] { a, b, c, d, a };
+            edge.points = layout.bounds.Append(layout.bounds[0]).Select(p => (Vector2)ToWorld(p.x, p.y)).ToArray();
         }
 
         static void BuildAmbientLight(GameTime time)
