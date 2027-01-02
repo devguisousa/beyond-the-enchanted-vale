@@ -6,46 +6,49 @@
 # >> presente que adora         >  presente que gosta        <  presente que não gosta
 # *  quando escurece (pessoas: das 17h às 6h, só depois de conhecer; portas e objetos: das 20h às 6h)
 #
+# [expressão] no começo da fala escolhe o retrato: feliz, triste, assustado, irritado, surpreso, pensativo, desconfiado,
+# chorando ou emocionado. Sem nada, o retrato é o neutro. Só aparece em quem já tem retratos (Arte/retratos).
+#
 # {nome} vira o nome do protagonista. {o|a} escolhe a forma masculina ou feminina.
 # Não mude NomeDoArquivo: é ele que o jogo salvo usa para lembrar quem você já conheceu.
 
 [morgana] MorganaFirstMeeting | Morgana
-- ...Você tá parad{o|a} bem no meio do caminho.
-- Ah. É você que ficou com a casa velha. Achei que iam deixar cair.
+- [desconfiado] ...Você tá parad{o|a} bem no meio do caminho.
+- [pensativo] Ah. É você que ficou com a casa velha. Achei que iam deixar cair.
 - Morgana. Moro pra lá. E não, não precisa ir visitar.
-- Olha o telhado antes de chover, sério. Da última vez entrou água até na chaminé.
-~ O telhado. Você olhou o telhado?
-* Tá tarde pra ficar andando por aqui. ...Não que eu me importe.
->> ...Abóbora. Como você sabia? Esquece. Obrigada.
+- [pensativo] Olha o telhado antes de chover, sério. Da última vez entrou água até na chaminé.
+~ [desconfiado] O telhado. Você olhou o telhado?
+* [pensativo] Tá tarde pra ficar andando por aqui. ...Não que eu me importe.
+>> [surpreso] ...Abóbora. Como você sabia? Esquece. Obrigada.
 > Hum. Pode deixar aí.
-< Tomate. Que... vermelho.
+< [desconfiado] Tomate. Que... vermelho.
 
 [lina] LinaFirstMeeting | Lina
-- {nome}! Até que enfim! Eu já olhei a casa inteira.
-- Tem buraco no telhado. Quatro! Dá pra ver o céu deitada na cama, é muito legal.
-- A cama amarela é minha, tá? Já botei minhas coisas.
-- E tem umas pedras com desenho lá perto da estrada. A gente vai lá? Vamos hoje? Senão eu vou sozinha, hein!
-~ Fiquei um tempão na janela. Vi uma menina de maria-chiquinha! Mas a mãe dela chamou rapidinho.
-++ {nome}! Olha, eu desenhei a gente de novo. Você tá maior porque você é grande.
-++ Quando a gente vai ver as pedras?
-* Tá muito quieto lá fora, né? Deixa uma luz acesa?
->> Tomate! Posso comer agora? Já comi!
-> Oba! Pra mim?
-< Couve? Eu fiz alguma coisa errada?
+- [feliz] {nome}! Até que enfim! Eu já olhei a casa inteira.
+- [surpreso] Tem buraco no telhado. Quatro! Dá pra ver o céu deitada na cama, é muito legal.
+- [desconfiado] A cama amarela é minha, tá? Já botei minhas coisas.
+- [pensativo] E tem umas pedras com desenho lá perto da estrada. A gente vai lá? Vamos hoje? Senão eu vou sozinha, hein!
+~ [triste] Fiquei um tempão na janela. Vi uma menina de maria-chiquinha! Mas a mãe dela chamou rapidinho.
+++ [feliz] {nome}! Olha, eu desenhei a gente de novo. Você tá maior porque você é grande.
+++ [pensativo] Quando a gente vai ver as pedras?
+* [assustado] Tá muito quieto lá fora, né? Deixa uma luz acesa?
+>> [feliz] Tomate! Posso comer agora? Já comi!
+> [feliz] Oba! Pra mim?
+< [triste] Couve? Eu fiz alguma coisa errada?
 
 [garrick] GarrickFirstMeeting | Garrick
 - Opa. Você é que é {nome}, né? Já me falaram.
-- Eu sou o Garrick, da ferraria. Enxada, panela furada, dobradiça, traz que eu vejo.
-- Essa semana foi só tranca. Fiz nove. Nem sei onde essa gente põe tanta tranca.
+- [feliz] Eu sou o Garrick, da ferraria. Enxada, panela furada, dobradiça, traz que eu vejo.
+- [pensativo] Essa semana foi só tranca. Fiz nove. Nem sei onde essa gente põe tanta tranca.
 ~ Cuidado aí que tá quente. Precisando de alguma coisa, fala.
-+ Ô, {nome}! Chega aí, tá sossegado hoje.
-+ O Rowan não quer nem ouvir falar de ferraria. Eu era igual com meu pai, acredita?
-++ Olha quem veio! Já ia mandar te chamar.
-++ Quer saber? Aquelas trancas... Eu não gosto de fazer. Mas quando me pedem eu não consigo dizer não.
++ [feliz] Ô, {nome}! Chega aí, tá sossegado hoje.
++ [pensativo] O Rowan não quer nem ouvir falar de ferraria. Eu era igual com meu pai, acredita?
+++ [feliz] Olha quem veio! Já ia mandar te chamar.
+++ [triste] Quer saber? Aquelas trancas... Eu não gosto de fazer. Mas quando me pedem eu não consigo dizer não.
 * Já fechei. Amanhã cedo eu tô aqui.
->> Tomate! Com sal, é a melhor coisa do mundo. Valeu mesmo.
-> Opa, obrigado. Vai pra sopa.
-< Couve... Tá. A Hazel vai gostar.
+>> [feliz] Tomate! Com sal, é a melhor coisa do mundo. Valeu mesmo.
+> [feliz] Opa, obrigado. Vai pra sopa.
+< [desconfiado] Couve... Tá. A Hazel vai gostar.
 
 [cecilia] CeciliaFirstMeeting | Cecília
 - Oi, oi! Chega mais, pode mexer. Só não aperta o pão.

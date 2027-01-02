@@ -74,6 +74,20 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 ## Textos
 - Todas as falas ficam em `Editor/ValleyRoad/Falas.txt`. A construção da cena lê o arquivo e regrava os `DialogueData`: mudanças feitas direto neles se perdem.
 
+## Retratos
+```
+Falas.txt "[feliz] Oi!" -> SpokenLine -> DialogueBox -> PortraitSet (retrato da expressão) + PortraitMotion (transição e balanço)
+```
+- `PortraitSet` é a ficha de cada pessoa: retratos, posição na moldura e cor de fundo. Posição e fundo ajustados à mão são preservados ao reconstruir a cena.
+- Quem ainda não tem retratos usa o rosto pequeno (`_rosto.png`), ampliado exatamente duas vezes.
+
+## Limites dos mapas
+```
+limites.py (mata, muros, cercas e sebes) -> "bounds" no JSON -> EdgeCollider2D "Bounds"
+```
+- O limite do movimento segue o que está desenhado. O da câmera é outro: as áreas de `CameraFollow`, do tamanho do mapa.
+- Em `mapa.py` e `vila_mapa.py`: `SEBES` planta uma sebe onde falta fechar, `LIVRES` mantém um lugar sempre aberto.
+
 ## Loja
 - `Basket` junta o que foi escolhido, e `Trade` fecha negócio: troca a cesta inteira ou nada. `Wallet` guarda as moedas. `ShopWindow` mostra a banca, e `ShopKeeper` a abre no fim da conversa.
 - Produto novo: criar o item com preço de venda e incluir na lista de `CeciliaShop()`.
@@ -87,6 +101,7 @@ Bed -> SaveManager.Capture -> SaveData -> SaveFile (JSON)
 
 ## Interface
 - As molduras são imagens de nove partes, geradas por `interface.py`. O painel usa 32 pixels por unidade para elas saírem no tamanho do mundo.
+- `PixelPanel` dá à interface o mesmo zoom inteiro da câmera e a mantém dentro da área do jogo em qualquer janela.
 - A loja, a mochila e o caderno são desenhos inteiros (`janela_loja`, `janela_mochila`, `caderno`). As posições em `Hud.uss` seguem o desenho: ao mudar um, conferir o outro.
 - `ItemCard` é o cartão de item da loja e da mochila. `HeartRow` é a fileira de corações, e `PeoplePage`, a página de pessoas.
 

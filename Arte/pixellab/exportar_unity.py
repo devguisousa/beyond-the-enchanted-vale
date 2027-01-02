@@ -158,6 +158,14 @@ def todos_moradores():
         p.map(morador, list(moradores.QUEM))
 
 
+def retratos_():
+    """Retratos de diálogo, a partir dos estudos em Arte/retratos."""
+    sys.path.insert(0, os.path.join(m.AQUI, "..", "retratos"))
+    import retratos
+    for n in retratos.FICHAS:
+        retratos.folha(n).save(f"{pasta('Characters', n.capitalize())}/{n}_retratos.png")
+
+
 def telas():
     """Interface, balões e a casa da família por dentro."""
     tecla("E").save(f"{pasta('UI')}/tecla_e.png")
@@ -234,7 +242,7 @@ def mapas():
     fundo_menu(mapa_vale).save(f"{pasta('UI')}/fundo_menu.png")
 
 
-PARTES = {"protagonista": protagonista, "moradores": todos_moradores, "telas": telas, "cenario": cenario, "mapas": mapas}
+PARTES = {"protagonista": protagonista, "moradores": todos_moradores, "retratos": retratos_, "telas": telas, "cenario": cenario, "mapas": mapas}
 
 
 def main(partes):

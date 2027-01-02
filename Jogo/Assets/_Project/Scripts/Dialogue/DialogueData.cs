@@ -25,7 +25,9 @@ namespace EnchantedVale.Dialogue
         [Tooltip("Estável: é ele que vai para o salvamento.")]
         [SerializeField] string id;
         [SerializeField] string speakerName;
+        [Tooltip("Rosto pequeno, usado no caderno e na loja, e no diálogo de quem ainda não tem retratos.")]
         [SerializeField] Sprite portrait;
+        [SerializeField] PortraitSet portraits;
         [SerializeField, TextArea] string[] firstMeeting;
         [SerializeField, TextArea] string[] nextMeetings;
         [Tooltip("Substituem as próximas conversas conforme a relação cresce.")]
@@ -40,6 +42,8 @@ namespace EnchantedVale.Dialogue
         public string Id => id;
         public string SpeakerName => speakerName;
         public Sprite Portrait => portrait;
+        /// <summary>Nulo para placas, objetos e quem ainda não tem retratos desenhados.</summary>
+        public PortraitSet Portraits => portraits;
         public bool IsPerson => isPerson;
         public RelationLevel StartingRelation => startingRelation;
         public RelationLevel RelationLimit => relationLimit;

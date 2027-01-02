@@ -59,7 +59,7 @@ Precisa de Python 3 e Pillow.
 cd Arte/pixellab
 python3 montar.py           # ajusta e monta a arte
 python3 mapa.py previa.png   # desenha uma prévia do mapa
-python3 exportar_unity.py   # leva arte e mapa para o projeto da Unity
+python3 exportar_unity.py   # leva arte e mapa para o projeto da Unity; aceita partes, como "retratos mapas"
 ```
 
 ## Direitos

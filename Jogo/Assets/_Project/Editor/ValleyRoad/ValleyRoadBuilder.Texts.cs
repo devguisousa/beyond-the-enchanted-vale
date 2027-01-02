@@ -34,6 +34,7 @@ namespace EnchantedVale.EditorTools
             data.FindProperty("id").stringValue = entry.File;
             data.FindProperty("speakerName").stringValue = entry.Speaker;
             data.FindProperty("portrait").objectReferenceValue = isPerson ? ArtImporter.ImportSingle(face) : null;
+            data.FindProperty("portraits").objectReferenceValue = Portraits($"{Root}/Art/Characters/{folder}/{key}_retratos.png", folder);
             SetLines(data.FindProperty("firstMeeting"), entry.First.ToArray());
             SetLines(data.FindProperty("nextMeetings"), entry.Next.ToArray());
             SetLines(data.FindProperty("friendLines"), entry.Friend.ToArray());
@@ -57,6 +58,16 @@ namespace EnchantedVale.EditorTools
             return asset;
         }
 
+        /// <summary>Retratos da pessoa, se já foram desenhados. Posição e fundo ajustados à mão no arquivo são preservados.</summary>
+        static PortraitSet Portraits(string sheet, string name)
+        {
+            if (!File.Exists(sheet)) return null;
+            var set = LoadOrCreate<PortraitSet>($"{Root}/ScriptableObjects/Characters/Portraits/{name}.asset");
+            set.SetFaces(ArtImporter.ImportSheet(sheet, PortraitSet.Size, new Vector2(0.5f, 0f)));
+            EditorUtility.SetDirty(set);
+            return set;
+        }
+
         static Dictionary<string, Entry> ReadTexts()
         {
             var all = new Dictionary<string, Entry>();
@@ -77,7 +88,9 @@ namespace EnchantedVale.EditorTools
                 }
                 var target = line[0] switch { '-' => current?.First, '~' => current?.Next, '+' => line.StartsWith("++") ? current?.Close : current?.Friend, '*' => current?.Late, '>' => line.StartsWith(">>") ? current?.Loved : current?.Liked, '<' => current?.Disliked, _ => null };
                 if (target == null) throw new FormatException($"Falas.txt, linha {number}: comece com -, ~, +, ++, >>, >, < ou *");
-                target.Add(line.TrimStart(line[0]).Trim());
+                var text = line.TrimStart(line[0]).Trim();
+                if (text.StartsWith("[") && SpokenLine.Parse(text).Text == text) throw new FormatException($"Falas.txt, linha {number}: expressão desconhecida em \"{text}\"");
+                target.Add(text);
             }
             return all;
         }

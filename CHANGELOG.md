@@ -1,5 +1,14 @@
 # Mudanças
 
+## 2027-01-02
+- Retratos de diálogo em pixel art, com dez expressões que acompanham a fala. Prontos: Morgana, Lina e Garrick.
+- O herói não entra mais na mata fechada, não contorna o portão nem passa pela estrada do lago, e não sai mais do enquadramento nas bordas.
+- Sebes novas ao lado do portão, da estrada fechada e da entrada do vilarejo.
+- Correção da passagem do portão, que podia ser atravessada sem trocar de mapa.
+- Galinhas respeitam paredes e não fogem para longe do quintal.
+- Interface nítida e do tamanho certo em telas como 1366x768.
+- Correção do relógio, que às vezes não virava o dia.
+
 ## 2026-12-27
 - Projeto criado na Unity 6.3 LTS, com URP 2D.
 - Herói jogável: anda, corre e colide, em 8 direções.

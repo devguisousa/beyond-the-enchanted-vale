@@ -9,24 +9,32 @@
 
 #frame {
     flex-direction: row;
-    width: 440px;
-    min-height: 78px;
-    padding: 8px 14px 8px 10px;
+    width: 456px;
+    min-height: 82px;
+    padding: 6px 14px 6px 6px;
     background-color: rgb(24, 33, 54);
     border-width: 2px;
     border-color: rgb(195, 162, 115);
 }
 
+/* Por dentro da borda sobram 64x64, a medida de PortraitSet.Size: um pixel do desenho é um pixel da tela base. */
 #portrait {
-    width: 56px;
-    height: 56px;
+    width: 66px;
+    height: 66px;
     margin-right: 12px;
     align-self: center;
     flex-shrink: 0;
+    overflow: hidden;
     background-color: rgb(54, 83, 92);
     border-width: 1px;
     border-color: rgb(125, 97, 70);
 }
+
+.portrait-face { position: absolute; left: 0; top: 0; width: 64px; height: 64px; }
+
+/* Quem ainda não tem retratos usa o rosto pequeno, de 28x28, ampliado exatamente duas vezes. */
+#portrait.small-face { width: 58px; height: 58px; }
+.small-face > .portrait-face { width: 56px; height: 56px; }
 
 #content { flex-grow: 1; flex-shrink: 1; }
 

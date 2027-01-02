@@ -73,6 +73,13 @@ Nunca redimensionar pixel art. Para mudar o tamanho, gerar de novo.
 - Loja, mochila e caderno são objetos do mundo: banca de madeira com toldo, couro costurado e papel. Texto claro sobre madeira e couro, escuro sobre papel.
 - Textos em Pixelify Sans. Números em Jersey 10, porque na primeira o 2 parece 8.
 
+## Retratos de diálogo
+- Quadro de 64×64 px, busto de três quartos olhando para a direita, mostrado em 1:1: um pixel do desenho é um pixel da tela base.
+- Dez expressões por pessoa: neutro, feliz, triste, assustado, irritado, surpreso, pensativo, desconfiado, chorando e emocionado.
+- Cores só das rampas do sprite da pessoa, em blocos limpos, com contorno escuro. Sem contraluz colorida, sem fios soltos, sem textura.
+- `Arte/retratos/original/` guarda o estudo de cada um: a mesma pessoa dez vezes, em 5 colunas e 2 linhas, sobre fundo liso. Ele não vai para o jogo.
+- Pessoa nova: pôr o estudo na pasta, criar a ficha de cores em `FICHAS` (`Arte/retratos/retratos.py`) e rodar `python3 exportar_unity.py retratos`.
+
 ## Monstros
 Ainda não definidos.
 

@@ -767,6 +767,34 @@ namespace EnchantedVale.Tests
             StringAssert.StartsWith("O telhado.", box.Session.Line);
         }
 
+        /// <summary>O retrato cabe inteiro na moldura, muda de expressão com a fala e some com a conversa.</summary>
+        [UnityTest]
+        public IEnumerator RetratoFicaNaMolduraEMudaComAFala()
+        {
+            yield return WalkToMorgana();
+            yield return Tap(Key.E);
+            var box = UnityEngine.Object.FindFirstObjectByType<DialogueBox>();
+            var root = box.GetComponent<UIDocument>().rootVisualElement;
+            VisualElement frame = root.Q("frame"), portrait = root.Q("portrait"), face = root.Q("portrait-new");
+            var seen = new System.Collections.Generic.HashSet<Sprite>();
+            for (int i = 0; i < 30 && box.IsOpen; i++)
+            {
+                yield return new WaitForSeconds(0.15f);
+                if (!box.IsOpen) break;
+                seen.Add(face.resolvedStyle.backgroundImage.sprite);
+                Assert.AreEqual(PortraitSet.Size, face.layout.width, 0.01f, "um pixel do desenho precisa ser um pixel da tela base");
+                Assert.AreEqual(PortraitSet.Size, face.layout.height, 0.01f);
+                Assert.LessOrEqual(Mathf.Abs(face.layout.x), 1f);
+                Assert.LessOrEqual(Mathf.Abs(face.layout.y), 1f);
+                Assert.IsTrue(frame.worldBound.Contains(portrait.worldBound.min) && frame.worldBound.Contains(portrait.worldBound.max), "o retrato saiu da caixa");
+                Assert.IsTrue(root.worldBound.Overlaps(frame.worldBound) && frame.worldBound.yMin >= root.worldBound.yMin && frame.worldBound.yMax <= root.worldBound.yMax, "a caixa saiu da tela");
+                yield return Tap(Key.E);
+            }
+            Assert.Greater(seen.Count, 1, "a expressão deveria mudar entre as falas");
+            yield return FinishTalking();
+            Assert.AreEqual(DisplayStyle.None, root.Q("dialogue").resolvedStyle.display, "nada do retrato pode sobrar depois da conversa");
+        }
+
         [UnityTest]
         public IEnumerator MorganaPasseia()
         {

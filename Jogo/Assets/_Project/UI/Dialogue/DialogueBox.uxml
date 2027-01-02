@@ -2,7 +2,10 @@
     <Style src="DialogueBox.uss" />
     <ui:VisualElement name="dialogue" picking-mode="Ignore">
         <ui:VisualElement name="frame">
-            <ui:VisualElement name="portrait" />
+            <ui:VisualElement name="portrait">
+                <ui:VisualElement name="portrait-old" class="portrait-face" />
+                <ui:VisualElement name="portrait-new" class="portrait-face" />
+            </ui:VisualElement>
             <ui:VisualElement name="content">
                 <ui:VisualElement name="heading">
                     <ui:Label name="speaker" />
